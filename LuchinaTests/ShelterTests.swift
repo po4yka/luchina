@@ -100,25 +100,26 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
 }
 
 @Test func `each shelter instruction has a source and a guide language`() throws {
-    let guides = ShelterPeriod.allCases.map(ShelterGuide.period) + ShelterGuide.steps
-    let digits = { (text: String) in text.split { !$0.isNumber }.map(String.init) }
-    for (index, guide) in guides.enumerated() {
+    let guides = ShelterGuide.steps + ShelterPeriod.allCases.map(ShelterGuide.period)
+    let translated = AppLanguage.allCases.filter { !AppLanguage.sourceLanguages.contains($0) }
+    #expect(translated.count == 7)
+    let russian = AppLocale(language: .russian, region: "GE")
+    for guide in guides {
         #expect(!guide.sources.isEmpty)
-        for language in AppLanguage.allCases {
-            var app = AppLocale(language: .georgian, region: "GE")
+        let place = try #require(ShelterGuide.all.firstIndex { $0.english == guide.english })
+        let digits = { (text: String) in text.split { !$0.isNumber }.map(String.init) }
+        var app = AppLocale(language: .georgian, region: "GE")
+        app.guideLanguage = .english
+        #expect(guide.text(app) == guide.english)
+        for language in translated {
+            let text = try #require(GuideTranslation.all(language.rawValue)[GuideTranslation.shelter]?.text["/\(place)"], "\(language) \(place)")
+            #expect(guide.text(AppLocale(language: language, region: "GE")) == text && text != guide.english, "\(language) \(place)")
             app.guideLanguage = language
-            let expected: String
-            switch language {
-            case .english: expected = guide.english
-            case .russian: expected = guide.russian
-            default:
-                let translation = try #require(GuideTranslation.all(language.rawValue)[GuideTranslation.shelter])
-                expected = try #require(translation.text["/\(index)"])
-                #expect(!expected.isEmpty && expected != guide.english)
-            }
-            #expect(guide.text(app) == expected)
-            #expect(digits(guide.english) == digits(expected))
+            #expect(!text.isEmpty && guide.text(app) == text)
+            #expect(digits(guide.english) == digits(text))
         }
+        #expect(guide.text(russian) == guide.russian)
+        #expect(digits(guide.english) == digits(guide.russian))
     }
     #expect(Set(guides.flatMap(\.sources)) == Set(ShelterSource.allCases))
     #expect(ShelterSource.allCases.allSatisfy { $0.url?.scheme == "https" })

@@ -1,5 +1,5 @@
 {
-  "content": "2b0ca55ecea7da1c",
+  "content": "5ad9b098f5cdae46",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1867,13 +1867,225 @@
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "12d669eba29ff50c",
+      "findings": [
+        {
+          "text": "Steps 5–17. The source of tracking, system requirements and effect of a reset were unclear. An old code, active sessions and restored data can keep access open.",
+          "resolution": "Apple Safety Check and Passcode Reset describe different operations. Name the system and account requirements, previous-code expiry, connected devices and session review. Distinguish erasure from Emergency Reset. The Apple eSIM guide and Safety Net support keeping service available and setting up as new."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "cf0e9873ebc83877",
+      "findings": [
+        {
+          "text": "Step 12 — High — Changing passwords and signing out does not remove unauthorized email forwarding. When safe, check recovery information and remove unauthorized forwarding rules before relying on email for account recovery.",
+          "resolution": "FTC mail recovery supports removing unknown forwarding rules before relying on email. Added the mail check."
+        },
+        {
+          "text": "Step 15 — Medium — The eSIM advice omits the risk of continued charges for iPhone Handoff. If erasing an eSIM used with that service, contact the carrier to disable it.",
+          "resolution": "Apple's eSIM guide says carrier billing can continue. Added the iPhone Handoff exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "76f2674fc7a1d72e",
+      "findings": [
+        {
+          "text": "Step 12 — High — Keeping one private recovery method leaves unauthorized recovery addresses or numbers in place. Check all recovery methods and remove those you do not control when safe.",
+          "resolution": "Apple and FTC guidance includes all recovery contacts. Added explicit corrections and removal of unauthorized forwarding before password changes."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "52eef65f963bf903",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "52eef65f963bf903",
+      "findings": [
+        {
+          "text": "Steps 8-11 and 14 | severity: medium | Problem: these steps stop sharing and remove devices, recovery contacts and forwarding rules, but the card never says to record them first. Step 4 covers only dates, times and events. The NNEDV passages say to document evidence before changing an abusive person's access, and warn that changes might erase evidence. | Correction: add before step 8: 'Only if safe, before changing anything, privately note who and what has access: sharing, unknown devices, numbers and forwarding rules.'",
+          "resolution": "The NNEDV plan and cloud guidance now inform step 4. Record devices, access and forwarding before changes if safe."
+        },
+        {
+          "text": "Step 3 (RU) | severity: low | Problem: the English says these actions may increase danger and advises a plan if that is possible. The Russian says only that they may be noticed, and advises a plan if this will increase danger ('Если это усилит опасность'). This raises the threshold for planning before a possible retaliation. | Correction: 'Поиск шпионской программы, блокировку или смену доступа могут заметить, и опасность может возрасти. Если это возможно, до любых изменений составьте план безопасности со службой помощи пострадавшим от насилия или полицией.'",
+          "resolution": "NNEDV warns that changing access may increase the risk. Both languages now call for safety planning on a safer device if that risk is possible."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "920c6de8c5417af4",
+      "findings": [
+        {
+          "text": "Step 17 — Medium. Disabling iPhone Handoff does not cancel the cellular plan. Charges may continue. Explain that cancelling the plan requires a separate request to the carrier.",
+          "resolution": "Step 17 now specifies that cancellation of the cellular plan requires a separate request to the carrier."
+        },
+        {
+          "text": "Step 18 — High. Both languages restrict the warning about linking a new account to numbers or accounts the abuser controls. This can expose the new account through existing links. Advise against linking it to any old accounts or numbers.",
+          "resolution": "Step 18 now excludes links to old numbers and accounts."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "920c6de8c5417af4",
+      "findings": [
+        {
+          "text": "Step 12 (RU), low: The Russian says only to change the iPhone passcode and drops 'private'. A user may choose a code the other person knows or can guess. Correction: say the new code must be known only to the user, e.g. «задайте новый код‑пароль, который знаете только вы».",
+          "resolution": "Both texts require a new passcode known only to the reader."
+        },
+        {
+          "text": "Step 13 (RU), medium: 'From another trusted device' applies only to keeping a way to sign in. The password change is a separate sentence with no device condition, so a user may enter new passwords on the monitored phone. «Независимый способ входа» also loses 'that only you control'. Correction: «Когда это безопасно, делайте всё с другого надёжного устройства. Сохраните способ входа, который контролируете только вы. Смените пароль…».",
+          "resolution": "All recovery actions now use a safer device in Russian. The reader must keep a way back in that only they control."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "301344c1f8ee19aa",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "301344c1f8ee19aa",
+      "findings": [
+        {
+          "text": "Steps 10, 11 and 13 (medium): Unknown devices, recovery contacts and forwarding rules are removed in steps 10-11, but the account password is not changed until step 13. The cited Apple compromised-account and FTC passages both put the password change first. An intruder who is alerted by the removals and still knows the password could sign back in or lock the user out. Correction: move step 13 (secure sign-in method, password change, sign out all sessions, two-factor authentication) before the removals in steps 10-11, and keep the documentation in step 4 ahead of all of them.",
+          "resolution": "Account password changes and session closure now precede device and forwarding removal. Step 4 still records access first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ca46f1e755b68bb2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ca46f1e755b68bb2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d9a8c63eec67fbe1",
+      "findings": [
+        {
+          "text": "Steps 15–18 — High: The reset instructions warn about evidence loss but omit preserving original messages, photos and other evidence before erasure. When safe, preserve originals in secure storage inaccessible to the other person before erasing the phone.",
+          "resolution": "Step 15 now preserves permitted originals in separate private storage before erasing and retains the police examination route."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "d9a8c63eec67fbe1",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "83787e56d1298eaa",
+      "findings": [
+        {
+          "text": "Step 10 — High. The card gives no recovery path if someone has already changed the Apple Account password. When safe, use Apple's official password reset or account recovery process if you cannot sign in.",
+          "resolution": "Step 10 now uses official recovery on a safer device when locked out."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "83787e56d1298eaa",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9ae85f9aedbf0d28",
+      "findings": [
+        {
+          "text": "Step 10 — High: “This password” has no clear account reference in either language. Users may leave their compromised Apple Account or recovery email accessible. Explicitly identify both accounts and secure each one.",
+          "resolution": "Step 10 names the Apple Account and the recovery email and changes both passwords."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "9ae85f9aedbf0d28",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5ad9b098f5cdae46",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "5ad9b098f5cdae46",
+      "findings": []
     }
   ],
-  "decision": {
-    "result": "approved",
-    "by": "owner",
-    "date": "2026-12-28",
-    "version": 1,
-    "content": "2b0ca55ecea7da1c"
-  }
+  "decision": null
 }

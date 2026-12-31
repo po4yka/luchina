@@ -46,7 +46,18 @@ enum PublicFunction: String, AppEnum {
 @Observable @MainActor
 final class FunctionRequests {
     static let shared = FunctionRequests()
-    var next: PublicFunction?
+    @ObservationIgnored private var received = ContinuousClock.now
+    var next: PublicFunction? {
+        didSet { received = .now }
+    }
+
+    // A shortcut can arrive while the previous sheet still closes. Keep it for the
+    // foreground transition, but never open it after a long stay in the background.
+    func takeIfActive(_ active: Bool, now: ContinuousClock.Instant = .now) -> PublicFunction? {
+        guard active, let target = next else { return nil }
+        defer { next = nil }
+        return received.duration(to: now) < .seconds(30) ? target : nil
+    }
 
     #if DEBUG && targetEnvironment(simulator)
     /// `XCUIApplication.open` starts the app again, so an interface test sends a request to the running app with this notification.

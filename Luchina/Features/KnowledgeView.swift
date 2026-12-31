@@ -75,6 +75,7 @@ struct Guide: Identifiable {
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
     var discreet = false
+    var digitalSection: DigitalSection?
     var openedFromOutdoors = false
     var showsOutdoorSheet: Bool { openedFromOutdoors && !discreet && OutdoorTopic.allIDs.contains(id) }
     // Crisis guides also use Quick close and the speech prompt.
@@ -288,6 +289,7 @@ extension Guide {
         urgency = guide.urgency
         medical = guide.medical
         discreet = guide.discreet ?? false
+        digitalSection = guide.digitalSection
         callWarning = discreet ? guide.callWarning : nil
         license = guide.license
         updated = guide.updated
@@ -574,6 +576,7 @@ private struct DiscreetExit: ViewModifier {
                     Notification.Name.closeDiscreetScreens()
                 } label: {
                     Label(app.text("Quick close", table: "DiscreetGuides"), systemImage: "xmark")
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         .frame(maxWidth: .infinity, minHeight: 32)
                 }
                 .buttonStyle(.borderedProminent).tint(.red).controlSize(.large)
@@ -977,7 +980,15 @@ struct GuideView: View {
         }
     }
 
+    private var digital: Bool { guide.digitalSection != nil }
+
+    private var readWarning: String {
+        digital ? app.text("Read aloud? People nearby or a microphone may pick up the sound.", table: "DigitalSafety")
+            : app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides")
+    }
+
     private var callNote: Text {
+        if digital { return Text(guide.callWarning?[app.language.rawValue] ?? app.text("Calls can appear in the call history.", table: "DigitalSafety")) }
         if GuideTopics.membership[guide.id]?.contains(.violence) == true {
             return Text(app.text("Calls may stay in the call history of the phone.", table: "GuideBrowser"))
         }
@@ -1142,6 +1153,9 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.notice")
                 }
+                if let session, !session.urgent, !session.hidden {
+                    GuideFunctionLinks(guide: guide.id, step: step)
+                }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
@@ -1151,7 +1165,7 @@ struct GuideView: View {
                     }
                 }
                 // A dialog at the row is too small for large text.
-                .alert(app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides"), isPresented: $asksToRead) {
+                .alert(readWarning, isPresented: $asksToRead) {
                     Button(app.text("Read aloud"), action: readAloud)
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
@@ -1194,12 +1208,14 @@ struct GuideView: View {
             }
             if sensitive {
                 callNote
-                Text(app.text("Quick close does not erase call, message or browser history. Links may leave traces.", table: "GuideBrowser"))
+                Text(digital ? app.text("Quick close does not stop monitoring or clear call or browser history.", table: "DigitalSafety")
+                    : app.text("Quick close does not erase call, message or browser history. Links may leave traces.", table: "GuideBrowser"))
                     .font(.subheadline).accessibilityIdentifier("guide.traces")
                 if guide.id == "cannot-call-safely" || guide.id == "violence-at-home-now" {
                     TextServiceSection()
                 }
             }
+            if digital { digitalLinks }
             if guide.showsEmergencyCall(at: step) { EmergencyCall() }
             let suppliers = WaterSupplier.directory(region: app.region, guide: guide.id)
             if step == 0, !suppliers.isEmpty {
@@ -1233,6 +1249,40 @@ struct GuideView: View {
         }
         if !place.selecting {
             ProgressView(value: Double(position), total: Double(count)).accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder private var digitalLinks: some View {
+        let related = DigitalSection.related(to: guide.id, in: Guide.catalog(app))
+            .filter { !guide.steps[step].links.contains($0.id) }
+        if !related.isEmpty {
+            Section(app.text("Related guides", table: "GuideBrowser")) {
+                ForEach(related) { card in
+                    NavigationLink {
+                        GuideView(guide: card)
+                    } label: {
+                        Label(card.title, systemImage: card.icon).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("related.\(card.id)")
+                }
+            }
+        }
+        // Let the reader return to a warning without skipping unread steps.
+        if step > 1 {
+            DisclosureGroup(app.text("Steps — \(guide.steps.count)")) {
+                ForEach(0 ..< step, id: \.self) { index in
+                    Button {
+                        place.step = index
+                    } label: {
+                        VStack(alignment: .leading) {
+                            Text(app.text("Step \(index + 1) of \(guide.steps.count)")).font(.headline)
+                            Text(guide.steps[index].text).lineLimit(2)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }
+                    .accessibilityIdentifier("guide.return.\(index)")
+                }
+            }
         }
     }
 

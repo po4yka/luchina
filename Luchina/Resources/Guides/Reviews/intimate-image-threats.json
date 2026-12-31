@@ -1,5 +1,5 @@
 {
-  "content": "9b2c47ba476c28de",
+  "content": "6bffa7f6ecf0f13c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -911,6 +911,248 @@
       "version": 3,
       "date": "2026-12-30",
       "content": "9b2c47ba476c28de",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "f73bae35e79a796e",
+      "findings": [
+        {
+          "text": "Steps 1–8 and speech. The order for retaliation, payments and preserving messages was unclear. The minor service needs the capture device. Adult case credentials cannot be recovered.",
+          "resolution": "Use police and eSafety guidance before blocking or making copies. Explicitly include video, a trusted adult and the payment provider. Use the NCMEC capture-device rule and the StopNCII case and PIN warning in text and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "06fe8c5b9704a96c",
+      "findings": [
+        {
+          "text": "Step 6, text and speech — High — CyberTipline reporting is presented only as a fallback for missing files or devices. NCMEC recommends reporting blackmail even after using Take It Down. Direct users to cybertipline.org in both cases.",
+          "resolution": "NCMEC accepts reports even after the fingerprint is submitted. Added cybertipline.org with and without the original device."
+        },
+        {
+          "text": "Step 6, text and speech — Medium — The warning against sending copies omits the risk of account suspension for subsequent social media posts. Explicitly warn against posting submitted images or videos again.",
+          "resolution": "NCMEC warns against reposting the image after submission. Added that restriction to display and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "e9fffa1c88f6f4c2",
+      "findings": [
+        {
+          "text": "Step 6 (text and speech) — High — The instruction to use the original device can expose the report if that device is monitored. Use Take It Down only if the original device is safe. Otherwise report through CyberTipline from a safer device without transferring the file.",
+          "resolution": "Combine the NCMEC original-device condition with Safety Net precautions. If unsafe, use the separate reporting route without transferring the file."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-29",
+      "content": "add7592e570a5ef7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "add7592e570a5ef7",
+      "findings": [
+        {
+          "text": "Step 4 | severity: medium | Problem: the card never says not to delete existing evidence. The NCA passage explicitly warns against deleting messages, images, offender profile details and bank account details. A frightened person may delete the chat or account before reporting. | Correction: add 'Do not delete the chat, your account, the sender's profile details or payment records before reporting.' Keep the existing ban on copying or forwarding sexual images of anyone under 18.",
+          "resolution": "The NCA advises preserving existing messages and payment details. The step now separates preservation from downloading or copying images of minors."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c82326f21df7a44b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "c82326f21df7a44b",
+      "findings": [
+        {
+          "text": "Step 7, low severity (English and Russian, text and speech): the card says to keep the StopNCII case number and PIN private, but never says to record them. The source tells users to note both down because they cannot be recovered. Without them the user cannot check or withdraw the case. Correction: \"Write down the case number and PIN and keep them somewhere private. They cannot be recovered.\" / \"Запишите номер обращения и ПИН-код и храните их в недоступном другим месте. Восстановить их нельзя.\"",
+          "resolution": "The text and speech now say to write down the case number and PIN, protect them and expect no recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ce810e987d8f829",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "6ce810e987d8f829",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "96ad956938039d40",
+      "findings": [
+        {
+          "text": "Step 3 — High — The card prohibits payment and further images but omits other demands, including access to a bank account. Explicitly instruct users not to comply with any other demands.",
+          "resolution": "The first step now rejects all other demands in addition to payment and further images."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "96ad956938039d40",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0353b154e3747a7e",
+      "findings": [
+        {
+          "text": "Step 3 — Medium — Contacting the payment provider without requesting recovery omits a time-sensitive opportunity to recover money. Immediately report the payment and request a reversal or refund.",
+          "resolution": "Step 3 now requests reversal or refund immediately through the official provider."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "0353b154e3747a7e",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f9ecca1f2e57f038",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "f9ecca1f2e57f038",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a738904ec7fa4550",
+      "findings": [
+        {
+          "text": "Step 3 — Medium — The payment recovery instructions omit gift cards, an explicit extortion method in the source. Contact the gift card issuer immediately, report the fraud and retain the card and receipt.",
+          "resolution": "Step 3 now contacts the issuer immediately and keeps the gift card and receipt."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "a738904ec7fa4550",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU), medium: The cited Police Scotland passage says to save or screenshot posts and messages, but the card only says to write notes and warns that captures can alert the sender. If the sender deletes messages, or the report in step 5 removes the post, the original evidence can be lost. Correction: say that, only if safe and only where no sexual or nude image of anyone under 18 is captured, the user should save or screenshot threats, profiles, posts and payment details before reporting or blocking.",
+          "resolution": "Step 4 now preserves threats and profiles before reporting or blocking. The instruction limits what can be saved and warns about capture alerts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0e7ecb362256a7cb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "0e7ecb362256a7cb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "800a887e36d5012f",
+      "findings": [
+        {
+          "text": "Step 4 — High. The warning covers screenshots but omits notifications triggered by screen recording, downloading or saving files. Warn about these actions before advising evidence collection.",
+          "resolution": "Step 4 now warns about recording, downloading and saving as well as screenshots in both languages."
+        },
+        {
+          "text": "Step 4 — Medium. The Russian instruction says to save payments rather than payment records. Specify receipts and transaction records so evidence needed for reimbursement is preserved.",
+          "resolution": "The Russian step now specifies payment confirmations."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "800a887e36d5012f",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6bffa7f6ecf0f13c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6bffa7f6ecf0f13c",
       "findings": []
     }
   ],

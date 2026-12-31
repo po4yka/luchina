@@ -309,6 +309,7 @@ struct TranslatedText: View {
     @Environment(\.appLocale) private var app
     @ScaledMetric(relativeTo: .largeTitle) private var size = 40.0
     @State private var voice: AVSpeechSynthesisVoice?
+    @State private var isVoiceKnown = false
     let speaker: PhraseSpeaker
     let isRecording: Bool
     let text: String
@@ -337,12 +338,23 @@ struct TranslatedText: View {
                 }
                 .disabled(isRecording)
                 .accessibilityIdentifier("translation.speak")
+            } else if !isVoiceKnown {
+                ProgressView().frame(maxWidth: .infinity)
             } else {
                 Label(app.text("This iPhone has no voice for this language. Show the text to the other person.", table: "Phrasebook"), systemImage: "speaker.slash")
                     .accessibilityIdentifier("translation.noVoice")
             }
         }
-        .runsWhileVisible(start: { voice = PhraseSpeaker.voice(for: language) }, stop: speaker.stop)
-        .onChange(of: text) { speaker.stop(); voice = PhraseSpeaker.voice(for: language) }
+        .runsWhileVisible(stop: speaker.stop)
+        .onChange(of: text) { speaker.stop() }
+        .task(id: language) {
+            // The system voice service can take minutes to reply. Keep the translation readable.
+            voice = nil
+            isVoiceKnown = false
+            let found = await Task.detached { [language] in PhraseSpeaker.voice(for: language) }.value
+            guard !Task.isCancelled else { return }
+            voice = found
+            isVoiceKnown = true
+        }
     }
 }

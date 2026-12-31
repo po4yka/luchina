@@ -115,6 +115,7 @@ private struct UrgentGuides: ViewModifier {
                     }
             }
             .environment(\.inUrgentGuides, true)
+            .environment(\.openFunction, nil)
             .onAppear { session?.urgent = true }
             .onDisappear { session?.urgent = false }
         }

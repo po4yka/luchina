@@ -606,18 +606,17 @@
     ]
   },
   "intimate-image-threats": {
-    "version": 1,
-    "content": "5d44e96c7ac03a58",
+    "version": 4,
+    "content": "6bffa7f6ecf0f13c",
     "steps": [
-      ["decision", "Keep reassurance alongside the instructions against payment and sending more images. Show the possibility of further demands after payment.", "Text first. No example demand, image or payment flow is needed to explain why payment may not end threats."],
-      ["communication", "Separate telling a trusted person from immediate help for thoughts of self-harm.", "Text first. Both emergency and crisis support are visible immediately without screening questions, a countdown or a simulated call."],
-      ["decision", "For a payment already made, keep the instruction against another payment beside asking the bank for help.", "Text first. Prior payment does not trigger a transaction, expose a bank or imply a refund."],
-      ["communication", "Place evidence preservation before blocking. Group messages, profile and address, phone numbers and payment details under the screenshot instruction.", "Text first. Keep the warning against deletion alongside all groups. An example screen could expose images, identifiers or financial data."],
-      ["decision", "After preserving evidence, distinguish ending contact and blocking in every app from first seeking advice if the person is a partner or can reach you.", "Text first. Keep the safety condition ahead of blocking and the instruction against negotiation visible. No live app controls appear."],
-      ["communication", "Separate reports to the platform and police from an emergency call in danger. Group what, where, when and username as reporting details.", "Text first. The urgent call needs no report first. No form asks for identifying data, uploads or harmful material."],
-      ["equipment", "Show an adult's optional StopNCII process with an opaque local image tile and a separate digital fingerprint reaching participating services.", "The image stays on the device. Exclude other services from the path. Keep the platform removal request and case number and PIN reminder visible without collecting either value."],
-      ["communication", "Keep trusted adult and police together for a child or teenager. Present Take It Down separately as a service for removing images.", "Text first. The service does not replace either contact. No image, age entry, account lookup or upload is shown."],
-      ["equipment", "Compare a phone the person can check with a different phone for seeking help.", "Switch the viewing angle to see that only the second device carries the help prompt. Neither screen reveals a query or promises anonymity."]
+      ["communication", "Keep immediate help, reassurance and trusted support together.", "Text first. Do not simulate demands, calls or images."],
+      ["equipment", "Compare a phone the person can check with a different phone for seeking help.", "Switch the viewing angle to see that only the second device carries the help prompt. Neither screen reveals a query or promises anonymity."],
+      ["decision", "Check the risk of retaliation before changing contact.", "Text first. No timer, transaction or promise of a refund."],
+      ["decision", "Protect minors and preserve threat details without copying sensitive media.", "Text first. Do not ask for identifying data, uploads or screenshots."],
+      ["communication", "Show the safety condition before reporting and blocking.", "Text first. A report or evidence is not a prerequisite for help."],
+      ["decision", "Use age at capture and the original device for Take It Down.", "Text first. No file picker or download. Keep the alternative report route visible."],
+      ["equipment", "Show StopNCII for a person aged at least 18 at capture.", "Follow only the symbolic fingerprint to participants. The opaque image stays on the phone. No real file or PIN appears."],
+      ["communication", "Explain service limits and what to do offline.", "Text first. Do not imply complete removal or network access."]
     ]
   },
   "lost-outdoors": {

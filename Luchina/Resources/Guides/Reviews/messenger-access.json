@@ -1,0 +1,360 @@
+{
+  "content": "083e411f866d085a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "017d19d76a26f1ea",
+      "findings": [
+        {
+          "text": "Steps 1–5. Warning contacts could expose the user. Linked devices, a stolen registration and a lost number need different responses.",
+          "resolution": "Use the service guides for WhatsApp and Signal. Plan first, disconnect other devices when safe, recover the number through the carrier, re-register in the official app and review two-step verification."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "be3782ed6675fd84",
+      "findings": [
+        {
+          "text": "Step 1 — High. Reporting your compromised WhatsApp account before recovery can result in a ban and loss of account access or data. Try recovery before reporting the account.",
+          "resolution": "WhatsApp describes registration as the recovery path. Give it priority over reporting the account."
+        },
+        {
+          "text": "Step 3 — Medium. Disconnecting linked devices can erase evidence of unauthorized access. If safe, record the device details privately before disconnecting them.",
+          "resolution": "eSafety recommends preserving evidence safely. Record linked-device details privately before removal."
+        },
+        {
+          "text": "Step 4 — High. An unknown WhatsApp verification PIN is described only as a possible delay. Specify the seven-day wait before retrying and clarify that entering the six-digit registration code already signs out the attacker.",
+          "resolution": "WhatsApp specifies the SMS code length and PIN delay. Both are now quoted values. Entering the code ends other sessions."
+        },
+        {
+          "text": "Step 5 — High. Waiting for messenger recovery after a SIM swap can delay financial protection. Once the number is recovered, immediately change affected account passwords, check financial accounts and report unauthorized activity.",
+          "resolution": "FTC SIM swap guidance calls for immediate financial checks. Added these before messenger recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fb26403eb6bfd1b3",
+      "findings": [
+        {
+          "text": "Step 5 — High — Re-registration does not specify that the phone must be safe. Monitoring software can expose the verification code and restored account. Use a safe phone for recovery.",
+          "resolution": "Combine Safety Net safe-device advice with registration on a safe phone."
+        },
+        {
+          "text": "Steps 4–5 — High — The instructions omit the distinction between replacing a SIM with the same number and switching numbers. Recover with the original number. If still signed in under an old number after switching numbers, use WhatsApp’s Change Number feature to prevent permanent loss of access.",
+          "resolution": "WhatsApp distinguishes access with the original number from Change Number. Added the separate path while signed in."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7b8bf3420a354be3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7b8bf3420a354be3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8dcaa882bb24e08b",
+      "findings": [
+        {
+          "text": "Step 3 — High: Opening Linked Devices does not revoke access. Explicitly instruct users to select each unfamiliar device and log it out in WhatsApp or unlink it in Signal when safe.",
+          "resolution": "Step 3 now explicitly ends each unknown linked session when safe."
+        },
+        {
+          "text": "Steps 4–5 — High: Users without SIM access may delay recovery while an attacker remains signed in. Explain that blocking the SIM does not end WhatsApp sessions. Use previously verified email if offered, otherwise request a replacement SIM with the same number.",
+          "resolution": "Step 4 separates SIM blocking from session control and gives verified email and same-number replacement routes."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "8dcaa882bb24e08b",
+      "findings": [
+        {
+          "text": "Step 1, low severity (Russian): \"с другого устройства\" means only \"from another device\", while the English says \"from a safer device\". Another device may still be shared or monitored, so planning there could alert the person before the user is safe. Correction: use \"с безопасного устройства\".",
+          "resolution": "The Russian instruction now requires a safe device for the plan."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "29998ce7cddf9256",
+      "findings": [
+        {
+          "text": "Step 1 — High — Mentions reporting without warning that reporting your own compromised WhatsApp account can result in a ban and loss of access or data. Try recovery before reporting that account.",
+          "resolution": "Step 1 now warns about account loss from reporting before recovery."
+        },
+        {
+          "text": "Step 5 — Medium — Specifies SMS only, omitting verification by phone call. Allow the six-digit code received by SMS or phone call when offered.",
+          "resolution": "The code can arrive by SMS or phone call in the recovery step."
+        },
+        {
+          "text": "Steps 5–6 — High — Directs users to re-register the original number before addressing users who switched numbers but remain signed in. Put the Change Number branch before re-registration to avoid permanent account loss.",
+          "resolution": "The number-change branch now comes before the lost SIM and registration instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "29998ce7cddf9256",
+      "findings": [
+        {
+          "text": "Step 1 (also affects steps 4-5), severity medium: The step mentions reporting only in relation to retaliation. It omits WhatsApp's explicit warning that reporting the compromised account you are trying to recover may get it banned, with loss of the account or data. A user can therefore report their own account before reaching the recovery step. Correction, in both languages: 'Recover your own WhatsApp account before reporting it. Reporting it first may get it banned.'",
+          "resolution": "Step 1 now warns of a possible ban or data loss and puts recovery first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "33e95a38b1984410",
+      "findings": [
+        {
+          "text": "Step 3 — High — WhatsApp advises logging out every linked device. Removing only unfamiliar devices can leave an unauthorized session active on a familiar device. When safe, log out all linked WhatsApp devices.",
+          "resolution": "Step 3 now logs out each linked WhatsApp device after documenting access if safe."
+        },
+        {
+          "text": "Steps 4–6 — High — After transferring the account to a new number, the instruction to register the original number again can direct users to a number they no longer control. Specify the number currently registered to the account.",
+          "resolution": "Step 6 applies only to a locked account and uses the number currently registered to it."
+        },
+        {
+          "text": "Steps 5–7 — High — Checking financial accounts and securing email is deferred until WhatsApp recovery, which may take seven days. If the number was stolen, check financial accounts and secure email from a safer device immediately, without waiting for WhatsApp recovery.",
+          "resolution": "Step 5 now checks payments and secures email without waiting for WhatsApp recovery."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "33e95a38b1984410",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9bb8084666f19a4b",
+      "findings": [
+        {
+          "text": "Steps 5–7 — High — The instruction to change affected passwords appears after the possible seven-day WhatsApp wait. This can leave compromised accounts exposed. Move it to step 5 and specify that passwords must be changed as soon as control of the number returns, regardless of WhatsApp recovery.",
+          "resolution": "Step 5 now changes affected passwords as soon as the number is back, before any WhatsApp PIN wait."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9bb8084666f19a4b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7715287ed009d05e",
+      "findings": [
+        {
+          "text": "Step 5 — High: Checking only bank activity and reporting suspicious payments misses unauthorized changes to credit cards and other financial accounts after a SIM takeover. Check all financial accounts and report unauthorized charges or changes immediately.",
+          "resolution": "The stolen number step now checks all accounts and cards and immediately reports unauthorized changes or transactions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7715287ed009d05e",
+      "findings": [
+        {
+          "text": "Step 3, low: The search terms send Telegram users to this card (\"telegram\", \"телеграм\"), but the session-ending instructions cover only WhatsApp and Signal, and no supplied source covers Telegram. A Telegram user is not told how to end an intruder's session, so that access can continue. Correction: remove the Telegram search terms, or add a Telegram session-removal instruction backed by an official source.",
+          "resolution": "The Telegram FAQ gives the two-step verification and active session paths. The new step covers both a signed-in device and a lost phone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f3f63f1e035d6800",
+      "findings": [
+        {
+          "text": "Step 4 — High. The Telegram instructions omit blocking the lost phone's SIM and only request a replacement when locked out. The old SIM may still receive verification codes. In both access scenarios, ask the carrier to block the old SIM and issue a replacement with the same number.",
+          "resolution": "Step 4 now blocks the lost SIM and requests a replacement with the same number even with another session open."
+        },
+        {
+          "text": "Steps 4–5 — High. The number-change instruction covers WhatsApp only. Telegram users who switch numbers may lose control of their account. While still signed in, change the registered Telegram number through Settings.",
+          "resolution": "Step 5 now gives the Telegram Settings path and specifies a controlled number without another Telegram account."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f3f63f1e035d6800",
+      "findings": [
+        {
+          "text": "Step 4 (Telegram), medium: For a lost phone, EN and RU only say to request a SIM with the same number. The Telegram passage says to contact the provider first so that they block the old SIM and issue a new one, and it also gives this step for users who still have access on another device. Until the old SIM is blocked, whoever has the phone can receive login codes and take over accounts. Correction: tell anyone who lost the phone, whether or not they are locked out, to ask the carrier now to block the old SIM and issue a replacement with the same number, in both languages.",
+          "resolution": "Step 4 requests blocking the old SIM and replacing it for both access states."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "84fc8ac808f31080",
+      "findings": [
+        {
+          "text": "Step 4 — High: Telegram instructions put SIM replacement first even when another signed-in device is available, leaving the lost phone’s session active. If signed in elsewhere, enable Two-Step Verification and terminate the lost phone’s session before contacting the carrier. Block and replace the SIM first only if signed out everywhere.",
+          "resolution": "Steps 4 and 5 separate the two Telegram cases. The signed-in route ends the lost session before SIM replacement. The locked-out route starts with the carrier."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "84fc8ac808f31080",
+      "findings": [
+        {
+          "text": "Step 4 (EN and RU), severity medium: The step covers a lost phone but only says to end \"untrusted\" sessions. A user may regard the lost phone's session as their own trusted device and leave it active, so whoever holds the phone could keep reading chats. Blocking the SIM is not stated to end Telegram sessions. The Telegram passage explicitly says to terminate the session on the old device, both with and without access on another device. Correction: in Devices, end the session on the lost phone and any other untrusted sessions, in both languages.",
+          "resolution": "Both Telegram paths now explicitly end the session on the lost phone and any other untrusted sessions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1b893ee9a8d1b042",
+      "findings": [
+        {
+          "text": "Step 5 — High. Both languages instruct users to enable Telegram Two-Step Verification before terminating the lost phone’s session. This leaves the existing session active during setup. After signing in with the replacement SIM, terminate the lost phone’s and other untrusted sessions first, then enable Two-Step Verification.",
+          "resolution": "After signing in with a replacement SIM, step 5 now ends the session on the lost phone before setting up two-step verification. Step 4 keeps the separate Telegram order for an existing session."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1b893ee9a8d1b042",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "25230d4da7fc20fb",
+      "findings": [
+        {
+          "text": "Step 5 — High. The English condition requires being signed out everywhere, although the lost phone may still have an active session. This can cause users to skip recovery while someone retains access. Apply this step whenever the user cannot access Telegram on another device, as the Russian version does.",
+          "resolution": "Step 5 now uses lack of access on another device as the condition in both languages."
+        },
+        {
+          "text": "Step 7 — High. The instruction to secure email comes after using it for recovery and omits checks for unauthorized sessions, recovery details and forwarding rules. An attacker could retain access to recovery messages. Secure the mailbox before relying on it, revoke unauthorized access and remove unauthorized recovery details and forwarding rules.",
+          "resolution": "Step 8 now secures the mailbox before use and includes sessions, recovery details and forwarding."
+        },
+        {
+          "text": "Step 9 — High. The card omits the warning against reopening recovered accounts on a suspected monitored device. This can expose new credentials and restore the abuser’s access. Keep recovered accounts off suspected monitored devices.",
+          "resolution": "Step 10 now excludes sign-in on a device that may be monitored."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "25230d4da7fc20fb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "04e5d333c935cdcc",
+      "findings": [
+        {
+          "text": "Step 5 | Medium | After regaining Telegram access, users are told to terminate sessions without first recording them. This can erase evidence of unauthorized access. If safe, privately record the sessions before terminating them.",
+          "resolution": "Step 5 now records sessions privately before termination when safe, also after recovery with a new SIM."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "04e5d333c935cdcc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "083e411f866d085a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "083e411f866d085a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

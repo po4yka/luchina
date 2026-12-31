@@ -131,6 +131,10 @@ private struct MainTabs: View {
     @State private var resumed: OpenGuide?
     /// The returned guide that a request for Urgent replaced. It opens again after Urgent closes.
     @State private var replaced: OpenGuide?
+    /// The private function that a guide opened in the Family tab. It waits there until the user opens the plan.
+    @State private var function: GuideFunction?
+    /// Each request starts the Family tab again, because it can already show another screen.
+    @State private var requests = 0
 
     init(save: @escaping (AppLocale) -> Void) {
         self.save = save
@@ -163,7 +167,8 @@ private struct MainTabs: View {
                             }
                     }
                     // A tool can lock the plan without a full reset. Drop private screens in the other tabs.
-                    .id(item == .map ? map.openings : item.isPrivate && session.household != nil ? 1 : 0)
+                    .environment(\.openFunction, openFunction)
+                    .id(item == .map ? map.openings : item.isPrivate && session.household != nil ? 1 + (item == .family ? requests : 0) : 0)
                     // Knowledge has no private data and can show the running rhythm.
                     .overlay { if session.hidden, item != .knowledge { PrivacyCover() } }
                 }
@@ -202,7 +207,9 @@ private struct MainTabs: View {
             }
         }
         // A tool can lock the plan without `lock()`.
-        .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles(); map.forgetPrivateRoute() } }
+        .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles(); map.forgetPrivateRoute(); function = nil } }
+        // The user did not open the plan, so the request ends.
+        .onChange(of: tab) { _, next in if next != .family, session.household == nil { function = nil } }
         .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop(); map.forgetPrivateRoute() } }
         .sheet(item: $resumed) { place in
             NavigationStack {
@@ -213,6 +220,7 @@ private struct MainTabs: View {
                         }
                     }
             }
+            .environment(\.openFunction, openFunction)
         }
         .modifier(SystemRequests(prepare: closeForRequest, urgentClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
         .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
@@ -263,7 +271,7 @@ private struct MainTabs: View {
         case .map: MapScreen(model: map)
         case .family, .stocks:
             if let household = session.household {
-                if item == .family { FamilyView(plan: household) } else { StocksView(plan: household) }
+                if item == .family { FamilyView(plan: household, function: $function) } else { StocksView(plan: household) }
             } else {
                 UnlockView(tab: item)
             }
@@ -283,6 +291,13 @@ private struct MainTabs: View {
         tab = .map
     }
 
+    private func openFunction(_ target: GuideFunction) {
+        resumed = nil
+        requests += 1
+        function = target
+        tab = .family
+    }
+
     private func lock() {
         // Settings and the tour contain no data of the plan. Settings keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
         if !showSettings, !tour { closePaperPanels() }
@@ -291,6 +306,7 @@ private struct MainTabs: View {
         session.lock()
         generation += 1
         now.destination = nil
+        function = nil
         tab = .now
     }
 }

@@ -1,31 +1,158 @@
 {
   "format": 1,
   "id": "forced-unlock",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "discreet": true,
-  "symbol": "shield",
-  "title": {
-    "en": "Someone is forcing me to unlock my phone",
-    "ru": "Меня заставляют разблокировать телефон"
-  },
-  "scope": {
-    "en": "Someone demands access to your device or accounts under threat.",
-    "ru": "У вас под угрозой требуют доступ к устройству или аккаунтам."
-  },
+  "digitalSection": "threats",
+  "symbol": "lock.open",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
-  "values": {},
   "sources": {
-    "applecare": {
-      "title": "Safety considerations",
-      "publisher": "Apple",
-      "url": "https://support.apple.com/guide/personal-safety/safety-considerations-ips84b821dd3/web",
-      "region": "001",
-      "published": "2026-03-01",
-      "checked": "2026-12-27",
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nistalking": {
+      "title": "Stalking",
+      "publisher": "nidirect, Northern Ireland government",
+      "url": "https://www.nidirect.gov.uk/articles/stalking",
+      "region": "GB",
+      "published": "2026-12-17",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nnedvphone": {
+      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
+      "region": "US",
+      "published": "2022-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evidence": {
+      "title": "Collecting evidence safely",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cloud": {
+      "title": "Cloud Storage and Safety",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/survivorscloud",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "record": {
+      "title": "Documentation Tips for Survivors",
+      "publisher": "NNEDV Safety Net Project",
+      "url": "https://www.techsafety.org/documentationtips",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "appleid": {
+      "title": "If you think your Apple Account has been compromised",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102560",
+      "region": "001",
+      "published": "2025-12-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "applecheck": {
+      "title": "Use Safety Check",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/guide/personal-safety/safety-check-iphone-ios-16-ips2aad835e1/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fraud": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-06-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "passcode": {
+      "title": "Expire an old passcode sooner when you change passcodes on your iPhone or iPad",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/127950",
+      "region": "001",
+      "published": "2026-07-31",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mail": {
+      "title": "How To Recover Your Hacked Email or Social Media Account",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+      "region": "US",
+      "published": "2023-08-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "check": {
+      "title": "Safety Check for an iPhone with iOS 16 or later",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-euro/guide/personal-safety/-ips2aad835e1/web",
+      "region": "001",
+      "published": "2026-12-15",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "faceid": {
+      "title": "About Face ID advanced technology",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102381",
+      "region": "001",
+      "published": "2026-09-18",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "touchid": {
+      "title": "Manage Touch ID fingerprints",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/guide/personal-safety/ipseededc3a8/web",
+      "region": "001",
+      "published": "2025-10-01",
+      "checked": "2026-12-30",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "met": {
+      "title": "Tips for dealing with a violent situation",
+      "publisher": "Metropolitan Police",
+      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
     },
     "bank": {
       "title": "Protect your phone",
@@ -44,45 +171,42 @@
       "published": "2026-06-30",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
-    },
-    "met": {
-      "title": "Tips for dealing with a violent situation",
-      "publisher": "Metropolitan Police",
-      "url": "https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/respond-violent-situation/",
-      "region": "GB",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
-    },
-    "nnedvplan": {
-      "title": "Technology Safety Plan",
-      "publisher": "US National Network to End Domestic Violence",
-      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
-      "region": "US",
-      "published": "2018-07-05",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "toronto": {
-      "title": "Street Robbery Safety",
-      "publisher": "Toronto Police Service",
-      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
-      "region": "CA",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
     }
+  },
+  "values": {
+    "hours": {
+      "amount": 72,
+      "unit": "hour",
+      "source": "passcode",
+      "quote": "72 hours"
+    }
+  },
+  "title": {
+    "en": "Someone is forcing me to unlock my phone",
+    "ru": "Меня заставляют разблокировать телефон"
+  },
+  "scope": {
+    "en": "A person is using force or threats to demand access to your device.",
+    "ru": "Человек силой или угрозами требует доступ к устройству."
+  },
+  "terms": {
+    "en": "forced unlock phone coercion threats give passcode face id PIN transfer",
+    "ru": "заставляют разблокировать телефон требуют пароль угрожают принуждают открыть айфон пинкод разблокировка перевод"
   },
   "steps": [
     {
       "text": {
-        "en": "Protect yourself first. If someone threatens violence to make you hand over or unlock your phone or give the passcode, do not risk injury by resisting. Leave if safe. Call emergency services as soon as safe, even if you cannot leave. Seek care for injuries. Secure accounts once safe.",
-        "ru": "Ваша безопасность важнее телефона. Если под угрозой насилия требуют отдать или разблокировать телефон или назвать код, избегайте сопротивления, которое может привести к травме. Уйдите, если это безопасно. Как только безопасно, вызовите экстренную помощь, даже если уйти нельзя. При травмах обратитесь за медицинской помощью. Защитите аккаунты, когда будете в безопасности."
+        "en": "Your safety comes first. If threatened, do not risk injury resisting a demand to hand over or unlock the phone or give the passcode. Do not argue or try to change settings in front of a threatening person. Leave if safe. Call emergency services as soon as it is safe, even if you cannot leave. Seek care for injuries.",
+        "ru": "Ваша безопасность важнее телефона. Если под угрозой насилия требуют отдать или разблокировать телефон или назвать код, не рискуйте здоровьем, пытаясь сопротивляться. Не спорьте и не пытайтесь менять настройки на глазах у угрожающего человека. Уйдите, если это безопасно. Как только безопасно, вызовите экстренную помощь, даже если уйти нельзя. При травмах обратитесь за медицинской помощью."
       },
       "support": [
         {
           "source": "toronto",
-          "passage": "If you are a victim"
+          "passage": "If You Are a Victim"
+        },
+        {
+          "source": "nistalking",
+          "passage": "Staying safe and reporting stalking"
         },
         {
           "source": "met",
@@ -100,8 +224,56 @@
     },
     {
       "text": {
-        "en": "When safe, alert your bank from a trusted device. Do not give codes or passwords to callers. Locking a stolen phone and suspending its SIM can alert the person. If this puts you at risk, plan for safety first. When safe, lock it remotely and have your carrier suspend the SIM. Report the crime to police.",
-        "ru": "Когда безопасно, свяжитесь с банком с надёжного устройства. Не сообщайте пароли и коды звонящим. Блокировка украденного телефона и сим-карты может насторожить человека. При таком риске сначала составьте план безопасности. Когда безопасно, заблокируйте телефон удалённо и попросите оператора заблокировать сим-карту. Сообщите в полицию."
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history. A spyware search, a block or a change of access may alert the person and increase danger. If there is any risk, use a safer device to plan with a violence support service or police before making changes.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории. Поиск шпионской программы, блокировку или смену доступа могут заметить. Опасность может возрасти. Если есть такой риск, до изменений обсудите план безопасности со службой помощи пострадавшим от насилия или полицией с безопасного устройства."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ],
+      "links": [
+        "phone-surveillance",
+        "danger-at-home"
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, if money is at risk, contact all affected banks and payment providers immediately through official channels. Ask them to block affected accounts. Check linked accounts. Immediately report any forced or unauthorized payment and request a reversal or refund. Never give codes or passwords to callers.",
+        "ru": "Как только будете в безопасности, при угрозе деньгам немедленно свяжитесь по официальным каналам со всеми затронутыми банками и платёжными службами. Попросите заблокировать затронутые счета. Проверьте связанные счета. Сразу сообщите о платежах без вашего согласия или под принуждением и попросите отменить его или вернуть деньги. Не сообщайте коды и пароли звонящим."
+      },
+      "support": [
+        {
+          "source": "check",
+          "passage": "Manage sharing and access"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        },
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "fraud",
+          "passage": "If you paid a scammer"
+        }
+      ],
+      "links": [
+        "stolen-phone",
+        "bank-fraud"
+      ]
+    },
+    {
+      "text": {
+        "en": "Phone stolen? Remote locking or a SIM suspension may alert the person. When safe, immediately mark the iPhone as lost at icloud.com/find from a safer device. Leave contact details blank. If Find My was off, change your Apple Account password immediately. On Android use Remote Lock if already enabled. A known passcode may still give access. Secure exposed accounts immediately when safe. Ask your carrier to suspend the SIM. Report the theft to police. Never try to recover it yourself. Apple will not contact you to say it found your phone. Never share codes or passwords in response to messages.",
+        "ru": "Телефон украли? Блокировку телефона или сим-карты могут заметить. Как только безопасно, с надёжного устройства сразу включите режим пропажи iPhone на icloud.com/find. Не указывайте контактные данные. Если «Локатор» был выключен, немедленно смените пароль Аккаунта Apple. На Android используйте удалённую блокировку, если она была включена. Известный человеку код всё ещё может дать доступ. Сразу защитите раскрытые аккаунты, если безопасно. Попросите оператора отключить сим-карту. Сообщите о краже в полицию. Не пытайтесь вернуть телефон сами. Apple не связывается с вами, чтобы сообщить о находке. Никому не отправляйте коды и пароли в ответ на сообщения."
       },
       "support": [
         {
@@ -114,36 +286,159 @@
         },
         {
           "source": "nnedvplan",
-          "passage": "Technology safety planning"
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
         }
       ],
       "links": [
-        "stolen-phone"
+        "lost-phone"
       ]
     },
     {
       "text": {
-        "en": "Changes can alert someone monitoring you remotely. When safe, use a safer device to change exposed passwords and check access. Do not use those accounts on a device you suspect is monitored, even if already signed in.",
-        "ru": "Изменения могут насторожить того, кто следит за вами удалённо. Когда безопасно, с надёжного устройства смените раскрытые пароли и проверьте доступ. Если подозреваете, что за устройством следят, не пользуйтесь на нём этими аккаунтами, даже если вход уже выполнен."
+        "en": "Only if safe, record dates, times and events somewhere private. Shared photos or cloud accounts can expose notes. Some apps announce screenshots, screen recordings, downloads or saved files. If unsure, write down details on paper you can keep safe. If safe, keep original messages and emails with threats out of the person’s reach.",
+        "ru": "Только если безопасно, запишите даты, время и события в недоступном для обидчика месте. Общие фото или облако могут выдать записи. Некоторые приложения сообщают о снимке или записи экрана, скачивании или сохранении файлов. Если сомневаетесь, записывайте на бумаге и храните её в безопасном месте. Если безопасно, сохраните исходные сообщения и письма с угрозами в недоступном для этого человека месте."
       },
       "support": [
         {
-          "source": "nnedvplan",
-          "passage": "Technology safety planning"
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
         },
         {
-          "source": "applecare",
-          "passage": "Consider your safety before making changes"
+          "source": "cloud",
+          "passage": "Access to cloud accounts and safer storage"
+        },
+        {
+          "source": "record",
+          "passage": "Incident logs and original evidence"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Once safe, consider what was visible or changed. From a safe device check account recovery details, connected devices and location sharing. After safety planning and documenting access, stop unwanted location sharing only if safe.",
+        "ru": "В безопасности вспомните, что могли увидеть или изменить. С безопасного устройства проверьте способы восстановления аккаунта, подключённые устройства и передачу геопозиции. Сначала составьте план безопасности и запишите, у кого есть доступ. Затем отключите ненужную передачу геопозиции, только если безопасно."
+      },
+      "support": [
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, change the phone passcode to a new one that only you know. On iPhone, for up to {hours} hours the old code may let someone get in and set a new one. In Settings → Face ID or Touch ID & Passcode choose Expire Previous Passcode Now if available. If someone else may have added biometrics, reset Face ID or delete untrusted Touch ID fingerprints when safe.",
+        "ru": "Когда это безопасно, смените код блокировки телефона на новый, известный только вам. На iPhone ещё до {hours} часов по старому коду можно получить доступ и задать новый код. В «Настройках» выберите «Face ID и код‑пароль» или «Touch ID и код‑пароль». Если доступно, сразу отмените действие старого кода. Если могли добавить чужую биометрию, когда безопасно, сбросьте Face ID или удалите чужие отпечатки Touch ID."
+      },
+      "support": [
+        {
+          "source": "passcode",
+          "passage": "Expire Previous Passcode Now"
+        },
+        {
+          "source": "applecheck",
+          "passage": "Manage Sharing & Access and Emergency Reset"
+        },
+        {
+          "source": "faceid",
+          "passage": "Reset Face ID"
+        },
+        {
+          "source": "touchid",
+          "passage": "Delete a fingerprint"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When safe, secure email first on a safer device. If locked out, use official account recovery. If safe, privately record unfamiliar devices, sessions and forwarding rules first. Keep a private recovery method. Change the email password, end all sessions and turn on two-factor authentication you control. Check recovery details and remove unauthorized forwarding before recovering other accounts. For an Apple Account open iforgot.apple.com directly.",
+        "ru": "Когда безопасно, с надёжного устройства сначала защитите почту. Если доступ закрыт, используйте официальный способ восстановления. Если безопасно, сначала запишите все незнакомые устройства, сеансы и правила пересылки в недоступном другим месте. Сохраните личный способ восстановления. Смените пароль почты, завершите все сеансы и включите двухфакторную защиту под своим контролем. Проверьте способы восстановления и уберите постороннюю пересылку до восстановления других аккаунтов. Для Аккаунта Apple откройте напрямую iforgot.apple.com."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "cloud",
+          "passage": "Record devices before revoking access"
         }
       ],
       "links": [
-        "phone-surveillance",
-        "danger-at-home"
+        "email-access"
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, first privately record unfamiliar devices, sessions and forwarding rules. When safe, use a safer device. Keep a recovery method only you control. From the safer device, change passwords for sensitive accounts that were accessible on the unlocked or stolen phone, especially email, banking and social media. Change all compromised and reused passwords too. Use strong, unique passwords. Sign out all sessions. Set up two-factor authentication you control. Do not use these accounts on a monitored device, even if already signed in.",
+        "ru": "Если безопасно, сначала запишите незнакомые устройства, сеансы и правила пересылки в недоступном другим месте. Когда безопасно, работайте с надёжного устройства. Сохраните личный способ восстановления. С надёжного устройства смените пароли важных аккаунтов, доступных на разблокированном или украденном телефоне, особенно почты, банка и соцсетей. Смените также все раскрытые и повторно использованные пароли. Задайте разные стойкие пароли. Завершите все сеансы. Настройте двухфакторную защиту под своим контролем. Не пользуйтесь этими аккаунтами на устройстве под наблюдением, даже если вы уже вошли."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "cloud",
+          "passage": "Record devices before revoking access"
+        },
+        {
+          "source": "bank",
+          "passage": "If your phone is stolen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If safe, first privately record unfamiliar devices, sessions and forwarding rules. Check recovery email, trusted numbers and devices. Keep a private way back in. Confirm control of the addresses and numbers with the email service and mobile carrier. For an AppleCare+ theft claim, keep the stolen iPhone in your Apple Account until approval. When safe, remove other unrecognized or untrusted devices from the account list, correct recovery contacts and remove unauthorized mail and SMS forwarding. Never remove a stolen iPhone from Find My, even after erasing it. That would turn off Activation Lock.",
+        "ru": "Если безопасно, сначала запишите незнакомые устройства, сеансы и правила пересылки в недоступном другим месте. Проверьте почту восстановления, доверенные номера и устройства. Сохраните свой способ входа. Уточните у почтового сервиса и мобильного оператора, что адреса и номера под вашим контролем. При обращении по поводу кражи в AppleCare+ оставьте украденный iPhone в Аккаунте Apple до одобрения заявки. Когда безопасно, удалите из аккаунта другие незнакомые устройства и те, которые контролируют люди, которым вы не доверяете, исправьте контакты восстановления и отмените постороннюю пересылку почты и СМС. Даже после стирания не удаляйте украденный iPhone из «Локатора». Это отключит блокировку активации."
+      },
+      "support": [
+        {
+          "source": "mail",
+          "passage": "Account recovery, sign out, forwarding and contacts"
+        },
+        {
+          "source": "appleid",
+          "passage": "Gain control of your account and check devices"
+        },
+        {
+          "source": "lost",
+          "passage": "Lost Mode, mobile carrier, theft and phishing"
+        },
+        {
+          "source": "cloud",
+          "passage": "Record devices before revoking access"
+        }
       ]
     }
-  ],
-  "terms": {
-    "en": "passcode PIN unlock transfer coercion",
-    "ru": "пинкод пароль разблокировка перевод принуждают"
-  }
+  ]
 }

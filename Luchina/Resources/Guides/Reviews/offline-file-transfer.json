@@ -1,5 +1,5 @@
 {
-  "content": "21f96c874700751d",
+  "content": "75b42ffe59a9a04a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -82,6 +82,43 @@
       "version": 1,
       "date": "2026-12-31",
       "content": "21f96c874700751d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "66f4e484e90e51fe",
+      "findings": [
+        {
+          "text": "Step 1: A medical device or alarm can depend on Personal Hotspot.",
+          "resolution": "Added the condition in all languages."
+        },
+        {
+          "text": "Step 2: The person stays known for a period after the AirDrop code.",
+          "resolution": "Not added. The step already tells the reader not to accept a file from an unknown person."
+        },
+        {
+          "text": "Step 7: The Bluetooth condition omits alarms.",
+          "resolution": "Added alarms in all languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "75b42ffe59a9a04a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "75b42ffe59a9a04a",
       "findings": []
     }
   ],

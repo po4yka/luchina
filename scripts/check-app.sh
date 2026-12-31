@@ -7,8 +7,8 @@ run() {
     xcodebuild -project Luchina.xcodeproj -scheme Luchina -destination "$1" \
         -derivedDataPath .build/DerivedData "${@:2}"
 }
-case "$phase" in all | build | test) ;; *) echo "Use build, test or no argument" >&2; exit 64 ;; esac
-if [[ "$phase" != test ]]; then
+case "$phase" in all | build | test | list) ;; *) echo "Use build, test, list or no argument" >&2; exit 64 ;; esac
+if [[ "$phase" == build || "$phase" == all ]]; then
     # CI restores the core from a cache if its sources did not change.
     [[ -n "${CORE_IS_CACHED:-}" ]] || ./scripts/build-core.sh
     xcodegen generate
@@ -17,26 +17,49 @@ if [[ "$phase" != test ]]; then
 fi
 if [[ "$phase" != build ]]; then
     # A pull request runs the "fast" part: all unit tests and a few interface tests of the most important flows.
-    # A push to main runs the other five parts at the same time. A new test class is in the "flows" part without a change here.
+    # The full run separates long language loops from their suites. The rest of each suite
+    # stays in one part. New interface test classes run in "flows" by default.
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
         InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
         ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport)
-    access=(AccessTests)
-    maps=(MapFlowTests ConnectivityFlowTests PackageFlowTests DiscreetFlowTests)
-    plan=(InventoryFlowTests FamilyFlowTests ExchangeFlowTests RecoveryFlowTests)
+    urgent=(AccessTests/testWeatherFromLockedScreen AccessTests/testDisasterShortcutsWhileLocked
+        AccessTests/testUrgentBeforeSetup AccessTests/testUrgentGuides AccessTests/testInstructionsFitInLandscape)
+    topics=(SearchFlowTests/testTopicLabelsInAllInterfaceLanguages SearchFlowTests/testOutdoorTopicsFromUrgentAccess
+        SearchFlowTests/testWaterTopicInAllInterfaceLanguages)
+    safety=(SearchFlowTests/testDigitalBrowserWithLargeText SearchFlowTests/testFirstAidInAllLanguages
+        SearchFlowTests/testPersonalSafetyRoutes)
+    maps=(MapFlowTests ConnectivityFlowTests DiscreetFlowTests)
+    plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
+    home=(FamilyFlowTests HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
+    tools=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests SupplyFlowTests
+        NoticeFlowTests QuakeFlowTests DepartureFlowTests)
     scenes=(VisualizationFlowTests ExperienceFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
         fast) tests=(-only-testing:LuchinaTests "${smoke[@]/#/-only-testing:LuchinaUITests/}") ;;
-        access) tests=("${access[@]/#/-only-testing:LuchinaUITests/}") ;;
+        unit) tests=(-only-testing:LuchinaTests) ;;
+        urgent) tests=("${urgent[@]/#/-only-testing:LuchinaUITests/}") ;;
+        access) tests=(-only-testing:LuchinaUITests/AccessTests "${urgent[@]/#/-skip-testing:LuchinaUITests/}") ;;
+        topics) tests=("${topics[@]/#/-only-testing:LuchinaUITests/}") ;;
+        safety) tests=("${safety[@]/#/-only-testing:LuchinaUITests/}") ;;
+        search) tests=(-only-testing:LuchinaUITests/SearchFlowTests
+            "${topics[@]/#/-skip-testing:LuchinaUITests/}" "${safety[@]/#/-skip-testing:LuchinaUITests/}") ;;
         maps) tests=("${maps[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
+        home) tests=("${home[@]/#/-only-testing:LuchinaUITests/}") ;;
+        tools) tests=("${tools[@]/#/-only-testing:LuchinaUITests/}") ;;
         scenes) tests=("${scenes[@]/#/-only-testing:LuchinaUITests/}") ;;
-        flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests
-            "${access[@]/#/-skip-testing:LuchinaUITests/}" "${maps[@]/#/-skip-testing:LuchinaUITests/}"
+        flows) tests=(-only-testing:LuchinaUITests
+            -skip-testing:LuchinaUITests/AccessTests -skip-testing:LuchinaUITests/SearchFlowTests
+            "${maps[@]/#/-skip-testing:LuchinaUITests/}"
+            "${home[@]/#/-skip-testing:LuchinaUITests/}" "${tools[@]/#/-skip-testing:LuchinaUITests/}"
             "${plan[@]/#/-skip-testing:LuchinaUITests/}" "${scenes[@]/#/-skip-testing:LuchinaUITests/}") ;;
-        *) echo "TEST_PART must be fast, access, maps, plan, scenes or flows" >&2; exit 64 ;;
+        *) echo "Unknown TEST_PART: $TEST_PART" >&2; exit 64 ;;
     esac
+    if [[ "$phase" == list ]]; then
+        printf '%s\n' "${tests[@]}"
+        exit 0
+    fi
     run "${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}" -parallel-testing-enabled NO \
         "${tests[@]}" test-without-building
 fi

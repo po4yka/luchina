@@ -1,10 +1,11 @@
 {
   "format": 1,
   "id": "intimate-image-threats",
-  "version": 3,
+  "version": 4,
   "urgency": "soon",
   "medical": true,
   "discreet": true,
+  "digitalSection": "threats",
   "symbol": "photo.badge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
   "updated": "2026-12-30",
@@ -14,7 +15,7 @@
       "publisher": "National Crime Agency",
       "url": "https://www.nationalcrimeagency.gov.uk/what-we-do/crime-threats/kidnap-and-extortion/sextortion",
       "region": "GB",
-      "published": "2026-12-29",
+      "published": "2026-12-27",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -23,38 +24,92 @@
       "publisher": "Police Scotland",
       "url": "https://www.scotland.police.uk/advice/internet-safety/sextortion",
       "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvphone": {
+      "title": "Stalkerware: Phone Surveillance and Safety for Survivors",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/spyware-and-stalkerware-phone-surveillance",
+      "region": "US",
+      "published": "2022-05-04",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nnedvplan": {
+      "title": "Technology Safety Plan",
+      "publisher": "US National Network to End Domestic Violence",
+      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
+      "region": "US",
+      "published": "2018-07-05",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fraud": {
+      "title": "What To Do if You Were Scammed",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+      "region": "US",
+      "published": "2026-06-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "child": {
+      "title": "How to collect evidence",
+      "publisher": "eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/report/how-to-collect-evidence",
+      "region": "AU",
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "evidence": {
-      "title": "How to collect evidence",
-      "publisher": "eSafety Commissioner",
-      "url": "https://www.esafety.gov.au/report/how-to-collect-evidence",
-      "region": "AU",
-      "published": "2026-05-14",
-      "checked": "2026-12-30",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "plan": {
-      "title": "Technology Safety Plan: A Guide for Survivors and Advocates",
-      "publisher": "US National Network to End Domestic Violence",
-      "url": "https://www.techsafety.org/resources-survivors/technology-safety-plan",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "collect": {
       "title": "Collecting evidence safely",
       "publisher": "eSafety Commissioner",
       "url": "https://www.esafety.gov.au/key-topics/domestic-family-violence/collecting-evidence-safely",
       "region": "AU",
-      "published": "2025-03-26",
-      "checked": "2026-12-30",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "takefaq": {
+      "title": "Take It Down FAQ",
+      "publisher": "National Center for Missing & Exploited Children",
+      "url": "https://takeitdown.ncmec.org/faq/",
+      "region": "001",
+      "published": "2024-05-28",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "take": {
+      "title": "Take It Down",
+      "publisher": "National Center for Missing & Exploited Children",
+      "url": "https://takeitdown.ncmec.org/",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
     "stop": {
+      "title": "StopNCII.org FAQ",
+      "publisher": "StopNCII.org",
+      "url": "https://stopncii.org/faq/",
+      "region": "001",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stopncii": {
+      "title": "How StopNCII.org Works",
+      "publisher": "StopNCII.org",
+      "url": "https://stopncii.org/how-it-works/",
+      "region": "001",
+      "published": "2026-12-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eligibility": {
       "title": "Stop Non-Consensual Intimate Image Abuse",
       "publisher": "StopNCII.org",
       "url": "https://stopncii.org/",
@@ -62,253 +117,194 @@
       "published": "2026-12-29",
       "checked": "2026-12-30",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "faq": {
-      "title": "Frequently Asked Questions",
-      "publisher": "StopNCII.org",
-      "url": "https://stopncii.org/faq/",
-      "region": "001",
-      "published": "2026-12-29",
-      "checked": "2026-12-30",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "tid": {
-      "title": "Take It Down",
-      "publisher": "National Center for Missing & Exploited Children",
-      "url": "https://takeitdown.ncmec.org/",
-      "region": "001",
-      "published": "2024-10-31",
-      "checked": "2026-12-30",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "take": {
-      "title": "Take It Down – Frequently Asked Questions",
-      "publisher": "National Center for Missing & Exploited Children",
-      "url": "https://takeitdown.ncmec.org/faq/",
-      "region": "US",
-      "published": "2026-12-29",
-      "checked": "2026-12-29",
-      "license": "Facts only, in our own words."
     }
   },
   "values": {
     "minor": {
       "amount": 18,
       "unit": "year",
-      "source": "tid",
-      "quote": "when you were under 18 years old"
+      "source": "takefaq",
+      "quote": "under age 18"
     }
   },
   "title": {
-    "en": "Online blackmail",
-    "ru": "Шантаж в интернете"
+    "en": "Blackmail with intimate photos or videos",
+    "ru": "Шантаж интимными фото или видео"
   },
   "scope": {
-    "en": "If someone threatens to share your intimate photos or videos, real or fake, or has already shared them.",
-    "ru": "Если кто-то угрожает показать другим ваши интимные фото или видео, настоящие или поддельные, или уже показал их."
+    "en": "Someone threatens to share real or fake intimate images of you or has shared them.",
+    "ru": "Вам угрожают распространить настоящие или поддельные интимные снимки или видео с вами либо уже сделали это."
   },
   "terms": {
-    "en": "sextortion blackmail nudes intimate photos video leaked revenge porn deepfake threat money",
-    "ru": "шантаж шантажируют интимные фото видео угрожают выложить слили голые фото вымогают деньги дипфейк порноместь"
+    "en": "sextortion blackmail leaked nudes deepfake threats money revenge porn images photos intimate video threat",
+    "ru": "шантажируют фотографиями интимное видео шантаж нюдсы требуют деньги за фото дипфейк порноместь слили снимки интимные угрожают выложить голые вымогают"
   },
   "steps": [
     {
       "text": {
-        "en": "In immediate danger, call local emergency services. If your phone may be monitored, use a safer device for help and reports when possible. You are not to blame. Do not pay or send more photos or videos. Stop replying if it is safe.",
-        "ru": "Если опасность грозит сейчас, звоните в местную экстренную службу. Если за телефоном могут следить, по возможности обращайтесь за помощью и подавайте жалобы с безопасного устройства. Вы не виноваты. Не платите и не отправляйте новые фото или видео. Если безопасно, перестаньте отвечать."
+        "en": "You are not to blame. Do not pay, send more photos or videos, or meet other demands. In immediate danger or at risk of self-harm, call emergency services now from any phone. Tell someone you trust. If you are a child, tell a safe adult. If you feel desperate, seek mental health support now.",
+        "ru": "Вы не виноваты. Не платите, не отправляйте больше фото или видео и не выполняйте другие требования. При непосредственной опасности или риске навредить себе сейчас же вызовите экстренную помощь с любого телефона. Расскажите тому, кому доверяете. Если вы ребёнок, расскажите взрослому, которому доверяете. Если вы в отчаянии, сейчас же обратитесь за психологической помощью."
       },
       "support": [
         {
           "source": "nca",
-          "passage": "What to do if you or your child is a victim of financial extortion"
+          "passage": "Advice for victims, parents and carers"
         },
         {
-          "source": "plan",
-          "passage": "Prioritize Safety"
+          "source": "scot",
+          "passage": "What to do if someone tries to extort you"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If this phone may be watched, use a device the person has never accessed, away from possible microphones. Avoid shared accounts. Quick close cannot hide activity from monitoring software. Calls and sites can leave a history.",
+        "ru": "Если за телефоном могут следить, используйте устройство, к которому у человека никогда не было доступа, вдали от возможных микрофонов. Избегайте общих аккаунтов. Быстрое закрытие не скроет действия от программы слежки. Звонки и сайты могут остаться в истории."
+      },
+      "support": [
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not negotiate. Plan with a violence support service if retaliation is possible. Otherwise stop replying. Paid? Report the fraud to your bank or payment provider now through an official channel. Ask for a reversal or refund. For a gift card call the issuer now. Keep the card and receipt. Do not pay again.",
+        "ru": "Не торгуйтесь. При риске мести обсудите план со службой помощи при насилии. Иначе перестаньте отвечать. Заплатили? Сразу сообщите о мошенничестве банку или платёжной службе по официальному каналу. Запросите отмену или возврат. При оплате подарочной картой сразу позвоните эмитенту. Сохраните карту и чек. Больше не платите."
+      },
+      "support": [
+        {
+          "source": "scot",
+          "passage": "What to do if someone tries to extort you"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        },
+        {
+          "source": "fraud",
+          "passage": "Payments, personal information and remote access"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not download, copy, photograph or forward intimate images or videos of anyone under {minor} years old at capture. Ask police before deleting chats or records. Screenshots, screen recordings, downloads or saving files may alert the sender. Only if safe, privately save threats, profiles, dates, links and payment records without intimate or illegal content before reporting or blocking.",
+        "ru": "Не скачивайте, не копируйте, не фотографируйте и не пересылайте интимные фото и видео тех, кому на момент съёмки не было {minor} лет. До удаления переписки или записей посоветуйтесь с полицией. Приложение может уведомить отправителя о снимке или записи экрана, скачивании или сохранении файла. Только если безопасно, до жалобы или блокировки сохраните угрозы, профили, даты, ссылки и подтверждения платежей без интимных или незаконных материалов в недоступном другим месте."
+      },
+      "support": [
+        {
+          "source": "child",
+          "passage": "Screenshots and photos of people under 18"
+        },
+        {
+          "source": "evidence",
+          "passage": "Safe devices, screenshots and storage"
+        },
+        {
+          "source": "scot",
+          "passage": "What to do if someone tries to extort you"
+        },
+        {
+          "source": "nca",
+          "passage": "Preserve existing evidence of threats and payments"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A report may remove the post. When safe, report the account and posts to the platform, ask for removal and block each account the sender uses. Tell police the username, what happened, where and when. You can ask for help without evidence.",
+        "ru": "После жалобы публикация может исчезнуть. Когда безопасно, пожалуйтесь на аккаунт и публикации, запросите удаление и заблокируйте все аккаунты отправителя. Сообщите полиции имя пользователя, что, где и когда произошло. За помощью можно обратиться и без доказательств."
+      },
+      "support": [
+        {
+          "source": "scot",
+          "passage": "What to do if someone tries to extort you"
+        },
+        {
+          "source": "nca",
+          "passage": "Advice for victims, parents and carers"
+        },
+        {
+          "source": "nnedvplan",
+          "passage": "Consider using a safer device, plan changes, look for patterns and document incidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Under {minor} years old at capture, even if older now? Use takeitdown.ncmec.org only on the original capture device and only if safe. Only a fingerprint leaves it. Never download, request, send or repost a copy. Report blackmail at cybertipline.org from a safer device even without the file or after using the tool.",
+        "ru": "Во время съёмки вам не было {minor} лет, даже если сейчас вы старше? Используйте takeitdown.ncmec.org только на устройстве съёмки, если это безопасно. Передаётся лишь цифровой отпечаток. Не скачивайте, не просите, не отправляйте и не публикуйте копию. Сообщите о шантаже на cybertipline.org с безопасного устройства даже без файла или после использования сервиса."
+      },
+      "support": [
+        {
+          "source": "take",
+          "passage": "Who can use the service and how it works"
+        },
+        {
+          "source": "takefaq",
+          "passage": "Age when the image was taken, missing files and encrypted services"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
         }
       ],
-      "shortcuts": [
-        {
-          "step": 4,
-          "label": {
-            "en": "Preserve evidence safely before reporting",
-            "ru": "Безопасно сохранить сведения до жалобы"
-          }
-        },
-        {
-          "step": 9,
-          "label": {
-            "en": "My phone may be monitored",
-            "ru": "За телефоном могут следить"
-          }
-        }
-      ]
+      "speech": {
+        "en": "Under {minor} years old at capture, even if older now? Use take it down dot N C M E C dot org only on the original capture device and only if safe. Only a fingerprint leaves it. Never download, request, send or repost a copy. Report blackmail at cyber tip line dot org from a safer device even without the file or after using the tool.",
+        "ru": "Во время съёмки вам не было {minor} лет, даже если сейчас вы старше? Используйте тэйк ит даун точка эн си эм и си точка орг только на устройстве съёмки, если это безопасно. Передаётся лишь цифровой отпечаток. Не скачивайте, не просите, не отправляйте и не публикуйте копию. Сообщите о шантаже на сайбер тип лайн точка орг с безопасного устройства даже без файла или после использования сервиса."
+      }
     },
     {
       "text": {
-        "en": "Tell someone you trust. If you are a child, tell a trusted adult. If you feel desperate or think of harming yourself, seek mental health support now. If you might act on those thoughts now, call the emergency number.",
-        "ru": "Расскажите тому, кому доверяете. Если вы ребёнок, скажите взрослому, которому доверяете. Если вы в отчаянии или думаете о том, чтобы навредить себе, сразу обратитесь за психологической помощью. Если можете навредить себе прямо сейчас, звоните в экстренную службу."
-      },
-      "support": [
-        {
-          "source": "scot",
-          "passage": "How to report sextortion"
-        },
-        {
-          "source": "scot",
-          "passage": "What to do if someone tries to extort you"
-        },
-        {
-          "source": "nca",
-          "passage": "What to do if you or your child is a victim of financial extortion"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you paid, contact your bank. Do not pay again. The person may still share the images or ask for more money.",
-        "ru": "Если вы уже заплатили, обратитесь в банк. Больше не платите. Человек всё равно может распространить изображения или потребовать ещё денег."
-      },
-      "support": [
-        {
-          "source": "scot",
-          "passage": "What to do if someone tries to extort you"
-        },
-        {
-          "source": "nca",
-          "passage": "What to do if you or your child is a victim of financial extortion"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If anyone shown was under {minor} years old at the time, even if now an adult, do not save, copy or forward intimate images. Do not photograph or screenshot these images or other illegal or restricted content. If safe, keep existing text messages and payment records without such images or content. On a safe device, note the threats, user names, dates and links before reporting or blocking. Reports may remove content. Keep evidence where the person cannot access it.",
-        "ru": "Если при съёмке кому-то не было {minor} лет, не сохраняйте, не копируйте и не пересылайте интимные фото и видео, даже если сейчас это взрослый человек. Не делайте скриншоты и не фотографируйте экран с такими изображениями, запрещёнными материалами или материалами с ограниченным доступом. Если безопасно, не удаляйте текстовые сообщения и платёжные документы без таких материалов. До жалобы или блокировки запишите угрозы, имена пользователей, даты и ссылки на безопасном устройстве. После жалобы материалы могут исчезнуть. Храните доказательства там, где у этого человека нет доступа."
-      },
-      "support": [
-        {
-          "source": "nca",
-          "passage": "What to do if you or your child is a victim of financial extortion"
-        },
-        {
-          "source": "scot",
-          "passage": "What to do if someone tries to extort you"
-        },
-        {
-          "source": "evidence",
-          "passage": "Screenshots and photos"
-        },
-        {
-          "source": "evidence",
-          "passage": "Illegal and restricted content"
-        },
-        {
-          "source": "collect",
-          "passage": "Store evidence on a safe device or secure online accounts"
-        },
-        {
-          "source": "plan",
-          "passage": "Prioritize Safety and Report the incidents"
-        },
-        {
-          "source": "faq",
-          "passage": "Who are victims of intimate image abuse?"
-        },
-        {
-          "source": "tid",
-          "passage": "Who is Take It Down for?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If cutting off contact could increase threats or control, plan with an abuse support service first. If images are already online and it is safe, you can first report them to the platform and ask for removal.",
-        "ru": "Если после прекращения связи угрозы или контроль могут усилиться, сначала составьте план со службой помощи пострадавшим от насилия. Если изображения уже в сети и это безопасно, можно сначала пожаловаться на них и попросить площадку их удалить."
-      },
-      "support": [
-        {
-          "source": "plan",
-          "passage": "Strategically plan around your tech"
-        },
-        {
-          "source": "faq",
-          "passage": "What if someone has already shared my intimate images online?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "When safe, report the threats to the police and to the app or site. Give the user name, what happened, where and when. If blocking could increase danger, plan for safety first. When safe, stop contact and block the person on each account they used.",
-        "ru": "Когда безопасно, сообщите об угрозах в полицию и в службу поддержки приложения или сайта. Укажите имя пользователя, что, где и когда произошло. Если блокировка может усилить опасность, сначала составьте план безопасности. Когда безопасно, прекратите общение и заблокируйте человека во всех аккаунтах, с которых он вам писал."
-      },
-      "support": [
-        {
-          "source": "scot",
-          "passage": "What to do if someone tries to extort you"
-        },
-        {
-          "source": "faq",
-          "passage": "What if someone has already shared my intimate images online?"
-        },
-        {
-          "source": "nca",
-          "passage": "What to do if you or your child is a victim of financial extortion"
-        },
-        {
-          "source": "plan",
-          "passage": "Report the incidents and Strategically plan around your tech"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you are over {minor} years old and everyone shown was at least {minor} years old at the time of recording, you can use StopNCII.org if you still have the file and it shows you nude, partly nude or in a sexual act. The service collects minimal data. It shares a digital fingerprint with partners. The image stays on your device. Keep the case number and PIN safe.",
-        "ru": "Если вам больше {minor} лет и всем, кто в кадре, на момент съёмки было не меньше {minor} лет, можно обратиться на StopNCII.org. Нужен файл, где вы полностью или частично обнажены либо участвуете в сексуальном действии. Сервис собирает минимум данных и передаёт партнёрам цифровой отпечаток. Само изображение остаётся на устройстве. Храните номер обращения и ПИН-код в безопасном месте."
+        "en": "StopNCII.org can help before or after publication, including with intimate fakes. You must be over {minor} years old now, have the file and appear nude, partly nude or in a sexual act. Everyone shown must have been at least {minor} years old then. Only a fingerprint goes to partners. The image stays on your device. Write down and protect the case number and PIN. Neither can be recovered.",
+        "ru": "StopNCII.org может помочь до и после публикации, в том числе с интимной подделкой. Вам сейчас должно быть больше {minor} лет. Нужен файл, где вы полностью или частично обнажены либо участвуете в сексуальной сцене. Всем на момент съёмки должно быть не менее {minor} лет. Партнёры получают только отпечаток. Изображение остаётся на устройстве. Запишите и защитите номер обращения и ПИН-код. Восстановить их нельзя."
       },
       "support": [
         {
           "source": "stop",
-          "passage": "We protect your privacy and eligibility questions"
+          "passage": "Age in the image, synthetic images, reports and participating sites"
         },
         {
-          "source": "faq",
-          "passage": "Why can’t I create an account using my email address?"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If a photo or video shows you nude, partly nude or in a sexually explicit situation when you were under {minor} years old, Take It Down can help even now as an adult. It can identify exact copies on participating public or unencrypted platforms. Use only the original device if the file is still there. Do not download, send or share it. Report threats or posted images to CyberTipline. Ask them for help if you lack the device.",
-        "ru": "Если на интимном фото или видео вам было меньше {minor} лет, Take It Down может помочь и сейчас, даже если вы уже взрослый. Сервис ищет точные копии у партнёров в открытых или незашифрованных разделах. Используйте только устройство, где сняли материал, если файл ещё там. Не скачивайте и не пересылайте его. Об угрозах и публикации сообщите в CyberTipline. Если нет доступа к устройству, попросите там помощи."
-      },
-      "support": [
-        {
-          "source": "tid",
-          "passage": "Who is Take It Down for?"
-        },
-        {
-          "source": "tid",
-          "passage": "How does Take It Down work?"
-        },
-        {
-          "source": "faq",
-          "passage": "Who are victims of intimate image abuse?"
+          "source": "stopncii",
+          "passage": "Creating a case and keeping the PIN"
         },
         {
           "source": "take",
-          "passage": "Original device and reporting threats to CyberTipline"
+          "passage": "Who can use the service and how it works"
+        },
+        {
+          "source": "eligibility",
+          "passage": "Current age, age at capture, possession and type of image"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Stop N C I I dot org can help before or after publication, including with intimate fakes. You must be over {minor} years old now, have the file and appear nude, partly nude or in a sexual act. Everyone shown must have been at least {minor} years old then. Only a fingerprint goes to partners. The image stays on your device. Write down and protect the case number and PIN. Neither can be recovered.",
+        "ru": "Стоп эн си ай ай точка орг может помочь до и после публикации, в том числе с интимной подделкой. Вам сейчас должно быть больше {minor} лет. Нужен файл, где вы полностью или частично обнажены либо участвуете в сексуальной сцене. Всем на момент съёмки должно быть не менее {minor} лет. Партнёры получают только отпечаток. Изображение остаётся на устройстве. Запишите и защитите номер обращения и ПИН-код. Восстановить их нельзя."
+      }
     },
     {
       "text": {
-        "en": "If this phone may be monitored, seek support from another phone that the person cannot access and has never had access to, even remotely.",
-        "ru": "Если за этим телефоном могут следить, обращайтесь за поддержкой с другого телефона, к которому у этого человека нет и никогда не было доступа, даже удалённого."
+        "en": "Both tools need internet and work only with participating services. Neither can remove every copy. Take It Down looks for exact matches on public or unencrypted services and can miss earlier posts. Report directly to the platform too. Offline, seek help in person if safe.",
+        "ru": "Оба сервиса требуют интернета и работают только с площадками-партнёрами. Они не удалят все копии. Take It Down ищет точные совпадения в открытых или незашифрованных сервисах и может пропустить старые публикации. Пожалуйтесь и самой площадке. Без сети по возможности безопасно обратитесь за помощью лично."
       },
       "support": [
         {
-          "source": "plan",
-          "passage": "Prioritize Safety"
+          "source": "take",
+          "passage": "Who can use the service and how it works"
+        },
+        {
+          "source": "takefaq",
+          "passage": "Age when the image was taken, missing files and encrypted services"
+        },
+        {
+          "source": "stop",
+          "passage": "Age in the image, synthetic images, reports and participating sites"
         }
       ]
     }

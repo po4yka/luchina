@@ -98,6 +98,23 @@ class GuideTests(unittest.TestCase):
         data = b'{"discreet": true}'
         self.assertEqual(verifier["content"](data), verifier["digest"](data, around + discreet))
 
+    def test_digital_guides_use_both_warning_catalogs(self):
+        data = b'{"discreet":true,"digitalSection":"tracking"}'
+        around = b"".join(verifier["interface"](table=table) for table in ("Guides", "DiscreetGuides", "DigitalSafety"))
+        self.assertEqual(verifier["content"](data), verifier["digest"](data, around))
+        self.reject("discreet digital guide", lambda guide: guide.update(discreet=False, digitalSection="tracking"))
+        self.reject("known section", lambda guide: guide.update(discreet=True, digitalSection="unknown"))
+
+    def test_digital_review_needs_a_specific_resolution(self):
+        guide = self.guide | {"digitalSection": "accounts", "discreet": True}
+        finding = self.review["checks"][0]["findings"][0]
+        finding["resolution"] = "Corrected in the text from the cited passage."
+        with self.assertRaisesRegex(ValueError, "specific resolution"):
+            verifier["check_review"](self.review, guide, "code")
+        finding["resolution"] = None
+        with self.assertRaisesRegex(ValueError, "open finding"):
+            verifier["check_review"](self.review, guide, "code")
+
     def test_hypoglycaemia_speech_keeps_the_swallowing_conditions(self):
         guide = verifier["load"](GUIDES / "low-blood-sugar.json")
         units = {
@@ -463,7 +480,9 @@ class GuideTests(unittest.TestCase):
                 for language, words in (text or {}).items():
                     for match in re.finditer(r"\{([a-z0-9-]+)\}", words):
                         unit = guide["values"][match[1]]["unit"]
-                        if unit != "count":
+                        if unit == "version":
+                            self.assertTrue(words[:match.start()].endswith("iOS "), f"{path.stem}: version without iOS")
+                        elif unit != "count":
                             expected = units[unit]
                             if spoken and unit == "celsius":
                                 expected = "degrees? Celsius" if language == "en" else "градус(?:ов|а|ах)? Цельсия"
