@@ -696,12 +696,19 @@ struct GuideSearch: Sendable {
         return guides[SearchTerms.call]
     }
 
+    private static let falls: Set = [
+        "fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "upadek", "впав", "впала", "падіння", "დაეცა",
+    ]
+
     func find(_ text: String) -> [Guide] {
         // A complete instruction can contain the words of another emergency, such as absent breathing.
         if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
         // A violence guide starts with the emergency action. Keep its exact route in ordinary search.
         // The urgent and answer paths still use the danger flag.
-        if Self.violenceGuide(text) == nil, let id = priority(text) { return [exactGuide(id, text: text)].compactMap(\.self) }
+        // A report of a fall without a cause does not imply ice or a power line, and it is not a complete phrase for the call.
+        // Keep the call when the guide is unavailable.
+        let isFall = Self.falls.contains(Self.key(text))
+        if !isFall, Self.violenceGuide(text) == nil, let id = priority(text) { return [exactGuide(id, text: text)].compactMap(\.self) }
         if let id = rolePhrase(text) {
             if let guide = guides[id] { return [guide] }
             if hidden.contains(id) || danger(text) { return [guides[SearchTerms.call]].compactMap { $0 } }
@@ -720,10 +727,7 @@ struct GuideSearch: Sendable {
         let words = text.foldedForSearch.split { !$0.isLetter }
         let prefixes = { (stems: [String]) in words.contains { word in stems.contains { word.hasPrefix($0) } } }
         let first: String?
-        // A report of a fall without a cause does not imply ice or a power line.
-        // Keep the call when the guide is unavailable.
-        let fall = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "впав", "впала"]
-        if found.first == SearchTerms.call, words.count == 1, fall.contains(Self.key(text)) {
+        if isFall {
             first = "older-fall"
         } else if prefixes(["упал", "fell"]) && prefixes(["бабуш", "дедуш", "grandma", "grandpa"]) && !prefixes(["кров", "bleed", "лед", "ice"]) {
             first = "older-fall"

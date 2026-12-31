@@ -154,3 +154,9 @@ func aQuestionAboutSafeWaterIsNotAnEmergency(_ language: AppLanguage, _ query: S
 func aSignOfAnEmergencyStaysFirst(_ language: AppLanguage, _ query: String, _ first: String) {
     #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == first)
 }
+
+/// The English "fell" has a danger mark, so its translations gave only the emergency call.
+@Test(arguments: [(AppLanguage.english, "fell"), (.russian, "упал"), (.german, "gestürzt"), (.french, "tombé"), (.italian, "caduta"), (.polish, "upadek"), (.ukrainian, "падіння"), (.georgian, "დაეცა")])
+func aFallAloneFindsItsGuide(_ language: AppLanguage, _ query: String) {
+    #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == "older-fall")
+}
