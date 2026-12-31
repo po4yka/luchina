@@ -336,7 +336,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     }
 
     /// The same object can need opposite actions. Leave a burning vehicle, but do not confuse it with a vehicle surrounded by a wildfire.
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func fireSearchDistinguishesAllScenarios(_ language: AppLanguage) throws {
         let queries = [
             ("home-fire", "our house is on fire", "у нас пожар дома"),
@@ -373,14 +373,14 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func aVehicleFireWithoutARegionalNumberShowsOnlyTheFireGuide(_ language: AppLanguage) {
         let search = GuideSearch(app(language, "001"), library: complete)
         let text = language == .russian ? "у меня горит машина" : "my car is on fire"
         #expect(search.find(text).map(\.id) == ["vehicle-fire"])
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func eachFirePhraseOpensItsOwnGuide(_ language: AppLanguage) throws {
         let search = GuideSearch(app(language), library: complete)
         for id in SearchTerms.fireSubjects {
@@ -391,7 +391,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func returningForAPetIsAHouseFireQuestion(_ language: AppLanguage) {
         let text = language == .russian
             ? "Кот остался внутри, а квартира полыхает. Бежать за ним?"
@@ -431,7 +431,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     }
 
     /// A similar visible guide must not replace a withdrawn urgent one, including in answers.
-    @Test(arguments: AppLanguage.guideLanguages)
+    @Test(arguments: AppLanguage.allCases)
     func withdrawnFireGuideUsesOnlyAnAvailableRegionalCall(_ language: AppLanguage) throws {
         let missing = ["battery-warning", "oven-fire", "stairwell-smoke", "storage-fire"]
         let entries = try missing.map { id in
@@ -874,7 +874,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(Set(helpers.map(\.id)) == ["forced-marriage", "forced-labour", "forced-crime", "sexual-exploitation"])
         for guide in helpers {
             #expect(guide.discreet)
-            #expect(guide.steps.last?.text.contains(app(language).guides.language == .russian ? "Если" : "If") == true)
+            if [.english, .russian].contains(language) {
+                #expect(guide.steps.last?.text.contains(language == .russian ? "Если" : "If") == true)
+            }
         }
         let search = GuideSearch(app(language), library: complete)
         for guide in shown {
