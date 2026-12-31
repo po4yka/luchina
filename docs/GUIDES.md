@@ -49,6 +49,8 @@ A step can offer a choice such as self-rescue or help from the bank. **Previous 
 
 Weather steps give the action before the scope. Each related link opens the first step. The current step keeps its position and timer when the reader goes back. A title in quotation marks in the instruction has priority over other related guides. The list excludes unavailable and discreet targets. Check both guide languages, the restricted catalog and all interface languages with `WeatherGuideTests`. Use `AccessTests/testWeatherFromLockedScreen` for the route through Urgent.
 
+The water and food collection has five [food sections](FOOD.md). It uses the interface language for the section names. It omits empty sections and keeps the other guides in urgency order.
+
 ### Water and ice safety
 
 Select **By topic → Water and ice safety** or open the shortcut in **Urgent**. The shortcut requires a visible guide. The five sections in `WaterSafetySection` distinguish self-rescue, help for another person, care after a rescue, boats and vehicles, and prevention. The place **On the water** also includes other topics, such as floods. The language of the interface determines the section labels. The guide language determines the instructions, choices and voice.
@@ -122,6 +124,7 @@ The app guides `meeting-point` and `share-status` explain the app and need no re
 | `choice` | Format 1 only. Optional label in both guide languages. It starts a group of steps for one alternative. |
 | `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |
 | `end` | Format 2 only. Set to `true` to finish a path. |
+| `category` | Optional label in both guide languages. The reader can select another step in the same uninterrupted group of labelled steps. Put required safety checks before the group. |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |

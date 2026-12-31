@@ -244,8 +244,19 @@ struct GuideBrowser: View {
                 }
             }
         } else {
+            if group == .supplies {
+                ForEach(FoodGuideSection.allCases, id: \.self) { section in
+                    let matches = cards.filter { section.ids.contains($0.id) }
+                    if !matches.isEmpty {
+                        Section(section.title(app)) {
+                            ForEach(matches) { GuideLink(guide: $0) }
+                        }
+                    }
+                }
+            }
+            let remaining = group == .supplies ? cards.filter { !FoodGuideSection.allIDs.contains($0.id) } : cards
             ForEach(GuideDocument.Urgency.allCases, id: \.self) { urgency in
-                let matches = cards.filter { $0.urgency == urgency }
+                let matches = remaining.filter { $0.urgency == urgency }
                 if !matches.isEmpty {
                     Section(heading(urgency)) {
                         ForEach(matches) { GuideLink(guide: $0) }

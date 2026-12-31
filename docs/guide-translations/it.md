@@ -111,3 +111,9 @@ The Italian text follows the English text in these places.
 - The labels «Conserva scaricato» and «Usa solo mappe offline» were not compared with an iPhone in Italian.
 - Some search phrases use a masculine or feminine speaker, as a user can type them.
 - `rip-current` uses «corrente di risacca» in the title and «corrente di ritorno» in the text. Both terms are in use.
+
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The instructions now exclude driving in all cases, refer to wild berries explicitly and tell the reader to ask responders what to do about samples.

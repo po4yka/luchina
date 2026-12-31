@@ -1,5 +1,5 @@
 {
-  "content": "e47d810c9c06a76f",
+  "content": "db4a7d6bf9d169f0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -233,6 +233,81 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "685d3c1e499f2b61",
+      "findings": [
+        {
+          "text": "Step 1 (NHS nhsbot, CDC sym): Add blurred vision, muscle weakness, inability to move a body part and a limp or floppy child as emergency warning signs. Readers may not recognize these as suspected botulism.",
+          "resolution": "Added blurred vision, weakness, paralysis and a limp child."
+        },
+        {
+          "text": "Step 2 (CDC home): Both languages weaken the categorical statement that botulinum toxin cannot be seen, smelled or tasted. State this explicitly and warn that even a small taste can be fatal.",
+          "resolution": "Made the toxin warning categorical and included the risk from a small taste."
+        },
+        {
+          "text": "Steps 2–3 (Nevada coldcan): The supplied excerpt appears to recommend eating damaged cans, possibly because a preceding negation is missing. Retain the conservative rejection policy, but replace the contradictory citation with Monterey dispose or CDC home.",
+          "resolution": "Replaced the truncated passage with the explicit prohibition in the Jefferson County guide."
+        },
+        {
+          "text": "Step 4 (Monterey dispose): Restore the instruction to wash hands with soap and running water for at least 2 minutes after handling potentially contaminated food or containers. Both languages omit the method and minimum duration.",
+          "resolution": "Restored the Monterey County handwashing method and duration."
+        },
+        {
+          "text": "Step 5 (CDC home): Replace 'most vegetables' with 'all fresh vegetables' in both languages. The current wording could lead readers to assume some fresh vegetables are safe for boiling-water canning without further verification.",
+          "resolution": "Specified all fresh vegetables in this low-acid context."
+        },
+        {
+          "text": "Step 6 (CDC home, bot): Extend the boiling precaution to foods containing home-canned tomatoes and all home-fermented Alaska Native foods. Both categories are missing. Declining to eat without full boiling instructions is a conservative precaution.",
+          "resolution": "Added dishes with home-canned tomatoes and traditional fermented Alaska Native foods. Require complete altitude-specific instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1eaaa7fd21137edf",
+      "findings": [
+        {
+          "text": "Step 1 (CDC Symptoms of Botulism, NHS Botulism). Both languages restrict weakness to sudden onset. Botulism can cause progressive muscle weakness, particularly facial weakness. Remove the sudden-onset restriction to avoid delayed emergency calls.",
+          "resolution": "Removed the onset qualifier. Progressive weakness also requires emergency action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "972cf343f215a186",
+      "findings": [
+        {
+          "text": "Step 6 (Russian, CDC home): The text requires having boiling instructions but never explicitly says to follow them before eating. Direct users to boil the listed foods according to altitude-specific instructions or avoid them.",
+          "resolution": "The Russian action now explicitly requires boiling as directed for the altitude or avoiding the food."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "db4a7d6bf9d169f0",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "db4a7d6bf9d169f0",
+      "findings": []
     }
   ],
   "decision": null

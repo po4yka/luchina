@@ -97,3 +97,9 @@ The English text did not change. The Spanish text follows it, unless the table g
 - «Aviso de tsunami de nivel bajo» translates "tsunami advisory". Countries use different names for this level.
 - The text uses the words of Spain. Some words, such as «móvil» and «coche», are different in Latin America.
 - No person checked the layout or the speech of the Spanish text in the app.
+
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+Neither check found an urgent translation error. The first instruction now repeats the reference to wild berries from the scope.

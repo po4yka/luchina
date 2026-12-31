@@ -469,14 +469,18 @@ private extension SceneDrawing {
             box(dial + [0, 0.12, -0.083], [0.039, 0.015, 0.155], .ink)
             turned(dial + [0, 0.01, -0.252], [0.078, 0.021, 0.078], .gripRing, .porcelain)
         }
-        let start: Float = flood ? 0.248 : 0
-        let peel = phase(t, start + 0.039, start + 0.218)
-        let lower = phase(t, start + 0.235, start + 0.313)
-        let open = 1 - phase(t, start, start + 0.039) + phase(t, start + 0.219, start + 0.256)
-        tinLabel(root, peel, lower: lower, open: open, visible: t >= start && t < start + 0.256)
+        if flood {
+            let start: Float = 0.248
+            let peel = phase(t, start + 0.039, start + 0.218)
+            let lower = phase(t, start + 0.235, start + 0.313)
+            let open = 1 - phase(t, start, start + 0.039) + phase(t, start + 0.219, start + 0.256)
+            tinLabel(root, peel, lower: lower, open: open, visible: t >= start && t < start + 0.256)
+        }
         let wash: Float = flood ? 0.706 : 0.306
-        let soap = phase(t, wash, wash + 0.083) - phase(t, wash + 0.126, wash + 0.195)
-        let rinse = phase(t, wash + 0.111, wash + 0.147) - phase(t, wash + 0.184, wash + 0.217)
+        let soap = flood ? phase(t, wash, wash + 0.083) - phase(t, wash + 0.126, wash + 0.195) : 0
+        let rinse = flood
+            ? phase(t, wash + 0.111, wash + 0.147) - phase(t, wash + 0.184, wash + 0.217)
+            : phase(t, 0.119, 0.236) - phase(t, 0.537, 0.661)
         group(visible: soap > 0) { d in
             for i in 0 ..< 26 {
                 let angle = 2.399 * Float(i)
@@ -496,15 +500,6 @@ private extension SceneDrawing {
                 d.rod(root + [0, 0.797, 0], edge, radius: 0.015, .water)
                 let cycle = t * 16 + 0.343 * Float(i)
                 d.rod(edge, edge - objectUp * (0.45 + 0.315 * sin(cycle)), radius: 0.015, .water)
-            }
-        }
-        if !flood {
-            // A separate bath marks the disinfection stage without specifying a chemical or dose.
-            let bath = phase(t, 0.528, 0.594) - phase(t, 0.662, 0.731)
-            group(visible: bath > 0) { d in
-                d.turned(root + objectUp * 0.476, [0.973, 0.952, 0.973], .openRim, .glass)
-                let height = 0.893 * max(0.001, bath)
-                d.cylinder(root + objectUp * (height / 2), radius: 0.427, height: height, .water)
             }
         }
         let lift: Float = flood ? 0 : phase(t, 0.772, 0.955)

@@ -107,3 +107,9 @@ The corrections did not get a second pass.
 
 The names of the iOS commands in `offline-file-transfer` and `offline-phone`, and the Briar
 button in `nearby-messengers`, come from the model. They were not compared with the apps in Polish.
+
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The text now distinguishes poor feeding in an infant from food quality. It specifies driving. Search phrases now refer to home preserves and poisonous mushrooms.

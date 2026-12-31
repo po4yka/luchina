@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "id": "food-dates",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "calendar",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "dates": {
+      "title": "Understanding food labelling: Best before and use-by dates",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/understanding-food-labelling/best-before-and-use-by-dates",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdc": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "bot": {
+      "title": "Botulism Prevention",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/botulism/prevention/index.html",
+      "region": "US",
+      "published": "2026-12-18",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "nj": {
+      "title": "Food and Water in an Emergency",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan/preparedness_foodwater.html",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "dry": {
+      "title": "How do I store dry goods?",
+      "publisher": "USDA",
+      "url": "https://ask.fsis.usda.gov/article/How-do-I-store-dry-goods",
+      "region": "US",
+      "published": "2024-10-02",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "chart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "rice": {
+      "title": "Home food fact checker",
+      "publisher": "Food Standards Agency",
+      "url": "https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker",
+      "region": "GB",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "chart",
+      "quote": "40°F (4°C) or below"
+    },
+    "keep": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "dates",
+      "quote": "eat it within 48 hours"
+    },
+    "thaw": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "dates",
+      "quote": "use it within 24 hours"
+    },
+    "rice": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "rice",
+      "quote": "consume within 24 hours"
+    },
+    "cool": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "rice",
+      "quote": "ideally within one hour"
+    }
+  },
+  "title": {
+    "en": "Food dates and stock rotation",
+    "ru": "Сроки годности и ротация запасов"
+  },
+  "scope": {
+    "en": "Check the meaning of local labels and the instructions after opening.",
+    "ru": "Учитывайте местную маркировку и правила хранения после вскрытия."
+  },
+  "terms": {
+    "en": "expiry use by best before date rotate open stock label shelf life",
+    "ru": "срок годности употребить до лучше до после вскрытия дата маркировка ротация просрочено"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "UK labels. Unsafe storage can spoil food before its use-by date. Do not eat it after that date even if it smells fine. If frozen or cooked in time, follow the separate instructions for that storage method.",
+        "ru": "Британская маркировка. При плохом хранении еда может испортиться до даты «use by». После неё не ешьте продукт даже при нормальном запахе. Если его вовремя заморозили или приготовили, соблюдайте отдельные правила для этого способа хранения."
+      },
+      "support": [
+        {
+          "source": "dates",
+          "passage": "Use-by dates"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "On UK labels “best before” refers to quality. It cannot prove safety after heat, flooding or damage. If unsure, discard the food without tasting.",
+        "ru": "На британской упаковке «best before» относится к качеству. Такая дата не гарантирует безопасность после перегрева, затопления или повреждения. Если сомневаетесь, выбросьте без пробы."
+      },
+      "support": [
+        {
+          "source": "dates",
+          "passage": "Best before dates"
+        },
+        {
+          "source": "cdc",
+          "passage": "Steps to take after a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Mark when you open a pack. Observe the time limit after opening and never exceed the use-by date. Refrigerate opened canned and pickled foods. If cooling is impossible, open only what you can finish now. Keep chilled food at {cold} °C or below.",
+        "ru": "Отметьте дату вскрытия. Соблюдайте срок после вскрытия на этикетке и не превышайте срок годности. Открытые консервы и маринованные продукты держите в холодильнике. Без него открывайте порцию на один раз. Держите охлаждённое при {cold} °C или ниже."
+      },
+      "support": [
+        {
+          "source": "dates",
+          "passage": "Storage instructions"
+        },
+        {
+          "source": "bot",
+          "passage": "Foodborne botulism"
+        },
+        {
+          "source": "chart",
+          "passage": "Refrigerated food, safe temperature"
+        }
+      ],
+      "speech": {
+        "en": "Mark when you open a pack. Observe the time limit after opening and never exceed the use-by date. Refrigerate opened canned and pickled foods. If cooling is impossible, open only what you can finish now. Keep chilled food at {cold} degrees Celsius or below.",
+        "ru": "Отметьте дату вскрытия. Соблюдайте срок после вскрытия на этикетке и не превышайте срок годности. Открытые консервы и маринованные продукты держите в холодильнике. Без него открывайте порцию на один раз. Держите охлаждённое при {cold} градусах Цельсия или ниже."
+      }
+    },
+    {
+      "text": {
+        "en": "Put the earliest dates in front. Use these packs first if safe. Record each batch and date in Supplies and replace what you use.",
+        "ru": "Ставьте вперёд продукты с ближайшим сроком. Расходуйте их первыми, если они безопасны. Отмечайте партии и даты в запасах и пополняйте их."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "Rotate your supply"
+        },
+        {
+          "source": "dry",
+          "passage": "How do I store dry goods?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "UK guidance. Cool food cooked before the use-by date promptly. Refrigerate and eat within {keep} hours or freeze sooner. Follow label instructions for freezing and thawing. Keep thawed food refrigerated and use it within {thaw} hours. Shorter limits take priority. Rice has its own rule below.",
+        "ru": "По британским рекомендациям быстро охладите еду, приготовленную до истечения «use by». Уберите в холодильник и съешьте за {keep} часов или раньше заморозьте. Замораживайте и размораживайте по инструкции на упаковке. После разморозки держите в холодильнике и используйте за {thaw} часа. Соблюдайте более короткий срок. Для риса правило ниже."
+      },
+      "support": [
+        {
+          "source": "dates",
+          "passage": "Use-by dates, cooking and freezing"
+        },
+        {
+          "source": "rice",
+          "passage": "Cooling and storing rice"
+        }
+      ],
+      "links": [
+        "leftovers"
+      ]
+    },
+    {
+      "text": {
+        "en": "Chill cooked rice quickly, ideally within {cool} hour. Keep refrigerated and use within {rice} hours. Reheat only once until steaming hot throughout. Discard rice stored unsafely.",
+        "ru": "Охладите варёный рис как можно быстрее, желательно за {cool} час. Держите в холодильнике и используйте за {rice} часа. Разогревайте лишь раз, пока рис не станет горячим насквозь и от него не пойдёт пар. Неправильно хранившийся рис выбросьте."
+      },
+      "support": [
+        {
+          "source": "rice",
+          "passage": "Can you reheat rice?"
+        }
+      ],
+      "links": [
+        "leftovers"
+      ]
+    }
+  ]
+}

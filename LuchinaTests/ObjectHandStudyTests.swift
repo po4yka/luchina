@@ -81,17 +81,17 @@ import Testing
         }
     }
 
-    @Test func theWashAndBathEndBeforeTheLidIsRaisedAndTheControlStaysOff() throws {
+    @Test func cleanTheLidBeforeOpeningWithTheHeatOff() throws {
         let scene = VisualScene.tinBeforeHeat
-        let foam = scene.drawing(at: 0.401).parts
-        let bath = scene.drawing(at: 0.625).parts
-        #expect(foam.contains { $0.visible && $0.tint == .sky })
-        #expect(!bath.contains { $0.visible && $0.tint == .sky })
-        _ = try item(bath, [0.854, 0.893, 0.854])
+        let rinse = scene.drawing(at: 0.401).parts
+        #expect(rinse.contains { $0.visible && $0.tint == .water })
+        #expect(!scene.drawing(at: 0.72).parts.contains { $0.visible && $0.tint == .water })
         for i in 0 ... 32 {
             let t = Float(i) / 32
             let parts = scene.drawing(at: t).parts
             let lid = try item(parts, [0.594, 0.029, 0.594])
+            #expect(!parts.contains { $0.visible && $0.tint == .glass })
+            if t >= 0.77 { #expect(!parts.contains { $0.visible && $0.tint == .water }) }
             let dial = try item(parts, [0.039, 0.015, 0.155])
             #expect(simd_distance(dial.center, [-1.118, 0.254, -0.083]) < tolerance)
             if t <= 0.77 { #expect(abs(lid.center.y - 0.789) < tolerance) }

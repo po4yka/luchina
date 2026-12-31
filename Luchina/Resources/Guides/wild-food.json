@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "id": "wild-food",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "leaf",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "plant": {
+      "title": "Plants",
+      "publisher": "HRSA",
+      "url": "https://poisonhelp.hrsa.gov/faq/plants",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No reuse of source text except short numerical quotations."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Unknown mushrooms, berries and plants",
+    "ru": "Неизвестные грибы, ягоды и растения"
+  },
+  "scope": {
+    "en": "After eating wild mushrooms, wild berries or an unknown plant.",
+    "ru": "Если съели дикорастущие грибы или ягоды либо неизвестное растение."
+  },
+  "terms": {
+    "en": "poisonous mushrooms wild berries unknown plants foraging toadstool",
+    "ru": "съел гриб отравился грибами ядовитые ягоды неизвестные растения поганка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "After eating a wild mushroom, berry or unknown plant, call emergency services immediately for any symptoms, a known poison or if no poison centre is reachable. In all other cases, call a poison centre immediately. Do not wait for symptoms. Do not drive yourself.",
+        "ru": "После дикорастущих грибов, ягод или неизвестного растения немедленно вызывайте экстренную службу при любых симптомах, известном яде или недоступности токсикологического центра. Во всех остальных случаях, сразу звоните в токсикологический центр. Не ждите симптомов. Не садитесь за руль сами."
+      },
+      "support": [
+        {
+          "source": "plant",
+          "passage": "Wild mushrooms and berries"
+        },
+        {
+          "source": "poison",
+          "passage": "Immediate action required"
+        }
+      ],
+      "links": [
+        "poisoning"
+      ]
+    },
+    {
+      "text": {
+        "en": "Watch breathing. If unresponsive and not breathing normally, start CPR and follow the dispatcher. If unconscious but breathing normally, put the person on their side.",
+        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально, начните реанимацию и следуйте указаниям диспетчера. Если без сознания, но дышит нормально, положите на бок."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While waiting for medical help"
+        }
+      ],
+      "links": [
+        "cpr-adult",
+        "cpr-child",
+        "recovery-position"
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not make the person vomit. Give nothing to eat or drink unless a medical professional instructs you. Tell them what was eaten, how much and when. Keep any available packaging for identification. Keep an available sample only if safe and without delaying help.",
+        "ru": "Не вызывайте рвоту. Не давайте еду и питьё без указания медика. Сообщите, что, сколько и когда съели. Сохраните имеющуюся упаковку для определения продукта. Если это безопасно, сохраните имеющийся образец. Не задерживайте ради этого помощь."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While waiting for medical help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not taste more or let others eat any. Do not rely on a guess about the species. Only experts can distinguish some dangerous mushrooms. Symptoms may start later.",
+        "ru": "Не пробуйте ещё и не давайте другим. Не полагайтесь на догадки о виде. Некоторые опасные грибы может отличить только специалист. Симптомы могут появиться позже."
+      },
+      "support": [
+        {
+          "source": "plant",
+          "passage": "Wild mushrooms and berries"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms"
+        }
+      ]
+    }
+  ]
+}

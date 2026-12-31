@@ -20,6 +20,10 @@ import Testing
                 #expect(step.choices.allSatisfy { !$0.label.isEmpty } && step.shortcuts.allSatisfy { !$0.label.isEmpty })
                 #expect(step.continuations.allSatisfy { !$0.label.isEmpty } && step.destinations.allSatisfy { !$0.label.isEmpty })
                 #expect([step.timerEnd, step.timerAction, step.choice, step.illustration?.label].allSatisfy { $0?.isEmpty != true })
+                if let category = original.category {
+                    let translated = try #require(step.category)
+                    #expect(!translated.isEmpty && translated != category, "\(document.id)")
+                }
                 #expect(step.mentionsCPR == original.mentionsCPR)
             }
         }

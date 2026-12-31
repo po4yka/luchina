@@ -759,3 +759,9 @@ These defects were found in the comparison with the English text. All are correc
 
 - stairwell-smoke /steps/3/text (major): “Drinnen” loses the restriction to crawling inside the flat and could be understood to include smoke-filled communal areas. Accepted with other wording.
 - dam-danger /steps/0/speech (minor): “Losfährst” narrows the instruction to people travelling by vehicle or boat, excluding those setting out on foot. Accepted.
+
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+Neither check found an urgent translation error. The value check caught an incomplete vegetable rule in thawed-food. The text and speech now give both limits and the conditions for refreezing.

@@ -94,3 +94,9 @@ These points were not changed. The source text is not in the scope of a translat
 - `chemical-release` lists signs and then says not to wait for symptoms.
 - `sewage-spill` repeats an instruction in line 17.
 - The meaning is not clear in `avalanche` line 8, `after-drowning` line 10 and `outage-plan` line 5.
+
+## Food and storage
+
+On 2026-12-31, Anthropic Claude Sonnet 5.6 translated new and changed text in the [20 food guides](../FOOD.md). Claude Sonnet 5.6 and OpenAI gpt-6.3-astra independently compared the immediate guides `botulism` and `wild-food` and their search phrases with English and Russian. These were model checks.
+
+The wild-food keywords named one genus. The corrected search terms cover poisonous mushrooms in general.
