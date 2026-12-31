@@ -188,7 +188,7 @@ final class AccessTests: XCTestCase {
         let urgent = app.buttons["public.urgent"].firstMatch
         XCTAssertTrue(urgent.appears(timeout: 12))
         urgent.tap()
-        open(app.buttons["guide.burns"], in: app)
+        app.openBurnsFromUrgent()
         let timer = app.buttons["guide.timer"]
         open(timer, in: app)
         XCTAssertTrue(app.buttons["Stop the timer"].appears(timeout: 4))
@@ -1027,6 +1027,20 @@ extension XCUIElement {
 }
 
 extension XCUIApplication {
+    /// The position of Burns changes when the catalog gets more urgent guides.
+    func openBurnsFromUrgent(file: StaticString = #filePath, line: UInt = #line) {
+        let field = searchFields.firstMatch
+        XCTAssertTrue(field.becomesHittable(timeout: 8), file: file, line: line)
+        field.tap()
+        XCTAssertTrue(keyboards.firstMatch.appears(), file: file, line: line)
+        field.typeText("burns\n")
+        let card = buttons["guide.burns"].firstMatch
+        XCTAssertTrue(card.becomesHittable(timeout: 8), file: file, line: line)
+        card.tap()
+        XCTAssertTrue(buttons["guide.next"].appears(), file: file, line: line)
+        XCTAssertTrue(card.disappears(), file: file, line: line)
+    }
+
     /// The second step of a guide with any number of steps.
     var secondStep: XCUIElement {
         navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH 'Step 2 of '")).firstMatch
