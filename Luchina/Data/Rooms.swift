@@ -257,7 +257,7 @@ extension ScannedRoom {
         }
     }
 
-    /// Replaces the outline of a drawing. A door or a window that no longer fits on a wall is removed.
+    /// Replaces the outline of a drawing. A door or a window moves with its wall. It is removed only if no near wall has enough space.
     /// The caller gives the outline in the present points of the room. The return value is the move of the first corner, so that a plan can keep the room in its place.
     mutating func redraw(_ outline: [FloorPoint]) -> FloorPoint? {
         guard source == .drawing, Self.isSimple(outline) else { return nil }
@@ -270,19 +270,20 @@ extension ScannedRoom {
             item.center = (item.center - shift).rounded
             return item
         }
+        let (before, after) = (walls, next.walls)
         for old in openings {
             let center = old.center - shift
-            for wall in next.walls {
-                let start = wall.ends.start
-                let along = (center - start).rotated(-wall.angle)
-                guard abs(along.y) < 0.05, along.x - old.width / 2 > -0.001, along.x + old.width / 2 < wall.width + 0.001 else { continue }
-                var part = old
-                part.center = center.rounded
-                part.angle = wall.angle
-                part.wall = wall.id
-                next.surfaces.append(part)
-                break
+            let wall: Surface? = if before.count == after.count, let index = before.firstIndex(where: { $0.id == old.wall }) {
+                after[index]
+            } else {
+                // A corner is new or gone, so the walls have other numbers.
+                after.filter { $0.width >= old.width - 0.001 && $0.distance(to: center) < 0.5 }.min { $0.distance(to: center) < $1.distance(to: center) }
             }
+            guard let wall, wall.width >= old.width - 0.001 else { continue }
+            let along = (center - wall.ends.start).rotated(-wall.angle).x
+            var part = Self.opening(old.kind, on: wall, distance: along, width: old.width, id: old.id)
+            (part.height, part.elevation) = (old.height, old.elevation)
+            next.surfaces.append(part)
         }
         guard next.valid else { return nil }
         self = next
@@ -297,6 +298,31 @@ extension ScannedRoom {
         let height = kind == .window ? 1.2 : 2.0
         return Surface(id: id, kind: kind, center: center.rounded, elevation: kind == .window ? 1.5 : height / 2, width: width.millimetres,
                        height: height, angle: wall.angle, wall: wall.id)
+    }
+
+    func contains(_ point: FloorPoint) -> Bool {
+        zip(outline, outline.dropFirst() + outline.prefix(1)).reduce(false) { inside, side in
+            let (a, b) = side
+            guard (a.y > point.y) != (b.y > point.y), point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x else { return inside }
+            return !inside
+        }
+    }
+
+    /// A point inside the room near its middle, also for a room with a corner cut out.
+    var middle: FloorPoint {
+        let center = size * 0.5
+        if contains(center) { return center.rounded }
+        let steps = stride(from: 0.1, to: 1, by: 0.1)
+        let points = steps.flatMap { x in steps.map { FloorPoint(x: size.x * x, y: size.y * $0) } }
+        return (points.filter(contains).min { ($0 - center).length < ($1 - center).length } ?? center).rounded
+    }
+
+    /// The point itself, or the nearest point of a wall for a point just outside. No value for a point far outside.
+    func spot(near point: FloorPoint) -> FloorPoint? {
+        if contains(point) { return point.rounded }
+        guard let wall = walls.min(by: { $0.distance(to: point) < $1.distance(to: point) }), wall.distance(to: point) < 0.4 else { return nil }
+        let along = (point - wall.ends.start).rotated(-wall.angle).x
+        return (wall.ends.start + FloorPoint(x: min(max(along, 0), wall.width), y: 0).rotated(wall.angle)).rounded
     }
 
     /// The sides of a room do not cross, and each side has a length.
@@ -325,6 +351,14 @@ extension ScannedRoom {
     }
 }
 
+extension ScannedRoom.Surface {
+    /// From a point on the floor to the nearest point of the wall or door.
+    func distance(to point: FloorPoint) -> Double {
+        let along = (point - ends.start).rotated(-angle)
+        return hypot(along.x - min(max(along.x, 0), width), along.y)
+    }
+}
+
 // MARK: Plan
 
 extension Household {
@@ -344,5 +378,6 @@ extension Household {
     mutating func removeRoom(_ id: UUID) {
         rooms?.removeAll { $0.id == id }
         if rooms?.isEmpty == true { rooms = nil }
+        if home != nil { updateHome { _ in } }
     }
 }

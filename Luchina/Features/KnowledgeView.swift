@@ -1067,6 +1067,14 @@ struct GuideView: View {
                     }
                     .accessibilityIdentifier("guide.waterStocks")
                 }
+                // The link asks for the identity if the plan is locked. The urgent guides must not open the plan.
+                if guide.id == "home-fire-plan", step == 0, let session, !session.urgent, !session.hidden {
+                    NavigationLink { PlanRecordView(target: .home) } label: {
+                        Label(app.text("Home plan", table: "Home"), systemImage: "square.split.bottomrightquarter")
+                            .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("guide.homePlan")
+                }
                 Group {
                     if sensitive || !guide.hasSpeechControl || place.selecting {
                         Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
