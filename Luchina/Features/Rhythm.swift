@@ -47,7 +47,10 @@ import SwiftUI
     func stop() {
         player.stop()
         engine.stop()
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        let session = AVAudioSession.sharedInstance()
+        try? session.setActive(false, options: .notifyOthersOnDeactivation)
+        // Guide speech must obey silent mode again.
+        try? session.setCategory(.soloAmbient)
     }
 }
 

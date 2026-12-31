@@ -670,6 +670,16 @@ private final class ClickRecorder: @unchecked Sendable {
     #expect(await !speaker.sounding)
 }
 
+@Test @SoundActor func `the rhythm gives silent mode back to the guide speech`() throws {
+    let sound = RhythmSound(), session = AVAudioSession.sharedInstance()
+    try session.setCategory(.playback, options: .duckOthers)
+    sound.stop()
+    #expect(session.category == .soloAmbient && session.categoryOptions.isEmpty)
+    let old = sound.engine
+    sound.reset()
+    #expect(sound.engine !== old)
+}
+
 @Test @MainActor func `an audio interruption keeps the visible beat and the sound returns`() async throws {
     let speaker = RhythmSpeaker()
     let rhythm = Rhythm(play: speaker.play, silence: speaker.stop)
