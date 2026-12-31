@@ -24,24 +24,28 @@ enum LabelRecognition {
     @concurrent static func prepare(_ data: Data) async throws -> LabelPhoto {
         guard data.count <= 32 * 1024 * 1024,
               let source = CGImageSourceCreateWithData(data as CFData, nil) else { throw VaultError.corrupted }
+        guard let jpeg = try jpeg(source, pixels: maxPixels, limit: LabelPhoto.limit, qualities: [0.85, 0.65, 0.45, 0.25]) else { throw VaultError.corrupted }
+        return try LabelPhoto(jpeg: jpeg)
+    }
+
+    /// Only the pixels stay, so the file has no place and no other metadata. No value if each quality gives a larger file.
+    static func jpeg(_ source: CGImageSource, pixels: Int, limit: Int, qualities: [Double]) throws -> Data? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixels,
+            kCGImageSourceThumbnailMaxPixelSize: pixels,
         ]
         guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { throw VaultError.corrupted }
-        for quality in [0.85, 0.65, 0.45, 0.25] {
+        for quality in qualities {
             try Task.checkCancellation()
             let output = NSMutableData()
             guard let destination = CGImageDestinationCreateWithData(output, UTType.jpeg.identifier as CFString, 1, nil) else {
                 throw VaultError.corrupted
             }
             CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
-            if CGImageDestinationFinalize(destination), output.length <= LabelPhoto.limit {
-                return try LabelPhoto(jpeg: output as Data)
-            }
+            if CGImageDestinationFinalize(destination), output.length <= limit { return output as Data }
         }
-        throw VaultError.corrupted
+        return nil
     }
 
     @concurrent static func candidates(_ photo: LabelPhoto) async throws -> [LabelCandidate] {

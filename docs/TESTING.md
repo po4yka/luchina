@@ -29,7 +29,7 @@ The job summary counts the six app guide models and the studies separately. Both
 
 ### Local checks
 
-[Recovery, documents and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
+[Recovery, documents, belongings and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
 
 For Rust changes, run the core tests without a simulator.
 
@@ -220,6 +220,7 @@ Other core tests check invalid coordinates and dates, the poles, ±180° and cal
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.
+- On an iPhone with LiDAR, do the [room scan checks](HOME_PLAN.md#verification).
 - Use controlled network responses to check timeouts, redirects, cancellation, repeated checks and unknown results. Measure battery use on hardware.
 
 Record the build, device, OS, language, region, observations and untested cases. Keep private data out of reports and captures.
