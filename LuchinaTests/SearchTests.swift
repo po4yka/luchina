@@ -108,6 +108,16 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(.russian), library: withdrawn).find("хочу покончить с собой").first?.id == SearchTerms.call)
     }
 
+    @Test func radioNamesDoNotReplaceWindWarnings() {
+        let search = GuideSearch(app(.english), library: complete)
+        for query in ["wind", "high wind", "high winds"] {
+            #expect(search.find(query).first?.id == "strong-wind", "\(query)")
+        }
+        #expect(search.find("tourniquet windlass").first?.id == "tourniquet")
+        #expect(search.find("wind-up radio").first?.id == "radio-news")
+        #expect(search.find("two-way radio").first?.id == "walkie-talkies")
+    }
+
     @Test(arguments: [(AppLanguage.english, "electric shock not breathing"), (.russian, "Ребёнка ударило током, не дышит"),
                       (.english, "electric shock, child pulled from pool not breathing"),
                       (.german, "Stromschlag, Kind atmet nicht"), (.french, "choc électrique, ne respire plus"),

@@ -4,11 +4,12 @@ import simd
 @testable import Luchina
 import Testing
 
-/// The steps of both CPR guides on the skinned bodies. Lengths are in metres.
+/// The steps of the CPR guides and of the recovery position on the skinned bodies. Lengths are in metres.
 @Suite struct CPRStoryTests {
     static let scenes = VisualScene.allCases.filter { $0.story != nil }
     static let child = scenes.filter { $0.childStory != nil }
-    static let adult = scenes.filter { $0.childStory == nil }
+    static let recovery = scenes.filter { $0.recoveryStory != nil }
+    static let adult = scenes.filter { $0.childStory == nil && $0.recoveryStory == nil }
     private static let sides = BodyPose.Side.allCases
 
     private func people(_ scene: VisualScene, _ t: Float) -> [SceneDrawing.Figure] { scene.drawing(at: t).people }
@@ -21,7 +22,7 @@ import Testing
     }
 
     @Test func everyStepOfTheGuideHasAStory() {
-        #expect(Self.adult.count == 12 && Self.child.count == 18)
+        #expect(Self.adult.count == 12 && Self.child.count == 18 && Self.recovery.count == 8)
         // One skeleton for all ages, with its own lengths for each.
         #expect(BodyRig.adult.names.count == 104 && BodyRig.child.names == BodyRig.adult.names && BodyRig.infant.names == BodyRig.adult.names)
     }
@@ -313,7 +314,7 @@ import Testing
 
     /// A caption can only repeat a number that the guide has with its source. A translation cannot change it.
     @Test(arguments: scenes) func theNumbersInTheCaptionsComeFromTheGuide(_ scene: VisualScene) throws {
-        let id = scene.childStory == nil ? "cpr-adult" : "cpr-child"
+        let id = scene.childStory != nil ? "cpr-child" : scene.recoveryStory != nil ? "recovery-position" : "cpr-adult"
         let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
         let sourced = Set(guide.values.values.map { Int($0.amount) })
         for caption in try #require(scene.keyPoses()).map(\.caption) {

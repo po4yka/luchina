@@ -12,6 +12,12 @@ RESOURCES = ROOT / "Resources"
 GUIDES = {"en", "ru"}
 LANGUAGES = GUIDES | {"de", "fr", "es", "it", "pl", "uk", "ka"}
 EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
+# The lists of Apple for each satellite function. `docs/COUNTRY_SUPPORT.md` records the review.
+SATELLITE = {
+    "sos": "AD AT AU BE BL CA CH DE ES FR GB GP IE IM IS IT JP LU MF MQ MX NL NO NZ PM PR PT US VI".split(),
+    "messages": "CA JP MX US".split(),
+    "roadside": "AU GB PR US".split(),
+}
 OTHER = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".split()
 # Each number and audience needs a source review. `docs/COUNTRY_SUPPORT.md` records it.
 HELPLINES = {
@@ -210,7 +216,19 @@ def check_strings(root=ROOT):
             require(normalize(key) in tables[table], f"{path.name} needs a translation for {key} in {table}")
 
 
+def check_satellite(catalog):
+    require(catalog["version"] == 1, "Unexpected satellite catalog version")
+    for entry in [catalog] + catalog["services"]:
+        source = urlsplit(entry["source"])
+        require((source.scheme, source.hostname) == ("https", "support.apple.com"), "A satellite list needs a source of Apple")
+        checked = date.fromisoformat(catalog["checked"])
+        require(date.fromisoformat(entry.get("published", catalog["checked"])) <= checked, "A satellite source is newer than its check")
+    require({entry["id"]: entry["countries"] for entry in catalog["services"]} == SATELLITE,
+            "The satellite countries changed and need a source review")
+
+
 if __name__ == "__main__":
     check_regions(load("Regions.json"))
+    check_satellite(load("Satellite.json"))
     check_strings()
     print("Checked 39 countries and Worldwide.")

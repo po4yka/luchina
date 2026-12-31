@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "offline-file-transfer",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "externaldrive",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "witness": {
+      "title": "File Sharing and Communication During an Internet Shutdown",
+      "publisher": "WITNESS",
+      "url": "https://blog.witness.org/2020/02/file-sharing-communication-internet-shutdown/",
+      "region": "001",
+      "published": "2022-09-22",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "airdrop": {
+      "title": "How to use AirDrop on iPhone and iPad",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/119857",
+      "region": "001",
+      "published": "2026-10-05",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "effprotest": {
+      "title": "Attending a Protest",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://ssd.eff.org/module/attending-protest",
+      "region": "001",
+      "published": "2026-08-31",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "everyone": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "airdrop",
+      "quote": "tap Everyone for 10 Minutes"
+    }
+  },
+  "title": {
+    "en": "Share files without the internet",
+    "ru": "Как передать файлы без интернета"
+  },
+  "scope": {
+    "en": "Move photos, maps and documents between phones and computers.",
+    "ru": "Передача фото, карт и документов между телефонами и компьютерами."
+  },
+  "terms": {
+    "en": "AirDrop Quick Share Bluetooth USB flash drive memory card encrypted copy documents photos maps",
+    "ru": "AirDrop аирдроп блютус флешка карта памяти передать фото документы карты айфон андроид зашифровать"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Between iPhones nearby, use AirDrop. Both people turn on Wi-Fi and Bluetooth and turn off Personal Hotspot. Open the file, tap Share, then AirDrop, and choose the person. They must tap Accept.",
+        "ru": "Между iPhone рядом используйте AirDrop. Оба включают Wi-Fi и Bluetooth и выключают режим модема. Откройте файл, нажмите «Поделиться», затем AirDrop и выберите человека. Он должен нажать «Принять»."
+      },
+      "support": [
+        {
+          "source": "airdrop",
+          "passage": "Before you begin; Share with someone in your contacts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the recipient does not appear or does not have you in contacts, they can open AirDrop in Control Center and choose the option that lets everyone send for {everyone} minutes. Newer versions of iOS may ask for a code: the recipient gets it and tells it to the sender. Do not accept a file from someone you do not know.",
+        "ru": "Если получатель не появился или вас нет у него в контактах, он может открыть AirDrop в Пункте управления и выбрать приём от всех на {everyone} минут. Новые версии iOS могут запросить код: получатель узнаёт его на своём телефоне и называет отправителю. Не принимайте файлы от незнакомых людей."
+      },
+      "support": [
+        {
+          "source": "airdrop",
+          "passage": "Share with someone not in your contacts"
+        },
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: avoid linking up with unknown devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Between other phones, use the nearby sharing feature or Bluetooth. An iPhone and an Android phone may not see each other this way. Test your own pair in advance. Have a cable or a drive as a backup. Bluetooth and Wi-Fi Direct transfers are not a secure way to send sensitive files.",
+        "ru": "Между другими телефонами используйте встроенную передачу поблизости или Bluetooth. iPhone и Android могут не увидеть друг друга. Проверьте свои телефоны заранее. Держите запасной вариант — кабель или накопитель. Передача по Bluetooth и Wi-Fi Direct недостаточно защищена для конфиденциальных файлов."
+      },
+      "support": [
+        {
+          "source": "witness",
+          "passage": "Connect your phone with another nearby device"
+        },
+        {
+          "source": "cpj",
+          "passage": "Learn how you can share data using Bluetooth, WiFi Direct and NFC"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For large files, carry a USB drive or memory card. Check that it fits your phone and that the other device can open the files. Keep a second copy at home. A drive can break or get lost.",
+        "ru": "Для больших файлов возьмите флешку или карту памяти. Проверьте, что она подходит к телефону, а другое устройство открывает файлы. Вторую копию оставьте дома: накопитель может сломаться или потеряться."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "Provide USB drives for data storage"
+        },
+        {
+          "source": "cpj",
+          "passage": "Back up content to an external drive"
+        }
+      ],
+      "links": [
+        "local-network"
+      ]
+    },
+    {
+      "text": {
+        "en": "Encrypt a drive that holds documents or personal photos. Agree on the password in person and do not keep it with the drive. Without encryption, anyone who finds or takes the drive can read it. Test in advance that both devices can open the encrypted drive.",
+        "ru": "Зашифруйте накопитель с документами или личными фото. Договоритесь о пароле при встрече и не храните его вместе с накопителем. Без шифрования файлы прочитает любой, кто найдёт или отберёт накопитель. Заранее проверьте, что зашифрованный накопитель открывается на обоих устройствах."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: Use USBs or CDs, encrypted if possible"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you send a photo, think about what it shows. Faces, a house number, the time and location data can put someone at risk. If so, cover these details and send a screenshot of the photo, which does not carry the original location and time data.",
+        "ru": "Прежде чем отправить фото, посмотрите, что оно раскрывает. Лица, номер дома, время и данные о месте съёмки могут навредить людям. Если риск есть, закройте эти детали и отправьте снимок экрана с этим фото: в нём нет исходных данных о месте и времени."
+      },
+      "support": [
+        {
+          "source": "effprotest",
+          "passage": "Scrub the metadata contained in the image files"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When you finish, turn off sharing with nearby devices, and Bluetooth if neither you nor a medical device needs it. Do not open a program or app that a stranger gives you. It may be fake or harmful. Prepare maps, manuals and app files while the internet works.",
+        "ru": "Закончив, отключите обмен с устройствами рядом, а также Bluetooth, если он не нужен ни вам, ни медицинскому прибору. Не открывайте программы и приложения от незнакомцев: они могут быть поддельными или вредоносными. Карты, инструкции и установочные файлы подготовьте, пока есть интернет."
+      },
+      "support": [
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: turn off immediately after use"
+        },
+        {
+          "source": "cpj",
+          "passage": "During a shutdown: APK files"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Download or print maps"
+        }
+      ]
+    }
+  ]
+}

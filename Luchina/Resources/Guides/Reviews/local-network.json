@@ -1,0 +1,158 @@
+{
+  "content": "c1431d80ef0d108d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "058e9e14725607a1",
+      "findings": [
+        {
+          "text": "The test could cut an alarm or a medical device and could pass through mobile data.",
+          "resolution": "The step checks these devices first and turns off mobile data."
+        },
+        {
+          "text": "Briar needs contacts added in advance.",
+          "resolution": "Added to step 4."
+        },
+        {
+          "text": "A USB port alone does not mean that a router can share a drive.",
+          "resolution": "The step asks for a router that can share a USB drive."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "058e9e14725607a1",
+      "findings": [
+        {
+          "text": "The generator warning omitted garages, windows and doors.",
+          "resolution": "Added to step 2."
+        },
+        {
+          "text": "The test could pass through mobile data or cut an alarm.",
+          "resolution": "Corrected in step 1."
+        },
+        {
+          "text": "Briar was shown as ready to use.",
+          "resolution": "Preparation added to step 4."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "79f9d766f5c8a591",
+      "findings": [
+        {
+          "text": "The check of medical devices came after the disconnection.",
+          "resolution": "The check comes first."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "79f9d766f5c8a591",
+      "findings": [
+        {
+          "text": "The check of alarms came after the disconnection.",
+          "resolution": "The check comes first."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ddda30a2bc8a1892",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "ddda30a2bc8a1892",
+      "findings": [
+        {
+          "text": "The Russian text named only a panic button.",
+          "resolution": "Alarm systems added."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b990a70b8ebf7667",
+      "findings": [
+        {
+          "text": "Step 3: Sharing is enabled before password protection is set, potentially exposing files to other network users.",
+          "resolution": "Set the password and verify access before sharing files."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "b990a70b8ebf7667",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8f215dea039d4c03",
+      "findings": [
+        {
+          "text": "Step 2: The generator warning omits keeping it away from buildings, directing exhaust away from openings and closing nearby or downwind windows and doors.",
+          "resolution": "The test now uses only a battery or UPS and prohibits starting a generator."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "8f215dea039d4c03",
+      "findings": [
+        {
+          "text": "Step 2 (EN and RU): the generator warning is weaker than the cited source. The source also names sheds and says to operate the generator away from buildings, with the exhaust directed away from openings. The card says only not 'near windows, doors or vents', gives no distance and never mentions carbon monoxide, so a reader could run it in a shed or against a wall.",
+          "resolution": "The test now prohibits starting a generator."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c1431d80ef0d108d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "c1431d80ef0d108d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

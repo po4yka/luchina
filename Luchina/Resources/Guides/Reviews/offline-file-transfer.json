@@ -1,0 +1,89 @@
+{
+  "content": "21f96c874700751d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "63ea433ab810fb8c",
+      "findings": [
+        {
+          "text": "A look at a photo does not reveal its hidden data.",
+          "resolution": "The step gives a way to remove the data."
+        },
+        {
+          "text": "Turning off Bluetooth sharing leaves other services on.",
+          "resolution": "The step covers sharing with nearby devices."
+        },
+        {
+          "text": "The receiving device may not open an encrypted drive.",
+          "resolution": "A test in advance added."
+        },
+        {
+          "text": "The languages gave different contact conditions and omitted who gets the code.",
+          "resolution": "Both corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "63ea433ab810fb8c",
+      "findings": [
+        {
+          "text": "Bluetooth transfer is not secure.",
+          "resolution": "Added to step 3."
+        },
+        {
+          "text": "There was no way to remove photo data.",
+          "resolution": "The step tells the reader to send a screenshot."
+        },
+        {
+          "text": "Bluetooth may serve a medical device.",
+          "resolution": "Added to step 7."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e39e0dcdb108a5a0",
+      "findings": [
+        {
+          "text": "The Russian text narrowed sensitive files.",
+          "resolution": "Corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "e39e0dcdb108a5a0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "21f96c874700751d",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-31",
+      "content": "21f96c874700751d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

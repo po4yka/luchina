@@ -1,0 +1,297 @@
+{
+  "format": 1,
+  "id": "satellite-communication",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "globe",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-31",
+  "sources": {
+    "ukphone": {
+      "title": "Phone and broadband outages",
+      "publisher": "UK Government, Be Ready",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-31",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cpj": {
+      "title": "Digital safety: Internet shutdowns",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2021/04/digital-safety-internet-shutdowns/",
+      "region": "001",
+      "published": "2023-09-29",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpjsat": {
+      "title": "Caveat utilitor: Satellite phones can always be tracked",
+      "publisher": "Committee to Protect Journalists",
+      "url": "https://cpj.org/2012/02/caveat-utilitor-satellite-phones-can-always-be-tra/",
+      "region": "001",
+      "published": "2012-04-19",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "eff": {
+      "title": "A Hacker's Guide to Circumventing Internet Shutdowns",
+      "publisher": "Electronic Frontier Foundation",
+      "url": "https://www.eff.org/deeplinks/2026/05/hackers-guide-circumventing-internet-shutdowns",
+      "region": "001",
+      "published": "2026-05-12",
+      "checked": "2026-12-31",
+      "license": "CC BY. Facts only, in our own words."
+    },
+    "applemsg": {
+      "title": "Use Messages via satellite on your iPhone",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/120930",
+      "region": "001",
+      "published": "2026-05-15",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "applesos": {
+      "title": "Use Emergency SOS via satellite on your iPhone",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/101573",
+      "region": "001",
+      "published": "2026-10-05",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "garmin": {
+      "title": "Get adventure-ready: Basic tips to prepare your inReach device",
+      "publisher": "Garmin",
+      "url": "https://www.garmin.com/en-NZ/blog/get-adventure-ready-basic-tips-to-prepare-your-inreach-device/",
+      "region": "NZ",
+      "published": "2025-09-18",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "garminsos": {
+      "title": "Top questions: Triggering an SOS on an inReach device",
+      "publisher": "Garmin",
+      "url": "https://www.garmin.com/en-AU/blog/top-questions-triggering-an-sos-on-an-inreach-device/",
+      "region": "AU",
+      "published": "2026-08-20",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gestar": {
+      "title": "Elon Musk: Starlink Now Available in Georgia!",
+      "publisher": "Communications Commission of Georgia",
+      "url": "https://comcom.ge/en/yvela-siaxle/elon-musk-starlink-now-available-in-georgia.page",
+      "region": "GE",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rest": {
+      "title": "Iran’s internet shutdown crippled Starlink and why the world should care",
+      "publisher": "Rest of World",
+      "url": "https://restofworld.org/2026/iran-starlink-internet-shutdown/",
+      "region": "001",
+      "published": "2026-03-20",
+      "checked": "2026-12-31",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "iphone": {
+      "amount": 14,
+      "unit": "count",
+      "source": "applemsg",
+      "quote": "With iPhone 14 or later (all models)"
+    },
+    "send": {
+      "amount": 30,
+      "unit": "second",
+      "source": "applemsg",
+      "quote": "a message might take 30 seconds to send"
+    }
+  },
+  "title": {
+    "en": "Contact others by satellite",
+    "ru": "Связь через спутник"
+  },
+  "scope": {
+    "en": "Texts, SOS and internet by satellite where there is no other network.",
+    "ru": "Сообщения, SOS и интернет через спутник там, где нет другой связи."
+  },
+  "terms": {
+    "en": "satellite phone messenger Starlink inReach Iridium iPhone SOS remote mountains",
+    "ru": "спутниковый телефон Starlink Старлинк inReach Iridium SOS с айфона горы спутниковый интернет"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "In an emergency, call the local emergency number first. Another carrier’s network may take the call. If the call does not connect and your device offers satellite SOS here, go where you can see the sky clearly, if it is safe, and follow the prompts on the screen. Stay in shelter if it is dangerous outside. Call for help early, for yourself or others.",
+        "ru": "В экстренной ситуации сначала позвоните по местному номеру экстренной помощи: вызов может пройти через сеть другого оператора. Если вызов не проходит, а устройство предлагает спутниковый SOS, выйдите на открытое место, если это безопасно, и следуйте подсказкам на экране. Если снаружи опасно, оставайтесь в укрытии. Не тяните с вызовом помощи ни себе, ни другим."
+      },
+      "support": [
+        {
+          "source": "applesos",
+          "passage": "Text emergency services via satellite"
+        },
+        {
+          "source": "garminsos",
+          "passage": "When can I trigger an SOS?"
+        }
+      ],
+      "links": [
+        "wilderness-no-signal",
+        "report-coordinates"
+      ]
+    },
+    {
+      "text": {
+        "en": "Check your iPhone before the trip. Satellite features need iPhone {iphone} or later and work only in some countries. Ordinary messages and emergency SOS have different country lists. Satellite SMS also depends on your carrier. An iPhone bought in some countries lacks these features everywhere. Check Apple’s current list, update iOS, turn on iMessage and try the demo in Settings.",
+        "ru": "Проверьте iPhone до поездки. Спутниковые функции есть на iPhone {iphone} и новее и работают только в некоторых странах. Для обычных сообщений и экстренного SOS списки стран разные. SMS через спутник должен поддерживать ещё и ваш оператор. На iPhone, купленных в некоторых странах, этих функций нет нигде. Посмотрите актуальный список Apple, обновите iOS, включите iMessage и попробуйте демонстрацию в настройках."
+      },
+      "support": [
+        {
+          "source": "applemsg",
+          "passage": "How Messages via satellite works; Before you go off the grid"
+        },
+        {
+          "source": "applesos",
+          "passage": "Availability by country or region"
+        }
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "Apple’s lists for satellite messages and Emergency SOS did not include Georgia on the day we checked. Do not count on an iPhone for satellite contact there. Satellite features need iPhone {iphone} or later. An iPhone bought in some countries lacks them everywhere. Check the current list before a trip to another country.",
+            "ru": "В день нашей проверки Грузии не было в списках Apple для сообщений через спутник и для экстренного SOS. Не рассчитывайте там на спутниковую связь с iPhone. Спутниковые функции есть на iPhone {iphone} и новее. На iPhone, купленных в некоторых странах, их нет нигде. Перед поездкой в другую страну посмотрите актуальный список."
+          },
+          "support": [
+            {
+              "source": "applemsg",
+              "passage": "How Messages via satellite works"
+            },
+            {
+              "source": "applesos",
+              "passage": "Availability by country or region"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": {
+        "en": "For remote areas, consider a separate satellite messenger. It sends short texts and an SOS without a mobile network. It needs an active subscription. Check that the service covers your route and that the device is legal in each country you enter.",
+        "ru": "Для удалённых мест подойдёт отдельный спутниковый мессенджер. Он отправляет короткие тексты и SOS без сотовой сети. Для работы нужна активная подписка. Узнайте, есть ли покрытие на маршруте и разрешено ли устройство в каждой стране, куда вы едете."
+      },
+      "support": [
+        {
+          "source": "garmin",
+          "passage": "Check Your Subscription Plan"
+        },
+        {
+          "source": "garminsos",
+          "passage": "Footnote: jurisdictions regulate or prohibit satellite communications devices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Set it up at home. Charge the device, install updates, add emergency contacts and tell them how your messages will look. Send a test message outside before each trip. Use the test function. Do not press SOS to test it.",
+        "ru": "Настройте устройство дома. Зарядите его, установите обновления, добавьте экстренные контакты и расскажите им, как будут выглядеть ваши сообщения. Перед каждой поездкой отправьте пробное сообщение на улице. Используйте функцию проверки. Не нажимайте SOS для проверки."
+      },
+      "support": [
+        {
+          "source": "garmin",
+          "passage": "Test Your Device Before You Go"
+        },
+        {
+          "source": "garmin",
+          "passage": "Update your personal information, emergency contacts and notes"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To send a message, if it is safe, stand outside with a clear view of the sky down to the horizon. Trees, slopes and buildings can block the signal. On an iPhone, one text may take {send} seconds in ideal conditions and longer under trees. In an emergency, use Emergency SOS, not an ordinary message. Keep it short and wait for confirmation. Under dense trees it may not go at all. Move to a clearer spot if it is safe, or try another way.",
+        "ru": "Чтобы отправить сообщение, встаньте, если это безопасно, на открытом месте, где видно небо до горизонта. Деревья, склоны и здания могут закрывать сигнал. На iPhone отправка одного текста в идеальных условиях может занять {send} секунд, под деревьями — дольше. В экстренной ситуации используйте SOS, а не обычное сообщение. Пишите коротко и дождитесь подтверждения. Под густыми деревьями сообщение может не уйти совсем. Перейдите на более открытое место, если это безопасно, или попробуйте другой способ."
+      },
+      "support": [
+        {
+          "source": "applemsg",
+          "passage": "Use Messages via satellite"
+        },
+        {
+          "source": "applemsg",
+          "passage": "How Messages via satellite works"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A satellite internet terminal such as Starlink can connect several people through Wi-Fi. It needs power, a clear view of the sky, a subscription and permission in that country. The company or the state can limit the service, and jamming can weaken it. Do not make it your only method.",
+        "ru": "Терминал спутникового интернета, например Starlink, может подключить нескольких человек через Wi-Fi. Ему нужны электричество, открытое небо, подписка и разрешение на работу в стране. Компания или государство могут ограничить доступ, а глушение сигнала — ухудшить связь. Не делайте его единственным способом связи."
+      },
+      "support": [
+        {
+          "source": "eff",
+          "passage": "Satellite internet"
+        },
+        {
+          "source": "rest",
+          "passage": "GPS jammers cut satellite internet performance"
+        },
+        {
+          "source": "ukphone",
+          "passage": "Fixed satellite broadband can help when networks are down"
+        }
+      ],
+      "regional": {
+        "GE": {
+          "text": {
+            "en": "The Georgian regulator has authorised Starlink internet service. Check the current coverage and terms with the company. A terminal needs power, a clear view of the sky and a subscription. The company or the state can limit the service, and jamming can weaken it. Do not make it your only method.",
+            "ru": "Регулятор Грузии разрешил работу интернета Starlink. Текущее покрытие и условия узнайте у компании. Терминалу нужны электричество, открытое небо и подписка. Компания или государство могут ограничить доступ, а глушение сигнала — ухудшить связь. Не делайте его единственным способом связи."
+          },
+          "support": [
+            {
+              "source": "gestar",
+              "passage": "Authorisation to Starlink in July 2022"
+            },
+            {
+              "source": "eff",
+              "passage": "Satellite internet"
+            },
+            {
+              "source": "rest",
+              "passage": "GPS jammers cut satellite internet performance"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": {
+        "en": "A satellite device can reveal where you are, and an antenna is easy to see. If someone may use this to harm you, use a safer way to call for help if you have one. In mortal danger, call for help anyway. During an SOS, stay in contact if it is safe and follow the rescuers’ instructions. If you must move, tell them where you are going. Laws in some countries ban these devices.",
+        "ru": "Спутниковое устройство может выдать ваше местоположение, а антенну легко заметить. Если этим могут воспользоваться, чтобы вам навредить, вызывайте помощь более безопасным способом, если он есть. При угрозе жизни всё равно зовите на помощь. Во время SOS оставайтесь на связи, если это безопасно, и выполняйте указания спасателей. Если нужно уйти, сообщите им, куда идёте. В некоторых странах такие устройства запрещены."
+      },
+      "support": [
+        {
+          "source": "cpjsat",
+          "passage": "Satellite phones can be tracked by radio emissions and GPS"
+        },
+        {
+          "source": "cpj",
+          "passage": "Satellite phone: check whether legal"
+        },
+        {
+          "source": "garminsos",
+          "passage": "Can I message during an SOS?"
+        }
+      ],
+      "links": [
+        "communication-privacy"
+      ]
+    }
+  ]
+}
