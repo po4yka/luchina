@@ -119,7 +119,8 @@ fn rounded(litres: f64, low: f64, high: f64) -> VolumeRange {
 }
 
 /// `water` is the height of the water above the lowest inside point. No value means a full container.
-/// `error` is the assumed error of each size. The range has all sizes too large or all sizes too small.
+/// `error` is the assumed error of each size. The range has the smallest and
+/// the largest volume that such errors can give.
 #[uniffi::export]
 pub fn container_volume(
     shape: ContainerShape,

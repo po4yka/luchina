@@ -67,6 +67,8 @@ The exchange uses CryptoKit and the `snow` library. No independent person review
 
 ## Location and motion
 
+The container tool uses the camera and the motion sensors only while its camera screen is open. It asks for the camera after the user taps Measure with the camera. It keeps no image and no map of the room. Only the amount that the user confirms goes into the encrypted plan.
+
 The compass and the sky tool use the location only while their screens are open. They keep the position in memory and do not save or send it. The sky tool does not save the coordinates that the user enters. A user can also add a location to their own status. This needs a choice in the member record and a tap for each status. The app reads the location once and saves the coordinates, accuracy and time in the encrypted plan. They go to the iPhone or the SMS that the user selects for this status. The app does not use a location to select a country. The pressure tool saves readings with their times in the app preferences. It ignores readings older than 24 hours and deletes them when it saves the next one. They contain no position, but they show when the tool was open. They are outside the encrypted plan and a device backup can include them. The user can delete them on the screen. The height and slope tool saves nothing. If the user refuses a permission, the magnetic compass and all the other tools still work.
 
 The [map](MAPS.md) reads the location once after a tap and keeps it in memory. The app refuses each network request of the map library.
