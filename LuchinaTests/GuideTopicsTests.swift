@@ -22,8 +22,8 @@ import UIKit
 
     @Test func trackingAlertRequirementsKeepTheVersionSeparator() throws {
         let data = try #require(GuideLibrary.bundledFiles["hidden-tracker"])
-        let document = try GuideDocument.load(data, id: "hidden-tracker")
-        for language in AppLanguage.guideLanguages {
+        let document = try GuideDocument.load(data, id: "hidden-tracker", bundled: true)
+        for language in AppLanguage.allCases {
             let guide = Guide(document, language)
             #expect(guide.steps.contains { $0.text.contains("iOS 14.5") && $0.text.contains("iOS 17.5") })
         }

@@ -32,20 +32,34 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @Suite struct GuideSearchTests {
-    @Test(arguments: [AppLanguage.english, .russian])
+    @Test(arguments: AppLanguage.allCases)
     func digitalExamplesOpenOnlyTheIntendedVisibleGuide(_ language: AppLanguage) throws {
-        let entries = try #require(GuidePhrases.bundled[language.rawValue])
+        let entries: [String: [String]]
+        if AppLanguage.sourceLanguages.contains(language) {
+            entries = try #require(GuidePhrases.bundled[language.rawValue]).mapValues { $0.map(\.text) }
+        } else {
+            entries = GuideTranslation.all(language.rawValue).mapValues(\.phrases)
+        }
         let search = GuideSearch(app(language), library: complete)
         let hidden = GuideSearch(app(language), library: withdrawn)
+        // The personal safety guide must keep its own theft query in every translation.
+        let theft = try #require(entries["stolen-phone"]?.first)
+        #expect(search.find(theft).first?.id == "stolen-phone")
+        #expect(search.near(theft).first?.guide.id == "stolen-phone")
+        var count = 0
         for id in DigitalSection.sections.keys {
-            for phrase in try #require(entries[id]) {
-                let query = phrase.text + "?"
+            let phrases = try #require(entries[id])
+            #expect(!phrases.isEmpty)
+            count += phrases.count
+            for phrase in phrases {
+                let query = phrase + "?"
                 #expect(search.find(query).first?.id == id, "\(query) → \(search.find(query).prefix(3).map(\.id))")
                 #expect(search.near(query).first?.guide.id == id)
                 #expect(!hidden.find(query).contains { $0.id == id })
                 #expect(!hidden.near(query).contains { $0.guide.id == id })
             }
         }
+        #expect(count >= 138)
     }
 
     @Test(arguments: AppLanguage.allCases)
