@@ -108,7 +108,7 @@ final class HomePlanFlowTests: XCTestCase {
     }
 
     func testGuideOpensThePlanAfterTheIdentityCheck() {
-        open(home: false)
+        open(arguments: ["-sampleRooms"], home: false)
         app.openTab(4)
         let search = app.searchFields.firstMatch
         tap(search)
@@ -116,10 +116,13 @@ final class HomePlanFlowTests: XCTestCase {
         tap(app.buttons.containing(NSPredicate(format: "label CONTAINS 'Home fire safety and escape plan'")).firstMatch)
         tap(app.buttons["guide.homePlan"])
         tap(app.buttons["private.unlock"])
-        XCTAssertTrue(app.buttons["home.draw"].appears())
+        tap(app.buttons["home.paper"])
+        tap(app.buttons["paper.preview"])
+        XCTAssertTrue(app.buttons["paper.print"].appears())
         XCUIDevice.shared.press(.home)
         app.activate()
-        XCTAssertTrue(app.buttons["home.draw"].disappears())
+        XCTAssertTrue(app.buttons["paper.print"].disappears())
+        XCTAssertFalse(app.buttons["home.paper"].exists)
     }
 
     private func look(_ locale: String, _ size: String? = nil) {

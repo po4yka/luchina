@@ -820,6 +820,7 @@ struct GuideView: View {
     @State private var reader = GuideReader()
     @State private var rhythm = Rhythm()
     @State private var asksToRead = false
+    @State private var showsHomePlan = false
     @AccessibilityFocusState private var reading: Bool
     @AccessibilityFocusState private var focusedChoice: Int?
     private var guide: Guide { place.guide }
@@ -905,6 +906,7 @@ struct GuideView: View {
         .id(place.position)
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn || place.selecting ? guide.title : app.text("Step \(position) of \(count)"))
+        .fullScreenCover(isPresented: $showsHomePlan) { SearchCover(target: .record(.home)) }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { if guide.showsEmergencyCall(at: step) { CallItem() } } }
         .onChange(of: place.position) {
@@ -1069,7 +1071,8 @@ struct GuideView: View {
                 }
                 // The link asks for the identity if the plan is locked. The urgent guides must not open the plan.
                 if guide.id == "home-fire-plan", step == 0, let session, !session.urgent, !session.hidden {
-                    NavigationLink { PlanRecordView(target: .home) } label: {
+                    // The public tab has no cover, so private screens must not open in its stack.
+                    Button { showsHomePlan = true } label: {
                         Label(app.text("Home plan", table: "Home"), systemImage: "square.split.bottomrightquarter")
                             .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
                     }
