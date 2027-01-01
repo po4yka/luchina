@@ -121,7 +121,7 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     ./scripts/build-models.py .build/models search.embeddinggemma-2 --vectors <vectors.bin>
     ```
 
-    Make a new version of the package when many guides or phrases change. An older package still works, because the iPhone calculates the missing values.
+    Make a new version of the package when many guides or phrases change. An older package still works, because the iPhone calculates the missing values. The published package does not have the values of the ordinary questions, about 670 texts, so it needs a new version.
 
 2. Check that `minimumApp` in the script is the first released version that can use the package. An earlier app does not know the types `speech` and `search` and shows the package as not valid.
 3. Use the output folder that has the published packages. Its `catalog.json` must be the same as the one on the server. Without the old entries, the upload removes the maps from the app. Sign with the production key that signed them. Do not create a new key.

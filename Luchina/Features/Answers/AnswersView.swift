@@ -147,7 +147,7 @@ struct AnswersView: View {
         prepare()
         let meaning = meaning
         asking = Task {
-            await finder.ask(question, app: app, packages: packages, meaning: { await meaning.values($0) })
+            await finder.ask(question, app: app, packages: packages, meaning: MeaningSource(question: { await meaning.values($0) }, passages: { await meaning.values($0, passages: $1) }))
             guard let result = finder.result, !Task.isCancelled else { return }
             if !result.isUrgent { announce(headline(result)) }
         }
