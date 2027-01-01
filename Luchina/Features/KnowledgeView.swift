@@ -687,6 +687,8 @@ struct OpenGuide: Identifiable, Equatable {
     }
 
     var guide: Guide
+    // A lock clears the session flag before the reader returns from the background.
+    var fromUrgent = false
     var step = 0
     var timers: [String: Countdown] = [:]
     /// A reviewed continuation must not lead back into an action already completed.
@@ -789,7 +791,8 @@ struct OpenGuide: Identifiable, Equatable {
     }
 
     static func == (one: Self, other: Self) -> Bool {
-        one.id == other.id && one.step == other.step && one.timers == other.timers && one.jumps == other.jumps && one.entryStep == other.entryStep
+        one.id == other.id && one.fromUrgent == other.fromUrgent && one.step == other.step
+            && one.timers == other.timers && one.jumps == other.jumps && one.entryStep == other.entryStep
     }
 }
 
@@ -1000,8 +1003,11 @@ struct GuideView: View {
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification).receive(on: RunLoop.main)) { _ in
             rhythm.renewSound()
         }
-        .onAppear { session?.guide = sensitive ? nil : place }
-        .onChange(of: place) { session?.guide = sensitive ? nil : place }
+        .onChange(of: place, initial: true) {
+            var current = place
+            current.fromUrgent = inUrgentGuides
+            session?.guide = sensitive ? nil : current
+        }
         .onDisappear {
             reader.stop()
             rhythm.stop()

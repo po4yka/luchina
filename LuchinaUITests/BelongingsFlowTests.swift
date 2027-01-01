@@ -46,6 +46,14 @@ final class BelongingsFlowTests: XCTestCase {
     private func type(_ text: String, in id: String) {
         tap(any(id))
         any(id).typeText(text)
+        app.dismissEditorKeyboard()
+    }
+
+    private func addPhoto() {
+        let photo = any("record.before.synthetic")
+        XCTAssertTrue(app.reach(photo, shortDrags: true))
+        photo.tap()
+        XCTAssertTrue(app.reach(any("record.photo.before"), shortDrags: true))
     }
 
     /// One room and one thing in it, each with a synthetic photo.
@@ -53,8 +61,7 @@ final class BelongingsFlowTests: XCTestCase {
         capture("empty-\(locale)")
         tap(any("record.addRoom"))
         type("Synthetic kitchen", in: "room.name")
-        tap(any("record.before.synthetic"))
-        XCTAssertTrue(app.reach(any("record.photo.before")))
+        addPhoto()
         capture("room-form-\(locale)")
         tap(any("editor.save"))
         XCTAssertTrue(any("record.advice").appears())
@@ -62,10 +69,11 @@ final class BelongingsFlowTests: XCTestCase {
         tap(any("record.advice.close"))
         XCTAssertTrue(any("record.advice").disappears())
         tapAbove(any("record.room"))
-        tap(any("room.addThing"))
+        let addThing = any("room.addThing")
+        XCTAssertTrue(app.reach(addThing, shortDrags: true))
+        addThing.tap()
         type("Synthetic lamp", in: "thing.name")
-        tap(any("record.before.synthetic"))
-        XCTAssertTrue(app.reach(any("record.photo.before")))
+        addPhoto()
         capture("thing-form-\(locale)")
     }
 
@@ -78,7 +86,8 @@ final class BelongingsFlowTests: XCTestCase {
         XCTAssertTrue(any("serial.value").appears(timeout: 30))
         capture("serial")
         tap(any("serial.value"))
-        app.alerts.buttons.element(boundBy: 0).tap()
+        app.alerts.buttons["Confirm"].tap()
+        XCTAssertTrue(any("serial.value").disappears())
         XCTAssertTrue(any("thing.serial").appears())
         XCTAssertTrue((any("thing.serial").value as? String)?.contains("12345678") == true, "\(String(describing: any("thing.serial").value))")
         tap(any("editor.save"))

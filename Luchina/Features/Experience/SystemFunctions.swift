@@ -73,7 +73,7 @@ struct SystemRequests: ViewModifier {
                 }
                 .environment(current)
                 // Before the setup there is no plan, so the guide must not lead to one.
-                .environment(\.inUrgentGuides, session == nil)
+                .environment(\.inUrgentGuides, session == nil || place.fromUrgent)
             }
             .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
                 closeQuestion()

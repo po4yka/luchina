@@ -1070,6 +1070,17 @@ extension XCUIApplication {
         return false
     }
 
+    func dismissEditorKeyboard(file: StaticString = #filePath, line: UInt = #line) {
+        // Drag the keyboard down from the form, above the fixed Urgent button.
+        let keyboard = keyboards.firstMatch
+        if keyboard.exists {
+            let top = coordinate(withNormalizedOffset: .zero)
+            top.withOffset(CGVector(dx: frame.midX, dy: keyboard.frame.minY * 0.65)).press(
+                forDuration: 0.05, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+            XCTAssertTrue(keyboard.disappears(), file: file, line: line)
+        }
+    }
+
     /// The tabs are in the bar, so `reach` reports them as covered.
     func openTab(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
         let tab = tabBars.buttons.element(boundBy: index)
