@@ -227,17 +227,7 @@ private struct MainTabs: View {
         // The user did not open the plan, so the request ends.
         .onChange(of: tab) { _, next in if next != .family, session.household == nil { function = nil } }
         .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop(); map.forgetPrivateRoute() } }
-        .sheet(item: $resumed) { place in
-            NavigationStack {
-                GuideView(place: place)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
-                        }
-                    }
-            }
-            .environment(\.openFunction, openFunction)
-        }
+        .sheet(item: $resumed) { place in resumedGuide(place) }
         .modifier(SystemRequests(prepare: closeForRequest, guidesClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
         .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
             // No other guide opens instead of the closed one.
@@ -292,6 +282,21 @@ private struct MainTabs: View {
                 UnlockView(tab: item)
             }
         }
+    }
+
+    private func resumedGuide(_ place: OpenGuide) -> some View {
+        var action: ((GuideFunction) -> Void)?
+        if !place.fromUrgentGuides { action = { target in openFunction(target) } }
+        return NavigationStack {
+            GuideView(place: place)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
+                    }
+                }
+        }
+        .environment(\.inUrgentGuides, place.fromUrgentGuides)
+        .environment(\.openFunction, action)
     }
 
     /// The function must be visible, so the app closes the other screens, as it does in the background.

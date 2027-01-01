@@ -100,6 +100,7 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(any("answers.urgent").appears())
         XCTAssertFalse(any("answers.write").exists)
         XCTAssertTrue(any("answers.urgent.guide").appears())
+        XCTAssertTrue(any("answers.urgent.guide").label.contains("CPR for an adult"))
         let notice = any("answers.review")
         XCTAssertTrue(notice.appears())
         XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.urgent.guide").frame.minY)
@@ -129,9 +130,14 @@ final class AnswerFlowTests: XCTestCase {
             tap(any("answers.open"))
             ask(question)
             // No scroll: the user does not know that there is more below.
-            XCTAssertTrue(any(help).becomesHittable(timeout: 10), locale)
+            // The region name and each number share the section identifier.
+            // Check the actual call control, never the region name.
+            let action = help == "answers.urgent" ? app.descendants(matching: .any)
+                .matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@", help, "112")).firstMatch : any(help)
+            XCTAssertTrue(action.becomesHittable(timeout: 10), locale)
             Thread.sleep(forTimeInterval: 1)
-            XCTAssertLessThanOrEqual(any(help).frame.maxY, app.tabBars.firstMatch.frame.minY + 1, locale)
+            XCTAssertTrue(action.isHittable, locale)
+            XCTAssertLessThanOrEqual(action.frame.maxY, app.tabBars.firstMatch.frame.minY + 1, locale)
             capture("urgent large text \(locale)")
             app.terminate()
         }
@@ -192,8 +198,8 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["speech.stop"].appears())
         capture("conversation large recording")
         app.buttons["speech.stop"].tap()
-        // The voice button appears after the safety check and can move the label.
-        // Check the final layout as soon as all three rows are present.
+        // The voice row must have space even while iOS finds voices.
+        // testTwoPeopleTalk checks that playback actually starts.
         let translation = app.staticTexts["[en] Er kommt um 15:30 Uhr."]
         let label = any("conversation.label")
         let rows = [translation, label, app.buttons["conversation.speak"].firstMatch]
