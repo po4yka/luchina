@@ -374,6 +374,7 @@ struct KnowledgeView: View {
     var store = PackageStore.shared
     @State private var query = ""
     @State private var prepared: GuideSelection?
+    @State private var indexed: GuideSelection?
     @State private var sources = SearchSources()
     @State private var opened: SearchTarget?
     @State private var speech = SpeechInput()
@@ -408,8 +409,10 @@ struct KnowledgeView: View {
         let revision = PackageStore.shared.guideRevision
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         let selection = GuideSelection(app: app, revision: revision)
-        let catalog = words.isEmpty ? prepared == selection ? Guide.catalog(app) : Guide.ready(app) : nil
-        let cards = words.isEmpty ? catalog ?? [] : GuideSearch.shared(app).find(words)
+        // The emergency numbers must respond while the guides or the index are not ready.
+        let search = indexed == selection ? GuideSearch.shared(app) : GuideSearch.ready(app)
+        let found = words.isEmpty ? (prepared == selection ? Guide.catalog(app) : Guide.ready(app)) : search?.find(words)
+        let cards = found ?? []
         List {
             EmergencyCall(compact: textSize.isAccessibilitySize && !words.isEmpty).id(Self.start)
             if words.isEmpty, session?.urgent != false, cards.contains(where: { GuideTopics.fireIDs.contains($0.id) }) {
@@ -476,19 +479,19 @@ struct KnowledgeView: View {
                     WeatherLink()
                 }
                 if words.isEmpty, session?.urgent != false { outdoorLink(in: cards) }
-                if words.isEmpty, catalog == nil {
-                    GuidesLoading { prepared = selection }.id(selection)
-                } else if !words.isEmpty, GuideSearch.shared(app).isUnavailable(words) {
+                if found == nil {
+                    GuidesLoading()
+                } else if !words.isEmpty, search?.isUnavailable(words) == true {
                     Label(app.text("This guide is unavailable", table: "GuideBrowser"), systemImage: "info.circle")
                         .accessibilityIdentifier("guide.unavailable")
                 } else if cards.isEmpty {
                     // One row, because the next sections can have results.
-                    if GuideSearch.shared(app).isUnavailableEmergency(words) {
+                    if search?.isUnavailableEmergency(words) == true {
                         Label(app.text("No matching guide available", table: "GuideBrowser"), systemImage: "exclamationmark.triangle")
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
                         DetailLabel(title: app.text("No results"),
-                                    detail: GuideSearch.shared(app).hasMedical
+                                    detail: search?.hasMedical == true
                                         ? app.text("Try another word.", table: "Guides")
                                         : app.text("Try another word. This set has no medical instructions."),
                                     symbol: "magnifyingglass", color: .secondary)
@@ -514,8 +517,14 @@ struct KnowledgeView: View {
         .task(id: SearchSources.Query(words: words, packages: packages, app: app)) {
             await sources.search(.init(words: words, packages: packages, app: app))
         }
-        // The first letter must not wait for the index. If Return arrives during that wait, iOS leaves the keyboard open above the guide.
-        .task(id: selection) { await GuideSearch.prepare(app) }
+        // The list makes only the visible rows, so the row for the wait cannot do this work.
+        .task(id: selection) {
+            await Guide.prepare(app)
+            guard !Task.isCancelled else { return }
+            prepared = selection
+            await GuideSearch.prepare(app)
+            if !Task.isCancelled { indexed = selection }
+        }
         // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
         .navigationDestination(for: WeatherLink.Route.self) { _ in WeatherGuideList() }
         .navigationDestination(for: CoercionLink.Route.self) { _ in CoercionGuides() }
@@ -534,7 +543,7 @@ struct GuideSelection: Hashable {
 /// A row for the short time before the guides are ready. The other rows of the screen stay usable.
 struct GuidesLoading: View {
     @Environment(\.appLocale) private var app
-    let done: () -> Void
+    var done: () -> Void = {}
 
     var body: some View {
         ProgressView().frame(maxWidth: .infinity, minHeight: 44)

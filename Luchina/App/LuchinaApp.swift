@@ -207,6 +207,8 @@ private struct MainTabs: View {
         .task(id: GuideSelection(app: app, revision: PackageStore.shared.guideRevision)) {
             // Urgent and the guides must open without a wait.
             await GuideSearch.prepare(app)
+            // The iPhone search must not get the names of the earlier language after the current ones.
+            guard !Task.isCancelled else { return }
             #if DEBUG && targetEnvironment(simulator)
             if Vault.usesTestStore { return }
             #endif

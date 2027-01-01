@@ -1422,6 +1422,9 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     #expect(value(english, 0) == 2 && value(russian, 0) == 1)
     // An update can withdraw a guide, so nothing from the earlier revision stays.
     #expect(value(russian, 1) == 3 && prepared.ready(russian, 0) == nil && prepared.ready(english, 0) == nil)
+    // A late request for the earlier revision does not remove the current guides.
+    #expect(value(russian, 0) == 4 && prepared.ready(russian, 1) == 3)
+    made = 3
     #expect(value(russian, nil) == 4 && value(russian, nil) == 5 && prepared.ready(russian, 1) == 3)
 }
 

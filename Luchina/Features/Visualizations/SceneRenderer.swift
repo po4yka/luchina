@@ -864,6 +864,8 @@ extension VisualScene {
             model.addChild(node)
             floor = node
         }
+        // A stopped load has no shadow. Start again instead of a scene without it.
+        try Task.checkCancellation()
         colors = Array(repeating: nil, count: max(surface.nodes.count, joints?.nodes.count ?? 0))
         if !pose.contacts.isEmpty, let material = await SceneDrawing.Contact.material() {
             let plane = MeshResource.generatePlane(width: 1, depth: 1)

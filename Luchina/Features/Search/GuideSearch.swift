@@ -150,6 +150,10 @@ enum OrdinaryQuestions {
     }()
 }
 
+/// The guides for people that the answers compare with a question, also the withdrawn ones.
+/// The tested limits and the vectors of the model do not include `safe-location-sharing`. Test the answers again before you add it.
+private let answerDocuments = GuideLibrary.bundledDocuments.values.filter { !$0.id.hasPrefix("pet-") && $0.id != "safe-location-sharing" }.sorted { $0.id < $1.id }
+
 /// The texts that a model of meaning compares with a question: the title with the scope and each phrase of the guides for people, and the ordinary questions.
 struct GuideMeaningText: Sendable {
     /// Nothing for an ordinary question.
@@ -158,7 +162,7 @@ struct GuideMeaningText: Sendable {
     let text: String
 
     static let bundled: [Self] = {
-        let documents = GuideLibrary.bundledDocuments.values.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
+        let documents = answerDocuments
         let urgent = Set(SearchTerms.urgent.map(\.id))
         return GuidePhrases.bundled.sorted { $0.key < $1.key }.flatMap { language, guides in
             documents.compactMap { guide in
@@ -172,7 +176,7 @@ struct GuideMeaningText: Sendable {
 
 /// All guides for people in one index, for the answers. `docs/ANSWERS.md` describes it. It also has withdrawn guides, so that a similar guide does not take their place.
 private let guideIndexes: [String: GuideIndex] = {
-    let documents = GuideLibrary.bundledDocuments.values.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
+    let documents = answerDocuments
     let urgent = Set(SearchTerms.urgent.map(\.id))
     return Dictionary(uniqueKeysWithValues: GuidePhrases.bundled.map { language, guides in
         let phrases = guides.filter { !$0.key.hasPrefix("pet-") }.sorted { $0.key < $1.key }.flatMap { id, phrases in
@@ -413,6 +417,11 @@ struct GuideSearch: Sendable {
     /// The index for the shared library. All screens use the same one.
     static func shared(_ app: AppLocale, library: GuideLibrary = .bundled) -> GuideSearch {
         prepared.value(app, library.revision) { GuideSearch(app, library: library) }
+    }
+
+    /// The index for the shared library, or nothing while it is not ready.
+    static func ready(_ app: AppLocale) -> GuideSearch? {
+        GuideLibrary.loaded?.revision.flatMap { prepared.ready(app, $0) }
     }
 
     /// Makes the guides and the index before a screen needs them.
@@ -970,6 +979,8 @@ final class PreparedGuides<Value: Sendable>: Sendable {
         return saved.withLock { saved in
             if let found = saved.first(where: { $0.app == app && $0.revision == revision }) { return found.value }
             let value = make()
+            // A late request for an earlier library must not remove the current guides.
+            guard saved.allSatisfy({ $0.revision <= revision }) else { return value }
             saved = Array(([(app, revision, value)] + saved.filter { $0.revision == revision }).prefix(Self.limit))
             return value
         }
