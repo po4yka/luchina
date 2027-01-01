@@ -21,6 +21,7 @@ import SwiftUI
         .compass,
         .sky,
         .departure,
+        .pack,
         .pressure,
         .measure,
         .container,

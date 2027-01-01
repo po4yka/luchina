@@ -15,3 +15,15 @@ All seven tools work without a network and with a locked plan. They save no inpu
 - No text calls a result safe.
 
 All sources were read on 1 January 2027.
+
+## Backpack weight
+
+[PackView](../Luchina/Features/Tools/PackView.swift), [pack.rs](../Core/src/pack.rs). Guide: `go-bag`.
+
+| Value | Source | Limits |
+| --- | --- | --- |
+| Child: 15% of the body weight | [American Academy of Pediatrics](https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Backpack-Safety.aspx) | For school backpacks |
+| Adult: 20% of the body weight | [Scouting America](https://www.scouting.org/health-and-safety/gen-faq/) gives 20% to 25% for backpacking. This is the lower value. | A youth organization and not an authority. [Isle Royale National Park](https://www.nps.gov/isro/planyourvisit/packing-guide.htm) gives 30%. |
+| 1 litre of water weighs 1 kg | [USGS](https://www.usgs.gov/water-science-school/science/water-density) | The container is a separate item |
+
+The user can enter a tested limit in place of these percentages. A change between the body weight and a tested limit clears the field, and so does a change between an item and water. A person without a weight has an unknown limit and receives nothing. The core moves one item at a time from the largest excess to the largest free capacity. It selects the lightest item that is sufficient, or else the heaviest item that fits. No move puts another person above the limit. An item that the user marks stays with its carrier. The result is one possible division and not always the best one. The screen shows the excess that remains. The core adds whole micrograms, so a load of whole pounds can be equal to the limit.
