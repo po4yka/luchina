@@ -39,7 +39,8 @@ if [[ "$phase" != build ]]; then
     plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
     home=(HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
     family=(FamilyFlowTests)
-    tools=(SupplyFlowTests NoticeFlowTests QuakeFlowTests DepartureFlowTests)
+    tools=(SupplyFlowTests NoticeFlowTests QuakeFlowTests DepartureFlowTests
+        CalculatorFlowTests)
     water=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests)
     experience=(ExperienceFlowTests)
     gallery=(VisualizationFlowTests/testGalleryControlsAndAllTenModels
