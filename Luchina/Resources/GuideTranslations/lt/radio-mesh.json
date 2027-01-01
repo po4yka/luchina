@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Kaip sukurti LoRa radijo tinklą",
+    "/scope": "Maži radijo įrenginiai, perduodantys trumpas žinutes be interneto ar mobiliojo ryšio.",
+    "/terms": "Meshtastic LoRa mazgas tinklinis radijo ryšys žinutės be interneto kartotuvas kanalas raktas toli",
+    "/steps/0/text": "Šiai sistemai kiekvienam žmogui reikia mažo LoRa radijo įrenginio, kuris veikia su Meshtastic ir turi Bluetooth. Telefonas prie jo prisijungia per Bluetooth. Radijo įrenginiai perduoda vieni kitų trumpas žinutes be mobiliojo ryšio. Skambučių, nuotraukų ar interneto puslapių jie neperduoda. Turėdami tik vieną radijo įrenginį nesusisieksite su niekuo.",
+    "/steps/1/text": "Prieš pirkdami ar įjungdami radijo įrenginį, patikrinkite leidžiamą dažnį, galią ir siuntimo trukmę. Kitam regionui skirtas įrenginys gali naudoti dažnių juostą, kuri jūsų gyvenamojoje vietoje draudžiama. Nieko nesiųskite, kol programėlėje nenustatėte savo regiono. Eilės tvarka nurodyta kitame veiksme. Privačiam tinklui nenaudokite radijo mėgėjų režimo: jis žinutes siunčia nešifruotas ir jam reikia leidimo.",
+    "/steps/1/regional/GE/text": "Sakartvele prieš pirkdami ar įjungdami radijo įrenginį nacionaliniame dažnių plane patikrinkite leidžiamą juostą, galią ir siuntimo trukmę. Meshtastic turi kelis Europos nustatymus. Patikrinkite šias ribas savo modeliui ir tiksliai tiems nustatymams, kuriuos ketinate naudoti. Jei nesate tikri, prieš siųsdami paklauskite Ryšių komisijos. Regioną nustatykite pagal kitą veiksmą. Privačiam tinklui nenaudokite radijo mėgėjų režimo. Jam reikia leidimo ir jis žinutes siunčia nešifruotas.",
+    "/steps/2/text": "Prieš įjungdami radijo įrenginį, prijunkite anteną. Be jos įrenginys gali sugesti. Kai kurie įrenginiai buvo parduoti su pasikartojančiais raktais. Naujame įrenginyje įdiekite naujausią įrenginio programinę aparatinę įrangą iš oficialios svetainės, visiškai atkurkite pradinius nustatymus (taip ištrinami nustatymai ir raktai), išjunkite buvimo vietos bendrinimą kiekviename kanale ir tik tada nustatykite leidžiamą regioną bei sukurkite naujus raktus.",
+    "/steps/3/text": "Sukurkite savo kanalą su nauju raktu ir perduokite jį susitikę. Numatytąjį kanalą gali skaityti bet kas. Kiekviename įrenginyje naudokite tą patį radijo parengtinį nustatymą ir dažnio lizdą. Jei lizdas parenkamas automatiškai, naudokite ir tą patį pagrindinio kanalo pavadinimą. Išjunkite buvimo vietos bendrinimą kiekviename kanale, nes kiti veikimo zonoje gali matyti, kur esate. Nesiųskite savo kanalo į internetą per MQTT. Pasirinkę parengtinį nustatymą, vėl patikrinkite regioną. Jis gali automatiškai pasikeisti.",
+    "/steps/4/text": "Palikite įprastą įrenginio vaidmenį, vadinamą CLIENT. Vieną radijo įrenginį pastatykite aukščiau, pavyzdžiui, prie viršutinio aukšto lango, ir išbandykite ryšį tarp savo adresų. Sienos, kalvos ir atstumas reiškia daugiau, nei parašyta ant dėžutės. Nedirbkite ant stogo ar netoli elektros linijų.",
+    "/steps/5/text": "Siųskite trumpas žinutes. Žinutės retransliavimas rodo tik tai, kad žinutę išgirdo netoliese esantis radijo įrenginys. Pristatymo rodiklis gali klaidinti ir niekada nerodo, kad žmogus žinutę perskaitė. Paprašykite į svarbias žinutes atsakyti. Vardas prie kanalo žinutės neįrodo, kas ją išsiuntė. Sutarkite ryšio laiką.",
+    "/steps/6/text": "Net naudojant privatų raktą kiti gali matyti, kad jūsų radijo įrenginys siunčia ir kurie įrenginiai keičiasi paketais. Jei radijo įrenginys pamestas ar pavogtas, visuose kituose pakeiskite kanalo raktą. Nenaudokite tinklinio radijo ryšio, kad pasislėptumėte nuo žmogaus, kuris gali ieškoti signalo."
+  },
+  "phrases": [
+    "kaip šeimai įrengti meshtastic",
+    "kurį lora regioną pasirinkti",
+    "pavogė mano meshtastic įrenginį, ką pakeisti",
+    "kaip sukurti privatų meshtastic kanalą",
+    "ar lora tinklas veikia be mobiliojo ryšio",
+    "kur pastatyti lora įrenginį"
+  ]
+}

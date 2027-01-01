@@ -1,0 +1,81 @@
+{
+  "content": "ef2f0c5ccf2addff",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "24ab737529ba5e8f",
+      "findings": [
+        {
+          "text": "Guides, No sound: \"Zvuk nejde\" sounds like a defect of the audio.",
+          "resolution": "Corrected to \"Bez zvuku. Řiďte se viditelným rytmem.\""
+        },
+        {
+          "text": "hazardous-spill: \"nákladu a výparů\" can mean that both hazards must be present.",
+          "resolution": "Corrected to \"Telefon nepoužívejte poblízku hořlavého nákladu ani výparů.\""
+        },
+        {
+          "text": "sinking-car: \"mimo auto\" can lose the requirement to be clear of the car.",
+          "resolution": "Corrected. The final text is \"Volejte, jakmile budete bezpečně mimo auto.\", because a later check found that \"dál od auta\" can delay the call."
+        },
+        {
+          "text": "suspicious-item: \"z dohledu předmětu\" makes the position behind cover unclear.",
+          "resolution": "Corrected in more than one step. The final text is \"ukryjte se za pevnou překážku tak, aby na vás od předmětu nebylo vidět\"."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "74dc9dfb6dec74c4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "74dc9dfb6dec74c4",
+      "findings": [
+        {
+          "text": "suspicious-item: the text says that the caller cannot see the item. The caller must be hidden from the item.",
+          "resolution": "Corrected. The text now says that the caller cannot be seen from the item."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "ffb8c52268958b18",
+      "findings": [
+        {
+          "text": "suspicious-item: \"která vás od předmětu úplně zakryje\" is not correct Czech.",
+          "resolution": "Corrected to \"tak, aby na vás od předmětu nebylo vidět\"."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "ffb8c52268958b18",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "ef2f0c5ccf2addff",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "ef2f0c5ccf2addff",
+      "findings": []
+    }
+  ]
+}

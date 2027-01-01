@@ -6,9 +6,9 @@ import Testing
 
 private let files = Phrasebook.read("Phrasebook")
 
-@Test func `all 22 languages have all phrases`() throws {
+@Test func `all 31 languages have all phrases`() throws {
     let book = Phrasebook(files: files)
-    #expect(Phrasebook.languages.count == 22 && book.available == Phrasebook.languages)
+    #expect(Phrasebook.languages.count == 31 && book.available == Phrasebook.languages)
     #expect(Set(book.phrases.map(\.topic)) == Set(Phrase.Topic.allCases))
 }
 
@@ -34,7 +34,7 @@ private let files = Phrasebook.read("Phrasebook")
     changed["ka"] = Data(#"{"format":1,"language":"ka","phrases":{"yes":"დიახ"}}"#.utf8)
     changed["de"] = files["fr"]
     let book = Phrasebook(files: changed)
-    #expect(!book.available.contains("ka") && !book.available.contains("de") && book.available.count == 20)
+    #expect(!book.available.contains("ka") && !book.available.contains("de") && book.available.count == 29)
     #expect(Phrasebook(files: [:]).available.isEmpty)
 }
 

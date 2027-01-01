@@ -73,6 +73,7 @@ struct VisualizationPlayer: View {
         .onAppear { visible = true }
         .onDisappear { visible = false; playback.stop() }
         .onScrollVisibilityChange(threshold: 0.01) { if !$0 { playback.stop() } }
+        .onChange(of: language.language, initial: true) { playback = ScenePlayback(scene.keyPoses(readIn: language)) }
         .onChange(of: phase) { if phase != .active { playback.stop() } }
         .onChange(of: unavailable) { if unavailable { playback.stop() } }
         .onChange(of: reducedMotion) { playback.stop(reducedMotion: reducedMotion) }

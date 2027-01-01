@@ -1,0 +1,78 @@
+{
+  "content": "f93b53567c1caa21",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "65fefaa777475dbe",
+      "findings": [
+        {
+          "text": "unexploded-device callWarning: \"or if unsure\" was limited to doubt about the distance.",
+          "resolution": "Corrected: «агар шубҳа дошта бошед» covers each doubt."
+        },
+        {
+          "text": "gas-cylinder callWarning: \"may be leaking\" was not clear as a possibility.",
+          "resolution": "Corrected: «Агар эҳтимоли ихроҷи газ бошад»."
+        },
+        {
+          "text": "gas-smell callWarning: the same problem as in gas-cylinder.",
+          "resolution": "Corrected in the same way."
+        },
+        {
+          "text": "crash-occupant callWarning: the verb form «барояд» did not show that the leak is in progress.",
+          "resolution": "Corrected: «мебаромада бошад»."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "548bc353bb4b2479",
+      "findings": [
+        {
+          "text": "suspicious-item callWarning: the text did not say from where the person must be out of sight.",
+          "resolution": "Corrected: «то аз назди ашё намоён набошед»."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "4d42902072c26ed6",
+      "findings": [
+        {
+          "text": "rubble-witness callWarning: the text did not say from what the person must move away.",
+          "resolution": "Corrected: «аз он ҷой дур шавед»."
+        },
+        {
+          "text": "Guides, \"Not reviewed by a medical professional.\": the sentence had no object.",
+          "resolution": "Corrected: «Инро мутахассиси тиб насанҷидааст»."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "4d42902072c26ed6",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "f93b53567c1caa21",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "f93b53567c1caa21",
+      "findings": []
+    }
+  ]
+}

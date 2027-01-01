@@ -95,7 +95,7 @@ private func recordedContent(_ data: Data) throws -> String {
         #expect(try recordedContent(data) == GuideReview.content(#require(GuideLibrary.bundledFiles[id])), "\(id)")
     }
     let text = String(decoding: GuideReview.interface, as: UTF8.self)
-    for language in AppLanguage.allCases {
+    for language in AppLanguage.allCases where GuideReview.languages.contains(language.rawValue) {
         #expect(text.contains(AppLocale(language: language, region: "001").text("Not reviewed by a medical professional.", table: "Guides")))
     }
 }
@@ -103,7 +103,7 @@ private func recordedContent(_ data: Data) throws -> String {
 @Test func `every bundled guide is valid and has a supported symbol`() throws {
     #expect(GuideLibrary.bundledFiles.count >= 9)
     for (id, data) in GuideLibrary.bundledFiles {
-        let guide = try GuideDocument.load(data, id: id)
+        let guide = try GuideDocument.load(data, id: id, bundled: true)
         #expect(UIImage(systemName: guide.symbol) != nil, "\(id)")
         for step in guide.steps {
             if let image = step.illustration { #expect(UIImage(named: image.name) != nil, "\(id)") }
@@ -173,7 +173,7 @@ func `every guide is in the list and in the search unless its version is withdra
 @Test func `only a discreet guide includes the discreet text in its code`() throws {
     let changed = GuideReview.discreetInterface + Data("x".utf8)
     for (id, data) in GuideLibrary.bundledFiles {
-        let isDiscreet = try GuideDocument.load(data, id: id).discreet == true
+        let isDiscreet = try GuideDocument.load(data, id: id, bundled: true).discreet == true
         #expect((GuideReview.content(data) != GuideReview.content(data, discreet: changed)) == isDiscreet, "\(id)")
     }
     // The first 16 hexadecimal digits of SHA-256, as in `verify-guides.py`.

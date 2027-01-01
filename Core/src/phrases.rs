@@ -136,11 +136,12 @@ impl PhraseIndex {
     }
 
     /// The nearest phrase describes danger to life, and the text is about a person or a place.
-    pub fn is_danger(&self, text: &str, ordinary: Vec<String>) -> bool {
+    pub fn is_danger(&self, text: &str, ordinary: Vec<String>, language: &str) -> bool {
         self.find(text, ordinary).first().is_some_and(|best| {
             best.danger
                 && !is_price(text)
-                && (best.score >= DANGER && is_here(text) || best.score >= CLEAR && !is_plan(text))
+                && (best.score >= DANGER && is_here(text, language)
+                    || best.score >= CLEAR && !is_plan(text, language))
         })
     }
 
@@ -216,9 +217,9 @@ mod tests {
             text: "my car fell into the river".into(),
             danger: true,
         }]);
-        assert!(index.is_danger("my car is in the river", vec![]));
-        assert!(!index.is_danger("Can I park my car near the river for free?", vec![]));
-        assert!(!index.is_danger("What does a car at the river COST?", vec![]));
+        assert!(index.is_danger("my car is in the river", vec![], "en"));
+        assert!(!index.is_danger("Can I park my car near the river for free?", vec![], "en"));
+        assert!(!index.is_danger("What does a car at the river COST?", vec![], "en"));
     }
 
     #[test]
@@ -295,13 +296,13 @@ mod tests {
             phrase("home-fire", "smoke in my flat", true),
             phrase("water-supply", "how much water do I store", false),
         ]);
-        assert!(index.is_danger("There is smoke in our flat", Vec::new()));
+        assert!(index.is_danger("There is smoke in our flat", Vec::new(), "en"));
         for text in [
             "How do I prepare for smoke in my flat?",
             "How much water do we store?",
             "",
         ] {
-            assert!(!index.is_danger(text, Vec::new()), "{text}");
+            assert!(!index.is_danger(text, Vec::new(), "en"), "{text}");
         }
     }
 }

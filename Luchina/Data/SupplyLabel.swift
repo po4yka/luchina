@@ -415,8 +415,10 @@ private enum LabelWords {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: Locale(identifier: "en_US_POSIX"))
     }
 
-    static let fillers: Set<String> = ["de", "del", "of", "th", "st", "nd", "rd", "er"]
+    /// "2027 m. balandžio 3 d." in Lithuanian and "2027. gada 3. aprīlis" in Latvian.
+    static let fillers: Set<String> = ["de", "del", "of", "th", "st", "nd", "rd", "er", "m", "men", "d", "gada"]
     static let per = Set("per na на pro je pour par por w в у ogni cada".split(separator: " ").map(String.init))
+        .union(LanguageWords.labels.flatMap { folded($0.per).split(separator: " ").map(String.init) })
 
     static let units: [String: (StockUnit, Decimal)] = {
         let groups: [(String, StockUnit, Decimal)] = [
@@ -427,7 +429,12 @@ private enum LabelWords {
             ("servings serving порции порция порціи порціи порція portionen portion portions porciones porzioni porcje porcji ულუფა", .serving, 1),
             ("wh", .wattHour, 1),
         ]
-        return groups.reduce(into: [:]) { table, group in
+        let own = LanguageWords.labels.flatMap { label in
+            [(label.millilitre, StockUnit.litre, Decimal(string: "0.001")!), (label.litre, .litre, 1), (label.gram, .kilogram, Decimal(string: "0.001")!),
+             (label.kilogram, .kilogram, 1), (label.piece, .piece, 1), (label.serving, .serving, 1)]
+        } + [("dkg dag", .kilogram, Decimal(string: "0.01")!)]
+        // The common words come last, so they win.
+        return (own + groups).reduce(into: [:]) { table, group in
             for word in group.0.split(separator: " ") { table[folded(String(word))] = (group.1, group.2) }
         }
     }()
@@ -445,7 +452,9 @@ private enum LabelWords {
         "oct october okt oktober octobre octubre ott ottobre paz pazdziernik pazdziernika окт октябрь октября жов жовтень жовтня ოქტ ოქტომბერი ოქტომბრის",
         "nov november novembre noviembre lis listopad listopada ноя нояб ноябрь ноября лис листопад листопада ნოე ნოემბერი ნოემბრის",
         "dec december dez dezember decembre dic diciembre dicembre gru grudzien grudnia дек декабрь декабря гру грудень грудня დეკ დეკემბერი დეკემბრის",
-    ].map { $0.split(separator: " ").map { folded(String($0)) } }
+    ].enumerated().map { index, common in
+        ([common] + LanguageWords.labels.map { $0.months[index] }).flatMap { $0.split(separator: " ").map { folded(String($0)) } }
+    }
 
     static func month(_ word: String) -> Int? {
         let word = folded(word)
@@ -462,7 +471,7 @@ private enum LabelWords {
         "consumarsi", "consumare entro", "scad", "scade", "scadenza",
         "najlepiej spożyć", "należy spożyć", "spożyć przed", "termin przydatności", "przydatności do", "data ważności", "ważne do", "ważny do",
         "ვარგის*", "ვადა",
-    ]
+    ] + LanguageWords.labels.flatMap(\.expiry)
     private static let production = [
         "mfg*", "mfd", "manufactur*", "production*", "produced*", "prod", "packed*", "packaged*", "pkd", "made on", "packing date", "pack date",
         "изготовл*", "изгот", "произвед*", "производств*", "выработ*", "расфасов*", "фасов*", "упакован*", "упаковки", "розлив*",
@@ -473,16 +482,17 @@ private enum LabelWords {
         "prodotto il", "produzione", "confezionat*", "imbottigliat*",
         "wyprodukowan*", "produkcji", "pakowania", "zapakowan*",
         "დამზად*", "წარმოებ*", "გამოშვებ*",
-    ]
+    ] + LanguageWords.labels.flatMap(\.production)
     private static let phrases = expiry.map { (folded($0), LabelDate.Meaning.expiry) } + production.map { (folded($0), .production) }
 
     /// The only words that can stand between a phrase and its date. "Ab", "с" and "from" start a period, so they are not here.
     private static let connectors = Set("""
     date data datum дата end ende the on by day bis zum am do до конца кінця avant le la fin de du d preference antes del el mes preferentemente preferente
     entro il fine di preferibilmente przed koncem dnia მდე
-    """.split { $0.isWhitespace }.map { folded(String($0)) })
+    """.split { $0.isWhitespace }.map { folded(String($0)) } + LanguageWords.labels.flatMap { folded($0.connectors).split(separator: " ").map(String.init) })
     private static let durations = ["month*", "monat*", "мес*", "міс*", "mois", "mes*", "miesi*", "day*", "tag*", "jour*", "dia*", "giorn*", "dni*", "дн*", "ден*", "сут*",
                                     "год", "года", "лет", "рік", "роки", "років", "year*", "jahr*", "ans", "anos", "anni", "lat", "თვ*", "დღ*", "წელ*"].map(folded)
+        + LanguageWords.labels.flatMap(\.durations).map(folded)
     private static let american = ["best by", "best if used", "use by", "exp", "expires", "expiry", "expiration", "sell by"]
 
     private static func words(_ text: String) -> String {

@@ -76,10 +76,12 @@ import UIKit
                     }
                 }
                 // The caption changes when the motion starts. A quiet reader needs about a second for 20 characters.
-                for pose in poses.dropFirst().dropLast() {
-                    for language in AppLanguage.allCases {
-                        let caption = AppLocale(language: language, region: "GE").text(pose.caption, table: "Visualizations")
-                        #expect(Float(caption.count) / 20 <= pose.travel + pose.hold, "\(scene) \(language) \(caption)")
+                for language in AppLanguage.allCases {
+                    let app = AppLocale(language: language, region: "GE"), times = try #require(scene.keyPoses(readIn: app), "\(scene)")
+                    for (pose, time) in zip(poses, times).dropFirst().dropLast() {
+                        let caption = app.text(pose.caption, table: "Visualizations")
+                        #expect(Float(caption.count) / 20 <= time.travel + time.hold + 0.001, "\(scene) \(language) \(caption)")
+                        #expect(time.position == pose.position && time.travel == pose.travel && time.hold >= pose.hold)
                     }
                 }
             }

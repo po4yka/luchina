@@ -163,10 +163,11 @@ struct Guide: Identifiable {
     }
 
     /// Resolve references in the language of the steps. Only the current library can supply a destination.
-    func related(at step: Int, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
+    /// A caller that asks for many steps gives the complete catalog, because it takes time to make.
+    func related(at step: Int, in app: AppLocale, library: GuideLibrary = .bundled, catalog: [Guide]? = nil) -> [Guide] {
         guard steps.indices.contains(step), !discreet || GuideTopics.routes[id] != nil else { return [] }
         if WeatherGuides.ids.contains(id) {
-            return WeatherGuides.links(from: self, step: step, in: Guide.catalog(app, library: library))
+            return WeatherGuides.links(from: self, step: step, in: catalog ?? Guide.catalog(app, library: library))
                 .filter { other in
                     !steps[step].links.contains(other.id) && !steps[step].destinations.contains { $0.id == other.id }
                 }
@@ -207,9 +208,9 @@ struct Guide: Identifiable {
         }
         if isInjury && !library.guides.contains(where: { $0.id == id && $0.version == version }) { return [] }
         var ids = discreet ? GuideTopics.routes[id] ?? [] : routes + injuryRoutes(at: step)
-        guard !ids.isEmpty || text.contains(where: "“«„".contains) else { return [] }
+        guard !ids.isEmpty || text.contains(where: "“«„”".contains) else { return [] }
         let language = app.guides.language
-        if text.contains(where: "“«„".contains) {
+        if text.contains(where: "“«„”".contains) {
             for other in library.guides where !ids.contains(other.id) && other.id != id {
                 guard let title = other.title[language.rawValue] ?? other.title["en"], Self.names(title, in: text) else { continue }
                 ids.append(other.id)
@@ -272,7 +273,8 @@ extension Guide {
 
     /// Finds an exact card title in the quotation marks of the guide languages.
     static func names(_ title: String, in text: String) -> Bool {
-        ["“\(title)”", "«\(title)»", "„\(title)“", "„\(title)”"].contains { text.contains($0) }
+        // Most steps do not have the title, and one search is faster than five.
+        text.contains(title) && ["“\(title)”", "«\(title)»", "„\(title)“", "„\(title)”", "”\(title)”"].contains { text.contains($0) }
     }
 
     init(_ guide: GuideDocument, _ requested: AppLanguage, region: String = AppLocale.worldwide) {

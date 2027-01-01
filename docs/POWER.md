@@ -1,6 +1,6 @@
 # Electricity and backup power
 
-Open **Now → Power outage** or **Guides → Browse guides → What is unavailable? → No electricity**. Both lists use the same six groups. Each list uses the current catalog. The reader omits links to missing and withdrawn cards. The region selects the emergency contacts independently of the interface language. The emergency instructions are available in English and Russian. Search words and interface labels cover all nine languages.
+Open **Now → Power outage** or **Guides → Browse guides → What is unavailable? → No electricity**. Both lists use the same six groups. Each list uses the current catalog. The reader omits links to missing and withdrawn cards. The region selects the emergency contacts independently of the interface language. The emergency instructions are available in English and Russian. Search words and interface labels cover all interface languages.
 
 ## Guide register
 

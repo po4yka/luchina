@@ -1,0 +1,110 @@
+{
+  "content": "eaf5678fefc93b0b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "d81510348cbe23b8",
+      "findings": [
+        {
+          "text": "Guides, \"No sound. Follow the visible beat.\": the Kazakh text tells the person to look at the beats, not to follow the rhythm.",
+          "resolution": "Corrected: «Экранда көрсетілген ырғақты ұстаныңыз.»"
+        },
+        {
+          "text": "suspicious-item, callWarning: the Kazakh text says that the item must not be visible, not that the person must be out of sight.",
+          "resolution": "Rejected at this check. Accepted later, after the second model gave the same finding again."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "e7b9483e1ce985c8",
+      "findings": [
+        {
+          "text": "DiscreetGuides, \"Not reviewed by a specialist in support for victims of violence.\": the text can be read as \"the specialist has not examined the victims\".",
+          "resolution": "Corrected: «Зорлықтан зардап шеккендерге қолдау көрсететін маман тексермеген.»"
+        },
+        {
+          "text": "rubble-witness, callWarning: the wording for a suspected gas leak is weaker than in the other warnings.",
+          "resolution": "Corrected. The same wording was corrected in the other guides that have it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "e7b9483e1ce985c8",
+      "findings": [
+        {
+          "text": "suspicious-item, callWarning: the text tells the caller to go where the item is not visible. The caller can stay partly exposed.",
+          "resolution": "Corrected: the caller goes fully behind cover."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "22811a178988f7d5",
+      "findings": [
+        {
+          "text": "suspicious-item, callWarning: the corrected text still adds the condition that the item must not be visible.",
+          "resolution": "Corrected: «Қоңырау шалмас бұрын қалқаның артына толық тасаланыңыз.»"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "22811a178988f7d5",
+      "findings": [
+        {
+          "text": "unexploded-device, callWarning: «Қоңырау шалу үшін орныңыздан қозғалмаңыз» can be read as \"stay where you are in order to call\".",
+          "resolution": "Corrected in the warning and in step 4: «Қоңырау шаламын деп орныңыздан қозғалмаңыз.»"
+        },
+        {
+          "text": "Question, suspicious-item, callWarning: «жанында» can mean only \"right beside\" the item.",
+          "resolution": "Corrected: «маңында», as in the gas warnings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "9c2d93bc2a6952bf",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "9c2d93bc2a6952bf",
+      "findings": [
+        {
+          "text": "hazardous-spill, callWarning: \"away from flammable cargo or vapours\" can be read as \"away from one of the two\".",
+          "resolution": "Corrected: «тұтанғыш жүктен де, будан да алыс жерде»."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "eaf5678fefc93b0b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "eaf5678fefc93b0b",
+      "findings": []
+    }
+  ]
+}

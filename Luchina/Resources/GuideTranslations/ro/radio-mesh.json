@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Configurați o rețea radio mesh LoRa",
+    "/scope": "Radiouri mici care transmit texte scurte fără internet sau rețea mobilă.",
+    "/terms": "meshtastic lora nod noduri rețea radio mesh text fără rețea repetor canal cheie distanță mare",
+    "/steps/0/text": "Pentru această configurare, fiecare persoană are nevoie de un radio LoRa mic, care funcționează cu Meshtastic și are Bluetooth. Telefonul se conectează la el prin Bluetooth. Fiecare radio retransmite mesajele scurte ale celorlalte radiouri, fără rețea mobilă. Nu transmit apeluri, fotografii sau pagini web. Un singur radio nu vă leagă de nimeni.",
+    "/steps/1/text": "Verificați frecvența, puterea și timpul de emisie permise înainte de a cumpăra sau de a porni un radio. Un dispozitiv pentru altă regiune poate folosi o bandă ilegală acolo unde locuiți. Nu transmiteți nimic până când nu ați setat regiunea în aplicație. Pasul următor arată ordinea. Nu folosiți modul de radioamator pentru o rețea privată: transmite mesajele fără criptare și necesită autorizație.",
+    "/steps/1/regional/GE/text": "În Georgia, înainte de a cumpăra sau de a porni un radio, verificați în planul național de frecvențe banda, puterea și timpul de emisie permise. Meshtastic are mai multe setări europene. Verificați aceste limite pentru modelul dumneavoastră și pentru setările exacte pe care vreți să le folosiți. Dacă nu sunteți sigur, întrebați Comisia pentru Comunicații înainte de a transmite. Urmați pasul următor ca să setați regiunea. Nu folosiți modul de radioamator pentru o rețea privată. Acesta necesită autorizație și transmite mesajele fără criptare.",
+    "/steps/2/text": "Montați antena înainte de a porni radioul. Fără ea, radioul se poate defecta. Unele dispozitive au fost vândute cu aceleași chei ca alte dispozitive. La un dispozitiv nou, instalați firmware-ul actual de pe site-ul oficial, faceți o resetare completă (aceasta șterge setările și cheile), dezactivați partajarea locației pe fiecare canal și abia apoi setați regiunea permisă și creați chei noi.",
+    "/steps/3/text": "Creați propriul canal cu o cheie nouă și transmiteți-o personal, față în față. Oricine poate citi mesajele de pe canalul implicit. Folosiți aceeași presetare radio și același slot de frecvență pe fiecare dispozitiv. Dacă slotul este automat, folosiți și același nume pentru canalul principal. Dezactivați partajarea locației pe fiecare canal, altfel cei aflați în raza de acoperire ar putea vedea unde sunteți. Nu transmiteți mesajele de pe canal pe internet prin MQTT. Verificați din nou regiunea după ce alegeți presetarea. Se poate schimba automat.",
+    "/steps/4/text": "Păstrați rolul obișnuit al dispozitivului, numit CLIENT. Puneți un radio mai sus, de exemplu la o fereastră de la etaj, și testați legătura între adresele dumneavoastră. Pereții, dealurile și distanța contează mai mult decât ce scrie pe cutie. Nu lucrați pe acoperiș sau lângă linii electrice.",
+    "/steps/5/text": "Trimiteți mesaje scurte. O retransmitere vă arată numai că un radio din apropiere a auzit mesajul. Un indicator de livrare poate induce în eroare și nu vă arată niciodată că persoana a citit mesajul. Rugați persoana să răspundă la mesajele importante. Un nume pe un mesaj din canal nu dovedește cine l-a trimis. Stabiliți orele la care dați de știre.",
+    "/steps/6/text": "Chiar și cu o cheie privată, alții pot vedea că radioul dumneavoastră transmite și ce radiouri fac schimb de pachete. Dacă un radio este pierdut sau furat, schimbați cheia canalului pe toate celelalte. Nu folosiți o rețea mesh ca să vă ascundeți de cineva care ar putea căuta semnalul."
+  },
+  "phrases": [
+    "cum configurez meshtastic pentru familie",
+    "ce regiune lora aleg",
+    "mi s-a furat nodul meshtastic, ce schimb",
+    "cum fac un canal meshtastic privat",
+    "merge rețeaua lora fără semnal mobil",
+    "unde pun un nod lora"
+  ]
+}

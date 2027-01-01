@@ -87,6 +87,7 @@
 		27717931D53F314D2B4034DA /* BookSharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B9134EF8A4CA202A17419F /* BookSharing.swift */; };
 		284CC350A45DEF735E67DC6B /* SyntheticLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76851EEDBE87B68A87F6E4FB /* SyntheticLabel.swift */; };
 		28A8B989B8F2FCA2D35C5FE7 /* SupplyScan.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 55EFB01B35DEC483DF9452BD /* SupplyScan.xcstrings */; };
+		28AF8A3AC6707BF218EBA89D /* LanguageWords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A7DCEA13F5972BCE9DD7E7 /* LanguageWords.swift */; };
 		298BB1302007AAF898554E92 /* Books.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FD66742E5D6AF39BC230E67C /* Books.xcstrings */; };
 		299FD8AF33664934A02460DE /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD2A4959F1624730FB6F601 /* ComparisonView.swift */; };
 		29B48CB1D7FCDDC1011375B5 /* StoredPowerPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43B336982BDD26F3B650CF2 /* StoredPowerPlan.swift */; };
@@ -518,6 +519,7 @@
 		F4D77991A9EC546FC56426DA /* Valhalla-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = D54E1A7A039D58D004F3BF5E /* Valhalla-LICENSE.txt */; };
 		F5D42F0E30B151FE72064FA5 /* HomePlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4727FADFC57EFD6F4A6B0DF /* HomePlan.swift */; };
 		F6398AE7921CE2CDABB9C1B3 /* PressureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322E4B354B67A158B0BB9D3F /* PressureView.swift */; };
+		F6E0FA5700E7A060804FFC20 /* LanguageWords.json in Resources */ = {isa = PBXBuildFile; fileRef = B1FA02CB8E794416688A15A2 /* LanguageWords.json */; };
 		F7525370439A57A8490B02AD /* StudySources.json in Resources */ = {isa = PBXBuildFile; fileRef = F34B885730EA40B0F32F5DAB /* StudySources.json */; };
 		F84BEBC8F668F936724DF632 /* AnswerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D9E57453B983A70A0F83FA /* AnswerModel.swift */; };
 		F98589AE576B6B119537DFF4 /* Outage.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FFEDB9DDBA8357037C4D72FF /* Outage.xcstrings */; };
@@ -617,6 +619,7 @@
 		13B590FF69F1A9CF1F55B31D /* SupplyLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplyLabel.swift; sourceTree = "<group>"; };
 		13CA413134F0CA10D95D0843 /* Connectivity.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Connectivity.xcstrings; sourceTree = "<group>"; };
 		1441EB449922CDFCB083B8AA /* independent-4-en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "independent-4-en.json"; sourceTree = "<group>"; };
+		14A7DCEA13F5972BCE9DD7E7 /* LanguageWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageWords.swift; sourceTree = "<group>"; };
 		16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		16FA25F37C373C6711BBCD6B /* PackageTrust.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageTrust.swift; sourceTree = "<group>"; };
 		1763A79505013C6944AF25A5 /* Water.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Water.xcstrings; sourceTree = "<group>"; };
@@ -918,6 +921,7 @@
 		B025E5FBD27A5701103A5E24 /* RecordPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordPhotos.swift; sourceTree = "<group>"; };
 		B114F28223052BF1F1775EDB /* HelplineSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelplineSection.swift; sourceTree = "<group>"; };
 		B1778A4BAFC35F9EA559285E /* CheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckIn.swift; sourceTree = "<group>"; };
+		B1FA02CB8E794416688A15A2 /* LanguageWords.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = LanguageWords.json; sourceTree = "<group>"; };
 		B28EAF735FF522B32875A87C /* Guides */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Guides; path = Luchina/Resources/Guides; sourceTree = SOURCE_ROOT; };
 		B28F0C2A60D127222407C3C3 /* independent-3-ru.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "independent-3-ru.json"; sourceTree = "<group>"; };
 		B2C4D5271B6997AB776EC905 /* BelongingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BelongingsTests.swift; sourceTree = "<group>"; };
@@ -1133,6 +1137,7 @@
 				0F3E074237FFEFD252AE5246 /* Helplines.xcstrings */,
 				BB5DDFB7DE85F5C343296D56 /* Home.xcstrings */,
 				16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */,
+				B1FA02CB8E794416688A15A2 /* LanguageWords.json */,
 				25895DE789EBDD96A0907E1A /* Licenses.txt */,
 				D49DC40C2FCCB8AF346153C5 /* Light.xcstrings */,
 				B5A26D58BAC5EA37D200CC4D /* LiveTimer.xcstrings */,
@@ -1854,6 +1859,7 @@
 				A9F4166F0C0EE86D10B743CE /* Household.swift */,
 				BD440C50C6D7F453BCD4AFAB /* Inventory.swift */,
 				199980D954F3400A078BE1D5 /* LabelRecognition.swift */,
+				14A7DCEA13F5972BCE9DD7E7 /* LanguageWords.swift */,
 				AFECFA3F813BF9C96B2BB4B1 /* LegacyPlan.swift */,
 				FDF1D8D3405ED26E9085DAE9 /* LocalFile.swift */,
 				DFDA58C09C4537A811BD2A3F /* Maps.swift */,
@@ -2011,15 +2017,34 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				az,
+				cs,
+				da,
 				de,
+				el,
 				en,
 				es,
+				et,
+				fi,
 				fr,
+				hu,
+				hy,
 				it,
 				ka,
+				kk,
+				ky,
+				lt,
+				lv,
 				pl,
+				pt,
+				ro,
 				ru,
+				sl,
+				sv,
+				tg,
+				tk,
 				uk,
+				uz,
 			);
 			mainGroup = 2EBE6AF7A56907DD9B72478D;
 			minimizedProjectReferenceProxies = 1;
@@ -2117,6 +2142,7 @@
 				1F673F9E4CC147D337709E56 /* Helplines.xcstrings in Resources */,
 				206F053FD443C7AA36C07072 /* Home.xcstrings in Resources */,
 				E8D6D5D234360886001A1092 /* InfoPlist.xcstrings in Resources */,
+				F6E0FA5700E7A060804FFC20 /* LanguageWords.json in Resources */,
 				CFE0A635F0AB44AE534489FD /* Licenses.txt in Resources */,
 				D3103567DB2DE0ABD8B8FB33 /* Light.xcstrings in Resources */,
 				AB8B9B4908EB301758288CDA /* LiveTimer.xcstrings in Resources */,
@@ -2303,6 +2329,7 @@
 				E92B4AE7DBBC811F4F57D831 /* InventoryView.swift in Sources */,
 				B9022CC95E190293C090ABBB /* KnowledgeView.swift in Sources */,
 				57E2F2A3D1F257BC6289EAE0 /* LabelRecognition.swift in Sources */,
+				28AF8A3AC6707BF218EBA89D /* LanguageWords.swift in Sources */,
 				469E805B8D44AD51B3323418 /* LegacyPlan.swift in Sources */,
 				52BAA0151E1E28A7EF730233 /* LightView.swift in Sources */,
 				DCEF13FE604FBA1504C72ACD /* LimbAidStudies.swift in Sources */,

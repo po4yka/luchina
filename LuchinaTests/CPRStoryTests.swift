@@ -52,9 +52,12 @@ import Testing
                     #expect(simd_distance(figure.joints.position("wrist" + side.suffix), figure.person.pose[side].wrist) < 0.005, "\(scene) \(pose.position)")
                 }
             }
+        }
+        for language in AppLanguage.allCases {
+            let app = AppLocale(language: language, region: "GE")
             // The scene opens at rest in the first pose, so its caption has no time limit.
-            for language in AppLanguage.allCases where pose.position > 0 && pose.position < 1 {
-                let caption = AppLocale(language: language, region: "GE").text(pose.caption, table: "Visualizations")
+            for pose in try #require(scene.keyPoses(readIn: app)) where pose.position > 0 && pose.position < 1 {
+                let caption = app.text(pose.caption, table: "Visualizations")
                 #expect(Float(caption.count) / 20 <= pose.travel + pose.hold + 0.001, "\(scene) \(language) \(caption)")
             }
         }

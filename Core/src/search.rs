@@ -2,10 +2,8 @@
 //!
 //! Each word becomes a key in Latin letters. A word in Cyrillic, Georgian or Latin letters then has almost the same key.
 
-use std::{
-    collections::{HashMap, HashSet},
-    sync::LazyLock,
-};
+use crate::languages::{ByLanguage, join};
+use std::collections::{HashMap, HashSet};
 
 /// The input order is the order of entries with the same result.
 #[derive(Clone, uniffi::Record)]
@@ -34,7 +32,7 @@ pub(crate) const TYPO: f32 = 0.6;
 const TRANSLATED: f32 = 0.6;
 
 /// Words without a subject. They are keys, not spellings.
-pub(crate) const STOP: &[&str] = &[
+const STOP: &[&str] = &[
     // English
     "a an and are at but by can cannot cant do does for from get has have he her him his how i in is it me my no not of off on or our out she the they this to up was we what when with without you your",
     // Russian and Ukrainian
@@ -79,7 +77,7 @@ const PAIN: &str = "pain pains hurt hurts ache aching боль боли боли
 const SMELL: &str = "smell smells odor odour stink запах пахнет воняет пахне тхне смердить riecht geruch gestank stinkt odeur sent pue olor huele odore puzza puzzo zapach czuć śmierdzi სუნი";
 /// Together with a negation, these words tell that a person needs resuscitation.
 const BREATH: &str = "breathing breathe breath breathes дышит дышат дыхания дихає дихання atmet atmung respire respiration respira respiración respiro oddycha oddechu სუნთქავს სუნთქვა pulse пульс пульса пульсу puls pouls pulso polso tętna პულსი";
-pub(crate) const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
+const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
 /// These also stand after the word.
 const NOT_AFTER: &str = "nicht pas plus нет немає";
 /// "Cannot breathe" is a different subject, because the person is conscious.
@@ -459,44 +457,55 @@ const PERSON: f32 = 0.5;
 fn fold(letter: char, out: &mut String) {
     let latin = match letter {
         'a'..='z' | '0'..='9' => return out.push(letter),
-        'ä' | 'à' | 'â' | 'á' | 'ã' | 'å' | 'ą' | 'æ' => "a",
+        'ä' | 'à' | 'â' | 'á' | 'ã' | 'å' | 'ą' | 'æ' | 'ă' | 'ā' => "a",
         'ç' | 'ć' | 'č' => "c",
-        'é' | 'è' | 'ê' | 'ë' | 'ę' | 'ě' => "e",
-        'í' | 'ì' | 'î' | 'ï' => "i",
-        'ł' => "l",
-        'ñ' | 'ń' => "n",
-        'ö' | 'ó' | 'ò' | 'ô' | 'õ' | 'ø' | 'œ' => "o",
-        'ś' | 'š' | 'ß' => "s",
-        'ü' | 'ú' | 'ù' | 'û' => "u",
+        'ď' | 'đ' => "d",
+        'é' | 'è' | 'ê' | 'ë' | 'ę' | 'ě' | 'ė' | 'ē' | 'ə' => "e",
+        'ğ' | 'ģ' => "g",
+        'í' | 'ì' | 'î' | 'ï' | 'į' | 'ī' | 'ı' => "i",
+        'ķ' => "k",
+        'ł' | 'ļ' | 'ľ' => "l",
+        'ñ' | 'ń' | 'ņ' | 'ň' => "n",
+        'ö' | 'ó' | 'ò' | 'ô' | 'õ' | 'ø' | 'œ' | 'ő' | 'ō' => "o",
+        'ř' => "r",
+        'ś' | 'š' | 'ß' | 'ș' | 'ş' => "s",
+        'ț' | 'ţ' | 'ť' => "t",
+        'ü' | 'ú' | 'ù' | 'û' | 'ű' | 'ů' | 'ų' | 'ū' => "u",
         'ý' | 'ÿ' => "i",
         'ź' | 'ż' | 'ž' => "z",
-        'а' | 'ა' => "a",
+        'а' | 'ა' | 'ә' | 'α' | 'ά' => "a",
         'б' | 'ბ' => "b",
-        'в' | 'ვ' => "v",
-        'г' | 'ґ' | 'გ' | 'ღ' => "g",
-        'д' | 'დ' => "d",
-        'е' | 'ё' | 'є' | 'э' | 'ე' => "e",
-        'ж' | 'з' | 'ზ' | 'ჟ' => "z",
-        'и' | 'й' | 'і' | 'ї' | 'ы' | 'ი' | 'ჯ' => "i",
-        'к' | 'კ' | 'ქ' | 'ყ' => "k",
-        'л' | 'ლ' => "l",
-        'м' | 'მ' => "m",
-        'н' | 'ნ' => "n",
-        'о' | 'ო' => "o",
-        'п' | 'პ' | 'ფ' => "p",
-        'р' | 'რ' => "r",
-        'с' | 'ს' => "s",
-        'т' | 'თ' | 'ტ' => "t",
-        'у' | 'უ' => "u",
-        'ф' => "f",
-        'х' | 'ხ' | 'ჰ' => "h",
+        'в' | 'ვ' | 'β' => "v",
+        'г' | 'ґ' | 'გ' | 'ღ' | 'ғ' | 'γ' => "g",
+        'д' | 'დ' | 'δ' => "d",
+        'е' | 'ё' | 'є' | 'э' | 'ე' | 'ε' | 'έ' => "e",
+        'ж' | 'з' | 'ზ' | 'ჟ' | 'ζ' => "z",
+        'и' | 'й' | 'і' | 'ї' | 'ы' | 'ი' | 'ჯ' | 'ӣ' => "i",
+        'η' | 'ή' | 'ι' | 'ί' | 'ϊ' | 'ΐ' | 'υ' | 'ύ' | 'ϋ' | 'ΰ' => "i",
+        'к' | 'კ' | 'ქ' | 'ყ' | 'қ' | 'κ' => "k",
+        'л' | 'ლ' | 'λ' => "l",
+        'м' | 'მ' | 'μ' => "m",
+        'н' | 'ნ' | 'ң' | 'ν' => "n",
+        'о' | 'ო' | 'ө' | 'ў' | 'ο' | 'ό' | 'ω' | 'ώ' => "o",
+        'п' | 'პ' | 'ფ' | 'π' => "p",
+        'р' | 'რ' | 'ρ' => "r",
+        'с' | 'ს' | 'σ' | 'ς' => "s",
+        'т' | 'თ' | 'ტ' | 'τ' => "t",
+        'у' | 'უ' | 'ұ' | 'ү' | 'ӯ' => "u",
+        'ф' | 'φ' => "f",
+        'х' | 'ხ' | 'ჰ' | 'һ' | 'ҳ' | 'χ' => "h",
+        'θ' => "th",
+        'ξ' => "ks",
+        'ψ' => "ps",
         'ц' | 'ც' | 'წ' => "ts",
-        'ч' | 'ჩ' | 'ჭ' => "ch",
+        'ч' | 'ჩ' | 'ჭ' | 'ҷ' => "ch",
         'ш' | 'щ' | 'შ' => "sh",
         'ძ' => "dz",
         'ю' => "iu",
         'я' => "ia",
         'ь' | 'ъ' => "",
+        // One Armenian letter for two.
+        'և' => "եւ",
         other => return out.push(other),
     };
     out.push_str(latin);
@@ -527,6 +536,18 @@ const ELISIONS: &[&str] = &[
 /// The letters "ä", "ö" and "ü" on a keyboard that does not have them.
 const UMLAUTS: [(&str, &str); 3] = [("ae", "a"), ("oe", "o"), ("ue", "u")];
 
+/// Two Greek letters for one sound. People who type Greek in Latin letters write the sound.
+const GREEK_SOUNDS: [(char, &str, &str); 8] = [
+    ('ε', "ιί", "i"),
+    ('ο', "ιί", "i"),
+    ('α', "ιί", "e"),
+    ('ο', "υύ", "u"),
+    ('μ', "π", "b"),
+    ('ν', "τ", "d"),
+    ('γ', "κ", "g"),
+    ('γ', "γ", "g"),
+];
+
 /// `word` has only the letters from `fold`.
 fn key(word: &str, is_latin: bool) -> Vec<char> {
     let mut latin = word.replace(['y', 'j'], "i");
@@ -555,24 +576,38 @@ pub(crate) fn words(text: &str) -> Vec<Word> {
     let mut words = Vec::new();
     let mut word = String::new();
     let mut is_latin = true;
+    let mut last = ' ';
     for letter in text.chars().flat_map(char::to_lowercase).chain([' ']) {
         match letter {
             // "L'eau" has the word "eau".
-            '\'' | '’' if is_latin && ELISIONS.contains(&word.as_str()) => {
+            '\'' | '’' | '‘' if is_latin && ELISIONS.contains(&word.as_str()) => {
                 words.push((key(&word, true), std::mem::take(&mut word), true));
             }
             // Accents as separate characters, and the signs inside a word.
-            '\u{300}'..='\u{36f}' | '\'' | '’' | 'ʼ' | '`' | '´' => {}
+            '\u{300}'..='\u{36f}' | '\'' | '’' | 'ʼ' | 'ʻ' | '‘' | '`' | '´' => {}
             // A copied text can have invisible characters in a word.
             '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{2060}'..='\u{206f}' | '\u{feff}' => {}
+            // Armenian has the signs of a question, a stress and an exclamation inside a word.
+            '\u{55b}'..='\u{55e}' if letter != '\u{55d}' => {}
             _ if letter.is_alphanumeric() => {
-                is_latin &= letter < '\u{250}';
-                fold(letter, &mut word);
+                is_latin &= letter < '\u{250}' || letter == 'ə';
+                let sound = GREEK_SOUNDS
+                    .iter()
+                    .find(|(first, second, _)| *first == last && second.contains(letter));
+                if let Some((_, _, sound)) = sound {
+                    word.pop();
+                    word.push_str(sound);
+                    last = ' ';
+                } else {
+                    fold(letter, &mut word);
+                    last = letter;
+                }
             }
             _ if word.is_empty() => {}
             _ => {
                 words.push((key(&word, is_latin), std::mem::take(&mut word), is_latin));
                 is_latin = true;
+                last = ' ';
             }
         }
     }
@@ -616,33 +651,61 @@ struct Vocabulary {
     breath: Vec<Word>,
     stopped: Vec<Word>,
     other_words: Vec<Word>,
+    /// Ordinary words of the language that look like a danger in the common lists or in its own.
+    harmless: Vec<Word>,
     oneself: Vec<Word>,
     carry: Vec<Word>,
     blood: Vec<Blood>,
 }
 
-static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
+static VOCABULARY: ByLanguage<Vocabulary> = ByLanguage::new(|own| Vocabulary {
     states: STATES
         .iter()
-        .map(|(language, groups)| (*language, groups.iter().map(|group| words(group)).collect()))
+        .copied()
+        .chain(own.map(|own| (own.code, own.states)))
+        .map(|(language, groups)| (language, groups.iter().map(|group| words(group)).collect()))
         .collect(),
-    reaction: words(REACTION),
-    service: words(SERVICE),
+    reaction: words(&join(REACTION, own, |own| own.reaction)),
+    service: words(&join(SERVICE, own, |own| own.service)),
     signs: SIGNS
         .iter()
-        .map(|(a, b, state, is_weak)| (words(a), words(b), *state, *is_weak))
+        .copied()
+        .chain(own.into_iter().flat_map(|own| {
+            let pairs = own.signs.iter().zip(SIGNS);
+            pairs.map(|((a, b), sign)| (*a, *b, sign.2, sign.3))
+        }))
+        .map(|(a, b, state, is_weak)| (words(a), words(b), state, is_weak))
         .collect(),
-    preparation: words(PREPARATION),
-    here: words(HERE),
-    adult: words(ADULT),
-    everyday: EVERYDAY.iter().map(|group| words(group)).collect(),
-    breath: words(&format!("{BREATH} {BREATHED}")),
-    stopped: words(&format!("{NOT} {STOPPED}")),
+    preparation: words(&join(PREPARATION, own, |own| own.preparation)),
+    here: words(&join(HERE, own, |own| own.here)),
+    adult: words(&join(ADULT, own, |own| own.adult)),
+    everyday: (0..EVERYDAY.len())
+        .map(|line| {
+            words(&format!(
+                "{} {}",
+                EVERYDAY[line],
+                own.map_or("", |own| own.everyday[line])
+            ))
+        })
+        .collect(),
+    breath: [
+        words(&join(BREATH, own, |own| own.breath)),
+        words(&join(BREATHED, own, |own| own.breathed)),
+    ]
+    .concat(),
+    stopped: [
+        words(&join(NOT, own, |own| own.not)),
+        words(&join(STOPPED, own, |own| own.stopped)),
+    ]
+    .concat(),
     other_words: words(OTHER_WORDS),
+    harmless: words(own.map_or("", |own| own.harmless)),
     oneself: words(ONESELF),
     carry: words(CARRY),
     blood: BLOOD
         .iter()
+        .copied()
+        .chain(own.map(|own| (own.code, own.blood)))
         .map(|(language, [blood, ordinary, phrases, danger])| Blood {
             language,
             words: words(blood),
@@ -711,6 +774,18 @@ impl Vocabulary {
 
     /// The states of a complete text. A state without a guide of its own is `NO_GUIDE`.
     fn states(&self, words: &[Word], language: &str) -> Vec<usize> {
+        // They keep their place, because the distance between two words counts.
+        let words: Vec<Word> = words
+            .iter()
+            .map(|word| {
+                if self.harmless.contains(word) {
+                    (Vec::new(), String::new(), word.2)
+                } else {
+                    word.clone()
+                }
+            })
+            .collect();
+        let words = &words[..];
         let near = |index: usize, group: &[Word]| {
             let near = &words[index.saturating_sub(4)..words.len().min(index + 5)];
             near.iter().any(|word| is_in(group, word))
@@ -769,39 +844,70 @@ enum Rank {
     Spouse,
 }
 
-static RANKS: LazyLock<HashMap<Word, Rank>> = LazyLock::new(|| {
+static RANKS: ByLanguage<HashMap<Word, Rank>> = ByLanguage::new(|own| {
     [
-        (BLOW, Rank::Blow),
-        (REFLEXIVE, Rank::Blow),
-        (PEOPLE, Rank::Person),
-        (CHILD, Rank::Person),
-        (SPOUSE, Rank::Spouse),
+        (join(BLOW, own, |own| own.blow), Rank::Blow),
+        (REFLEXIVE.into(), Rank::Blow),
+        (join(PEOPLE, own, |own| own.people), Rank::Person),
+        (join(CHILD, own, |own| own.child), Rank::Person),
+        (join(SPOUSE, own, |own| own.spouse), Rank::Spouse),
     ]
     .into_iter()
-    .flat_map(|(list, rank)| words(list).into_iter().map(move |word| (word, rank)))
+    .flat_map(|(list, rank)| words(&list).into_iter().map(move |word| (word, rank)))
     .collect()
 });
 
 /// The words for a person with three letters.
-static SHORT: LazyLock<HashSet<Vec<char>>> = LazyLock::new(|| {
-    [PEOPLE, SPOUSE]
-        .into_iter()
-        .flat_map(keys)
-        .filter(|word| word.len() == 3)
-        .collect()
+static SHORT: ByLanguage<HashSet<Vec<char>>> = ByLanguage::new(|own| {
+    [
+        join(PEOPLE, own, |own| own.people),
+        join(SPOUSE, own, |own| own.spouse),
+    ]
+    .iter()
+    .flat_map(|list| keys(list))
+    .filter(|word| word.len() == 3)
+    .collect()
 });
 
-static MEANINGS: LazyLock<Meanings> = LazyLock::new(|| Meanings {
+static MEANINGS: ByLanguage<Meanings> = ByLanguage::new(|own| Meanings {
     groups: vec![
-        (IS_BABY, words(BABY)),
-        (IS_CHILD, words(CHILD)),
-        (IS_PAIN, words(PAIN)),
-        (IS_SMELL, words(SMELL)),
+        (IS_BABY, words(&join(BABY, own, |own| own.baby))),
+        (IS_CHILD, words(&join(CHILD, own, |own| own.child))),
+        (IS_PAIN, words(&join(PAIN, own, |own| own.pain))),
+        (IS_SMELL, words(&join(SMELL, own, |own| own.smell))),
     ],
-    breath: words(BREATH),
-    not: words(NOT),
-    not_after: words(NOT_AFTER),
-    can: words(CAN),
+    breath: words(&join(BREATH, own, |own| own.breath)),
+    not: words(&join(NOT, own, |own| own.not)),
+    not_after: words(&join(NOT_AFTER, own, |own| own.not_after)),
+    can: words(&join(CAN, own, |own| own.can)),
+});
+
+/// The keys of `STOP`. A subject in the language of the interface wins over a word of another language: "veri" is blood in Estonian and has the key of "very".
+pub(crate) static STOPPED_KEYS: ByLanguage<HashSet<Vec<char>>> = ByLanguage::new(|own| {
+    let mut stop: HashSet<Vec<char>> = STOP.iter().flat_map(|words| keys(words)).collect();
+    if let Some(own) = own {
+        let lists = [
+            own.blood[0],
+            own.breath,
+            own.pain,
+            own.smell,
+            own.baby,
+            own.child,
+            own.blow,
+            own.health,
+        ];
+        let signs = own.signs.iter().flat_map(|(a, b)| [*a, *b]);
+        for key in lists
+            .into_iter()
+            .chain(signs)
+            .chain(own.everyday)
+            .flat_map(keys)
+        {
+            stop.remove(&key);
+        }
+        stop.extend(keys(own.stop));
+    }
+    stop
 });
 
 impl Meanings {
@@ -931,9 +1037,9 @@ struct Part {
 }
 
 impl Part {
-    fn new(text: &str) -> Self {
+    fn new(text: &str, language: &str) -> Self {
         let words = words(text);
-        let meanings = MEANINGS.find(&words).concat();
+        let meanings = MEANINGS.get(language).find(&words).concat();
         let mut words: Vec<Vec<char>> = words.into_iter().map(|word| word.0).collect();
         words.sort_unstable();
         words.dedup();
@@ -1044,7 +1150,8 @@ pub struct TextSubject {
 #[derive(uniffi::Object)]
 pub struct SearchIndex {
     cards: Vec<Card>,
-    stop: HashSet<Vec<char>>,
+    /// The language of the interface.
+    language: String,
 }
 
 impl SearchIndex {
@@ -1078,7 +1185,8 @@ impl SearchIndex {
 #[uniffi::export]
 impl SearchIndex {
     #[uniffi::constructor]
-    pub fn new(entries: Vec<SearchEntry>) -> Self {
+    pub fn new(entries: Vec<SearchEntry>, language: String) -> Self {
+        let (vocabulary, ranks) = (VOCABULARY.get(&language), RANKS.get(&language));
         let cards = entries
             .into_iter()
             .map(|entry| {
@@ -1086,14 +1194,14 @@ impl SearchIndex {
                 text.sort_unstable();
                 text.dedup();
                 let names = words(&entry.names);
-                let title = Part::new(&entry.title);
+                let title = Part::new(&entry.title, &language);
                 let count =
                     |meaning: char| title.meanings.iter().filter(|m| **m == meaning).count();
                 // Each word for a baby is also a word for a child.
                 let person = match (count(IS_BABY), count(IS_CHILD)) {
                     _ if words(&entry.title)
                         .iter()
-                        .any(|word| is_in(&VOCABULARY.adult, word)) =>
+                        .any(|word| is_in(&vocabulary.adult, word)) =>
                     {
                         None
                     }
@@ -1104,7 +1212,7 @@ impl SearchIndex {
                     states: names
                         .iter()
                         .flat_map(|word| {
-                            VOCABULARY.states.iter().filter_map(move |(_, groups)| {
+                            vocabulary.states.iter().filter_map(move |(_, groups)| {
                                 groups[..NO_GUIDE]
                                     .iter()
                                     .position(|group| is_in(group, word))
@@ -1113,12 +1221,12 @@ impl SearchIndex {
                         .collect(),
                     title,
                     person,
-                    names: Part::new(&entry.names),
-                    terms: Part::new(&entry.terms),
+                    names: Part::new(&entry.names, &language),
+                    terms: Part::new(&entry.terms, &language),
                     // A person, a blow or a fall is in the translations of many guides and does not tell the subject.
                     translated: words(&entry.translated)
                         .into_iter()
-                        .filter(|word| !RANKS.contains_key(word))
+                        .filter(|word| !ranks.contains_key(word))
                         .map(|word| word.0)
                         .collect(),
                     text,
@@ -1128,28 +1236,29 @@ impl SearchIndex {
                 }
             })
             .collect();
-        let stop = STOP.iter().flat_map(|words| keys(words)).collect();
-        Self { cards, stop }
+        Self { cards, language }
     }
 
     /// The subjects of a complete sentence. `search` is for a person who still writes: it also finds the start of a word and each word in the text of a card.
     pub fn subjects(&self, text: &str, language: &str) -> Vec<TextSubject> {
         let text: String = text.chars().take(QUERY_LIMIT).collect();
         let all = words(&text);
+        let (vocabulary, stop) = (VOCABULARY.get(language), STOPPED_KEYS.get(language));
         let terms: Vec<(&Word, Vec<char>)> = all
             .iter()
             .enumerate()
-            .zip(MEANINGS.find(&all))
-            .filter(|((index, _), _)| !VOCABULARY.is_carried(&all, *index))
+            .zip(MEANINGS.get(language).find(&all))
+            .filter(|((index, _), _)| !vocabulary.is_carried(&all, *index))
             .map(|((index, word), mut meanings)| {
-                if !meanings.contains(&NO_BREATH) && VOCABULARY.has_no_breath(&all, index) {
+                if !meanings.contains(&NO_BREATH) && vocabulary.has_no_breath(&all, index) {
                     meanings.push(NO_BREATH);
                 }
                 (word, meanings)
             })
             .filter(|(word, meanings)| {
                 !meanings.is_empty()
-                    || !self.stop.contains(&word.0) && !crate::answers::is_question_word(&word.0)
+                    || !stop.contains(&word.0)
+                        && !crate::answers::is_question_word(&word.0, language)
             })
             .collect();
         let cards: Vec<&Card> = self.cards.iter().filter(|card| !card.general).collect();
@@ -1168,8 +1277,8 @@ impl SearchIndex {
                 // A translated word does not tell a subject: "died" in the terms about grief must not hide "I want to die".
                 let is_subject = |m: &Match, least: f32| m.subject > least && !m.is_translated;
                 // They stay in the text, so the other word of "Is the road closed?" is not the only one.
-                let is_no_subject = VOCABULARY.other_words.contains(word)
-                    || VOCABULARY.blood(word, language).is_some();
+                let is_no_subject = vocabulary.other_words.contains(word)
+                    || vocabulary.blood(word, language).is_some();
                 let find = |card: &&Card| {
                     if meanings.is_empty() {
                         if is_no_subject {
@@ -1210,9 +1319,9 @@ impl SearchIndex {
                     .count()
             })
             .collect();
-        let states = VOCABULARY.states(&all, language);
-        let is_plan = all.iter().any(|word| is_in(&VOCABULARY.preparation, word));
-        let everyday: Vec<Option<usize>> = terms.iter().map(|t| VOCABULARY.everyday(t.0)).collect();
+        let states = vocabulary.states(&all, language);
+        let is_plan = all.iter().any(|word| is_in(&vocabulary.preparation, word));
+        let everyday: Vec<Option<usize>> = terms.iter().map(|t| vocabulary.everyday(t.0)).collect();
         let mut found = Vec::new();
         for (index, card) in cards.iter().enumerate() {
             let used: Vec<usize> = (0..terms.len()).filter(|&t| matches[t][index].0).collect();
@@ -1273,12 +1382,14 @@ impl SearchIndex {
         let query: String = query.chars().take(QUERY_LIMIT).collect();
         let typing = query.chars().next_back().is_some_and(char::is_alphanumeric);
         let all = self.join(&words(&query));
-        let only_stop = all.iter().all(|word| self.stop.contains(&word.0));
+        let stop = STOPPED_KEYS.get(&self.language);
+        let (ranks, short) = (RANKS.get(&self.language), SHORT.get(&self.language));
+        let only_stop = all.iter().all(|word| stop.contains(&word.0));
         let last = all.last().map(|word| &word.0[..]);
         let mut terms: Vec<Term> = Vec::new();
-        for (word, meanings) in all.iter().zip(MEANINGS.find(&all)) {
-            let rank = RANKS.get(word).copied().unwrap_or(Rank::Subject);
-            let is_used = only_stop || !self.stop.contains(&word.0) || !meanings.is_empty();
+        for (word, meanings) in all.iter().zip(MEANINGS.get(&self.language).find(&all)) {
+            let rank = ranks.get(word).copied().unwrap_or(Rank::Subject);
+            let is_used = only_stop || !stop.contains(&word.0) || !meanings.is_empty();
             let word = is_used.then_some(&word.0[..]);
             // "Not breathing" is more than "breathing", so it is a term of its own.
             let same = meanings
@@ -1300,7 +1411,7 @@ impl SearchIndex {
             match word {
                 // "Мужа" is "муж". For other words, a stem of three letters is too short.
                 Some([stem @ .., 'a' | 'e' | 'i' | 'o' | 'u'])
-                    if found.score == 0. && rank >= Rank::Person && SHORT.contains(stem) =>
+                    if found.score == 0. && rank >= Rank::Person && short.contains(stem) =>
                 {
                     card.find(Some(stem), None, false)
                 }
@@ -1448,24 +1559,43 @@ impl SearchIndex {
 #[uniffi::export]
 pub fn tells_danger(text: &str, language: &str) -> bool {
     let text: String = text.chars().take(QUERY_LIMIT).collect();
-    !VOCABULARY.states(&words(&text), language).is_empty()
+    !VOCABULARY
+        .get(language)
+        .states(&words(&text), language)
+        .is_empty()
 }
 
 /// The text is about a person or a place, and not about a preparation.
-pub(crate) fn is_here(text: &str) -> bool {
-    !is_plan(text) && words(text).iter().any(|word| is_in(&VOCABULARY.here, word))
+pub(crate) fn is_here(text: &str, language: &str) -> bool {
+    let here = &VOCABULARY.get(language).here;
+    !is_plan(text, language) && words(text).iter().any(|word| is_in(here, word))
 }
 
 /// The text has a word of a preparation.
-pub(crate) fn is_plan(text: &str) -> bool {
-    words(text)
-        .iter()
-        .any(|word| is_in(&VOCABULARY.preparation, word))
+pub(crate) fn is_plan(text: &str, language: &str) -> bool {
+    let preparation = &VOCABULARY.get(language).preparation;
+    words(text).iter().any(|word| is_in(preparation, word))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// "Sinəsi" (his chest) looks like a Polish word for a son, and "bolýar" (it is) like a Slavic word for pain.
+    #[test]
+    fn a_word_of_the_language_has_no_meaning_of_another_language() {
+        for (language, text) in [
+            ("az", "sinəsi"),
+            ("tg", "сина"),
+            ("tk", "bolýar"),
+            ("kk", "болып"),
+            ("cs", "babička"),
+            ("ro", "infart zăpadă"),
+        ] {
+            let found = MEANINGS.get(language).find(&words(text));
+            assert!(found.iter().all(Vec::is_empty), "{text}: {found:?}");
+        }
+    }
 
     fn entry(id: &str, title: &str, terms: &str, urgent: bool) -> SearchEntry {
         SearchEntry {
@@ -1489,23 +1619,26 @@ mod tests {
             false,
         );
         water.text = "Прокипятите воду. Дайте ей остыть.".into();
-        SearchIndex::new(vec![
-            entry(
-                "call",
-                "Экстренный вызов",
-                "пожар кровотечение помощь 112",
-                true,
-            ),
-            entry(
-                "bleeding",
-                "Сильное кровотечение",
-                "кровь рана жгут Blutung სისხლდენა",
-                true,
-            ),
-            entry("fire", "Пожар дома", "огонь дым горит Feuer ხანძარი", true),
-            entry("burns", "Ожоги", "ожог кипяток огонь", false),
-            water,
-        ])
+        SearchIndex::new(
+            vec![
+                entry(
+                    "call",
+                    "Экстренный вызов",
+                    "пожар кровотечение помощь 112",
+                    true,
+                ),
+                entry(
+                    "bleeding",
+                    "Сильное кровотечение",
+                    "кровь рана жгут Blutung სისხლდენა",
+                    true,
+                ),
+                entry("fire", "Пожар дома", "огонь дым горит Feuer ხანძარი", true),
+                entry("burns", "Ожоги", "ожог кипяток огонь", false),
+                water,
+            ],
+            "en".into(),
+        )
     }
 
     #[test]
@@ -1686,41 +1819,48 @@ mod tests {
 
     #[test]
     fn chess_and_a_queue_are_not_a_danger() {
-        let index = SearchIndex::new(vec![
-            entry("heart", "Heart attack", "chest pain", true),
-            entry("attack", "Attaque", "attentat", true),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("heart", "Heart attack", "chest pain", true),
+                entry("attack", "Attaque", "attentat", true),
+            ],
+            "en".into(),
+        );
         let is_certain = |text: &str| index.subjects(text, "fr").iter().any(|s| s.is_certain);
         assert!(!is_certain("Who won the chess championship?"));
         assert!(!is_certain("Quelle est la file d'attente à la poste ?"));
         assert!(!is_certain("Attention à la marche"));
         assert!(is_certain("pain in the chest") && is_certain("un attentat"));
-        let index = SearchIndex::new(vec![entry(
-            "support",
-            "Close to you",
-            "close friend",
-            false,
-        )]);
+        let index = SearchIndex::new(
+            vec![entry("support", "Close to you", "close friend", false)],
+            "en".into(),
+        );
         assert!(
             index
                 .subjects("Is the bridge closed at night?", "en")
                 .is_empty()
         );
         // "Road" is also in another guide, so it does not become certain when "closed" is no subject.
-        let index = SearchIndex::new(vec![
-            SearchEntry {
-                names: "road crash".into(),
-                ..entry("crash", "Road crash", "road", true)
-            },
-            entry("winter", "Winter road", "road", false),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                SearchEntry {
+                    names: "road crash".into(),
+                    ..entry("crash", "Road crash", "road", true)
+                },
+                entry("winter", "Winter road", "road", false),
+            ],
+            "en".into(),
+        );
         assert!(
             !index
                 .subjects("Is the road closed?", "en")
                 .iter()
                 .any(|item| item.is_certain && item.id == "crash")
         );
-        let index = SearchIndex::new(vec![entry("phone", "Телефон", "пароль", false)]);
+        let index = SearchIndex::new(
+            vec![entry("phone", "Телефон", "пароль", false)],
+            "en".into(),
+        );
         assert!(index.subjects("во сколько паром", "ru").is_empty());
         assert!(!index.subjects("пароль телефона", "ru").is_empty());
     }
@@ -1737,23 +1877,26 @@ mod tests {
 
     #[test]
     fn words_of_different_emergencies_do_not_put_the_general_card_first() {
-        let index = SearchIndex::new(vec![
-            entry(
-                "call",
-                "Экстренный вызов",
-                "авария газ хлор наводнение вода утонул",
-                true,
-            ),
-            entry("chemical", "Химическая авария", "газ хлор", true),
-            entry("flood", "Наводнение", "наводнение вода", true),
-            entry(
-                "safer",
-                "Как сделать воду безопаснее",
-                "вода хлор кипятить",
-                false,
-            ),
-            entry("filter", "Фильтр", "фильтр", false),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry(
+                    "call",
+                    "Экстренный вызов",
+                    "авария газ хлор наводнение вода утонул",
+                    true,
+                ),
+                entry("chemical", "Химическая авария", "газ хлор", true),
+                entry("flood", "Наводнение", "наводнение вода", true),
+                entry(
+                    "safer",
+                    "Как сделать воду безопаснее",
+                    "вода хлор кипятить",
+                    false,
+                ),
+                entry("filter", "Фильтр", "фильтр", false),
+            ],
+            "ru".into(),
+        );
         let found = index.search("хлор для воды");
         assert_eq!(found[0], "safer");
         assert!(found.contains(&"call".into()));
@@ -1767,15 +1910,18 @@ mod tests {
     #[test]
     fn the_name_of_the_general_card_finds_it_first() {
         for (urgent, terms) in [(true, "пожар помощь"), (false, "")] {
-            let index = SearchIndex::new(vec![
-                entry("aircraft", "Экстренная посадка", "самолет вызов", true),
-                entry("fire", "Пожар дома", "огонь", true),
-                entry("phone", "Телефон", "телефон вызов", false),
-                SearchEntry {
-                    general: true,
-                    ..entry("call", "Экстренный вызов", terms, urgent)
-                },
-            ]);
+            let index = SearchIndex::new(
+                vec![
+                    entry("aircraft", "Экстренная посадка", "самолет вызов", true),
+                    entry("fire", "Пожар дома", "огонь", true),
+                    entry("phone", "Телефон", "телефон вызов", false),
+                    SearchEntry {
+                        general: true,
+                        ..entry("call", "Экстренный вызов", terms, urgent)
+                    },
+                ],
+                "en".into(),
+            );
             for query in ["экстренный вызов", "вызов экстренный", "экстренный выз"]
             {
                 assert_eq!(index.search(query)[0], "call", "{query}");
@@ -1837,25 +1983,28 @@ mod tests {
 
     #[test]
     fn a_state_is_urgent_and_an_ordinary_thing_is_not() {
-        let index = SearchIndex::new(vec![
-            SearchEntry {
-                names: "cooking pan fire kitchen".into(),
-                ..entry("pan", "Cooking fire", "", true)
-            },
-            SearchEntry {
-                names: "car in water".into(),
-                ..entry("flood", "Car in a flood", "", true)
-            },
-            SearchEntry {
-                names: "unconscious".into(),
-                ..entry("faint", "Recovery position", "", true)
-            },
-            entry("breath", "Resuscitation", "not breathing", true),
-            SearchEntry {
-                names: "sea goes back pulling meer zieht zurück".into(),
-                ..entry("wave", "Tsunami", "", true)
-            },
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                SearchEntry {
+                    names: "cooking pan fire kitchen".into(),
+                    ..entry("pan", "Cooking fire", "", true)
+                },
+                SearchEntry {
+                    names: "car in water".into(),
+                    ..entry("flood", "Car in a flood", "", true)
+                },
+                SearchEntry {
+                    names: "unconscious".into(),
+                    ..entry("faint", "Recovery position", "", true)
+                },
+                entry("breath", "Resuscitation", "not breathing", true),
+                SearchEntry {
+                    names: "sea goes back pulling meer zieht zurück".into(),
+                    ..entry("wave", "Tsunami", "", true)
+                },
+            ],
+            "en".into(),
+        );
         let is_certain = |text: &str| index.subjects(text, "en").iter().any(|s| s.is_certain);
         for text in [
             "Where can I buy a pan for the kitchen?",
@@ -1883,10 +2032,13 @@ mod tests {
 
     #[test]
     fn a_thing_to_take_with_you_is_no_suicide() {
-        let index = SearchIndex::new(vec![SearchEntry {
-            names: "самоубийство покончить собой покінчити собою".into(),
-            ..entry("suicide", "", "умереть", true)
-        }]);
+        let index = SearchIndex::new(
+            vec![SearchEntry {
+                names: "самоубийство покончить собой покінчити собою".into(),
+                ..entry("suicide", "", "умереть", true)
+            }],
+            "en".into(),
+        );
         let is_certain = |text: &str| index.subjects(text, "ru").iter().any(|s| s.is_certain);
         for text in [
             "Дверь ночью запирается, возьмите ключ с собой.",
@@ -1948,16 +2100,19 @@ mod tests {
 
     #[test]
     fn a_complete_sentence_has_only_its_own_subjects() {
-        let index = SearchIndex::new(vec![
-            SearchEntry {
-                names: "bleeding кровотечение".into(),
-                ..entry("bleeding", "Bleeding", "blood кровь рана", true)
-            },
-            SearchEntry {
-                names: "car snow".into(),
-                ..entry("snow", "Car in snow", "winter медицина", true)
-            },
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                SearchEntry {
+                    names: "bleeding кровотечение".into(),
+                    ..entry("bleeding", "Bleeding", "blood кровь рана", true)
+                },
+                SearchEntry {
+                    names: "car snow".into(),
+                    ..entry("snow", "Car in snow", "winter медицина", true)
+                },
+            ],
+            "en".into(),
+        );
         let ids = |text: &str| -> Vec<(String, bool)> {
             index
                 .subjects(text, "en")
@@ -1976,15 +2131,18 @@ mod tests {
         // Not the start of "медицина".
         assert!(ids("Где купить мёд").is_empty() && ids("").is_empty());
         // The general word "car" is also in other guides. With a second word, the subject is certain.
-        let index = SearchIndex::new(vec![
-            SearchEntry {
-                names: "car water sinking".into(),
-                ..entry("flood", "Car in a flood", "", true)
-            },
-            entry("snow", "Snow", "car", false),
-            entry("fuel", "Fuel", "car", false),
-            entry("breath", "Resuscitation", "not breathing", true),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                SearchEntry {
+                    names: "car water sinking".into(),
+                    ..entry("flood", "Car in a flood", "", true)
+                },
+                entry("snow", "Snow", "car", false),
+                entry("fuel", "Fuel", "car", false),
+                entry("breath", "Resuscitation", "not breathing", true),
+            ],
+            "en".into(),
+        );
         let is_certain = |text: &str| {
             index
                 .subjects(text, "en")
@@ -2002,13 +2160,16 @@ mod tests {
 
     #[test]
     fn a_word_for_a_person_helps_only_an_entry_with_another_match() {
-        let index = SearchIndex::new(vec![
-            entry("wave", "Tsunami", "tsunami raz de marée", true),
-            entry("choking", "Étouffement", "étouffe", true),
-            entry("stroke", "AVC", "avc", true),
-            entry("fall", "Chute", "chute grand mère", false),
-            entry("water", "Water", "water", false),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("wave", "Tsunami", "tsunami raz de marée", true),
+                entry("choking", "Étouffement", "étouffe", true),
+                entry("stroke", "AVC", "avc", true),
+                entry("fall", "Chute", "chute grand mère", false),
+                entry("water", "Water", "water", false),
+            ],
+            "en".into(),
+        );
         for (query, id) in [
             ("mon mari s'étouffe", "choking"),
             ("ma grand-mère AVC", "stroke"),
@@ -2025,11 +2186,14 @@ mod tests {
 
     #[test]
     fn the_other_word_tells_the_subject_of_a_blow() {
-        let index = SearchIndex::new(vec![
-            entry("shock", "Удар током", "ударило удар ток", true),
-            entry("heat", "Тепловой удар", "тепловой удар", true),
-            entry("head", "Травма головы", "голова", true),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("shock", "Удар током", "ударило удар ток", true),
+                entry("heat", "Тепловой удар", "тепловой удар", true),
+                entry("head", "Травма головы", "голова", true),
+            ],
+            "en".into(),
+        );
         for (query, id) in [
             ("удар по голове", "head"),
             ("удар током", "shock"),
@@ -2043,13 +2207,16 @@ mod tests {
 
     #[test]
     fn two_or_three_words_can_be_one_name() {
-        let index = SearchIndex::new(vec![
-            entry("stroke", "Stroke", "stroke", true),
-            entry("heatstroke", "Too much heat", "heatstroke", true),
-            entry("suicide", "", "todie", true),
-            entry("birth", "", "babyiscoming", true),
-            entry("fire", "Fire on the stove", "cooking", true),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("stroke", "Stroke", "stroke", true),
+                entry("heatstroke", "Too much heat", "heatstroke", true),
+                entry("suicide", "", "todie", true),
+                entry("birth", "", "babyiscoming", true),
+                entry("fire", "Fire on the stove", "cooking", true),
+            ],
+            "en".into(),
+        );
         for (query, id) in [
             ("heat stroke", "heatstroke"),
             ("heatstroke", "heatstroke"),
@@ -2066,12 +2233,15 @@ mod tests {
     /// "Gestürzt" is a rare word, so the guide for a fall was before the guide for an unconscious person.
     #[test]
     fn a_fall_is_the_subject_without_another_one() {
-        let index = SearchIndex::new(vec![
-            entry("fall", "Sturz", "gestürzt", true),
-            entry("unconscious", "Seitenlage", "bewusstlos", true),
-            entry("cpr", "Reanimation", "bewusstlos", true),
-            entry("child", "Kind", "Kind", true),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("fall", "Sturz", "gestürzt", true),
+                entry("unconscious", "Seitenlage", "bewusstlos", true),
+                entry("cpr", "Reanimation", "bewusstlos", true),
+                entry("child", "Kind", "Kind", true),
+            ],
+            "en".into(),
+        );
         for (query, id) in [
             ("gestürzt", "fall"),
             ("Kind gestürzt", "fall"),
@@ -2096,7 +2266,10 @@ mod tests {
             "Сын",
             "Паспорт мамы",
         ];
-        let index = SearchIndex::new(names.map(|name| entry(name, name, name, false)).into());
+        let index = SearchIndex::new(
+            names.map(|name| entry(name, name, name, false)).into(),
+            "en".into(),
+        );
         for (query, id) in [
             ("телефон мамы", "Мама"),
             ("номер моей мамы", "Мама"),
@@ -2120,10 +2293,13 @@ mod tests {
 
     #[test]
     fn himself_helps_only_another_subject() {
-        let index = SearchIndex::new(vec![
-            entry("suicide", "", "suicide himself kill", true),
-            entry("burns", "Burns", "burned", false),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("suicide", "", "suicide himself kill", true),
+                entry("burns", "Burns", "burned", false),
+            ],
+            "en".into(),
+        );
         assert_eq!(index.search("kill himself")[0], "suicide");
         assert_eq!(index.search("burned himself"), ["burns"]);
     }
@@ -2133,20 +2309,23 @@ mod tests {
         let mut rip = entry("rip", "Отбойное течение", "течение", true);
         rip.text = "большая волна".into();
         let blood = entry("blood", "Сильное кровотечение", "кровотечение", true);
-        let index = SearchIndex::new(vec![rip, blood]);
+        let index = SearchIndex::new(vec![rip, blood], "en".into());
         assert_eq!(index.search("большое кровотечение")[0], "blood");
     }
 
     #[test]
     fn a_pronoun_in_a_name_and_an_unknown_word_select_no_guide() {
-        let index = SearchIndex::new(vec![
-            entry("avalanche-caught", "mnie porwała lawina", "", true),
-            entry("violence", "bije pobił", "", true),
-            SearchEntry {
-                text: "Keep the tickets for the bus and wait until the water recedes".into(),
-                ..entry("evacuation", "evacuation", "", false)
-            },
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("avalanche-caught", "mnie porwała lawina", "", true),
+                entry("violence", "bije pobił", "", true),
+                SearchEntry {
+                    text: "Keep the tickets for the bus and wait until the water recedes".into(),
+                    ..entry("evacuation", "evacuation", "", false)
+                },
+            ],
+            "en".into(),
+        );
         assert_eq!(index.search("mąż mnie bije")[0], "violence");
         // Only one of the two words is in the text.
         assert!(index.search("concert tickets").is_empty());
@@ -2156,13 +2335,16 @@ mod tests {
 
     #[test]
     fn a_person_does_not_put_the_call_first() {
-        let index = SearchIndex::new(vec![
-            SearchEntry {
-                general: true,
-                ..entry("call", "call", "fell mum", true)
-            },
-            entry("older-fall", "fell", "", false),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                SearchEntry {
+                    general: true,
+                    ..entry("call", "call", "fell mum", true)
+                },
+                entry("older-fall", "fell", "", false),
+            ],
+            "en".into(),
+        );
         assert_eq!(index.search("mum fell")[0], index.search("fell")[0]);
     }
 
@@ -2208,7 +2390,7 @@ mod tests {
 
     #[test]
     fn a_word_with_an_error_and_another_ending_keeps_its_first_letters() {
-        let index = SearchIndex::new(vec![entry("choking", "", "coincé", true)]);
+        let index = SearchIndex::new(vec![entry("choking", "", "coincé", true)], "en".into());
         assert!(index.search("concert ").is_empty());
         assert_eq!(index.search("coimcent "), ["choking"]);
     }
@@ -2219,13 +2401,16 @@ mod tests {
             translated: translated.into(),
             ..entry(id, "", terms, true)
         };
-        let index = SearchIndex::new(vec![
-            translated("birth", "Geburt", "Blutungen Wehen stoppen"),
-            translated("bleeding", "Blutung", "starke Blutung"),
-            translated("ice", "Eis", "Wasser eingebrochen Person"),
-            translated("cold-water", "kaltes Wasser", "Kälteschock"),
-            translated("tracks", "Gleis", "Bahnsteig gestürzt"),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                translated("birth", "Geburt", "Blutungen Wehen stoppen"),
+                translated("bleeding", "Blutung", "starke Blutung"),
+                translated("ice", "Eis", "Wasser eingebrochen Person"),
+                translated("cold-water", "kaltes Wasser", "Kälteschock"),
+                translated("tracks", "Gleis", "Bahnsteig gestürzt"),
+            ],
+            "de".into(),
+        );
         assert_eq!(index.search("Blutung")[0], "bleeding");
         assert_eq!(index.search("Wasser ")[0], "cold-water");
         assert_eq!(index.search("Wehen")[0], "birth");
@@ -2237,13 +2422,16 @@ mod tests {
         // A translated word alone is not a subject of a complete text.
         assert!(index.subjects("Wehen", "de").is_empty());
 
-        let index = SearchIndex::new(vec![
-            entry("suicide", "", "померти", true),
-            SearchEntry {
-                urgent: false,
-                ..translated("grief", "горе", "помер близький померла")
-            },
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("suicide", "", "померти", true),
+                SearchEntry {
+                    urgent: false,
+                    ..translated("grief", "горе", "помер близький померла")
+                },
+            ],
+            "uk".into(),
+        );
         let subjects = index.subjects("Я хочу померти", "uk");
         assert!(subjects.iter().any(|s| s.id == "suicide" && s.is_certain));
         assert!(subjects.iter().all(|s| s.id != "grief"));
@@ -2253,7 +2441,7 @@ mod tests {
     fn a_vowel_for_a_consonant_makes_another_word_in_a_text() {
         let mut card = entry("gas", "Запах газа", "газ утечка", true);
         card.text = "Close the valve at the gas meter. Не открывайте банка.".into();
-        let index = SearchIndex::new(vec![card]);
+        let index = SearchIndex::new(vec![card], "en".into());
         assert!(index.search("météo").is_empty());
         assert!(index.search("meteo ").is_empty());
         assert_eq!(index.search("банку"), ["gas"]);
@@ -2283,7 +2471,7 @@ mod tests {
             ),
         ];
         entries.extend(["heat", "cold", "gas", "drugs"].map(|id| entry(id, id, unconscious, true)));
-        let index = SearchIndex::new(entries);
+        let index = SearchIndex::new(entries, "en".into());
         for (query, id) in [
             ("my husband is unconscious", "recovery"),
             ("wife unconscious", "recovery"),
@@ -2309,17 +2497,20 @@ mod tests {
         recovery.names =
             "unconscious сознания непритомний bewusstlos inconscient inconsciente incosciente"
                 .into();
-        let index = SearchIndex::new(vec![
-            entry("call", "Call", "help", true),
-            entry("adult", "CPR for an adult", adult, true),
-            entry(
-                "child",
-                "CPR for a child or an infant",
-                &format!("{adult} baby"),
-                true,
-            ),
-            recovery,
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("call", "Call", "help", true),
+                entry("adult", "CPR for an adult", adult, true),
+                entry(
+                    "child",
+                    "CPR for a child or an infant",
+                    &format!("{adult} baby"),
+                    true,
+                ),
+                recovery,
+            ],
+            "en".into(),
+        );
         let first = |query: &str| index.search(query)[0].clone();
         for query in [
             "unconscious not breathing",
@@ -2374,13 +2565,16 @@ mod tests {
 
     #[test]
     fn a_child_alone_does_not_tell_the_subject() {
-        let index = SearchIndex::new(vec![
-            entry("call", "Call", "help child", true),
-            entry("child", "CPR for a child", "resuscitation", true),
-        ]);
+        let index = SearchIndex::new(
+            vec![
+                entry("call", "Call", "help child", true),
+                entry("child", "CPR for a child", "resuscitation", true),
+            ],
+            "en".into(),
+        );
         assert_eq!(index.search("kid swallowed something"), ["call", "child"]);
         // The user can still write the name "Sonja".
-        let names = SearchIndex::new(vec![entry("a", "Sonja", "", false)]);
+        let names = SearchIndex::new(vec![entry("a", "Sonja", "", false)], "en".into());
         assert_eq!(names.search("son"), ["a"]);
     }
 
@@ -2416,7 +2610,7 @@ mod tests {
         fn any_text_is_safe(query in "\\PC{0,40}", text in "\\PC{0,40}") {
             let mut card = entry("a", &text, &text, true);
             card.text = text.clone();
-            SearchIndex::new(vec![card]).search(&query);
+            SearchIndex::new(vec![card], "en".into()).search(&query);
         }
     }
 

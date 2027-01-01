@@ -1,0 +1,101 @@
+{
+  "content": "3c6382bb01e0a2d5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "0553aae2e3366883",
+      "findings": [
+        {
+          "text": "Read aloud: the Finnish text said that a microphone can hear. A person hears, and a microphone picks up the sound.",
+          "resolution": "Changed to \"…voivat kuulla äänen tai mikrofoni voi poimia sen.\""
+        },
+        {
+          "text": "Time is up: \"Aika on kulunut\" does not say clearly that the permitted time is finished.",
+          "resolution": "Changed to \"Aika on loppunut\"."
+        },
+        {
+          "text": "sinking-car, call warning: the Finnish text permitted a call immediately after the exit. The English text requires the person to be clear of the car.",
+          "resolution": "Changed to \"Poistu ensin autosta. Soita vasta, kun olet päässyt kauemmas autosta.\""
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "e54690dc4d202209",
+      "findings": [
+        {
+          "text": "Read aloud: a comma is necessary before \"tai\" between two main clauses.",
+          "resolution": "Added the comma."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "e54690dc4d202209",
+      "findings": [
+        {
+          "text": "rail-crossing, call warning: \"Siirry pois raiteilta\" asks the person only to leave the tracks, not to get clear of them.",
+          "resolution": "Changed to \"Siirry kauas raiteista ennen kuin soitat.\" A later check changed this text again."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "8812b5e6c50edb73",
+      "findings": [
+        {
+          "text": "rail-crossing, call warning: \"kauas\" asks for more distance than the English text and can delay the call.",
+          "resolution": "Changed to \"Siirry turvallisen matkan päähän raiteista ennen kuin soitat.\""
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "8812b5e6c50edb73",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "77e887a82bc3a5bd",
+      "findings": [
+        {
+          "text": "Quick close: \"ei estä tarkkailua\" means \"does not prevent monitoring\", not \"does not stop monitoring\".",
+          "resolution": "Changed to \"ei lopeta tarkkailua\"."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "77e887a82bc3a5bd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "3c6382bb01e0a2d5",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "3c6382bb01e0a2d5",
+      "findings": []
+    }
+  ]
+}

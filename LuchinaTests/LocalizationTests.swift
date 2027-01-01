@@ -81,8 +81,10 @@ import Testing
             .dynamicTypeSize(.accessibility3)
         let host = UIHostingController(rootView: label)
         let wide = host.sizeThatFits(in: CGSize(width: 800, height: 600))
-        let narrow = host.sizeThatFits(in: CGSize(width: 220, height: 600))
-        #expect(narrow.width <= 220)
+        // A short title fits in 220 points, for example in Azerbaijani.
+        let width = min(220, wide.width - 20)
+        let narrow = host.sizeThatFits(in: CGSize(width: width, height: 600))
+        #expect(narrow.width <= width)
         #expect(narrow.height > wide.height, "Expected a second line for \(title)")
     }
 }
@@ -195,6 +197,25 @@ import Testing
         case .polish: ("pełnych dni", "miejsc po przecinku")
         case .ukrainian: ("цілих днях", "десяткових знаків")
         case .georgian: ("სრული დღეებით", "ათწილადი")
+        case .romanian: ("zile întregi", "zecimale")
+        case .portuguese: ("dias completos", "casas decimais")
+        case .greek: ("ολόκληρες ημέρες", "δεκαδικά ψηφία")
+        case .hungarian: ("Egész napokat", "tizedesjegy")
+        case .czech: ("celé dny", "desetinná místa")
+        case .uzbek: ("butun sonda", "uchtagacha raqam")
+        case .kazakh: ("Бүтін күн санын", "Үтірден кейін ең көбі үш таңба")
+        case .lithuanian: ("sveikąjį dienų skaičių", "skaitmenis po kablelio")
+        case .latvian: ("veselas dienas", "zīmes aiz komata")
+        case .estonian: ("täispäevad", "kohta pärast koma")
+        case .swedish: ("hela dagar", "decimaler")
+        case .danish: ("hele dage", "decimaler")
+        case .finnish: ("kokonaiset päivät", "desimaalia")
+        case .slovenian: ("cele dni", "decimalna mesta")
+        case .armenian: ("ամբողջ թվով", "ստորակետից հետո")
+        case .azerbaijani: ("Günlərin sayını tam ədədlə", "ən çoxu üç rəqəm")
+        case .kyrgyz: ("Күндөрдү бүтүн сан менен", "Үтүрдөн кийин эң көбү үч белги")
+        case .tajik: ("Рӯзҳои пурраро", "рақам пас аз вергул")
+        case .turkmen: ("Bitin günleri", "üç sifr")
         }
         for kind in Category.allCases {
             let hint = kind.stockEntryHint(app)

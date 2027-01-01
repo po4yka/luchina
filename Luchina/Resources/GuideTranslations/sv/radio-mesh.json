@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Sätt upp ett meshnät med LoRa-radio",
+    "/scope": "Små radioenheter som skickar korta textmeddelanden vidare utan internet eller mobilnät.",
+    "/terms": "Meshtastic LoRa nod meshnät offgrid textmeddelande radio repeater kanal nyckel lång räckvidd",
+    "/steps/0/text": "För den här lösningen behöver varje person en liten LoRa-radio som fungerar med Meshtastic och har Bluetooth. En telefon ansluter till den via Bluetooth. Radioenheterna skickar varandras korta textmeddelanden vidare utan mobilnät. De överför inte samtal, foton eller webbsidor. En ensam radio ger dig ingen kontakt med någon.",
+    "/steps/1/text": "Kontrollera tillåten frekvens, effekt och sändningstid innan du köper eller slår på en radio. En enhet för en annan region kan använda ett band som är olagligt där du bor. Sänd ingenting förrän du har ställt in din region i appen. Nästa steg anger ordningen. Använd inte amatörradioläget för ett privat nät: det skickar meddelanden utan kryptering och kräver tillstånd.",
+    "/steps/1/regional/GE/text": "I Georgien: innan du köper eller slår på en radio, kontrollera tillåtet band, effekt och sändningstid i den nationella frekvensplanen. Meshtastic har flera europeiska inställningar. Kontrollera dessa gränser för din modell och de exakta inställningar du tänker använda. Om du är osäker, fråga Kommunikationskommissionen innan du sänder. Följ nästa steg för att ställa in regionen. Använd inte amatörradioläget för ett privat nät. Det kräver tillstånd och skickar meddelanden utan kryptering.",
+    "/steps/2/text": "Sätt fast antennen innan du slår på radion. Utan den kan radion skadas. Vissa enheter har sålts med samma nycklar som andra enheter. För en ny enhet: installera den aktuella fasta programvaran från den officiella webbplatsen, gör en fullständig återställning (den raderar inställningar och nycklar), stäng av platsdelning på alla kanaler och ställ först därefter in den tillåtna regionen och skapa nya nycklar.",
+    "/steps/3/text": "Skapa en egen kanal med en ny nyckel och dela den när ni träffas. Vem som helst kan läsa standardkanalen. Använd samma radioförinställning och frekvensplats på alla enheter. Om frekvensplatsen väljs automatiskt, använd också samma namn på den primära kanalen. Stäng av platsdelning på alla kanaler, annars kan andra inom räckvidd se var du är. Skicka inte din kanal till internet via MQTT. Kontrollera regionen igen när du har valt förinställning. Den kan ändras automatiskt.",
+    "/steps/4/text": "Behåll den vanliga enhetsrollen, som heter CLIENT. Placera en radio högre upp, till exempel vid ett fönster på en högre våning, och testa förbindelsen mellan era egna adresser. Väggar, kullar och avstånd betyder mer än vad som står på förpackningen. Arbeta inte på ett tak eller nära kraftledningar.",
+    "/steps/5/text": "Skicka korta meddelanden. En vidaresändning visar bara att en radio i närheten har uppfattat meddelandet. En leveransmarkering kan vara missvisande och visar aldrig att personen har läst det. Be personen svara på viktiga meddelanden. Ett namn på ett kanalmeddelande bevisar inte vem som har skickat det. Kom överens om tider för att höra av er.",
+    "/steps/6/text": "Även med en privat nyckel kan andra se att din radio sänder och vilka radioenheter som utbyter paket. Om en radio tappas bort eller blir stulen, byt kanalnyckeln på alla de andra. Använd inte ett meshnät för att gömma dig för någon som kan söka efter signalen."
+  },
+  "phrases": [
+    "hur ställer jag in meshtastic för familjen",
+    "vilken lora region ska jag välja",
+    "min meshtastic nod blev stulen vad ska jag byta",
+    "hur gör jag en privat kanal i meshtastic",
+    "fungerar lora mesh utan mobiltäckning",
+    "var ska man placera en lora nod"
+  ]
+}

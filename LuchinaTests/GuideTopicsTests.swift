@@ -25,7 +25,8 @@ import UIKit
         let document = try GuideDocument.load(data, id: "hidden-tracker", bundled: true)
         for language in AppLanguage.allCases {
             let guide = Guide(document, language)
-            #expect(guide.steps.contains { $0.text.contains("iOS 14.5") && $0.text.contains("iOS 17.5") })
+            // Finnish and Estonian have a word between the name and the number.
+            #expect(guide.steps.contains { $0.text.contains("iOS") && $0.text.contains(" 14.5") && $0.text.contains(" 17.5") }, "\(language)")
         }
     }
 
@@ -703,6 +704,25 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
         case .polish: "Kirgistanie"
         case .ukrainian: "Киргизстані"
         case .georgian: "ყირგიზეთში"
+        case .romanian: "Kârgâzstan"
+        case .portuguese: "Quirguistão"
+        case .greek: "Κιργιστάν"
+        case .hungarian: "Kirgizisztánban"
+        case .czech: "Kyrgyzstánu"
+        case .uzbek: "Qirg‘izistonda"
+        case .kazakh: "Қырғызстанда"
+        case .lithuanian: "Kirgizstane"
+        case .latvian: "Kirgizstānā"
+        case .estonian: "Kõrgõzstanis"
+        case .swedish: "Kirgizistan"
+        case .danish: "Kirgisistan"
+        case .finnish: "Kirgisiassa"
+        case .slovenian: "Kirgizistanu"
+        case .armenian: "Ղրղզստանում"
+        case .azerbaijani: "Qırğızıstanda"
+        case .kyrgyz: "Кыргызстанда"
+        case .tajik: "Қирғизистон"
+        case .turkmen: "Gyrgyzystanda"
         }
         #expect(local.language == language && local.steps[0].text.contains(country))
         #expect(local.steps[0].isRegional && local.steps[2].isRegional)

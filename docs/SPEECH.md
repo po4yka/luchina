@@ -34,7 +34,7 @@ A new recording replaces the text in the field. The recording does not hold off 
 | `model.tzf` | One model of TinyASR, uncompressed. The project publishes `.tzf.gz`. |
 | `vad.onnx` | Silero VAD (MIT), uncompressed. Each package has its own copy, because a package must work without other packages. |
 
-Both files are necessary. `languages` is also necessary and has the codes of the model. These five packages have the nine languages of the interface. The sizes are for the two files, as the user downloads them.
+Both files are necessary. `languages` is also necessary and has the codes of the model. These five packages have the first nine languages of the interface. The sizes are for the two files, as the user downloads them.
 
 | Model | Languages | Size |
 | --- | --- | --- |
