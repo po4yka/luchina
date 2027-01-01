@@ -141,6 +141,7 @@ final class HomePlanFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["guide.homePlan"].exists)
         app.sendToBackground()
         app.activate()
+        XCTAssertTrue(app.buttons["guide.read"].firstMatch.appears())
         XCTAssertFalse(app.buttons["guide.homePlan"].waitForExistence(timeout: 3))
     }
 
@@ -154,11 +155,9 @@ final class HomePlanFlowTests: XCTestCase {
         app.buttons["arrange.turn"].tap()
         save()
         let room = app.buttons["home.room"].firstMatch
-        XCTAssertTrue(app.reach(room))
-        // A row with large text is higher than the visible part, and its middle can be below the tab bar.
-        if size != nil { app.dragUp() }
+        XCTAssertTrue(app.reach(room, shortDrags: true))
         capture("rooms-\(locale)")
-        room.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()
+        app.tapVisibleRow(room)
         XCTAssertTrue(app.buttons["editor.save"].appears())
         XCTAssertTrue(app.reach(app.switches["room.way"].firstMatch, shortDrags: true))
         capture("room-\(locale)")

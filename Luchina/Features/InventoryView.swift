@@ -215,7 +215,7 @@ struct ItemEditor: View {
                         }
                     }
                 }
-                EntryField(title: app.text("Item"), prompt: item.group.title(app), text: $item.name)
+                EntryField(title: app.text("Item"), prompt: item.group.title(app), text: $item.name, fieldID: "batch.name")
                 if !shopping { names }
                 EntryField(title: app.text("Quantity") + " · " + item.unit.title(app), prompt: "0", text: $quantity, keyboard: .decimalPad, fieldID: "batch.quantity")
                     .disabled(fixedAmount)

@@ -11,6 +11,7 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
 | `guide-search` | All of `GuideSearchTests` | Each app run |
+| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages | Each app run |
 | `guide-content` | All of `AnswerFinderTests` and `GuideTranslationTests` | Each app run |
 | `fast` | All other unit tests and five interface tests for urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
 | `unit` | All other unit tests | A push to `main`, or a pull request with the label `full-ui` |
@@ -18,15 +19,20 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `access` | All other `AccessTests` | The same |
 | `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
 | `safety` | Digital safety, first aid and personal safety in each interface language | The same |
+| `communication` | The paper communication log in all 28 interface languages and a second region for Russian | The same |
 | `search` | All other `SearchFlowTests` | The same |
 | `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
 | `plan` | Inventory, exchange and recovery | The same |
-| `home` | Family, home plan, checklists and belongings | The same |
-| `tools` | Water, water collection, containers, supply tools, notices, earthquakes and departure | The same |
-| `scenes` | `VisualizationFlowTests` and `ExperienceFlowTests` | The same |
+| `home` | Home plan, checklists and belongings | The same |
+| `family` | Family screens and communication tools | The same |
+| `tools` | Supply tools, notices, earthquakes and departure | The same |
+| `water` | Water, water collection and containers | The same |
+| `experience` | `ExperienceFlowTests` | The same |
+| `gallery` | Gallery controls, pose comparisons and model sources | The same |
+| `scenes` | All other `VisualizationFlowTests` | The same |
 | `flows` | All other interface test classes, including `PackageFlowTests` | The same |
 
-Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the three parts `unit`, `guide-search` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
+Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the four parts `unit`, `guide-search`, `guide-withdrawals` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
 
 Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because the default pull request jobs run only five interface tests. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
