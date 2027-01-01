@@ -93,8 +93,11 @@ final class QuakeFlowTests: XCTestCase {
         XCTAssertFalse(any("quake.scan").exists)
         tap(any("quake.room"))
         XCTAssertTrue(app.staticTexts["Found in the scan"].exists)
-        let furniture = any("quake.item.tall").label
-        XCTAssertTrue(furniture.contains("1,2 m wide. Its top is about 2,0 m"), furniture)
+        // English text still uses the selected region for the decimal separator.
+        let format = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(1)).locale(Locale(identifier: "en-GE"))
+        let size = "\(1.2.formatted(format)) m wide. Its top is about \(2.0.formatted(format)) m"
+        let item = any("quake.item.tall").label.replacing(/\s+/, with: " ")
+        XCTAssertTrue(item.contains(size), item)
         capture("Quake scanned room")
         tap(any("quake.item.tall"))
         tap(app.buttons["Done"].firstMatch)

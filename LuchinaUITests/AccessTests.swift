@@ -981,7 +981,7 @@ final class InventoryFlowTests: XCTestCase {
             enter("1", in: "rate.person.0")
             save()
             tap(water)
-            // At large text sizes, the photo controls can fill the first screen.
+            // The camera and recognition notes fill the first screen in some languages.
             let quantity = app.descendants(matching: .any)["batch.quantity"].firstMatch
             XCTAssertTrue(app.reach(quantity, shortDrags: true), locale)
             XCTAssertFalse(app.buttons["editor.save"].isEnabled)
@@ -1068,6 +1068,17 @@ extension XCUIApplication {
             if element.exists, element.isHittable, !isCovered(element) { return true }
         }
         return false
+    }
+
+    /// A large row can extend past both bars. Tap the middle of the part between them.
+    func tapVisibleRow(_ row: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(reach(row, shortDrags: true), file: file, line: line)
+        let top = navigationBars.firstMatch.frame.maxY
+        let bottom = tabBars.firstMatch.frame.minY
+        let bounds = row.frame
+        let visible = bounds.intersection(CGRect(x: frame.minX, y: top, width: frame.width, height: bottom - top))
+        guard !visible.isEmpty else { return XCTFail("The row is outside the list", file: file, line: line) }
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: (visible.midY - bounds.minY) / bounds.height)).tap()
     }
 
     func dismissEditorKeyboard(file: StaticString = #filePath, line: UInt = #line) {

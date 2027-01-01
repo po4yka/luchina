@@ -73,12 +73,11 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertTrue(save.disappears())
         XCTAssertTrue(app.reach(any("container.saved")))
 
-        // Leave the tool so its numeric keyboard does not cover the tabs.
-        app.navigationBars.buttons.firstMatch.tap()
+        // A decimal keyboard can return with the form and cover the tabs.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.keyboards.firstMatch.disappears())
-        app.tabBars.buttons["Supplies"].tap()
+        app.openTab(2)
         let water = app.buttons["inventory.category.water"]
-        XCTAssertTrue(water.appears())
         tap(water)
         enter("2", in: "rate.person.0")
         save.tap()

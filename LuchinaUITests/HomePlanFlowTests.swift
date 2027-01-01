@@ -160,7 +160,7 @@ final class HomePlanFlowTests: XCTestCase {
         let room = app.buttons["home.room"].firstMatch
         XCTAssertTrue(app.reach(room, shortDrags: true))
         capture("rooms-\(locale)")
-        room.tap()
+        app.tapVisibleRow(room)
         XCTAssertTrue(app.buttons["editor.save"].appears())
         XCTAssertTrue(app.reach(app.switches["room.way"].firstMatch, shortDrags: true))
         capture("room-\(locale)")

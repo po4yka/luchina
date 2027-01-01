@@ -80,9 +80,15 @@ final class DepartureFlowTests: XCTestCase {
             select(1, in: "departure.limit")
             find(text("departure.denied"))
             capture("\(locale) denied")
-            // The location notice is below the picker. Scroll back to the picker.
+            // The limit is above the permission message. The next search scrolls down.
             let limit = text("departure.limit")
-            for _ in 0 ..< 6 where !limit.exists || !limit.isHittable { app.swipeDown(velocity: .slow) }
+            // XCTest can report a button under the status bar as hittable. A tap there
+            // scrolls the form to the top instead of opening the picker.
+            let top = app.navigationBars.firstMatch.frame.maxY
+            for _ in 0 ..< 8 {
+                if limit.exists && limit.frame.midY > top { break }
+                app.swipeDown()
+            }
             select(2, in: "departure.limit")
             type("0", in: "departure.latitude")
             type("44.8", in: "departure.longitude")

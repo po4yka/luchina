@@ -31,6 +31,27 @@ private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 /// Only the guides about the app, as after a withdrawal of all others.
 private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
+/// Each group needs its own index without the withdrawn guides.
+@Suite struct GuideWithdrawalTests {
+    /// The app can withdraw a guide. A guide with a similar name must not replace a hidden one.
+    @Test(arguments: AppLanguage.allCases)
+    func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) async throws {
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
+                group.addTask {
+                    // To read all files again for each group takes seconds.
+                    var library = complete
+                    let hidden = Set(answers.split(separator: "|").map(String.init))
+                    library.guides.removeAll { hidden.contains($0.id) }
+                    let search = GuideSearch(app(language), library: library)
+                    for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
+                }
+            }
+            try await group.waitForAll()
+        }
+    }
+}
+
 @Suite struct GuideSearchTests {
     private func examples(_ id: String, _ language: AppLanguage) throws -> [String] {
         let texts = GuidePhrases.bundled[language.rawValue]?[id]?.map(\.text)
@@ -855,24 +876,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// The app can withdraw a guide. A guide with a similar name must not replace a hidden one.
-    @Test(arguments: AppLanguage.allCases)
-    func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) async throws {
-        try await withThrowingTaskGroup(of: Void.self) { group in
-            for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
-                group.addTask {
-                    // To read all files again for each group takes seconds.
-                    var library = complete
-                    let hidden = Set(answers.split(separator: "|").map(String.init))
-                    library.guides.removeAll { hidden.contains($0.id) }
-                    let search = GuideSearch(app(language), library: library)
-                    for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
-                }
-            }
-            try await group.waitForAll()
-        }
-    }
-
     @Test func onlyATranslationHasTheWord() throws {
         #expect(GuideSearch(app(.german), library: complete).find("Hornisse").first?.id == "insect-sting")
         let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { $0.key != "insect-sting" }, withdrawals: GuideLibrary.bundledWithdrawals)
@@ -1149,10 +1152,12 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     /// Without a number to call, no guide is better than a guide for another person or another injury.
     @Test func aRegionWithoutNumbersShowsNoSimilarGuide() throws {
-        for query in try Queries.load(.english).urgent {
-            let hidden = Set(query[1].split(separator: "|").map(String.init))
-            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
-            #expect(GuideSearch(app(.english, "001"), library: library).find(query[0]).isEmpty, "\(query)")
+        let files = GuideLibrary.bundledFiles
+        let groups = Dictionary(grouping: try Queries.load(.english).urgent) { Set($0[1].split(separator: "|").map(String.init)) }
+        for (hidden, queries) in groups {
+            let library = GuideLibrary(files: files.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
+            let search = GuideSearch(app(.english, "001"), library: library)
+            for query in queries { #expect(search.find(query[0]).isEmpty, "\(query)") }
         }
     }
 }

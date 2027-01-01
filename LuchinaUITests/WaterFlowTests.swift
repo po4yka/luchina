@@ -74,7 +74,11 @@ import XCTest
         attach(app, "Water-wait")
         let unknown = app.switches["water.percentUnknown"]
         for _ in 0 ..< 12 where !(unknown.exists && unknown.isHittable) { app.swipeDown() }
-        unknown.flip()
+        // Only the top of the label can be above the keyboard. Reach the switch itself.
+        XCTAssertTrue(app.reach(unknown))
+        let control = unknown.switches.firstMatch
+        if control.exists { control.tap() } else { unknown.flip() }
+        XCTAssertTrue(unknown.shows("1"))
         XCTAssertTrue(app.reach(element("water.noDose", in: app)))
         XCTAssertFalse(element("water.drops", in: app).exists)
         attach(app, "Water-unknown")

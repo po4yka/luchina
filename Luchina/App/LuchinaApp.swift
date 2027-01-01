@@ -270,21 +270,6 @@ private struct MainTabs: View {
         }
     }
 
-    private func resumedGuide(_ place: OpenGuide) -> some View {
-        let open: ((GuideFunction) -> Void)?
-        if place.fromUrgent { open = nil } else { open = { target in openFunction(target) } }
-        return NavigationStack {
-            GuideView(place: place)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
-                    }
-                }
-        }
-        .environment(\.inUrgentGuides, place.fromUrgent)
-        .environment(\.openFunction, open)
-    }
-
     @ViewBuilder private func content(_ item: SectionTab) -> some View {
         switch item {
         case .now: NowView(tab: $tab, mode: $mode, now: now, map: map)
@@ -297,6 +282,21 @@ private struct MainTabs: View {
                 UnlockView(tab: item)
             }
         }
+    }
+
+    private func resumedGuide(_ place: OpenGuide) -> some View {
+        var action: ((GuideFunction) -> Void)?
+        if !place.fromUrgentGuides { action = { target in openFunction(target) } }
+        return NavigationStack {
+            GuideView(place: place)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
+                    }
+                }
+        }
+        .environment(\.inUrgentGuides, place.fromUrgentGuides)
+        .environment(\.openFunction, action)
     }
 
     /// The function must be visible, so the app closes the other screens, as it does in the background.

@@ -206,7 +206,7 @@ extension VisualScene {
         case .adultClear: CPRStories.clear
         case .adultResume: CPRStories.resume
         case .adultUntil: CPRStories.until
-        default: childStory ?? recoveryStory
+        default: childStory ?? recoveryStory ?? chokingStory
         }
     }
 }

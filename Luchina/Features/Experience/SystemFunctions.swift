@@ -72,8 +72,8 @@ struct SystemRequests: ViewModifier {
                         }
                 }
                 .environment(current)
-                // Before the setup there is no plan, so the guide must not lead to one.
-                .environment(\.inUrgentGuides, session == nil || place.fromUrgent)
+                // Neither setup nor a guide resumed from Urgent can lead to a private screen.
+                .environment(\.inUrgentGuides, session == nil || place.fromUrgentGuides)
             }
             .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
                 closeQuestion()

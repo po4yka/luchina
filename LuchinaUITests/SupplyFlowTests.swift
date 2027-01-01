@@ -70,12 +70,8 @@ final class SupplyFlowTests: XCTestCase {
         tap(app.buttons["inventory.scan"])
         XCTAssertTrue(any("supply.status").appears(timeout: 30))
         tap(app.buttons["supply.saved"].firstMatch)
-        let name = app.textFields["Item"].firstMatch
-        XCTAssertTrue(app.reach(name, shortDrags: true))
-        XCTAssertEqual(name.value as? String, "Test water")
-        let quantity = any("batch.quantity")
-        XCTAssertTrue(app.reach(quantity, shortDrags: true))
-        XCTAssertEqual(quantity.value as? String, "1.5")
+        XCTAssertEqual(any("batch.quantity").value as? String, "1.5")
+        XCTAssertTrue(any("batch.name").shows("Test water"))
         let dated = app.switches["Has an expiration date"].firstMatch
         XCTAssertTrue(app.reach(dated))
         XCTAssertEqual(dated.value as? String, "0", "An earlier date must not return")
@@ -98,8 +94,7 @@ final class SupplyFlowTests: XCTestCase {
         XCTAssertTrue(app.alerts.buttons["Replace"].appears())
         capture("replace")
         app.alerts.buttons["Cancel"].tap()
-        XCTAssertTrue(app.reach(name, shortDrags: true))
-        XCTAssertEqual(name.value as? String, "Test water")
+        XCTAssertTrue(any("batch.name").shows("Test water"))
         app.buttons["editor.cancel"].tap()
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
