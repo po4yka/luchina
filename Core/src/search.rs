@@ -60,6 +60,9 @@ mamma babbo fratello sorella nonna nonno amico amica vicino vicina collega fidan
 matka matki matce matkę mamy mamie mamę ojciec ojca ojcu tata taty tacie tatę brat brata bratu siostra siostry siostrze siostrę babcia babci babcię dziadek dziadka dziadkowi przyjaciel przyjaciela przyjacielowi przyjaciółka przyjaciółki przyjaciółce kolega kolegi koledze kolegę koleżanka koleżanki koleżance koleżankę sąsiad sąsiada sąsiadowi sąsiadka sąsiadki sąsiadce sąsiadkę mężczyzna mężczyzny mężczyźnie kobieta kobiety kobiecie ciocia wujek mojej mojego mojemu moją \
 ქმარმა მეუღლემ ცოლმა დედა დედას დედამ დედაჩემი დედაჩემს მამა მამას მამამ მამაჩემი მამაჩემს ძმა ძმას ძმამ დას დამ ბებია ბებიას ბებიამ ბაბუა ბაბუას ბაბუამ მეგობარი მეგობარს მეგობარმა მეზობელი მეზობელს მეზობელმა კოლეგა კოლეგას კოლეგამ თანამშრომელი თანამშრომელს კაცი კაცს კაცმა ქალი ქალს ქალმა ჩემი ჩემს ჩემმა";
 
+/// A question about an amount names no other subject. `PREPARATION` also changes the detection of danger, so this list is separate.
+const AMOUNT: &str = "dose dosage доза дозу дозы дозировка";
+
 /// Words with one meaning in all languages. A query with one of them agrees with each entry that has another of them.
 /// A blow of any kind, and a fall in German, where only one guide has the word. The other word tells the subject: the current, the lightning, the heat or the head. These words are spellings too, and they follow the rule for a person.
 const BLOW: &str = "hit hits hitting struck strike strikes blow knocked \
@@ -1404,6 +1407,7 @@ impl SearchIndex {
             let others = meanings.iter().skip(usize::from(same.is_some()));
             terms.extend(others.map(|&meaning| (None, Some(meaning), Rank::Subject)));
         }
+        let amounts = words(AMOUNT);
         // The subjects first, because a word for a person needs them.
         terms.sort_by_key(|term| term.2);
         let find = |card: &Card, word: Option<&[char]>, meaning, rank| {
@@ -1460,7 +1464,8 @@ impl SearchIndex {
                 })
                 .collect();
             let is_person = matches!(meaning, Some(IS_BABY | IS_CHILD));
-            let is_topic = !is_related && !is_person;
+            let is_amount = word.is_some_and(|word| amounts.iter().any(|known| known.0 == word));
+            let is_topic = !is_related && !is_person && !is_amount;
             asked_topics += usize::from(is_topic);
             let count = matches.iter().filter(|m| m.score > 0.).count();
             if count == 0 {
@@ -1900,6 +1905,14 @@ mod tests {
         let found = index.search("хлор для воды");
         assert_eq!(found[0], "safer");
         assert!(found.contains(&"call".into()));
+        // A word for an amount is not one more subject.
+        for query in ["дозировка хлора для воды", "доза хлора для воды"]
+        {
+            assert_eq!(index.search(query)[0], "safer", "{query}");
+        }
+        // The amount does not hide an emergency.
+        assert_eq!(index.search("дозировка газ хлор")[0], "chemical");
+        assert_eq!(index.search("доза хлор вода утонул")[0], "call");
         // No entry has all the words, so the general card stays first.
         assert_eq!(index.search("хлор вода утонул фильтр")[0], "call");
         // One emergency has all the words.
