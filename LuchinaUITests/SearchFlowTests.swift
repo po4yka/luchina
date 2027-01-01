@@ -87,7 +87,13 @@ final class SearchFlowTests: XCTestCase {
     }
 
     func testCommunicationLogFromUrgentAccess() {
-        for locale in ["ru-GE", "en-001", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "uk-UA", "ka-GE", "ru-KZ"] {
+        let columns = [
+            ("ru-GE", "От кого / Кому"), ("en-001", "From / To"),
+            ("de-DE", "Von / An"), ("fr-FR", "De / À"), ("es-ES", "De / Para"),
+            ("it-IT", "Da / A"), ("pl-PL", "Od / Do"), ("uk-UA", "Від кого / Кому"),
+            ("ka-GE", "ვისგან / ვის"), ("ru-KZ", "От кого / Кому"),
+        ]
+        for (locale, header) in columns {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             tap(any("public.urgent"))
             search("communication log")
@@ -95,8 +101,7 @@ final class SearchFlowTests: XCTestCase {
             let instruction = any("guide.instruction")
             XCTAssertTrue(instruction.appears(), locale)
             tap(any("guide.next"))
-            let header = locale.hasPrefix("ru") ? "От кого" : "From"
-            XCTAssertTrue(instruction.label.contains(header), instruction.label)
+            XCTAssertTrue(instruction.label.contains(" / \(header) / "), instruction.label)
             capture("Paper log " + locale)
             tap(any("guide.previous"))
             XCTAssertTrue(any("guide.next").appears(), locale)

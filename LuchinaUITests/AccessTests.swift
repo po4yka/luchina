@@ -981,7 +981,9 @@ final class InventoryFlowTests: XCTestCase {
             enter("1", in: "rate.person.0")
             save()
             tap(water)
-            XCTAssertTrue(app.descendants(matching: .any)["batch.quantity"].firstMatch.appears())
+            // At large text sizes, the photo controls can fill the first screen.
+            let quantity = app.descendants(matching: .any)["batch.quantity"].firstMatch
+            XCTAssertTrue(app.reach(quantity, shortDrags: true), locale)
             XCTAssertFalse(app.buttons["editor.save"].isEnabled)
             attach("Batch-\(locale)")
             enter("1", in: "batch.quantity")
