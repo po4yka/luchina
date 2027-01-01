@@ -35,8 +35,8 @@ jobs:
             files=$(git diff --name-only HEAD^1 HEAD)
             grep -qvE '\.md$|^(LICENSE|skills-lock\.json)$|^(docs|\.agents|\.claude)/' <<< "$files" || app=false
           fi
-          parts='["fast", "guide-search", "guide-content"]'
-          [ "$FULL" = false ] || parts='["unit", "guide-search", "guide-content", "urgent", "access", "topics", "safety", "search", "maps", "plan", "home", "tools", "scenes", "flows"]'
+          parts='["fast", "guide-search", "guide-withdrawals", "guide-content"]'
+          [ "$FULL" = false ] || parts='["unit", "guide-search", "guide-withdrawals", "guide-content", "urgent", "access", "topics", "safety", "search", "communication", "maps", "plan", "home", "family", "tools", "water", "experience", "gallery", "scenes", "flows"]'
           { echo "app=$app"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
       - name: Check 3D guide scene coverage
         shell: bash

@@ -91,6 +91,7 @@ struct AnswersView: View {
         .onChange(of: scenePhase) { prepare() }
         .task {
             isVisible = true
+            finder.prepareSubjects(for: app)
             prepare()
             if finder.result == nil, !question.trimmed.isEmpty { ask() } }
         // The books can need some seconds, so the urgent part has its own announcement for each question.

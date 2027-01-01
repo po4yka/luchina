@@ -108,7 +108,16 @@ final class AnswerFinder {
     private let timeout: Duration
     @ObservationIgnored private var number = 0
 
+    @ObservationIgnored private var prepared: (app: AppLocale, subjects: Task<SubjectCheck, Never>)?
+
     init(timeout: Duration = .seconds(10)) { self.timeout = timeout }
+
+    /// Build the safety index while the user types. It includes withdrawn subjects.
+    /// Only the separate search for visible guides depends on installed updates.
+    func prepareSubjects(for app: AppLocale) {
+        guard prepared?.app != app else { return }
+        prepared = (app, Task.detached(priority: .userInitiated) { SubjectCheck(app) })
+    }
 
     /// A new question replaces an earlier one.
     func ask(_ text: String, app: AppLocale, library: GuideLibrary = .bundled, packages: [InstalledPackage], meaning: (@Sendable (String) async -> [GuideMeaning])? = nil) async {
@@ -120,8 +129,11 @@ final class AnswerFinder {
         // The model is an addition. A slow start of the model must not delay the call and the urgent guides.
         let values = if let meaning { await Self.limited(Self.meaningTime) { await meaning(question) }.value ?? [] } else { [GuideMeaning]() }
         guard number == self.number else { return }
+        // A model can add a sign of danger for this question only.
+        let preparedSubjects = values.isEmpty && prepared?.app == app ? prepared?.subjects : nil
         let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?, [String]?) in
-            let search = GuideSearch(app, library: library, meaning: values), subjects = SubjectCheck(app, meaning: values)
+            let search = GuideSearch(app, library: library, meaning: values)
+            let subjects = await preparedSubjects?.value ?? SubjectCheck(app, meaning: values)
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
             // can match the text of a veterinary guide before it matches the book.
@@ -138,7 +150,7 @@ final class AnswerFinder {
             // Shared words such as “phone number” can select a digital subject without a matching situation.
             // Keep emergency results above independent of this check.
             let candidates = near.filter { $0.guide.digitalSection == nil || $0.score >= GuideSearch.digitalSimilarity }
-            let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
+            let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: isUrgent || subjects.needsReview(question),
                                 guides: Array(candidates.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
             let best = candidates.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
             // A place and a means of transport can match several steps without indicating coercion.

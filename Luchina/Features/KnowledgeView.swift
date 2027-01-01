@@ -672,6 +672,8 @@ struct OpenGuide: Identifiable, Equatable {
     var guide: Guide
     var step = 0
     var timers: [String: Countdown] = [:]
+    /// A restored guide can open in a new sheet after the lock cleared the urgent session.
+    var fromUrgentGuides = false
     /// A reviewed continuation must not lead back into an action already completed.
     var entryStep = 0
     private(set) var history: [(Guide, Int, [Int: Int], Int)] = []
@@ -776,6 +778,7 @@ struct OpenGuide: Identifiable, Equatable {
 
     static func == (one: Self, other: Self) -> Bool {
         one.id == other.id && one.step == other.step && one.timers == other.timers && one.jumps == other.jumps && one.entryStep == other.entryStep
+            && one.fromUrgentGuides == other.fromUrgentGuides
     }
 }
 
@@ -965,8 +968,11 @@ struct GuideView: View {
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification).receive(on: RunLoop.main)) { _ in
             rhythm.renewSound()
         }
-        .onAppear { session?.guide = sensitive ? nil : place }
-        .onChange(of: place) { session?.guide = sensitive ? nil : place }
+        .onChange(of: place, initial: true) { _, current in
+            var resume = current
+            resume.fromUrgentGuides = inUrgentGuides || current.fromUrgentGuides
+            session?.guide = sensitive ? nil : resume
+        }
         .onDisappear {
             reader.stop()
             rhythm.stop()
