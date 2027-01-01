@@ -71,3 +71,15 @@ The input is the stock before and after a number of days, in any measure of the 
 | Up to 15 °F more in full sunshine | [US National Weather Service](https://www.weather.gov/safety/heat-index) | The index is for shade and light wind |
 
 The tests compare the results with six values of each official chart and with the three examples of Canada. Above 137 °F, the highest value of the chart, the tool shows the level without a number. Above 112 °F of air temperature, it gives neither. Without wind, the wind chill is the air temperature. Strong hot wind is not in the heat index, and the screen says this. The equations use the forecast wind at a height of 10 m. The screen tells the user not to enter the wind of a hand-held meter. The tool gives no medical advice and links to the guides.
+
+## Water for washing and toilet
+
+[HygieneWaterView](../Luchina/Features/Tools/HygieneWaterView.swift), [hygiene.rs](../Core/src/hygiene.rs). Guides: `hygiene-without-water`, `toilet-without-water`.
+
+| Value | Source |
+| --- | --- |
+| Basic hygiene: 2 to 6 litres for each person each day | [WHO Technical Note 9](https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-how-much-water-is-needed.pdf), [Sphere 2018](https://www.unicef.org/media/61556/file) |
+| Pour-flush toilet: 3 to 5 litres for each user each day | Same sources. WHO lists it for uses outside the home. |
+| Bucket flush: the user's own measurement. One to two gallons often work. | [US National Park Service](https://www.nps.gov/grca/getinvolved/upload/Grand-Canyon-Community-At-Home-Conservation-Guide-Bucket-Flush.pdf) |
+
+The budget never includes drinking water, and it does not change the supplies or the readiness estimate. The stock for washing and the stock for the toilet are separate, because only the toilet can use water that is not clean. An empty stock field gives no days.

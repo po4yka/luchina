@@ -32,6 +32,7 @@ import SwiftUI
         .cookingFuel,
         .heating,
         .waterCollection,
+        .hygieneWater,
         .units,
         .water,
         .phrasebook,

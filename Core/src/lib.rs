@@ -10,6 +10,7 @@ mod fridge;
 mod fuel;
 mod guides;
 mod heating;
+mod hygiene;
 mod languages;
 mod link;
 mod measure;
