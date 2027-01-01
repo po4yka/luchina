@@ -296,3 +296,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `generator-safety/phrase/0` | The translation asks about keeping a generator in a garage, losing the critical distinction between storing it and running it. | Corrected the search query. |
 | OpenAI | `generator-safety/phrase/8` | The search phrase omits the petrol fuel type specified in the source. | Corrected the search query. |
 | OpenAI | `generator-safety/phrase/8` | The translation identifies the exhaust pipe near the window rather than the exhaust fumes from our generator. | Corrected the search query. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The removal of dry chemicals no longer requires a brush. The last wording corrections had no second check.

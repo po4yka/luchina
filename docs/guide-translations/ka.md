@@ -454,3 +454,9 @@ On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 2
 ## Cooking during an outage
 
 On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The prohibition on smoking now includes all forms of smoking and vaping.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The upper age limit in `sepsis` is now included, and the two temperature limits are complete sentences. The skin that touched the chemical is now named. The translation keeps the instruction to obey, because the cited BKA page tells hostages to follow instructions. The last wording corrections had no second check.

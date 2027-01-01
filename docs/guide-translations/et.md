@@ -355,3 +355,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `stove-season-preparation/steps/1/text` | The translation asks readers to check duration of use instead of explicitly checking expiry dates. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/phrase/6` | The translation changes the first fire of winter to the first fire in autumn. | Corrected the search query. |
 | OpenAI | `carbon-monoxide-prevention/steps/6/text` | The indoor burning prohibition is narrowed from all charcoal to barbecue charcoal. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The shelter from debris is now a place that gives protection. The earlier word could mean a place in the shade. The last wording corrections had no second check.

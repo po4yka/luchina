@@ -335,3 +335,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `stove-smoke/steps/1/text` | The translation loses the intensity of the roaring sound that should be reported to responders. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/steps/1/text` | An unspecified chimney hum replaces the roaring sound that triggers immediate evacuation in the source. | Updated the translation to match the English source. |
 | OpenAI | `camping-carbon-monoxide/steps/2/text` | The final instruction restricts medical advice to symptoms in the reader, excluding another affected person. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check proposed a different word for contaminated clothing. The translation keeps “likaantunut”, because the full card uses this word. The last wording corrections had no second check.

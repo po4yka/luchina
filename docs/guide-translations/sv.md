@@ -395,3 +395,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `sudden-confusion/steps/0/text` | “Kör inte bil” limits the driving prohibition to cars, while the source prohibits driving generally. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/steps/6/text` | “Går hemifrån” limits the requirement to extinguish the fire to leaving home. The source also covers leaving the fire unattended without leaving home. | Updated the translation to match the English source. |
 | OpenAI | `interface/scene12` | “Går bort” is also a common Swedish expression for dying, making the safety-critical movement before the call ambiguous. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The request for emergency help no longer requires a telephone call. The last wording corrections had no second check.

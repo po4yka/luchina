@@ -317,3 +317,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `light-and-heat-without-power/steps/0/text` | The evacuation trigger and medical advice are restricted to the reader's own suspected exposure. | Updated the translation to match the English source. |
 | OpenAI | `stove-season-preparation/steps/0/text` | The shared-flue prohibition covers connecting another appliance but does not clearly prohibit using an existing shared flue. | Updated the translation to match the English source. |
 | OpenAI | `cook-without-power/steps/5/text` | The prohibition on using water is narrowed to pouring water. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the verb for taking off clothing and the name of the emergency number. The last wording corrections had no second check.

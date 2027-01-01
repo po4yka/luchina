@@ -328,3 +328,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `power-cut/steps/2/text` | The prohibition on indoor use is narrowed to use inside the home. | Updated the translation to match the English source. |
 | OpenAI | `stove-smoke/phrase/4` | The Greek says fumes descend behind the chimney, changing the location and losing the reverse-flow hazard. | Corrected the search query. |
 | OpenAI | `interface/stove-smoke.names` | The search terms describe a smoking stove but omit the specific backdraft concept. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check found no error.

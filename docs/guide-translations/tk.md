@@ -180,3 +180,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `wood-stove/phrase/1` | The search refers to a pipe cap rather than the adjustable flue damper. | Corrected the search query. |
 | OpenAI | `gas-cylinder/steps/0/text` | The word “şyşlama” does not clearly convey the hissing sound that must be reported to responders. | Updated the translation to match the English source. |
 | OpenAI | `generator-safety/phrase/8` | The translation drops the power-generation function and refers to any petrol-powered device. | Corrected the search query. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the formal address, the instruction to take cover without furniture, and the verb for safe movement. The last wording corrections had no second check.

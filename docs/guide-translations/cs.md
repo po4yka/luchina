@@ -354,3 +354,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `light-and-heat-without-power/steps/6/text` | The Czech prohibition covers carrying lit appliances but does not clearly prohibit moving them in other ways. | Updated the translation to match the English source. |
 | OpenAI | `stove-season-preparation/steps/0/text` | Prohibiting a shared connecting smoke pipe does not clearly prohibit two appliances with separate pipes from sharing the same chimney flue. | Updated the translation to match the English source. |
 | OpenAI | `carbon-monoxide/phrase/13` | The time clause modifies not drinking rather than the onset of feeling intoxicated after lighting the fireplace. | Corrected the search query. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check corrected the ambulance sentence of `sepsis`: temperature, touch and shivering are now three separate signs. The last wording corrections had no second check.

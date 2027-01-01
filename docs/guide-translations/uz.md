@@ -247,3 +247,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `medical-devices-without-power/steps/2/text` | The blanket prohibition on flames when oxygen is in use is narrowed to lighting a fire, leaving existing flames unaddressed. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/steps/0/text` | The final medical advice instruction refers to generic gas exposure, which can obscure the carbon monoxide hazard from a wood stove. | Updated the translation to match the English source. |
 | Anthropic | `gas-cylinder-safety/steps/3/text` | "Go directly to your destination" is rendered as "To‘g‘ri manzilga boring", which reads most naturally as "go to the correct address", so the instruction to travel directly is lost. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the instruction to take cover without furniture and the verb for safe movement. The last wording corrections had no second check.

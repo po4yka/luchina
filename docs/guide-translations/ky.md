@@ -175,3 +175,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `medical-devices-without-power/steps/2/text` | The oxygen warning only prohibits lighting a flame. The source excludes existing flames as well. | Updated the translation to match the English source. |
 | OpenAI | `stove-season-preparation/steps/0/text` | The translation only prohibits connecting another appliance to the flue. It does not prohibit using a flue that is already shared. | Updated the translation to match the English source. |
 | Anthropic | `gas-cylinder/steps/0/text` | The opening sentence "Баарын дароо алыс алып кетиңиз" does not say that people are meant. In a gas cylinder guide it can be read as "take everything/all of them away immediately", i.e. carry the cylinders off, instead of "Get everyone away immediately". It must name people explicitly. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the counter, the instruction to take cover without furniture, full certainty before an escape, irritation in place of stinging, and all types of eye drops. The last wording corrections had no second check.
