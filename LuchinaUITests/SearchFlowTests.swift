@@ -90,7 +90,13 @@ final class SearchFlowTests: XCTestCase {
             ("ru-GE", "От кого / Кому"), ("en-001", "From / To"), ("de-DE", "Von / An"),
             ("fr-FR", "De / À"), ("es-ES", "De / Para"), ("it-IT", "Da / A"),
             ("pl-PL", "Od / Do"), ("uk-UA", "Від кого / Кому"), ("ka-GE", "ვისგან / ვის"),
-            ("ru-KZ", "От кого / Кому"),
+            ("ro-001", "De la / Către"), ("pt-001", "De / Para"), ("el-001", "Από / Προς"),
+            ("hu-001", "Kitől / Kinek"), ("cs-001", "Od / Komu"), ("uz-001", "Kimdan / Kimga"),
+            ("kk-KZ", "Кімнен / Кімге"), ("lt-001", "Nuo ko / Kam"), ("lv-001", "No / Kam"),
+            ("et-001", "Kellelt / Kellele"), ("sv-001", "Från / Till"), ("da-001", "Fra / Til"),
+            ("fi-001", "Lähettäjä / Vastaanottaja"), ("sl-001", "Od / Za"), ("hy-001", "Ումից / Ում"),
+            ("az-001", "Kimdən / Kimə"), ("ky-001", "Кимден / Кимге"), ("tg-001", "Аз кӣ / Ба кӣ"),
+            ("tk-001", "Kimden / Kime"), ("ru-KZ", "От кого / Кому"),
         ]
         for (locale, header) in columns {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
