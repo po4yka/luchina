@@ -1,6 +1,5 @@
 import XCTest
 
-/// Uses a small map of Andorra la Vella from the test server. The plan stays locked.
 @MainActor
 final class MapFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -25,17 +24,14 @@ final class MapFlowTests: XCTestCase {
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-simulateSensors", sensors,
                                "-packageTest", "ui-" + UUID().uuidString.lowercased(),
                                "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\"",
-                               // A stopped run can leave the images on.
                                "-mapImages", "NO"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", images ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
         app.openTab(3)
         XCTAssertTrue(element("map.empty").waitForExistence(timeout: 8))
         capture("empty-\(locale)")
-        // The list creates a row only near the visible part. With large text, the last row is below it.
         XCTAssertTrue(app.reach(app.buttons["private.unlock"]))
         let packages = app.buttons["map.packages"]
-        // XCTest reports a row behind the navigation bar as hittable, but the bar gets the tap.
         let bar = app.navigationBars.firstMatch
         for _ in 0 ..< 6 where !packages.exists || packages.frame.minY < bar.frame.maxY { app.swipeDown() }
         tap(packages)
@@ -46,16 +42,13 @@ final class MapFlowTests: XCTestCase {
         }
         tap(app.buttons["package.map.andorra"])
         tap(app.buttons["package.download"])
-        // The map opens in the tab as soon as the package is installed.
         XCTAssertTrue(app.buttons["map.places"].waitForExistence(timeout: 30) || back(), app.debugDescription)
         XCTAssertTrue(element("map.drawn").waitForExistence(timeout: 30), app.debugDescription)
         if images {
-            // With large text, the switch is in the options.
             if large { tap(app.buttons["map.options"]) }
             XCTAssertTrue(app.reach(large ? app.switches["map.options.images"] : app.buttons["map.images"]), app.debugDescription)
             if large { app.navigationBars.buttons.element(boundBy: 0).tap() }
         }
-        // The next steps have no server.
         server.stop()
     }
 
@@ -82,7 +75,6 @@ final class MapFlowTests: XCTestCase {
         try open(locale, large: large, images: true)
         XCTAssertFalse(element("map.images.attribution").exists)
         toggleImages(large)
-        // The source and the date of the images are always visible with the images.
         let text = element("map.images.attribution")
         XCTAssertTrue(text.waitForExistence(timeout: 5))
         XCTAssertTrue(text.label.contains("Copernicus") && text.label.contains("2026"), text.label)
@@ -96,7 +88,6 @@ final class MapFlowTests: XCTestCase {
             tap(app.buttons["route.show"])
             XCTAssertTrue(app.buttons["map.route"].waitForExistence(timeout: 8))
             capture("images-route-\(locale)")
-            // The two texts and the route leave space for the map and its buttons.
             XCTAssertGreaterThanOrEqual(app.buttons["map.zoomIn"].frame.minY, app.navigationBars.firstMatch.frame.maxY)
             XCTAssertLessThanOrEqual(app.buttons["map.zoomOut"].frame.maxY, app.buttons["map.route"].frame.minY)
         }
@@ -109,7 +100,6 @@ final class MapFlowTests: XCTestCase {
         tap(app.buttons["map.options"])
         let toggle = app.switches["map.options.images"]
         XCTAssertTrue(app.reach(toggle))
-        // The row is a switch that contains the switch itself.
         (toggle.switches.firstMatch.exists ? toggle.switches.firstMatch : toggle).flip()
         app.navigationBars.buttons.element(boundBy: 0).tap()
     }
@@ -122,7 +112,6 @@ final class MapFlowTests: XCTestCase {
         XCTAssertTrue(element("map.attribution").label.contains("OpenStreetMap"))
         XCTAssertTrue(element("map.attribution").label.contains("2026"))
         capture("map")
-        // The distances start from the middle of the saved area, which is 3 km wide.
         tap(app.buttons["map.places"])
         let nearest = app.buttons["places.hospital"]
         XCTAssertTrue(nearest.waitForExistence(timeout: 8))
@@ -175,12 +164,10 @@ final class MapFlowTests: XCTestCase {
         capture("search-ka")
         field.typeText("zzz")
         XCTAssertTrue(element("places.none").waitForExistence(timeout: 8))
-        // The first button ends the search.
         if !app.buttons["places.close"].exists { tap(app.buttons["Close"].firstMatch) }
         tap(app.buttons["places.close"])
         tap(app.buttons["map.options"])
         tap(app.buttons["map.points"])
-        // The meeting points are a part of the locked plan.
         XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
         capture("points-locked-ka")
         tap(app.buttons["private.unlock"])
@@ -209,7 +196,6 @@ final class MapFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["map.route"].waitForNonExistence(timeout: 8))
     }
 
-    /// The synthetic position goes to the east and comes back.
     func testFindsAnAddressAndStartsTheGuidance() throws {
         try open("ru-GE", sensors: "walk")
         tap(app.buttons["map.places"])
@@ -233,7 +219,6 @@ final class MapFlowTests: XCTestCase {
         tap(app.buttons["place.route"])
         tap(app.buttons["route.start"])
         XCTAssertTrue(element("guidance.next").waitForExistence(timeout: 8), app.debugDescription)
-        // The first position can come some seconds later.
         sleep(4)
         capture("guidance-ru")
         tap(element("guidance.next"))
@@ -250,7 +235,6 @@ final class MapFlowTests: XCTestCase {
     private func recordTrack(_ locale: String, large: Bool = false) throws {
         try open(locale, large: large, sensors: "walk")
         tap(app.buttons["map.tracks"])
-        // A track is a part of the plan.
         capture("tracks-locked-\(locale)")
         tap(app.buttons["private.unlock"])
         XCTAssertTrue(element("track.none").waitForExistence(timeout: 8) || app.buttons["track.record"].exists, app.debugDescription)
@@ -273,20 +257,17 @@ final class MapFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["track.saved"].waitForNonExistence(timeout: 8))
     }
 
-    /// Unlocks the plan and adds a synthetic meeting point in the saved area.
     private func addMeetingPoint(_ name: String) {
         tap(app.buttons["map.options"])
         tap(app.buttons["map.points"])
         tap(app.buttons["private.unlock"])
         tap(app.buttons["Add point"])
         for (field, text) in [("point.name", name), ("Latitude", "42.5086"), ("Longitude", "1.5394")] {
-            // The title above a field has the same text.
             let fields = app.textFields[field].exists ? app.textFields : app.textViews
             let entry = fields[field].firstMatch
             tap(entry)
             entry.typeText(text)
             guard field == "Latitude" else { continue }
-            // On a small screen, the keyboard covers the last field. A swipe from the middle of the screen starts on the keyboard.
             _ = app.keyboards.firstMatch.waitForExistence(timeout: 4)
             for _ in 0 ..< 4 where !fields["Longitude"].firstMatch.isHittable {
                 app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.42)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.22)))
@@ -299,14 +280,12 @@ final class MapFlowTests: XCTestCase {
         XCTAssertTrue(back())
     }
 
-    /// The rhythm of a guide above the route hides the plan, and the end of the guide locks it.
     func testARouteToAMeetingPointClosesAfterALock() throws {
         try open("en-001")
         addMeetingPoint("Test square")
         tap(app.buttons["map.locate"])
         for start in ["places", "map"] {
             if start == "map" {
-                // The lock closed the plan.
                 tap(app.buttons["map.options"])
                 tap(app.buttons["map.points"])
                 tap(app.buttons["private.unlock"])
@@ -329,9 +308,7 @@ final class MapFlowTests: XCTestCase {
             let rhythm = app.buttons["guide.rhythm"]
             for _ in 0 ..< 8 where !rhythm.waitForExistence(timeout: 1) { app.buttons["guide.next"].tap() }
             tap(rhythm)
-            // The guide must stay open while the rhythm runs.
             XCTAssertFalse(app.buttons["Stop the rhythm"].waitForNonExistence(timeout: 3), start)
-            // Wait for the end of the animation. Without the wait, a second tap closes Urgent.
             for _ in 0 ..< 3 where !app.buttons["public.close"].appears(timeout: 2) { app.navigationBars.buttons.firstMatch.tap() }
             app.buttons["public.close"].tap()
             XCTAssertTrue(app.buttons["public.close"].waitForNonExistence(timeout: 8))
@@ -340,7 +317,6 @@ final class MapFlowTests: XCTestCase {
             XCTAssertFalse(app.navigationBars["Test square"].exists, start)
             XCTAssertFalse(element("route.found").exists, start)
             XCTAssertFalse(app.buttons["map.route"].exists, start)
-            // The places stay available.
             tap(app.buttons["map.places"])
             XCTAssertTrue(app.buttons["places.hospital"].waitForExistence(timeout: 8))
             XCTAssertFalse(app.buttons["Test square"].exists)
@@ -348,7 +324,6 @@ final class MapFlowTests: XCTestCase {
         }
     }
 
-    /// The position of the sensor simulation is synthetic and inside the sample map.
     func testAFamilyPositionOpensOnTheMapAndGoesAwayAfterALock() throws {
         try open("en-001", arguments: ["-trustedPeer"])
         app.openTab(1)
@@ -372,7 +347,6 @@ final class MapFlowTests: XCTestCase {
         tap(app.buttons["location.map"])
         let mark = app.buttons["map.mark"]
         XCTAssertTrue(mark.waitForExistence(timeout: 15), app.debugDescription)
-        // The mark has the time, so the position does not look current later.
         XCTAssertTrue(mark.label.contains(" · "), mark.label)
         XCTAssertTrue(element("map.drawn").waitForExistence(timeout: 30))
         XCTAssertFalse(element("map.notice").exists)
@@ -386,7 +360,6 @@ final class MapFlowTests: XCTestCase {
         capture("family-position-locked")
     }
 
-    /// The system makes a picture of the app for the app switcher.
     func testTheAppSwitcherDoesNotShowAMeetingPoint() throws {
         try open("en-001")
         addMeetingPoint("Test square")
@@ -398,7 +371,6 @@ final class MapFlowTests: XCTestCase {
         shot.name = "app-switcher"
         shot.lifetime = .keepAlways
         add(shot)
-        // One cover is above the tabs, but a sheet hides it. The other cover is in the sheet.
         XCTAssertTrue(app.images.matching(identifier: "Luchina is locked").element(boundBy: 1).waitForExistence(timeout: 4), app.debugDescription)
     }
 }

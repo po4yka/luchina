@@ -1,7 +1,6 @@
 import simd
 
 extension SceneDrawing {
-    /// Show the connected fixture, never a valve operation or a drain sequence.
     mutating func waterCircuits(_ t: Float) {
         contact([0, -0.52, 0], width: 2.4, depth: 1.13)
         box([0, -0.49, 0], [2.1, 0.06, 0.83], .sand, radius: 0.02)
@@ -15,7 +14,6 @@ extension SceneDrawing {
             rod([x, 0.42, -0.08], [x, 0.57, -0.08], radius: 0.027, .brass)
             rod([x, 0.57, -0.08], [0.27 * side, 0.57, -0.08], radius: 0.027, .brass)
             rod([0.27 * side, 0.57, -0.08], [0.27 * side, 0.09, -0.08], radius: 0.027, .brass)
-            // Trace the two separate pipe routes with a moving collar.
             let travel = min(t * 2, 1)
             ball([side * (0.73 - 0.46 * travel), 0.57 - 0.48 * max(2 * t - 1, 0), -0.08], V3(repeating: 0.096), .amber)
         }
@@ -34,7 +32,6 @@ extension SceneDrawing {
         turned(base + [0, height / 2, 0], [2 * radius, height, 2 * radius], wall, tint)
     }
 
-    /// Clean water falls into the waste bucket. The spout never touches the bucket.
     mutating func washStation(_ t: Float) {
         contact([-0.24, 0, 0], width: 0.75, depth: 0.71)
         contact([0.29, -0.7, 0], width: 0.58, depth: 0.58)
@@ -62,12 +59,10 @@ extension SceneDrawing {
         }
     }
 
-    /// The marked, closed drinking supply never enters the utility tray.
     mutating func separateWater(_ t: Float) {
         for side: Float in [-1, 1] {
             let x = side * 0.48
             contact([x, -0.52, 0], width: 1.07, depth: 0.98)
-            // The utility container comes down to its tray.
             contact([x, -0.46, 0], width: 0.73, depth: 0.66, strength: side < 0 ? 0.35 : 0.35 * t)
             box([x, -0.49, 0], [0.87, 0.06, 0.76], .sand, radius: 0.02)
             let y: Float = side < 0 ? -0.085 : 0.26 - 0.345 * t
@@ -82,7 +77,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Cross section. Seat and both liners share the same support.
     mutating func linedBucket(_ t: Float) {
         contact([0, -0.58, 0], width: 1.5, depth: 1.36)
         contact([0, -0.52, 0], width: 1.13, depth: 1.05)

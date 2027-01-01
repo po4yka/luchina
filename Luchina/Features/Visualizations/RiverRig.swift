@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-/// Full-size sections use the joint lengths from the recovery studies. The local
-/// vertical runs from the hip to the crown, even when the body floats on its back.
 struct RiverBody {
     let hip: V3
     let frame: simd_quatf
@@ -38,8 +36,6 @@ extension SceneDrawing {
         fingers(wrist: wrist, forward: axis, palm: normal, side: side, flex: flex)
     }
 
-    /// Solve the knee from the ankle so the stance foot never slides. No shadow
-    /// follows an airborne foot up from the riverbed.
     mutating func riverLeg(_ model: RiverBody, _ side: Float, sole: V3, bed: Float) {
         let hip = model.at(0.146 * side, 0, 0)
         let ankle = sole + V3(0, 0.109, 0)
@@ -67,7 +63,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Small knee and ankle rotations only. The current translates the whole body.
     mutating func riverKick(_ model: RiverBody, _ side: Float, beat: Float, feetUp: Bool = false) {
         let hip = model.at(0.146 * side, 0, 0)
         let flex: Float = feetUp ? 0.535 : 0.23
@@ -79,7 +74,6 @@ extension SceneDrawing {
         riverBoot(ankle, orientation: shin * simd_quatf(angle: feetUp ? 0.11 : 0.45, axis: [1, 0, 0]))
     }
 
-    /// Pack straps stay with the pack when it catches. The beacon belongs to the jacket.
     mutating func riverPack(_ pack: RiverBody, chest: Float, belt: Float) {
         box(pack.at(0, 0.389, -0.344), [0.588, 0.86, 0.345], .amber, radius: 0.132, rotation: pack.frame)
         box(pack.at(0, 0.302, -0.526), [0.476, 0.38, 0.108], .leather, radius: 0.052, rotation: pack.frame)
@@ -108,8 +102,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Smaller figures for plan views. FootTravel keeps the planted foot fixed
-    /// along the path. Height is evaluated separately at each foot on a slope.
     mutating func currentWalker(_ start: V3, yaw: Float, travel: Float, t: Float, size: Float = 1,
                                 tint: SceneTint = .amber, signal: Float = 0,
                                 rise: (Float) -> Float = { _ in 0 }) {

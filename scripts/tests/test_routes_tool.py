@@ -32,7 +32,6 @@ class RoutesToolTests(unittest.TestCase):
             self.assertEqual(tool.pack(tiles, first), 2)
             tool.pack(tiles, second)
             self.assertEqual(first.read_bytes(), second.read_bytes())
-            # The app looks for this mark.
             self.assertEqual(first.read_bytes()[257:262], b"ustar")
             with tarfile.open(first) as archive:
                 self.assertEqual(archive.getnames(), ["0/003/015.gph", "2/000/763/926.gph"])

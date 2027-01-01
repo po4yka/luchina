@@ -6,13 +6,11 @@ struct InstalledPackage: Identifiable, Equatable, Sendable {
 
     var id: String { manifest.id }
 
-    /// The place of a file, or nil if the manifest does not contain it.
     func url(_ path: String) -> URL? {
         manifest.files.contains { $0.path == path } ? folder.appending(path: "Files/" + path) : nil
     }
 }
 
-/// The versions of guides that a signed list or the bundled list withdraws.
 struct GuideWithdrawals: Codable, Equatable, Sendable {
     struct Entry: Codable, Equatable, Sendable {
         let id: String
@@ -32,18 +30,15 @@ struct GuideWithdrawals: Codable, Equatable, Sendable {
         withdrawn.contains { $0.id == id && $0.versions.contains(version) }
     }
 
-    /// Never removes an entry.
     func adding(_ other: Self) -> Self {
         let all = (withdrawn + other.withdrawn).reduce(into: [String: Set<Int>]()) { $0[$1.id, default: []].formUnion($1.versions) }
         return Self(format: 1, withdrawn: all.sorted { $0.key < $1.key }.map { Entry(id: $0.key, versions: $0.value.sorted()) })
     }
 }
 
-/// The files of all packages. Each function leaves a state from which the next start can continue.
 struct PackageFolder: Sendable {
     static let main: PackageFolder = {
         #if DEBUG && targetEnvironment(simulator)
-        // UI tests use their own folder, temporary key and local server.
         let options = UserDefaults.standard
         if let name = options.string(forKey: "packageTest"), PackageManifest.isID(name),
            let key = options.string(forKey: "packageKey"), let server = options.string(forKey: "packageServer") {
@@ -53,7 +48,6 @@ struct PackageFolder: Sendable {
         return PackageFolder(trust: PackageTrust())
     }()
 
-    /// Why a transfer does not run. Without an error, the user paused it.
     struct Stop: Codable, Equatable {
         var error: PackageError?
         var received: Int64
@@ -71,7 +65,6 @@ struct PackageFolder: Sendable {
     private var installedRoot: URL { root.appending(path: "Installed") }
     private var stagingRoot: URL { root.appending(path: "Staging") }
     private var versionsRoot: URL { root.appending(path: "Versions") }
-    /// Two copies, because one damaged file must not hide all guides.
     var withdrawalLists: [URL] { ["Withdrawals.json", "Withdrawals-copy.json"].map { root.appending(path: $0) } }
 
     private func staged(_ id: String, _ version: Int) -> URL { stagingRoot.appending(path: "\(id)/\(version)") }
@@ -95,9 +88,6 @@ struct PackageFolder: Sendable {
         try root.setResourceValues(flags)
     }
 
-    // MARK: Installed packages
-
-    /// The highest version that has a trusted signature and complete files.
     func installed(_ id: String) -> InstalledPackage? {
         names(installedRoot.appending(path: id)).compactMap(Int.init).sorted(by: >).lazy.compactMap { version in
             let folder = installedRoot.appending(path: "\(id)/\(version)")
@@ -107,14 +97,12 @@ struct PackageFolder: Sendable {
         }.first
     }
 
-    /// `unreadable` contains the packages that the app cannot use. The user can remove them.
     func installed() -> (packages: [String: InstalledPackage], unreadable: Set<String>) {
         let ids = names(installedRoot).filter { PackageManifest.isID($0) && !names(installedRoot.appending(path: $0)).isEmpty }
         let packages = Dictionary(uniqueKeysWithValues: ids.compactMap { id in installed(id).map { (id, $0) } })
         return (packages, Set(ids).subtracting(packages.keys))
     }
 
-    /// Only for small files. It checks the hash each time.
     func data(_ package: InstalledPackage, _ file: PackageManifest.File) -> Data? {
         guard let url = package.url(file.path), (try? packageHash(url).sha256) == file.sha256 else { return nil }
         return try? Data(contentsOf: url)
@@ -125,8 +113,6 @@ struct PackageFolder: Sendable {
         if files.fileExists(atPath: folder.path) { try files.removeItem(at: folder) }
     }
 
-    /// The highest version that was on this iPhone, also after its removal. The signature stays with it,
-    /// so a version from a key that the app no longer trusts cannot block later packages.
     func lastVersion(_ id: String) -> Int? {
         guard let manifest = try? read(versionsRoot.appending(path: id + ".json")), manifest.id == id else { return nil }
         return manifest.version
@@ -144,21 +130,16 @@ struct PackageFolder: Sendable {
         return (attributes[.size] as? NSNumber)?.int64Value
     }
 
-    // MARK: Staging
-
-    /// Checks the manifest and keeps the files that an earlier attempt received for the same manifest.
     func stage(_ package: SignedPackage, for id: String) throws -> PackageManifest {
         let manifest = try package.open(keys: trust.keys, app: trust.app)
         try check(manifest, for: id)
         let folder = staged(id, manifest.version)
         let isNew = stagedPackage(id) != package
         if isNew { try discard(id) }
-        // An interrupted `discard` can leave the description without the folders.
         for file in manifest.files {
             try files.createDirectory(at: stagedFile(id, manifest.version, file.path).deletingLastPathComponent(), withIntermediateDirectories: true)
         }
         if isNew {
-            // This file is last: without it, the staged folder is not valid.
             try JSONEncoder().encode(package).write(to: folder.appending(path: "package.json"), options: .atomic)
         }
         return manifest
@@ -183,7 +164,6 @@ struct PackageFolder: Sendable {
         }
     }
 
-    /// False before the first unlock of the iPhone after a restart.
     var canReadStaging: Bool {
         names(stagingRoot).allSatisfy { id in
             names(stagingRoot.appending(path: id)).compactMap(Int.init).allSatisfy { version in
@@ -204,10 +184,8 @@ struct PackageFolder: Sendable {
         manifest.files.filter { size(stagedFile(manifest.id, manifest.version, $0.path)) != $0.size }
     }
 
-    /// Moves a received file. The folder exists only while this version is staged.
     func receive(_ file: URL, id: String, version: Int, path: String) throws {
         let target = stagedFile(id, version, path)
-        // The installation can check a complete file at this moment. A second copy must not replace it.
         if let present = size(target), present == size(file) { return }
         try? files.removeItem(at: target)
         try files.moveItem(at: file, to: target)
@@ -224,24 +202,20 @@ struct PackageFolder: Sendable {
     }
 
     func setStop(_ stop: Stop?, _ id: String) {
-        // A lost note shows the transfer as paused. It cannot start or install anything.
         guard let stop else { try? files.removeItem(at: stopFile(id)); return }
         try? JSONEncoder().encode(stop).write(to: stopFile(id), options: .atomic)
     }
 
     func saveResume(_ data: Data, id: String, version: Int, path: String) {
-        // Without this file, the transfer starts this file again.
         try? data.write(to: resumeFile(id, version, path), options: .atomic)
     }
 
     func hasResume(_ id: String, _ version: Int, _ path: String) -> Bool { size(resumeFile(id, version, path)) != nil }
 
-    /// The incomplete file from an iPhone nearby. It stays for the next connection.
     func partialFile(_ id: String, _ version: Int, _ path: String) -> URL {
         stagingRoot.appending(path: "\(id)/nearby-\(version)-" + path.replacing("/", with: ":"))
     }
 
-    /// Incomplete packages from an iPhone nearby or a folder, with the bytes that are here.
     func unfinished() -> [(manifest: PackageManifest, received: Int64)] {
         stagedManifests().compactMap { manifest in
             let partial = manifest.files.reduce(Int64(0)) { $0 + (size(partialFile(manifest.id, manifest.version, $1.path)) ?? 0) }
@@ -251,19 +225,14 @@ struct PackageFolder: Sendable {
         }
     }
 
-    /// The data works only once.
     func takeResume(id: String, version: Int, path: String) -> Data? {
         let url = resumeFile(id, version, path)
         defer { try? files.removeItem(at: url) }
-        // URLSession raises an exception, which ends the app, if the data is not a property list with a dictionary.
         guard let data = try? Data(contentsOf: url),
               (try? PropertyListSerialization.propertyList(from: data, format: nil)) is [String: Any] else { return nil }
         return data
     }
 
-    // MARK: Installation
-
-    /// Checks all staged files, saves the withdrawals and activates the version. `docs/PACKAGES.md` numbers these steps.
     func install(_ id: String) throws {
         guard let package = stagedPackage(id) else { throw PackageError.storage }
         let manifest = try package.open(keys: trust.keys, app: trust.app)
@@ -271,7 +240,6 @@ struct PackageFolder: Sendable {
         var damaged = false
         for file in manifest.files {
             let url = stagedFile(id, manifest.version, file.path)
-            // A read error is not damage. It stops the installation and keeps the file.
             guard try packageHash(url) == (file.size, file.sha256) else {
                 try? files.removeItem(at: url)
                 damaged = true
@@ -285,7 +253,6 @@ struct PackageFolder: Sendable {
         if manifest.type == .guides { try addWithdrawals(manifest) }
         try JSONEncoder().encode(package).write(to: versionsRoot.appending(path: id + ".json"), options: .atomic)
         try activate(manifest)
-        // An unreadable version can have a higher number, for example after the removal of a key.
         let folder = installedRoot.appending(path: id)
         for version in names(folder).compactMap(Int.init) where version != manifest.version {
             try? files.removeItem(at: folder.appending(path: "\(version)"))
@@ -293,7 +260,6 @@ struct PackageFolder: Sendable {
         try? discard(id)
     }
 
-    /// A signed version with tiles that the map refuses must not replace a version that works.
     private func checkTiles(_ manifest: PackageManifest) throws {
         let (path, tiles): (String, TileHeader.Tiles)
         switch manifest.type {
@@ -305,7 +271,6 @@ struct PackageFolder: Sendable {
         _ = try TileCheck.open(stagedFile(manifest.id, manifest.version, path), tiles)
     }
 
-    /// The rename must not reach the disk before the data.
     private func synchronize(_ url: URL) throws {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
@@ -316,12 +281,10 @@ struct PackageFolder: Sendable {
         guard manifest.files.contains(where: { $0.path == "withdrawals.json" }) else { return }
         let data = try Data(contentsOf: stagedFile(manifest.id, manifest.version, "withdrawals.json"))
         guard let added = try? GuideWithdrawals.read(data) else { throw PackageError.invalid }
-        // An unreadable saved list stops the installation. A new list without its entries would show withdrawn guides.
         let list = try JSONEncoder().encode(savedWithdrawals()?.adding(added) ?? added)
         for url in withdrawalLists { try list.write(to: url, options: [.atomic, .noFileProtection]) }
     }
 
-    /// Nil if no signed update withdrew a guide. An error if a list exists but no copy is readable.
     func savedWithdrawals() throws -> GuideWithdrawals? {
         var list: GuideWithdrawals?
         var failure: (any Error)?
@@ -343,13 +306,10 @@ struct PackageFolder: Sendable {
         let folder = installedRoot.appending(path: manifest.id)
         let target = folder.appending(path: "\(manifest.version)")
         try files.createDirectory(at: folder, withIntermediateDirectories: true)
-        // `check` found no usable package in this version, so only an unreadable one can be here.
         if files.fileExists(atPath: target.path) { try files.removeItem(at: target) }
         try files.moveItem(at: staged(manifest.id, manifest.version), to: target)
     }
 
-    /// Deletes earlier versions and the remains of interrupted steps. It keeps everything that it cannot read.
-    /// Call it only before the first transfer, because a new staged folder is empty for a moment.
     func cleanUp() {
         for (id, package) in installed().packages {
             for version in names(installedRoot.appending(path: id)).compactMap(Int.init) where version < package.manifest.version {
@@ -363,9 +323,7 @@ struct PackageFolder: Sendable {
         }
     }
 
-    /// The system can free this space for a download that the user requested.
     var freeSpace: Int64 {
-        // A new URL, because a URL keeps the values that it read before.
         (try? URL(filePath: root.path).resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
             .volumeAvailableCapacityForImportantUsage) ?? 0
     }

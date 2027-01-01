@@ -4,7 +4,6 @@ import simd
 private let vertical = V3(0, 1, 0)
 
 private extension SceneDrawing {
-    /// Fictional relief map. All landmarks, grid lines and tracks turn with the sheet.
     mutating func trailMap(yaw: Float = 0) {
         let frame = trailHeading(yaw)
         func point(_ x: Float, _ y: Float, _ z: Float) -> V3 { frame.act([x, y, z]) }
@@ -19,7 +18,6 @@ private extension SceneDrawing {
             let z = Float(i) * 0.48
             rod(point(-1.966, 0.048, z), point(1.966, 0.048, z), radius: 0.01, .silver)
         }
-        // Fixed bend and contour terraces give visual anchors even in the overhead view.
         let river: [V3] = [[-1.95, 0.058, 0.46], [-1.16, 0.058, 0.77], [-0.17, 0.058, 0.83],
                            [0.82, 0.058, 1.23], [1.99, 0.058, 0.71]]
         for (a, b) in zip(river, river.dropFirst()) {
@@ -67,7 +65,6 @@ private extension SceneDrawing {
             let offset = V3(0.087 * side, 0.112, -0.333)
             rod(p + heading.act(offset), p + heading.act([0, 0.112, -0.492]), radius: 0.027, .blue)
         }
-        // A fictional local correction. The housing reference and the magnetic needle are distinct.
         let offset = trailHeading(yaw + declination)
         for side: Float in [-1, 1] {
             box(p + offset.act([0.064 * side, 0.114, -0.156]), [0.019, 0.019, 0.29], .teal, rotation: offset)
@@ -89,7 +86,6 @@ extension SceneDrawing {
             let x = Float(i) * 0.38 - 1.91
             ball([x, 0, 0.86 + 0.27 * sin(x * 1.6)], [0.67, 0.056, 0.52], .sand)
         }
-        // A location token represents the child. It never walks away or follows the trail.
         let p = V3(0.12, 0, 0.14)
         cylinder(p + vertical * 0.057, radius: 0.215, height: 0.114, .graphite)
         cylinder(p + vertical * 0.252, radius: 0.104, height: 0.302, .amber)
@@ -173,7 +169,6 @@ extension SceneDrawing {
                    paper + [0.59, 0.073, -0.171]], progress: 1, tint: .blue)
         trailCompass([-1.269, 0.629 * (1 - phase(t, 0.18, 0.54)), 0.694], yaw: 0, declination: 0)
         let lamp = V3(0.263, 0.161 + 0.61 * (1 - phase(t, 0.407, 0.771)), 0.684)
-        // Flexible headband behind the front lamp and its retaining clips.
         func band(_ i: Int) -> V3 {
             let a = Float(i) * .pi / 10
             return lamp + [0.542 * cos(a), -0.079, 0.371 * sin(a)]

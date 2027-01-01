@@ -1,6 +1,5 @@
 import XCTest
 
-/// The urgent sheet must never need access to the private plan. Read the call label only.
 @MainActor
 final class FireGuideFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -70,10 +69,8 @@ final class FireGuideFlowTests: XCTestCase {
         XCTAssertTrue(next.disappears())
         choose(3)
         choose(4)
-        // Step four is terminal. Step five applies only to people still inside.
         done("Done")
         XCTAssertTrue(instruction.wait(for: \.label, toEqual: blocked, timeout: 5))
-        // The user came from step two and skipped the two steps for a clear exit.
         tap("guide.previous")
         XCTAssertTrue(instruction.wait(for: \.label, toEqual: door, timeout: 5))
         tap("guide.previous")

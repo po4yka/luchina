@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-// A round pawn marks the reader on an illustrative plan. A square token marks
-// another route without showing an attacker. None of the phones are controls.
 private let rise = V3(0, 1, 0)
 private let horizontal = V3(1, 0, 0)
 private let front = V3(0, 0, 1)
@@ -67,7 +65,6 @@ private extension SceneDrawing {
     }
 
     mutating func refugeEntry(_ x: Float = 0) {
-        // The lintel and jambs define the actual opening on the plan.
         for s: Float in [-1, 1] {
             box([x + s * 0.523, 0.56, -0.485], [0.107, 1.12, 0.155], .slate, radius: 0.024)
             box([x + s * 0.946, 0.451, -0.485], [0.747, 0.902, 0.124], .silver, radius: 0.023)
@@ -126,7 +123,6 @@ private extension SceneDrawing {
         for x: Float in [1.054, 1.234] {
             box(here([x, 1.18, 0.107]), [0.064, 0.15, 0.05], .graphite, radius: 0.012, rotation: turn)
         }
-        // The keeper is attached to the jamb. The handle and rod share one travel limit.
         box([-0.425, 1.18, -0.908], [0.106, 0.172, 0.055], .graphite, radius: 0.014)
         let end = 1.277 + slide * 0.197
         rod(here([end - 0.469, 1.18, 0.071]), here([end, 1.18, 0.071]), radius: 0.042, .brass)
@@ -241,7 +237,6 @@ extension SceneDrawing {
     mutating func refugeListen(_ t: Float, alternate: Bool) {
         refugeFloor(.bone)
         refugePhone([-1.416, 0, 0], active: t >= 0.203, progress: phase(t, 0.2, 0.39))
-        // The operator has an earpiece and a boom microphone. No emergency number is dialled.
         let p = V3(1.453, 0.168, 0)
         for i in 0 ..< 12 {
             func ear(_ n: Int) -> V3 {
@@ -287,7 +282,6 @@ extension SceneDrawing {
         for s: Float in [-1, 1] {
             rod(end, end + [s * 0.206, 0, 0.218], radius: 0.048, .blue)
         }
-        // The three fields stand for known facts. The empty fourth line stays empty.
         box([1.259, 0.071, 0], [1.586, 0.142, 2.52], .leather, radius: 0.057)
         box([1.259, 0.154, 0], [1.469, 0.047, 2.398], .porcelain, radius: 0.02)
         box([1.259, 0.182, -1.105], [0.814, 0.077, 0.213], .slate, radius: 0.037)
@@ -314,7 +308,6 @@ extension SceneDrawing {
             let delay = Float(i) * 0.218
             refugePawn([0.162 + Float(i) * 0.581, 0, 1.132 + delay - 0.779 * approach], .blue)
         }
-        // Stop the example before entry when the warning would be unsafe.
         let amount = phase(t, 0.24, 0.784)
         group(visible: !alternate && amount > 0) { d in
             d.soundFan([-1.367, 0.692, 0.691], amount, .amber)
@@ -332,7 +325,6 @@ extension SceneDrawing {
             leg(model, side: s)
             let wrist = model.chest + V3(0.552 * s, -0.021, 0.283)
             reachedHand(model, s, wrist, rise, front, flex: 0.018, elbowPole: [0.033 * s, -1, -0.22])
-            // A floor projection shows the observer's changing angle, without moving the hands.
             let palm = V3(wrist.x, 0.111, wrist.z)
             rod([viewpoint.x, 0.111, viewpoint.z], palm, radius: 0.015, .gold)
             cylinder(palm, radius: 0.047, height: 0.037, .amber)
@@ -356,7 +348,6 @@ extension SceneDrawing {
         group(visible: !alternate && lift == 1) { d in
             d.bloodCard([1.183, 0, -0.666])
         }
-        // The injury indicator stays on the left in both conditions.
         ball([-1.187, 0.085, -0.572], [0.45, 0.154, 0.439], .clay)
         rod([-1.187, 0.092, -0.567], [-1.187, 0.092, -0.921], radius: 0.093, .clay)
     }
@@ -403,10 +394,8 @@ extension SceneDrawing {
         refugeHouse([x, 0, -0.8])
         refugePawn([-1.51, 0, 0.877])
         refugePhone([0.074, 0, 0.631], active: true, progress: phase(t, 0, 0.211))
-        // Both markers point to distinct fields. No path joins the person to the building.
         for i in 0 ... 1 {
             let src = i == 0 ? V3(-1.51, 0.534, 0.877) : V3(x, 1.386, -0.797)
-            // The house address comes first in the call.
             let target = V3(1.517, 0.142, 1.084 - Float(i) * 0.651)
             box(target - rise * 0.081, [1.092, 0.122, 0.526], .porcelain, radius: 0.039)
             let start = i == 0 ? Float(0.529) : 0.07
@@ -436,7 +425,6 @@ extension SceneDrawing {
             ball(q + front * 0.104, V3(repeating: 0.087), .brass)
         }
         refugeBag([0.983, 0, 0.492])
-        // Only the inspection light and the two outlines move. No person enters the house.
         let scan = -1.897 + 3.769 * phase(t, 0.02, 0.548)
         group(visible: t < 0.583) { d in
             d.rod([scan, 0.05, 1.234], [scan, 0.05, -1.251], radius: 0.018, .sky)
@@ -480,15 +468,12 @@ extension SceneDrawing {
         let site = V3(-1.307, 0, -0.498)
         cylinder(site + rise * 0.013, radius: 0.736, height: 0.026, .silver)
         let leave = phase(t, 0.035, 0.434)
-        // In one case the subject leaves first. In the other, the person can get away.
         let go = alternate ? leave : phase(t, 0.438, 0.837)
         otherPath(site + [-0.232, 0.026, -0.18 - (alternate ? 0 : 0.762 * leave)])
         let p = site + V3(0.174 + 1.963 * go, 0.026, 0.146 + 1.008 * go)
         refugePawn(p)
-        // The call starts at the safe place, at once after the arrival.
         let arrival: Float = alternate ? 0.438 : 0.841
         refugePhone([1.667, 0, 0.259], active: t >= arrival, progress: phase(t, arrival, arrival + 0.139))
-        // A separate bench marks the waiting place. The model has no arrival time.
         for x: Float in [0.476, 1.053] {
             box([x, 0.152, -0.806], [0.099, 0.304, 0.463], .graphite)
         }
@@ -589,7 +574,6 @@ extension SceneDrawing {
                     }
                 }
                 if i == 1 {
-                    // The bank also needs to know about a stolen document.
                     let from = V3(0.43, 0.06, 0.65)
                     let way = simd_normalize(V3(-0.89, 0, -0.93))
                     let end = from + way * (0.066 + 1.18 * u)
@@ -674,7 +658,6 @@ extension SceneDrawing {
     mutating func refugeFollowup(_ t: Float) {
         refugeFloor(.silver)
         refugeCase([0, 0, -0.923])
-        // No mark or incident is shown. Each tab represents a separate guide.
         for s: Float in [-1, 1] {
             let u = phase(t, 0.06, 0.89)
             let p = V3(s * (0.631 + 0.472 * u), 0, 0.319 + 0.264 * u)

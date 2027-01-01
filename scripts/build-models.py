@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "7a22af6ecb5b28aab96afb92be6b528b079a4d7d"
 MODELS = "https://huggingface.co/TelegramMessenger/TinyASR"
 VOICE_DETECTOR = ("silero_vad.onnx.gz", "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13")
-# The languages of each package have their own names, so every user can find their language.
 PACKAGES = {
     "en-ru-uk": ("English, Русский, Українська", "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53"),
     "ka-hy": ("ქართული, Հայերեն", "28977ea8f4dae34968e1bc8f717dc8c34773fdbad97e5991c4fa369e22e5d73b"),
@@ -27,7 +26,6 @@ GEMMA = {
     "sha256": "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
 }
 LANGUAGE_MODEL = "model.gemma-4-e2b"
-# The model of meaning for the search. The app must make its values for the guides, see docs/MODELS.md.
 SEARCH = {
     "address": "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm",
     "revision": "9be6e8b90982095dc05c2bd162e4b954ee4dbac7",
@@ -36,7 +34,6 @@ SEARCH = {
 }
 SEARCH_MODEL = "search.embeddinggemma-2"
 VECTOR_SIZE = 8 + 256
-# Models in the MLX format. The app needs only these files. The licenses must go with the weights.
 MLX_MODELS = {
     "model.bonsai-8b": {
         "name": "Bonsai 8B",
@@ -142,7 +139,6 @@ def mlx_manifest(name, version):
         "id": name,
         "type": "model",
         "version": version,
-        # The first version of the app with MLX.
         "minimumApp": "0.10.0",
         "name": {"en": model["name"]},
         "published": model["published"],
@@ -184,11 +180,9 @@ def search_manifest(version):
         "id": SEARCH_MODEL,
         "type": "search",
         "version": version,
-        # The first version of the app with the type `search`.
         "minimumApp": "0.10.0",
         "name": {language: text["stringUnit"]["value"] + ": EmbeddingGemma 2" for language, text in texts.items()},
         "published": "2026-10-06",
-        # The languages with example phrases.
         "languages": ["en", "ru"],
         "license": "Apache-2.0",
         "attribution": "EmbeddingGemma 2, Google. LiteRT-LM version by the LiteRT community.",
@@ -201,7 +195,6 @@ def write(output, text, fill):
     target = output / text["id"]
     if target.exists():
         raise FileExistsError(f"{target} exists")
-    # The name stays the same, so an interrupted download can continue.
     folder = output / f".{text['id']}.part"
     (folder / "files").mkdir(parents=True, exist_ok=True)
     fill(folder / "files")
@@ -224,7 +217,6 @@ def manifest(model, version):
         "id": f"speech.{model}",
         "type": "speech",
         "version": version,
-        # The first version of the app with the type `speech`.
         "minimumApp": "0.10.0",
         "name": {language: f"{text['stringUnit']['value']}: {PACKAGES[model][0]}" for language, text in texts.items()},
         "published": "2026-12-23",

@@ -2,7 +2,6 @@ import RealityKit
 import simd
 
 extension SceneProfile {
-    /// The outline of a unit sphere with the given number of rings.
     static func sphere(rings: Int) -> SceneProfile {
         SceneProfile((0 ... rings).map { ring in
             let angle = Float.pi * Float(ring) / Float(rings)
@@ -11,15 +10,12 @@ extension SceneProfile {
     }
 }
 
-/// Revolve a cross section around Y, or put a bevel on a box.
-/// A single unit mesh can fit many different body parts or fittings.
 struct ProfileSurface {
     private(set) var positions: [V3] = []
     private(set) var normals: [V3] = []
     private(set) var coordinates: [SIMD2<Float>] = []
     private(set) var triangles: [UInt32] = []
 
-    /// `rounds` puts a curve through the outline. An outline with enough points of its own does not need it.
     init(_ profile: SceneProfile, sides: Int = 32, rounds: Bool = true) {
         guard sides >= 3, let first = profile.points.first, let last = profile.points.last else { return }
         var points = profile.points
@@ -34,7 +30,6 @@ struct ProfileSurface {
             let angle = Float(i % sides) * 2 * Float.pi / Float(sides)
             return V3(cos(angle), 0, sin(angle))
         }
-        // Use different normals on either side of a machined edge. Blend shallow bends on curved parts.
         func slope(_ a: SIMD2<Float>, _ b: SIMD2<Float>) -> SIMD2<Float> {
             let d = b - a
             return d == .zero ? .zero : simd_normalize(SIMD2(d.x, -0.5 * d.y))
@@ -52,7 +47,6 @@ struct ProfileSurface {
             let bottom = joined(n, slope(before, lower))
             let top = joined(n, slope(upper, after))
             let start = UInt32(positions.count)
-            // Duplicate the seam so that the last triangle does not sample across the full texture.
             for j in 0 ... sides {
                 let radial = ring[j]
                 for (point, normal) in [(lower, bottom), (upper, top)] {
@@ -68,17 +62,13 @@ struct ProfileSurface {
         }
     }
 
-    /// Put a curve through the drawn points. The curve turns by at most `bend` between rings.
-    /// Upright walls, flat ends and sharp edges keep their shape. The curve stays between adjacent points.
     private static func rounded(_ drawn: [SIMD2<Float>], bend: Float) -> [SIMD2<Float>] {
         var points: [SIMD2<Float>] = []
         for point in drawn where point != points.last { points.append(point) }
         guard points.count > 2 else { return points }
-        // The second coordinate is a fraction of the radius, which is half of the unit height.
         func direction(_ v: SIMD2<Float>) -> SIMD2<Float> { simd_normalize(v * [1, 0.5]) }
         func length(_ a: SIMD2<Float>, _ b: SIMD2<Float>) -> Float { simd_length((b - a) * [1, 0.5]) }
         func slopes(_ i: Int) -> (arriving: SIMD2<Float>, leaving: SIMD2<Float>) {
-            // The outline continues on the other side of the axis. A closed end becomes a dome.
             let point = points[i]
             let before = i > 0 ? points[i - 1] : points[1] * [1, -1]
             let after = i + 1 < points.count ? points[i + 1] : points[i - 1] * [1, -1]
@@ -109,8 +99,6 @@ struct ProfileSurface {
         return result
     }
 
-    /// One closed surface for the skull, cheeks, chin and nose. Soft joins replace the seams between separate balls.
-    /// Each point lies on a ray from the center of the head. The mesh is finer at the front.
     init(faceDetail detail: Int) {
         let size = SceneProfile.faceSize, sides = 3 * detail, rings = 2 * detail
         let outline = Self.rounded([[0, 0]] + SceneProfile.face.points + [[1, 0]], bend: 0.05)
@@ -120,7 +108,6 @@ struct ProfileSurface {
             return b.x > a.x ? a.y + (b.y - a.y) * (height - a.x) / (b.x - a.x) : b.y
         }
         let level = simd_quatf(real: 1, imag: .zero), bridge = simd_quatf(angle: 0.32, axis: [1, 0, 0])
-        // Center, radii, turn and the width of the soft join.
         let features: [(center: V3, radii: V3, turn: simd_quatf, join: Float)] = [
             ([-0.062, -0.041, 0.112], [0.05, 0.043, 0.046], level, 0.045),
             ([0.062, -0.041, 0.112], [0.05, 0.043, 0.046], level, 0.045),
@@ -150,7 +137,6 @@ struct ProfileSurface {
                 let skull = V3(sin(angle) * width, height - 0.5, cos(angle) * width) * size
                 let reach = simd_length(skull), ray = skull / reach
                 var inside = reach, outside = reach + 0.06
-                // The features are all on the front half.
                 for _ in 0 ..< (ray.z > 0 ? 10 : 0) {
                     let middle = (inside + outside) / 2
                     if depth(ray * middle, skull: reach) < 0 { inside = middle } else { outside = middle }
@@ -175,8 +161,6 @@ struct ProfileSurface {
         }
     }
 
-    /// A box with a bevel of `steps` flat strips on its half of each edge.
-    /// The texture directions match `MeshResource.generateBox`.
     init(box size: V3, radius: Float, steps: Int) {
         let core = size / 2 - radius
         let line = (-steps - 1 ... steps + 1).filter { $0 != 0 }.map { step -> (side: Float, rise: Float) in
@@ -217,7 +201,6 @@ struct ProfileSurface {
     }
 }
 
-/// Share immutable geometry within the open scene. Rounded boxes have a physical bevel radius.
 @MainActor struct SceneMeshes {
     private struct Key: Hashable {
         let shape: SceneDrawing.Shape
@@ -227,15 +210,11 @@ struct ProfileSurface {
 
     private var resources: [Key: MeshResource] = [:]
 
-    /// Up to a radius of 0.8, chords leave the true circle by at most 0.001.
-    /// That is less than a pixel before the reader zooms in.
-    /// RealityKit gives a 3 cm box 13,068 triangles and each sphere 8,064, whatever their size on screen.
     private static func segments(radius: Float, atLeast least: Int) -> Int {
         let exact = Float.pi * (radius / 0.002).squareRoot()
         return min(64, max(least, 8 * Int((exact / 8).rounded(.up))))
     }
 
-    /// `reach` is the largest size of the part during the whole motion.
     mutating func mesh(for part: SceneDrawing.Part, reach: V3) throws -> (mesh: MeshResource, size: V3) {
         var size = V3(repeating: 1)
         let detail: Int

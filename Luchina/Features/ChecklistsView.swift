@@ -12,7 +12,6 @@ extension Checklist.Kind {
 }
 
 extension AppLocale {
-    /// The bundled lists have the same languages as the guides.
     func checklist(_ text: [String: String]) -> String { text[guides.language.rawValue] ?? text["en"] ?? "" }
 
     func detail(_ state: ChecklistState) -> String {
@@ -28,7 +27,6 @@ extension AppLocale {
     }
 }
 
-/// The way from Now to all lists. With an unlocked plan, it shows the number of overdue checks.
 struct ChecklistsLink: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -43,7 +41,6 @@ struct ChecklistsLink: View {
     }
 }
 
-/// A direct way to one list. It has no row if the list lost the support of its guides.
 struct ChecklistLink: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -51,7 +48,6 @@ struct ChecklistLink: View {
     let identifier: String
 
     var body: some View {
-        // A guide update can withdraw a guide while this row is on the screen.
         let _ = PackageStore.shared.guideRevision
         if let list = ChecklistCatalog.current().first(where: { $0.id == id }) {
             let state = ChecklistState(list: list, plan: session.household, publicMarks: ChecklistStore.shared.marks[id] ?? [:])
@@ -118,7 +114,6 @@ struct ChecklistView: View {
                     .foregroundStyle(list.hasUrgentNote ? .red : .primary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("checklist.note")
-                // The first guide of the note tells what to do without this list.
                 if list.hasUrgentNote, let card = Guide.catalog(app).first(where: { $0.id == list.note.basis.first?.guide }) {
                     NavigationLink { GuideView(guide: card) } label: { Label(card.title, systemImage: card.icon) }
                         .accessibilityIdentifier("checklist.urgentGuide")
@@ -154,7 +149,6 @@ struct ChecklistView: View {
         } message: {
             Text((session.household == nil ? nil : session.error).map(app.text) ?? app.text("Changes were not saved. Check available storage and try again."))
         }
-        // The text of the user must not stay on the screen after a lock.
         .onChange(of: session.household == nil) { _, locked in if locked { draft = "" } }
     }
 
@@ -287,7 +281,6 @@ struct ChecklistView: View {
     }
 }
 
-/// A tap marks the item as done. The menu has the other choices.
 private struct ChecklistRow: View {
     @Environment(\.appLocale) private var app
     let id: String
@@ -355,7 +348,6 @@ private struct ChecklistRow: View {
 }
 
 private extension View {
-    /// A form keeps the title of a disabled button black, so the button looks as if it works.
     func inactive(_ inactive: Bool) -> some View {
         disabled(inactive).foregroundStyle(inactive ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
     }

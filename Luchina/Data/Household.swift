@@ -36,7 +36,6 @@ enum Category: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Snapshots from the first build used lari and did not store a currency code.
     static func cashCode(_ app: AppLocale, existing: Stock?) -> String {
         existing.map { $0.currency ?? "GEL" } ?? app.currency ?? "XXX"
     }
@@ -61,7 +60,6 @@ struct Stock: Codable, Equatable {
     var currency: String?
     var legacyRateNeedsReview: Bool?
 
-    /// Mirror the tolerance of units() in 0.1 and 0.2 only while reading old plans.
     mutating func normalizeLegacyValues() throws {
         func normalized(_ value: Double) throws -> Double {
             let scaled = value * 1000
@@ -74,7 +72,6 @@ struct Stock: Codable, Equatable {
         let previous = person
         person = try normalized(person)
         pet = try pet.map(normalized)
-        // A pet rate could keep the old total positive when the human rate rounded to zero.
         if previous > 0, person == 0, (pet ?? 0) > 0 { legacyRateNeedsReview = true }
     }
 
@@ -97,7 +94,6 @@ struct MeetingPoint: Identifiable, Codable, Equatable {
 
     var id = UUID()
     var name: String
-    /// Plans from earlier versions have no kind until the user selects one.
     var kind: Kind?
     var latitude: Double?
     var longitude: Double?
@@ -115,16 +111,13 @@ struct Household: Codable, Equatable {
     var groups: [FamilyGroup] = []
     var contacts: [TrustedContact] = []
     var windows: [ContactWindow] = []
-    /// Free text from earlier versions. The user converts it to a contact window.
     var windowNote = ""
     var rules: [MissedRule] = []
-    /// After this time a report no longer describes the current state.
     var freshHours = 6
     var points: [MeetingPoint] = []
     var history: [CheckIn] = []
     var stocks: [Category: Stock] = [:]
 
-    /// Only the selected balance contributes to the cash estimate. No exchange rates.
     var otherCash: [String: Stock]?
     var medicines: [Medicine] = []
     var inventory = Inventory()
@@ -133,25 +126,16 @@ struct Household: Codable, Equatable {
 
     var devices: [Device]
     var thisDevice: UUID
-    /// When a backup replaced the plan on this iPhone. Later reports can be missing.
     var restoredDate: Date?
     var revision = PlanRevision()
     var confirmations: [PlanConfirmation] = []
-    /// Keys, trusted iPhones and messages. No value before the first use.
     var exchange: Exchange?
-    /// Scans and PDF files. No value before the first use.
     var documents: [FamilyDocument]?
-    /// Rooms and valuable things for an insurer. No value before the first use.
     var belongings: BelongingsRecord?
-    /// No value before the first use.
     var recovery: FamilyRecovery?
-    /// Rooms from a scan or a drawing. No value before the first use.
     var rooms: [ScannedRoom]?
-    /// Rooms of the earthquake check without a scan. No value before the first use.
     var quakeRooms: [QuakeRoom]?
-    /// The places of the rooms, the ways out and the marks. No value before the first use.
     var home: HomePlan?
-    /// Marks and own items. No value before the first use.
     var checklists: [ChecklistRecord]?
 
     init() {
@@ -245,16 +229,13 @@ struct Household: Codable, Equatable {
     }
 }
 
-/// The envelope is inside the authenticated payload. A read never rewrites a plan.
 struct PlanSnapshot: Codable {
     static let current = 11
     let version: Int
     let plan: Household
-    /// Only a backup or a family copy has it.
     let created: Date?
 
     init(plan: Household, created: Date? = nil) {
-        // Keep a plan without the newer data readable by an older app.
         version = plan.hasCheckIntervals ? Self.current : plan.checklists != nil ? 10 : plan.privateBook != nil ? 9 : 8
         self.created = created
         self.plan = plan

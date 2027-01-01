@@ -1,7 +1,6 @@
 import Foundation
 import simd
 
-// The profiles run from the first joint to the next. Dimensions belong to the pose.
 extension SceneProfile {
     static let palm = SceneProfile([
         [0, 0.58], [0.11, 0.65], [0.24, 0.75], [0.43, 0.91], [0.64, 0.99],
@@ -44,7 +43,6 @@ extension SceneProfile {
     ])
 }
 
-/// Ease a single movement within a pose sequence. Pause outside its interval.
 func phase(_ t: Float, _ start: Float, _ end: Float) -> Float {
     let x = max(0, min(1, (t - start) / (end - start)))
     return x * x * (3 - 2 * x)
@@ -52,9 +50,7 @@ func phase(_ t: Float, _ start: Float, _ end: Float) -> Float {
 
 private let vertical = V3(0, 1, 0)
 
-// These studies of joint motion and contact give no first aid instructions.
 extension SceneDrawing {
-    // A shaft flares at both ends. The fingertip narrows from its final joint to the nail.
     private static let handBone = SceneProfile([
         [0, 0.72], [0.06, 0.96], [0.12, 0.92], [0.24, 0.69], [0.45, 0.57],
         [0.67, 0.56], [0.8, 0.66], [0.9, 0.95], [0.95, 1], [1, 0.77],
@@ -68,7 +64,6 @@ extension SceneDrawing {
         [0.83, 0.91], [0.95, 0.86], [1, 0.84],
     ])
 
-    /// Both views use the same chain from the wrist to each fingertip.
     mutating func hand(_ t: Float) {
         contact([0, -0.004, 0], width: 1.76, depth: 1.76)
         cylinder([0, 0.045, 0], radius: 0.66, height: 0.09, .slate)
@@ -88,7 +83,6 @@ extension SceneDrawing {
                  rotation: simd_quatf(angle: -0.21 + 0.12 * cup, axis: [0, 0, 1]))
         }
 
-        // Each knuckle has a different height, spread and delay. The little finger moves first.
         let fingers: [(V3, V3, Float, Float)] = [
             ([-0.358, 1.46, 0.035], [0.45, 0.29, 0.22], -0.14, 0.112),
             ([-0.115, 1.49, 0.035], [0.48, 0.33, 0.23], -0.035, 0.116),
@@ -97,7 +91,6 @@ extension SceneDrawing {
         ]
         for (i, finger) in fingers.enumerated() {
             let (anchor, lengths, spread, radius) = finger
-            // The two outer knuckles roll towards the thumb. Keep the index side stable.
             let roll = Float(max(0, i - 1)) * 0.5 * cup
             let base = V3(anchor.x * 0.58, 0.713, -0.027)
             let shaft = anchor - base
@@ -107,7 +100,6 @@ extension SceneDrawing {
                 let frame = simd_quatf(from: vertical, to: direction)
                 handLink(base, root, radius: radius * 0.58, frame: frame, metacarpal: true)
             } else {
-                // The ridges on the back and the pads on the palm move with the knuckles.
                 let ridge = base - V3(0, 0, 0.082)
                 let joint = root - V3(0, 0.037, 0.115)
                 let tilt = simd_quatf(from: vertical, to: simd_normalize(joint - ridge))
@@ -130,7 +122,6 @@ extension SceneDrawing {
             }
         }
 
-        // Move the thumb clear of the fingertips before adduction.
         let lift = phase(t, 0, 0.54)
         let fold = phase(t, 0.58, 0.94)
         let clearance = V3(0, 0, 0.11 * sin(.pi * fold))
@@ -139,7 +130,6 @@ extension SceneDrawing {
             ([-0.5, 0.85, 0.14], [-0.22, 0.65, 0.74], [0.64, 0.43, 0.69]),
             ([-0.22, 0.97, 0.1], [0.14, 0.72, 0.68], [0.97, 0.15, 0.095]),
         ]
-        // The thumb has one mobile metacarpal and only two phalanges.
         var start = V3(-0.31, 0.67, 0.03)
         let lengths: V3 = [0.47, 0.34, 0.26]
         for (i, pose) in thumb.enumerated() {
@@ -149,7 +139,6 @@ extension SceneDrawing {
             let dorsal = V3(-1 + fold, 0, 0.2 + fold)
             segment(start, next, 0.144 - Float(i) * 0.012, dorsal: dorsal, tip: i == 2, metacarpal: i == 0)
             if !showsJoints && i == 0 {
-                // The web spans the thumb and index. It folds towards the palm during opposition.
                 let thumbSide = start + (next - start) * 0.83
                 let indexSide = V3(-0.312, 1.27, 0.01)
                 let web = indexSide - thumbSide
@@ -162,7 +151,6 @@ extension SceneDrawing {
     }
 
     private mutating func wristBones() {
-        // Two schematic rows. The small pisiform lies on the palm side of the triquetrum.
         let carpals: [(V3, V3, Float)] = [
             ([-0.179, 0.57, -0.018], [0.231, 0.158, 0.188], 0.42),
             ([0.003, 0.543, -0.039], [0.175, 0.151, 0.206], -0.06),
@@ -196,7 +184,6 @@ extension SceneDrawing {
             handLink(base, end, radius: radius * 0.55, frame: frame, metacarpal: metacarpal)
             return
         }
-        // Keep the broad side of each joint and the nail in the same rotating frame.
         ball(base, V3(1.97, 1.91, 1.83) * radius, .skin, rotation: frame)
         turned((base + end) / 2, [2 * radius, length, 1.86 * radius],
                tip ? Self.fingertip : Self.fingerSurface, .skin, rotation: frame)
@@ -213,7 +200,6 @@ extension SceneDrawing {
         contact([0, -0.004, 0], width: 2.4, depth: 2.4)
         cylinder([0, 0.035, 0], radius: 0.99, height: 0.07, .slate)
         cylinder([0, 0.08, 0], radius: 0.937, height: 0.02, .aluminum)
-        // The hips start back before the knees advance. The arms lead the final weight shift.
         let sit = phase(t, 0, 0.94)
         let extend = phase(t, 0.025, 0.78)
         let actor = Mannequin(x: 0, yaw: 0, shirt: .blue,
@@ -222,14 +208,12 @@ extension SceneDrawing {
         person(actor, reach: extend)
     }
 
-    /// The receiver approaches from below, closes the fingers, then takes the weight.
     mutating func pair(_ t: Float) {
         contact([0, -0.004, 0], width: 4, depth: 1.76)
         box([0, 0.04, 0], [3.57, 0.08, 1.43], .slate, radius: 0.039)
         box([0, 0.08, 0], [3.49, 0.02, 1.365], .aluminum, radius: 0.009)
         let offer = phase(t, 0.02, 0.35)
         let receive = phase(t, 0.65, 0.98)
-        // The case settles while both grips are closed. Carry both sets of wrists with it.
         let share = phase(t, 0.45, 0.55)
         let lift = 0.105 * (offer - receive) - 0.034 * share * (1 - receive)
         let center = V3(0.29 * (offer + receive - 1), 1.47 + lift, 0)
@@ -258,7 +242,6 @@ extension SceneDrawing {
             let rail = p + V3(side * 0.34, 0, 0)
             rod(rail - [0, 0, 0.386], rail + [0, 0, 0.386], radius: 0.023, .rubber)
             for end: Float in [-1, 1] {
-                // Cap each handle beyond the four fingers. The exposed rail shows where to hold.
                 let a = rail + V3(0, 0, end * 0.37)
                 rod(a, a + V3(0, 0, end * 0.026), radius: 0.034, .brass)
                 let inset = p + V3(side * 0.17, -0.059, end * 0.337)
@@ -278,14 +261,11 @@ extension SceneDrawing {
     }
 }
 
-/// Shared arm and trunk sizes for the adult models, in scene units. The standing figure is 2.36 units tall.
-/// The shoulder span and upper arm agree with two adult body models, Anny and MHR. The widths include clothing.
 enum AdultFigure {
     static let shoulder: Float = 0.245
     static let upperArm: Float = 0.36
     static let forearm: Float = 0.37
     static let reach = upperArm + forearm
-    /// The shoulder blade can carry the joint this far towards a distant hand.
     static let girdle: Float = 0.06
     static let jacket: Float = 0.57
     static let sleeve: Float = 0.185
@@ -293,7 +273,6 @@ enum AdultFigure {
     static let elbow: Float = 0.132
 }
 
-/// Derive the pelvis and shoulders from planted feet. The gaze has its own pitch.
 struct Mannequin {
     let yaw: Float
     let shirt: SceneTint
@@ -342,7 +321,6 @@ extension SceneDrawing {
         }
     }
 
-    // Follow the front of the jacket. The hem and the zip show the tilt of the trunk.
     mutating func jacket(_ actor: Mannequin) {
         func point(_ y: Float, _ z: Float = 0) -> V3 {
             actor.hip + actor.torso.act([0, y, z])
@@ -392,7 +370,6 @@ extension SceneDrawing {
             ball(point([side * 0.054, 0.042, 0.155]), [0.051, 0.013, 0.014], hair, rotation: brow)
             if !customExpression {
                 let eye = point([side * 0.055, 0.008, 0.158])
-                // A comparison can change the expression without replacing the face mesh.
                 group(visible: closedEyes) { draw in
                     draw.ball(eye, [0.045, 0.009, 0.014], .leather, rotation: look)
                 }
@@ -431,7 +408,6 @@ extension SceneDrawing {
         limb(hip, knee, width: 0.269, overlap: 0.151, profile: .trousers, tint: .graphite)
         limb(knee, ankle, width: 0.207, overlap: 0.081, profile: .shin, tint: .slate)
         ball(knee, V3(repeating: 0.197), .graphite)
-        // The knee panel follows the angle between the two rigid links.
         let up = simd_normalize(actor.hip - actor.ankle)
         let front = simd_cross(actor.right, up)
         let panel = simd_quatf(simd_float3x3(columns: (actor.right, up, front)))
@@ -463,7 +439,6 @@ extension SceneDrawing {
         let shoulder = actor.shoulder(side: side, reach: reach)
         let elbow, wrist, direction, normal: V3
         if let grip {
-            // Solve the two links in the sagittal plane. The wrist follows the handle.
             let angle = -1.16 * (1 - reach)
             direction = front * cos(angle) + vertical * sin(angle)
             normal = vertical * cos(angle) - front * sin(angle)
@@ -476,7 +451,6 @@ extension SceneDrawing {
             let bend = simd_cross(actor.right, delta)
             elbow = shoulder + (delta * along + bend * height) / distance
         } else {
-            // Raise the elbows first, then turn the palms down as the hands extend.
             let a = -Float.pi / 2 + 1.44 * reach
             let b = -Float.pi / 2 + 0.265 + 1.43 * phase(reach, 0, 0.93)
             elbow = shoulder + (front * cos(a) + vertical * sin(a)) * upper
@@ -511,12 +485,10 @@ extension SceneDrawing {
         if !showsJoints {
             turned(wrist + forward * 0.049, [0.133, 0.131, 0.068], .palm, .skin, rotation: frame)
         }
-        // When closed, each segment touches the handle at its midpoint.
         let halfLength: Float = 0.038 * tan(Float.pi / 6)
         for lane: Float in [-1.5, -0.5, 0.5, 1.5] {
             var joint = wrist + forward * (0.119 - halfLength) + across * (lane * 0.032)
             if showsJoints { rod(wrist, joint, radius: 0.009, .bone) }
-            // Close from the little finger towards the index. The tip follows the middle joint.
             let delay = 0.072 * (1.5 - side * lane)
             let middle = Float.pi / 3 * phase(flex, delay, 0.74 + delay)
             let tip = middle + Float.pi / 3 * phase(flex, delay + 0.12, 0.78 + delay)
@@ -528,7 +500,6 @@ extension SceneDrawing {
             }
         }
 
-        // The thumb comes over the opposite side of the handle.
         let outside = across * -side
         let root = wrist + forward * 0.036 + outside * 0.042
         let curl = phase(flex, 0.24, 1)

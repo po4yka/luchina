@@ -49,7 +49,6 @@ struct LightView: View {
             light.signal == signal
         } set: { on in
             if on { light.start(signal) } else { light.stop() }
-            // A second failure in a row does not change the observed value.
             showError = light.failed
         }) {
             Label(title, systemImage: symbol)

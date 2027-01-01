@@ -12,7 +12,6 @@ extension PlanPart {
 }
 
 extension Agreement {
-    /// Each line has all values, so that every difference is visible.
     func lines(_ part: PlanPart, _ app: AppLocale) -> [String] {
         func join(_ values: String?...) -> String { values.compactMap(\.self).filter { !$0.trimmed.isEmpty }.joined(separator: " · ") }
         func name(_ id: UUID?) -> String? {
@@ -47,13 +46,11 @@ extension Agreement {
     }
 }
 
-/// Shows the differences between two plans. Nothing changes before the user saves.
 struct OfferView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(Session.self) private var session
     let offer: PlanOffer
-    /// True takes the part from the other plan.
     @State private var choices: [PlanPart: Bool] = [:]
     @State private var problem: String?
 
@@ -122,7 +119,6 @@ struct OfferView: View {
     }
 
     @ViewBuilder private func difference(_ title: String, _ lines: [String], _ other: [String]) -> some View {
-        // The same lines in another order, or two people with changed IDs, are also a difference.
         let hidden = lines.allSatisfy(other.contains) && other.allSatisfy(lines.contains)
         let only = hidden ? lines : lines.filter { !other.contains($0) }
         VStack(alignment: .leading, spacing: 3) {

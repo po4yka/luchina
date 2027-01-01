@@ -1,6 +1,5 @@
 import Foundation
 
-/// A label on a package identifies a day, without a time or UTC offset.
 struct ExpirationDay: Codable, Hashable {
     let year: Int
     let month: Int
@@ -19,7 +18,6 @@ struct ExpirationDay: Codable, Hashable {
         day = calendar.component(.day, from: date)
     }
 
-    /// Fails for a day that is not in the calendar.
     init?(year: Int, month: Int, day: Int) {
         guard (1 ... 9999).contains(year), (1 ... 12).contains(month), (1 ... 31).contains(day),
               let date = Self.calendar(in: .gmt).date(from: DateComponents(year: year, month: month, day: day)) else { return nil }
@@ -34,7 +32,6 @@ struct ExpirationDay: Codable, Hashable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        // 0.1 encoded an absolute Date and did not record the original time zone.
         if let legacy = try? container.decode(Date.self) {
             self.init(legacy)
             return
@@ -53,7 +50,6 @@ struct ExpirationDay: Codable, Hashable {
         Self.calendar(in: zone).date(from: DateComponents(year: year, month: month, day: day, hour: 12))
     }
 
-    // The printed date is the last of seven local calendar days.
     static let warningDays = 7
 
     func warningDate(in zone: TimeZone = .current) -> Date? {
@@ -71,7 +67,6 @@ struct ExpirationDay: Codable, Hashable {
 }
 
 extension String {
-    /// The editor displays ungrouped values. Reject ambiguous pasted thousands.
     func number(in locale: Locale) -> Double? {
         let separator = locale.decimalSeparator ?? "."
         let trimmed = String(trimmingCharacters(in: .whitespacesAndNewlines).map { character -> Character in
@@ -89,7 +84,6 @@ extension String {
         return value
     }
 
-    /// Only normalize explicit international input. Never infer a calling code from travel settings.
     var internationalPhone: String? {
         let value = trimmingCharacters(in: .whitespaces)
         guard value.first == "+", value.dropFirst().allSatisfy({ "0123456789 ()-".contains($0) }) else { return nil }

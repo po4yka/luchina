@@ -1,17 +1,14 @@
 import simd
 
-/// The poses of the child and infant CPR guide. The axes are the same as in `CPRPoses`: the patient lies along X with the head at negative X.
 enum ChildPoses {
     typealias P = CPRPoses
 
-    /// Points on the skin in the rest pose of each model, and the depth of the chest shape at full press.
     static let childChest = V3(0, 0.896, 0.0460), childDepth: Float = 0.05
     static let infantChest = V3(0, 0.458, 0.0490), infantDepth: Float = 0.04
     static let childFace = P.Face(mouth: [0, 1.0707, 0.0755], chin: [0, 1.0479, 0.0498], forehead: [0, 1.1816, 0.0701], nose: [0, 1.1053, 0.0764])
     static let infantFace = P.Face(mouth: [0, 0.5454, 0.0602], chin: [0, 0.5314, 0.0421], forehead: [0, 0.6412, 0.0665], nose: [0, 0.5779, 0.0677])
     private static let limp = SIMD8<Float>(0.1, 0.25, 0.3, 0.33, 0.36, 0, 0, 0)
 
-    /// Bend the neck until the back of the head is on the floor.
     private static func rest(_ pose: BodyPose, _ rig: BodyRig, back points: [V3], hair: Float) -> BodyPose {
         var pose = pose, low: Float = -1, high: Float = 1.2
         for _ in 0 ..< 14 {
@@ -22,7 +19,6 @@ enum ChildPoses {
         return pose
     }
 
-    /// `back` tilts the head back and lifts the chin.
     static func child(back: Float = 0) -> BodyPose {
         func side(_ side: Float) -> (BodyPose.Hand, BodyPose.Foot) {
             (.init(wrist: [0.345, 0.062, -0.172 * side], fingers: [1, -0.08, 0.02], palm: [0, -0.3, side], elbow: [0, -0.2, -side], curl: limp),
@@ -33,7 +29,6 @@ enum ChildPoses {
                     .child, back: [[0, 1.111, -0.078], [0, 1.133, -0.094], [0, 1.166, -0.096], [0, 1.200, -0.080], [0, 1.222, -0.058]], hair: 0.006)
     }
 
-    /// The arms and the legs of the infant lie loosely to the sides. At zero the head is in line with the neck. A negative `back` bends the head to the chest.
     static func infant(back: Float = 0) -> BodyPose {
         func side(_ side: Float) -> (BodyPose.Hand, BodyPose.Foot) {
             (.init(wrist: [0.060, 0.020, -0.225 * side], fingers: [0.5, 0, -side], palm: [0, 1, 0], elbow: [1, 0, 0], curl: limp),
@@ -48,7 +43,6 @@ enum ChildPoses {
     static let infantRests = BodyJoints(infant(back: -0.4), rig: .infant), infantOpen = BodyJoints(infant(back: 0.06), rig: .infant)
     static let chest = childRests.point("spine02", childChest)
 
-    /// On a small chest, the reader must see that no finger of the upper hand goes to the ribs.
     private static func raised(_ pose: BodyPose) -> BodyPose {
         var pose = pose
         pose.right.curl = SIMD8(0.1, 0.22, 0.22, 0.22, 0.22, 0, 0, 0)
@@ -56,20 +50,16 @@ enum ChildPoses {
         return pose
     }
 
-    /// Both hands or one hand on the chest of the child, released and pressed.
     static let released = raised(P.press(chest, knees: -0.32)), pressed = raised(P.press(chest - [0, childDepth, 0], knees: -0.32))
     static let oneReleased = P.press(chest, knees: -0.32, both: false), onePressed = P.press(chest - [0, childDepth, 0], knees: -0.32, both: false)
     static func compressions(_ count: Int, both: Bool = true) -> SceneCycle {
         both ? P.compressions(count, from: released, to: pressed) : P.compressions(count, from: oneReleased, to: onePressed)
     }
 
-    // The helper kneels at the feet of the infant. The infant lies along Z with the head at positive Z.
     private static let turned = P.yaw(.pi / 2)
     static let lifted = infant(back: 0.06).placed(turned, [0, 0.018, 0.073])
     static let infantPoint = BodyJoints(lifted, rig: .infant).point("spine02", infantChest)
 
-    /// The hands go around the chest. The thumbs lie side by side on the breastbone and the fingers support the back.
-    /// Only the thumbs move, so the turn and the curl of the thumb have a value for each depth.
     static func encircle(_ share: Float) -> BodyPose {
         var pose = P.kneel(0, knees: -0.44, back: 0.08, lean: 1.32)
         let turn = simd_quatf(angle: 0.045, axis: [0, 1, 0]) * simd_quatf(angle: 1.138, axis: [1, 0, 0])
@@ -82,17 +72,14 @@ enum ChildPoses {
         }
         return pose
     }
-    /// The heel of one hand, for a helper with weak thumbs. The fingers go across the chest and not to the face.
     static func heel(_ share: Float) -> BodyPose {
         var pose = P.press(infantPoint - [0, infantDepth * share, 0], knees: -0.47, both: false, turn: -1.2)
-        // The fingers stay above the small chest.
         for finger in 1 ... 4 { pose.left.curl[finger] -= 0.25 }
         return pose
     }
     static let heelReleased = heel(0), heelPressed = heel(1)
     static let around = encircle(0), squeezed = encircle(1)
 
-    /// The mouth of the helper on the mouth of the child, or on the mouth and the nose of the infant.
     typealias Breath = (hold: BodyPose, blow: BodyPose, look: BodyPose)
     static let childBreath = breath(childTilted, childFace, on: childFace.mouth, knees: -0.32, pinch: true)
     static let infantBreath = breath(infantOpen, infantFace, on: (infantFace.mouth + infantFace.nose) / 2, knees: -0.30, pinch: false)
@@ -103,12 +90,10 @@ enum ChildPoses {
         var look = P.bend(x, knees: knees, point: P.mouth, to: mouth + [0.05, 0.13, -0.03], head: P.yaw(0.75) * P.tilt(1.35))
         P.holdHead(&blow, patient, face, pinch: pinch)
         P.holdHead(&look, patient, face, pinch: pinch)
-        // Without a pinch the patient is an infant. The elbow stays above the short legs.
         if !pinch { blow.left.elbow = [0.3, 1, -0.8] }
         return (hold(patient, face, knees: knees), blow, look)
     }
 
-    /// One hand on the forehead and the fingertips of the other hand on the bone of the chin.
     static func hold(_ patient: BodyJoints, _ face: P.Face, knees: Float, steep: Bool = false) -> BodyPose {
         let mouth = patient.point("head", face.mouth)
         var hold = P.bend(mouth.x + 0.03, knees: knees, point: P.mouth, to: mouth + [0, 0.16, -0.05], head: P.tilt(1.45))
@@ -118,7 +103,6 @@ enum ChildPoses {
 }
 
 extension VisualScene {
-    /// The examples of the child and infant CPR guide.
     var childStory: SceneStory? {
         switch self {
         case .childResponse: ChildStories.response
@@ -163,12 +147,10 @@ enum ChildStories {
     private static let mouth = C.childTilted.point("head", C.childFace.mouth), infantMouth = C.infantOpen.point("head", C.infantFace.mouth)
     private static let beside = P.kneel(C.chest.x, knees: -0.32, back: 0.2, lean: 0.25)
 
-    /// The straight arms, the shoulders and the depth of a compression from the side.
     private static func press(_ scene: VisualScene, yaw: Float = -0.35) -> SceneFocus { shot(scene, [0.02, 0.38, -0.18], 0.50, yaw: yaw, up: 0.32) }
     private static func head(_ scene: VisualScene, _ mouth: V3) -> SceneFocus { shot(scene, mouth + [0.13, 0.13, -0.10], 0.42, yaw: 0.62, up: 0.34) }
     private static func lips(_ scene: VisualScene, _ mouth: V3) -> SceneFocus { shot(scene, mouth + [0.04, 0.06, -0.03], 0.26, yaw: 0.65, up: 0.18) }
 
-    /// Gasps with long pauses between them. The patient has no other breath.
     private static func gasps(_ stage: inout SceneStage, _ part: Float) {
         let gasp = max(0, 1 - abs(part - 0.14) * 14) + max(0, 1 - abs(part - 0.76) * 14)
         stage.people[0].breath = 0.6 * gasp
@@ -187,7 +169,6 @@ enum ChildStories {
             $0.focus = shot(.childResponse, [0.0, 0.32, -0.18], 0.50, yaw: 0.45, up: 0.38)
         }
         story.go(2.4, hold: 1.4, "Speak to the child and touch the child. Do not cause pain.", cycle: .init { stage, part in
-            // Three light pats on the shoulder.
             stage.people[1].pose.right.wrist.y += 0.018 * abs(sin(3 * .pi * part))
         })
         story.go(1, hold: 4.8, "No response? Call the emergency number at once on speaker, or have somebody call.") { $0.people[1].pose.head = P.yaw(0.5) * P.tilt(0.35) }
@@ -240,7 +221,6 @@ enum ChildStories {
             $0.people[0].pose = C.child(back: 0.10)
             $0.people[1].pose = C.hold(BodyJoints(C.child(back: 0.10), rig: .child), C.childFace, knees: -0.32)
         }
-        // The other case starts again from the head at rest.
         story.go(0.9, hold: 0.3) {
             $0.people[0].pose = C.child()
             $0.people[1].pose = C.hold(C.childRests, C.childFace, knees: -0.32)
@@ -276,7 +256,6 @@ enum ChildStories {
     static let check: SceneStory = {
         let listen = A.listen(mouth.x + 0.05, knees: -0.32, C.childTilted, C.childFace)
         var story = SceneStory("Keep the airway open. Slow, laboured, irregular breathing, gasps and panting are not normal.", hold: 4.4, stage(C.childBreath.hold, tilted, point: mouth, focus: head(.childCheck, mouth)))
-        // The whole check takes less than 10 seconds.
         story.go(1.4) {
             $0.people[1].pose = listen
             $0.focus = shot(.childCheck, mouth + [0.16, 0.12, -0.08], 0.46, yaw: 0.40, up: 0.30)
@@ -287,7 +266,6 @@ enum ChildStories {
         return story
     }()
 
-    /// One rescue breath: the lips meet, the chest rises, and the chest falls.
     private static func blow(_ story: inout SceneStory, _ breath: C.Breath, _ mouth: V3, _ chest: V3, last: String.LocalizationValue? = nil, hold: Float = 0) {
         story.go(0.7) {
             $0.people[1].pose = breath.blow
@@ -306,7 +284,6 @@ enum ChildStories {
     static let breaths: SceneStory = {
         var story = SceneStory("Slow demonstration for a child aged 1 year or older. The head is tilted and the chin is lifted.", hold: 3, stage(C.childBreath.hold, tilted, point: mouth, focus: head(.childBreaths, mouth)))
         story.go(0.4, hold: 5, "If you cannot or will not give breaths, start compressions at once.")
-        // The face of the helper hides the seal, so the reader first sees the pinched nose and the free mouth.
         story.go(1.8, hold: 0.1) {
             $0.people[1].pose = C.childBreath.look
             $0.focus = lips(.childBreaths, mouth)
@@ -315,7 +292,6 @@ enum ChildStories {
             $0.people[1].pose = C.childBreath.blow
             $0.people[1].expression = .rescueBreath
         }
-        // The reader gets the time before the breath. A pause after it looks like a long breath.
         story.go(2.6, hold: 0.1)
         story.go(1, hold: 0.2, "Blow for about 1 second until the chest rises.") {
             $0.people[0].breath = 1
@@ -345,7 +321,6 @@ enum ChildStories {
             $0.people[1].pose = C.infantBreath.blow
             $0.people[1].expression = .rescueBreath
         }
-        // The reader gets the time before the breath. A pause after it looks like a long breath.
         story.go(2.6, hold: 0.1)
         story.go(1, hold: 0.2, "Blow for about 1 second until the chest rises.") {
             $0.people[0].breath = 1
@@ -366,10 +341,8 @@ enum ChildStories {
     static let object: SceneStory = {
         let less = C.child(back: 0.20), start = BodyJoints(less, rig: .child), lip = C.childFace.mouth + [0, 0, 0.004]
         let first = C.breath(start, C.childFace, on: C.childFace.mouth, knees: -0.32, pinch: true), bead = start.point("head", lip)
-        // The same grip as at the nose, but at the object between the lips.
         var grip = C.hold(start, C.childFace, knees: -0.32)
         P.holdHead(&grip, start, .init(mouth: lip, chin: C.childFace.chin, forehead: C.childFace.forehead, nose: lip), pinch: true)
-        // The palm turns to the reader, so that the object is visible between the fingertips.
         var away = grip
         away.right = .init(wrist: bead + [-0.13, 0.05, -0.17], fingers: [0.35, 1, 0.1], palm: [0.25, -0.2, 1], elbow: [-1, -0.5, -0.3], curl: grip.right.curl)
         let floor = V3(-0.36, 0.0075, -0.27)
@@ -459,7 +432,6 @@ enum ChildStories {
         story.go(4.36, hold: 0.4, "Press with both thumbs.", cycle: P.compressions(8, from: C.around, to: C.squeezed))
         story.go(1.2, hold: 3.6, lift: 0.05, "If your thumbs are too weak, use the heel of one or both hands.") {
             $0.people[1].pose = C.heelReleased
-            // From this side, the reader sees that only the heel of the hand is on the chest.
             $0.focus = shot(.infantThumbs, C.infantPoint + [0, 0.03, -0.01], 0.20, yaw: 2.55, up: 0.44)
         }
         story.go(3.27, "Press with the heel of the hand.", cycle: P.compressions(6, from: C.heelReleased, to: C.heelPressed))
@@ -515,7 +487,6 @@ enum ChildStories {
         return story
     }()
 
-    /// The team of the adult guide with a child between them. The first helper leans lower over a child, so the second one works farther away.
     private static let apart = V3(-0.12, 0, 0.22), device = A.device + apart
     private static func crew(_ helper: BodyPose, _ pose: BodyPose, open: Float = 1, _ focus: SceneFocus) -> SceneStage {
         var crew = A.crew(helper, pose, device: device, open: open)
@@ -580,7 +551,6 @@ enum ChildStories {
         return story
     }()
 
-    /// The pads are on the skin under the clothes. Only the cables come out at the collar.
     private static func ready(_ helper: BodyPose, _ other: BodyPose, _ focus: SceneFocus) -> SceneStage {
         var stage = crew(helper, other, focus)
         let collar = C.childRests.point("neck01", [-0.035, 0.955, -0.02]), way = simd_normalize(V3(-0.5, 0, 1))
@@ -590,7 +560,6 @@ enum ChildStories {
     }
 
     static let clear: SceneStory = {
-        // From the head of the child, the reader sees the button and the space between the child and both helpers.
         let around = shot(.childClear, [-0.14, 0.34, 0.0], 1.14, yaw: 1.75, up: 0.84)
         var looks = A.secondAway
         looks.head = P.yaw(-0.5) * P.tilt(0.3)
@@ -606,7 +575,6 @@ enum ChildStories {
             $0.people[1].expression = .attention
             $0.people[2].expression = .speech
         }
-        // The finger comes slowly. The compressions start again as soon as it is on the button.
         story.go(3.5, hold: 0.3, "Press the shock button only when the device tells you to.") {
             $0.people[2].expression = .attention
             $0.people[2].pose = other(A.shocks)
@@ -625,7 +593,6 @@ enum ChildStories {
         return story
     }()
 
-    /// The child lifts an arm, turns the head and bends a leg.
     private static let moves: BodyPose = {
         var moves = C.child()
         moves.right = .init(wrist: [0.12, 0.27, 0.15], fingers: [-0.4, 0.6, -0.7], palm: [-0.6, -0.3, 0.2], elbow: [0.6, -0.2, 0.7], curl: SIMD8(0.2, 0.4, 0.45, 0.5, 0.5, 0, 0, 0))
@@ -647,7 +614,6 @@ enum ChildStories {
             $0.people[0].expression = .calm
             $0.focus = shot(.childUntil, [0.10, 0.40, -0.10], 0.70, yaw: -0.75, up: 0.48)
         }
-        // The card is for a child who breathes but does not respond.
         story.go(1.6, lift: 0.08) {
             $0.people[0].pose = tilted
             $0.people[1].pose = C.childBreath.hold
@@ -676,7 +642,6 @@ enum ChildStories {
         }
         story.go(1.6, hold: 0.6, lift: 0.06) {
             $0.people[0].pose = tilted
-            // The knee stays bent until the signs of life stop.
             $0.people[0].pose.rightFoot = moves.rightFoot
             $0.people[1].pose = C.childBreath.hold
             $0.point = mouth

@@ -81,7 +81,6 @@ struct RecoveryView: View {
         { result in
             switch result {
             case .success:
-                // The date is not a part of the plan. The readiness check shows it.
                 PublicSettings.store.set(Date.now, forKey: PublicSettings.backupDate)
                 clearExport()
             case .failure: failed = true

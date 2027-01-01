@@ -7,8 +7,6 @@ private let washFront = V3(0, 0, 1)
 private let washCenter = V3(0, 0.803, 0.133)
 private let outlet = V3(0, 1.567, 0.133)
 
-/// The wrist turns about the long axis of the hand. The palm, a fingertip or the
-/// back of the hand takes over contact as the two wrists move apart and return.
 struct WashHandPose {
     let side: Float
     let action: HandAction
@@ -16,11 +14,8 @@ struct WashHandPose {
     let rotation: simd_quatf
     var palm: V3
 
-    /// The part of the cycle that rubs the palms and the back of each hand.
-    /// Use it where the scene has too little time for the fingers and the nails.
     static let backs: Float = 0.464
 
-    /// `rinse` turns both hands over together under the water, as the full cycle does at its end.
     init(_ t: Float, side: Float, rinse: Float = 0) {
         self.side = side
         let right = side > 0
@@ -44,8 +39,6 @@ struct WashHandPose {
         let across = simd_quatf(angle: right ? 0 : .pi, axis: washUp)
         rotation = flip * roll * across
 
-        // Use the actual middle pad to set the height of the flexed hand. The
-        // distal joint keeps its length as the tip sweeps across the opposite palm.
         let pad = hand.joints[1][3]
         let radius = (WorkingHand.widths[1] - 0.012) / 2
         let wave = sin(12 * .pi * t)
@@ -54,7 +47,6 @@ struct WashHandPose {
         let rub = stride + between * (spread - stride)
         let tips = -pad.x - 0.184 + 0.037 * sin(36 * .pi * t)
         let reach = rub + (tips - rub) * press
-        // Move both wrists away from the basin or spout as a thumb turns through vertical.
         let clear = 0.17 * (sin(.pi * leftTurn) - sin(.pi * rightTurn))
         let lift = 0.078 * sin(.pi * back) + max(0, radius - pad.y)
         let gap = 0.115 + lift - 0.018 * between * between * between * between
@@ -67,7 +59,6 @@ struct WashHandPose {
 }
 
 extension SceneDrawing {
-    /// A portable wash station. The food container stays closed on a separate board.
     mutating func campWash(_ t: Float) {
         washBench()
         let rinse = phase(t, 0.728, 0.984)
@@ -92,7 +83,6 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let pose = WashHandPose(t, side: side)
             soapyHand(pose, lather: 1 - rinse)
-            // Keep the line at the free edge of the nail as the distal link turns.
             let start: Float = side > 0 ? 0.645 : 0.761
             let focus = phase(t, start, start + 0.026) - phase(t, start + 0.078, start + 0.109)
             for index in 0 ... 3 {
@@ -126,7 +116,6 @@ extension SceneDrawing {
 
     mutating func soapInstead(_ t: Float, alternate: Bool) {
         washBench()
-        // The dispenser beside the wash station remains unused in both cases.
         gelBottle(at: [-1.309, 0.097, -0.838], active: false)
         let approach = phase(t, 0.08, 0.32)
         let wash = phase(t, 0.27, 0.79)
@@ -146,7 +135,6 @@ extension SceneDrawing {
             var hand = WashHandPose(WashHandPose.backs * wash, side: side, rinse: rinse)
             hand.palm += V3(-0.57 + 0.101 * side, 0.083 * side, 0.169) * (1 - approach)
             soapyHand(hand, lather: approach * (1 - rinse))
-            // A reported chemical exposure does not require a visible stain.
             group(visible: !alternate && rinse < 0.96) { d in
                 for index in -1 ... 1 {
                     let p = hand.point([0.134 * Float(index), 0.218, 0.053 * Float(index)])
@@ -167,7 +155,6 @@ extension SceneDrawing {
         let sign = V3(0.944, 0.985, -0.839)
         rod([0.944, 0.096, -0.863], sign, radius: 0.049, .slate)
         box(sign, [0.749, 0.605, 0.083], .ink, radius: 0.033)
-        // An unanswered request never opens the valve.
         group(visible: !alternate && permitted < 1) { d in
             for i in -1 ... 1 {
                 let lift = 0.056 * sin(21 * t - Float(i))
@@ -197,7 +184,6 @@ extension SceneDrawing {
 extension SceneDrawing {
     mutating func floodSkin(_ t: Float) {
         washBench()
-        // The brown channel is beyond the raised boundary. It has no connection to the tap.
         box([0, 0.13, -1.418], [3.105, 0.066, 0.39], .wood, radius: 0.029)
         box([0, 0.237, -1.201], [3.147, 0.285, 0.094], .slate, radius: 0.033)
         for i in 0 ..< 7 {
@@ -214,7 +200,6 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             var hand = WashHandPose.rub(wash, side: side)
             if side > 0 {
-                // The first stroke is proximal to the palm, on the exposed wrist.
                 hand.palm.x += exposed * (0.128 * cos(22 * t) - 0.124)
             }
             soapyHand(hand, lather: lather * (1 - rinse))
@@ -242,7 +227,6 @@ extension SceneDrawing {
         box(brush, [0.459, 0.088, 0.187], .wood, radius: 0.034)
         rod(brush + [-0.084, 0, 0], brush + [-0.461, 0.143, -0.14], radius: 0.054, .fabric)
         standardWash(t)
-        // The sign is a separate skin section. There is no change of state at the rinse.
         let example = V3(-1.068, 0.652, -0.934)
         group(visible: alternate) { d in
             d.box(example, [0.682, 1.112, 0.089], .ink, radius: 0.04)
@@ -306,8 +290,6 @@ extension SceneDrawing {
 }
 
 private extension WashHandPose {
-    /// Keep the palms together as the forearms turn. A second pass starts in the same pose.
-    /// `rinse` then turns both hands over together under the water.
     static func rub(_ t: Float, side: Float, rinse: Float = 0) -> Self {
         let stroke = 0.205 + 0.091 * sin(6 * .pi * t)
         let roll = -1.243 * sin(2 * .pi * t) - .pi * rinse
@@ -411,7 +393,6 @@ private extension SceneDrawing {
                 d.rod([0.041 * Float(i), 0.146, 0.097], [0.041 * Float(i), 0.146, 0.293],
                       radius: 0.009, .silver)
             }
-            // The bar is away from the drain and the reservoir for drinking.
             d.box([-0.484, 0.149, -0.768], [0.533, 0.105, 0.386], .teal, radius: 0.046)
             d.box([-0.484, 0.279, -0.768], [0.438, 0.158, 0.299], .gold, radius: 0.075)
             d.ball([-0.484, 0.353, -0.768], [0.226, 0.019, 0.136], .brass)
@@ -431,7 +412,6 @@ private extension SceneDrawing {
         let lever = hub + V3(0.326 * cos(1.08 * opening), 0.326 * sin(1.08 * opening), 0)
         rod(hub, lever, radius: 0.039, .aluminum)
         ball(lever, V3(repeating: 0.116), .blue)
-        // The stream follows the moving valve. Runoff starts outside the two hands.
         group(visible: flow > 0.001) { d in
             let impact = washCenter + washUp * 0.229
             let width = 0.014 + 0.035 * min(1, 3 * flow)
@@ -454,7 +434,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// Keep fabric out of the stroke over the opposite wrist and out of the rinse.
     mutating func bareHand(_ hand: WashHandPose) {
         workingHand(at: hand.palm, hand.action, rotation: hand.rotation, side: hand.side, sleeve: false)
         let frame = hand.rotation * simd_quatf(angle: .pi / 2, axis: washFront)
@@ -480,7 +459,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// The outlet sits above the open left palm. This is a touch-free dispenser.
     mutating func gelBottle(at foot: V3, active: Bool) {
         box(foot + washUp * 0.467, [0.528, 0.934, 0.426], .teal, radius: 0.135)
         box(foot + [0, 0.471, 0.207], [0.421, 0.495, 0.038], .porcelain, radius: 0.018)
@@ -529,7 +507,6 @@ private extension SceneDrawing {
                 pose.palm += V3(0.62 * away + swipe, 0.156 * away, 0.143 * away)
             }
             bareHand(pose)
-            // The sheen stays attached to each segment and recedes towards the dry state.
             let fade = 1 - phase(p, 0.756, 0.982)
             for i in 0 ... 4 {
                 let contact = phase(p, 0.22 + 0.026 * Float(i), 0.293 + 0.041 * Float(i))

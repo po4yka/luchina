@@ -17,7 +17,6 @@ DESIGNS = RESOURCES.parents[1] / "docs" / "guide-scenes"
 FAMILIES = {"body", "hand", "pair", "equipment", "home", "terrain", "supplies", "communication", "decision"}
 GROUPS = ("immediate", "soon", "plan")
 PEOPLE = ("body", "hand", "pair")
-# The six models allowed by VisualScene.sequences. Tools and examples have no guide steps.
 PUBLIC = {"meeting", "checkInTime", "planCopies", "localStatus", "messageDraft", "awaitReply"}
 
 
@@ -80,8 +79,6 @@ def coverage(resources, studies=None):
     return records
 
 
-# The wildfire guide was split. Each record identifies the same model at both exact steps.
-# Moving a different model or losing the original without a current replacement is still a loss.
 WILDFIRE_MOVES = {
     "wildfireLights": (2, "wildfire-trapped", 2),
     "smokeRoom": (6, "wildfire-smoke", 2),
@@ -92,9 +89,6 @@ WILDFIRE_MOVES = {
 }
 
 
-# A split can move a reviewed study to a new card. Match both step numbers
-# and the same model. A hidden, replaced or previously present target cannot
-# compensate for a lost study, and public guide sequences cannot move.
 STUDY_TRANSFERS = {
     **{("wildfire-near-home", number, scene): (target, step)
        for scene, (number, target, step) in WILDFIRE_MOVES.items()},
@@ -105,8 +99,6 @@ STUDY_TRANSFERS = {
     ("person-in-water", 7, "bankLayers"): ("after-drowning", 2),
 }
 
-# A detailed scene can take the place of a schematic one at the same step of the same guide.
-# Add a record only after a review compared both with the guide. All new scenes of a record must be available.
 STUDY_REPLACEMENTS = {
     ("cpr-child", 5, "breathingSeal"): ("childBreaths", "infantBreaths"),
     ("cpr-child", 6, "visibleAtLip"): ("childObject",),
@@ -182,7 +174,6 @@ def compare_with_commit(ref):
                                   cwd=root, text=True).strip()
     files = ["Guides", "Guides.xcstrings", "DiscreetGuides.xcstrings", "GuideWithdrawals.json",
              "StudySources.json", "GuideScenes.json", "GuideBrowser.xcstrings"]
-    # Older revisions do not have the digital warning catalog.
     if subprocess.check_output(["git", "ls-tree", sha, "--", "DigitalSafety.xcstrings"], cwd=RESOURCES):
         files.append("DigitalSafety.xcstrings")
     archive = subprocess.check_output(["git", "archive", sha, "--", *files], cwd=RESOURCES)
@@ -260,8 +251,6 @@ def check_people(groups, boards, studies, revisions=None):
     for key, scene in boards["objects"].items():
         require(key in steps and key not in expected, f"{key}: expected a nonhuman design")
         bind(key, scene)
-    # Two actions can move to one step. A second study needs its own check and a
-    # direct link to the primary storyboard for that step.
     for scene, row in revisions.items():
         if "companion" in row:
             primary = row["companion"]

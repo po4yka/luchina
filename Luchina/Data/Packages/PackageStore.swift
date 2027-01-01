@@ -1,6 +1,5 @@
 import Foundation
 
-/// Installs and updates public packages. `docs/PACKAGES.md` describes the steps and the recovery.
 @Observable @MainActor
 final class PackageStore {
     enum State: Equatable {
@@ -29,23 +28,18 @@ final class PackageStore {
 
     static let shared = PackageStore()
     static let reserve: Int64 = 200_000_000
-    /// The first session never uses mobile data. The second one can.
     nonisolated static let sessions = ["packages.wifi", "packages.any"].map { (Bundle.main.bundleIdentifier ?? "Luchina") + "." + $0 }
     private static let cellularKey = "packagesCellular"
 
     private(set) var installed: [String: InstalledPackage] = [:]
-    /// Packages on this iPhone that the app cannot use, for example after the removal of a key.
     private(set) var unreadable: Set<String> = []
     private(set) var transfers: [String: Transfer] = [:]
-    /// Books that an iPhone nearby did not send completely. They use space until the user continues or removes them.
     private(set) var unfinished: [Unfinished] = []
     private(set) var offers: [String: PackageManifest] = [:]
-    /// Entries of the last catalog that the app does not offer.
     private(set) var refused = 0
     private(set) var needNewerApp = 0
     private(set) var check = Check.none
     private(set) var cellular: Bool
-    /// Changes when the guides can have changed. A view reads it to update its list.
     private(set) var guideRevision = 0
 
     let trust: PackageTrust
@@ -53,13 +47,10 @@ final class PackageStore {
     @ObservationIgnored private let settings: UserDefaults
     @ObservationIgnored private let space: @Sendable () -> Int64
     @ObservationIgnored private var sessions: [URLSession] = []
-    /// The highest version that was installed, also after a removal.
     @ObservationIgnored private var last: [String: Int] = [:]
     @ObservationIgnored private var catalog: [String: SignedPackage] = [:]
     @ObservationIgnored private var work: [String: Task<Void, Never>] = [:]
-    /// Files that continue from saved data. The data can be unusable, so one new attempt is permitted.
     @ObservationIgnored private var resumed: Set<String> = []
-    /// Requests that make sure that the server answers before a file continues. The user does not wait for them to pause or cancel.
     @ObservationIgnored private var checks: [String: Task<PackageError?, Never>] = [:]
     @ObservationIgnored private var delivered: Set<String> = []
     @ObservationIgnored private var connected = false
@@ -73,12 +64,10 @@ final class PackageStore {
         self.space = space ?? { folder.freeSpace }
         trust = folder.trust
         cellular = settings.bool(forKey: Self.cellularKey)
-        // A failure here shows again as a storage error when the user starts a download.
         try? folder.prepare()
         folder.cleanUp()
         refresh()
         guard trust.canDownload else {
-            // An earlier version of the app can have left transfers.
             if folder.hasStaging { Self.sessions.forEach { URLSession(configuration: configuration($0)).invalidateAndCancel() } }
             return
         }
@@ -96,7 +85,6 @@ final class PackageStore {
         }
     }
 
-    /// Stops the use of the sessions. The transfers of a background session continue.
     func disconnect() {
         listener?.cancel()
         sessions.forEach { $0.finishTasksAndInvalidate() }
@@ -114,12 +102,9 @@ final class PackageStore {
 
     var freeSpace: Int64 { space() }
 
-    /// Whether each session can use mobile data or another expensive network.
     var connectionLimits: [Bool] {
         sessions.map { $0.configuration.allowsCellularAccess || $0.configuration.allowsExpensiveNetworkAccess || $0.configuration.allowsConstrainedNetworkAccess }
     }
-
-    // MARK: Catalog
 
     func checkForPackages() async {
         guard let server = trust.server, trust.canDownload, check != .running else { return }
@@ -169,14 +154,10 @@ final class PackageStore {
         return catalog
     }
 
-    /// Packages that are new or have a higher version than the installed one. An older version than a removed one is not available.
     var available: [PackageManifest] {
         offers.values.filter { $0.version >= last[$0.id] ?? 0 && $0.version > installed[$0.id]?.manifest.version ?? 0 && $0.version > transfers[$0.id]?.manifest.version ?? 0 }
     }
 
-    // MARK: Actions
-
-    /// Starts a new download or continues a stopped one. The calls for one package run in order.
     @discardableResult func start(_ id: String) -> Task<Void, Never> { enqueue(id) { await $0.begin(id) } }
 
     @discardableResult func pause(_ id: String) -> Task<Void, Never> {
@@ -184,12 +165,10 @@ final class PackageStore {
         return enqueue(id) { await $0.stop(id, nil) }
     }
 
-    /// Low power mode stops the downloads. The user can continue each one.
     func pauseAll() {
         for (id, transfer) in transfers where transfer.state == .downloading { pause(id) }
     }
 
-    /// Deletes the received files. The installed version stays.
     @discardableResult func cancel(_ id: String) -> Task<Void, Never> {
         checks[id]?.cancel()
         return enqueue(id) { store in
@@ -211,10 +190,8 @@ final class PackageStore {
         }
     }
 
-    /// Removes the unreadable files only. An installed version that works stays.
     @discardableResult func removeUnreadable(_ id: String) -> Task<Void, Never> { installed[id] == nil ? remove(id) : cancel(id) }
 
-    /// Moves active downloads to the session with the new permission.
     func setCellular(_ allowed: Bool) {
         guard allowed != cellular else { return }
         cellular = allowed
@@ -229,8 +206,6 @@ final class PackageStore {
         }
     }
 
-    /// Installs a package whose files come from an iPhone nearby or from a folder. The checks are the same as for a download.
-    /// `fetch` writes the complete file and can continue an incomplete one. A failure keeps the received files.
     func add(_ package: SignedPackage, fetch: @escaping @Sendable (PackageManifest.File, URL) async throws -> Void) async throws {
         let manifest = try package.open(keys: trust.keys, app: trust.app)
         guard manifest.canBeShared else { throw ShareError.notPermitted }
@@ -255,12 +230,10 @@ final class PackageStore {
         try folder.prepare()
         let id = try package.open(keys: trust.keys, app: trust.app).id
         guard transfers[id]?.state != .checking else { throw PackageError.storage }
-        // An older offer must not delete the files of a newer version.
         if let staged = try? folder.stagedPackage(id)?.open(keys: trust.keys, app: trust.app), let offered = try? package.open(keys: trust.keys, app: trust.app),
            staged.version > offered.version { throw PackageError.notNewer }
         await halt(id)
         let manifest = try folder.stage(package, for: id)
-        // The user can continue with a download if there is a server.
         folder.setStop(.init(error: nil, received: 0), id)
         if transfers[id] != nil { transfers[id] = Transfer(manifest: manifest, state: .paused, received: [:]) }
         let missing = folder.missing(manifest)
@@ -274,10 +247,8 @@ final class PackageStore {
         transfers[id] = nil
     }
 
-    /// The books that the user can give to another person.
     var shareable: [InstalledPackage] { installed.values.filter(\.manifest.canBeShared) }
 
-    /// Reads the installed packages again.
     func refresh() {
         let found = folder.installed()
         if installed.filter({ $0.value.manifest.type == .guides }) != found.packages.filter({ $0.value.manifest.type == .guides }) { reloadGuides() }
@@ -308,13 +279,9 @@ final class PackageStore {
         return task
     }
 
-    // MARK: Transfers
-
     private func begin(_ id: String) async {
         guard trust.canDownload else { return }
-        // A second tap can run after the installation.
         if transfers[id] == nil, let offer = offers[id], installed[id]?.manifest == offer { return }
-        // A later start replaces the running tasks. Without this, two tasks would write one file.
         await halt(id)
         let staged = folder.stagedPackage(id)
         let stagedVersion = transfers[id]?.manifest.version ?? 0
@@ -336,13 +303,11 @@ final class PackageStore {
         let needed = transfers.values.filter { $0.state == .downloading }.reduce(0) { $0 + max(0, $1.manifest.size - $1.total) }
         guard freeSpace >= needed + Self.reserve else { return await stop(id, .noSpace) }
         if let file = missing.first(where: { folder.hasResume(id, manifest.version, $0.path) }), let url = address(manifest, file) {
-            // The data for a continuation works only once. If the server then does not answer, iOS deletes the received part.
             let cellular = cellular
             let check = Task { await Self.answer(url, file, cellular: cellular) }
             checks[id] = check
             let error = await check.value
             checks[id] = nil
-            // Only an action that then stops or starts the download again cancels the check.
             if check.isCancelled { return }
             if let error { return await stop(id, error) }
         }
@@ -350,7 +315,6 @@ final class PackageStore {
         missing.forEach { launch(manifest, $0) }
     }
 
-    /// Asks for the last byte of the file. The result is nil if the server sends it.
     private nonisolated static func answer(_ url: URL, _ file: PackageManifest.File, cellular: Bool) async -> PackageError? {
         let setup = await limit(.ephemeral, cellular: cellular)
         setup.timeoutIntervalForRequest = 20
@@ -359,7 +323,6 @@ final class PackageStore {
         var request = URLRequest(url: url)
         request.setValue("bytes=\(file.size - 1)-", forHTTPHeaderField: "Range")
         do {
-            // This does not read the body, because a server without ranges sends the full file.
             let (_, response) = try await session.bytes(for: request)
             return [200, 206].contains((response as? HTTPURLResponse)?.statusCode) ? nil : .server
         } catch {
@@ -397,9 +360,7 @@ final class PackageStore {
         return all
     }
 
-    /// Stops the tasks and keeps the received parts.
     private func halt(_ id: String) async {
-        // First, so an event that arrives now cannot start one of these files again.
         resumed = resumed.filter { !$0.hasPrefix(id + "/") }
         for task in await tasks() {
             guard let file = PackageTask(task), file.id == id else { continue }
@@ -407,7 +368,6 @@ final class PackageStore {
                 folder.saveResume(data, id: id, version: file.version, path: file.path)
             }
         }
-        // Without this data, the received part of the file is lost.
         guard var transfer = transfers[id] else { return }
         for file in folder.missing(transfer.manifest) where !folder.hasResume(id, transfer.manifest.version, file.path) {
             transfer.received[file.path] = nil
@@ -418,7 +378,6 @@ final class PackageStore {
     private func stop(_ id: String, _ error: PackageError?) async {
         guard let transfer = transfers[id], transfer.state != .checking || error != nil else { return }
         transfers[id]?.state = error.map(State.failed) ?? .paused
-        // Before the first `await`, so a late event cannot start or install anything.
         folder.setStop(.init(error: error, received: transfer.total), id)
         await halt(id)
         folder.setStop(.init(error: error, received: transfers[id]?.total ?? 0), id)
@@ -430,7 +389,6 @@ final class PackageStore {
         await halt(id)
         let folder = folder
         let result = await Task.detached(priority: .userInitiated) { Result { try folder.install(id) } }.value
-        // The withdrawals can be in effect even if a later step failed.
         if manifest.type == .guides { reloadGuides() }
         switch result {
         case .success:
@@ -480,9 +438,7 @@ final class PackageStore {
 
     private func isCurrent(_ file: PackageTask) -> Bool { transfers[file.id]?.manifest.version == file.version }
 
-    /// Finds the state after a start of the app. The system can have continued or stopped each transfer.
     private func reconnect() async {
-        // Before the first unlock, the app cannot read what to continue. `refresh` tries again.
         guard !connected, folder.canReadStaging else { return }
         connected = true
         let staged = Dictionary(uniqueKeysWithValues: folder.stagedManifests().map { ($0.id, $0) })
@@ -500,14 +456,11 @@ final class PackageStore {
             var transfer = Transfer(manifest: manifest, state: .paused, received: complete(manifest, missing))
             if let stop = folder.stop(id) {
                 if let error = stop.error { transfer.state = .failed(error) }
-                // The parts of incomplete files have no separate record.
                 if let first = missing.first { transfer.received[first.path] = max(0, stop.received - transfer.total) }
-                // The app ended before it stopped all tasks.
                 if running[id] != nil { enqueue(id) { await $0.halt(id) } }
             } else if let parts = running[id] {
                 transfer.state = .downloading
                 transfer.received.merge(parts) { $1 }
-                // The app ended while it started the files or moved them to the other session.
                 if wrongSession.contains(id) || missing.contains(where: { parts[$0.path] == nil }) { enqueue(id) { await $0.begin(id) } }
             }
             transfers[id] = transfer
@@ -515,7 +468,6 @@ final class PackageStore {
         }
     }
 
-    /// The system can suspend the app when this function returns.
     nonisolated func finishBackgroundWork(_ session: String) async {
         guard await !sessions.isEmpty else { return }
         while await !takeDelivered(session), !Task.isCancelled { try? await Task.sleep(for: .milliseconds(100)) }

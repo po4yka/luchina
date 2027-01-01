@@ -1,9 +1,6 @@
 import Foundation
 import simd
 
-// Schematic school-age model. Child coordinates are left, towards the crown, anterior.
-// The head length, head width and shoulder span follow the ratios in FC 4-740-14N,
-// table B-1, age six. These proportions do not determine the child's weight.
 struct ChildPose {
     let tilt: Float
     static let flat = simd_quatf(simd_float3x3(columns: (V3(0, 0, -1), V3(-1, 0, 0), V3(0, 1, 0))))
@@ -15,7 +12,6 @@ struct ChildPose {
         Self.flat * simd_quatf(angle: -tilt, axis: [1, 0, 0])
     }
 
-    // Keep the rear of the skull on the support as the head moves.
     var center: V3 {
         let radii = Self.occiput / 2
         let normal = rotation.inverse.act([0, 1, 0])
@@ -46,7 +42,6 @@ private extension SceneProfile {
 
 extension SceneDrawing {
     mutating func childBreathing(_ t: Float) {
-        // Contrast the fixed rail with repeated short excursions. Playback is not a rate scale.
         let rise = 0.033 * (1 - cos(9 * .pi * t))
         let pose = ChildPose(tilt: 0)
         childOnSupport(pose, full: false, rise: rise)
@@ -56,8 +51,6 @@ extension SceneDrawing {
         rod(seam - [0.081, 0, 0], seam + [0.081, 0, 0], radius: 0.009, .amber)
     }
 
-    // Adult-size pads on two views of one training shell in the lower-weight branch.
-    // Markers float in front of the surface. They do not show an attachment procedure.
     mutating func childPads(_ t: Float) {
         for front in [true, false] {
             let root = V3(front ? -0.44 : 0.44, 0.139, 0)
@@ -89,8 +82,6 @@ extension SceneDrawing {
             let remaining = 1 - phase(t, 0.08, 0.865)
             let side: Float = front ? 1 : -1
             let local = V3(front ? 0.094 : 0, front ? 0.536 : 0.555, side * (0.193 + 0.218 * remaining))
-            // Keep the front marker on the child's left even in a paused intermediate frame.
-            // The rear marker follows the midline. Both start clear of the shoulders.
             let pad = point(local) + V3(0, 0.456 * (1 - phase(t, 0.04, 0.66)), 0)
             box(pad, [0.153, 0.191, 0.022], .amber, radius: 0.011)
             box(pad + [0, 0, 0.013], [0.133, 0.17, 0.012], .gold, radius: 0.006)

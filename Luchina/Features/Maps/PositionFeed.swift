@@ -2,7 +2,6 @@ import CoreLocation
 import Foundation
 import UIKit
 
-/// Reads the position again and again while a track or a guidance runs. Nothing is read before the user starts one of them.
 @MainActor
 final class PositionFeed: NSObject, CLLocationManagerDelegate {
     enum Event { case fix(Fix), heading(Double?), denied, imprecise }
@@ -20,15 +19,11 @@ final class PositionFeed: NSObject, CLLocationManagerDelegate {
         let manager = CLLocationManager()
         self.manager = manager
         manager.desiredAccuracy = accuracy
-        // The screen can rotate. By default, Core Location measures from the top of an upright iPhone.
         manager.headingBody = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
         manager.activityType = .otherNavigation
-        // iOS would stop the positions after a rest and would not start them again.
         manager.pausesLocationUpdatesAutomatically = false
-        // The positions continue on a locked iPhone. With the permission for the use of the app, iOS always shows its sign for this.
         manager.allowsBackgroundLocationUpdates = true
         manager.showsBackgroundLocationIndicator = true
-        // The system calls the delegate at once with the present permission.
         manager.delegate = self
     }
 
@@ -66,12 +61,10 @@ final class PositionFeed: NSObject, CLLocationManagerDelegate {
         MainActor.assumeIsolated { receive(.heading(degrees)) }
     }
 
-    /// The system tries again by itself. The screen shows after some seconds that there is no position.
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
         if (error as? CLError)?.code == .denied { MainActor.assumeIsolated { receive(.denied) } }
     }
 
-    /// `walk` goes 160 m to the east and back. All other values stay at one point.
     private func simulate(_ mode: String) {
         guard simulation == nil else { return }
         simulation = Task { [weak self] in

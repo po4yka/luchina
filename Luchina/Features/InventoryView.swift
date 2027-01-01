@@ -139,7 +139,6 @@ struct ItemEditor: View {
     var purchase: Purchase?
     var shopping = false
     var initialGroup: StockGroup = .water
-    /// Opens the camera first.
     var scanning = false
     @State private var item = StockItem(name: "", group: .water, unit: .litre)
     @State private var place = ""
@@ -154,7 +153,6 @@ struct ItemEditor: View {
     @State private var question: LabelDate?
     @State private var replacement: Replacement?
 
-    /// A value from the label that differs from the value in the form.
     private struct Replacement {
         let old: String
         let new: String
@@ -178,12 +176,10 @@ struct ItemEditor: View {
         return quantity.stockNumber(app)
     }
 
-    /// The quantity of a saved batch comes from its history.
     private var fixedAmount: Bool { batch != nil || (!shopping && purchase != nil) }
 
     private var saved: KnownProduct? { scanner.code.flatMap { session.household?.inventory.product($0) } }
 
-    /// What the barcode can keep. An opened batch counts with the quantity that the user received.
     private var product: KnownProduct? {
         guard !shopping, let code = scanner.code, let amount = batch?.history.first?.amount ?? amount else { return nil }
         let product = KnownProduct(code: code, item: item, amount: amount)
@@ -351,7 +347,6 @@ struct ItemEditor: View {
         expiry = date
     }
 
-    /// Fills an empty value. Asks before it replaces another one.
     private func offer(_ new: String, instead old: String, apply: @escaping () -> Void) {
         if old.trimmed.isEmpty || old == new { apply() } else { replacement = Replacement(old: old, new: new, apply: apply) }
     }

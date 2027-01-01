@@ -27,7 +27,6 @@ final class PhrasebookFlowTests: XCTestCase {
         add(shot)
     }
 
-    /// The app keeps the selected language, so an earlier run can change the first language.
     private func select(_ language: String) {
         tap(text("phrases.language"))
         tap(app.buttons.containing(NSPredicate(format: "label BEGINSWITH %@", language)).firstMatch)
@@ -37,14 +36,12 @@ final class PhrasebookFlowTests: XCTestCase {
     func testLockedPhrasebookShowsUrgentPhrases() {
         openPhrasebook("en-GE")
         select("Georgian")
-        // The list must also close if the language is already selected, for example the suggested one.
         select("Georgian")
         XCTAssertTrue(text("phrases.unchecked").waitForExistence(timeout: 8))
         capture("list")
         tap(app.buttons["phrase.ambulance"])
         XCTAssertEqual(text("phrase.text").label, "გთხოვთ, გამოიძახეთ სასწრაფო დახმარება.")
         XCTAssertTrue(text("phrases.unchecked").exists)
-        // The result depends on the voices of this simulator. One of the two states must show.
         let voiceState = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ["phrase.play", "phrase.noVoice"])).firstMatch
         XCTAssertTrue(voiceState.waitForExistence(timeout: 8))
         capture("card")

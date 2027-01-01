@@ -10,10 +10,8 @@ extension Tool {
     )
 }
 
-/// Sends the same pulses to the light and the speaker.
 @MainActor @Observable
 final class MorseSignal {
-    /// The dot gives at most two flashes per second. See SignalLight.Signal.sos.
     static let unit = Duration.milliseconds(250)
 
     let sound: SignalSound
@@ -35,7 +33,6 @@ final class MorseSignal {
         self.sleep = sleep
     }
 
-    /// If one output fails, the other continues. A person can still see or hear the signal.
     func start(_ pulses: [MorsePulse], usesLight: Bool, usesSound: Bool) {
         stop()
         light = nil
@@ -50,12 +47,10 @@ final class MorseSignal {
     }
 
     func stop() {
-        // Without the sound, the light reports a failure to turn off and can try again.
         sound.stop()
         light?.stop()
     }
 
-    /// The sound stops for a call, another audio device or the Urgent sheet.
     func soundStopped() {
         if !usesLight || torchFailed { stop() }
     }
@@ -79,14 +74,12 @@ struct MorseView: View {
     @State private var usesSound = true
     @FocusState private var editing: Bool
 
-    /// Shows the code point of a character that has no visible form.
     static func visible(_ character: String) -> String {
         guard let scalar = character.unicodeScalars.first, scalar.properties.isDefaultIgnorableCodePoint else { return character }
         return "U+" + String(scalar.value, radix: 16, uppercase: true)
     }
 
     var body: some View {
-        // A keyboard can enter an accent as a separate character.
         let code = morse(text: text.precomposedStringWithCanonicalMapping)
         let unsupported = code.unsupported.map(Self.visible).joined(separator: " ")
         Form {
@@ -121,7 +114,6 @@ struct MorseView: View {
                     .accessibilityIdentifier("morse.sound")
             }.disabled(signal.isSending)
             Section {
-                // Next to the button, because the top of the form can be off the screen.
                 SoundProblem(sound: signal.sound)
                 if signal.lightFailed {
                     Label(app.text("Could not control the light. Close other apps that use the camera, let the iPhone cool down and try again.", table: "Light"),

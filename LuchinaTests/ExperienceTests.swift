@@ -78,12 +78,10 @@ private func manifest(files: [String]) throws -> PackageManifest {
     func state(_ backup: Date?) -> ReadinessLine.State { line(.backup, ReadinessFacts(plan: plan, backup: backup), at: now).state }
     #expect(state(now - 29 * day) == .good)
     #expect(state(now - 31 * day) == .attention)
-    // The clock was wrong, so the age has no meaning.
     #expect(state(now + day) == .unknown)
     plan.revision.date = now - day
     #expect(state(now - 2 * day) == .attention)
     #expect(state(now) == .good)
-    // A locked plan can have a later change, so the file is not "in order".
     #expect(line(.backup, ReadinessFacts(backup: now), at: now).state == .unknown)
 }
 
@@ -113,7 +111,6 @@ private func manifest(files: [String]) throws -> PackageManifest {
     map.showPrivatePins()
     map.forgetPrivateRoute()
     #expect(map.center == nil && map.zoom == nil && map.origin == .center && map.command != nil)
-    // The route to a public place continues from its start.
     look()
     map.go(to: Destination(name: "Hospital", coordinate: .init(latitude: 42.6, longitude: 1.6)))
     map.showPrivatePins()
@@ -187,7 +184,6 @@ func `a clear number gives a call link`(text: String, number: String) {
     #expect(CallTarget(id: UUID(), name: "", phone: text).url?.absoluteString == "tel:" + number)
 }
 
-/// Each of these texts gave a link to a different number or can mean two numbers.
 @Test(arguments: [
     "1-800-FLOWERS", "555 1234 / 555 5678", "030/1234567", "555 1234 or 555 5678", "555 1234\n555 5678", "555 1234 555 5678", "0322000001 0322000002",
     "+995 555 000 001 +995 555 000 002", "+44 (0)20 7946 0018", "*100#", "#31#0322000001", "0322000001*2", "030, 1234567", "+", "12", "٠٣٢٢٠٠٠٠٠١", "+0322000001",
@@ -204,7 +200,6 @@ func `a number that is not clear gives no call link`(text: String) {
     #expect(session.hidden)
     session.urgent = false
     #expect(!session.hidden)
-    // A lock in the background does not wait.
     session.hide()
     session.urgent = true
     session.lock()

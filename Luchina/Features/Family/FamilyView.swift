@@ -4,7 +4,6 @@ struct FamilyView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let plan: Household
-    /// A guide asked for this function.
     @Binding var function: GuideFunction?
     @State private var edit = false
     @State private var checkIn: StatusKind?
@@ -129,7 +128,6 @@ struct FamilyView: View {
     }
 }
 
-/// Missed contacts need to know which member is the user.
 struct OwnerPicker: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session

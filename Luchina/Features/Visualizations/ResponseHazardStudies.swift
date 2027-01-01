@@ -1,7 +1,6 @@
 import simd
 
 extension SceneDrawing {
-    /// The attachment sits at the origin. The wide abdomen extends away from the two jaws.
     mutating func tickLift(_ t: Float) {
         let closed = phase(t, 0.06, 0.33)
         let lift = 0.623 * phase(t, 0.38, 0.94)
@@ -34,7 +33,6 @@ extension SceneDrawing {
                 rod(foot, foot + [side * 0.035, -0.006, -0.026], radius: 0.009, .ink)
             }
 
-            // The shanks approach from the front. The narrow tips meet below the shield.
             let gap = 0.122 * (1 - closed)
             let tip = p + V3(side * (0.055 + gap), 0.036, 0)
             let bend = p + V3(side * (0.174 + gap), 0.387, 0.258)
@@ -52,7 +50,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The moving lines mark sight lines only. No possessions change position.
     mutating func roomSurvey(_ t: Float) {
         box([0, 0.047, 0], [2.692, 0.094, 1.447], .sand, radius: 0.038)
         contact([0, 0, 0], width: 2.88, depth: 1.66)
@@ -93,7 +90,6 @@ extension SceneDrawing {
         }
     }
 
-    /// An inside view of a practice setup. The keeper, hinges and supplies are fixed.
     mutating func insideLatch(_ t: Float) {
         box([0, 0.045, 0], [2.58, 0.09, 1.541], .sand, radius: 0.034)
         contact([0, 0, 0], width: 2.8, depth: 1.8)

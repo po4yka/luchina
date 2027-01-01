@@ -1,7 +1,6 @@
 import Foundation
 import simd
 
-// Small figures show a route in section. Close views use the jointed body and hand rigs.
 private extension SceneDrawing {
     mutating func studyBase(_ width: Float, _ depth: Float, _ tint: SceneTint = .sand) {
         box([0, -0.06, 0], [width, 0.12, depth], tint, radius: 0.046)
@@ -47,7 +46,6 @@ private extension SceneDrawing {
         for u: Float in [0, 1] {
             box(point(width * u, height / 2), [0.05, height, 0.063], .porcelain, rotation: turn)
             box(point(width / 2, height * u), [width, 0.054, 0.063], .porcelain, rotation: turn)
-            // A fixed pin belongs to the jamb. Turning the leaf must never move it, even by one ULP.
             cylinder(hinge + [0, height * (0.15 + 0.7 * u), 0], radius: 0.04, height: 0.091, .brass)
         }
         ball(point(width - 0.072, height * 0.51, 0.054), [0.081, 0.081, 0.081], .brass)
@@ -97,7 +95,6 @@ private extension SceneDrawing {
         }
     }
 
-    // The front face is cut away. Pull both zip strips together only after the object clears them.
     mutating func pouch(_ p: V3, _ size: V3, seal: Float, outer: Bool = false) {
         let tint: SceneTint = outer ? .slate : .sky
         let x = size.x / 2, y = size.y, z = size.z / 2
@@ -116,8 +113,6 @@ private extension SceneDrawing {
         box(p + [(2 * seal - 1) * x, y, lip], [0.073, 0.072, 0.059], .brass, radius: 0.01)
     }
 }
-
-// MARK: - Mercury
 
 extension SceneDrawing {
     mutating func spillExit(_ t: Float) {
@@ -144,7 +139,6 @@ extension SceneDrawing {
 
     mutating func spreadBlocks(_ t: Float) {
         studyBase(3.86, 1.94)
-        // The isolated drain, rolling cleaner, bristles and boot soles never touch a bead.
         for i in 0 ... 3 {
             let x = -1.42 + 0.944 * Float(i)
             box([x, 0.027, -0.232], [0.875, 0.054, 1.267], .porcelain, radius: 0.026)
@@ -341,8 +335,6 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Buildings and shelter
-
 private extension SceneDrawing {
     mutating func brickHouse(_ p: V3, width: Float = 1.192) {
         box(p + [0, 0.505, 0], [width, 1.01, 0.778], .clay, radius: 0.021)
@@ -360,7 +352,6 @@ private extension SceneDrawing {
         box(p + [0, 0.661, 0.483], [0.463, 0.062, 0.174], .silver)
     }
 
-    // The stair void is at the left of the concrete slab. Both routes start outside the same door.
     mutating func refugeSection(_ t: Float, basement: Bool, flood: Bool, pet: Bool) {
         studyBase(4.012, 2.138, .slate)
         box([1.604, 0.534, 0], [0.795, 1.068, 2.089], .sage)
@@ -433,7 +424,6 @@ extension SceneDrawing {
         for i in 0 ... 4 {
             box([-1.064, 0.134 + 0.263 * Float(i), 0.221], [0.328, 0.256, 2.814], .slate, radius: 0.023)
         }
-        // Knees settle first. The fixed shins support the turn onto the forearms.
         let kneel = phase(t, 0, 0.205), prone = phase(t, 0.143, 0.46)
         let knee = V3(0, 0.109 + 0.553 * cos(1.554 * kneel), -0.691 + 0.553 * sin(1.554 * kneel))
         let angle = 1.414 * prone
@@ -571,7 +561,6 @@ extension SceneDrawing {
         bulletin([-0.886, 0, 0.076], signal: alert)
         panel([0.66, 0, -0.767], width: 0.82, height: 1.508, angle: 1.481 * open)
         box([1.081, 0.011, -0.387], [0.647, 0.02, 0.892], .sage)
-        // The exit remains shut as time advances. An official message precedes motion.
         group(visible: open > 0.8) { d in
             for s: Float in [-1, 1] {
                 d.rod([1.097, 0.041, -0.716], [1.097 + 0.163 * s, 0.041, -0.512], radius: 0.023, .teal)
@@ -594,7 +583,6 @@ extension SceneDrawing {
         for s: Float in [-1, 1] { cylinder(can + [0, 0.357 * s, 0], radius: 0.376, height: 0.041, .silver) }
         ball(can + [0, 0.387, 0.07], [0.127, 0.021, 0.203], .graphite)
         pouch([0.657, 0, 0.13], [0.816, 0.717, 0.754], seal: phase(t, 0.873, 0.987))
-        // Roll the pad over the lip. Its normal follows the wall as it sweeps around the can.
         let wipe = phase(t, 0.018, 0.18), edge = phase(t, 0.18, 0.276) * Float.pi / 2
         let arc = phase(t, 0.276, 0.503)
         let carry = phase(t, 0.589, 0.736), stow = phase(t, 0.74, 0.861)
@@ -642,8 +630,6 @@ extension SceneDrawing {
                  stride: sin((crossed + returning) * 4 * .pi))
     }
 }
-
-// MARK: - Strong wind
 
 private extension SceneDrawing {
     mutating func utilityPole(_ p: V3) {
@@ -791,7 +777,6 @@ extension SceneDrawing {
     }
 
     mutating func reportWire(_ t: Float) {
-        // The figure is 0.43 high, so one metre is 0.253. The marks start under the nearest part of the wire.
         studyBase(4.9, 1.936, .sage)
         for i in 0 ... 10 {
             box([0.487 - 0.253 * Float(i), 0.008, 0.787], [0.026, 0.016, i.isMultiple(of: 5) ? 0.23 : 0.12], .porcelain)

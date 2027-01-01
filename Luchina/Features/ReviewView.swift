@@ -71,7 +71,6 @@ enum InventoryReminders {
         try Task.checkCancellation()
         let review = UNTimeIntervalNotificationTrigger(timeInterval: Double(plan.inventory.reviewDays) * 86400, repeats: true)
         let existing = pending.first { $0.identifier == reviewID }
-        // Opening the app or recording a status must not postpone periodic reviews.
         if (existing?.trigger as? UNTimeIntervalNotificationTrigger)?.timeInterval != review.timeInterval ||
             existing?.content.body != content.body
         {

@@ -1,6 +1,5 @@
 import XCTest
 
-/// One simulator. The transfer between two iPhones has its own unit tests.
 @MainActor
 final class SharingFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -25,7 +24,6 @@ final class SharingFlowTests: XCTestCase {
         add(shot)
     }
 
-    /// The user starts the sharing, leaves the app and learns that it stopped.
     func testSharingStopsInTheBackground() throws {
         let server = try PackageServer()
         let book = try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "book", withExtension: "zim")))
@@ -52,7 +50,6 @@ final class SharingFlowTests: XCTestCase {
         server.stop()
     }
 
-    /// The new screens at the largest text size. Run it also on a small iPhone.
     func testNewScreensWithTheLargestText() {
         launch(["-trustedPeer", "-secondPeer", "-simulateUnfinishedBook", "YES", "-simulateLostFile", "YES", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"], locale: "ru-GE")
         app.openTab(1)
@@ -82,7 +79,6 @@ final class SharingFlowTests: XCTestCase {
         capture("large-bulletins")
     }
 
-    /// The states of a message that waits for a carrier. No iPhone is near.
     func testMessageWaitsForACarrier() {
         launch(["-trustedPeer", "-secondPeer"])
         app.openTab(1)
@@ -103,7 +99,6 @@ final class SharingFlowTests: XCTestCase {
         for _ in 0 ..< 2 { app.navigationBars.buttons.element(boundBy: 0).tap() }
         let permit = app.switches["carrier.permit"]
         XCTAssertTrue(app.reach(permit))
-        // The label of the row is not the control.
         permit.switches.firstMatch.flip()
         XCTAssertEqual(permit.value as? String, "1")
         capture("permit")

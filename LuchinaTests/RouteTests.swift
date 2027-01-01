@@ -13,10 +13,8 @@ private let capital = point(42.5063, 1.5218)
 private let escaldes = point(42.5086, 1.5394)
 private let encamp = point(42.5347, 1.5801)
 
-/// The road tiles of Andorra from `scripts/build-routes.py`.
 private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data }
 
-/// The engine is one for the app, so the tests use it one after the other.
 @Suite(.serialized) struct RouteTests {
     private func file(_ data: Data) throws -> RouteTiles {
         let url = URL.temporaryDirectory.appending(path: "routes \(UUID().uuidString).tar")
@@ -25,7 +23,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         return RouteTiles(url: url, size: size, sha256: sha256)
     }
 
-    /// The road from the capital to Encamp and on to Pas de la Casa is the CG-2. Its two parts have about 7 km and 21 km.
     @Test func routesFollowKnownRoads() async throws {
         let road = try file(tiles())
         defer { try? FileManager.default.removeItem(at: road.url) }
@@ -34,7 +31,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(walk.steps.contains { $0.streets.contains("Avinguda Carlemany") })
         #expect(walk.steps.first?.turn == .start && walk.steps.last?.turn == .end)
         #expect(walk.startGap < 20 && walk.endGap < 20)
-        // The line on the map starts and ends at the points and has the length of the route.
         #expect(try #require(walk.line.first).meters(to: capital) < 20 && #require(walk.line.last).meters(to: escaldes) < 20)
         let length = zip(walk.line, walk.line.dropFirst()).map { $0.meters(to: $1) }.reduce(0, +)
         #expect(abs(length - walk.meters) < 50)
@@ -43,22 +39,18 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         let pass = try await RouteEngine.shared.route(in: road, from: encamp, to: point(42.5424, 1.7335), by: .driving)
         #expect((21000 ... 25000).contains(pass.meters))
         #expect(pass.steps.contains { $0.streets.contains("CG-2") })
-        // The sum of the steps is the length of the route, also with the roundabouts.
         #expect(abs(pass.steps.map(\.meters).reduce(0, +) - pass.meters) < 100)
         #expect(pass.steps.contains { if case .roundabout(_?) = $0.turn { true } else { false } })
         await RouteEngine.shared.close()
     }
 
-    /// Each pair has a short way that is closed to cars, so a car needs a much longer way.
     @Test func carsFollowOneWayStreetsAndAvoidStairs() async throws {
         let road = try file(tiles())
         defer { try? FileManager.default.removeItem(at: road.url) }
-        // Against the direction of Carrer Josep Viladomat.
         let (end, start) = (point(42.5110782, 1.5399383), point(42.5106467, 1.5411686))
         let walk = try await RouteEngine.shared.route(in: road, from: end, to: start, by: .walking)
         let drive = try await RouteEngine.shared.route(in: road, from: end, to: start, by: .driving)
         #expect(walk.meters < 150 && drive.meters > 3000)
-        // The stairs with the number 28833468 in OpenStreetMap.
         let (top, bottom) = (point(42.544615, 1.518785), point(42.5442591, 1.521391))
         let climb = try await RouteEngine.shared.route(in: road, from: top, to: bottom, by: .walking)
         let around = try await RouteEngine.shared.route(in: road, from: top, to: bottom, by: .driving)
@@ -67,7 +59,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         await RouteEngine.shared.close()
     }
 
-    /// An address in the setup could start a request for road tiles or for statistics.
     @Test func setupHasNoServer() throws {
         let data = try RouteEngine.setup(URL(filePath: "/a b/routes.tar"))
         let setup = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -85,7 +76,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         await #expect(throws: RouteError.noRoute) { try await RouteEngine.shared.route(in: road, from: capital, to: mountain, by: .walking) }
         await #expect(throws: RouteError.noRoad) { try await RouteEngine.shared.route(in: road, from: capital, to: mountain, by: .driving) }
         await #expect(throws: RouteError.samePoint) { try await RouteEngine.shared.route(in: road, from: capital, to: capital, by: .walking) }
-        // One changed byte in the middle of a tile. The library reads such a file without a check.
         var changed = try tiles()
         changed[changed.count / 2] ^= 0xFF
         for data in [Data(), Data(count: 4096), changed] {
@@ -105,16 +95,13 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         await model.open([try package(["routes.tar": tiles()], regions: ["AD"])])
         model.center = capital
         model.go(to: Destination(name: "Escaldes", coordinate: escaldes))
-        // The start does not move with the map.
         #expect(model.origin == .point(capital))
         await model.findRoute()
         guard case let .found(route) = model.route else { Issue.record("No route"); return }
         #expect(route.meters > 1000)
-        // Encamp is in the road data, but it is not in the saved map.
         model.go(to: Destination(name: nil, coordinate: encamp))
         await model.findRoute()
         if case .failed(.outside) = model.route {} else { Issue.record("The end is outside the map") }
-        // A route to the selected point starts from the middle of the map.
         model.origin = .point(escaldes)
         model.go(to: Destination(name: nil, coordinate: escaldes))
         #expect(model.origin == .point(capital))
@@ -124,14 +111,12 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(model.destination == nil)
     }
 
-    /// The sample has the roads of Alderney with traffic on the left side.
     @Test func routesKeepToTheLeftSide() async throws {
         let roads = try (sample("alderney-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data
         let side = Data(#"{"format": 1, "side": "left"}"#.utf8)
         let area = try SavedArea(package(["routes.tar": roads, "roads.json": side], regions: ["GG"]))
         let tiles = try #require(area.routes)
         #expect(tiles.side == .left && !area.routesRefused)
-        // Victoria Street is open to cars only from the first point to the second one.
         let (top, end) = (point(49.71635, -2.20325), point(49.71395, -2.20540))
         let down = try await RouteEngine.shared.route(in: tiles, from: top, to: end, by: .driving)
         let up = try await RouteEngine.shared.route(in: tiles, from: end, to: top, by: .driving)
@@ -142,7 +127,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         await RouteEngine.shared.close()
     }
 
-    /// The facts about the roads must agree with the country.
     @Test(arguments: [(["GB"], #"{"format": 1, "side": "left"}"#, TrafficSide.left), (["GB"], #"{"format": 1, "side": "right"}"#, nil), (["GB"], "{}", nil), (["GB"], "text", nil),
                       (["AD"], #"{"format": 1, "side": "right"}"#, .right), (["AD"], #"{"format": 1, "side": "left"}"#, nil), (["FR", "GB"], #"{"format": 1, "side": "left"}"#, nil)] as [([String], String, TrafficSide?)])
     func factsConfirmTheSide(regions: [String], facts: String, side: TrafficSide?) throws {
@@ -150,7 +134,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(area.routes?.side == side && area.routesRefused == (side == nil))
     }
 
-    /// An older package has no facts about the side. The roads in it assume traffic on the right side.
     @Test(arguments: [(["AD"], true), (["FR", "ES"], true), (["GE"], true), (["GB"], false), (["JP"], false), (["FR", "GB"], false), (["XX"], false), (["EU"], false), ([], false), (nil, false)] as [([String]?, Bool)])
     func routesNeedTrafficOnTheRightSide(regions: [String]?, isRight: Bool) throws {
         let area = try SavedArea(package(["routes.tar": Data("a".utf8)], regions: regions))
@@ -170,7 +153,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(model.destination == nil)
     }
 
-    /// Another person must not see where the user wanted to go, also if the place is public.
     @Test @MainActor func theQuickCloseLeavesNothingOnTheMap() throws {
         let name = "map-\(UUID().uuidString)"
         let settings = try #require(UserDefaults(suiteName: name))
@@ -187,7 +169,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         guard case .none = model.route, case .area = model.command?.action else { return #expect(Bool(false), "The map still shows the route.") }
     }
 
-    /// The line of the route and the position of the map tell where the meeting point is, also after the user removes the route.
     @Test(arguments: [true, false]) @MainActor func aLockForgetsThePositionOfAPrivateRoute(isRemoved: Bool) async throws {
         let name = "map-\(UUID().uuidString)"
         let settings = try #require(UserDefaults(suiteName: name))
@@ -209,7 +190,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         let map = try #require(find(root.view))
         let middle = try #require(model.area).header.center
 
-        // The position after a public route stays.
         model.center = capital
         model.go(to: Destination(name: "Escaldes", coordinate: escaldes))
         await model.findRoute()
@@ -243,7 +223,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         }
     }
 
-    /// The list of places and the map both open this screen.
     @Test @MainActor func aLockClosesOnlyAPrivateRoute() async throws {
         let session = Session()
         let container = try ModelContainer(for: EncryptedPlan.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
@@ -266,7 +245,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         defer { windows.forEach { $0.isHidden = true } }
         try await Task.sleep(for: .milliseconds(300))
         #expect(closed.isEmpty)
-        // The rhythm for CPR hides the plan, and its guide must stay open above the route.
         session.hide()
         try await Task.sleep(for: .milliseconds(300))
         #expect(closed.isEmpty)
@@ -277,7 +255,6 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
     }
 
     @Test func linesAreDecoded() {
-        // The example of the format with six decimal places.
         #expect(RouteEngine.points("_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI").map { [$0.latitude, $0.longitude] } == [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]])
         #expect(RouteEngine.points("").isEmpty && RouteEngine.points("_").isEmpty && RouteEngine.points("\u{1}~~~~~~~~~~~~~~~~").isEmpty)
     }

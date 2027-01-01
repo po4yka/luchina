@@ -38,6 +38,30 @@ Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for 
 
 The virtual GPU of a CI machine can stall for seconds. macOS then stops `SimMetalHost`, the process that draws for the simulator, and the app stops with it. This occurred in the `scenes` part on 2026-12-31 and 2027-01-01. The kernel reported `GPU Timeout Error` and `Deny submissions/ignore app[SimMetalHost] with 2 GPURestarts`. On a Mac, the longest GPU command of the same scenes took 5.5 ms, so a smaller scene does not prevent the crash. If the machine has a crash report of `SimMetalHost`, `check-app.sh` starts the simulator again, runs the interface tests that did not pass one more time and shows a warning with their names. This is a workaround, and it can hide a random failure of the app in the same run. A test that fails two times fails the job. The script does not repeat tests on a Mac of a developer, after other failures or in the parts with unit tests.
 
+### Code comments
+
+Run `python3 -B scripts/verify-comments.py --base origin/main` before a pull request.
+Use `--list` for the inventory. The default base is `HEAD` for local edits.
+Set `COMMENT_BASE` for `./scripts/check.sh`. CI compares with the first parent of
+the pull request merge or the previous tip on a push. A missing base fails the check.
+
+Each file can retain only the same or fewer occurrences of each exact comment.
+Removing one cannot pay for another. When a deletion reaches the base branch,
+the next change cannot restore it. The check includes non-ignored new files.
+It covers Swift, Rust, native code, Python, shell, YAML and TOML. It skips the
+vendor tree and imported skill code. It checks local changes to LiteRT-LM
+against the existing copy. Keep the upstream licenses and code intact.
+
+Interpreter lines and the Swift package tools version are instructions. Keep
+the existing inline Python dependency metadata and the import lint directive.
+Python docstrings can supply command help. The scanner treats them and quoted
+data as strings. Review embedded code manually, including JavaScript in Swift.
+The [fridge review](fridge-review.json) covers the full Rust file and its string
+catalog. Remove its remaining comments with the next review of those inputs.
+Use [delete-comment](../.agents/skills/delete-comment/SKILL.md) for each finding.
+See the [core and build](adr/0001-core-and-build.md), [app and data](adr/0002-app-and-data.md),
+[features](adr/0003-feature-decisions.md) and [tests](adr/0004-test-decisions.md) records.
+
 ### 3D guide coverage
 
 Run `python3 -B scripts/verify-guide-scenes.py --compare origin/main` after you fetch `main`. The [verifier](../scripts/verify-guide-scenes.py) compares the bundled resources in the working tree with the specified commit. For a pull request, the Linux job compares the merge with its first parent. For a push to `main`, it uses the previous tip of the branch.

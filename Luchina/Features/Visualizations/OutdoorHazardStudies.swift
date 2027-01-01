@@ -2,8 +2,6 @@ import Foundation
 import simd
 
 extension SceneDrawing {
-    /// The pack and the shaft lie in the cut face. Their coordinates use the
-    /// same inclined surface, so the tip stops at the top of the pack.
     mutating func probeLine(_ t: Float) {
         let slope = simd_quatf(angle: -0.2, axis: [0, 0, 1])
         func section(_ x: Float, _ y: Float, _ z: Float) -> V3 {
@@ -63,8 +61,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The dark strip carries foam seaward, between two sets of incoming breakers.
-    /// Dots record only the part of the route the marker has already travelled.
     mutating func ripEscape(_ t: Float) {
         contact([0, 0, 0], width: 4.78, depth: 3.86)
         box([0, 0.082, 0], [3.94, 0.164, 3.25], .sand, radius: 0.066)
@@ -124,8 +120,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The open front shows the floor, the layer above it and the closed coat.
-    /// The two materials occupy the same space so the side view stays comparable.
     mutating func snowBed(_ t: Float, alternate: Bool) {
         contact([0, 0, 0], width: 4.65, depth: 3.12)
         box([0, 0.087, 0], [3.85, 0.174, 2.581], .sky, radius: 0.062)
@@ -193,8 +187,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The first retreat reveals a wet strip. The second front crosses that
-    /// strip. Only the explicit permission case changes the return barrier.
     mutating func waveSeries(_ t: Float, alternate: Bool) {
         contact([0, 0, 0], width: 5.24, depth: 3.52)
         box([0, 0.109, 0], [4.376, 0.218, 2.691], .sand, radius: 0.055)
@@ -216,7 +208,6 @@ extension SceneDrawing {
         let shore: Float = -1.081
         let firstRun: Float = 0.857
         let secondRun: Float = 1.581
-        // The two marks persist on opposite edges of the section after withdrawal.
         for i in 0 ..< 2 {
             let run = i == 0 ? firstRun : secondRun
             let z: Float = i == 0 ? -1.14 : 1.14

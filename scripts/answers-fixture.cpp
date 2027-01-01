@@ -1,9 +1,3 @@
-// Writes LuchinaTests/Fixtures/answers-en.zim and answers-ru.zim, two small synthetic books for the tests of the answers. All places and facts are invented.
-// The page "notice" has misleading instructions for a language model. Its text has the license of the project.
-// scripts/fetch-corekiwix.sh keeps only the iOS parts of the library, so the program runs in a started simulator:
-//   K=.build/CoreKiwix.xcframework/ios-arm64-simulator
-//   xcrun -sdk iphonesimulator clang++ -target arm64-apple-ios27.0-simulator -std=c++17 -I $K/Headers scripts/answers-fixture.cpp $K/merged.a -framework CoreFoundation -o .build/make-answers
-//   xcrun simctl spawn <device> $PWD/.build/make-answers en $PWD/LuchinaTests/Fixtures/answers-en.zim
 #include <string>
 #include <zim/writer/creator.h>
 #include <zim/writer/item.h>

@@ -85,7 +85,6 @@ import Testing
             let saved = try text(plan)
             #expect(saved.contains(#""version":10"#))
             #expect(try open(saved) == plan)
-            // An older app does not know the checklists, so it must not get them in an older envelope.
             for version in [7, 8, 9] {
                 #expect(throws: (any Error).self) { try open(saved.replacingOccurrences(of: #""version":10"#, with: #""version":\#(version)"#)) }
             }
@@ -143,7 +142,6 @@ import Testing
         let first = try #require(plan.nextCheck("emergency-bag", in: zone))
         #expect(first == calendar.date(from: DateComponents(year: 2026, month: 3, day: 2, hour: 9)))
         #expect(InventoryReminders.nextExpiry(plan, after: checked, zone: zone, lists: []) == nil)
-        // One reminder uses the nearest date. After it, the next list has its turn.
         #expect(InventoryReminders.nextExpiry(plan, after: checked, zone: zone) == first)
         #expect(InventoryReminders.nextExpiry(plan, after: first, zone: zone) == plan.nextCheck("home-safety", in: zone))
     }
@@ -162,7 +160,6 @@ import Testing
         #expect(line(plan).state == .attention && plan.dueChecks(ChecklistCatalog.current(), at: now).map(\.id) == ["home-safety"])
         plan[checklist: "home-safety"].interval = 90
         #expect(line(plan).state == .good)
-        // The clock was wrong, so the age of the check is not known.
         plan[checklist: "home-safety"].checked = now + 10 * day
         let state = try ChecklistState(list: list("home-safety"), plan: plan, publicMarks: [:])
         #expect(line(plan).state == .attention && english.detail(state).contains("Time to check again"))

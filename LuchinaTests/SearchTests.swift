@@ -6,16 +6,12 @@ import Testing
 import UIKit
 
 private struct Queries: Decodable {
-    /// A text and the guides that can be first, separated by a line.
     let urgent: [[String]]
     let other: [[String]]
     let none: [String]
-    /// Original call queries, also for subjects that now have a guide.
     let call: [String: [String]]
-    /// Who needs help, and life-threatening conditions.
     let people: [String]
     let conditions: [String]
-    /// Texts that need more than one word: falls, blows and a person who chokes.
     let phrases: [[String]]
 
     static func load(_ language: AppLanguage) throws -> Self {
@@ -26,20 +22,15 @@ private struct Queries: Decodable {
 
 private func app(_ language: AppLanguage, _ region: String = "GE") -> AppLocale { AppLocale(language: language, region: region) }
 
-/// All bundled guides.
 private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
-/// Only the guides about the app, as after a withdrawal of all others.
 private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
-/// Each group needs its own index without the withdrawn guides.
 @Suite struct GuideWithdrawalTests {
-    /// The app can withdraw a guide. A guide with a similar name must not replace a hidden one.
     @Test(arguments: AppLanguage.allCases)
     func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) async throws {
         try await withThrowingTaskGroup(of: Void.self) { group in
             for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
                 group.addTask {
-                    // To read all files again for each group takes seconds.
                     var library = complete
                     let hidden = Set(answers.split(separator: "|").map(String.init))
                     library.guides.removeAll { hidden.contains($0.id) }
@@ -69,7 +60,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
         let search = GuideSearch(app(language), library: complete)
         let hidden = GuideSearch(app(language), library: withdrawn)
-        // The personal safety guide must keep its own theft query in every translation.
         let theft = try #require(entries["stolen-phone"]?.first)
         #expect(search.find(theft).first?.id == "stolen-phone")
         #expect(search.near(theft).first?.guide.id == "stolen-phone")
@@ -222,7 +212,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    // A missing carbon monoxide guide must not lead to the guide for an unknown alarm.
     @Test(arguments: AppLanguage.allCases)
     func carbonMonoxideWithoutItsGuideUsesOnlyTheRegionalCall(_ language: AppLanguage) throws {
         let queries = try #require(SearchTerms.bundled["carbon-monoxide"]?[language.rawValue]?.exact)
@@ -348,7 +337,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// "Cât" is "how much" in Romanian, "pet" is "five" in Slovenian and "qoyun" is "put" in Azerbaijani. They are not a cat, a pet and a sheep.
     @Test(arguments: [(AppLanguage.romanian, "Soțul sângerează, cât strâng garoul?"), (.slovenian, "Mož krvavi že pet minut"),
                       (.kyrgyz, "Тоо көчкү үйдү басты"), (.azerbaijani, "Qanaxma var, bura nə qoyum, nə qoyun"), (.turkmen, "Gan akýar, nirä goýuň")])
     func anOrdinaryWordIsNoAnimal(_ language: AppLanguage, _ text: String) {
@@ -358,7 +346,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(search.find(text).first.map { !$0.id.hasPrefix("pet") } == true)
     }
 
-    /// "Soň" is "after", "son" is "last" and "fața" is "the face". They are not a son and a girl.
     @Test(arguments: [(AppLanguage.turkmen, "Adamym ýykylandan soň dem alanok"), (.azerbaijani, "Ərim son beş dəqiqə nəfəs almır"),
                       (.romanian, "Soțul nu respiră, are fața albastră")])
     func anOrdinaryWordIsNoChild(_ language: AppLanguage, _ text: String) {
@@ -617,7 +604,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// An immediate fire guide hides all other results, and both subjects have the word "feu".
     @Test func aFrenchCampfireIsNotAWildfire() {
         let search = GuideSearch(app(.french), library: complete)
         for text in ["feu de camp", "Faire un feu de camp", "allumer un feu de camp"] { #expect(search.find(text).first?.id == "campfire", "\(text)") }
@@ -635,7 +621,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(language, "001"), library: withdrawn).find(query).isEmpty)
     }
 
-    /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
     @Test(arguments: AppLanguage.allCases)
     func theUrgentGuideIsFirst(_ language: AppLanguage) throws {
         let queries = try Queries.load(language), search = GuideSearch(app(language), library: complete)
@@ -658,14 +643,12 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             let document = try #require(complete.guides.first { $0.id == id })
             let guide = Guide(document, locale.guides.language, region: locale.region)
             #expect(search.find(guide.title).first?.id == id, "\(id) — \(guide.title)")
-            // The list can omit lower ranked matches when the first instruction is urgent.
             for step in guide.steps {
                 #expect(search.matches(step.text).contains(id), "\(id) — \(step.text)")
             }
         }
     }
 
-    /// The same object can need opposite actions. Leave a burning vehicle, but do not confuse it with a vehicle surrounded by a wildfire.
     @Test(arguments: AppLanguage.allCases)
     func fireSearchDistinguishesAllScenarios(_ language: AppLanguage) throws {
         let queries = [
@@ -697,7 +680,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             if GuideLibrary.urgentOrder.contains(id) {
                 #expect(Set(found).isSubset(of: [id, SearchTerms.call]), "\(text) -> \(found)")
             }
-            // The answer screen has its own phrase index. Exercise it separately from the list.
             let phrase = try #require(examples(id, language).first)
             #expect(search.near(phrase).first?.guide.id == id, "\(id): \(phrase)")
         }
@@ -737,7 +719,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(hidden.near(text).first?.guide.id == SearchTerms.call)
     }
 
-    /// These are words in the interface language. The card itself can be in English.
     @Test(arguments: [
         (AppLanguage.english, "microwave", "swollen battery", "smoke in stairwell"),
         (.russian, "микроволновка", "вздулся аккумулятор", "дым в подъезде"),
@@ -780,7 +761,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// A similar visible guide must not replace a withdrawn urgent one, including in answers.
     @Test(arguments: AppLanguage.allCases)
     func withdrawnFireGuideUsesOnlyAnAvailableRegionalCall(_ language: AppLanguage) throws {
         let missing = ["battery-warning", "oven-fire", "stairwell-smoke", "storage-fire"]
@@ -810,7 +790,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// "My mother fell and cannot get up" found the guide for thin ice first, and "heat stroke" found the stroke.
     @Test(arguments: AppLanguage.allCases)
     func theFullTextTellsTheSubject(_ language: AppLanguage) throws {
         let phrases = try Queries.load(language).phrases, search = GuideSearch(app(language), library: complete)
@@ -821,7 +800,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// "Mon mari s'étouffe" found "raz-de-marée" first.
     @Test(arguments: AppLanguage.allCases)
     func aWordForAPersonDoesNotChangeTheFirstGuide(_ language: AppLanguage) throws {
         let queries = try Queries.load(language), search = GuideSearch(app(language), library: complete)
@@ -857,7 +835,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// A tracker and a monitored phone need different actions.
     @Test(arguments: AppLanguage.allCases)
     func aTrackerAndAPhoneFindTheirOwnGuide(_ language: AppLanguage) throws {
         let search = GuideSearch(app(language), library: complete)
@@ -888,7 +865,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(GuideSearch(app(language), library: withdrawn).find(text).map(\.id) == [SearchTerms.call])
     }
 
-    /// “Stillen” is also “stop” in German, “perso” is also a part of “unconscious” in Italian, and “perro” (“dog”) is near “pero” (“but”) in Spanish.
     @Test(arguments: [(AppLanguage.german, "Baby stillen", "severe-bleeding"), (.italian, "mi sono perso", "recovery-position"), (.spanish, "mordedura de perro", "recovery-position"),
                       (.french, "mon partenaire est tombé", "violence-at-home-now"), (.polish, "ktoś puka do drzwi", "choking")])
     func anOrdinaryWordDoesNotFindAnUrgentGuide(_ language: AppLanguage, _ text: String, _ id: String) {
@@ -899,7 +875,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     func otherTextsFindNoUrgentGuide(_ language: AppLanguage) throws {
         let queries = try Queries.load(language).none, search = GuideSearch(app(language), library: complete)
         let found = queries.filter { !search.find($0).isEmpty }
-        // A word such as "hotel" is in the text of a guide.
         #expect(found.count * 3 <= queries.count, "\(found)")
     }
 
@@ -1036,14 +1011,12 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
         let terms = try JSONDecoder().decode([String: [String: SearchTerms.Words]].self, from: Data(contentsOf: url))
         let languages = Set(AppLanguage.allCases.map(\.rawValue))
-        // A subject without a guide has words, but it is not a guide.
         let subjects: Set = ["call.birth"]
         let guides = Set(terms.keys.filter { !$0.hasPrefix("place.") }).subtracting(subjects)
         #expect(guides.symmetricDifference(GuideLibrary.bundledFiles.keys) == ["emergency-call"])
         #expect(subjects.isSubset(of: terms.keys))
         #expect(Set(terms.keys).subtracting(guides).subtracting(subjects) == Set(PlaceKind.allCases.map { "place." + $0.rawValue }))
         for (id, words) in terms {
-            // The guide itself has terms in English and Russian. An urgent guide needs a name in each language.
             let isUrgent = GuideLibrary.urgentOrder.contains(id) || subjects.contains(id)
             for language in languages {
                 let fields = words[language]
@@ -1059,7 +1032,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(named.subtracting(GuideLibrary.bundledFiles.keys).subtracting(["emergency-call"]).isEmpty)
     }
 
-    /// The guide for an adult is never before the guide for a child or an infant.
     @Test(arguments: [(AppLanguage.english, "child", "baby"), (.russian, "ребёнок", "младенец"), (.german, "Kind", "Säugling"), (.french, "enfant", "bébé"), (.spanish, "niño", "bebé"),
                       (.italian, "bambino", "neonato"), (.polish, "dziecko", "niemowlę"), (.ukrainian, "дитина", "немовля"), (.georgian, "ბავშვი", "ჩვილი"),
                       (.romanian, "copil", "bebeluș"),
@@ -1105,7 +1077,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(!GuideSearch(app(.english, "001"), library: complete).find("heart attack").contains { $0.id == "emergency-call" })
     }
 
-    /// "Emergency call" found the guide for an emergency in an aircraft first. A region without numbers has no call, and no guide is better than a similar one.
     @Test(arguments: AppLanguage.allCases)
     func theNameOfTheCallFindsTheCall(_ language: AppLanguage) throws {
         let name = switch language {
@@ -1150,7 +1121,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
-    /// Without a number to call, no guide is better than a guide for another person or another injury.
     @Test func aRegionWithoutNumbersShowsNoSimilarGuide() throws {
         let files = GuideLibrary.bundledFiles
         let groups = Dictionary(grouping: try Queries.load(.english).urgent) { Set($0[1].split(separator: "|").map(String.init)) }
@@ -1187,14 +1157,12 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         })
         let plan = try #require(session.searchable)
         func find(_ text: String) -> [PlanRecord] { PlanRecord.find(text, in: plan, app(.english)) }
-        // Another writing system and a spelling error.
         #expect(find("sasha").first?.target == .members)
         #expect(find("neighbor").first?.target == .contacts)
         #expect(find("rex").first?.title == "Rex" && find("oak").first?.target == .points)
         #expect(find("zebra").isEmpty && find("").isEmpty)
     }
 
-    /// In the guides, "mom" tells who needs help. In the plan, she is the subject.
     @Test func aWordForAPersonFindsTheRecord() throws {
         var plan = Household()
         plan.contacts = ["Мама", "Mom", "Муж", "Husband", "Брат"].map {
@@ -1253,12 +1221,10 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         let books = try await search("фонари", packages)
         #expect(books.books.first { $0.package.manifest.size < 100 }?.state == .damaged)
         #expect(books.books.first { $0.package.manifest.size > 100 }?.hits.map(\.title) == ["Старый маяк"])
-        // A manual without a text index names the words that its titles match.
         let manual = try #require(await search("sample rebase --onto main", [book(sample("manual", "zim"))]).books.first)
         #expect(manual.fewer == "sample rebase" && !manual.hits.isEmpty)
     }
 
-    /// The kind in another word form and in another writing system.
     @Test(arguments: [("воду", AppLanguage.russian), ("apteka", .russian), ("бензин", .ukrainian), ("agua", .spanish), ("წყალი", .georgian), ("petrol", .english),
                       ("apă", .romanian),
                       ("água", .portuguese),
@@ -1308,7 +1274,6 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     @Test func aNewerTextReplacesAnEarlierOne() async throws {
         let sources = SearchSources(), packages = [try package()]
-        // An immediate task runs up to its first suspension, so the first search always starts before the second one.
         let first = Task.immediate { await sources.search(.init(words: "meritxell", packages: packages, app: app(.english))) }
         await sources.search(.init(words: "zzzzzz", packages: packages, app: app(.english)))
         await first.value

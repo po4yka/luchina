@@ -1,5 +1,3 @@
-/// Name, right ascension and declination in degrees (J2000), and visual magnitude.
-/// Source: Wikidata, CC0 1.0. See docs/DEPENDENCIES.md for the selection.
 pub(super) const STARS: &[(&str, f64, f64, f64)] = &[
     ("Alpheratz", 2.09692, 29.09043, 2.06),
     ("Ankaa", 6.57105, -42.30599, 2.38),

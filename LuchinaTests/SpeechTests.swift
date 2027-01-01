@@ -34,7 +34,6 @@ private func tone(_ rate: Double, seconds: Double) throws -> SpeechSound {
     @Test func changesTheRateOfTheSound() throws {
         let samples = try tone(48000, seconds: 2).samples(rate: 16000)
         #expect(abs(samples.count - 32000) < 100)
-        // The tone stays complete: its power is 0.125.
         let power = samples.reduce(0) { $0 + $1 * $1 } / Float(samples.count)
         #expect(abs(power - 0.125) < 0.01)
     }

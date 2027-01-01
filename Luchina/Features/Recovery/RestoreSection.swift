@@ -1,7 +1,6 @@
 import SwiftUI
 
 extension Session {
-    /// Replaces the plan and its documents in one transaction. A failure keeps the current plan.
     func restore(_ content: PlanBackup.Content) -> Bool {
         update(files: content.files) { plan in
             plan = content.code.map { content.plan.recovered(over: plan, code: $0, created: content.created) } ?? content.plan.restored(over: plan)
@@ -9,12 +8,10 @@ extension Session {
     }
 }
 
-/// What a checked file contains, and the choice to replace the plan with it.
 struct RestoreSection: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let content: PlanBackup.Content
-    /// True after the replacement.
     let close: (Bool) -> Void
     @State private var confirming = false
     @State private var failed = false

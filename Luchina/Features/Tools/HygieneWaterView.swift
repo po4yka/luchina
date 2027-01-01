@@ -22,7 +22,6 @@ struct HygieneWaterForm {
     var washingStock = ""
     var toiletStock = ""
 
-    /// The numbers of people and flushes have no unit.
     mutating func clearVolumes() { (flush, washingStock, toiletStock) = ("", "", "") }
 
     func budget(_ units: CalculatorUnits, locale: Locale) -> CalculatorResult<HygieneBudget> {

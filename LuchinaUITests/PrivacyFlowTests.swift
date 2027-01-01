@@ -1,7 +1,6 @@
 import Vision
 import XCTest
 
-/// Reads the picture of the app switcher, because the cover does not change the elements below it.
 @MainActor
 final class PrivacyFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -26,7 +25,6 @@ final class PrivacyFlowTests: XCTestCase {
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 
-    /// Opens the app switcher over a private screen, looks for the private text and returns to the app.
     private func checkSwitcher(hides secret: String, file: StaticString = #filePath, line: UInt = #line, over open: () -> Void) throws {
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         var text = ""
@@ -41,7 +39,6 @@ final class PrivacyFlowTests: XCTestCase {
                 if text.contains("Luchina") { break }
             }
             if app.state == .runningForeground { break }
-            // The gesture opened the Home Screen, which also shows the name of the app. The plan is locked now, so start again.
             text = "The Home Screen is open"
         }
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
@@ -50,7 +47,6 @@ final class PrivacyFlowTests: XCTestCase {
         add(shot)
         XCTAssertTrue(text.contains("Luchina"), "The app switcher is not open: \(text)", file: file, line: line)
         XCTAssertFalse(text.contains(secret), text, file: file, line: line)
-        // A tap on the picture of the app could reach the app and close its dialog.
         app.activate()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), file: file, line: line)
     }
@@ -62,9 +58,6 @@ final class PrivacyFlowTests: XCTestCase {
             tap(any("send.peer"))
             XCTAssertTrue(any("send.confirm").appears())
         }
-        // The app also gets the touch of the gesture. On a slow computer the system takes it back after more than one second.
-        // Then iOS sees a touch outside the question and cancels it before the app switcher opens.
-        // The unit test `the cover hides an open question and keeps it` does not depend on this time.
         XCTAssertFalse(any("delivery.saved").exists)
         if !any("send.confirm").appears(timeout: 2) { tap(any("send.peer")) }
         tap(any("send.confirm"))

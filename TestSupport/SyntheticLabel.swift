@@ -1,9 +1,7 @@
 import CoreImage.CIFilterBuiltins
 import UIKit
 
-/// Draws a package label with the number of an EAN-13 barcode in a QR code. It is not a real product.
 enum SyntheticLabel {
-    /// The number is free for tests, because it is the example of the standard.
     static let code = "4006381333931"
 
     @MainActor static func jpeg(_ lines: [String], code: String? = code) -> Data {
@@ -19,7 +17,6 @@ enum SyntheticLabel {
                 ])
             }
             guard let code else { return }
-            // The simulator cannot create the barcode detector of Vision. The app then reads QR codes in another way.
             let filter = CIFilter.qrCodeGenerator()
             filter.message = Data(code.utf8)
             guard let output = filter.outputImage, let image = CIContext().createCGImage(output, from: output.extent) else { return }

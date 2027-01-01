@@ -1,8 +1,5 @@
-//! Speech to text with tinyasr. The app gives the files of an installed package, so the core contains no model.
-
 use std::panic::{UnwindSafe, catch_unwind};
 
-/// The rate that `transcribe` expects: one channel, 16 kHz.
 #[uniffi::export]
 pub fn speech_sample_rate() -> u32 {
     tinyasr::SAMPLE_RATE
@@ -10,9 +7,7 @@ pub fn speech_sample_rate() -> u32 {
 
 #[derive(Debug, PartialEq, Eq, uniffi::Error)]
 pub enum SpeechError {
-    /// The files are not a model that this version can read.
     Model,
-    /// The model does not have the language.
     Language,
 }
 
@@ -27,11 +22,8 @@ impl std::fmt::Display for SpeechError {
 
 impl std::error::Error for SpeechError {}
 
-/// More threads are faster, but each one needs its own buffers.
 const THREADS: usize = 2;
 
-/// Writes down a finished recording. The text is empty if nobody speaks.
-/// It opens the model for this call only, so no memory stays in use. The call blocks, so do not use the main thread.
 #[uniffi::export]
 pub fn transcribe(
     model: String,
@@ -42,7 +34,6 @@ pub fn transcribe(
     guarded(|| write_down(&model, &voice_detector, &language, &samples))
 }
 
-/// The decoder expects a complete model. A file with a missing part can stop it with a panic, and the app must show a usual error.
 fn guarded(
     work: impl FnOnce() -> Result<String, SpeechError> + UnwindSafe,
 ) -> Result<String, SpeechError> {
@@ -70,7 +61,6 @@ fn write_down(
     ))
 }
 
-/// `true` marks a word that has no space before it.
 fn join(words: Vec<(String, bool)>) -> String {
     let mut text = String::new();
     for (word, joined) in words {
@@ -82,7 +72,6 @@ fn join(words: Vec<(String, bool)>) -> String {
     text
 }
 
-/// The Georgian model starts a sentence with a capital letter (Mtavruli). Georgian text does not do this.
 fn plain_georgian(letter: char) -> char {
     match letter {
         '\u{1C90}'..='\u{1CBF}' => letter.to_lowercase().next().unwrap_or(letter),

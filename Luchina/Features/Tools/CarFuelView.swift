@@ -20,7 +20,6 @@ struct CarFuelForm {
     var consumption = ""
     var delay = ""
 
-    /// The delay in hours has no other unit.
     mutating func clearSizes() { (distance, detour, fuel, reserve, consumption) = ("", "", "", "", "") }
 
     func estimate(_ units: CalculatorUnits, locale: Locale) -> CalculatorResult<DriveEstimate> {

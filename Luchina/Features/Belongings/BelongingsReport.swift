@@ -1,7 +1,6 @@
 import ImageIO
 import SwiftUI
 
-/// Only selected values reach the document.
 struct ReportSelection: Equatable {
     var rooms: Set<UUID>
     var things: Set<UUID>
@@ -10,7 +9,6 @@ struct ReportSelection: Equatable {
     var serials = true
     var purchases = true
     var prices = true
-    /// A receipt can show a card number or an address.
     var receipts = false
     var notes = false
     var comparison: Bool
@@ -24,7 +22,6 @@ struct ReportSelection: Equatable {
     }
 }
 
-/// The PDF of the record. It opens one photo at a time.
 @MainActor
 struct BelongingsReport {
     static let page = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
@@ -35,12 +32,10 @@ struct BelongingsReport {
         let caption: String
     }
 
-    /// A room, a thing or the summary.
     struct Block: Equatable {
         let title: String
         var isRoom = false
         var lines: [String] = []
-        /// At most two in one row.
         var rows: [[Picture?]] = []
         var plan: ScannedRoom?
     }
@@ -116,7 +111,6 @@ struct BelongingsReport {
         return Block(title: thing.name, lines: lines, rows: rows(thing.photos))
     }
 
-    /// With a comparison, the left side is before the event and the right side is after it.
     private func rows(_ photos: [BelongingPhoto]) -> [[Picture?]] {
         func pictures(_ role: BelongingPhoto.Role, _ title: String?) -> [Picture] {
             photos.filter { $0.role == role }.map { Picture(photo: $0, caption: [title, $0.dateText(app)].compactMap(\.self).joined(separator: " · ")) }
@@ -139,7 +133,6 @@ struct BelongingsReport {
 
     var photoCount: Int { blocks.flatMap(\.rows).joined().compactMap(\.self).count }
 
-    /// `read` gives the open JPEG. An unreadable photo stops the export, because a record without it would be wrong.
     func pdf(read: (BelongingPhoto) throws -> Data) async throws -> Data {
         let output = NSMutableData()
         var box = Self.page
@@ -149,7 +142,6 @@ struct BelongingsReport {
         writer.text(title, size: 20, bold: true)
         for line in introduction { writer.text(line, size: 10) }
         for block in blocks {
-            // A title must not stay alone at the end of a page.
             writer.reserve(block.rows.isEmpty && block.plan == nil ? 60 : 60 + ReportWriter.rowHeight)
             writer.space(block.isRoom ? 14 : 8)
             writer.text(block.title, size: block.isRoom ? 15 : 12, bold: true)
@@ -172,7 +164,6 @@ struct BelongingsReport {
         return output as Data
     }
 
-    /// The PDF keeps the compressed JPEG data. Without this step it would store all pixels.
     @concurrent private static func smaller(_ data: Data) async throws -> UIImage? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let jpeg = try LabelRecognition.jpeg(source, pixels: 1100, limit: BelongingPhoto.sizeLimit, qualities: [0.6, 0.4]),
@@ -182,7 +173,6 @@ struct BelongingsReport {
     }
 }
 
-/// Writes from the top to the bottom and starts a new page if there is no space.
 @MainActor private final class ReportWriter {
     static let rowHeight: CGFloat = 210
     private let context: CGContext
@@ -201,7 +191,6 @@ struct BelongingsReport {
         number += 1
         y = BelongingsReport.area.minY
         context.beginPDFPage(nil)
-        // UIKit draws from the top.
         context.translateBy(x: 0, y: BelongingsReport.page.height)
         context.scaleBy(x: 1, y: -1)
         draw(footer(number), size: 9, bold: false, in: CGRect(x: BelongingsReport.area.minX, y: BelongingsReport.area.maxY + 12, width: BelongingsReport.area.width, height: 16))
@@ -216,7 +205,6 @@ struct BelongingsReport {
 
     func reserve(_ height: CGFloat) { if y + height > BelongingsReport.area.maxY { beginPage() } }
 
-    /// Each line of the user is a separate part, so a long note continues on the next page.
     func text(_ value: String, size: CGFloat, bold: Bool = false) {
         for line in value.split(whereSeparator: \.isNewline) {
             let height = measure(String(line), size, bold, BelongingsReport.area.width)
@@ -259,7 +247,6 @@ struct BelongingsReport {
     }
 }
 
-/// The user selects the content, sees the PDF and only then can share it.
 struct BelongingsReportView: View {
     private struct Preview: Hashable { let data: Data }
 

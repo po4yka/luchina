@@ -30,7 +30,6 @@ struct SatelliteTests {
 
     @Test func `satellite functions need iPhone 14 or later`() {
         for model in ["iPhone14,7", "iPhone14,8", "iPhone15,2", "iPhone17,5", "iPhone19,1"] { #expect(SatelliteDevice.isSupported(model) == true, "\(model)") }
-        // iPhone 13 and the third iPhone SE.
         for model in ["iPhone14,5", "iPhone14,6", "iPhone13,2"] { #expect(SatelliteDevice.isSupported(model) == false, "\(model)") }
         for model in ["", "iPad14,3", "arm64"] { #expect(SatelliteDevice.isSupported(model) == nil, "\(model)") }
     }
@@ -48,7 +47,6 @@ struct SatelliteTests {
         #expect(locale(AppLocale.worldwide).satelliteCountries.isEmpty)
     }
 
-    /// The app cannot check the preparation, so the line never looks ready.
     @MainActor @Test func `the readiness line gives only information`() {
         func line(_ app: AppLocale, supported: Bool? = true) -> (String, ReadinessLine.State) {
             ReadinessFacts.satellite(app, catalog: .bundled, isSupported: supported)

@@ -90,7 +90,6 @@ struct NowView: View {
     @State private var sending: CheckIn?
 
     var body: some View {
-        // A timeline inside the list is one row for all its content, so it must be around the list.
         TimelineView(.everyMinute) { tick in list(at: tick.date) }
         .onChange(of: mode) { now.declinedAction = nil }
         .navigationDestination(item: $now.destination) { place in
@@ -110,7 +109,6 @@ struct NowView: View {
                 modePicker
             }
             suggestion
-            // Started steps stay visible in each mode and in the simple view.
             if mode == .evacuating || LeavingStore.shared.current != nil { Section { LeavingLink(tab: $tab, map: map) } }
 
             Section {
@@ -144,7 +142,6 @@ struct NowView: View {
         if let plan = session.household, mode == .normal {
             let report = plan.report(at: date)
             let medicines = plan.medicines.filter { !$0.warnings(at: date, app: app).isEmpty }
-            // Each link needs its own row. A touch on a row opens all links in it.
             Section {
                 SupplySummary(report: report, target: plan.inventory.target)
                 if !medicines.isEmpty {
@@ -174,7 +171,6 @@ struct NowView: View {
         }
     }
 
-    /// The optional setup. After "Not now" it stays available in the readiness check.
     @ViewBuilder private var invitation: some View {
         let level = PublicSettings.store.string(forKey: PublicSettings.storageLevel).flatMap(StorageLevel.init)
         let rehearsal = PublicSettings.date(PublicSettings.rehearsalDate)
@@ -189,7 +185,6 @@ struct NowView: View {
         }
     }
 
-    /// Only the user changes the mode. The check gives the evidence.
     @ViewBuilder private var suggestion: some View {
         if let date = network.checkedAt, now.declinedCheck != date, mode.suggestsOffline(network.report?.conclusion) {
             Section {

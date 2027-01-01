@@ -7,7 +7,6 @@ private let towardViewer = V3(0, 0, 1)
 private let lying = simd_quatf(simd_float3x3(columns: (-towardViewer, -acrossFloor, rise)))
 
 extension SceneDrawing {
-    /// Minor injury only. The pack comes to the forehead and moves away with the hand.
     mutating func coolPack(_ t: Float) {
         let reach = phase(t, 0.04, 0.4) - phase(t, 0.61, 0.96)
         let move = phase(t, 0.52, 0.96)
@@ -27,7 +26,6 @@ extension SceneDrawing {
                 left: wrist, right: [-0.39, 0.431, -0.803])
     }
 
-    /// Only the nearby object is a hazard. The floor and pelvis do not move.
     mutating func clearHazards(_ t: Float) {
         let clear = phase(t, 0.015, 0.29)
         let change = phase(t, 0.29, 0.465)
@@ -42,7 +40,6 @@ extension SceneDrawing {
             box(hazard + rise * (0.105 * side), [0.218, 0.03, 0.212], .amber, radius: 0.011)
         }
         contact([hazard.x, 0, hazard.z], width: 0.332, depth: 0.338)
-        // Push the edge with the palm. Keep the fingers parallel to the hem and clear of the hair.
         let away = phase(t, 0.723, 0.946)
         let hem = simd_quatf(simd_float3x3(columns: (rise, -towardViewer, -acrossFloor)))
         let flat = simd_quatf(real: 1, imag: .zero)
@@ -59,7 +56,6 @@ extension SceneDrawing {
                 left: left, right: right, leftGrip: grasp)
     }
 
-    /// The moving limbs have clear space. The helper remains on their own support.
     mutating func freeSpace(_ t: Float) {
         let curl = phase(t, 0.045, 0.274) - phase(t, 0.274, 0.462)
         let relax = phase(t, 0.563, 0.758) - phase(t, 0.758, 0.977)
@@ -71,7 +67,6 @@ extension SceneDrawing {
                 left: [-0.791, 0.48, z], right: [-0.14, 0.48, z])
     }
 
-    /// Alertness is unknown. The helper speaks, pauses and watches. The tray stays away.
     mutating func wakingCheck(_ t: Float) {
         restingAdult(padding: 0.086, loosen: 1)
         headPad(under: 1)
@@ -98,7 +93,6 @@ extension SceneDrawing {
         rod([1.095, 0.253, -1], [1.121, 0.307, -1], radius: 0.013, .leather)
     }
 
-    /// A person already on the ground. A reply stops the check at the shoulders.
     mutating func crashResponse(_ t: Float, alternate: Bool) {
         let touch = phase(t, 0.035, 0.213)
         let speak = phase(t, 0.19, 0.322)
@@ -148,7 +142,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The edge of the blanket settles first. The companion stays with the person.
     mutating func crashCover(_ t: Float) {
         restingAdult(padding: 0)
         let drop = phase(t, 0.04, 0.584)
@@ -172,7 +165,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The near edge of the cover rotates down. The hands release only after it settles.
     mutating func coverAtRest(_ t: Float) {
         restingAdult(padding: 0.086)
         headPad(under: 1)
@@ -185,7 +177,6 @@ extension SceneDrawing {
                 left: hand - acrossFloor * 0.293, right: hand + acrossFloor * 0.293, grip: wrap)
     }
 
-    /// A schematic section of one shared cover. The separate map gives no temperature or rate.
     mutating func sharedWarmth(_ t: Float) {
         let open = phase(t, 0.03, 0.55)
         let lean = phase(t, 0.03, 0.39)
@@ -205,7 +196,6 @@ extension SceneDrawing {
             let shoulder = hip + frame.act([AdultFigure.shoulder * sign, 0.598, 0])
             let elbow = shoulder + V3(sign * 0.017, -0.409, 0.066)
             limb(shoulder, elbow, width: 0.188, overlap: 0.118, profile: .sleeve, tint: tint)
-            // The outer layer opens over a narrow cutaway. The rest of the cover stays in place.
             box([seam + sign * 0.523, 0.497, 0.251], [0.638, 0.838, 0.054], .teal, radius: 0.026)
             box([seam + sign * 0.106, 0.306, 0.251], [0.227, 0.446, 0.054], .teal, radius: 0.026)
             let fold = simd_quatf(angle: sign * 0.88 * open, axis: rise)
@@ -224,12 +214,10 @@ extension SceneDrawing {
         warmthMap(t)
     }
 
-    /// Emergency example with an awake adult. Keep the child's head above the torso.
     mutating func infantWarmth(_ t: Float) {
         supportedInfant(angle: 1.33 - 0.76 * phase(t, 0.075, 0.86), gaze: phase(t, 0.02, 0.54), shirt: .fabric)
     }
 
-    /// A break in an existing routine. The model does not show a latch or a feeding interval.
     mutating func feedingPause(_ t: Float) {
         let change = phase(t, 0.11, 0.646)
         let settle = phase(t, 0.646, 0.978)
@@ -245,7 +233,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// Hips, shoulders and heels keep their floor coordinates throughout the five floor studies.
     mutating func restingAdult(padding: Float, loosen: Float = 0, flex: Float = 0,
                                chin: Float = 0, answer: Float = 0, shoulderRise: Float = 0, breath: Float = 0) {
         box([-0.081, -0.054, -0.511], [3.29, 0.108, 2.611], .silver, radius: 0.048)
@@ -290,7 +277,6 @@ private extension SceneDrawing {
         contact([pad.x, 0, pad.z], width: 0.63, depth: 0.584)
     }
 
-    /// Fixed knees and shins bear the helper's weight. The wrists follow independent targets.
     @discardableResult
     mutating func watcher(x: Float, lean: Float, gaze: Float, left: V3, right: V3,
                           grip: simd_quatf = simd_quatf(real: 1, imag: .zero),
@@ -314,7 +300,6 @@ private extension SceneDrawing {
             let knee = V3(x + 0.227 * sign, 0.126, -0.9)
             let ankle = knee - towardViewer * 0.553
             recoveryLeg(hip + acrossFloor * (sign * 0.146), knee, ankle)
-            // A thin pad carries the kneecap. The widest part of the shoe rests on the floor.
             box([knee.x, 0.011, knee.z], [0.216, 0.022, 0.237], .rubber, radius: 0.01)
             ball([knee.x, 0.062, knee.z], [0.197, 0.089, 0.213], .fabric)
             let shoe = ankle + V3(0, -0.027, -0.104)
@@ -326,7 +311,6 @@ private extension SceneDrawing {
         return head
     }
 
-    /// The centre stays on the chest. Both folds have constant width.
     mutating func coverEdge(_ progress: Float) -> V3 {
         let length: Float = 1.641
         let center = V3(0.184, 0.456, 0)
@@ -377,7 +361,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// Both forearms and the infant share one frame. The elbows rotate about fixed shoulders.
     mutating func supportedInfant(angle: Float, gaze: Float, shirt: SceneTint) {
         let tilt = simd_quatf(angle: -0.178, axis: towardViewer)
         let pivot = V3(0, 0.846, -0.149)

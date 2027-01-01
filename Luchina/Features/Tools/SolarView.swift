@@ -18,7 +18,6 @@ struct SolarForm {
     var source = Source.rating
     var watts = ""
     var latitude = ""
-    /// No default: the wrong hemisphere gives the opposite season.
     var isSouth: Bool?
     var month: Int
     var measured = ""
@@ -33,7 +32,6 @@ struct SolarForm {
         case .rating:
             if let isSouth {
                 .read([watts, latitude], locale: locale) { values in
-                    // The picker selects the hemisphere, so a sign would contradict it.
                     values[1] < 0 ? nil : solarDay(source: .rating(watts: values[0], latitude: isSouth ? -values[1] : values[1], month: UInt32(month)))
                 }
             } else { .missing }

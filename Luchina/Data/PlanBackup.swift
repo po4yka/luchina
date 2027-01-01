@@ -3,23 +3,17 @@ import Foundation
 
 struct PlanBackup {
     private static let header = Data("Luchina.backup.2\n".utf8)
-    /// Files from before the documents. The complete rest is the sealed plan.
     private static let firstHeader = Data("Luchina.backup.1\n".utf8)
     private static let lengthSize = 4
-    /// The plan without its files.
     static let limit = 16 * 1024 * 1024
     static let fileLimit = limit + FamilyDocument.totalLimit + FamilyDocument.countLimit * FamilyDocument.overhead +
         BelongingPhoto.totalLimit + BelongingPhoto.countLimit * BelongingPhoto.overhead
-    // Combined AES-GCM stores the 12-byte nonce and the 16-byte tag with the ciphertext.
     static func fits(_ snapshot: Data, reserve: Int = 0) -> Bool { snapshot.count <= limit - header.count - lengthSize - 28 - reserve }
 
-    /// A checked plan with its sealed documents and photos.
     struct Content {
         let plan: Household
         let files: [UUID: Data]
-        /// No value in a file from an earlier version.
         let created: Date?
-        /// Not nil if a recovery code opened the file.
         var code: RecoveryCode?
     }
 
@@ -34,7 +28,6 @@ struct PlanBackup {
 
     @concurrent static func make(_ plan: Household, files: [UUID: Data]) async throws -> PlanBackup { try PlanBackup(plan, files: files) }
 
-    /// The copy for a family iPhone.
     @concurrent static func copy(_ plan: Household, files: [UUID: Data], code: RecoveryCode, at date: Date) async throws -> Data {
         try seal(plan, files: files, key: code.key, at: date)
     }
@@ -56,7 +49,6 @@ struct PlanBackup {
             guard let sealed = files[record.id] else { throw VaultError.corrupted }
             file += sealed
         }
-        // Also proves that each file can be opened. A second copy of all files would need too much memory.
         guard try open(file, key: key, keepsFiles: false).plan == plan else { throw VaultError.corrupted }
         return file
     }
@@ -92,7 +84,6 @@ struct PlanBackup {
         guard (3 ... PlanSnapshot.current).contains(snapshot.version) else { throw VaultError.corrupted }
         guard snapshot.plan.privateBook == nil else { throw VaultError.corrupted }
         var plan = snapshot.plan
-        // The device record from the conversion stands for no known iPhone.
         if snapshot.version < 5 { plan.devices[0].replaced = .now }
         var files: [UUID: Data] = [:]
         for record in plan.sealedRecords {

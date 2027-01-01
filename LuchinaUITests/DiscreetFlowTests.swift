@@ -1,7 +1,6 @@
 import notify
 import XCTest
 
-/// Another person can pick up the phone. The argument `-discreetGuide` marks one bundled guide in a Debug simulator build.
 @MainActor
 final class DiscreetFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -46,9 +45,7 @@ final class DiscreetFlowTests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.appears() && field.becomesHittable(timeout: 6))
         field.tap()
-        // A slow simulator can lose the first tap.
         if !app.keyboards.firstMatch.waitForExistence(timeout: 5) { field.tap() }
-        // Text that comes while the keyboard still opens can leave a keyboard without a field on the screen.
         Thread.sleep(forTimeInterval: 2)
         field.typeText(word)
         Thread.sleep(forTimeInterval: 1)
@@ -61,7 +58,6 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertTrue(app.keyboards.firstMatch.disappears(timeout: 4), file: file, line: line)
     }
 
-    /// A new text can change the number of steps, so read it from the title of the first step.
     private func stepCount(file: StaticString = #filePath, line: UInt = #line) throws -> Int {
         let title = app.navigationBars.matching(NSPredicate(format: "identifier MATCHES %@", "(Step 1 of|Шаг 1 из) [0-9]+")).firstMatch
         XCTAssertTrue(title.appears(), "No title with the number of steps", file: file, line: line)
@@ -84,7 +80,6 @@ final class DiscreetFlowTests: XCTestCase {
         app.sendToBackground()
         app.activate()
         checkStart()
-        // The request for Urgent does not bring it back either.
         openBurns()
         XCTAssertTrue(app.navigationBars["Step 1 of \(count)"].appears())
         app.sendToBackground()
@@ -146,7 +141,6 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["private.unlock"].appears())
     }
 
-    /// The lock keeps Settings and the tour open, also with Urgent above them.
     func testTheBackgroundClosesAGuideAboveSettings() {
         launch()
         app.navigationBars.buttons["Settings"].tap()
@@ -161,7 +155,6 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertFalse(app.navigationBars["Settings"].exists || app.buttons["tour.skip"].exists)
     }
 
-    /// A tool from a widget is above the tabs, and Urgent is above the tool.
     func testQuickCloseClosesATool() {
         launch(arguments: ["-simulateLight"])
         XCTAssertTrue(start.appears(timeout: 12))
@@ -174,7 +167,6 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["function.close"].exists)
     }
 
-    /// An ordinary guide waits below Urgent and opens again after Urgent closes. The quick close must not show it.
     func testQuickCloseDoesNotOpenAnotherGuide() {
         launch()
         openUrgent()
@@ -195,7 +187,6 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["guide.next"].appears(timeout: 3))
     }
 
-    /// The setup has no session and no lock.
     func testSetupClosesADiscreetGuide() {
         launch(setup: true)
         for background in [false, true] {
@@ -213,7 +204,6 @@ final class DiscreetFlowTests: XCTestCase {
         }
     }
 
-    /// With large text, a full swipe can jump over a button. A short drag cannot.
     private func pull(to element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)), to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
         func isVisible() -> Bool { element.exists && element.isHittable && element.frame.midY < quickClose.frame.minY }
@@ -224,7 +214,6 @@ final class DiscreetFlowTests: XCTestCase {
         return element
     }
 
-    /// The list is long and its order can change, so the search finds the guide.
     private func openBurns(_ language: String = "en") {
         openUrgent()
         search(language == "ru" ? "ожоги" : "burns")
@@ -259,7 +248,6 @@ final class DiscreetFlowTests: XCTestCase {
         }
     }
 
-    /// A landscape screen has one row for all buttons. The instruction must be there without a scroll.
     func testDiscreetGuideFitsInLandscape() throws {
         addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
         for (locale, language) in [("en-GE", "en"), ("ru-GE", "ru")] {
@@ -267,7 +255,6 @@ final class DiscreetFlowTests: XCTestCase {
             openBurns(language)
             let count = try stepCount()
             XCUIDevice.shared.orientation = .landscapeLeft
-            // The frames are wrong while the screen turns.
             let turned = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in MainActor.assumeIsolated { self.app.frame.width > self.app.frame.height } }, object: nil)
             XCTAssertEqual(XCTWaiter.wait(for: [turned], timeout: 8), .completed)
             XCTAssertTrue(quickClose.becomesHittable(timeout: 6))

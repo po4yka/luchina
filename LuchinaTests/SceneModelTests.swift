@@ -189,7 +189,6 @@ import Testing
         let face = ProfileSurface(faceDetail: 32)
         let points = face.positions.map { $0 * SceneProfile.faceSize }
         #expect(face.normals.allSatisfy { abs(simd_length($0) - 1) < 0.0001 })
-        // Copies of a point are at the poles and along the seam. Compare positions, so that a hole stays a hole.
         var edges: [SIMD2<Int>: Int] = [:], known: [V3: Int] = [:]
         let copies = points.map { point -> Int in
             let place = known[point, default: known.count]
@@ -224,7 +223,6 @@ import Testing
         }
     }
 
-    /// The backgrounds are white and the dark gray of a grouped cell.
     @Test func increaseContrastSeparatesEachPartFromTheBackground() {
         for tint in SceneTint.allCases {
             #expect(1.05 / light(tint, dark: false, contrast: true) >= 2, "\(tint)")
@@ -236,22 +234,18 @@ import Testing
     }
 
     @Test func aCurveIsRoundedButStraightWallsAndDrawnPointsStay() throws {
-        // A coarse dome: each drawn bend is 45 degrees.
         let half = Float(0.5).squareRoot()
         let dome = SceneProfile([[0, 0], [(1 - half) / 2, half], [0.5, 1], [(1 + half) / 2, half], [1, 0]])
         let round = ProfileSurface(dome, sides: 48)
         for point in dome.points {
             #expect(round.positions.contains { simd_distance($0, [point.y / 2, point.x - 0.5, 0]) < 0.0001 })
         }
-        // The chords of the drawn outline cut 0.038 into the sphere.
         #expect(round.positions.allSatisfy { abs(simd_length($0) - 0.5) < 0.012 })
 
-        // The chamfers of a fitting are shallow enough to round. Its wall must not bulge or taper.
         let fitting = ProfileSurface(SceneProfile([[0, 0.7], [0.1, 0.8], [0.9, 0.8], [1, 0.7]]), sides: 48)
         let radii = fitting.positions.map { simd_length(SIMD2($0.x, $0.z)) }
         #expect(try #require(radii.max()) < 0.40001)
         #expect(!fitting.positions.contains { abs($0.y) < 0.399 && $0.y != 0 })
-        // A sharp edge adds no rings: two caps and one wall.
         #expect(ProfileSurface(SceneProfile([[0, 1], [1, 1]]), sides: 48).triangles.count == 48 * 4 * 3)
     }
 
@@ -269,7 +263,6 @@ import Testing
         }
     }
 
-    /// The limit is for the whole scene. A small part must not cost as much as a head.
     @Test @MainActor func everySceneStaysWithinTheTriangleBudget() throws {
         var meshes = SceneMeshes()
         var counts: [ObjectIdentifier: Int] = [:]
@@ -292,7 +285,6 @@ import Testing
         drawing.box([0, 0.1, 0], [2, 0.2, 1], .slate)
         drawing.box([0, 0.15, 0], [1.8, 0.1, 0.8], .silver)
         drawing.cylinder([0.5, 0.1, 0], radius: 0.1, height: 0.2, .brass)
-        // The next parts share a height with the mat, but not a visible area, a color or a flat face.
         drawing.box([3, 0.1, 0], [2, 0.2, 1], .wood)
         drawing.box([0, 0.1, 0.2], [1, 0.2, 0.2], .slate, rotation: simd_quatf(angle: 0.3, axis: [0, 0, 1]))
         drawing.ball([0, 0.1, 0], [0.2, 0.2, 0.2], .amber)
@@ -306,18 +298,15 @@ import Testing
         met.box([0, 0.1, 0], [2, 0.2, 1], .slate)
         met.box([0, 0.15, 0], [1.8, 0.1, 0.8], .silver)
         met.box([0, 0.1, 0], [2, 0.2, 1], .slate)
-        // One meeting during the motion is enough.
         #expect(SceneDrawing.lifts(in: [apart.parts]) == [0, 0, 0])
         #expect(SceneDrawing.lifts(in: [apart.parts, met.parts]) == [0, 0.0002, 0.0004])
     }
 
-    /// A shared face can put a part above a contact shadow, which lies 0.0015 above its support.
     @Test(arguments: VisualScene.allCases)
     func aLiftedSupportStaysUnderItsContactShadow(_ scene: VisualScene) {
         let poses = scene.poses()
         let lifts = SceneDrawing.lifts(in: poses)
         #expect(lifts.allSatisfy { $0 < 0.0031 })
-        // `contactsStayOnTheirSurfacesAndMotionIsFullyTracked` keeps the height of each shadow fixed.
         let shadows = scene.drawing(at: 0).contacts.map(\.center.y)
         for parts in poses {
             for (part, lift) in zip(parts, lifts) where lift > 0.0013 {
@@ -327,7 +316,6 @@ import Testing
         }
     }
 
-    /// One step is 1/60 s at normal speed. The limit is 35 degrees.
     @Test(arguments: VisualScene.allCases)
     func aHandNeverFlipsBetweenTwoFrames(_ scene: VisualScene) {
         for alternate in scene.comparison == nil ? [false] : [false, true] {
@@ -341,7 +329,6 @@ import Testing
                 let parts = scene.drawing(at: time, alternate: alternate).parts
                 let steady = skin.allSatisfy { index in
                     let from = last[index], to = parts[index]
-                    // The spin of a round link is not visible. A flat palm also shows its other side.
                     let axes: [V3] = to.size.x == to.size.z ? [[0, 1, 0]] : [[0, 1, 0], [0, 0, 1]]
                     return !from.visible || !to.visible || axes.allSatisfy {
                         simd_dot(from.rotation.act($0), to.rotation.act($0)) > 0.819

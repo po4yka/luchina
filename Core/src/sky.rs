@@ -1,6 +1,3 @@
-//! Sun, Moon, planets and stars for a time and place. All times are seconds since 1970, UTC.
-//! The caller sends the limits of the local day, so changes of the clock need no rules here.
-
 mod engine;
 #[cfg(test)]
 mod reference;
@@ -16,14 +13,11 @@ const PLANETS: [(&str, std::ffi::c_int); 5] = [
     ("Saturn", 5),
 ];
 
-/// Below this altitude of the Sun, the brightest stars are visible.
 const DARK: f64 = -6.;
-/// Polaris is weaker than the brightest stars and becomes visible later.
 const DARK_FOR_POLARIS: f64 = -9.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum Daylight {
-    /// The Sun rises or sets on this day.
     Changes,
     PolarDay,
     PolarNight,
@@ -32,10 +26,8 @@ pub enum Daylight {
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
 pub struct SunDay {
     pub daylight: Daylight,
-    /// A day near the start or end of a polar period can have two events of one type.
     pub rises: Vec<f64>,
     pub sets: Vec<f64>,
-    /// The state now and the next events, also on a later day.
     pub is_up: bool,
     pub next_rise: f64,
     pub next_set: f64,
@@ -43,9 +35,7 @@ pub struct SunDay {
 
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct MoonDay {
-    /// Degrees from the new moon: 90 is the first quarter and 180 is the full moon.
     pub angle: f64,
-    /// The lit part of the disc from 0 to 1.
     pub lit: f64,
     pub next_new: f64,
     pub next_full: f64,
@@ -59,7 +49,6 @@ pub enum SkyKind {
     Star,
 }
 
-/// An object above the horizon. Azimuth is clockwise from true north. Altitude includes refraction.
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
 pub struct SkyObject {
     pub name: String,
@@ -69,7 +58,6 @@ pub struct SkyObject {
     pub magnitude: f64,
 }
 
-/// Turn from the object to north. A positive angle is to the right.
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
 pub struct NorthReference {
     pub object: SkyObject,
@@ -78,15 +66,12 @@ pub struct NorthReference {
 
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
 pub struct Sky {
-    /// The brightest objects are first in each kind.
     pub objects: Vec<SkyObject>,
-    /// The Sun is low enough to see the brightest stars.
     pub is_dark: bool,
     pub north: Option<NorthReference>,
 }
 
 fn valid(latitude: f64, longitude: f64, time: f64) -> bool {
-    // From 1900 to 2100. The star positions and the length of the day are not checked outside this range.
     (-90.0..=90.).contains(&latitude)
         && (-180.0..=180.).contains(&longitude)
         && (-2_208_988_800.0..4_102_444_800.).contains(&time)
@@ -109,7 +94,6 @@ fn sun_events(
     events
 }
 
-/// `start` and `end` limit the local day, which has 23 or 25 hours when the clock changes.
 #[uniffi::export]
 pub fn sun_day(latitude: f64, longitude: f64, start: f64, end: f64, now: f64) -> Option<SunDay> {
     if !valid(latitude, longitude, start)
@@ -199,8 +183,6 @@ pub fn sky(latitude: f64, longitude: f64, time: f64) -> Option<Sky> {
     })
 }
 
-/// Selects an object that is easy to find. A high object gives a poor direction.
-/// Low objects are often behind buildings and trees.
 fn north(objects: &[SkyObject], sun_altitude: f64) -> Option<NorthReference> {
     let is_dark = sun_altitude < DARK;
     let within = |o: &&SkyObject, low: f64, high: f64| (low..=high).contains(&o.altitude);
@@ -214,8 +196,6 @@ fn north(objects: &[SkyObject], sun_altitude: f64) -> Option<NorthReference> {
         .find(|o| o.name == "Polaris" && within(o, 10., 70.));
     let object = find(SkyKind::Sun, 3., 65.)
         .or(polaris.filter(|_| sun_altitude < DARK_FOR_POLARIS))
-        // A thin crescent near the Sun is hard to see. In daylight, the search for it is also a danger
-        // for the eyes, so about half of the disc must be lit.
         .or(find(SkyKind::Moon, 5., 65.).filter(|o| o.magnitude < if is_dark { -6. } else { -10. }))
         .or_else(|| {
             objects
@@ -255,7 +235,6 @@ mod tests {
             for (actual, published) in [(&sun.rises, day.rises), (&sun.sets, day.sets)] {
                 assert_eq!(actual.len(), published.len(), "{}", day.place);
                 for (time, minute) in actual.iter().zip(published) {
-                    // The table rounds to one minute, so 30 seconds are its own error.
                     let difference = time - day.start - f64::from(*minute) * 60.;
                     assert!(
                         difference.abs() <= 40.,
@@ -269,7 +248,6 @@ mod tests {
 
     #[test]
     fn next_events_cross_a_polar_period() {
-        // Tromsø has no sunset from 18 May to 25 July and no sunrise from 28 November to 14 January.
         let summer = sun_day(
             69.6492,
             18.9553,
@@ -280,7 +258,6 @@ mod tests {
         .unwrap();
         assert!(summer.is_up && summer.next_set < summer.next_rise);
         assert!((30.0..40.).contains(&((summer.next_set - 1_782_000_000.) / 86400.)));
-        // The poles have one day in a year and must not fail.
         for latitude in [90., -90.] {
             let pole =
                 sun_day(latitude, 0., 1_782_000_000., 1_782_086_400., 1_782_000_000.).unwrap();
@@ -313,7 +290,6 @@ mod tests {
         for &(time, angle) in reference::PHASES {
             let moon = moon_day(time).unwrap();
             let difference = (moon.angle - angle + 180.).rem_euclid(360.) - 180.;
-            // The Moon moves about 0.5 degrees in an hour. The table rounds to one minute.
             assert!(difference.abs() < 0.02, "{time}: {difference}");
             let next = moon_day(time - 86400.).unwrap();
             if angle == 0. {
@@ -343,7 +319,6 @@ mod tests {
                     object.altitude
                 );
                 let turn = (object.azimuth - azimuth + 180.).rem_euclid(360.) - 180.;
-                // An azimuth is not exact near the zenith, so compare the distance on the sky.
                 assert!(
                     (turn * altitude.to_radians().cos()).abs() < 0.05,
                     "{place} {name}: azimuth {} {azimuth}",
@@ -372,7 +347,6 @@ mod tests {
         assert!(!berlin.is_dark);
         let north = berlin.north.unwrap();
         assert_eq!(north.object.kind, SkyKind::Sun);
-        // The Sun is in the south-east in the morning, so north is to the left.
         assert!((-180.0..-90.).contains(&north.turn));
         let object = |kind, name: &str, azimuth, altitude, magnitude| SkyObject {
             name: name.into(),
@@ -389,7 +363,6 @@ mod tests {
             90.
         );
         assert_eq!(super::north(std::slice::from_ref(&vega), -5.), None);
-        // In bright twilight, Polaris is not visible yet, but Vega is.
         let polaris = object(SkyKind::Star, "Polaris", 0.5, 42., 2.02);
         let both = [vega, polaris];
         let name = |sun| super::north(&both, sun).unwrap().object.name;
@@ -399,7 +372,6 @@ mod tests {
         );
         let crescent = object(SkyKind::Moon, "Moon", 90., 20., -5.);
         assert_eq!(super::north(&[crescent], -10.), None);
-        // A crescent that is 45 degrees from the Sun is useful at night only.
         let crescent = object(SkyKind::Moon, "Moon", 90., 20., -8.);
         assert_eq!(super::north(std::slice::from_ref(&crescent), 70.), None);
         assert!(super::north(&[crescent], -10.).is_some());
@@ -407,7 +379,6 @@ mod tests {
         assert!(super::north(&[half], 70.).is_some());
     }
 
-    /// The start of a day in 2026 in seconds. `day` is 0 on 1 January and `offset` is in hours.
     fn midnight(day: i32, offset: f64) -> f64 {
         1_767_225_600. + f64::from(day) * 86400. - offset * 3600.
     }
@@ -419,12 +390,10 @@ mod tests {
         {
             let (start, end) = (midnight(day, offset), midnight(day + 1, end_offset));
             let sun = sun_day(latitude, longitude, start, end, start).unwrap();
-            // Refraction decides the time near a polar period.
             let accepted = if latitude > 60. { 300. } else { 60. };
             for (actual, published) in [(&sun.rises, rises), (&sun.sets, sets)] {
                 assert_eq!(actual.len(), published.len(), "{place} {day}: {sun:?}");
                 for (time, &(hour, minute)) in actual.iter().zip(published) {
-                    // The clock shows the new offset after the change, which is before sunrise.
                     let clock = time + end_offset * 3600.;
                     let expected =
                         midnight(day, 0.) + f64::from(hour) * 3600. + f64::from(minute) * 60.;
@@ -439,7 +408,6 @@ mod tests {
                 assert_ne!(sun.daylight, Daylight::Changes, "{place} {day}");
             }
         }
-        // 21 December in Tbilisi.
         let lit = moon_day(midnight(354, 4.) + 43200.).unwrap().lit;
         assert!((lit - 0.89).abs() < 0.02, "{lit}");
     }
@@ -455,7 +423,6 @@ mod tests {
                     continue;
                 }
                 let object = object.unwrap();
-                // The published altitude has no refraction. This is the formula of Saemundsson.
                 let angle: f64 = altitude + 10.3 / (altitude + 5.11);
                 let seen = altitude + 1.02 / angle.to_radians().tan() / 60.;
                 assert!(
@@ -470,7 +437,6 @@ mod tests {
                     object.azimuth
                 );
             }
-            // Polaris is not offered in the south.
             assert!(latitude > 0. || sky.objects.iter().all(|o| o.name != "Polaris"));
         }
     }

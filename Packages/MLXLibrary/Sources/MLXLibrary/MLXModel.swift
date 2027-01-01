@@ -4,26 +4,21 @@ import MLXLLM
 import MLXLMCommon
 import Tokenizers
 
-/// Runs the text part of a model folder in the MLX format on the graphics chip. It uses only local files.
 public actor MLXModel {
     public enum Failure: Error { case unsupportedDevice, incomplete }
 
-    /// The input and the output together, the same as for Gemma.
     private static let tokens = 4096
 
     private var container: ModelContainer?
 
     public init(_ folder: URL) async throws {
         #if targetEnvironment(simulator)
-        // MLX stops the app in the simulator.
         throw Failure.unsupportedDevice
         #else
-        // Without a limit, MLX keeps the memory of old results. This is the value of the examples for the iPhone.
         Memory.cacheLimit = 20 << 20
         await LLMTypeRegistry.shared.registerModelType("lfm3_omni") { data in
             LFM3Model(try JSONDecoder().decode(OmniConfiguration.self, from: data).text)
         }
-        // Without this handler, an error of the library stops the app.
         container = try await withError { try await LLMModelFactory.shared.loadContainer(from: folder, using: LocalTokenizer.Loader()) }
         #endif
     }
@@ -37,7 +32,6 @@ public actor MLXModel {
         try Task.checkCancellation()
         guard let container else { throw CancellationError() }
         return try await withError {
-            // The models can write their thoughts before the answer. This needs time and memory, and the app does not show them.
             let input = try await container.prepare(input: UserInput(
                 chat: [.system(instructions), .user(text)], additionalContext: ["enable_thinking": false]
             ))
@@ -45,7 +39,6 @@ public actor MLXModel {
             let rest = Self.tokens - input.text.tokens.size
             guard rest > 0 else { throw Failure.incomplete }
             var output = "", isComplete = false
-            // The most probable word each time: the same input gives the same text.
             for await part in try await container.generate(input: input, parameters: GenerateParameters(maxTokens: rest, temperature: 0)) {
                 try Task.checkCancellation()
                 switch part {
@@ -61,13 +54,11 @@ public actor MLXModel {
     }
 }
 
-/// LFM3-Omni has the settings of its text model in a part of the file. `LFM3Model` ignores the weights for images and sound.
 private struct OmniConfiguration: Decodable {
     let text: LFM3Configuration
     enum CodingKeys: String, CodingKey { case text = "text_config" }
 }
 
-/// The macro of `mlx-swift-lm` makes the same code, but each build then needs a permission for the macro.
 private struct LocalTokenizer: MLXLMCommon.Tokenizer {
     struct Loader: TokenizerLoader {
         func load(from directory: URL) async throws -> any MLXLMCommon.Tokenizer {

@@ -1,5 +1,4 @@
 #!/bin/bash
-# Create a signing key, sign a package or check signed packages. See docs/PACKAGES.md.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tool="$root/.build/package-tool"

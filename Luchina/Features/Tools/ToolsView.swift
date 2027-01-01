@@ -1,19 +1,15 @@
 import SwiftUI
 
-/// Describes a public tool. A tool must not read the private plan.
 @MainActor struct Tool: Identifiable {
     let id: String
     let symbol: String
     let title: (AppLocale) -> String
     let detail: (AppLocale) -> String
     var isAvailable: () -> Bool = { true }
-    /// The guides that link to this tool in their first step.
     var guides: Set<String> = []
-    /// Other words for the search in the list of tools.
     var terms: (AppLocale) -> String = { _ in "" }
     let screen: () -> AnyView
 
-    /// Add one line here for each tool. Define the tool next to its screen.
     static let all: [Tool] = [
         .light,
         .whistle,
@@ -47,7 +43,6 @@ import SwiftUI
 }
 
 extension Tool {
-    /// Each word of the query must start a word of the title, the description or the search terms.
     func matches(_ query: String, app: AppLocale) -> Bool {
         func words(_ text: String) -> [String] {
             text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: app.locale)

@@ -12,7 +12,6 @@ extension Tool {
     )
 }
 
-/// The entered text of one plan. It stays in memory and never reaches the private plan.
 struct PackForm {
     enum Basis: Hashable { case adult, child, own }
     enum Kind: Hashable { case weight, water }
@@ -21,7 +20,6 @@ struct PackForm {
         let id = UUID()
         var name = ""
         var basis = Basis.adult {
-            // A body weight is not a load, so the digits must not stay.
             didSet { if (basis == .own) != (oldValue == .own) { weight = "" } }
         }
         var weight = ""
@@ -51,7 +49,6 @@ struct PackForm {
 
     mutating func addItem() { items.append(Item(carrier: items.last?.carrier ?? people[0].id)) }
 
-    /// The items of a removed person go to the first person, so that nothing disappears from the sum.
     mutating func remove(_ person: Person) {
         guard people.count > 1 else { return }
         people.removeAll { $0.id == person.id }
@@ -96,7 +93,6 @@ struct PackForm {
     }
 
     func name(_ index: Int, app: AppLocale) -> String {
-        // A removed row can still update once.
         let name = people.indices.contains(index) ? people[index].name.trimmingCharacters(in: .whitespacesAndNewlines) : ""
         return name.isEmpty ? app.text("Person \(app.decimal(Double(index + 1)))", table: "Pack") : name
     }
@@ -154,7 +150,6 @@ struct PackView: View {
 
     private func personSection(_ index: Int, _ person: PackForm.Person) -> some View {
         Section(form.name(index, app: app)) {
-            // A removed row can still update once, so the binding finds the person again.
             let binding = Binding { form.people.first { $0.id == person.id } ?? person } set: { value in
                 if let index = form.people.firstIndex(where: { $0.id == person.id }) { form.people[index] = value }
             }

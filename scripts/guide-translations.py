@@ -23,7 +23,6 @@ QUOTES = {"de": "„“", "fr": "«»", "es": "«»", "it": "«»", "pl": "„�
           "sv": "””", "da": "””", "fi": "””", "sl": "„“", "hy": "«»", "az": "«»", "ky": "«»", "tg": "«»", "tk": "“”"}
 CYRILLIC, GREEK, ARMENIAN, GEORGIAN = r"\u0400-\u04ff", r"\u0370-\u03ff\u1f00-\u1fff", r"\u0531-\u0587", "ა-ჰ"
 ALPHABETS = {"uk": "а-яіїєґ", "ka": GEORGIAN, "kk": CYRILLIC, "ky": CYRILLIC, "tg": CYRILLIC, "el": GREEK, "hy": ARMENIAN}
-# Text outside the guide files. The names cannot be guide IDs.
 REGIONS, SHELTER = "app.regions", "app.shelter"
 
 verifier = runpy.run_path(str(ROOT / "scripts" / "verify-guides.py"))

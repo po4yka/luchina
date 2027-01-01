@@ -1,10 +1,8 @@
 import SwiftUI
 
 extension Session {
-    /// Other iPhones cannot use the last part of the space for the plan.
     private static let reserve = 2 * 1024 * 1024
 
-    /// Stores one packet from a trusted iPhone. Damaged data never reaches the saved plan.
     func ingest(_ packet: Data, from peer: UUID) throws -> Bool {
         guard var plan = household else { throw ExchangeError.notSaved }
         let old = plan
@@ -13,18 +11,15 @@ extension Session {
         return answer
     }
 
-    /// Saves the change before the answers go out.
     func answerRelay(_ packet: Data, from peer: UUID) throws -> [RelayMessage] {
         guard var plan = household else { throw ExchangeError.notSaved }
         let old = plan
         let answers = try plan.answerRelay(packet, from: peer)
         if plan == old || update(reserve: Self.reserve, { $0 = plan }) { return answers }
-        // If the messages do not fit, the receipt still shows which of my messages arrived.
         guard case .deliver = decodeRelay(bytes: packet) else { throw ExchangeError.notSaved }
         return try exchange { try $0.answerRelay(packet, from: peer, receiptOnly: true) }
     }
 
-    /// Runs a change that can fail for a reason that the user must see.
     func exchange<T>(incoming: Bool = false, _ edit: (inout Household) throws -> T) throws -> T {
         guard var plan = household else { throw ExchangeError.notSaved }
         let result = try edit(&plan)
@@ -32,7 +27,6 @@ extension Session {
         return result
     }
 
-    /// If the events do not fit, the receipt still shows which of my events arrived.
     func openBundle(_ data: Data) throws -> Household.OpenedBundle {
         do {
             return try exchange(incoming: true) { try $0.openBundle(data) }
@@ -43,7 +37,6 @@ extension Session {
     }
 }
 
-/// Exchanges events with trusted iPhones from Start to Stop or to the lock of the plan.
 @Observable @MainActor
 final class Nearby {
     enum PeerState: Equatable { case searching, connected, notFound }
@@ -51,7 +44,6 @@ final class Nearby {
     private(set) var running = false
     private(set) var carriers: [CarrierKind: CarrierState] = [:]
     private(set) var peers: [UUID: PeerState] = [:] {
-        // The search continues without a result, but the iPhone can then lock itself.
         didSet { KeepAwake.set(peers.values.contains { $0 != .notFound }, for: self) }
     }
     let copies: CopyExchange
@@ -63,7 +55,6 @@ final class Nearby {
     @ObservationIgnored private var connections: [Connection] = []
     @ObservationIgnored private var found: [String: NearbyDevice] = [:]
     @ObservationIgnored private var calling: Set<String> = []
-    /// Incoming links without a readable packet, oldest first.
     @ObservationIgnored private var unproven: [any PacketLink] = []
     @ObservationIgnored private var tasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var limit: Task<Void, Never>?
@@ -73,13 +64,10 @@ final class Nearby {
         let link: any PacketLink
         let secure: SecureLink
         var written: Set<UUID> = []
-        /// The recovery copies that this connection offered.
         var offered: Set<UUID> = []
-        /// The envelopes that this connection named, offered and sent.
         var live: [Data]?
         var tagged: Set<Data> = []
         var delivered: Set<Data> = []
-        /// A copied first message proves nothing. Only a readable packet shows that the peer is there.
         var confirmed = false
 
         init(peer: UUID, link: any PacketLink, secure: SecureLink) {
@@ -112,21 +100,17 @@ final class Nearby {
             carrier.start()
         }
         expect()
-        // The other iPhone can start later or lose the connection.
         run { [weak self] in
             while (try? await Task.sleep(for: .seconds(5))) != nil, let self {
                 let active = Set(session.household?.exchange?.active.map(\.id) ?? [])
                 if active.isEmpty { return stop() }
                 for connection in connections where !active.contains(connection.peer) { connection.link.close() }
-                // One iPhone that went away must not delay the others.
                 for device in found.values { run { [weak self] in await self?.call(device) } }
             }
         }
     }
 
-    /// The caller stops before it locks the plan, because the events that did not arrive get their state in the open plan.
     func stop(forLock: Bool = false) {
-        // A lock removes the copies from memory. The Stop button keeps the parts for the next connection.
         if forLock || session.household == nil || session.hidden { files.stop() }
         if forLock || session.household == nil { copies.reset() } else { copies.pause() }
         guard running else { return }
@@ -145,7 +129,6 @@ final class Nearby {
         peers = [:]
     }
 
-    /// Sends new events through the open connections.
     func flush() {
         guard running else { return }
         expect()
@@ -160,7 +143,6 @@ final class Nearby {
         }
     }
 
-    /// Gives each iPhone without a connection a new period to appear.
     private func expect() {
         let active = session.household?.exchange?.active.map(\.id) ?? []
         peers = Dictionary(uniqueKeysWithValues: active.map { ($0, isConnected($0) ? .connected : .searching) })
@@ -173,7 +155,6 @@ final class Nearby {
 
     private func isConnected(_ peer: UUID) -> Bool { connections.contains { $0.peer == peer && $0.confirmed } }
 
-    /// The attempt failed for the iPhones that did not connect. The search continues.
     private func giveUp() {
         let missing = peers.filter { $0.value == .searching }.keys
         guard !missing.isEmpty else { return }
@@ -186,9 +167,6 @@ final class Nearby {
         if !waiting.isEmpty { session.update { $0.exchange?.mark(Set(waiting), .failed) } }
     }
 
-    // MARK: Connections
-
-    /// The found iPhone does not say who it is. Only the right one can answer the first message.
     private func call(_ device: NearbyDevice) async {
         guard let exchange = session.household?.exchange, calling.insert(device.id).inserted else { return }
         defer { calling.remove(device.id) }
@@ -209,7 +187,6 @@ final class Nearby {
         }
     }
 
-    /// A stranger can open connections. The oldest one closes, so that silent connections do not keep a trusted iPhone out.
     private static let unprovenLimit = 8
 
     private func answer(_ link: any PacketLink) async {
@@ -245,7 +222,6 @@ final class Nearby {
         connections.append(connection)
         if caller { await sendReceipt(connection) }
         while running, let bytes = await packets.next(isolation: #isolation) {
-            // Stop drops the connection while this waits. A late packet must not hold off Auto-Lock again.
             guard connections.contains(where: { $0 === connection }), let packet = connection.secure.decrypt(bytes: bytes) else { break }
             do {
                 let first = !connection.confirmed
@@ -261,18 +237,15 @@ final class Nearby {
             } catch ExchangeError.removedDevice, ExchangeError.unknownDevice, ExchangeError.notSaved {
                 break
             } catch {
-                // An event from a later version of the app gets no receipt. The other events continue.
             }
             await send(connection)
         }
         limit.cancel()
         connection.link.close()
-        // A dropped connection says nothing about a new exchange.
         guard connections.contains(where: { $0 === connection }) else { return }
         connections.removeAll { $0 === connection }
         guard running, connection.confirmed else { return }
         if isConnected(connection.peer) {
-            // The lost connection can have carried the copy. The other one starts the offer again.
             for other in connections where other.peer == connection.peer {
                 other.offered = []
                 run { [weak self] in await self?.send(other) }
@@ -283,20 +256,17 @@ final class Nearby {
         }
     }
 
-    /// A failure here concerns only the envelope. The direct exchange continues.
     private func answerRelay(_ packet: Data, _ connection: Connection) async {
         let old = session.household?.exchange?.relay
         guard let answers = try? session.answerRelay(packet, from: connection.peer) else { return }
         for answer in answers {
             switch answer {
-            // Each envelope goes once for each connection, also if the other iPhone asks again and again.
             case let .deliver(envelope), let .give(envelope): if !connection.delivered.insert(envelope.id).inserted { continue }
             default: break
             }
             if let packet = encodeRelay(message: answer) { await transmit(packet, connection) }
         }
         guard session.household?.exchange?.relay != old else { return }
-        // The envelope can be for an iPhone that is also connected now.
         for other in connections where other !== connection { run { [weak self] in await self?.send(other) } }
     }
 
@@ -307,7 +277,6 @@ final class Nearby {
         let changed = connection.live != live
         connection.live = live
         connection.tagged.formUnion(tags.map(\.id))
-        // An empty list also counts: it tells the carrier to delete the earlier envelopes.
         if changed, let packet = encodeRelay(message: .live(ids: live)) { await transmit(packet, connection) }
         if !tags.isEmpty, let packet = encodeRelay(message: .offer(tags: tags)) { await transmit(packet, connection) }
     }

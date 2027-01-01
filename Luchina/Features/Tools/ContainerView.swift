@@ -10,7 +10,6 @@ extension Tool {
     )
 }
 
-/// The entries of the form. All sizes are in centimetres.
 struct ContainerForm: Equatable {
     enum Shape: CaseIterable {
         case box, cylinder, lying, tapered
@@ -34,11 +33,9 @@ struct ContainerForm: Equatable {
     enum Fill: CaseIterable { case full, partial }
 
     static let errors = [0.5, 1, 2, 3, 5]
-    /// The user can select a different value. The camera has no known accuracy, so this is only a more careful assumption.
     static let cameraError = 3.0
 
     var shape = Shape.box
-    /// The user must select the level. Without it the result could be more than the water in the container.
     var fill: Fill?
     var error = 1.0
     var entries: [Size: String] = [:]
@@ -65,7 +62,6 @@ struct ContainerForm: Equatable {
     }
 }
 
-/// Keeps the sizes until the app ends. The iPhone can lock while the user measures with a tape, and the lock rebuilds all screens.
 @MainActor @Observable
 final class ContainerDraft {
     static let shared = ContainerDraft()
@@ -102,7 +98,6 @@ extension AppLocale {
 }
 
 struct ContainerView: View {
-    /// The amount for the save form. A printed volume has no estimate.
     private struct Request: Identifiable {
         let id = UUID()
         let litres: Double?
@@ -227,7 +222,6 @@ struct ContainerView: View {
 
     private var guides: some View {
         Section {
-            // An update of the guides changes the catalog.
             let _ = PackageStore.shared.guideRevision
             let catalog = Guide.catalog(app)
             ForEach(["water-containers", "water-supply", "water-uses"], id: \.self) { id in

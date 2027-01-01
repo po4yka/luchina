@@ -30,7 +30,6 @@ enum AppLanguage: String, CaseIterable, Codable {
     case tajik = "tg"
     case turkmen = "tk"
 
-    /// The languages in the guide files. The other languages are in the translation files.
     static let sourceLanguages: [Self] = [.english, .russian]
 
     var nativeName: String {
@@ -55,7 +54,6 @@ enum AppLanguage: String, CaseIterable, Codable {
     }
 }
 
-/// The language selects strings. The region selects formats and optional local resources.
 struct AppLocale: Equatable, Codable {
     static let worldwide = "001"
     static let regions = Locale.Region.isoRegions.map(\.identifier).filter {
@@ -90,7 +88,6 @@ struct AppLocale: Equatable, Codable {
             self = value
             return
         }
-        // 0.1 saved one region. Preserve it for both home and current country.
         let parts = identifier.components(separatedBy: "-")
         guard parts.count == 2, let language = AppLanguage(rawValue: parts[0]),
               Self.valid(parts[1]) else { return nil }
@@ -133,7 +130,6 @@ struct AppLocale: Equatable, Codable {
         text(value, table: "Localizable")
     }
 
-    /// Reads a string catalog that belongs to one feature.
     func text(_ value: String.LocalizationValue, table: String) -> String {
         let bundle = Bundle.main.url(forResource: language.rawValue, withExtension: "lproj")
             .flatMap(Bundle.init(url:)) ?? .main
@@ -141,7 +137,6 @@ struct AppLocale: Equatable, Codable {
     }
 
     func timestamp(_ date: Date) -> String {
-        // Read the default zone for each timestamp. It can change while the app runs.
         var style = Date.FormatStyle.dateTime.day().month().year().hour().minute().locale(locale)
         style.timeZone = NSTimeZone.default
         return date.formatted(style)

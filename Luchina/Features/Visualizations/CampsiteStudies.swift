@@ -12,7 +12,6 @@ private extension SceneProfile {
                                        [1, 0.9], [0.08, 0.67], [0, 0.65]], hollow: true)
 }
 
-// These terrain sections are diagrams. A dimension line identifies the points to compare in the guide.
 extension SceneDrawing {
     mutating func campPlot(_ surface: SceneTint = .sage, width: Float = 4.4, depth: Float = 3.08) {
         box([0, -0.154, 0], [width, 0.256, depth], .wood, radius: 0.084)
@@ -35,7 +34,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The fly pivots about its lower seams and stays joined at the ridge.
     mutating func campTent(_ foot: V3, _ scale: Float, yaw: Float = 0, rise: Float = 1) {
         let q = simd_quatf(angle: yaw, axis: campUp)
         func local(_ v: V3) -> V3 { foot + q.act(v * scale) }
@@ -175,7 +173,6 @@ extension SceneDrawing {
                 ball([s * 0.742, level, z], [0.081, 0.033, 0.378], .porcelain)
             }
         }
-        // Two separate breaks in the gorge sides. Both start above the illustrated high water.
         for s: Float in [-1, 1] {
             for i in 0 ..< 5 {
                 let x = 1.143 + 0.199 * Float(i)
@@ -257,7 +254,6 @@ extension SceneDrawing {
 
     mutating func tentAspect(_ t: Float) {
         campPlot(depth: 4.352)
-        // The channel feeds the hollow below the pitch. Driftwood stays below the top of the bank.
         box([-0.637, 0.189, 0.249], [2.124, 0.378, 2.143], .clay, radius: 0.076)
         box([-0.637, 0.396, 0.249], [2.124, 0.036, 2.143], .sand, radius: 0.017)
         box([-1.911, 0.062, -0.192], [0.397, 0.124, 3.706], .water, radius: 0.054)
@@ -379,7 +375,6 @@ private extension SceneDrawing {
         rod(at([-0.15, 0.702, -0.166]), at([0.15, 0.702, -0.166]), radius: 0.032, .rubber)
     }
 
-    /// The anchor is the leading edge, with shaft and handle rigid in the blade frame.
     mutating func campSpade(_ edge: V3, yaw: Float = 0, pitch: Float = 0) {
         let q = simd_quatf(angle: yaw, axis: campUp) * simd_quatf(angle: pitch, axis: campRight)
         func point(_ p: V3) -> V3 { edge + q.act(p) }
@@ -418,7 +413,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// Screen glyph only. There is no dial action, connection state or confirmation.
     mutating func campCall(_ p: V3, reveal: Float) {
         let q = simd_quatf(angle: -0.73, axis: campRight)
         func at(_ point: V3) -> V3 { p + q.act(point) }
@@ -468,7 +462,6 @@ extension SceneDrawing {
             let p = V3(x, 0.629, 1.028)
             group(visible: u > 0.01) { d in
                 d.campStop(p, radius: 0.487, progress: u)
-                // A crossed match identifies the exclusion without depicting a fire indoors.
                 d.rod(p + [-0.205, -0.247, -0.094], p + [0.209, 0.256, -0.094], radius: 0.034, .wood)
                 d.ball(p + [0.209, 0.256, -0.094], [0.134, 0.155, 0.12], .graphite)
             }
@@ -485,7 +478,6 @@ extension SceneDrawing {
         let foot = p + [0, 0.049, 0]
         campFire(foot, height: h, time: t)
         campMeasure([-0.903, 0.048, 0.458], [0.572, 0.048, 0.458], campFront, phase(t, 0.012, 0.332))
-        // Adjacent lengths share a single tick at each division.
         for i in 0 ... 3 {
             let tick = foot + V3(0.613, h * Float(i), 0)
             rod(tick - campRight * 0.094, tick + campRight * 0.094, radius: 0.024, .graphite)
@@ -506,9 +498,7 @@ extension SceneDrawing {
             rod(p - q.act([0.191, 0, 0]), p + q.act([0.183, 0, 0]), radius: 0.045, .wood)
             ball(p + q.act([0.196, 0.024, 0]), [0.194, 0.058, 0.137], .sage, rotation: q)
         }
-        // The clear strip starts at the outer face of the stones, not at the centre of the pit.
         campMeasure([0.751, 0.081, 0], [1.679, 0.081, 0], campFront, clear)
-        // Cutaway. The near sector is omitted to expose the floor at both depths.
         let dug = alternate ? phase(t, 0.533, 0.862) : 0
         let floor = 0.403 - 0.327 * dug
         cylinder([0, (floor + 0.07) / 2, 0], radius: 0.612, height: floor - 0.07, .slate)
@@ -530,7 +520,6 @@ extension SceneDrawing {
         campBucket([-1.425, 0.93 * (1 - prep), 0.386])
         let shovel = phase(t, 0.278, 0.641)
         campSpade([1.423, 0.018 + 1.089 * (1 - shovel), 1.101])
-        // A fixed, schematic adult stays in view throughout setup and ignition.
         let p = V3(-0.707, 0, -1.083)
         for side: Float in [-1, 1] {
             let leg = p + [side * 0.111, 0, 0]
@@ -569,7 +558,6 @@ extension SceneDrawing {
                 }
             }
         }
-        // Leave a central gap through the two upper layers for the match.
         let strike = phase(t, 0.724, 0.864) - phase(t, 0.927, 0.998)
         let tip = p + V3(1.223 * (1 - strike), 0.134 + 0.898 * (1 - strike), 0)
         rod(tip, tip + [0.671, 0.689, 0], radius: 0.021, .wood)
@@ -616,7 +604,6 @@ extension SceneDrawing {
 
 private extension SceneDrawing {
     mutating func campEscape(_ t: Float, ember: Bool, wet: Bool) {
-        // The people walk near the rear edge, so the ground continues behind them.
         campPlot(.sand, depth: 3.9)
         let p = V3(-0.268, 0, 0.031)
         campRing(p, radius: 0.721)
@@ -635,7 +622,6 @@ private extension SceneDrawing {
             }
         }
         campFire(p + [0, 0.12, 0], height: wet ? 0.244 : 0.774, time: t)
-        // Everyone is clear of the fire before the call.
         let leave = phase(t, 0.287, 0.587)
         let alarm = phase(t, 0.6, 0.76)
         let ignite = phase(t, 0.287, 0.682)
@@ -668,7 +654,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// Tilt the pail around its foot. The stream starts at the rim and curves down to the wet ash.
     mutating func campRinse(_ t: Float, _ stir: Float, initial: Float = 0) {
         let lift = phase(t, 0, 0.332) - phase(t, 0.626, 0.975)
         let tilt = 1.157 * (phase(t, 0.149, 0.394) - phase(t, 0.596, 0.849))
@@ -756,7 +741,6 @@ extension SceneDrawing {
         for offset: Float in [-0.112, -0.026, 0.082] {
             rod([-0.79, 0.462, z + offset], [0.799, 0.462, z + offset + 0.031], radius: 0.008, .leather)
         }
-        // The edge advances along the tangent to the log. Loose fragments only move after contact.
         let transfer = phase(t, 0.398, 0.593)
         let scrape = phase(t, 0.597, 0.948)
         let theta = 5.08 * stir
@@ -786,7 +770,6 @@ extension SceneDrawing {
         } else {
             campRinse(first, mix)
         }
-        // The vapour clears in both examples. A second pass does not certify that the ash is cold.
         let vapour = 1 - phase(t, 0.278, 0.482)
         campSteam([0.094, 0.19, -0.352], t, strength: vapour)
         let heat = !alternate && ((t > 0.458 && t < 0.668) || t > 0.948)

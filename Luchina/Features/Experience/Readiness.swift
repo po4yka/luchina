@@ -5,7 +5,6 @@ import SwiftUI
 struct ReadinessLine: Identifiable, Equatable {
     enum Kind: CaseIterable { case supplies, checklists, guideVoice, phraseVoices, maps, storage, backup, exchange, rehearsal, satellite, unavailable }
 
-    /// `info` is a fact that needs no action, or that the user cannot change in this build.
     enum State { case good, attention, unknown, info }
 
     let id: Kind
@@ -13,28 +12,22 @@ struct ReadinessLine: Identifiable, Equatable {
     let state: State
 }
 
-/// The evidence for the readiness check. A value that the app did not read stays empty and shows as unknown.
 @MainActor struct ReadinessFacts {
     var plan: Household?
-    /// The language codes of the installed voices.
     var voices: Set<String>?
     var phraseLanguages: [String] = []
     var maps: [PackageManifest] = []
     var canDownload = false
-    /// Zero if iOS does not give the value.
     var freeSpace: Int64 = 0
     var installedSize: Int64 = 0
     var level: StorageLevel?
     var backup: Date?
     var rehearsal: Date?
     var hiddenGuides = 0
-    /// Function names in the language of the interface.
     var missing: [String] = []
 
-    /// The files do not change while the app runs, and this check runs often.
     private static let guideIDs = Set(GuideLibrary.bundledFiles.keys)
 
-    /// Asks the system for all voices, which can take time.
     nonisolated static func installedVoices() async -> Set<String> {
         await Task.detached {
             Set(AVSpeechSynthesisVoice.speechVoices().filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
@@ -77,7 +70,6 @@ struct ReadinessLine: Identifiable, Equatable {
 
     private typealias Value = (String, ReadinessLine.State)
 
-    /// Uses the time between two checks that the user selected for the supplies.
     private func isOld(_ value: Date, _ now: Date, _ plan: Household) -> Bool {
         Calendar.current.date(byAdding: .day, value: plan.inventory.reviewDays, to: value).map { $0 <= now } ?? true
     }
@@ -95,7 +87,6 @@ struct ReadinessLine: Identifiable, Equatable {
         return (detail, known == Category.allCases.count ? .good : .attention)
     }
 
-    /// The user saves the date of a check. A mark is not evidence, so this line does not count the marks.
     private func checklists(_ app: AppLocale, _ date: Date) -> Value {
         guard let plan else { return locked(app) }
         let lists = ChecklistCatalog.current()
@@ -119,7 +110,6 @@ struct ReadinessLine: Identifiable, Equatable {
         guard !phraseLanguages.isEmpty else { return (app.text("The phrasebook is not available in this build.", table: "Experience"), .info) }
         guard let voices else { return (app.text("Unknown"), .unknown) }
         let count = phraseLanguages.count { voices.contains($0) }
-        // iOS has no voice for some of the languages, so the user cannot always complete this line.
         return (app.text("Voices for \(count) of \(phraseLanguages.count) languages", table: "Experience"), count == phraseLanguages.count ? .good : .info)
     }
 
@@ -139,17 +129,14 @@ struct ReadinessLine: Identifiable, Equatable {
     private func backup(_ app: AppLocale, _ date: Date) -> Value {
         let copy = plan?.recovery?.helpers.map(\.created).filter { $0 <= date }.max()
         let extra = copy.map { "\n" + app.text("Copy on a family iPhone — \(app.timestamp($0))", table: "Experience") } ?? ""
-        // A later date is an error of the clock, so the age is not known.
         guard let backup, backup <= date else {
             return (app.text("Unknown. This iPhone has no record of a saved backup file.", table: "Experience") + extra, .unknown)
         }
         let detail = app.text("File saved \(app.timestamp(backup))", table: "Experience")
-        // Without the plan, the app knows neither its last change nor the interval of the user.
         guard let plan else { return (detail + "\n" + app.text("Unlock the plan to compare the file with it.", table: "Experience"), .unknown) }
         if let changed = plan.revision.date, changed > backup {
             return (detail + " · " + app.text("The plan changed later", table: "Experience") + extra, .attention)
         }
-        // shortcut: only the agreed plan has a date of change, compare the full plan when the plan format records one.
         return (detail + "\n" + app.text("Save a new file after you change supplies, medicines or documents.", table: "Experience") + extra, isOld(backup, date, plan) ? .attention : .good)
     }
 
@@ -269,7 +256,6 @@ struct ReadinessView: View {
     }
 }
 
-/// The line on Now. It asks for the voices only once.
 struct ReadinessLink: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session

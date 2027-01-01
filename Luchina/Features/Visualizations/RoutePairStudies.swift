@@ -5,7 +5,6 @@ private let routeUp = V3(0, 1, 0)
 private let atRest = FootTravel(0, distance: 0)
 
 extension SceneDrawing {
-    /// Both people can walk. Keep the report outside. No response or diagnosis is implied.
     mutating func freshAir(_ t: Float) {
         threshold()
         let step = phase(t, 0, 0.68)
@@ -16,14 +15,12 @@ extension SceneDrawing {
         walker(at: [-1.23, 0, -0.55], gait: FootTravel(step, distance: 2.86, lead: -1),
                shirt: .teal, glance: -0.75 * report, pitch: 0.29)
         group(visible: report > 0) { d in
-            // Keep the cue clear of both walkers in the overview.
             let cue = V3(2.58, 2.11 + 0.27 * report, -0.08)
             d.box(cue - [0, 0, 0.088], [0.51, 0.56, 0.062], .porcelain, radius: 0.029)
             d.receiver(at: cue)
         }
     }
 
-    /// Two paths with the same starting points. The wall stops the wind marks on its far side.
     mutating func shelteredRoute(_ t: Float, alternate: Bool = false) {
         floorSlab(width: 5.32, depth: 3.82)
         let p = phase(t, 0.04, 0.96)
@@ -99,7 +96,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Three separate agreements on a tabletop. The rail joins a pair of stationary bases.
     mutating func contactMatch(_ t: Float) {
         floorSlab(width: 4.27, depth: 2.47)
         for (i, member) in PlanMember.allCases.enumerated() {
@@ -114,7 +110,6 @@ extension SceneDrawing {
             portrait(PlanMember.allCases[(i + 1) % 3], at: [x, 0.484, 0.64], scale: 0.9)
             let length = 0.022 + 0.51 * phase(p, 0.27, 0.98)
             box([x, 0.108, -0.266 + length / 2], [0.097, 0.04, length], .amber, radius: 0.01)
-            // House, ear with hearing device, and handset distinguish the three relatives.
             let badge = V3(x + 0.405, 0.662, 0.782)
             switch i {
             case 0:
@@ -138,7 +133,6 @@ extension SceneDrawing {
         floorSlab(width: 4.6, depth: 2.81)
         let shift = phase(t, 0.04, 0.51)
         let gaze = phase(t, 0.48, 0.96)
-        // The adult walks a short distance beside the burner. The child stays beyond the boundary.
         walker(at: [-0.49, 0, -0.324], gait: FootTravel(shift, distance: 0.437, count: 2),
                shirt: .blue, glance: -0.278, pitch: 0.48 + 0.24 * shift - 0.13 * gaze)
         box([-1.149, 0.004, 0], [0.063, 0.008, 2.59], .amber)
@@ -181,7 +175,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Each lane has one destination. The helper stops beside the other person, never behind them.
     mutating func routePartner(_ t: Float) {
         floorSlab(width: 3.97, depth: 6.39)
         for i in 0 ... 2 {
@@ -236,7 +229,6 @@ private extension SceneProfile {
 
 private extension SceneDrawing {
     mutating func receiver(at p: V3) {
-        // A handset marks a report or a contact. It has no connection to the phone app.
         let slope = simd_quatf(angle: 0.586, axis: [0, 0, 1])
         func local(_ v: V3) -> V3 { p + slope.act(v) }
         rod(local([0, -0.14, 0]), local([0, 0.14, 0]), radius: 0.043, .blue)
@@ -248,7 +240,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// School-age ratios from the child model, in the same world units as the standing adult.
     mutating func schoolObserver(at origin: V3, turn: Float) {
         let frame = simd_quatf(angle: .pi / 2, axis: routeUp)
         func point(_ v: V3) -> V3 { origin + frame.act(v * 0.682) }
@@ -279,7 +270,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// The two hip joints stay above the bench. The ribs lean in after the wrap reaches the shoulders.
     mutating func occupant(at hip: V3, side: Float, time t: Float) {
         let wrap = phase(t, 0.03, 0.59)
         let lean = phase(t, 0.51, 1)
@@ -315,7 +305,6 @@ private extension SceneDrawing {
             fingers(wrist: wrist, forward: [0, 0, 1], palm: [0, -1, 0], side: sign, flex: 0)
         }
 
-        // A folded wrap opens around the chest. The hood moves on an arc clear of the face.
         let height = 0.163 + 0.591 * wrap
         turned(point([0, height / 2, 0]), [0.821, height, 0.549], .jacket, cloth, rotation: frame)
         turned(point([0, height - 0.051, 0]), [0.838, 0.095, 0.562], .knuckle, .sand, rotation: frame)

@@ -7,7 +7,6 @@ private let toward = V3(0, 0, 1)
 private let neutral = simd_quatf(real: 1, imag: .zero)
 
 extension SceneDrawing {
-    /// The hand has an open posture even at its nearest point. The object is stationary.
     mutating func protectEye(_ t: Float) {
         let come = phase(t, 0, 0.27)
         let withdraw = phase(t, 0.31, 0.95)
@@ -39,7 +38,6 @@ extension SceneDrawing {
         box(mark, [0.023, 0.08, 0.009], .porcelain)
     }
 
-    /// Two separate close views. The warm indoor setting is a precondition.
     mutating func freeFinger(_ t: Float, alternate: Bool) {
         let reach = phase(t, 0, 0.18)
         let pinch = phase(t, 0.18, 0.31)
@@ -65,13 +63,11 @@ extension SceneDrawing {
                 d.rod(last, p, radius: 0.014, .brass)
                 last = p
             }
-            // The fingers close on opposite edges of the band, clear of the skin.
             let holder = ring + radial * (0.075 + 0.22 * (1 - reach))
             let turn = simd_quatf(simd_float3x3(columns: (radial, -across, axis)))
             d.workingHand(at: holder, .pinch(gap: 0.028, open: 1 - pinch),
                           rotation: turn, side: -1, scale: 0.75)
         }
-        // The mitten follows the grip at the end. It does not pull the arm with it.
         let mitten = origin + V3(-0.248 - 1.277 * slide, 0.113 + 0.183 * clear, 0)
         group(visible: alternate) { d in
             let flat = simd_quatf(angle: .pi / 2, axis: toward) * simd_quatf(angle: .pi / 2, axis: upright)
@@ -86,7 +82,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The first hand always checks the water. Only the warm branch moves the second hand in.
     mutating func waterCheck(_ t: Float, alternate: Bool) {
         let dip = phase(t, 0.015, 0.26) - phase(t, 0.36, 0.56)
         let lower = alternate ? 0 : phase(t, 0.61, 0.94)
@@ -98,7 +93,6 @@ extension SceneDrawing {
             box([0, 0.193, side * 0.564], [1.488, 0.327, 0.049], side < 0 ? .teal : .glass, radius: 0.022)
         }
         box([0, 0.206, 0], [1.448, 0.227, 1.086], .water, radius: 0.024)
-        // The first fingers enter through the surface. The sleeve stays above the rim.
         let check = V3(0.316 + 0.384 * away, 0.692 - 0.239 * dip + 0.116 * away, -0.166)
         let angle = simd_quatf(angle: 0.38 + 0.129 * dip, axis: toward)
         workingHand(at: check, .palm(curl: 0.053 * dip, spread: 0.38), rotation: angle, scale: 0.641)

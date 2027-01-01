@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The iPhones that this iPhone trusts, and the plans that wait for a decision.
 struct ExchangeView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -183,7 +182,6 @@ extension EventKind {
     }
 }
 
-/// Starts and stops the search and shows what each radio does.
 struct NearbySection: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session

@@ -29,7 +29,6 @@ import Testing
         form.items.insert(PackForm.Item(name: "Tent", carrier: form.people[0].id), at: 0)
         let output = try #require(form.output(.metric, locale: app.locale).value)
         #expect(!output.before[0].complete && output.before[1].complete)
-        // The position must still give the water and not the item before it.
         let item = form.items[Int(output.moves[0].item)]
         #expect(item.kind == .water && form.name(item, app: app) == "Item 3")
     }

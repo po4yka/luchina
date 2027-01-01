@@ -1,15 +1,11 @@
 import Foundation
 
-/// Moves complete packets between two iPhones. It knows nothing about trust or content.
 @MainActor protocol PacketLink: AnyObject {
-    /// Ends when the connection closes.
     var packets: AsyncStream<Data> { get }
-    /// Returns after the system accepted the packet for transmission.
     func send(_ packet: Data) async throws
     func close()
 }
 
-/// One iPhone nearby. The name of a radio or a service does not identify it.
 @MainActor struct NearbyDevice {
     let id: String
     let connect: () async throws -> any PacketLink
@@ -24,24 +20,19 @@ enum CarrierState: Equatable {
     case starting, searching, off, refused, unavailable
 }
 
-/// Finds iPhones and accepts connections with one radio, only in the foreground.
 @MainActor protocol Carrier: AnyObject {
     var kind: CarrierKind { get }
     var onState: (CarrierState) -> Void { get set }
     var onFound: (NearbyDevice) -> Void { get set }
     var onAccept: (any PacketLink) -> Void { get set }
-    /// The system can ask for a permission here.
     func start()
     func stop()
 }
 
 enum LinkError: Error { case closed }
 
-/// Cuts a stream of packets into pieces for a radio and restores them.
 @MainActor final class PacketStream {
-    /// More bytes than one large message. A radio that can wait stops here.
     static let pause = 1 << 20
-    /// Bluetooth cannot always wait. A device that sends this much faster than the app reads loses the connection.
     static let limit = 4 << 20
 
     let packets: AsyncStream<Data>
@@ -50,14 +41,12 @@ enum LinkError: Error { case closed }
 
     init() { packets = AsyncStream { [queue] in await queue.next() } }
 
-    /// False if the other device sends data that is not a packet, or too much data.
     func add(_ data: Data) -> Bool {
         guard let found = try? buffer.add(data) else { return false }
         found.forEach(queue.add)
         return queue.size <= Self.limit
     }
 
-    /// Runs the work now, or when the app has read enough of the packets.
     func whenReady(_ work: @escaping @MainActor () -> Void) {
         if queue.size < Self.pause { work() } else { queue.onSpace = work }
     }
@@ -70,7 +59,6 @@ enum LinkError: Error { case closed }
     }
 }
 
-/// The packets that the app did not read. Each one must arrive, because the encryption counts them.
 @MainActor private final class PacketQueue {
     private var packets: [Data] = []
     private var waiting: CheckedContinuation<Data?, Never>?
@@ -88,7 +76,6 @@ enum LinkError: Error { case closed }
         size += packet.count
     }
 
-    /// Only one reader at a time.
     func next() async -> Data? {
         guard packets.isEmpty else {
             let packet = packets.removeFirst()

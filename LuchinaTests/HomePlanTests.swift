@@ -27,7 +27,6 @@ private func rectangle(_ width: Double, _ length: Double, _ name: String = "") t
         plan.updateHome { $0.places[0].position = FloorPoint(x: -3, y: 1) }
         plan.saveRoom(drawn)
         let place = try #require(plan.homePlan.place(of: drawn.id))
-        // The two scanned rooms stay where the user put them.
         #expect(plan.homePlan.places[0].position == FloorPoint(x: -3, y: 1) && near(place.position, FloorPoint(x: 9, y: 0)))
         #expect(plan.valid)
     }
@@ -42,7 +41,6 @@ private func rectangle(_ width: Double, _ length: Double, _ name: String = "") t
             #expect(near(place.local(result, in: room), point))
             #expect(result.x >= 10 && result.y >= 20 && result.x <= box.end.x + 0.001 && result.y <= box.end.y + 0.001)
         }
-        // The other corners stay in their places after a new outline.
         var next = room
         let move = next.redraw([FloorPoint(x: -1, y: 0), FloorPoint(x: 4, y: 0), FloorPoint(x: 4, y: 3), FloorPoint(x: -1, y: 3)])
         let shift = try #require(move)
@@ -69,7 +67,6 @@ private func rectangle(_ width: Double, _ length: Double, _ name: String = "") t
         let openings = try #require(plan.rooms?[0].openings)
         plan.updateHome { $0.places[0].ways = [HomePlan.Way(opening: openings[0].id)] }
         #expect(plan.roomsWithoutSecondWay.count == 2 && plan.homePlan.places[0].missingWays(english) == "No second way out is marked.")
-        // The same door is not a second way.
         var twice = plan
         twice.updateHome { $0.places[0].ways.append(HomePlan.Way(opening: openings[0].id)) }
         #expect(!twice.valid)
@@ -106,7 +103,6 @@ private func rectangle(_ width: Double, _ length: Double, _ name: String = "") t
         let saved = try JSONEncoder().encode(PlanSnapshot(plan: plan))
         #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).plan == plan)
         #expect(try !String(decoding: JSONEncoder().encode(Agreement(plan)), as: UTF8.self).contains("Synthetic shutoff"))
-        // A change of the home does not ask the family to confirm the plan again.
         var next = plan
         next.updateHome { $0.marks = [] }
         next.updateRevision(from: plan)
@@ -194,7 +190,6 @@ private func rectangle(_ width: Double, _ length: Double, _ name: String = "") t
     }
 
     @Test func `each mark has its own symbol on paper`() throws {
-        // The tests draw each page, because an empty symbol gives no error.
         let pages = try HomePlan.Mark.Kind.allCases.map { kind -> Data in
             var plan = Household()
             let room = try rectangle(4, 3)

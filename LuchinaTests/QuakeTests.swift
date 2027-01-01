@@ -17,7 +17,6 @@ private func shape(_ x: Double, _ y: Double, angle: Double = 0, width: Double = 
     FloorRectangle(center: FloorPoint(x: x, y: y), angle: angle, width: width, depth: depth)
 }
 
-/// The rules use only the furniture and the openings, so the outline has no effect.
 private func room(_ items: [Item], _ openings: [Surface] = []) throws -> ScannedRoom {
     let corners = [(0.0, 0.0), (9, 0), (9, 9), (0, 9)].map { FloorPoint(x: $0, y: $1) }
     var room = try #require(ScannedRoom(drawing: corners))
@@ -36,7 +35,6 @@ struct QuakeRuleTests {
         #expect(abs(first.distance(to: shape(3, 0)) - 1) < 1e-9)
         #expect(abs(first.distance(to: shape(3, 0, angle: .pi / 2)) - 1.5) < 1e-9)
         #expect(first.distance(to: shape(0, 0, angle: .pi / 4, width: 8, depth: 0)) == 0)
-        // The bounding boxes overlap, but the shapes do not.
         let diagonal = shape(1.6, 1.1, angle: -.pi / 4, depth: 0)
         #expect(first.distance(to: diagonal) > 0)
         #expect(abs(first.distance(to: diagonal) - diagonal.distance(to: first)) < 1e-9)
@@ -57,7 +55,6 @@ struct QuakeRuleTests {
 
     @Test func `a bed or a seat near a window is in the list`() throws {
         let window = opening(.window, 0, 0)
-        // The near side of the bed is 0.9 m and 1.1 m from the window.
         #expect(try topics([piece(.bed, 0, 1.9, width: 1.5, depth: 2, height: 0.5)], [window]) == [.bedWindow])
         #expect(try topics([piece(.bed, 0, 2.1, width: 1.5, depth: 2, height: 0.5)], [window]).isEmpty)
         #expect(try topics([piece(.sofa, 0, 0.5, depth: 0.8, height: 0.8)], [window]) == [.seatWindow])
@@ -73,7 +70,6 @@ struct QuakeRuleTests {
         #expect(try topics([cupboard, far]) == [.tall])
         #expect(try topics([cupboard, beside]) == [.tall, .seatTall])
         #expect(try topics([piece(.storage, 0, 0, height: 0.9), front]).isEmpty)
-        // The turned cupboard now has its narrow side to the bed.
         #expect(try topics([piece(.storage, 0, 0, angle: .pi / 2), front]) == [.tall])
     }
 
@@ -96,7 +92,6 @@ struct QuakeRuleTests {
     @Test func `the sample walk gives the expected lines`() throws {
         let rooms = ScannedRoom.samples
         #expect(rooms.count == 2)
-        // The storage cannot reach the sofa or the door.
         #expect(rooms[0].quakeFindings.map(\.topic) == [.tall, .television])
         #expect(rooms[1].quakeFindings.isEmpty)
     }
@@ -176,7 +171,6 @@ struct QuakeCheckTests {
         var manual = QuakeCheck()
         manual.answers = [.tall, .bedTall, .bedWindow, .door]
         #expect(Set(manual.items(nil).compactMap(\.topic)) == Set(QuakeCheck().items(plan).compactMap(\.topic)))
-        // In a scanned room the user can add a second cupboard that the scan missed.
         manual.answers = [.tall]
         let both = manual.items(plan).filter { $0.topic == .tall }
         #expect(both.count == 2 && Set(both.map(\.id)).count == 2)

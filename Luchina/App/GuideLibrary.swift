@@ -3,9 +3,7 @@ import Foundation
 import Synchronization
 import UIKit
 
-/// One bundled guide file. `docs/GUIDES.md` describes each field.
 struct GuideDocument: Decodable {
-    /// The list shows guides in this order.
     enum Urgency: String, Decodable, CaseIterable {
         case immediate, soon, plan
     }
@@ -20,14 +18,12 @@ struct GuideDocument: Decodable {
         let license: String
     }
 
-    /// A time, rate or quantity. The text contains `{name}` and never the number itself.
     struct Value: Decodable {
         let amount: Double
         let unit: String
         let source: String
     }
 
-    /// A link to a numbered step is valid only in the specified edition.
     struct Link: Decodable {
         let guide: String
         let step: Int
@@ -81,7 +77,6 @@ struct GuideDocument: Decodable {
             let label: GuideText
         }
 
-        /// A step uses either named entry points or versioned, labelled destinations.
         struct Links: Decodable {
             let names: [String]
             let destinations: [StepLink]
@@ -103,9 +98,7 @@ struct GuideDocument: Decodable {
         let timer: String?
         let timerEnd: GuideText?
         let rhythm: String?
-        /// A named entry point remains valid when a new version moves the step.
         let anchor: String?
-        /// A choice starts an alternative path. It ends before the next choice.
         let choice: GuideText?
         let category: GuideText?
     }
@@ -115,10 +108,8 @@ struct GuideDocument: Decodable {
     let version: Int
     let urgency: Urgency
     let medical: Bool
-    /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
     let digitalSection: DigitalSection?
-    /// Discreet warnings use the interface language. Format 2 warnings use the guide language.
     let callWarning: GuideText?
     let symbol: String
     let license: String
@@ -133,12 +124,10 @@ struct GuideDocument: Decodable {
 
     private(set) var navigationContent: String?
 
-    /// Only a bundled guide has translations. A package can bring another edition of the text.
     static func load(_ data: Data, id: String, bundled: Bool = false) throws -> Self {
         let decoder = JSONDecoder()
         if bundled { decoder.userInfo[GuideText.guide] = id }
         var guide = try decoder.decode(Self.self, from: data)
-        // Only the library may associate a file with an example in this build.
         guide.bundledContent = nil
         guide.navigationContent = GuideReview.content(data)
         guard guide.id == id, guide.valid else { throw CocoaError(.fileReadCorruptFile) }
@@ -249,7 +238,6 @@ struct GuideDocument: Decodable {
         return true
     }
 
-    /// Both languages of a guide file need text. A number outside the value table makes the guide invalid.
     private func readable(_ text: GuideText) -> Bool {
         AppLanguage.sourceLanguages.allSatisfy { language in
             guard let value = text[language.rawValue], !value.isEmpty else { return false }
@@ -258,7 +246,6 @@ struct GuideDocument: Decodable {
         }
     }
 
-    /// A guide without a translation is completely in English.
     func language(_ requested: AppLanguage) -> AppLanguage {
         title[requested.rawValue] == nil ? .english : requested
     }
@@ -267,7 +254,6 @@ struct GuideDocument: Decodable {
         let style = FloatingPointFormatStyle<Double>.number.grouping(.never).locale(Locale(identifier: language.rawValue))
         return (text[language.rawValue] ?? "").replacing(/\{([a-z-]+)\}/) {
             guard let value = values[String($0.output.1)] else { return "" }
-            // A system version uses a dot even when decimal quantities use a comma.
             return value.amount.formatted(value.unit == "version" ? style.locale(Locale(identifier: "en_US_POSIX")) : style)
         }
     }
@@ -283,12 +269,9 @@ struct GuideDocument: Decodable {
     }
 }
 
-/// The review record of one guide. It is a separate file, so the content code can cover the whole guide file.
 enum GuideReview {
-    /// The content code covers the text around the steps in these languages. Each other language has its own review record in `docs/guide-translations/reviews`. The same list is in `verify-guides.py`.
     static let languages = ["de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk"]
 
-    /// Identifies the guide file and the interface text around the steps in these languages. Only a discreet guide shows the text of the second catalog.
     static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
         struct Mark: Decodable {
             struct Step: Decodable { let timerAction: [String: String]? }
@@ -304,7 +287,6 @@ enum GuideReview {
         return SHA256.hash(data: data).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
-    /// Reads the compiled catalog, so a changed warning or button also needs a new review.
     static let interface = catalog("Guides")
     static let discreetInterface = catalog("DiscreetGuides")
     static let digitalInterface = catalog("DigitalSafety")
@@ -322,12 +304,9 @@ enum GuideReview {
     }
 }
 
-/// Guides that the user can open. Lists, search and speech receive bundled guides only from here.
 struct GuideLibrary {
-    /// These two guides explain the app. They have no review record and give no safety advice.
     static let appGuides: Set = ["meeting-point", "share-status"]
 
-    /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "unresponsive", "difficulty-breathing", "opioid-overdose",
         "tourniquet", "amputation",
@@ -360,7 +339,6 @@ struct GuideLibrary {
         "sepsis", "meningitis", "maternal-emergency", "ketoacidosis", "chemical-burn", "abdominal-pain",
         "frozen-or-unresponsive", "suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk",
         "botulism", "wild-food",
-        // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
         "abduction-attempt", "hostage-rescue", "silent-help", "hostage-witness", "kidnapped", "unlawful-confinement",
         "missing-child", "lost-child", "lost-child-outdoors", "separated-hiker", "missing-vulnerable-adult", "dementia-missing", "child-abducted", "family-abduction", "relative-abducted",
         "ransom-demand", "virtual-kidnapping",
@@ -368,7 +346,6 @@ struct GuideLibrary {
         "weapon-threat", "child-disclosure", "break-free", "blocked-exit", "robbery", "fight-back",
         "threat-now", "witness-attack", "sexual-coercion", "threats-family", "unsafe-ride", "followed-driving",
         "confined-space", "forced-unlock", "aggressive-person", "public-harassment",
-        // These emergencies need a veterinarian.
         "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]
 
@@ -377,7 +354,6 @@ struct GuideLibrary {
 
     private static let current = Mutex<GuideLibrary?>(nil)
 
-    /// The bundled guides with the installed guide updates and withdrawals.
     static var bundled: GuideLibrary {
         current.withLock { library in
             if let library { return library }
@@ -392,13 +368,11 @@ struct GuideLibrary {
         }
     }
 
-    /// Call this after a change of the installed guide updates.
     static func reload() { current.withLock { $0 = nil } }
 
     static var bundledFiles: [String: Data] { read("Guides") }
 
     #if DEBUG && targetEnvironment(simulator)
-    /// The tests need a discreet guide that does not ship. `-discreetGuide burns` marks one bundled guide.
     private static var filesForTests: [String: Data] {
         var files = bundledFiles
         if let id = UserDefaults.standard.string(forKey: "discreetGuide"), let data = files[id],
@@ -419,7 +393,6 @@ struct GuideLibrary {
         Bundle.main.url(forResource: "GuideWithdrawals", withExtension: "json").flatMap { try? Data(contentsOf: $0) } ?? Data()
     }
 
-    /// An invalid guide is left out. Without a valid withdrawal list, no guide from a file is shown.
     init(files: [String: Data], withdrawals: Data, packages: PackageFolder? = nil) {
         let list: GuideWithdrawals
         do {
@@ -448,7 +421,6 @@ struct GuideLibrary {
         self.withdrawals = list
     }
 
-    /// A package can move an instruction. Never enter a different revision by position.
     func destination(_ id: String, step: Int = 0, content: String? = nil) -> GuideDocument? {
         guides.first { guide in
             guide.id == id && guide.discreet != true && guide.steps.indices.contains(step)

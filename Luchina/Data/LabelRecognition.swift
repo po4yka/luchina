@@ -7,7 +7,6 @@ import Vision
 enum LabelRecognition {
     static let maxPixels = 1800
 
-    /// The full check decodes all pixels. The photos of a saved plan passed it before, so `isStored` checks only their header.
     static func validImage(_ data: Data, isStored: Bool = false) -> Bool {
         guard !data.isEmpty, data.count <= LabelPhoto.limit,
               let source = CGImageSourceCreateWithData(data as CFData, nil),
@@ -23,7 +22,6 @@ enum LabelRecognition {
         return CGImageSourceCreateImageAtIndex(source, 0, options) != nil && CGImageSourceGetStatusAtIndex(source, 0) == .statusComplete
     }
 
-    /// A decoded photo for the screen. `size` is the longest side in pixels.
     @concurrent static func image(_ jpeg: Data, size: Int = maxPixels) async -> CGImage? {
         guard let source = CGImageSourceCreateWithData(jpeg as CFData, nil) else { return nil }
         let options: [CFString: Any] = [
@@ -42,7 +40,6 @@ enum LabelRecognition {
         return try LabelPhoto(jpeg: jpeg)
     }
 
-    /// Only the pixels stay, so the file has no place and no other metadata. No value if each quality gives a larger file.
     static func jpeg(_ source: CGImageSource, pixels: Int, limit: Int, qualities: [Double]) throws -> Data? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -69,7 +66,6 @@ enum LabelRecognition {
             .filter { seen.insert($0).inserted }
     }
 
-    /// The languages that this iPhone cannot read in a photo.
     @concurrent static func unreadable(_ languages: Set<String>) async -> [String] {
         let known = Set(RecognizeTextRequest().supportedRecognitionLanguages.compactMap(\.languageCode?.identifier))
         return languages.subtracting(known).sorted()
@@ -84,7 +80,6 @@ enum LabelRecognition {
         let lines = try? await text.perform(on: photo.jpeg)
         try Task.checkCancellation()
         var payloads = (codes ?? []).compactMap(\.payloadString)
-        // Some devices can read the text even if Vision cannot create its barcode detector.
         if payloads.isEmpty, let image = CIImage(data: photo.jpeg),
            let detector = CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: [CIDetectorAccuracy: CIDetectorAccuracyHigh]) {
             payloads = detector.features(in: image).compactMap { ($0 as? CIQRCodeFeature)?.messageString }

@@ -16,14 +16,11 @@ import zipfile
 import zlib
 from pathlib import Path
 
-# The builder is a tool for a Mac only. It is no part of the app, and this script downloads nothing.
-# valhalla-mobile 0.6.6 in the app contains Valhalla 3.9.2. Compare the tile format before you change this version.
 TOOL = "pyvalhalla-3.9.3-cp312-abi3-macosx_15_0_arm64.whl"
 SOURCE = "https://pypi.org/project/pyvalhalla/3.9.3/"
 SHA256 = "6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f"
 
 
-# Countries and territories with traffic on the left side. RouteTiles in the app has the same list.
 LEFT = set("""
 GB IE MT CY IM JE GG ZA NA BW ZW ZM MZ MW TZ KE UG LS SZ MU SC SH JP TH MY SG ID BN TL IN PK BD LK NP BT MV HK MO
 AU NZ PG SB FJ TO WS KI TV NR CK NU TK NF PN CX CC GY SR JM BS BB TT LC VC GD DM AG KN AI MS KY TC VG VI BM FK IO GS
@@ -171,7 +168,6 @@ def main():
         run(builder, "-c", setup, options.osm)
         crossings = check_side(tiles, options.side)
         count = pack(tiles, options.output)
-    # The app gives routes in a country with traffic on the left side only if this file confirms the side.
     facts.write_text(json.dumps({"format": 1, "side": options.side}) + "\n", encoding="utf-8")
     print(f"{count} road tiles, {options.output.stat().st_size} bytes, traffic on the {options.side} side at {crossings} crossings")
 

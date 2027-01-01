@@ -1,19 +1,15 @@
-/// The part of the body weight that one pack may have.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum PackPerson {
     Adult,
     Child,
 }
 
-/// One litre of water weighs one kilogram. The container is not included.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Enum)]
 pub enum PackAmount {
     Kilograms { value: f64 },
     Litres { value: f64 },
 }
 
-/// The carrier is a position in the list of limits. A fixed item stays with its carrier.
-/// An item without an amount has an unknown weight.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct PackItem {
     pub amount: Option<PackAmount>,
@@ -21,8 +17,6 @@ pub struct PackItem {
     pub fixed: bool,
 }
 
-/// Kilograms. The excess has no value if the limit is unknown, and zero if the load is within the limit.
-/// A load with an item of unknown weight is not complete, so the true weight and excess can be higher.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct PackLoad {
     pub weight: f64,
@@ -31,7 +25,6 @@ pub struct PackLoad {
     pub complete: bool,
 }
 
-/// Positions in the lists of items and limits.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct PackMove {
     pub item: u32,
@@ -46,20 +39,15 @@ pub struct PackPlan {
     pub after: Vec<PackLoad>,
 }
 
-/// American Academy of Pediatrics: not more than 15 percent of the weight of the child.
 const CHILD: f64 = 0.15;
-/// Scouting America gives 20 to 25 percent for backpacking. This is the lower value.
 const ADULT: f64 = 0.2;
 const MAX_BODY: f64 = 400.;
 const MAX_ITEM: f64 = 200.;
 const MAX_PEOPLE: usize = 20;
 const MAX_ITEMS: usize = 200;
-/// In one kilogram. A pound is a whole number of micrograms.
 const MICROGRAMS: f64 = 1e9;
-/// Removes the error of the floating point conversion before the rounding.
 const TOLERANCE: f64 = 0.15;
 
-/// The suggested limit in kilograms for a body weight in kilograms.
 #[uniffi::export]
 pub fn pack_limit(body: f64, person: PackPerson) -> Option<f64> {
     let part = match person {
@@ -69,15 +57,11 @@ pub fn pack_limit(body: f64, person: PackPerson) -> Option<f64> {
     (body > 0. && body <= MAX_BODY).then_some(body * part)
 }
 
-/// Sums the load of each person and suggests moves until nobody is above the limit or no item fits.
-/// A move never puts another person above the limit. A person with an unknown
-/// limit or an incomplete load receives nothing.
 #[uniffi::export]
 pub fn pack_plan(limits: Vec<Option<f64>>, items: Vec<PackItem>) -> Option<PackPlan> {
     if limits.is_empty() || limits.len() > MAX_PEOPLE || items.len() > MAX_ITEMS {
         return None;
     }
-    // Whole micrograms keep the sums exact, also for pounds. Loads round up and limits round down.
     let limits = limits
         .into_iter()
         .map(|limit| match limit {
@@ -125,7 +109,6 @@ pub fn pack_plan(limits: Vec<Option<f64>>, items: Vec<PackItem>) -> Option<PackP
     };
     let before = describe(&loads);
     let mut moves = Vec::new();
-    // Each move lowers the total excess, so the loop ends. An item moves only once.
     let mut moved = vec![false; items.len()];
     loop {
         let excess = |person: usize| limits[person].map_or(0, |limit| loads[person] - limit);
@@ -142,7 +125,6 @@ pub fn pack_plan(limits: Vec<Option<f64>>, items: Vec<PackItem>) -> Option<PackP
                 .filter(|item| carriers[*item] == from && !items[*item].fixed && !moved[*item])
                 .filter(|item| items[*item].amount.is_some())
                 .filter(|item| weights[*item] <= spare)
-                // The lightest item that is sufficient, or else the heaviest item that fits.
                 .min_by_key(|item| {
                     let weight = weights[*item];
                     if weight >= over {
@@ -198,7 +180,6 @@ mod tests {
 
     #[test]
     fn one_move_removes_the_excess() {
-        // 12 kg with a limit of 10 kg. The 3 kg item is the lightest that is sufficient.
         let items = vec![item(8., 0), item(1., 0), item(3., 0), item(2., 1)];
         let plan = pack_plan(vec![Some(10.), Some(9.)], items).unwrap();
         assert_eq!(excess(&plan.before), [Some(2.), Some(0.)]);
@@ -287,7 +268,6 @@ mod tests {
 
     #[test]
     fn every_result_keeps_the_total_and_the_limits() {
-        // Fixed pseudorandom cases.
         let mut seed = 7u64;
         let mut next = |limit: u64| {
             seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Reads package photos for one form. It keeps the text and the codes until the form closes. It does not keep a photo.
 @Observable @MainActor
 final class SupplyScanner {
     enum State { case idle, reading, found, codeOnly, empty, failed }
@@ -9,12 +8,10 @@ final class SupplyScanner {
     private(set) var label = SupplyLabel([])
     private(set) var texts: [String] = []
     private(set) var codes: [String] = []
-    /// The names of languages that this iPhone cannot read.
     private(set) var unreadable: [String] = []
     @ObservationIgnored private var reading = LabelReading()
     @ObservationIgnored private var work: Task<Void, Never>?
 
-    /// Several codes can belong to several packages.
     var code: String? { codes.count == 1 ? codes[0] : nil }
 
     func load(_ source: PhotoInput.Source, app: AppLocale) {
@@ -77,7 +74,6 @@ struct SupplyScanSection: View {
     var body: some View {
         Section {
             PackagePhotoButtons(photoID: "supply.photo", showsAccess: true, startsCamera: starts) { scanner.load($0, app: app) }
-                // A new photo would stop the reading of the last one.
                 .disabled(scanner.state == .reading)
             if scanner.state == .reading {
                 ProgressView(scanner.status(app))
@@ -103,7 +99,6 @@ struct SupplyScanSection: View {
     }
 }
 
-/// A value from the label with its source. It does nothing until the user selects it.
 struct Suggestion: View {
     let value: String
     let detail: String
@@ -139,7 +134,6 @@ extension LabelDate {
     }
 }
 
-/// The products that the user saved for barcodes.
 struct SavedBarcodes: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -164,7 +158,6 @@ struct SavedBarcodes: View {
 }
 
 extension KnownProduct {
-    /// The category, the name and the quantity.
     func summary(_ app: AppLocale) -> String { item.group.title(app) + " · " + item.title(app) + " · " + app.quantity(amount) + " " + item.unit.title(app) }
 
     func detail(_ app: AppLocale) -> String { item.group.title(app) + " · " + app.quantity(amount) + " " + item.unit.title(app) + " · " + code }

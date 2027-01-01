@@ -18,8 +18,6 @@ spec.loader.exec_module(lost_tests)
 
 class CheckAppTests(unittest.TestCase):
     def setUp(self):
-        # Only these whole suites can move out of the unit target. The target itself
-        # represents all other tests, including new suites and top-level functions.
         suites = {
             "GuideSearchTests": "SearchTests.swift",
             "GuideWithdrawalTests": "SearchTests.swift",
@@ -76,7 +74,6 @@ class CheckAppTests(unittest.TestCase):
         )
 
 
-# Xcode writes one result bundle for each run. RUNS has the exit code and the tests without a pass for each run.
 XCODEBUILD = """#!/usr/bin/env python3
 import json, os, sys, time
 from pathlib import Path
@@ -91,7 +88,6 @@ bundle.mkdir(parents=True)
 tests = json.loads(os.environ["TESTS"]) if number == 0 else [a.split(":", 1)[1] for a in sys.argv if a.startswith("-only-testing:")]
 cases = [{"nodeType": "Test Case", "result": "Passed", "nodeIdentifierURL": "test://com.apple.xcode/Luchina/" + test}
          for test in tests if test not in bad]
-# A crash of the test runner leaves no result for its test.
 cases += [{"nodeType": "Test Case", "result": "Failed", "nodeIdentifierURL": "test://com.apple.xcode/Luchina/" + test} for test in bad[1:]]
 (bundle / "tests.json").write_text(json.dumps({"testNodes": [{"nodeType": "UI test bundle", "children": cases}]}))
 os.utime(bundle, (later, later))

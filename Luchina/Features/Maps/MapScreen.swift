@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The map and the places are public data, so they work with a locked plan. Only the meeting points need an unlocked plan.
 struct MapScreen: View {
     private enum Panel: Identifiable {
         case places, kind(PlaceKind), place(Place), route(Destination), steps, tracks
@@ -61,14 +60,12 @@ struct MapScreen: View {
                 if packages.count > 1 {
                     NavigationLink(app.text("Saved maps", table: "Maps")) { MapOptions(model: model, packages: packages) }
                 }
-                // A track needs no map.
                 NavigationLink(app.text("Tracks", table: "Navigation")) { TracksView(navigator: navigator) }.accessibilityIdentifier("map.tracks")
             }
             if let plan = session.household {
                 PointSections(plan: plan)
             } else {
                 Section(app.text("Meeting points")) {
-                    // The view has its own margins. With the row margins, long words break on a small iPhone.
                     UnlockView(tab: .map).listRowInsets(.horizontal, 0)
                 }
             }
@@ -78,7 +75,6 @@ struct MapScreen: View {
     private func map(_ area: SavedArea, _ glyphs: String?) -> some View {
         MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session) + (marked.map { [MapPin(name: $0.name ?? "", coordinate: $0.coordinate)] } ?? []),
                   destination: destination, line: line, live: navigator.fix, track: track) { panel = .place($0) }
-            // A new version of the package has another file.
             .id(area.id)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(app.text("Map of the saved area. Use the list of places to find a hospital, a pharmacy or water.", table: "Maps"))
@@ -118,7 +114,6 @@ struct MapScreen: View {
                         switch item {
                         case .places: PlacesView(model: model, area: area) { panel = nil }
                         case let .kind(kind):
-                            // This screen tells that the list of places cannot be read.
                             if area.placesFailed { PlacesView(model: model, area: area) { panel = nil } }
                             else { PlaceList(model: model, area: area, kind: kind) { panel = nil } }
                         case let .place(place): PlaceView(model: model, area: area, place: place) { panel = nil }
@@ -143,7 +138,6 @@ struct MapScreen: View {
                         }
                     }
                 }
-                // The names of the meeting points must not be in the image of the app switcher.
                 .overlay { if phase != .active { PrivacyCover() } }
                 .presentationDetents(item.id.isEmpty ? [.large] : [.medium, .large])
             }
@@ -151,7 +145,6 @@ struct MapScreen: View {
 
     private var isOpen: Bool { session.household != nil && !session.hidden }
 
-    /// A route to a meeting point is visible only with an unlocked plan.
     private var destination: Destination? {
         guard let destination = navigator.drive?.destination ?? model.destination, isOpen || !destination.isPrivate else { return nil }
         return destination
@@ -159,7 +152,6 @@ struct MapScreen: View {
 
     private var marked: Destination? { model.marked.flatMap { isOpen || !$0.isPrivate ? $0 : nil } }
 
-    /// The way back, the line that is recorded, or a saved track. All of them need an unlocked plan.
     private var track: [[CLLocationCoordinate2D]] {
         guard isOpen else { return [] }
         if let back = navigator.back { return back.parts }
@@ -176,7 +168,6 @@ struct MapScreen: View {
 
     private var zoomButtons: some View {
         VStack(spacing: 12) {
-            // At accessibility sizes, the map has no space for a third button. The options have the switch.
             if model.areaImages != nil, !textSize.isAccessibilitySize {
                 Button(app.text("Satellite images", table: "Maps"), systemImage: model.showsImages ? "photo.fill" : "photo") {
                     model.showsImages.toggle()
@@ -192,7 +183,6 @@ struct MapScreen: View {
         .padding(.trailing, 12)
     }
 
-    /// During a guidance or a recording, the live position is there already.
     private func locate() {
         guard let fix = navigator.fix else {
             Task { await model.locate() }
@@ -241,7 +231,6 @@ struct MapScreen: View {
             }
             HStack(spacing: 12) {
                 Button { panel = .places } label: {
-                    // On a small iPhone with large text, the word has space only without the symbol. A long word gets smaller.
                     Group {
                         if textSize.isAccessibilitySize {
                             Text(app.text("Places", table: "Maps"))
@@ -266,12 +255,10 @@ struct MapScreen: View {
                 .labelStyle(.iconOnly).buttonStyle(MapButton())
                 .accessibilityIdentifier("map.options")
             }
-            // The circle of a large area is not visible, because it covers the complete map.
             if case .device = model.origin { Text(model.origin.text(app)).font(.caption).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("map.position") }
             Text(area.manifest.attribution + " · " + app.text("Data of \(app.day(area.manifest.published))", table: "Maps"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                // Two sources below the map need space. The options show both in the full text size.
                 .dynamicTypeSize(...(model.images == nil ? .accessibility5 : .accessibility1))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("map.attribution")
@@ -291,12 +278,10 @@ struct MapScreen: View {
 }
 
 extension MapScreen {
-    /// The name has the time of the position. A tap opens the route.
     fileprivate func markBar(_ destination: Destination) -> some View {
         HStack(spacing: 12) {
             Button {
                 Task {
-                    // The middle of the map is the position itself, so it is not a start.
                     if model.origin == .center { await model.locate() }
                     panel = .route(destination)
                 }
@@ -351,7 +336,6 @@ private struct MapButton: ButtonStyle {
     }
 }
 
-/// The saved maps, the meeting points, and the origin of the data.
 struct MapOptions: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -412,7 +396,6 @@ struct MapOptions: View {
 }
 
 extension AppLocale {
-    /// A date of a package, for example `2026-12-25`.
     func day(_ text: String) -> String {
         guard let date = try? Date(text, strategy: .iso8601.year().month().day()) else { return text }
         var style = Date.FormatStyle.dateTime.day().month().year().locale(locale)

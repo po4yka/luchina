@@ -7,7 +7,6 @@ import Testing
 
 private func point(_ latitude: Double, _ longitude: Double) -> CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
 
-/// A position on a flat grid in meters near the synthetic point 42, 1.
 private func at(_ north: Double, _ east: Double) -> CLLocationCoordinate2D { point(42 + north / 111_195, 1 + east / (111_195 * cos(42 * .pi / 180))) }
 
 private let begin = Date(timeIntervalSince1970: 1_800_000_000)
@@ -20,7 +19,6 @@ struct AddressTests {
     private func index() throws -> AddressIndex { try #require(try SavedArea(package(["addresses.sqlite": sample("andorra-addresses", "sqlite")], regions: ["AD"])).addresses) }
     private let center = point(42.507, 1.525)
 
-    /// `test_address_tool.py` reads the same file, so the words in the index and in the search are the same.
     @Test func wordsAreTheSameAsInTheTool() throws {
         for (text, words) in try JSONDecoder().decode([String: [String]].self, from: sample("address-words", "json")) {
             #expect(text.addressWords == words, "\(text)")
@@ -39,7 +37,6 @@ struct AddressTests {
             let hit = try #require(try index.find(text, from: center).first)
             #expect(hit.street == street.street && hit.house == house, "\(text)")
         }
-        // The street is there, but the data does not have this house.
         let missing = try #require(try index.find("Avinguda Meritxell 9999", from: center).first { $0.street == street.street })
         #expect(missing.house == nil && missing.missing == "9999")
         #expect(missing.coordinate.latitude == street.street.coordinate.latitude)
@@ -52,7 +49,6 @@ struct AddressTests {
         for text in ["", " ", "12", "\"", "a* OR NEAR(", "'; DROP TABLE words; --", String(repeating: "a ", count: 500), "zzzz", "🏠"] { _ = try index.find(text, from: center) }
         #expect(try index.find("zzzz", from: center).isEmpty)
         #expect(try index.find("c", from: center, limit: 50).count == 50)
-        // The nearest street is first.
         let meters = try index.find("carrer", from: center).map(\.meters)
         #expect(meters == meters.sorted())
     }
@@ -63,7 +59,6 @@ struct AddressTests {
         #expect(found.last?.number == nil && found.last?.words == ["main", "12", "a"])
     }
 
-    /// An older package has no addresses. A damaged file must not stop the map.
     @Test func aMapOpensWithoutAddresses() throws {
         let old = try SavedArea(package([:], regions: ["AD"]))
         #expect(old.addresses == nil && !old.addressesFailed)
@@ -73,7 +68,6 @@ struct AddressTests {
         for bad in [Data("text".utf8), data.prefix(4096), data.prefix(data.count / 2)] {
             let area = try SavedArea(package(["addresses.sqlite": Data(bad)], regions: ["AD"]))
             if let addresses = area.addresses {
-                // The first page can be correct. Then the search reports the error.
                 #expect(throws: (any Error).self) { for word in ["carrer", "avinguda", "andorra"] { for hit in try addresses.find(word, from: center) { _ = try addresses.houses(of: hit.street) } } }
             } else { #expect(area.addressesFailed) }
         }
@@ -81,7 +75,6 @@ struct AddressTests {
 }
 
 struct GuidanceTests {
-    /// 500 m to the north, then 300 m to the east, then 200 m to the north.
     private static let corners = [at(0, 0), at(500, 0), at(500, 300), at(700, 300)]
     private let route = Route(meters: 1000, seconds: 720, line: GuidanceTests.corners, steps: [
         .init(id: 0, turn: .start, streets: ["A"], meters: 500, seconds: 360, point: 0), .init(id: 1, turn: .right, streets: ["B"], meters: 300, seconds: 216, point: 1),
@@ -112,7 +105,6 @@ struct GuidanceTests {
         #expect(!events.contains(.left))
     }
 
-    /// One wrong position is not a deviation, and neither is a position with a large error.
     @Test func onlySomeWrongPositionsAreADeviation() {
         var guide = RouteGuide(route: route, mode: .walking)
         #expect(guide.update(fix(at(100, 0), 0)).isEmpty)
@@ -123,12 +115,10 @@ struct GuidanceTests {
         #expect(events.flatMap { $0 } == [.left] && guide.follower.isOff)
         #expect(guide.update(fix(at(150, 0), 30)).first == .returned)
         #expect(!guide.follower.isOff)
-        // An older position moves nothing.
         let along = guide.follower.along
         #expect(guide.update(fix(at(300, 0), 20)).isEmpty && guide.follower.along == along)
     }
 
-    /// The same street there and back: the position must stay on the first half.
     @Test func followsALineThatUsesOneStreetTwice() {
         var follower = LineFollower(line: PathLine([at(0, 0), at(1000, 0), at(0, 1)]), limit: 30)
         for step in 0 ... 50 { follower.update(fix(at(Double(step) * 10, 0.5), Double(step) * 8)) }
@@ -150,33 +140,28 @@ struct GuidanceTests {
         for step in 0 ..< 4 { events += guide.update(fix(at(150, 80), 200 + Double(step) * 3)) }
         let deviation = try #require(guide.deviation)
         #expect(events == [.left] && abs(deviation - 80) < 1)
-        // After a deviation, the arrow leads to the track.
         #expect(abs(try #require(guide.bearing) - 270) < 2)
         #expect(guide.update(fix(at(100, 0), 240)) == [.returned])
         #expect(guide.update(fix(at(5, 0), 300)) == [.arrived] && !guide.isInGap)
         #expect(TrackGuide([]) == nil && TrackGuide([[at(0, 0)]]) == nil)
     }
 
-    /// The line of a gap is straight, and the real way can be far from it.
     @Test func aGapHasNoDeviation() throws {
         var guide = try #require(TrackGuide([[at(0, 0), at(200, 0)], [at(600, 0), at(800, 0)]]))
         for step in 0 ... 20 { _ = guide.update(fix(at(800 - Double(step) * 10, 0), Double(step) * 8)) }
         var events: [TrackGuide.Event] = []
         for step in 0 ..< 10 { events += guide.update(fix(at(500 - Double(step) * 10, 100), 200 + Double(step) * 8)) }
         #expect(events.isEmpty && guide.isInGap && !guide.isOff)
-        // The arrow shows the next recorded point.
         #expect(try #require(guide.target).meters(to: at(200, 0)) < 2)
         #expect(guide.update(fix(at(190, 0), 400)).isEmpty && !guide.isInGap)
     }
 
-    /// Two parts of a sharp turn are 12 m from each other. The second one is nearer because of an error of the position.
     @Test func aSharpTurnDoesNotSkipTheWay() {
         var follower = LineFollower(line: PathLine([at(0, 0), at(60, 0), at(60, 12), at(0, 12)]), limit: 30)
         for step in 0 ... 10 { follower.update(fix(at(Double(step), step == 10 ? 8 : 0), Double(step))) }
         #expect(follower.along < 50)
     }
 
-    /// The first positions are at the start of a round trip, and its end is at the same place.
     @Test func aRoundTripDoesNotEndAtOnce() throws {
         var guide = try #require(TrackGuide([[at(0, 0), at(300, 0), at(300, 300), at(0, 300), at(0, 5)]]))
         #expect(guide.update(fix(at(0, 3), 0)).isEmpty && guide.remaining > 1000)
@@ -197,7 +182,6 @@ struct GuidanceTests {
         #expect((1 ..< 30).allSatisfy { filter.add(fix(at(Double($0 % 3), 0), Double($0))) == nil })
         #expect(filter.add(fix(at(20, 0), 31, accuracy: 90)) == nil)
         #expect(filter.add(fix(at(20, 0), 32))?.startsPart == false)
-        // No position for more than one minute.
         #expect(filter.add(fix(at(400, 0), 120))?.startsPart == true)
         #expect(abs(filter.meters - 20) < 1)
     }
@@ -210,7 +194,6 @@ struct GuidanceTests {
         try writer.append(points)
         writer.close()
         let url = store.folder.appending(path: id.uuidString + ".track")
-        // The app stopped in the middle of a record.
         let file = try FileHandle(forWritingTo: url)
         try file.seekToEnd()
         try file.write(contentsOf: Data([2, 200, 0, 0, 0, 1, 2, 3]))
@@ -222,11 +205,9 @@ struct GuidanceTests {
         let track = try store.read(id, key)
         #expect(track.parts.map(\.count) == [5, 1] && abs(track.meters - 40) < 1)
         #expect(throws: (any Error).self) { try store.read(id, Curve25519.KeyAgreement.PrivateKey()) }
-        // The position is not readable in the file.
         let data = try Data(contentsOf: url)
         #expect(withUnsafeBytes(of: points[0].latitude.bitPattern.littleEndian) { data.range(of: Data($0)) } == nil)
         #expect(try store.folder.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
-        // A changed byte is an error and not a wrong way.
         var changed = data
         changed[changed.count - 5] ^= 1
         try changed.write(to: url)
@@ -250,7 +231,6 @@ struct GuidanceTests {
         for step in 0 ..< 10 { navigator.receive(fix(at(Double(step) * 10, 0), Double(step) * 5)) }
         #expect(navigator.recorded?.count == 10)
         navigator.lock()
-        // The recording continues, but its line is not in the memory.
         #expect(navigator.recording != nil && navigator.recorded == nil && navigator.tracks == nil)
         for step in 10 ..< 20 { navigator.receive(fix(at(Double(step) * 10, 0), Double(step) * 5)) }
         #expect(navigator.recorded == nil)
@@ -274,7 +254,6 @@ struct GuidanceTests {
         #expect(navigator.tracks?.isEmpty == true && store.ids.isEmpty)
     }
 
-    /// The read of the files takes some time, and the plan can lock in this time.
     @Test func aLockStopsAReadThatRuns() async throws {
         let name = "navigator-\(UUID().uuidString)"
         defer { clean(); UserDefaults().removePersistentDomain(forName: name) }
@@ -310,7 +289,6 @@ struct GuidanceTests {
         #expect(navigator.back == nil && navigator.shown == nil && !navigator.isActive && store.ids.isEmpty)
     }
 
-    /// The screen locks during the way back. The voice continues, and a lock inside the open app ends everything private.
     @Test func theWayBackContinuesOnALockedIPhone() async throws {
         let name = "navigator-\(UUID().uuidString)"
         defer { clean(); UserDefaults().removePersistentDomain(forName: name) }
@@ -342,14 +320,12 @@ struct GuidanceTests {
         navigator.powerChanged(false)
         for step in 21 ..< 26 { navigator.receive(fix(at(Double(step) * 10.5, 0), Double(step) * 5)) }
         #expect(navigator.recorded?.count == 16)
-        // No position for two minutes, as in a tunnel.
         navigator.receive(fix(at(900, 0), 260))
         #expect(navigator.recorded?.last?.startsPart == true)
         await navigator.stopRecording(key: key)
         #expect(!navigator.isActive && navigator.tracks?.first?.parts.count == 2)
     }
 
-    /// The app asks only for the position during its use. `audio` and `location` are its only background modes.
     @Test func theAppHasOnlyTheNecessaryBackgroundModes() {
         #expect(Set(Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String] ?? []) == ["audio", "location"])
         #expect(Bundle.main.object(forInfoDictionaryKey: "NSLocationAlwaysAndWhenInUseUsageDescription") == nil)
@@ -377,7 +353,6 @@ struct GuidanceTests {
         #expect(try navigator(name).interrupted == nil)
     }
 
-    /// The position of a private place ends with the lock. A public one continues.
     @Test(arguments: [true, false]) func guidesAlongARouteAndFindsANewOne(isPrivate: Bool) async throws {
         let name = "navigator-\(UUID().uuidString)"
         defer { clean(); UserDefaults().removePersistentDomain(forName: name) }
@@ -392,7 +367,6 @@ struct GuidanceTests {
         let line = PathLine(route.line)
         for meters in stride(from: 0.0, through: 400, by: 10) { navigator.receive(fix(try #require(line.point(at: meters)), meters / 2)) }
         #expect(!said.isEmpty && navigator.drive?.guide.follower.isOff == false)
-        // A street about 200 m south of the route.
         let away = point(42.5040, 1.5250)
         for step in 0 ..< 4 { navigator.receive(fix(away, 300 + Double(step) * 3)) }
         #expect(navigator.drive?.guide.follower.isOff == true && navigator.drive?.search == .running)
@@ -406,7 +380,6 @@ struct GuidanceTests {
         await RouteEngine.shared.close()
     }
 
-    /// A family status can contain a position. Each route to it or from it ends when the iPhone locks, also in the background. The track continues.
     @Test func aLockEndsTheWayToAPersonButNotToAMeetingPoint() async throws {
         let name = "navigator-\(UUID().uuidString)"
         defer { clean(); UserDefaults().removePersistentDomain(forName: name) }
@@ -432,7 +405,6 @@ struct GuidanceTests {
         #expect(continues(from: here, to: Destination(name: "Hospital", coordinate: end)))
         #expect(navigator.recording != nil)
 
-        // The position of the iPhone replaces a start that the user selected. Then the guidance is no longer bound to this point.
         navigator.follow(route, from: .point(start), to: Destination(name: "Hospital", coordinate: end), by: .walking, in: area, app)
         navigator.receive(fix(point(42.5040, 1.5250), 10))
         #expect(navigator.drive?.search == .running)

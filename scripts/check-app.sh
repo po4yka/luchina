@@ -1,5 +1,4 @@
 #!/bin/bash
-# Build the app and run all app tests. CI runs the "build" and "test" phases as separate steps.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 phase="${1:-all}"
@@ -9,22 +8,16 @@ run() {
 }
 case "$phase" in all | build | test | list) ;; *) echo "Use build, test, list or no argument" >&2; exit 64 ;; esac
 if [[ "$phase" == build || "$phase" == all ]]; then
-    # CI restores the core from a cache if its sources did not change.
     [[ -n "${CORE_IS_CACHED:-}" ]] || ./scripts/build-core.sh
     xcodegen generate
-    # A generic destination needs no simulator. The core has no x86_64 slice.
     run 'generic/platform=iOS Simulator' ARCHS=arm64 build-for-testing
 fi
 if [[ "$phase" != build ]]; then
-    # Both matrices run the same unit tests. Move the longest suites to separate
-    # jobs. Select the rest by target so new suites and standalone tests still run.
     guideSearch=(GuideSearchTests)
     guideWithdrawals=(GuideWithdrawalTests)
     guideContent=(AnswerFinderTests GuideTranslationTests)
     separate=("${guideSearch[@]}" "${guideWithdrawals[@]}" "${guideContent[@]}")
     remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
-    # The full run separates long language loops from their suites. The rest of each suite
-    # stays in one part. New interface test classes run in "flows" by default.
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
         InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
         ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport)
@@ -97,9 +90,6 @@ if [[ "$phase" != build ]]; then
     start=$(mktemp)
     code=0
     run "$destination" -parallel-testing-enabled NO "${tests[@]}" test-without-building || code=$?
-    # shortcut: the virtual GPU of a CI machine can stall for seconds. macOS then stops SimMetalHost, the process that
-    # draws for the simulator, and the app stops too. The app cannot prevent this. Only after such a crash, run the
-    # interface tests that did not pass one more time. Remove this when the CI machines no longer stall.
     crashes=$(find "$HOME/Library/Logs/DiagnosticReports" -name 'SimMetalHost-*.ips' -newer "$start" 2>/dev/null || true)
     [[ $code != 0 && -n "${CI:-}" && -n "$crashes" && "${tests[*]}" != *:LuchinaTests* ]] || exit "$code"
     lost() {
@@ -111,7 +101,6 @@ if [[ "$phase" != build ]]; then
     missing=$(lost)
     [[ -n "$missing" ]] || exit "$code"
     echo "::warning::The simulator lost its GPU process. These tests run again: ${missing//$'\n'/, }"
-    # The processes of the simulator keep their lost connection to the GPU and crash later.
     xcrun simctl shutdown "${destination##*id=}" || true
     xcrun simctl bootstatus "${destination##*id=}" -b
     again=()

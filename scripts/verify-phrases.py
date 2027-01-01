@@ -8,7 +8,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "Luchina" / "Resources" / "Phrasebook"
-# The same list and order is in Phrasebook.swift.
 LANGUAGES = {
     "en": "English", "ru": "Russian", "de": "German", "fr": "French", "es": "Spanish", "it": "Italian",
     "pl": "Polish", "uk": "Ukrainian", "ka": "Georgian", "pt": "Portuguese (Portugal)", "nl": "Dutch",
@@ -17,7 +16,7 @@ LANGUAGES = {
     "lt": "Lithuanian", "lv": "Latvian", "et": "Estonian", "sv": "Swedish", "da": "Danish", "fi": "Finnish", "sl": "Slovenian",
     "tg": "Tajik (Cyrillic script)", "tk": "Turkmen (Latin script)",
 }
-VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
+VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}
 TOPICS = {"medical", "danger", "allergies", "water", "shelter", "way", "family", "communication"}
 
 

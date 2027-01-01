@@ -9,7 +9,6 @@ import Testing
 
     @Test(arguments: VisualScene.outdoorGroups.flatMap(\.scenes).filter { $0.comparison != nil })
     func alternateMotionKeepsEachShadowOnItsSupport(_ scene: VisualScene) {
-        // The renderer reuses the same shadow entities for both conditions, in both directions.
         let planes = scene.drawing(at: 0, alternate: true).contacts.map(\.center.y)
         #expect(planes.count == scene.drawing(at: 0).contacts.count)
         for i in (0 ... 32).reversed() {

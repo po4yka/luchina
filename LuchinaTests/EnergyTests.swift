@@ -24,7 +24,6 @@ import Testing
         var record = EnergyRecord()
         record.add(reading(0, 100))
         record.add(reading(6, 90))
-        // The clock went back.
         record.add(reading(3, 80))
         #expect(record.readings.map(\.percent) == [100, 80])
         record.add(reading(8 * 24, 70))
@@ -49,7 +48,6 @@ import Testing
         #expect(record.external == nil)
         #expect(record.budget(percent: 60, at: start)?.percent == 20)
         record.phone = Capacity(amount: 18.5, unit: .wattHours)
-        // 37 Wh, of which 50 to 75 percent reach a battery of 18.5 Wh.
         #expect(record.external == PercentRange(low: 100, high: 150))
         #expect(record.budget(percent: 60, at: start)?.percent == 53)
     }
@@ -63,7 +61,6 @@ import Testing
         #expect(second.record.days == 5)
         #expect(second.record.readings.map(\.percent) == [90, 80])
         #expect(second.record.readings.map(\.resumed) == [true, true])
-        // The start time of the system is the same for both.
         let starts = second.record.readings.map(\.started)
         #expect(starts[0] > 0 && abs(starts[0] - starts[1]) <= 1)
         #expect(try folder.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
@@ -77,7 +74,6 @@ import Testing
         let now = Date.now
         store.becomeActive(at: now.addingTimeInterval(100))
         store.enterBackground(at: now.addingTimeInterval(200))
-        // iOS reports a level before it suspends the app.
         level = .init(percent: 85, onBattery: true)
         store.capture(at: now.addingTimeInterval(201))
         #expect(store.level?.percent == 85)

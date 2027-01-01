@@ -47,7 +47,6 @@ final class ChecklistFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(app.buttons["checklist.clear"]))
         XCTAssertFalse(app.buttons["checklist.finish"].isEnabled)
         capture("Family communication, own item")
-        // Back in the list of lists, the count includes the own item.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["checklist.family-communication"].label.contains("Items left — 10"))
     }

@@ -7,11 +7,7 @@ import unittest
 
 
 RESOURCES = Path(__file__).resolve().parents[2] / "Luchina/Resources"
-# Inside a sentence, a capital Sie, Ihnen or Ihr is always the formal address.
-# shortcut: at the start of a sentence they can also mean "she", "they" or "their", so a person must read those.
 FORMAL = re.compile(r"(?<=[\w,)“%@] )(?:Sie|Ihnen|Ihr(?:e[mnrs]?)?)\b")
-# A change of the Guides table changes the content code of every guide and withdraws its approval.
-# Change these two strings together with the next review of all guides.
 WAITING = {("Guides", "Try another word."), ("Guides", "No sound. Follow the visible beat.")}
 
 

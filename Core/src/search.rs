@@ -1,25 +1,15 @@
-//! A small search in memory for guides and records of the plan. It writes nothing to the disk.
-//!
-//! Each word becomes a key in Latin letters. A word in Cyrillic, Georgian or Latin letters then has almost the same key.
-
 use crate::languages::{ByLanguage, join};
 use std::collections::{HashMap, HashSet};
 
-/// The input order is the order of entries with the same result.
 #[derive(Clone, uniffi::Record)]
 pub struct SearchEntry {
     pub id: String,
     pub title: String,
-    /// The words for the subject itself. They are stronger than the terms, because many entries can share a term.
     pub names: String,
-    /// Words that lead to this entry, in any language.
     pub terms: String,
-    /// The title and the terms of a translation. Nobody compared them with the words of the other entries, so they have less weight than the terms.
     pub translated: String,
     pub text: String,
     pub urgent: bool,
-    /// The card for each emergency. It comes after the urgent cards with an exact subject and before all others. If the query is its title, it is first.
-    /// If it is not urgent, only its title finds it.
     pub general: bool,
 }
 
@@ -28,28 +18,18 @@ const NAME: f32 = 1.2;
 const TEXT: f32 = 0.35;
 const FORM: f32 = 0.9;
 pub(crate) const TYPO: f32 = 0.6;
-/// Not more than `TYPO`: a translated word alone does not make a complete text urgent.
 const TRANSLATED: f32 = 0.6;
 
-/// Words without a subject. They are keys, not spellings.
 const STOP: &[&str] = &[
-    // English
     "a an and are at but by can cannot cant do does for from get has have he her him his how i in is it me my no not of off on or our out she the they this to up was we what when with without you your",
-    // Russian and Ukrainian
     "bez bi chto diak do dlia esli est ego ee eto i iak iakso ia ie iz kak koli mene mi mne moi na ne net ni nema o ot pid po pod pri pro pri s sho sto to ti u v vid vin vona vse z za ze zi delat robiti shcho sho",
-    // German, French, Spanish, Italian, Polish
     "l d j m t n c qu all dell nell sull al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sich sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
-    // Georgian
     "da ar ra rogor ras tu aris aks",
-    // "Me" and "can" in the other languages. The names of a guide can have a complete phrase with them.
     "меня мене может могу можем можешь може можу mich mir dich uns kann können mnie nas może mogę peux peut puede puedo riesco riesce può posso",
-    // Degrees, and verbs that go with many subjects. A frequent subject must not lose to a guide that has "strong" in its words.
     "high hohe hoher hohes haute alta alto высокая высокий висока wysoka very much more severe strong heavy heavily suddenly has had очень сильно сильный сильная сильное сейчас срочно много дуже сильна сильний сильне зараз терміново багато",
     "sehr stark starke starker viel plötzlich hat habe très beaucoup fort plus il elle son ses ai mucho muy fuerte más esta molto forte tanto più ho ha mio mia bardzo dużo mocno silnie silny silna silne mój moja ძალიან ძლიერი ბევრი მოდის მაქვს",
 ];
 
-/// Who needs help. Such a word only helps an entry that also has another word of the query: "nonna caduta" is a fall, but "nonna infarto" is not. And "mon mari" does not find "raz-de-marée".
-/// They are spellings and not keys: "Vater" and "water" have one key, and also "друг" and "drug". A child is not here, because a child needs other guides.
 const PEOPLE: &str = "husbands wifes mother mothers mom moms mum mums mommy father fathers dad dads daddy brother brothers sister sisters grandmother grandmothers grandma grandmas granny grandfather grandfathers grandpa grandpas friend friends boyfriend girlfriend partners neighbour neighbours neighbor neighbors colleague colleagues coworker man mans woman womans aunt uncle \
 мама мамы маме маму мать матери папа папы папе папу отец отца отцу брат брата брату сестра сестры сестре сестру бабушка бабушки бабушке бабушку бабуля дедушка дедушки дедушке дедушку дед деда деду друг друга другу подруга подруги подруге подругу сосед соседа соседу соседка соседки соседке соседку коллега коллеги коллеге коллегу парень парня парню мужчина мужчины мужчине мужчину женщина женщины женщине женщину дядя дяди дяде дядю тетя тети тете тетю мой моя моего моему моей мою \
 мами мамі матір батько батька батьку батькові тато тата тату татові братові сестри сестрі бабуся бабусі бабусю дідусь дідуся дідусю дідусеві дід діда другові подрузі сусід сусіда сусіду сусідові сусідка сусідки сусідці сусідку колега колеги колезі колегу жінка жінки жінці жінку дядько дядька тітка тітки тітці тітку мій мого моєму моєї моїй \
@@ -60,32 +40,23 @@ mamma babbo fratello sorella nonna nonno amico amica vicino vicina collega fidan
 matka matki matce matkę mamy mamie mamę ojciec ojca ojcu tata taty tacie tatę brat brata bratu siostra siostry siostrze siostrę babcia babci babcię dziadek dziadka dziadkowi przyjaciel przyjaciela przyjacielowi przyjaciółka przyjaciółki przyjaciółce kolega kolegi koledze kolegę koleżanka koleżanki koleżance koleżankę sąsiad sąsiada sąsiadowi sąsiadka sąsiadki sąsiadce sąsiadkę mężczyzna mężczyzny mężczyźnie kobieta kobiety kobiecie ciocia wujek mojej mojego mojemu moją \
 ქმარმა მეუღლემ ცოლმა დედა დედას დედამ დედაჩემი დედაჩემს მამა მამას მამამ მამაჩემი მამაჩემს ძმა ძმას ძმამ დას დამ ბებია ბებიას ბებიამ ბაბუა ბაბუას ბაბუამ მეგობარი მეგობარს მეგობარმა მეზობელი მეზობელს მეზობელმა კოლეგა კოლეგას კოლეგამ თანამშრომელი თანამშრომელს კაცი კაცს კაცმა ქალი ქალს ქალმა ჩემი ჩემს ჩემმა";
 
-/// A question about an amount names no other subject. `PREPARATION` also changes the detection of danger, so this list is separate.
 const AMOUNT: &str = "dose dosage доза дозу дозы дозировка";
 
-/// Words with one meaning in all languages. A query with one of them agrees with each entry that has another of them.
-/// A blow of any kind, and a fall in German, where only one guide has the word. The other word tells the subject: the current, the lightning, the heat or the head. These words are spellings too, and they follow the rule for a person.
 const BLOW: &str = "hit hits hitting struck strike strikes blow knocked \
 удар удара ударил ударила ударило ударили ударился ударилась вдарив вдарила вдарило вдарили вдарився вдарилась \
 schlag schläge geschlagen getroffen angeschlagen gestürzt hingefallen coup coups frappé frappée heurté cogné \
 golpe golpes golpeado golpeada golpeó golpeé colpo colpi colpito colpita battuto \
 uderzenie uderzył uderzyła uderzyło uderzony დარტყმა დაარტყა დაარტყეს";
-/// A husband, a wife or a partner. Beside another subject, they have no weight, because they must not lead to the guides on violence.
 const SPOUSE: &str = "husband wife partner spouse муж мужа мужу мужем жена жены жене жену женой супруг супруга супругу супруге партнер партнера партнеру партнерша чоловік чоловіка чоловіку чоловікові дружина дружини дружині дружину mann ehemann frau ehefrau partnerin mari femme épouse époux conjoint conjointe marido mujer esposo esposa pareja marito moglie compagno compagna mąż męża mężowi żona żony żonie żonę partnerka ქმარი ქმარს ქმრის ცოლი ცოლს ცოლის მეუღლე მეუღლეს მეუღლის";
-/// "Himself" tells the subject only together with "kill": "burned herself" is a burn.
 const REFLEXIVE: &str = "himself herself myself themselves yourself";
 const BABY: &str = "baby babies newborn infant toddler младенец младенцу младенца грудничок новорожденный малыш малышу немовля немовляті малюк säugling baby neugeborenes kleinkind bébé nourrisson bebé lactante neonato lattante niemowlę niemowlak noworodek ჩვილი ჩვილს ახალშობილი";
 const CHILD: &str = "child children kid kids son daughter ребенок ребёнок ребенка ребенку дети детей детям дитя дите сын сына сыну сынок дочь дочка дочку дочери дитина дитини дитині діти дітей син донька kind kinder kindes sohn tochter enfant enfants fils fille niño niña niños hijo hija bambino bambina bambini bimbo bimba figlio figlia dziecko dziecka dzieci dziecku syn synek córka ბავშვი ბავშვს ბავშვები შვილი შვილს";
 const PAIN: &str = "pain pains hurt hurts ache aching боль боли болит болят біль болю болить schmerz schmerzen douleur douleurs mal dolor duele dolores dolore dolori male ból bóle boli ტკივილი მტკივა სტკივა";
 const SMELL: &str = "smell smells odor odour stink запах пахнет воняет пахне тхне смердить riecht geruch gestank stinkt odeur sent pue olor huele odore puzza puzzo zapach czuć śmierdzi სუნი";
-/// Together with a negation, these words tell that a person needs resuscitation.
 const BREATH: &str = "breathing breathe breath breathes дышит дышат дыхания дихає дихання atmet atmung respire respiration respira respiración respiro oddycha oddechu სუნთქავს სუნთქვა pulse пульс пульса пульсу puls pouls pulso polso tętna პულსი";
 const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
-/// These also stand after the word.
 const NOT_AFTER: &str = "nicht pas plus нет немає";
-/// "Cannot breathe" is a different subject, because the person is conscious.
 const CAN: &str = "can kann";
-/// Words for a state in which a person needs help at once, also in the past, for each language. One of them is urgent, however long the sentence is. The same place in each language has the same state, and a guide with one of its words in its names is about it. Languages do not share words: "brand" is a fire only in German.
 const STATES: [(&str, [&str; 9]); 9] = [
     (
         "en",
@@ -214,15 +185,10 @@ const STATES: [(&str, [&str; 9]); 9] = [
         ],
     ),
 ];
-/// The place of the states without a guide of their own. Only the emergency call is correct for them.
 const NO_GUIDE: usize = 8;
-/// The place of the state "bleeding".
 const BLEEDING: usize = 2;
-/// Together with a negation, these words tell that a person does not react. They belong to the first state.
 const REACTION: &str = "wake waking wakes respond responding responds react reacting reacts move moving moves answer answering answers heartbeat просыпается проснется просыпаться разбудить очнулся очнется реагирует реагировать отвечает шевелится шевелиться двигается себя прокидається прокинутися розбудити реагує відповідає ворушиться рухається aufwacht aufwachen wacht wecken reagiert reagieren ansprechbar bewegt antwortet réveille réveiller réagit réagir bouge bouger répond despierta despertar reacciona responde mueve sveglia svegliarsi svegliare reagisce risponde muove budzi obudzić dobudzić reaguje odpowiada rusza იღვიძებს რეაგირებს პასუხობს მოძრაობს ინძრევა";
-/// A thing or a service can also give no answer.
 const SERVICE: &str = "phone app website site internet wifi bank email letter message bus train lift computer телефон сайт интернет банк письмо сообщение автобус поезд лифт компьютер приложение інтернет лист повідомлення поїзд ліфт handy bus zug aufzug nachricht téléphone courriel ascenseur teléfono correo ascensor tren telefono ascensore treno poczta winda pociąg ტელეფონი ინტერნეტი ლიფტი";
-/// Two words that are near in the sentence tell of an accident, but one of them does not: hard to breathe, a birth, a wish to die, a bite of a snake, a fall from a height, a person and a car, pills or a coin in the mouth, a flooded home, blue skin. Smoke, gas and a flood are also subjects of a preparation, so a word of `PREPARATION` wins over them. The number is the state.
 const SIGNS: [(&str, &str, usize, bool); 20] = [
     (
         "hard trouble difficulty struggling barely трудно тяжело еле важко ледь schwer kaum mal difficilement peine dificultad cuesta fatica difficoltà trudno trudności ledwo უჭირს ძლივს",
@@ -242,7 +208,6 @@ const SIGNS: [(&str, &str, usize, bool); 20] = [
         NO_GUIDE,
         true,
     ),
-    // "Die" is an article in German, so the English words are a sign of their own.
     ("want wants wanted wanna", "die", NO_GUIDE, false),
     (
         "хочу хочет хочется хоче хочеться will möchte veux veut quiero quiere voglio vuole chcę chce მინდა უნდა",
@@ -342,9 +307,7 @@ const SIGNS: [(&str, &str, usize, bool); 20] = [
     ),
 ];
 
-/// More pairs in English and Russian only. They also stop a translation, so an ordinary pair such as "end" and "tonight" is not here.
 const MORE_SIGNS: [(&str, &str, bool); 66] = [
-    // A limb in a machine.
     (
         "arm arms leg legs hand hands finger fingers toe toes foot thigh руку рука руки ногу нога ноги кисть палец пальцы бедро бедру",
         "severed amputated crushed mangled ripped sawn отрезало отрезал отрезала оторвало отпилил отпилило отрубил отрубило раздавило зажало затянуло придавило",
@@ -355,7 +318,6 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "chainsaw saw grinder axe machete пилой бензопилой болгаркой топором циркуляркой станок станком",
         true,
     ),
-    // A burn by a hot liquid or a chemical.
     (
         "boiling scalding кипяток кипятком кипятка",
         "herself himself myself skin chest face lap him front облился облилась обварился обварилась опрокинул опрокинула вылил вылила себя",
@@ -371,7 +333,6 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "eye eyes глаз глаза глазах глас",
         false,
     ),
-    // Cold.
     (
         "toes fingers пальцы пальцев",
         "white белые побелели побелел",
@@ -382,56 +343,47 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "slurring mumbling confused shivering заговаривается бормочет шевелится",
         false,
     ),
-    // A snake without its name.
     (
         "slithered slither fangs уползла уползло",
         "puncture punctures bite ankle leg hand укус ранки ногу руку",
         false,
     ),
-    // Violence now.
     (
         "throwing throws swinging швыряет швыряется кидается замахивается угрожает",
         "me us меня мной нас мне",
         false,
     ),
-    // A farewell.
     (
         "goodbye farewell попрощался попрощалась прощальное прощальную",
         "texted wrote note letter pills написал написала записку письмо таблетки",
         false,
     ),
     ("end ending", "life", false),
-    // Carbon monoxide.
     (
         "alarm detector датчик сигнализация",
         "dizzy headache sick carbon boiler кружится тошнит угарный угарного",
         false,
     ),
-    // Fire.
     (
         "smoke дым дыма fire огонь",
         "everywhere везде повсюду кругом",
         true,
     ),
-    // Lightning.
     (
         "storm thunder thunderstorm lightning гроза молния молнии",
         "hair field hilltop ridge волосы поле поляне",
         true,
     ),
-    // Ammunition.
     (
         "dug откопали выкопали нашли found",
         "grenade landmine rusty ammunition снаряд гранату мину боеприпас ржавый",
         false,
     ),
-    // A product for cleaning.
     (
         "drank выпил выпила глотнул глотнула",
         "sink cleaner under bleach petrol antifreeze раковиной средство средства хлорку растворитель бензин",
         false,
     ),
-    // A blow to the head.
     (
         "ударился ударилась стукнулся стукнулась",
         "затылком головой виском",
@@ -442,69 +394,57 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "same одно",
         false,
     ),
-    // An intruder.
     (
         "someone somebody кто",
         "downstairs inside ломится вломился лезет",
         false,
     ),
     ("разбили выбили взломали ломятся", "окно дверь двери", false),
-    // A sick newborn.
     (
         "newborn новорожденный новорождённый новорожденная новорождённая",
         "cold limp floppy blue feeding холодный холодная вялый вялая берет берёт",
         false,
     ),
-    // Altitude.
     (
         "altitude mountains горах высоте",
         "vomiting dizzy headache sick тошнит рвет рвёт шатает голова раскалывается",
         false,
     ),
-    // An allergy.
     (
         "face lips tongue throat лицо губы язык горло",
         "swelling swollen swells отекает отекло отекли опухает опухло распухает распух",
         false,
     ),
-    // An object in the body.
     (
         "stuck sticking impaled торчит торчат",
         "thigh chest stomach belly palm skull ладони груди животе бедре ноге руке",
         false,
     ),
-    // A fracture far from help.
     (
         "сломал сломала broke broken",
         "походе лесу горах hike trail wilderness",
         false,
     ),
-    // Breath.
     ("нечем", "дышать дышит", false),
     (
         "хватаю хватает ловит gasping catch",
         "воздух air breath",
         false,
     ),
-    // Other words for the situations above.
     ("punctures", "ankle leg hand foot arm", false),
     ("hair волосы", "standing дыбом", false),
     ("берет берёт", "грудь", false),
-    // A cut with a tool.
     (
         "shin wrist forearm запястье запястью голень предплечье",
         "axe knife saw chainsaw machete топор топором ножом ножовкой пилой болгаркой",
         false,
     ),
-    // Frozen skin.
     (
         "toes fingers пальцы пальцев",
         "black черные чёрные почернели",
         false,
     ),
-    // A snake without the word bite.
     ("snake змея", "holes dizzy swollen дырки дырочки", false),
-    // A wish to die.
     (
         "pills таблетки таблеток",
         "counted goodbye отсчитала отсчитал",
@@ -512,38 +452,30 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
     ),
     ("больше", "увидимся", false),
     ("edge ledge краю карнизе", "roof rooftop крыши моста", false),
-    // Bad weather outdoors.
     (
         "caught попали застала застал",
         "storm thunderstorm blizzard avalanche грозу гроза метель буря бурю лавину",
         false,
     ),
-    // A missing child.
     (
         "missing disappeared пропал пропала потерялся потерялась",
         "son daughter toddler сын дочь дочка ребенок ребёнок мальчик девочка",
         false,
     ),
-    // An intruder.
     (
         "ковыряет ковыряют вскрывают взламывают picking forcing",
         "замок замке дверь lock door",
         false,
     ),
-    // A newborn that does not drink.
     ("feed nurse", "wont refuses refusing", false),
     ("сосет сосёт", "грудь", false),
-    // An object in the body.
     (
         "nail hook гвоздь крючок",
         "palm eyelid eye skull ладонь ладони веке глазу стопу стопе пятку",
         false,
     ),
-    // An open fracture.
     ("bone кость", "see sticking видно видна торчит", false),
-    // No reaction.
     ("shaking трясу тормошу", "nothing реагирует", false),
-    // A burn.
     (
         "petrol gasoline бензином бензин",
         "flames exploded burned burnt разжигал вспыхнул вспыхнуло обгорел",
@@ -554,24 +486,19 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "fire flames burning горит горят загорелась загорелся загорелись",
         false,
     ),
-    // An allergy.
     ("throat lips горло губы", "closing раздуло сжимает", false),
-    // A fall or a fracture far from help.
     ("сломал сломала", "тайге идти", false),
     (
         "fell slipped свалился свалилась сорвался сорвалась упал упала",
         "ravine cliff gully scree crevasse овраг обрыв обрыва скалы пропасть",
         false,
     ),
-    // Electricity.
     ("ударило shocked", "током electricity electric", false),
-    // A collapse.
     (
         "collapsed рухнул рухнула обвалился обвалилась обрушился обрушилась",
         "building ceiling roof wall дом потолок стена крыша подъезд",
         false,
     ),
-    // An attack.
     (
         "attacked attacking напал напали нападает",
         "me him her us меня нас него нее неё",
@@ -587,13 +514,11 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "mauled attacking вцепилась вцепился покусала",
         false,
     ),
-    // The heart.
     (
         "chest груди грудью грудь",
         "squeezing crushing давит сдавило сжимает жмет жмёт",
         false,
     ),
-    // A stroke.
     (
         "face mouth лицо рот",
         "drooping droops droopy перекосило перекошено",
@@ -604,27 +529,22 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "slurred slurring отнялась отнялись невнятная",
         false,
     ),
-    // A low blood sugar.
     (
         "sugar сахар",
         "confused shaking sweating трясет трясёт потеет путается",
         false,
     ),
-    // A birth.
     ("waters воды", "broke broken отошли", false),
-    // A sick child.
     (
         "baby infant toddler младенец малыш ребенок ребёнок",
         "limp floppy обмяк обмякла обмяк синеет",
         false,
     ),
-    // A crash.
     (
         "car truck bus машина автобус машиной",
         "flipped overturned перевернулась перевернулся перевернулись кювет кювете",
         false,
     ),
-    // Poison.
     (
         "mushrooms berries грибы грибов ягоды ягод",
         "vomiting vomits тошнит рвет рвёт",
@@ -635,31 +555,23 @@ const MORE_SIGNS: [(&str, &str, bool); 66] = [
         "packet пачку упаковку блистер",
         false,
     ),
-    // Asthma.
     (
         "inhaler ингалятор",
         "empty помогает кончился закончился",
         false,
     ),
-    // The heat.
     (
         "heat sun жаре солнце",
         "confused бредит отключился отключилась",
         false,
     ),
-    // An avalanche.
     ("avalanche лавина", "buried накрыла накрыло сошла", false),
 ];
-/// Words that tell of a time before or after the danger. They win only over a weak sign: a word of a name or a near phrase.
 const PREPARATION: &str = "charge pay open allowed dose doza доза дозу зарядить оплатить открыт открыто страховку wash сколько prepare preparing store storing buy test check choose install week tomorrow prevent plan подготовиться подготовить хранить купить проверить проверять выбрать установить неделе завтра заранее предотвратить план підготуватися підготувати зберігати купити перевірити вибрати потрібно тижні завтра заздалегідь vorbereiten lagern kaufen prüfen wählen woche morgen vorbeugen préparer stocker acheter vérifier choisir semaine demain prévenir preparar prepararse guardar comprar comprobar elegir semana mañana prevenir preparare prepararsi conservare comprare controllare scegliere settimana domani prevenire przygotować przechowywać kupić sprawdzić wybrać tydzień jutro zapobiec მოვემზადო მომზადება შევინახო ვიყიდო შევამოწმო ხვალ კვირაში";
-/// A guide with this word in its title is not only for a child.
 const ADULT: &str = "adult adults взрослый взрослому взрослого дорослий дорослому erwachsene erwachsener erwachsenen adulte adulto adulti dorosły dorosłego dorosłemu ზრდასრული ზრდასრულის";
-/// A person or a place, for the example phrases. Only English and Russian have them.
 const HERE: &str = "we us everybody toddler shes hes мы нам my our his her she he someone somebody man woman boy girl baby child kid son daughter wife husband mother father mum mom dad brother sister friend neighbour neighbor grandfather grandmother grandpa grandma colleague people person house home flat apartment kitchen room car street stairs corridor garage basement building мой моя мою моего моей наш наша нас меня мне у он она его ее муж жена мама папа мать отец брат брата сестра сын сына дочь дочка ребенок ребенка малыш бабушка дедушка друг подруга сосед соседка соседи человек человека мужчина женщина коллега люди дом доме квартира квартире кухня кухне комната комнате подъезд подъезде машина машине улице гараж гараже подвал подвале здание";
-/// More forms of `BREATH`, only for a complete sentence: "stopped breathing", "cannot breathe".
 const BREATHED: &str = "breathed дышать дышал дышала дихати дихав дихала atmen atmete geatmet respirer respirait respirar respiraba respirare respirava oddychać oddychał oddychała სუნთქავდა";
 const STOPPED: &str = "stops cannot cant wont doesnt dont didnt hasnt wasnt перестаёт перестает перестає aufgehört aufgehörte arrêté arrête cessé cesse deja dejado smette przestaje შეწყვიტა შეუწყდა ვერ ვეღარ";
-/// Blood is a danger, whatever the verb is, because a list of verbs is never complete. The exceptions are a word of a donation or a test near it (the second text) and an exact phrase such as "blood pressure" (the third text). "Pressure" alone is not an exception: a person also presses on a wound. Beside a donation or a test, a word of the fourth text still tells of danger.
 const BLOOD: [(&str, [&str; 4]); 9] = [
     (
         "en",
@@ -743,12 +655,9 @@ const BLOOD: [(&str, [&str; 4]); 9] = [
         ],
     ),
 ];
-/// Ordinary words that look like another form of a word in the names of a guide: "chess" and "chest", "closed" and "a person close to you", "паром" (a ferry) and "пароль", "кровать" (a bed) and "кровь", "attente" (a queue) or "attention" and "attentat".
 const OTHER_WORDS: &str = "chess closed паром кровать кровати кроватью кровле кровля attente attentes attention attentif attentive attento attenta attenti attente atento atenta atentos atentas sanguin sanguine sangria sangrias";
-/// "Take the key with you" has a word of the phrase "to kill oneself" in Russian and Ukrainian. Only a word of `CARRY` near it makes it ordinary.
 const ONESELF: &str = "собой собою";
 const CARRY: &str = "взять возьми возьмите возьмем берите берем дайте кофе взяти візьми візьміть візьмемо беріть беремо каву кава";
-/// Ordinary words that are also in the names of urgent guides. The words of the first line are never a subject. One thing, or two of one line, is not an urgent subject: "Where can I buy a pan for the kitchen?" A flood has two lines: "water in the house".
 const EVERYDAY: [&str; 11] = [
     "keine kaltes after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
     "kitchen pan frying cooking oil кухня кухни кухне кухню сковорода сковороду масло кухні сковороди олія олію küche pfanne öl cuisine poêle huile cocina sartén aceite cucina padella olio kuchnia kuchni kuchnię patelnia patelnię olej სამზარეულო სამზარეულოში სამზარეულოსთვის ტაფა ზეთი",
@@ -757,13 +666,11 @@ const EVERYDAY: [&str; 11] = [
     "water вода воды воде воду води воді wasser eau l'eau agua acqua l'acqua nell'acqua woda wody wodę wodzie წყალი წყლის წყალში",
     "power electricity electric line wire cable электричество электричества электричеством линия линии провод провода електрика електрику електрики лінія лінії дріт strom stromleitung leitung électricité l'électricité d'électricité électrique ligne câble electricidad eléctrica línea cable elettricità elettrica linea cavo prąd prądu linia linii kabel დენი დენის ხაზი ხაზის",
     "battery lithium phone charge charger телефон телефона зарядить зарядка зарядити заряджання handy telefon laden aufladen téléphone recharger charger móvil teléfono cargar telefono ricaricare caricare telefonu naładować ładowarka ტელეფონი დავტენო დატენვა батарея батареи батарею батарейка батарейку батарейки аккумулятор аккумулятора батарейки акумулятор акумулятора batterie batterien akku pile batería pila batteria bateria baterii baterię akumulator akumulatora ბატარეა ელემენტი აკუმულატორი",
-    // "The bus goes back to the sea" is ordinary. "The sea is pulling back" has a word of each line.
     "sea goes back море моря морю meer zurück mer mar mare morze morza ზღვა ზღვაზე უკან",
     "pulling zieht retire retira ritira cofa ушло",
     "gas cylinder bottle газ газа газовый баллон баллона газу газовий балон балона gasflasche flasche gaz bouteille bombona botella bombola bottiglia butla butlę butelka გაზი გაზის ბალონი",
     "clothes sugar одежда одежду одежды сахар сахара одяг одягу цукор цукру kleidung zucker vêtements sucre ropa azúcar vestiti zucchero ubranie ubrania cukier cukru ტანსაცმელი შაქარი",
 ];
-/// The other words of a query about a child tell the subject.
 const PERSON: f32 = 0.5;
 
 fn fold(letter: char, out: &mut String) {
@@ -816,14 +723,12 @@ fn fold(letter: char, out: &mut String) {
         'ю' => "iu",
         'я' => "ia",
         'ь' | 'ъ' => "",
-        // One Armenian letter for two.
         'և' => "եւ",
         other => return out.push(other),
     };
     out.push_str(latin);
 }
 
-/// Different ways to write one sound in Latin letters. The order is important.
 const SOUNDS: [(&str, &str); 14] = [
     ("tsch", "ch"),
     ("shch", "sh"),
@@ -841,14 +746,11 @@ const SOUNDS: [(&str, &str); 14] = [
     ("q", "k"),
 ];
 
-/// The short words before an apostrophe in French and Italian.
 const ELISIONS: &[&str] = &[
     "l", "d", "j", "m", "t", "s", "n", "c", "qu", "un", "all", "dell", "nell", "sull",
 ];
-/// The letters "ä", "ö" and "ü" on a keyboard that does not have them.
 const UMLAUTS: [(&str, &str); 3] = [("ae", "a"), ("oe", "o"), ("ue", "u")];
 
-/// Two Greek letters for one sound. People who type Greek in Latin letters write the sound.
 const GREEK_SOUNDS: [(char, &str, &str); 8] = [
     ('ε', "ιί", "i"),
     ('ο', "ιί", "i"),
@@ -860,7 +762,6 @@ const GREEK_SOUNDS: [(char, &str, &str); 8] = [
     ('γ', "γ", "g"),
 ];
 
-/// `word` has only the letters from `fold`.
 fn key(word: &str, is_latin: bool) -> Vec<char> {
     let mut latin = word.replace(['y', 'j'], "i");
     let umlauts = if is_latin { &UMLAUTS[..] } else { &[] };
@@ -870,7 +771,6 @@ fn key(word: &str, is_latin: bool) -> Vec<char> {
         }
     }
     let mut key: Vec<char> = latin.chars().collect();
-    // A number keeps its equal digits.
     key.dedup_by(|a, b| a == b && !a.is_numeric());
     key
 }
@@ -879,9 +779,7 @@ pub(crate) fn keys(text: &str) -> Vec<Vec<char>> {
     words(text).into_iter().map(|word| word.0).collect()
 }
 
-/// The key, the written word without accents, and if it has only Latin letters.
 pub(crate) type Word = (Vec<char>, String, bool);
-/// A word of the query if it counts, its meaning, and its rank.
 type Term<'a> = (Option<&'a [char]>, Option<char>, Rank);
 
 pub(crate) fn words(text: &str) -> Vec<Word> {
@@ -891,15 +789,11 @@ pub(crate) fn words(text: &str) -> Vec<Word> {
     let mut last = ' ';
     for letter in text.chars().flat_map(char::to_lowercase).chain([' ']) {
         match letter {
-            // "L'eau" has the word "eau".
             '\'' | '’' | '‘' if is_latin && ELISIONS.contains(&word.as_str()) => {
                 words.push((key(&word, true), std::mem::take(&mut word), true));
             }
-            // Accents as separate characters, and the signs inside a word.
             '\u{300}'..='\u{36f}' | '\'' | '’' | 'ʼ' | 'ʻ' | '‘' | '`' | '´' => {}
-            // A copied text can have invisible characters in a word.
             '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{2060}'..='\u{206f}' | '\u{feff}' => {}
-            // Armenian has the signs of a question, a stress and an exclamation inside a word.
             '\u{55b}'..='\u{55e}' if letter != '\u{55d}' => {}
             _ if letter.is_alphanumeric() => {
                 is_latin &= letter < '\u{250}' || letter == 'ə';
@@ -926,7 +820,6 @@ pub(crate) fn words(text: &str) -> Vec<Word> {
     words
 }
 
-/// The meanings that all languages share.
 const IS_BABY: char = 'b';
 const IS_CHILD: char = 'c';
 const IS_PAIN: char = 'p';
@@ -941,7 +834,6 @@ struct Meanings {
     can: Vec<Word>,
 }
 
-/// One language of `BLOOD`.
 struct Blood {
     language: &'static str,
     words: Vec<Word>,
@@ -950,7 +842,6 @@ struct Blood {
     danger: Vec<Word>,
 }
 
-/// The words of `subjects`.
 struct Vocabulary {
     states: Vec<(&'static str, Vec<Vec<Word>>)>,
     reaction: Vec<Word>,
@@ -963,7 +854,6 @@ struct Vocabulary {
     breath: Vec<Word>,
     stopped: Vec<Word>,
     other_words: Vec<Word>,
-    /// Ordinary words of the language that look like a danger in the common lists or in its own.
     harmless: Vec<Word>,
     oneself: Vec<Word>,
     carry: Vec<Word>,
@@ -1029,7 +919,6 @@ static VOCABULARY: ByLanguage<Vocabulary> = ByLanguage::new(|own| Vocabulary {
         .collect(),
 });
 
-/// The word or another form of it, but no spelling error.
 fn is_in(group: &[Word], word: &Word) -> bool {
     let is_same = |known: &Word| {
         let is_long = word.0.len() > 4 && known.0.len() > 4;
@@ -1039,14 +928,12 @@ fn is_in(group: &[Word], word: &Word) -> bool {
             .zip(&known.0)
             .take_while(|(a, b)| a == b)
             .count();
-        // "Insulin" is not a form of "insult", a stroke in Russian: one of the words must lose no more than a vowel.
         let rest = if word.0.len() < known.0.len() {
             &word.0[common..]
         } else {
             &known.0[common..]
         };
         let is_vowel = |rest: &[char]| rest.len() == 1 && "aeiou".contains(rest[0]);
-        // "Storm" is not a form of "store".
         let is_form = rest.is_empty()
             || is_vowel(rest)
                 && (word.0.len() != known.0.len()
@@ -1057,19 +944,16 @@ fn is_in(group: &[Word], word: &Word) -> bool {
 }
 
 impl Vocabulary {
-    /// "Does not breathe", "stopped breathing", "cannot breathe": the other word is near and can be on both sides.
     fn has_no_breath(&self, words: &[Word], index: usize) -> bool {
         let near = &words[index.saturating_sub(3)..words.len().min(index + 3)];
         is_in(&self.breath, &words[index]) && near.iter().any(|word| is_in(&self.stopped, word))
     }
 
-    /// "With you" near "take". The exact words: "he took and did it to himself" is not ordinary.
     fn is_carried(&self, words: &[Word], index: usize) -> bool {
         let near = &words[index.saturating_sub(3)..words.len().min(index + 4)];
         self.oneself.contains(&words[index]) && near.iter().any(|word| self.carry.contains(word))
     }
 
-    /// The state of a word in this language or in English.
     fn state(&self, word: &Word, language: &str) -> Option<usize> {
         let mut groups = self
             .states
@@ -1078,16 +962,13 @@ impl Vocabulary {
         groups.find_map(|(_, groups)| groups.iter().position(|group| is_in(group, word)))
     }
 
-    /// The word is exactly "blood", because "bed" is similar in Russian. The languages are the same as in `state`.
     fn blood(&self, word: &Word, language: &str) -> Option<&Blood> {
         self.blood.iter().find(|item| {
             (item.language == language || item.language == "en") && item.words.contains(word)
         })
     }
 
-    /// The states of a complete text. A state without a guide of its own is `NO_GUIDE`.
     fn states(&self, words: &[Word], language: &str) -> Vec<usize> {
-        // They keep their place, because the distance between two words counts.
         let words: Vec<Word> = words
             .iter()
             .map(|word| {
@@ -1117,7 +998,6 @@ impl Vocabulary {
             if self.has_no_breath(words, index) {
                 found.push(NO_GUIDE);
             }
-            // The exact word: "counter" is not a "count".
             let is_ordinary = |blood: &Blood| {
                 let start = index.saturating_sub(4);
                 let near_words = &words[start..words.len().min(index + 5)];
@@ -1148,7 +1028,6 @@ impl Vocabulary {
     }
 }
 
-/// How much a word tells about the subject, best first.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Rank {
     Subject,
@@ -1170,7 +1049,6 @@ static RANKS: ByLanguage<HashMap<Word, Rank>> = ByLanguage::new(|own| {
     .collect()
 });
 
-/// The words for a person with three letters.
 static SHORT: ByLanguage<HashSet<Vec<char>>> = ByLanguage::new(|own| {
     [
         join(PEOPLE, own, |own| own.people),
@@ -1195,7 +1073,6 @@ static MEANINGS: ByLanguage<Meanings> = ByLanguage::new(|own| Meanings {
     can: words(&join(CAN, own, |own| own.can)),
 });
 
-/// The keys of `STOP`. A subject in the language of the interface wins over a word of another language: "veri" is blood in Estonian and has the key of "very".
 pub(crate) static STOPPED_KEYS: ByLanguage<HashSet<Vec<char>>> = ByLanguage::new(|own| {
     let mut stop: HashSet<Vec<char>> = STOP.iter().flat_map(|words| keys(words)).collect();
     if let Some(own) = own {
@@ -1224,7 +1101,6 @@ pub(crate) static STOPPED_KEYS: ByLanguage<HashSet<Vec<char>>> = ByLanguage::new
 });
 
 impl Meanings {
-    /// The meanings of each word. A short word must have the same letters, because its key is not sufficient: "syn" and "сын" are a child, and "sin" is "without".
     fn find(&self, words: &[Word]) -> Vec<Vec<char>> {
         let is_in = |index: Option<usize>, group: &[Word]| {
             index
@@ -1248,7 +1124,6 @@ impl Meanings {
                     .filter(|(_, group)| is_meant(group))
                     .map(|group| group.0)
                     .collect();
-                // A baby is a child, but not the other way round.
                 if found.contains(&IS_BABY) && !found.contains(&IS_CHILD) {
                     found.push(IS_CHILD);
                 }
@@ -1263,7 +1138,6 @@ impl Meanings {
     }
 }
 
-/// Changes that make `a` equal to `b` or to a start of `b` with at most `rest` more letters.
 pub(crate) fn distance(a: &[char], b: &[char], rest: usize) -> usize {
     let mut before: Vec<usize> = Vec::new();
     let mut last: Vec<usize> = (0..=b.len()).collect();
@@ -1284,42 +1158,35 @@ pub(crate) fn distance(a: &[char], b: &[char], rest: usize) -> usize {
     last[from..].iter().copied().min().unwrap_or(usize::MAX)
 }
 
-/// How well a word of the query agrees with a word of an entry. Zero means that it does not.
 pub(crate) fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
     if query == word {
         return 1.;
     }
     let shorter = query.len().min(word.len());
     let longer = query.len().max(word.len());
-    // The start of a word that the user still writes.
     let is_start = typing && shorter > 1 && word.starts_with(query);
     if query.iter().chain(word).any(|c| c.is_numeric()) {
         return if is_start { FORM } else { 0. };
     }
     let common = query.iter().zip(word).take_while(|(a, b)| a == b).count();
-    // The endings of a longer word are longer.
     let ending = (longer / 3).max(3);
     if is_start && common > 2 || common > 3 && longer - common <= ending && common * 5 >= longer * 3
     {
         return FORM;
     }
-    // The last part of a compound tells the subject, for example in "Pilzvergiftung". It is weaker than the full word: "кровотечение" is not "течение".
     if typos && word.len() > 5 && query.ends_with(word) {
         return TYPO;
     }
-    // A short word can have another vowel at its end, for example in "вода" and "воду".
     let vowel = |word: &[char]| word.last().is_some_and(|c| "aeiou".contains(*c));
     if common == 3 && longer == 4 && shorter == 4 && vowel(query) && vowel(word) {
         return FORM;
     }
     let near = |a: char, b: char| {
-        // One sound with two usual spellings.
         a == b
             || ["ao", "ei", "gh", "uv", "sz"]
                 .iter()
                 .any(|pair| pair.contains(a) && pair.contains(b))
     };
-    // Some languages do not speak the first "h".
     let is_silent = |a: &[char], b: &[char]| a[0] == 'h' && b.first() == a.get(1);
     if !typos
         || shorter < 4
@@ -1328,15 +1195,12 @@ pub(crate) fn quality(query: &[char], word: &[char], typing: bool, typos: bool) 
         return 0.;
     }
     let allowed = if shorter < 9 { 1 } else { 2 };
-    // Four letters are too few for a changed letter. Only a missing one is an error.
     if shorter == 4 && longer != 5 {
         return 0.;
     }
-    // Do not compare each letter of a very long word.
     if longer - shorter > allowed + 3 {
         return 0.;
     }
-    // A word can have an error and another ending, but not in the first letters: "concert" is not "coincé".
     let ending = if shorter > 5 && common > 2 { 3 } else { 0 };
     if distance(query, word, ending) <= allowed || distance(word, query, ending) <= allowed {
         return TYPO;
@@ -1366,9 +1230,7 @@ struct Card {
     names: Part,
     terms: Part,
     translated: Vec<Vec<char>>,
-    /// The groups of `STATES` in the names.
     states: Vec<usize>,
-    /// The guide is only for a baby, or only for a child or a baby.
     person: Option<char>,
     text: Vec<Vec<char>>,
     urgent: bool,
@@ -1377,23 +1239,18 @@ struct Card {
 
 #[derive(Default)]
 struct Match {
-    /// The match in the names, the title or the terms.
     subject: f32,
     is_title: bool,
     is_name: bool,
-    /// The match is in the names, not only in the title.
     is_own_name: bool,
-    /// Only a word of the translation agrees.
     is_translated: bool,
     score: f32,
 }
 
 impl Card {
-    /// A word, a meaning, or both for a word that has this meaning.
     fn find(&self, word: Option<&[char]>, meaning: Option<char>, typing: bool) -> Match {
         let mut found = word.map_or_else(Match::default, |word| self.find_word(word, typing));
         if let Some(meaning) = meaning {
-            // A meaning has the same value in the names and in the terms.
             let has = |part: &Part| part.meanings.contains(&meaning);
             let is_same = has(&self.title) || has(&self.names) || has(&self.terms);
             found.is_title |= has(&self.title);
@@ -1414,7 +1271,6 @@ impl Card {
                 .fold(0., f32::max)
         };
         let best = |words: &[Vec<char>]| quality_in(words, true);
-        // Another form of the word is as good as the word, so the input order decides.
         let level = |quality: f32| if quality > TYPO { 1. } else { quality };
         let (in_title, in_names) = (best(&self.title.words), best(&self.names.words));
         let title = level(in_title);
@@ -1425,12 +1281,10 @@ impl Card {
         let score = if subject > 0. {
             subject
         } else {
-            // In a text, a vowel for a consonant at the end makes another word, for example "météo" and "meter".
             let other = |w: &[char]| {
                 let vowel = |w: &[char]| "aeiou".contains(w[4]);
                 word.len() == 5 && w.len() == 5 && word[..4] == w[..4] && vowel(word) != vowel(w)
             };
-            // More letters must agree than in a name: "recette" is not "recede".
             let far = |w: &[char]| {
                 let common = word.iter().zip(w).take_while(|(a, b)| a == b).count();
                 !(typing && w.starts_with(word)) && common * 4 < word.len().max(w.len()) * 3
@@ -1443,7 +1297,6 @@ impl Card {
         Match {
             subject,
             is_title: title > 0.,
-            // "Cheese" is near to "chest", so a spelling error alone is not a name.
             is_name: in_title.max(in_names) > TYPO,
             is_own_name: in_names > TYPO,
             is_translated: checked == 0. && translated > 0.,
@@ -1452,24 +1305,19 @@ impl Card {
     }
 }
 
-/// A subject of a complete text.
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
 pub struct TextSubject {
     pub id: String,
-    /// Two words of the text belong to the subject, or one word that names it and is not in other guides.
     pub is_certain: bool,
 }
 
 #[derive(uniffi::Object)]
 pub struct SearchIndex {
     cards: Vec<Card>,
-    /// The language of the interface.
     language: String,
 }
 
 impl SearchIndex {
-    /// Two or three words that together are a word of a title or a name: "heat stroke" is "heatstroke" and not a stroke.
-    /// "To die" has only stop words, because "die" is an article in German.
     fn join(&self, words: &[Word]) -> Vec<Word> {
         let mut joined = Vec::with_capacity(words.len());
         let mut rest = words;
@@ -1510,7 +1358,6 @@ impl SearchIndex {
                 let title = Part::new(&entry.title, &language);
                 let count =
                     |meaning: char| title.meanings.iter().filter(|m| **m == meaning).count();
-                // Each word for a baby is also a word for a child.
                 let person = match (count(IS_BABY), count(IS_CHILD)) {
                     _ if words(&entry.title)
                         .iter()
@@ -1536,7 +1383,6 @@ impl SearchIndex {
                     person,
                     names: Part::new(&entry.names, &language),
                     terms: Part::new(&entry.terms, &language),
-                    // A person, a blow or a fall is in the translations of many guides and does not tell the subject.
                     translated: words(&entry.translated)
                         .into_iter()
                         .filter(|word| !ranks.contains_key(word))
@@ -1552,7 +1398,6 @@ impl SearchIndex {
         Self { cards, language }
     }
 
-    /// The subjects of a complete sentence. `search` is for a person who still writes: it also finds the start of a word and each word in the text of a card.
     pub fn subjects(&self, text: &str, language: &str) -> Vec<TextSubject> {
         let text: String = text.chars().take(QUERY_LIMIT).collect();
         let all = words(&text);
@@ -1575,11 +1420,9 @@ impl SearchIndex {
             })
             .collect();
         let cards: Vec<&Card> = self.cards.iter().filter(|card| !card.general).collect();
-        // For each word, the value for each card: no match, a match, or a match in the name.
         let matches: Vec<Vec<(bool, bool)>> = terms
             .iter()
             .map(|(word, meanings)| {
-                // One word of a title does not make a quiet question urgent.
                 let is_name = |card: &Card, m: &Match| {
                     if card.urgent {
                         m.is_own_name
@@ -1587,9 +1430,7 @@ impl SearchIndex {
                         m.is_name
                     }
                 };
-                // A translated word does not tell a subject: "died" in the terms about grief must not hide "I want to die".
                 let is_subject = |m: &Match, least: f32| m.subject > least && !m.is_translated;
-                // They stay in the text, so the other word of "Is the road closed?" is not the only one.
                 let is_no_subject = vocabulary.other_words.contains(word)
                     || vocabulary.blood(word, language).is_some();
                 let find = |card: &&Card| {
@@ -1605,12 +1446,10 @@ impl SearchIndex {
                     }
                     let found: Vec<Match> = meanings
                         .iter()
-                        // A child is not a subject.
                         .filter(|meaning| !matches!(**meaning, IS_BABY | IS_CHILD))
                         .map(|&meaning| card.find(None, Some(meaning), false))
                         .filter(|found| is_subject(found, 0.))
                         .collect();
-                    // A person without breath is always the subject.
                     let is_name =
                         found.iter().any(|m| is_name(card, m)) || meanings.contains(&NO_BREATH);
                     (!found.is_empty(), !found.is_empty() && is_name)
@@ -1618,7 +1457,6 @@ impl SearchIndex {
                 cards.iter().map(find).collect()
             })
             .collect();
-        // "Water" and "house" are in the names of urgent guides and in many others, so one of them is not a subject.
         let others: Vec<usize> = terms
             .iter()
             .zip(&matches)
@@ -1642,7 +1480,6 @@ impl SearchIndex {
             if used.is_empty() && !has_state {
                 continue;
             }
-            // For an urgent guide, ordinary things need another word that is not one of them.
             let (things, strong): (Vec<usize>, Vec<usize>) = used
                 .iter()
                 .partition(|&&t| card.urgent && everyday[t].is_some());
@@ -1670,7 +1507,6 @@ impl SearchIndex {
                             || strong.iter().any(is_strong)),
             });
         }
-        // The steps for a baby are wrong for an adult. If the text names no baby or child, their guide is not certain beside another one.
         let is_named = |meaning: char| terms.iter().any(|term| term.1.contains(&meaning));
         let is_other = |id: &str| {
             cards.iter().any(|card| {
@@ -1690,7 +1526,6 @@ impl SearchIndex {
         found
     }
 
-    /// The IDs of the entries, best first. The last word can be incomplete.
     pub fn search(&self, query: &str) -> Vec<String> {
         let query: String = query.chars().take(QUERY_LIMIT).collect();
         let typing = query.chars().next_back().is_some_and(char::is_alphanumeric);
@@ -1704,12 +1539,10 @@ impl SearchIndex {
             let rank = ranks.get(word).copied().unwrap_or(Rank::Subject);
             let is_used = only_stop || !stop.contains(&word.0) || !meanings.is_empty();
             let word = is_used.then_some(&word.0[..]);
-            // "Not breathing" is more than "breathing", so it is a term of its own.
             let same = meanings
                 .first()
                 .copied()
                 .filter(|&meaning| meaning != NO_BREATH);
-            // The start of a longer word can look like a word with a meaning, for example "son" in "Sonja".
             let word = word.filter(|_| same.is_none() || typing && word == last);
             if is_used {
                 terms.push((word, same, rank));
@@ -1718,12 +1551,10 @@ impl SearchIndex {
             terms.extend(others.map(|&meaning| (None, Some(meaning), Rank::Subject)));
         }
         let amounts = words(AMOUNT);
-        // The subjects first, because a word for a person needs them.
         terms.sort_by_key(|term| term.2);
         let find = |card: &Card, word: Option<&[char]>, meaning, rank| {
             let found = card.find(word, meaning, typing && word == last);
             match word {
-                // "Мужа" is "муж". For other words, a stem of three letters is too short.
                 Some([stem @ .., 'a' | 'e' | 'i' | 'o' | 'u'])
                     if found.score == 0. && rank >= Rank::Person && short.contains(stem) =>
                 {
@@ -1732,8 +1563,6 @@ impl SearchIndex {
                 _ => found,
             }
         };
-        // The best words that an entry has are the subject: the blow in "my husband hits me", and the person in "mom phone".
-        // This is known before the first of them, so that one word for a person does not depend on another.
         let subject_rank = terms
             .iter()
             .find(|&&(word, meaning, rank)| {
@@ -1748,11 +1577,9 @@ impl SearchIndex {
         let mut in_title = vec![0; self.cards.len()];
         let mut has_topic = vec![false; self.cards.len()];
         let (mut total, mut known) = (0., 0);
-        // Also the words that no entry has: "concert tickets" is not about tickets for evacuation.
         let asked = terms.len();
         let mut matched = vec![0; self.cards.len()];
         let mut is_named = vec![false; self.cards.len()];
-        // The words about the subject, without a person.
         let mut asked_topics = 0;
         let mut topics = vec![0; self.cards.len()];
         for (word, meaning, rank) in terms {
@@ -1766,7 +1593,6 @@ impl SearchIndex {
                 .zip(&has_topic)
                 .map(|(card, &has_topic)| {
                     let found = find(card, word, meaning, rank);
-                    // Without a spelling error, and not in the text of a step. The call has the words of all urgent guides, so a person tells nothing about it.
                     if is_related && (card.general || !has_topic || found.subject < 1.) {
                         return Match::default();
                     }
@@ -1781,7 +1607,6 @@ impl SearchIndex {
             if count == 0 {
                 continue;
             }
-            // The translations and the steps of many guides have the words of a subject, for example "water" in German. The word must not lose its weight for that.
             let checked = matches
                 .iter()
                 .filter(|m| m.subject > 0. && !m.is_translated)
@@ -1791,7 +1616,6 @@ impl SearchIndex {
             } else {
                 count
             };
-            // A rare word tells more about the subject.
             let weight = (1. + self.cards.len() as f32 / count as f32).ln()
                 * if is_person { PERSON } else { 1. };
             total += weight;
@@ -1808,7 +1632,6 @@ impl SearchIndex {
                 topics[index] += usize::from(is_topic && is_checked);
             }
         }
-        // The complete query is the title.
         for index in 0..self.cards.len() {
             if known > 1 && in_title[index] == known {
                 subject[index] *= NAME;
@@ -1819,15 +1642,12 @@ impl SearchIndex {
             .filter(|&index| !self.cards[index].general)
             .map(|index| subject[index])
             .fold(0., f32::max);
-        // The query asks for the general card itself, and not for an emergency in the title of another card.
         let is_title = |general: bool| {
             (0..self.cards.len()).any(|index| {
                 self.cards[index].general == general && known > 0 && in_title[index] == known
             })
         };
         let asks_general = is_title(true) && !is_title(false);
-        // The general card has the words of all urgent entries, so "chlorine for water" finds it with words of different emergencies.
-        // It gives way only to an ordinary entry that has each word as its topic. A long report of an emergency almost never has such an entry.
         let is_ordinary = (0..self.cards.len()).any(|index| {
             !self.cards[index].urgent
                 && !self.cards[index].general
@@ -1844,10 +1664,8 @@ impl SearchIndex {
             })
             .filter_map(|index| {
                 let card = &self.cards[index];
-                // The word "child" alone does not tell which urgent guide is the right one.
                 let is_urgent =
                     card.general && score[index] > 0. || card.urgent && has_topic[index];
-                // An entry with the name of the subject comes before an urgent entry with only a term.
                 let level = if card.general && asks_general {
                     0
                 } else if card.general && is_ordinary {
@@ -1857,7 +1675,6 @@ impl SearchIndex {
                 } else {
                     3
                 };
-                // Another entry must have more than half of the known words. If only the text of its steps has them, it must have more than half of all words.
                 let is_near =
                     found[index] > total * 0.5 && (is_named[index] || matched[index] * 2 > asked);
                 (is_urgent || is_near).then_some((level, score[index], index))
@@ -1870,7 +1687,6 @@ impl SearchIndex {
     }
 }
 
-/// A state or a sign of danger to life in a complete text, also if no guide is about it.
 #[uniffi::export]
 pub fn tells_danger(text: &str, language: &str) -> bool {
     let text: String = text.chars().take(QUERY_LIMIT).collect();
@@ -1880,13 +1696,11 @@ pub fn tells_danger(text: &str, language: &str) -> bool {
         .is_empty()
 }
 
-/// The text is about a person or a place, and not about a preparation.
 pub(crate) fn is_here(text: &str, language: &str) -> bool {
     let here = &VOCABULARY.get(language).here;
     !is_plan(text, language) && words(text).iter().any(|word| is_in(here, word))
 }
 
-/// The text has a word of a preparation.
 pub(crate) fn is_plan(text: &str, language: &str) -> bool {
     let preparation = &VOCABULARY.get(language).preparation;
     words(text).iter().any(|word| is_in(preparation, word))
@@ -1896,7 +1710,6 @@ pub(crate) fn is_plan(text: &str, language: &str) -> bool {
 mod tests {
     use super::*;
 
-    /// "Sinəsi" (his chest) looks like a Polish word for a son, and "bolýar" (it is) like a Slavic word for pain.
     #[test]
     fn a_word_of_the_language_has_no_meaning_of_another_language() {
         for (language, text) in [
@@ -1916,7 +1729,6 @@ mod tests {
         SearchEntry {
             id: id.into(),
             title: title.into(),
-            // The first term is the name.
             names: terms.split(' ').next().unwrap_or("").into(),
             terms: terms.into(),
             translated: String::new(),
@@ -2078,7 +1890,6 @@ mod tests {
         }
     }
 
-    /// Each text had a word of a donation, a pressure or a group near the blood by accident, or had no known word for bleeding.
     #[test]
     fn an_ordinary_word_near_blood_does_not_hide_a_danger() {
         for (language, text) in [
@@ -2155,7 +1966,6 @@ mod tests {
                 .subjects("Is the bridge closed at night?", "en")
                 .is_empty()
         );
-        // "Road" is also in another guide, so it does not become certain when "closed" is no subject.
         let index = SearchIndex::new(
             vec![
                 SearchEntry {
@@ -2184,9 +1994,7 @@ mod tests {
     fn urgent_card_comes_first_and_the_general_card_after_it() {
         assert_eq!(index().search("кровотечение"), ["bleeding", "call"]);
         assert_eq!(index().search("ПОЖАР!"), ["fire", "call"]);
-        // The terms of both cards have the word.
         assert_eq!(index().search("огонь"), ["fire", "burns"]);
-        // Only this title has the word, so an urgent card with a weaker match is not first.
         assert_eq!(index().search("воду")[0], "water");
     }
 
@@ -2210,7 +2018,6 @@ mod tests {
         ] {
             assert!(tells_danger(text, language), "{text}");
         }
-        // A false mark also stops a translation.
         for (text, language) in [
             ("when does the concert end tonight", "en"),
             ("where can i buy a hand saw", "en"),
@@ -2257,17 +2064,13 @@ mod tests {
         let found = index.search("хлор для воды");
         assert_eq!(found[0], "safer");
         assert!(found.contains(&"call".into()));
-        // A word for an amount is not one more subject.
         for query in ["дозировка хлора для воды", "доза хлора для воды"]
         {
             assert_eq!(index.search(query)[0], "safer", "{query}");
         }
-        // The amount does not hide an emergency.
         assert_eq!(index.search("дозировка газ хлор")[0], "chemical");
         assert_eq!(index.search("доза хлор вода утонул")[0], "call");
-        // No entry has all the words, so the general card stays first.
         assert_eq!(index.search("хлор вода утонул фильтр")[0], "call");
-        // One emergency has all the words.
         assert_eq!(index.search("газ хлор")[..2], ["chemical", "call"]);
         assert_eq!(index.search("наводнение")[..2], ["flood", "call"]);
     }
@@ -2292,7 +2095,6 @@ mod tests {
                 assert_eq!(index.search(query)[0], "call", "{query}");
             }
             assert_eq!(index.search("пожар")[0], "fire");
-            // Not urgent: only its complete name finds it.
             let found = index.search("вызов телефон");
             assert_eq!(found.contains(&"call".into()), urgent);
             assert!(
@@ -2493,9 +2295,7 @@ mod tests {
             ids("When does the ferry run in winter?"),
             [("snow".to_string(), false)]
         );
-        // Not the start of "медицина".
         assert!(ids("Где купить мёд").is_empty() && ids("").is_empty());
-        // The general word "car" is also in other guides. With a second word, the subject is certain.
         let index = SearchIndex::new(
             vec![
                 SearchEntry {
@@ -2539,13 +2339,11 @@ mod tests {
             ("mon mari s'étouffe", "choking"),
             ("ma grand-mère AVC", "stroke"),
             ("chute de ma grand-mère", "fall"),
-            // One key, but another word than "Vater".
             ("water", "water"),
             ("no water", "water"),
         ] {
             assert_eq!(index.search(query)[0], id, "{query}");
         }
-        // Alone, the word is the subject.
         assert_eq!(index.search("grand-mère")[0], "fall");
     }
 
@@ -2563,7 +2361,6 @@ mod tests {
             ("удар по голове", "head"),
             ("удар током", "shock"),
             ("тепловой удар", "heat"),
-            // Alone, the word is the subject.
             ("ударило", "shock"),
         ] {
             assert_eq!(index.search(query)[0], id, "{query}");
@@ -2594,8 +2391,6 @@ mod tests {
         }
     }
 
-    /// The plan uses the same index. There a person can be the subject.
-    /// "Gestürzt" is a rare word, so the guide for a fall was before the guide for an unconscious person.
     #[test]
     fn a_fall_is_the_subject_without_another_one() {
         let index = SearchIndex::new(
@@ -2692,7 +2487,6 @@ mod tests {
             "en".into(),
         );
         assert_eq!(index.search("mąż mnie bije")[0], "violence");
-        // Only one of the two words is in the text.
         assert!(index.search("concert tickets").is_empty());
         assert_eq!(index.search("bus tickets"), ["evacuation"]);
         assert!(index.search("recette ").is_empty());
@@ -2779,12 +2573,9 @@ mod tests {
         assert_eq!(index.search("Blutung")[0], "bleeding");
         assert_eq!(index.search("Wasser ")[0], "cold-water");
         assert_eq!(index.search("Wehen")[0], "birth");
-        // A spelling error is permitted only in a checked word.
         assert_eq!(index.search("Blutumg "), ["bleeding"]);
         assert!(index.search("Wahen ").is_empty());
-        // Half of a text is not enough for a guide that is not urgent, and a fall is not about the tracks only.
         assert!(index.search("Kind gestürzt").is_empty());
-        // A translated word alone is not a subject of a complete text.
         assert!(index.subjects("Wehen", "de").is_empty());
 
         let index = SearchIndex::new(
@@ -2814,10 +2605,8 @@ mod tests {
         assert_eq!(index.search("mete"), ["gas"]);
     }
 
-    /// "My husband" tells who needs help. It must not lead to the guide on violence.
     #[test]
     fn a_word_for_a_spouse_is_not_a_subject() {
-        // A rare word is strong. The word for a spouse is in one guide, and "unconscious" is in many.
         let unconscious = "help unconscious сознания inconscient";
         let mut entries = vec![
             entry("call", "Call", "help", true),
@@ -2849,7 +2638,6 @@ mod tests {
         }
     }
 
-    /// The recovery position is only for a person who breathes.
     #[test]
     fn a_person_who_does_not_breathe_needs_resuscitation() {
         let adult = "resuscitation not breathing unconscious не дышит без сознания не дихає nie oddycha nieprzytomny atmet nicht bewusstlos ne respire pas inconscient no respira inconsciente non respira incosciente";
@@ -2924,7 +2712,6 @@ mod tests {
         ] {
             assert_eq!(first(query), "child", "{query}");
         }
-        // "Without" in Spanish has the same key as "son" in Polish, Russian and Ukrainian.
         assert_eq!(first("inconsciente sin respirar"), "adult");
     }
 
@@ -2938,7 +2725,6 @@ mod tests {
             "en".into(),
         );
         assert_eq!(index.search("kid swallowed something"), ["call", "child"]);
-        // The user can still write the name "Sonja".
         let names = SearchIndex::new(vec![entry("a", "Sonja", "", false)], "en".into());
         assert_eq!(names.search("son"), ["a"]);
     }
@@ -2963,7 +2749,6 @@ mod tests {
         ] {
             index.search(&query);
         }
-        // Only the first letters count.
         assert_eq!(
             index.search(&format!("пожар{}кровь", " ".repeat(QUERY_LIMIT))),
             ["fire", "call"]
@@ -2979,7 +2764,6 @@ mod tests {
         }
     }
 
-    /// The rules for the text, without a guide.
     #[test]
     fn a_sign_of_danger_needs_no_guide() {
         for text in [
@@ -3015,11 +2799,9 @@ mod tests {
             let language = if text.is_ascii() { "en" } else { "ru" };
             assert!(!tells_danger(text, language), "{text}");
         }
-        // The same word is a fire in German.
         assert!(tells_danger("Brand in der Küche", "de"));
     }
 
-    /// `states` finds the same state in each language by its place in the list.
     #[test]
     fn each_language_has_each_frequent_state() {
         for (language, groups) in STATES {

@@ -4,7 +4,6 @@ import CryptoKit
 import SwiftUI
 import UIKit
 
-/// Records a track, leads back along a track, and leads along a route. It reads the position only while one of them runs.
 @Observable @MainActor
 final class Navigator {
     static let shared = Navigator()
@@ -16,7 +15,6 @@ final class Navigator {
         fileprivate var filter = TrackFilter()
         fileprivate var buffer: [TrackPoint] = []
         fileprivate var saved = Date.now
-        /// The length of the track before this recording continued it.
         fileprivate var earlier = 0.0
         var meters: Double { earlier + filter.meters }
     }
@@ -30,30 +28,24 @@ final class Navigator {
         let area: TileHeader
         var search = Search.none
         fileprivate var searched = Date.distantPast
-        /// A start that the user selected on the map can be the position of another person. The app replaces it with the position of the iPhone.
         fileprivate(set) var startsHere: Bool
     }
 
     enum Problem { case denied, imprecise, lost }
 
     private(set) var recording: Recording?
-    /// The line of the track that is recorded. It is not in the memory while the plan is locked.
     private(set) var recorded: [TrackPoint]?
     private(set) var back: TrackGuide?
     @ObservationIgnored private var backID: UUID?
-    /// A saved track on the map.
     var shown: Track?
     private(set) var drive: Drive?
     private(set) var fix: Fix?
     private(set) var heading: Double?
     private(set) var problem: Problem?
-    /// A full storage ended the recording. This text must not hide a problem with the position.
     private(set) var notSaved = false
-    /// The saved tracks of the open plan, and the files that it cannot read.
     private(set) var tracks: [Track]?
     private(set) var unreadable: [UUID] = []
     private(set) var savesPower = ProcessInfo.processInfo.isLowPowerModeEnabled
-    /// The track that a sudden end of the app stopped.
     private(set) var interrupted: UUID?
     private(set) var hasVoice: Bool?
     var speaks: Bool { didSet { settings.set(!speaks, forKey: Self.silentKey); if !speaks { stopVoice() } } }
@@ -70,11 +62,8 @@ final class Navigator {
     @ObservationIgnored private var watch: Task<Void, Never>?
     @ObservationIgnored private var lastGood: Date?
     @ObservationIgnored private var isInBackground = false
-    /// Each lock changes this number. A read that started before the lock must not show its result.
     @ObservationIgnored private var locks = 0
-    /// Receives each text that the app says. Only the tests set it.
     @ObservationIgnored var onSay: ((String) -> Void)?
-    /// The tests send their own positions.
     @ObservationIgnored private let usesFeed: Bool
 
     init(store: TrackStore = .standard, settings: UserDefaults = .standard, usesFeed: Bool = true) {
@@ -86,15 +75,12 @@ final class Navigator {
         }
     }
 
-    /// The screen has something to show.
     var hasPanel: Bool { isActive || problem != nil || notSaved }
     var isGuiding: Bool { back != nil || drive != nil }
     var isActive: Bool { recording != nil || back != nil || drive != nil }
 
     private func update() {
-        // A recording needs no screen.
         KeepAwake.set(isGuiding, for: self)
-        // A recording can continue, but a direction must not.
         if !isGuiding { stopVoice() }
         if isActive, feed == nil {
             (problem, lastGood) = (nil, .now)
@@ -121,8 +107,6 @@ final class Navigator {
         self.savesPower = savesPower
         if isActive { update() }
     }
-
-    // MARK: Positions
 
     func receive(_ event: PositionFeed.Event) {
         switch event {
@@ -151,9 +135,6 @@ final class Navigator {
         if back != nil || drive != nil { say(app.text("There is no position now. Look at the map and the signs.", table: "Navigation")) }
     }
 
-    // MARK: Recording
-
-    /// Starts a new track, or continues one.
     func record(_ track: Track? = nil, key: Curve25519.KeyAgreement.PrivateKey) {
         guard recording == nil else { return }
         do {
@@ -162,7 +143,6 @@ final class Navigator {
             recorded = track?.points ?? []
             settings.set(id.uuidString, forKey: Self.recordingKey)
             (interrupted, problem, notSaved) = (nil, nil, false)
-            // The user must not delete the file that the app writes.
             tracks?.removeAll { $0.id == id }
             if shown?.id == id { shown = nil }
         } catch { notSaved = true }
@@ -187,7 +167,6 @@ final class Navigator {
             (recording.buffer, recording.saved) = ([], .now)
             self.recording = recording
         } catch {
-            // The part that is in the file stays. The app must not show that it still records.
             notSaved = true
             endRecording()
         }
@@ -197,7 +176,6 @@ final class Navigator {
         save()
         let id = recording?.id
         endRecording()
-        // A track without two points shows no way.
         if let id, let key, let track = try? store.read(id, key), track.points.count < 2 { try? store.remove(id) }
         if let key { await load(key) }
     }
@@ -236,32 +214,25 @@ final class Navigator {
         if interrupted == id { forgetInterrupted() }
     }
 
-    /// The tracks are a part of the plan. The recording continues, but the app cannot show its line.
-    /// A guidance to a private place ends. Only a way back and a guidance to a meeting point continue in the background.
     func lock() {
         locks += 1
         save()
         (tracks, recorded, shown) = (nil, nil, nil)
         unreadable = []
-        // A person who puts the iPhone into the pocket still needs the directions. The screen shows them only after the plan is open.
         if !isInBackground { (back, backID) = (nil, nil) }
         if let drive, !drive.startsHere || (drive.destination.isPrivate && !(isInBackground && drive.destination.isMeetingPoint)) { self.drive = nil }
         update()
     }
 
-    /// The recording and the guidance continue in the background. Call this before the lock.
     func enterBackground() {
         isInBackground = true
         save()
     }
 
-    /// The first position after a pause needs some time.
     func enterForeground() {
         isInBackground = false
         if isActive { lastGood = .now }
     }
-
-    // MARK: Back along a track
 
     @discardableResult
     func goBack(along track: Track, _ app: AppLocale) -> Bool {
@@ -273,7 +244,6 @@ final class Navigator {
         return true
     }
 
-    /// Ends the recording first, because the way back must not become a part of the track.
     func goBack(key: Curve25519.KeyAgreement.PrivateKey, _ app: AppLocale) async -> Bool {
         guard let id = recording?.id else { return false }
         let locks = locks
@@ -303,8 +273,6 @@ final class Navigator {
             }
         }
     }
-
-    // MARK: Along a route
 
     func follow(_ route: Route, from origin: MapModel.Origin, to destination: Destination, by mode: RouteMode, in area: SavedArea, _ app: AppLocale) {
         guard let tiles = area.routes, route.line.count > 1 else { return }
@@ -349,7 +317,6 @@ final class Navigator {
             do throws(RouteError) { result = .success(try await RouteEngine.shared.route(in: drive.tiles, from: fix.coordinate, to: destination.coordinate, by: mode)) }
             catch { result = .failure(error) }
         } else { result = .failure(.outside) }
-        // The user can end the guidance or come back to the route during the search.
         guard self.drive?.destination == destination, self.drive?.guide.mode == mode, self.drive.map({ $0.guide.follower.isOff || !$0.startsHere }) == true else { return }
         switch result {
         case let .success(route) where route.line.count > 1:
@@ -362,14 +329,11 @@ final class Navigator {
         }
     }
 
-    // MARK: Speech
-
     private func prepareVoice() {
         let language = app.language.rawValue
         guard voice?.language != language else { return }
         hasVoice = nil
         Task {
-            // The first list of the voices can take more than one second.
             let found = await Task.detached { PhraseSpeaker.voice(for: language) }.value
             voice = (language, found)
             hasVoice = found != nil
@@ -381,7 +345,6 @@ final class Navigator {
     private func say(_ text: String) {
         onSay?(text)
         if UIAccessibility.isVoiceOverRunning {
-            // VoiceOver reads the text also if the voice is off. Two voices at the same time are not clear.
             var message = AttributedString(text)
             message.accessibilitySpeechAnnouncementPriority = .high
             AccessibilityNotification.Announcement(message).post()
@@ -411,11 +374,9 @@ extension AppLocale {
         }
     }
 
-    /// The spoken text of a turn. The screen shows the same words.
     func announcement(_ route: Route, _ step: Int, _ meters: Double, isNow: Bool) -> String {
         let item = route.steps[step]
         let name = ([title(item.turn)] + item.streets.prefix(1)).joined(separator: ", ")
-        // Steps of 10 m are clear in a spoken text.
         let way = distance(max(10, (meters / 10).rounded() * 10))
         return isNow ? name : text("In \(way): \(name)", table: "Navigation")
     }

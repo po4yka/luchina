@@ -2,7 +2,6 @@ import Network
 import SwiftUI
 import WebKit
 
-/// Gives the pages of a book to the web view. The headers permit only content from the same book and no scripts.
 @MainActor final class BookPages: NSObject, WKURLSchemeHandler {
     static let scheme = "book"
     static let policy = "default-src 'none'; img-src book: data:; media-src book: data:; font-src book: data:; style-src book: 'unsafe-inline'; form-action 'none'; base-uri 'none'"
@@ -25,7 +24,6 @@ import WebKit
         active.insert(id)
         Task {
             let page: BookPage? = if let url = task.request.url { await load(Self.path(url)) } else { nil }
-            // The web view raises an exception if a stopped task gets an answer.
             guard active.remove(id) != nil else { return }
             guard let page, let url = task.request.url, let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: [
                 "Content-Type": page.type.hasPrefix("text/") && !page.type.contains("charset") ? page.type + "; charset=utf-8" : page.type,
@@ -52,21 +50,16 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }
 }
 
-/// Shows untrusted pages without a network, scripts or saved data.
 @MainActor @Observable final class BookBrowser: NSObject, WKNavigationDelegate {
     private(set) var canGoBack = false
     private(set) var canGoForward = false
     var pageFailed = false
-    /// An address outside the book that the user selected. The app does not open it.
     var external: URL?
 
-    /// WebKit connects to a site for `preconnect` before it asks the navigation delegate, and it does not use the proxy.
     private static let rules = Task { @MainActor in
         try await WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "books", encodedContentRuleList: #"[{"trigger":{"url-filter":"^https?:"},"action":{"type":"block"}},{"trigger":{"url-filter":"^wss?:"},"action":{"type":"block"}}]"#)
     }
 
-    /// WebKit also connects to the site of a link when the user taps it, before it asks the navigation delegate. A closed shadow tree hides its links, so the script cancels each tap and then does only what is permitted.
-    /// A long press on a link would start to drag its address.
     private static let links = """
     addEventListener('dragstart', event => event.preventDefault(), true)
     addEventListener('click', event => {
@@ -84,7 +77,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }, true)
     """
 
-    /// A page of DevDocs keeps an empty column of 256 points for a list that its script would show. On an iPhone this leaves no space for the text.
     private static let layout = """
     const style = document.createElement('style')
     style.textContent = `
@@ -93,7 +85,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     document.head?.append(style)
     """
 
-    /// A long address or a wide table of a manual would make the full page wider than the iPhone. An address wraps, and a table scrolls in its own block and stays a table for VoiceOver.
     private static let wide = """
     const fit = document.createElement('style')
     fit.textContent = `
@@ -111,8 +102,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }
     """
 
-    /// Most manuals have only light colors. In the dark appearance such a page gets inverted colors, and its pictures keep their own colors on a white background, because black lines on a transparent background would be invisible. A page with its own dark colors does not change.
-    /// Other books stay light: a label that lies on a picture, as on the maps of Wikipedia, would become white on a light picture.
     private static let dark = """
     const colors = document.createElement('style')
     colors.textContent = `
@@ -125,14 +114,12 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         const root = document.documentElement
         root.classList.remove('luchina-light')
         const colors = [document.body, root].filter(Boolean).map(item => getComputedStyle(item).backgroundColor)
-        // Other forms such as `oklch()` have other numbers. Such a page keeps its colors.
         if (!colors.every(color => /^rgba?\\(/.test(color))) return
         const color = colors.map(color => color.match(/[\\d.]+/g).map(Number)).find(([, , , alpha = 1]) => alpha > 0.5)
         const isLight = color ? color[0] + color[1] + color[2] > 382 : !getComputedStyle(root).colorScheme.includes('dark')
         root.classList.toggle('luchina-light', isLight)
     }
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invert)
-    // The style sheets of the page can arrive after this script.
     addEventListener('load', invert)
     invert()
     """
@@ -147,7 +134,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     @ObservationIgnored private var decision = 0
     @ObservationIgnored private var redirected = false
     @ObservationIgnored private var restarted = false
-    /// The text to show after the next load.
     @ObservationIgnored private var passage: String?
     @ObservationIgnored private let isManual: Bool
 
@@ -155,24 +141,19 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         self.isManual = isManual
         self.resolve = resolve
         let setup = WKWebViewConfiguration()
-        // Nothing about the reading stays on the disk.
         setup.websiteDataStore = .nonPersistent()
-        // One more barrier: a request that the page policy does not cover goes to a closed port of this iPhone.
         setup.websiteDataStore.proxyConfigurations = [ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: 9))]
         setup.defaultWebpagePreferences.allowsContentJavaScript = false
-        // This check can ask a server about an address.
         setup.preferences.isFraudulentWebsiteWarningEnabled = false
         setup.mediaTypesRequiringUserActionForPlayback = .all
         setup.setURLSchemeHandler(BookPages(load: load), forURLScheme: BookPages.scheme)
         view = WKWebView(frame: .zero, configuration: setup)
         super.init()
-        // A preview of a link would open the address.
         view.allowsLinkPreview = false
         view.navigationDelegate = self
         view.configuration.userContentController.add(OutsideLinks { [weak self] in self?.external = $0 }, contentWorld: .defaultClient, name: "outside")
         setTextSize(100)
         view.accessibilityIdentifier = "book.page"
-        // A link to a section of the same page calls no navigation delegate. WebKit changes these values on the main thread.
         observers = [\.canGoBack, \WKWebView.canGoForward].map { value in
             view.observe(value) { [weak self] _, _ in
                 MainActor.assumeIsolated {
@@ -183,7 +164,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         }
     }
 
-    /// Selects the passage and scrolls to it. If the page does not have this text, it stays at its start.
     func open(_ path: String, passage: String? = nil) {
         guard let url = BookPages.url(path) else { return }
         self.passage = passage
@@ -196,7 +176,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         }
     }
 
-    /// The scripts of the app run even though the scripts of a page do not. `-webkit-text-size-adjust` is not suitable, because it increases text in `em` and `rem` units again at each level. A page without a viewport has the width of a desktop.
     func setTextSize(_ percent: Int) {
         let script = """
         if (!document.querySelector('meta[name=viewport]')) {
@@ -226,15 +205,12 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         let (current, isRedirect) = (decision, redirected)
         redirected = false
         let found = await resolve(BookPages.path(url))
-        // The user selected another page during the wait.
         guard current == decision else { return .cancel }
-        // A damaged book can send a redirect to itself.
         guard let path = found, !isRedirect || path == BookPages.path(url) else {
             pageFailed = true
             return .cancel
         }
         if path == BookPages.path(url), action.targetFrame != nil { return .allow }
-        // The relative links of a page need its own address and not the address of the redirect.
         var target = BookPages.url(path).flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) }
         target?.percentEncodedFragment = URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedFragment
         if let target = target?.url {
@@ -245,7 +221,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }
 
     func webView(_: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
-        // The web view can also convert Office files and web archives. A book does not need them.
         let type = response.response.mimeType ?? ""
         if response.canShowMIMEType, type.hasPrefix("image/") || Self.types.contains(type) { return .allow }
         pageFailed = true
@@ -255,7 +230,6 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     func webView(_ view: WKWebView, didFinish _: WKNavigation?) {
         guard let passage else { return }
         self.passage = nil
-        // The app adds spaces and signs between the parts of a page, for example between the cells of a table, so compare only the other characters.
         let script = """
         const plain = text => text.replace(/\\[\\d+\\]|[\\s\\u00ad\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u206f\\ufeff^]/g, '')
         const wanted = plain(passage)
@@ -271,14 +245,12 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     func webView(_: WKWebView, didFailProvisionalNavigation _: WKNavigation?, withError error: any Error) { fail(error) }
     func webView(_: WKWebView, didFail _: WKNavigation?, withError error: any Error) { fail(error) }
 
-    /// The system can end the process of the page to get memory. A page that ends it again is not usable.
     func webViewWebContentProcessDidTerminate(_ view: WKWebView) {
         if restarted { pageFailed = true } else { view.reload() }
         restarted = true
     }
 
     private func fail(_ error: any Error) {
-        // A newer page or `decidePolicyFor` stops an earlier one. Only the handler of the book reports a missing page.
         if (error as? URLError)?.code == .fileDoesNotExist { pageFailed = true }
     }
 }
