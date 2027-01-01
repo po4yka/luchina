@@ -8,7 +8,7 @@ final class MapFlowTests: XCTestCase {
 
     override func setUp() async throws { continueAfterFailure = false }
 
-    private func open(_ locale: String, large: Bool = false, sensors: String = "on", images: Bool = false) throws {
+    private func open(_ locale: String, large: Bool = false, sensors: String = "on", images: Bool = false, arguments: [String] = []) throws {
         let server = try PackageServer()
         self.server = server
         func sample(_ name: String, _ type: String) throws -> Data {
@@ -26,7 +26,7 @@ final class MapFlowTests: XCTestCase {
                                "-packageTest", "ui-" + UUID().uuidString.lowercased(),
                                "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\"",
                                // A stopped run can leave the images on.
-                               "-mapImages", "NO"]
+                               "-mapImages", "NO"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", images ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
         app.openTab(3)
@@ -346,6 +346,44 @@ final class MapFlowTests: XCTestCase {
             XCTAssertFalse(app.buttons["Test square"].exists)
             tap(app.buttons["places.close"])
         }
+    }
+
+    /// The position of the sensor simulation is synthetic and inside the sample map.
+    func testAFamilyPositionOpensOnTheMapAndGoesAwayAfterALock() throws {
+        try open("en-001", arguments: ["-trustedPeer"])
+        app.openTab(1)
+        tap(app.buttons["private.unlock"])
+        tap(app.buttons["family.members"])
+        tap(app.buttons["member.row"].firstMatch)
+        let consent = app.switches["member.location"].firstMatch
+        XCTAssertTrue(app.reach(consent))
+        consent.switches.firstMatch.tap()
+        tap(app.buttons["editor.save"])
+        XCTAssertTrue(app.buttons["editor.save"].waitForNonExistence(timeout: 8))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["family.addStatus"])
+        tap(app.buttons["I’m OK"])
+        tap(app.buttons["status.location"])
+        XCTAssertTrue(element("location.coordinates").waitForExistence(timeout: 8))
+        tap(app.buttons["editor.save"])
+        XCTAssertTrue(app.buttons["editor.save"].waitForNonExistence(timeout: 8))
+        if app.buttons["sheet.close"].waitForExistence(timeout: 3) { app.buttons["sheet.close"].tap() }
+        tap(app.buttons["family.update"].firstMatch)
+        tap(app.buttons["location.map"])
+        let mark = app.buttons["map.mark"]
+        XCTAssertTrue(mark.waitForExistence(timeout: 15), app.debugDescription)
+        // The mark has the time, so the position does not look current later.
+        XCTAssertTrue(mark.label.contains(" · "), mark.label)
+        XCTAssertTrue(element("map.drawn").waitForExistence(timeout: 30))
+        XCTAssertFalse(element("map.notice").exists)
+        capture("family-position")
+        app.openTab(1)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["Lock"])
+        app.openTab(3)
+        XCTAssertTrue(app.buttons["map.places"].waitForExistence(timeout: 15))
+        XCTAssertFalse(mark.exists)
+        capture("family-position-locked")
     }
 
     /// The system makes a picture of the app for the app switcher.

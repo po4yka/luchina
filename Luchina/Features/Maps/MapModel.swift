@@ -40,7 +40,7 @@ final class MapModel {
     }
 
     /// A screen that another tab asks the map to open.
-    enum Opening: Equatable { case places(PlaceKind), route(Destination) }
+    enum Opening: Equatable { case places(PlaceKind), route(Destination), point(Destination) }
 
     private(set) var state = State.loading
     var opening: Opening? { didSet { if opening != nil { openings += 1 } } }
@@ -60,12 +60,16 @@ final class MapModel {
     var drawingFailed = false
     private(set) var command: Command?
     private(set) var destination: Destination?
+    /// One position from a family status. It stays when the user selects another map.
+    private(set) var marked: Destination?
     var mode = RouteMode.walking
     private(set) var route = RouteState.none
     private(set) var isLocating = false
     private(set) var locationFailed = false
     /// The map showed the meeting points or a private route, so its position can tell where they are. This stays after the user removes the route.
     @ObservationIgnored private var showedPrivate = false
+    /// The map showed a family position. A start from the middle of the map can be exactly this position, also after the mark is removed.
+    @ObservationIgnored private var showedMark = false
     /// After a lock, the start stays only for the public route.
     @ObservationIgnored private var keepsStart = false
     @ObservationIgnored private var request = 0
@@ -160,6 +164,24 @@ final class MapModel {
         Task { await RouteEngine.shared.close() }
         (origin, selected, address, center, zoom, command) = (.center, nil, nil, nil, nil, nil)
         (isDrawn, drawingFailed, locationFailed, showedPrivate) = (false, false, false, false)
+        showedMark = false
+        if let marked { mark(marked) }
+    }
+
+    func mark(_ destination: Destination) {
+        // The live position must not move the map away from the mark.
+        (marked, follows) = (destination, false)
+        if destination.isPrivate { (showedPrivate, showedMark) = (true, true) }
+        guard area?.header.contains(destination.coordinate) == true else { return }
+        // A new map view starts at this position. A visible one needs the command.
+        (center, zoom, command) = (destination.coordinate, 15.5, Command(action: .show(destination.coordinate)))
+    }
+
+    func removeMark() { marked = nil }
+
+    var isMarkOutside: Bool {
+        guard let area, let marked else { return false }
+        return !area.header.contains(marked.coordinate)
     }
 
     func show(_ place: Place) {
@@ -197,7 +219,16 @@ final class MapModel {
 
     /// A lock can occur while the map is not visible.
     func forgetPrivateRoute() {
-        if case let .route(destination) = opening, destination.isPrivate { opening = nil }
+        switch opening {
+        case let .route(destination), let .point(destination): if destination.isPrivate { opening = nil }
+        case .places, nil: break
+        }
+        if marked?.isPrivate == true { marked = nil }
+        if showedMark, case .point = origin {
+            removeRoute()
+            origin = .center
+        }
+        showedMark = false
         if destination?.isPrivate == true { removeRoute() }
         guard showedPrivate else { return }
         (showedPrivate, follows) = (false, false)
@@ -211,8 +242,8 @@ final class MapModel {
     func forgetAll() {
         keepsStart = false
         removeRoute()
-        (opening, selected, address, center, zoom) = (nil, nil, nil, nil, nil)
-        (origin, showedPrivate, follows, locationFailed) = (.center, false, false, false)
+        (opening, selected, address, marked, center, zoom) = (nil, nil, nil, nil, nil, nil)
+        (origin, showedPrivate, showedMark, follows, locationFailed) = (.center, false, false, false, false)
         command = Command(action: .area)
         openings += 1
     }
@@ -267,7 +298,7 @@ final class MapModel {
 
     private static func position() async -> GeoPoint? {
         switch SensorSimulation.mode {
-        case nil: await LocationField.read()
+        case nil: if case let .found(point) = await LocationReader.read() { point } else { nil }
         case "denied": nil
         default: GeoPoint(latitude: 42.5063, longitude: 1.5218, accuracy: 12, date: .now)
         }

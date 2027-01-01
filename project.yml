@@ -38,7 +38,7 @@ targets:
     platform: iOS
     sources:
       - path: Luchina
-        excludes: [Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones]
+        excludes: [Info.plist, WiFiAware, Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones]
       # A folder reference: a new guide file needs no project change.
       - path: Luchina/Resources/Guides
         type: folder
@@ -72,9 +72,13 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina
         SWIFT_OBJC_BRIDGING_HEADER: Luchina/Data/Books/Books-Bridging.h
         # The build adds the other keys. A list of Bonjour services has no build setting.
-        INFOPLIST_FILE: Luchina/Info.plist
+        INFOPLIST_FILE: Luchina/$(WIFI_AWARE_FOLDER_$(LUCHINA_WIFI_AWARE))Info.plist
         # A language model for MLX needs more memory than iOS gives an app without this permission, see docs/MODELS.md.
-        CODE_SIGN_ENTITLEMENTS: Luchina/Luchina.entitlements
+        CODE_SIGN_ENTITLEMENTS: Luchina/$(WIFI_AWARE_FOLDER_$(LUCHINA_WIFI_AWARE))Luchina.entitlements
+        # YES only after each App ID has the Wi-Fi Aware capability, see "Wi-Fi Aware" in docs/SHARING.md. Until then, a build for an iPhone with YES has no valid signature.
+        LUCHINA_WIFI_AWARE: "NO"
+        WIFI_AWARE_FOLDER_NO: ""
+        WIFI_AWARE_FOLDER_YES: WiFiAware/
         INFOPLIST_KEY_CFBundleDisplayName: Luchina
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Exchange statuses, messages and the plan with trusted iPhones nearby.
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.

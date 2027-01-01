@@ -67,7 +67,7 @@ class GuideSceneTests(unittest.TestCase):
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (212, 220))
+        self.assertEqual((total, linked), (211, 219))
         self.assertEqual(boards["pair"]["fell-through-ice/2"]["scene"], "iceVoice")
         self.assertNotIn("iceVoice", hidden)
         self.assertEqual(boards["body"]["home-fire/3"]["scene"], "smokeCrawl")
@@ -77,9 +77,9 @@ class GuideSceneTests(unittest.TestCase):
                      if group == "Study" and state == "withdrawn"]
         self.assertCountEqual(hidden, withdrawn, "The app hides these studies. Compare each one with the current step and "
                               "renew its code in StudySources.json, or delete the study")
-        for group, count in (("pair", 84), ("body", 85), ("hand", 42)):
+        for group, count in (("pair", 83), ("body", 85), ("hand", 42)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 496)
+        self.assertEqual(len(studies), 526)
         # Two object studies now share one step. Count and verify both studies.
         self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
         self.assertNotIn("tick-bite/2", boards["objects"])
@@ -87,7 +87,7 @@ class GuideSceneTests(unittest.TestCase):
         revisions = verifier["load"](verifier["DESIGNS"] / "revisions.json")
         companions = {scene for scene, row in revisions.items() if row.get("companion") == "tickLift"}
         self.assertEqual(companions, {"tickTips"})
-        self.assertEqual(len(set(boards["objects"].values()) | companions), 275)
+        self.assertEqual(len(set(boards["objects"].values()) | companions), 305)
 
     def test_fire_studies_match_current_guides_and_steps(self):
         guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "vehicle-fire",

@@ -76,7 +76,7 @@ struct MapScreen: View {
     }
 
     private func map(_ area: SavedArea, _ glyphs: String?) -> some View {
-        MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session),
+        MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session) + (marked.map { [MapPin(name: $0.name ?? "", coordinate: $0.coordinate)] } ?? []),
                   destination: destination, line: line, live: navigator.fix, track: track) { panel = .place($0) }
             // A new version of the package has another file.
             .id(area.id)
@@ -108,6 +108,7 @@ struct MapScreen: View {
                 case nil: return
                 case let .places(kind): panel = .kind(kind)
                 case let .route(destination): if isOpen || !destination.isPrivate { panel = .route(destination) }
+                case let .point(destination): if isOpen || !destination.isPrivate { model.mark(destination) }
                 }
                 model.opening = nil
             }
@@ -155,6 +156,8 @@ struct MapScreen: View {
         guard let destination = navigator.drive?.destination ?? model.destination, isOpen || !destination.isPrivate else { return nil }
         return destination
     }
+
+    private var marked: Destination? { model.marked.flatMap { isOpen || !$0.isPrivate ? $0 : nil } }
 
     /// The way back, the line that is recorded, or a saved track. All of them need an unlocked plan.
     private var track: [[CLLocationCoordinate2D]] {
@@ -207,6 +210,8 @@ struct MapScreen: View {
             app.text("Your position is not available. Touch and hold the map to select a point.", table: "Maps")
         } else if model.isOutside {
             app.text("Your position is outside this map.", table: "Maps")
+        } else if marked != nil, model.isMarkOutside {
+            app.text("This position is outside the open map. Select another saved map, or use the coordinates.", table: "Location")
         } else if glyphs == nil {
             app.text("The map has no names, because the app cannot save its letters. Free some storage, and open the app again.", table: "Maps")
         } else { nil }
@@ -226,6 +231,7 @@ struct MapScreen: View {
 
     private func bar(_ area: SavedArea) -> some View {
         VStack(alignment: .leading, spacing: 8) {
+            if let marked, marked != destination { markBar(marked) }
             if navigator.hasPanel {
                 GuidancePanel(navigator: navigator, openSteps: { panel = .steps }, openTracks: { panel = .tracks })
             }
@@ -285,6 +291,28 @@ struct MapScreen: View {
 }
 
 extension MapScreen {
+    /// The name has the time of the position. A tap opens the route.
+    fileprivate func markBar(_ destination: Destination) -> some View {
+        HStack(spacing: 12) {
+            Button {
+                Task {
+                    // The middle of the map is the position itself, so it is not a start.
+                    if model.origin == .center { await model.locate() }
+                    panel = .route(destination)
+                }
+            } label: {
+                Label(destination.name ?? "", systemImage: "arrow.triangle.turn.up.right.diamond.fill").frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .disabled(model.isLocating)
+            .accessibilityHint(app.text("Route to the selected point", table: "Maps"))
+            .accessibilityIdentifier("map.mark")
+            Button(app.text("Remove the position from the map", table: "Location"), systemImage: "xmark") { model.removeMark() }
+                .labelStyle(.iconOnly).buttonStyle(MapButton())
+                .accessibilityIdentifier("map.mark.remove")
+        }
+    }
+
     fileprivate func routeBar(_ destination: Destination) -> some View {
         HStack(spacing: 12) {
             Button { panel = .route(destination) } label: {

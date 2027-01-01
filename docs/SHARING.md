@@ -121,15 +121,62 @@ The sender selects a file with the system dialog, also on a USB-C drive, and one
 
 ### Wi-Fi Aware
 
-Wi-Fi Aware connects two iPhones directly, but iOS must pair them first. It is off, because the signing team does not have the capability now. The owner wants it in the future. The code compiles and stays in [ShareChannel](../Luchina/Features/Sharing/ShareChannel.swift) and [FilesView](../Luchina/Features/Sharing/FilesView.swift). No person tested it, and a simulator cannot. The app hides the pairing while `Info.plist` has no Wi-Fi Aware service.
+Wi-Fi Aware connects two iPhones directly, but iOS must pair them first. **It is off for all users.** It stays off until the owner does the steps in [Turn on Wi-Fi Aware](#turn-on-wi-fi-aware). The code is in [ShareChannel](../Luchina/Features/Sharing/ShareChannel.swift), [ShareServer](../Luchina/Features/Sharing/ShareServer.swift) and [FilesView](../Luchina/Features/Sharing/FilesView.swift). No person tested it on an iPhone, and a simulator does not support it. The app does not show the pairing while `Info.plist` has no Wi-Fi Aware service or if the iPhone does not support it. Large files over local Wi-Fi work without it.
 
-The [article from Apple](https://developer.apple.com/documentation/wifiaware/adopting-wi-fi-aware) requires the entitlement and the service. The pages that were read on 27 December 2026 do not say which accounts can use the capability or if Apple must approve it. The owner must check this in the developer account.
+#### Who can use it
 
-1. In the developer account, open the App ID of each configuration (release, `.debug`, `.beta` and `.rc`) and turn on Wi-Fi Aware. If the list does not show it, ask Apple Developer Support. Then create the provisioning profiles again.
-2. Create `Luchina/Luchina.entitlements` with the array `com.apple.developer.wifi-aware` and the strings `Publish` and `Subscribe`. Set `CODE_SIGN_ENTITLEMENTS: Luchina/Luchina.entitlements` for the app in `project.yml`.
-3. In `Luchina/Info.plist`, add the dictionary `WiFiAwareServices` with the key `_luchina-file._tcp`. Its value has two empty dictionaries, `Publishable` and `Subscribable`. Apple states that the framework ends the app if both keys are absent.
-4. Run `xcodegen generate` and change the test `Wi-Fi Aware is off without its entitlement`.
-5. On two iPhones, pair them in Large files. Turn off the router and send 5 GB with an interruption. Check that iOS shows the device names only during the pairing.
+These facts come from Apple. They were read on 1 January 2027.
+
+| Question | Answer | Source |
+| --- | --- | --- |
+| Account | The Apple Developer Program and the Apple Developer Enterprise Program. A free account (Personal Team) and the university program are not in the list. | The list of capabilities in Xcode 27.3 (27C47), entry `WIFI_AWARE`, field `validTeamTypes` |
+| Approval | Apple does not need to approve it, also not for distribution: `distributionApprovalRequired` and `canRequestFromPortal` are `false`. | The same entry |
+| Distribution | Development, ad hoc, App Store Connect and Developer ID | The same entry, field `distributionTypes` |
+| iPhone | iPhone 12 and later | [Wi-Fi Aware](https://developer.apple.com/documentation/wifiaware) |
+| System | iOS 26.0 and later. Luchina needs iOS 27.3. | [The entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.wifi-aware) |
+| Role | The Account Holder or an Admin changes an App ID. | [Enable app capabilities](https://developer.apple.com/help/account/identifiers/enable-app-capabilities/) |
+
+Xcode keeps the list in `Contents/SharedFrameworks/DVTPortal.framework/Versions/A/Resources/DVTPortalCachedPortalCapabilities.json`. It is a copy of the data of the developer account from the date of that Xcode. The web page [Supported capabilities (iOS)](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) had no row for Wi-Fi Aware. If the developer account shows something else, the developer account is correct.
+
+#### How it works
+
+- The app starts the local Wi-Fi and Wi-Fi Aware at the same time. If one way does not work, the other one continues. The app shows a network problem only if no way works.
+- iOS stops a Wi-Fi Aware listener after a time, and it refuses a listener or a search while no iPhone is paired. The app starts that way again after 5 seconds until the transfer stops. Local Wi-Fi does not start again in this manner.
+- After a lost connection, the app searches again and continues from the received part, the same as with local Wi-Fi.
+- The server accepts a connection from a local network, or a connection that iOS identifies as Wi-Fi Aware. In the two cases, the other iPhone must have the key of the trusted person. The pairing in iOS gives no trust in Luchina.
+- The user cannot start a pairing during a transfer, because iOS can refuse a second use of the same service.
+- If the user cancels the pairing or removes it in iOS, local Wi-Fi continues to work.
+
+#### Turn on Wi-Fi Aware
+
+The setting `LUCHINA_WIFI_AWARE` in [project.yml](../project.yml) selects `Info.plist` and `Luchina.entitlements`. `NO` uses the files in `Luchina/`. `YES` uses the files in `Luchina/WiFiAware/`, which also have the service and the entitlement. The test [test_wifi_aware.py](../scripts/tests/test_wifi_aware.py) makes sure that the two pairs have no other difference. If you change one file, change the other one too.
+
+The owner does these steps:
+
+1. Make sure that the signing team is a member of the Apple Developer Program. If it is a Personal Team, [enroll](https://developer.apple.com/programs/enroll/).
+2. In [Identifiers](https://developer.apple.com/account/resources/identifiers/list), open each App ID of the app, select **Wi-Fi Aware** and save: `io.github.po4yka.luchina`, `io.github.po4yka.luchina.debug`, `io.github.po4yka.luchina.beta` and `io.github.po4yka.luchina.rc`. If an App ID does not exist, [register it](https://developer.apple.com/help/account/identifiers/register-an-app-id/). The App IDs of the widgets do not need the capability.
+3. If you manage the provisioning profiles manually, [generate them again](https://developer.apple.com/help/account/provisioning-profiles/edit-download-or-delete-profiles/), because a change of an App ID makes them invalid.
+4. In `project.yml`, change `LUCHINA_WIFI_AWARE` to `"YES"` and run `xcodegen generate`. No other file and no test needs a change.
+5. Do the [test on two iPhones](#test-on-two-iphones) before you merge the change.
+
+Do not merge `YES` before step 2. A build for an iPhone then has no valid signature. After the change, a person with a Personal Team must add `LUCHINA_WIFI_AWARE=NO` to the `xcodebuild` command, or set it in Xcode, to run the app on an iPhone.
+
+#### Test on two iPhones
+
+Use two iPhones, model 12 or later, with iOS 27.3 or later and synthetic data. Install the same build with `YES`. In Luchina, make each iPhone trusted on the other one. Record the models, the iOS versions and the result of each step.
+
+1. **Signature.** Run `codesign -d --entitlements - <path to Luchina.app>`. The output has `com.apple.developer.wifi-aware` with `Publish` and `Subscribe`.
+2. **Before the pairing.** Connect the two iPhones to one Wi-Fi network. Send a small file. It must arrive through local Wi-Fi, and the app must show no network problem.
+3. **Pairing.** In Large files, tap **Show this iPhone for pairing** on the first iPhone and **Pair with an iPhone nearby** on the second one. Cancel one time, then complete it. iOS must show the names of the iPhones only during the pairing.
+4. **No router.** Turn off the router. Keep Wi-Fi on. Send a file of 5 GB. To make sure that Wi-Fi Aware carries the data, look at the interface of the connection in the Console app on a Mac. The `.files` way also uses a direct connection without a router, so a completed transfer alone is not sufficient evidence.
+5. **Interruption.** At approximately 50%, move the iPhones apart until the connection ends. Put them together again. The transfer must continue from the received part, and the check of the complete file must pass.
+6. **Long wait.** Start to send and wait 10 minutes. Then start to receive. The iPhones must find each other.
+7. **Stop.** Tap **Stop** on each side during a transfer. Lock one iPhone during another transfer. The transfer must end. A new start must continue from the received part.
+8. **Two directions.** Send a file from the second iPhone to the first one without a new pairing.
+9. **Wrong person.** Pair an iPhone in iOS that is not trusted in Luchina. It must not get the name or the data of the file.
+10. **Removed pairing.** Remove the pairing in the iOS settings on one iPhone. Turn on the router. Local Wi-Fi must still move a file.
+11. **Refused access.** Refuse the access to the local network for Luchina in the iOS settings. Record if Wi-Fi Aware still works and which message the app shows. Apple does not document this case.
+12. **iPhone without support.** If you have an iPhone that runs iOS 27.3 but does not support Wi-Fi Aware, the pairing must not be visible and local Wi-Fi must work.
 
 ## Files and drives
 

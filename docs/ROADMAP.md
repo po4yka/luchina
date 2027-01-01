@@ -134,7 +134,9 @@ Provide an A4 plan and wallet PDF with a preview of selected contacts, meeting p
 
 Exit when two people in different time zones agree on the next check-in across daylight saving changes. Display author, creation, receipt, age, source and acknowledgement. Never present an old update as current safety.
 
-Status on 26 December 2026: the protocol is implemented with plan format 5 and passes the simulator checks, including clock changes. Location sharing is a stored choice, and nothing reads a location yet. The test with a relative without the app, printing and SMS on a physical iPhone and the review of the translations by speakers are open.
+Status on 26 December 2026: the protocol is implemented with plan format 5 and passes the simulator checks, including clock changes. The test with a relative without the app, printing and SMS on a physical iPhone and the review of the translations by speakers are open.
+
+Status of the optional location on 1 January 2027: the complete path works, from the consent to the map of the recipient. See [Location in a status](ARCHITECTURE.md#location-in-a-status). Tests use synthetic positions. A reading outdoors and indoors, the system question for access and a transfer between two physical iPhones are open.
 
 ## 0.6 — Offline family exchange
 
@@ -312,7 +314,7 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | --- | --- |
 | 1.1 | Add ZIM, PDF, EPUB, bookmarks, language-specific full-text indexes and source labels. Use the readers in [Dependencies](DEPENDENCIES.md). |
 | 1.2 | Evaluate local speech, semantic search, reranking and grounded answers. Admit each language only after its own quality and hardware checks. |
-| 1.3 | Large files over local Wi-Fi with interruption and resume, book folders and files through the system dialogs, signed bulletins, temporary local sharing and a relay through trusted iPhones are in the app. Open: tests on physical iPhones, a USB-C drive, the production key for bulletins, and Wi-Fi Aware after the signing team gets the capability. See [Relay, local sharing and large files](SHARING.md). |
+| 1.3 | Large files over local Wi-Fi with interruption and resume, book folders and files through the system dialogs, signed bulletins, temporary local sharing and a relay through trusted iPhones are in the app. Open: tests on physical iPhones, a USB-C drive, the production key for bulletins, and Wi-Fi Aware. It is ready to turn on with one setting and stays off until the App IDs have the capability and two iPhones pass the test. See [Relay, local sharing and large files](SHARING.md). |
 | 1.4 | Evaluate Apple Watch, nearby finding with consent, NFC equipment tags, camera features and sensor features outside LUC-045 through LUC-055. |
 | 2.0 | Evaluate external radios, Meshtastic, sensors and advanced drills. Review local equipment limits for every supported country before enabling a radio feature. |
 
@@ -328,7 +330,7 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | LUC-079 | 1.3 | P2 | Let other phones relay family messages. Encrypt each message so that only the recipient can read it. Do not add a public feed or promise delivery. Test three iPhones when the first and last cannot connect directly. |
 | LUC-080 | 1.3 | P2 | Share installed books with nearby devices over local Wi-Fi without internet. Let the user start and stop sharing. Offer only packages that permit redistribution. Never expose the private plan. |
 
-Status on 28 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. The production key and the server exist, but no book is published. LUC-074 is partial: the catalog separates software manuals and adds them to a set only on request. The real files of Git, Python and ArchWiki open in the simulator, and their search works. The Git manual needs its version, the license text and its exact source text beside the file before publication. LUC-075 is in the app: one field searches guides, the plan, map places and books. Open for LUC-075: a check on a physical iPhone, and a check of the search words by a model from a second vendor. See [Search](SEARCH.md). LUC-076, LUC-077 and LUC-078 are partial. An independent measurement on 28 December 2026 gave the correct urgent guide first for 42 of 70 questions in English and 43 of 70 in Russian. The target is 95%. Thus a release does not show the answers. See [Answers](ANSWERS.md#evaluation) and [Translation](TRANSLATION.md). LUC-079 is in the app, and the code and the simulator tests are complete. The test with three physical iPhones, when the first and last cannot connect directly, is open. LUC-080 is in the app, and the code and the simulator tests are complete. A test with two physical iPhones and signed book packages that permit redistribution are open. A release build has nothing to share before that.
+Status on 1 January 2027: the code of LUC-072, LUC-073 and LUC-074 is complete, and a [first set of books](BOOKS.md#first-set) is ready: the manuals of Git, Python, Bash and ArchWiki, and Wikivoyage in English, French, German, Italian, Polish, Romanian, Russian, Spanish and Ukrainian. No book is available to users, because the owner has not signed and published the set. Open after that: a check on a physical iPhone, and WikiMed. LUC-075 is in the app: one field searches guides, the plan, map places and books. Open for LUC-075: a check on a physical iPhone, and a check of the search words by a model from a second vendor. See [Search](SEARCH.md). LUC-076, LUC-077 and LUC-078 are partial. An independent measurement on 28 December 2026 gave the correct urgent guide first for 42 of 70 questions in English and 43 of 70 in Russian. The target is 95%. Thus a release does not show the answers. See [Answers](ANSWERS.md#evaluation) and [Translation](TRANSLATION.md). LUC-079 is in the app, and the code and the simulator tests are complete. The test with three physical iPhones, when the first and last cannot connect directly, is open. LUC-080 is in the app, and the code and the simulator tests are complete. A test with two physical iPhones and signed book packages that permit redistribution are open. A release build has nothing to share before that.
 
 ## Interactive 3D examples
 
@@ -347,7 +349,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-Readers can open **490 studies on 480 steps in 158 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **496 models on 486 distinct steps in 160 guides** for the base instructions. The count includes the original 417 studies, 11 [water and ice studies](guide-scenes/README.md#water-and-ice-safety), eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift), 24 [backcountry studies](../Luchina/Features/Visualizations/BackcountryStudies.swift), nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift) and 12 more scenes of [child and infant CPR](../Luchina/Features/Visualizations/ChildCPRStories.swift). The three tools and six examples of objects and people are separate.
+Readers can open **526 studies on 514 steps in 176 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **532 models on 520 distinct steps in 178 guides** for the base instructions. The count includes the original 417 studies, 11 [water and ice studies](guide-scenes/README.md#water-and-ice-safety), eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift), 24 [backcountry studies](../Luchina/Features/Visualizations/BackcountryStudies.swift), nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift) 12 more scenes of [child and infant CPR](../Luchina/Features/Visualizations/ChildCPRStories.swift), 16 studies of [home hazards and routes](guide-scenes/README.md#home-hazards-and-routes) and 14 studies of [food, care and communication](guide-scenes/README.md#food-care-and-communication). The three tools and six examples of objects and people are separate.
 
 The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, call, timer, rhythm and navigation in the guide. Choose a model by name. The outdoor collection opens a sheet. The other routes show the player in the step. Each model has one button and starts paused. Changing the model or step ends playback. The [source check](../Luchina/Features/Visualizations/VisualScene.swift) compares the open guide with the current library. A replacement, withdrawal, missing step or changed content hides the model. A regional instruction replaces only the affected step. That step keeps its text without the base model.
 
@@ -383,16 +385,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor, water safety, food and offline communication updates, the bundle contains **489 guides and 2,937 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,864 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor, water safety, food and offline communication updates, the bundle contains **489 guides and 2,937 steps**. The [design register](guide-scenes/README.md) has a record for each guide. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 259 | 1,534 | 384 | 1,150 |
-| Compare again | 41 | 361 | 105 | 256 |
-| First design needed | 189 | 1,042 | 0 | 1,042 |
-| Total | 489 | 2,937 | 489 | 2,448 |
+| Current | 486 | 2,913 | 517 | 2,396 |
+| Compare again | 3 | 24 | 3 | 21 |
+| First design needed | 0 | 0 | 0 | 0 |
+| Total | 489 | 2,937 | 520 | 2,417 |
 
-Of the 1,150 current steps without a model, 935 use text first. The other **215 proposals** cover 27 decisions, 56 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+The 2,396 current steps without a model use text first. No [plan for a model](guide-scenes/README.md#open-model-plans) remains. Compare `after-earthquake`, `gas-cylinder` and `gas-smell` after the merge of the gas, carbon monoxide and stove guides.
 
 The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The other 79 use text and speech. The two river guides also appear in the outdoor section.
 
@@ -407,7 +409,7 @@ Before the power, backcountry, fire and water updates, these 289 studies referre
 | Care, search, protection and personal safety | 20 | 90 | 90 | 7 |
 | Total | 68 | 289 | 289 | 15 |
 
-The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 103 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
+The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 133 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
 
 The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 91 steps. There are 24 models for 21 steps across 13 guides. The other 70 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 
@@ -428,7 +430,7 @@ The entries marked **Text first** need information that a model cannot establish
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
 2. **Objects and places.** Reuse equipment, supplies, home and terrain models. Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
 3. **Communication and decisions.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People.** The [212 movement storyboards](guide-scenes/people/README.md) cover 85 guides. All 220 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
+4. **People.** The [211 movement storyboards](guide-scenes/people/README.md) cover 85 guides. All 220 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 

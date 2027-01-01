@@ -58,7 +58,8 @@ struct FilesView: View {
                 } header: { Text(app.text("Received files", table: "Sharing")) } footer: {
                     Text(app.text("Received files are too large for the encrypted plan and its backup. iOS protects them while the iPhone is locked. Save a copy, then remove them here.", table: "Sharing"))
                 }
-                if ShareRoute.supportsAware { AwareSection() }
+                // The pairing and the transfer cannot use the same Wi-Fi Aware service at the same time.
+                if ShareRoute.supportsAware { AwareSection().disabled(transfer.isRunning) }
             }
             .navigationTitle(app.text("Large files", table: "Sharing"))
             .navigationBarTitleDisplayMode(.inline)

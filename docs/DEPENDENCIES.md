@@ -45,7 +45,7 @@ Use the system before a library for this work.
 | Light, sound, compass and pressure | AVFoundation, Core Location and Core Motion |
 | Package downloads | Background `URLSession`. Check each hash and signature with CryptoKit. |
 | Short messages nearby | Core Bluetooth and the Network framework over local Wi-Fi. Keep the exchange in the foreground. |
-| Large files nearby | The Network framework over local Wi-Fi, with a resume after an interruption. Wi-Fi Aware is off, because the signing team does not have the capability. The code stays for a later version. See [Wi-Fi Aware](SHARING.md#wi-fi-aware). |
+| Large files nearby | The Network framework over local Wi-Fi, with a resume after an interruption. Wi-Fi Aware is off until the App IDs have the capability. One setting in `project.yml` turns it on. See [Wi-Fi Aware](SHARING.md#wi-fi-aware). |
 | Messages for an absent device | Sign with Ed25519 and encrypt for each device with HPKE (RFC 9180). CryptoKit provides both. |
 | Translation | Translation framework |
 | PDF and printing | PDFKit and UIKit |

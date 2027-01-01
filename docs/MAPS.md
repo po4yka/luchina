@@ -1,6 +1,6 @@
 # Maps
 
-The Map tab shows a saved area with streets and paths, and lists the places in it. It works without internet and with a locked plan. Only the meeting points and the [tracks](#tracks) need an unlocked plan.
+The Map tab shows a saved area with streets and paths, and lists the places in it. It works without internet and with a locked plan. Only the meeting points, the [tracks](#tracks) and a position from a family status need an unlocked plan.
 
 ## Files of a map package
 
@@ -258,6 +258,8 @@ The app never says that a place is open or that water is safe. Each list shows t
 
 The meeting points are on the map only while the plan is unlocked. After a lock, the app removes them from the map. If the map showed meeting points or a route to one, it goes back to the complete saved area, because its position can tell where a point is. A route to a public place stays, with its start.
 
+A report with a location can [put this position on the map](ARCHITECTURE.md#location-in-a-status). The mark has the name of the person and the time of the position. A lock removes the mark. It also removes a route that starts at a selected point, because this point can be the position of the person.
+
 ## Addresses
 
 [AddressIndex](../Luchina/Data/Addresses.swift) reads `addresses.sqlite` from the disk with the SQLite library of iOS. The search finds streets, settlements and house numbers, without internet and with a locked plan. Each word of the search must start a word of the street, its other names, its town or its postal code. Case and accents do not count. The nearest results are first, and the list has 50 results at most.
@@ -295,7 +297,7 @@ A comparison of about 1,160 requests in Andorra with the marks in OpenStreetMap 
 - The user is off the route after three positions in at least 4 seconds that are more than 30 m (on foot) or 40 m (by car) from the line. An inaccurate position increases this limit. The app then finds a new route from the position. While the user is off the route, it tries again each 15 seconds.
 - A position with an error of more than 50 m is not used for the guidance or for a track.
 - If there is no good position for 15 seconds, the panel and the voice tell it. The guidance continues with the next good position.
-- The [quick close](DIGITAL_SAFETY.md) ends each guidance and its voice at once. It also removes each route, place and address from the map, and closes the panels of the map. A recording continues.
+- The [quick close](DIGITAL_SAFETY.md) ends each guidance and its voice at once. It also removes each route, place, address and family position from the map, and closes the panels of the map. A recording continues.
 - The guidance and the voice continue while the iPhone is locked or another app is open. They end with the button End the guidance. During a direction, music becomes quiet and a podcast stops. Then the app releases the sound.
 - The app puts no text on the lock screen. iOS shows only its own sign for the use of the position. After the iPhone locks, the panel for a way back or a meeting point shows only that the guidance continues. The user must open the plan to see the way.
 - A guidance to the position of a person always ends with the lock. If the user selected the start on the map, the app finds a route from the position of the iPhone first. Until then, the lock ends the guidance, because this start can be the position of a person.
@@ -320,7 +322,7 @@ The app asks for the location permission only when a recording or a guidance sta
 
 ### Background modes
 
-`Luchina/Info.plist` has two background modes. The owner approved them on 1 January 2027. Use these reasons for App Review:
+`Luchina/Info.plist` and `Luchina/WiFiAware/Info.plist` have the same two background modes. The owner approved them on 1 January 2027. Use these reasons for App Review:
 
 | Mode | Reason | Start and end |
 | --- | --- | --- |

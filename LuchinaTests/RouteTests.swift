@@ -176,12 +176,13 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         let settings = try #require(UserDefaults(suiteName: name))
         defer { settings.removePersistentDomain(forName: name) }
         let model = MapModel(settings: settings)
+        model.mark(Destination(name: "Person", coordinate: encamp, isPrivate: true))
         model.show(escaldes)
         model.origin = .point(encamp)
         model.go(to: Destination(name: "Shelter", coordinate: escaldes))
         let openings = model.openings
         model.forgetAll()
-        #expect(model.destination == nil && model.address == nil && model.selected == nil && model.origin == .center && !model.follows)
+        #expect(model.marked == nil && model.destination == nil && model.address == nil && model.selected == nil && model.origin == .center && !model.follows)
         #expect(model.openings > openings)
         guard case .none = model.route, case .area = model.command?.action else { return #expect(Bool(false), "The map still shows the route.") }
     }

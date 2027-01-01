@@ -18,7 +18,7 @@ The earlier injury review covered 13 existing guides, including the related alle
 - Check the supported limb in the UK snake bite example. Keep the Australian pressure procedure separate. The tweezers example does not apply to an Australian live tick.
 - Check the step numbers after the new initial assessment in older falls, fractures and head injuries. Do not infer that someone can safely stand from a movement study.
 
-Ten new entries are plans only. The [immediate plans](immediate.json) cover `amputation/3`, `amputation/4`, `tourniquet/2`, `tourniquet/3`, `open-chest/2`, `embedded-object/2` and `abdominal-injury/2`. The [other plans](soon.json) cover `tooth-injury/2`, `sprain/4` and `finger-injury/2`.
+Of the ten plans from this review, `amputation/4`, `tooth-injury/2` and `sprain/4` stay in the [list of open plans](README.md#open-model-plans). The other seven use **Text first**. Their steps join several conditions, and one picture can hide an exception.
 
 ## Review of 56 scenes with unchanged steps
 

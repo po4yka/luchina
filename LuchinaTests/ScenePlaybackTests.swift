@@ -315,7 +315,11 @@ import UIKit
                             .lateSymptoms,
                             .listeningPause, .offerChoices, .supportRemains,
                             .imageFingerprint, .otherDevice,
-                            .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal]
+                            .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal,
+                            .quakeHazards, .wallFixing, .shelfLatch, .bedClear, .sinkDrip, .snowVent, .sealedRoom, .pramCover,
+                            .clearPath, .emptyCot, .snowTailpipe, .closedBridge, .hiddenWashout, .behindBarrier, .mudflowValley, .threeRoutes,
+                            .canDamage, .probeCenter, .rawBelow, .shallowBoxes, .cupLevel, .coolerPacks, .wetInside, .beltedCarrier,
+                            .upperWindow, .openSky, .toothCrown, .sealedPart, .coldCloth, .dogTowels]
         #expect(all.filter(\.firstAidStudy).count == 176)
         #expect(all.filter(\.interactionStudy).count == 33)
         let body = all.filter(\.bodyStudy)
@@ -331,7 +335,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 103)
+        #expect(home.count == 133)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -389,8 +393,8 @@ import UIKit
             ("choking", [(.coughExchange, 1), (.backSupport, 3), (.childBlows, 3), (.abdominalGrip, 4), (.childThrusts, 4), (.chestGrip, 5), (.chokingCycle, 6)]),
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
-            ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),
-            ("earthquake-prepare", [(.householdDrill, 3)]),
+            ("earthquake", [(.quakeHazards, 7), (.seatedCover, 6), (.quakeDrop, 1)]),
+            ("earthquake-prepare", [(.wallFixing, 4), (.shelfLatch, 5), (.bedClear, 6), (.householdDrill, 3)]),
             ("after-earthquake", [(.aftershockHold, 4), (.selfCheck, 5)]),
             ("food-after-flood", [(.floodTin, 7)]),
             ("after-flood", [(.cleanupHands, 12)]),
@@ -401,6 +405,29 @@ import UIKit
             ("oven-fire", [(.ovenClosed, 1)]),
             ("battery-fire", [(.packExit, 1)]),
             ("battery-warning", [(.swollenCell, 3)]),
+            ("unsafe-cans", [(.canDamage, 3)]),
+            ("cooking-temperatures", [(.probeCenter, 1)]),
+            ("food-hygiene", [(.rawBelow, 2)]),
+            ("leftovers", [(.shallowBoxes, 1)]),
+            ("cup-feeding", [(.cupLevel, 2)]),
+            ("expressed-milk", [(.coolerPacks, 3)]),
+            ("water-containers", [(.wetInside, 7)]),
+            ("pet-evacuate", [(.beltedCarrier, 3)]),
+            ("radio-mesh", [(.upperWindow, 5)]),
+            ("satellite-communication", [(.openSky, 5)]),
+            ("tooth-injury", [(.toothCrown, 2)]),
+            ("amputation", [(.sealedPart, 4)]),
+            ("sprain", [(.coldCloth, 4)]),
+            ("pet-heat", [(.dogTowels, 2)]),
+            ("extreme-cold", [(.sinkDrip, 11), (.snowVent, 14)]),
+            ("hot-weather", [(.pramCover, 10)]),
+            ("fall-prevention", [(.clearPath, 2)]),
+            ("infant-sleep", [(.emptyCot, 3)]),
+            ("car-in-snow", [(.snowTailpipe, 3)]),
+            ("flood-warning", [(.closedBridge, 7)]),
+            ("flash-flood", [(.hiddenWashout, 2)]),
+            ("road-breakdown", [(.behindBarrier, 2)]),
+            ("volcanic-eruption", [(.mudflowValley, 2)]),
             ("vehicle-fire", [(.vehicleExit, 2)]),
             ("cook-without-power", [(.watchPan, 5), (.tinBeforeHeat, 7)]),
             ("wildfire-near-home", [(.wildfireLeave, 1), (.shelterBulletin, 2)]),
@@ -410,9 +437,9 @@ import UIKit
             ("after-fire", [(.buriedHeat, 1), (.wetRubble, 3)]),
             ("missing-child", [(.searchNoWait, 1), (.searchPriority, 2), (.searchTimes, 3), (.searchAlert, 4),
                                (.roomSurvey, 5), (.searchThreshold, 6), (.searchCompanion, 7), (.searchFolder, 8)]),
-            ("chemical-release", [(.irritationSites, 2), (.eyewearAside, 3)]),
+            ("chemical-release", [(.sealedRoom, 10), (.irritationSites, 2), (.eyewearAside, 3)]),
             ("evacuation", [(.evacuationWear, 4), (.neighbourOffer, 6)]),
-            ("evacuation-plan", [(.routePartner, 8)]),
+            ("evacuation-plan", [(.threeRoutes, 3), (.routePartner, 8)]),
             ("go-bag", [(.sealPouch, 4)]),
             ("assisted-evacuation", [(.exitRehearsal, 1), (.keyPass, 2), (.quietCorner, 8)]),
             ("contact-plan", [(.contactMatch, 7)]),
@@ -437,13 +464,13 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 324)
+        #expect(additional.count == 354)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 105)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 132)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

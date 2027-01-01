@@ -154,7 +154,8 @@ private struct MemberEditor: View {
                 Toggle(app.text("Agrees to share location", table: "Family"), isOn: $draft.sharesLocation)
                     .accessibilityIdentifier("member.location")
             } footer: {
-                Text(app.text("Off by default. For your own record, this lets you add a location to a status. The app reads it only when you tap the button.", table: "Family"))
+                Text(app.text("Off by default. For your own record, this lets you add a location to a status. The app reads it only when you tap the button.", table: "Family") + " "
+                    + app.text("If you turn this off, the app also removes the location from statuses that wait for a receipt. It cannot delete copies on other iPhones.", table: "Location"))
             }
         }
     }
