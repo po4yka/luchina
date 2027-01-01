@@ -26,7 +26,7 @@ struct AnnouncementStore: Sendable {
 
     func list() throws -> [Announcement] {
         let files = FileManager.default
-        guard files.fileExists(atPath: folder.path()) else { return [] }
+        guard files.fileExists(atPath: folder.path(percentEncoded: false)) else { return [] }
         return try files.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
             .compactMap { url -> Announcement? in
                 guard let id = UUID(uuidString: url.lastPathComponent),

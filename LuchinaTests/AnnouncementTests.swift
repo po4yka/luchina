@@ -5,7 +5,7 @@ import SwiftUI
 import Testing
 
 @MainActor @Suite struct AnnouncementTests {
-    private let store = AnnouncementStore(folder: .temporaryDirectory.appending(path: UUID().uuidString))
+    private let store = AnnouncementStore(folder: .temporaryDirectory.appending(path: "Application Support " + UUID().uuidString))
 
     private func source(seconds: Int = 2) throws -> URL {
         try FileManager.default.createDirectory(at: store.folder, withIntermediateDirectories: true)
@@ -37,14 +37,14 @@ import Testing
         #expect(try store.item(result.entry.id).folder.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
         let partial = try store.prepare(UUID())
         store.removeUnfinishedImports()
-        #expect(!FileManager.default.fileExists(atPath: partial.path()))
+        #expect(!FileManager.default.fileExists(atPath: partial.path(percentEncoded: false)))
         #expect(try store.list() == [result.entry])
         let session = AnnouncementSession(store: store)
         session.refresh()
         session.delete(result.entry)
         #expect(try store.list().isEmpty)
-        #expect(!FileManager.default.fileExists(atPath: audio.path()))
-        #expect(FileManager.default.fileExists(atPath: url.path()))
+        #expect(!FileManager.default.fileExists(atPath: audio.path(percentEncoded: false)))
+        #expect(FileManager.default.fileExists(atPath: url.path(percentEncoded: false)))
     }
 
     @Test func decoderFailureKeepsAudioAndEarlierTranscript() async throws {

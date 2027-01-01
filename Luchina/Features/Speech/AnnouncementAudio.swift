@@ -56,7 +56,7 @@ enum AnnouncementAudio {
                     AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: rate, AVNumberOfChannelsKey: 1,
                     AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false
                 ])
-                try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: audio.path())
+                try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: audio.path(percentEncoded: false))
             } catch { throw Problem.storage }
         }
         var decoder: LiveSpeech?
