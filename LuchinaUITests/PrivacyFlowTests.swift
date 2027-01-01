@@ -18,33 +18,31 @@ final class PrivacyFlowTests: XCTestCase {
         element.tap()
     }
 
-    private func visibleText() throws -> String {
+    private func visibleText(_ screenshot: XCUIScreenshot) throws -> String {
         let request = VNRecognizeTextRequest()
         request.recognitionLanguages = ["en-US"]
-        try VNImageRequestHandler(data: XCUIScreen.main.screenshot().pngRepresentation).perform([request])
+        try VNImageRequestHandler(data: screenshot.pngRepresentation).perform([request])
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 
     private func checkSwitcher(hides secret: String, file: StaticString = #filePath, line: UInt = #line, over open: () -> Void) throws {
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        var text = ""
-        for _ in 0 ..< 2 {
-            launch()
-            open()
-            XCTAssertTrue(try visibleText().contains(secret), "The text must be visible before the check", file: file, line: line)
-            system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.999))
-                .press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: .slow, thenHoldForDuration: 1)
-            for _ in 0 ..< 5 {
-                text = try visibleText()
-                if text.contains("Luchina") { break }
-            }
-            if app.state == .runningForeground { break }
-            text = "The Home Screen is open"
+        launch()
+        open()
+        XCTAssertTrue(try visibleText(XCUIScreen.main.screenshot()).contains(secret), "The text must be visible before the check", file: file, line: line)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.999))
+            .press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: .slow, thenHoldForDuration: 1)
+        var capture = XCUIScreen.main.screenshot()
+        var text = try visibleText(capture)
+        for _ in 0 ..< 4 where !text.contains("Luchina") {
+            capture = XCUIScreen.main.screenshot()
+            text = try visibleText(capture)
         }
-        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let shot = XCTAttachment(screenshot: capture)
         shot.name = "switcher"
         shot.lifetime = .keepAlways
         add(shot)
+        XCTAssertEqual(app.state, .runningForeground, "The gesture left the app switcher", file: file, line: line)
         XCTAssertTrue(text.contains("Luchina"), "The app switcher is not open: \(text)", file: file, line: line)
         XCTAssertFalse(text.contains(secret), text, file: file, line: line)
         app.activate()
@@ -59,7 +57,7 @@ final class PrivacyFlowTests: XCTestCase {
             XCTAssertTrue(any("send.confirm").appears())
         }
         XCTAssertFalse(any("delivery.saved").exists)
-        if !any("send.confirm").appears(timeout: 2) { tap(any("send.peer")) }
+        XCTAssertTrue(any("send.confirm").appears(), "The original confirmation must still be open")
         tap(any("send.confirm"))
         XCTAssertTrue(any("delivery.saved").appears())
     }
