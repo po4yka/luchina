@@ -15,6 +15,13 @@ struct NoticeText: Equatable, Sendable {
     let facts: [NoticeFact]
     var plain: String { blocks.map(\.text).joined(separator: "\n\n") }
 
+    init(announcement: Announcement) {
+        blocks = [NoticeBlock(lines: [announcement.text])]
+        unreadParts = 0
+        language = announcement.language
+        facts = []
+    }
+
     init(blocks: [NoticeBlock], unreadParts: Int = 0) {
         self.blocks = blocks
         self.unreadParts = unreadParts

@@ -378,12 +378,11 @@ private struct NoticeContent: View {
 
     private var text: NoticeText { details.text }
     private var language: String { details.language }
-    private var translator: Translator { details.translator }
 
     var body: some View {
         words
         facts
-        if !language.isEmpty, language != app.language.rawValue { translation }
+        if !language.isEmpty, language != app.language.rawValue { NoticeTranslation(details: details) }
     }
 
     private var words: some View {
@@ -497,8 +496,28 @@ private struct NoticeContent: View {
         .accessibilityIdentifier("notice.fact.\(fact.kind)")
     }
 
-    /// Only the function of iOS translates, on the iPhone. Without the languages, the user sees the original.
-    private var translation: some View {
+    private func spoken(_ value: String, _ language: String) -> AttributedString {
+        language.isEmpty ? AttributedString(value) : TranslatedText.spoken(value, language: language)
+    }
+
+    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+
+    private static func languages(with found: String?, app: AppLocale) async -> [String] {
+        let codes = await Task.detached { RecognizedLanguages.codes }.value
+        func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+        return Set(codes + [found].compactMap(\.self)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
+    }
+}
+
+struct NoticeTranslation: View {
+    @Environment(\.appLocale) private var app
+    let details: NoticeDetails
+
+    private var language: String { details.language }
+    private var translator: Translator { details.translator }
+    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+
+    var body: some View {
         Section {
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
@@ -527,7 +546,7 @@ private struct NoticeContent: View {
                 }
                 ForEach(details.translations.indices, id: \.self) { index in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(spoken(text.blocks[index].text, language)).font(.subheadline).foregroundStyle(.secondary)
+                        Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
                             .environment(\.layoutDirection, PhraseCard.direction(of: language))
                         translated(details.translations[index])
                     }
@@ -550,19 +569,6 @@ private struct NoticeContent: View {
                   systemImage: "exclamationmark.octagon.fill").foregroundStyle(.red)
         case .none, .working, .failed: Text(app.text("The translation of this part did not work.", table: "Notice"))
         }
-    }
-
-    private func spoken(_ value: String, _ language: String) -> AttributedString {
-        language.isEmpty ? AttributedString(value) : TranslatedText.spoken(value, language: language)
-    }
-
-    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
-
-    /// The languages that iOS reads from a photo.
-    private static func languages(with found: String?, app: AppLocale) async -> [String] {
-        let codes = await Task.detached { RecognizedLanguages.codes }.value
-        func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
-        return Set(codes + [found].compactMap(\.self)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
     }
 }
 

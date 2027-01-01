@@ -39,26 +39,40 @@ enum SpeechModels {
     }
 }
 
-/// The sound of one recording. It is only in memory, and the app never writes it to a file.
 final class SpeechSound: Sendable {
     static let limit = 60.0
-    private let rate: Double
-    private let recorded = Mutex<[Float]>([])
+    let rate: Double
+    private let capacity: Int
+    private let recorded = Mutex((samples: [Float](), closed: false))
 
-    init(rate: Double) { self.rate = rate }
+    init(rate: Double, limit: Double = SpeechSound.limit) {
+        self.rate = rate
+        capacity = Int(rate * limit)
+    }
+
+    func close() { recorded.withLock { $0.closed = true } }
+
+    func take() -> [Float]? {
+        recorded.withLock { sound in
+            if sound.closed && sound.samples.isEmpty { return nil }
+            defer { sound.samples = [] }
+            return sound.samples
+        }
+    }
 
     /// Uses the first channel. The sound after the limit is lost.
     func append(_ buffer: AVReadOnlyAudioPCMBuffer) {
         guard case let .float(span) = buffer.channelData(0) else { return }
         let stride = buffer.stride
-        recorded.withLock { samples in
-            let count = min(buffer.frameLength, Int(rate * Self.limit) - samples.count)
-            for index in 0 ..< max(0, count) { samples.append(span[index * stride]) }
+        recorded.withLock { sound in
+            guard !sound.closed else { return }
+            let count = min(buffer.frameLength, capacity - sound.samples.count)
+            for index in 0 ..< max(0, count) { sound.samples.append(span[index * stride]) }
         }
     }
 
     func samples(rate target: Double) throws -> [Float] {
-        let source = recorded.withLock { $0 }
+        let source = recorded.withLock { $0.samples }
         guard !source.isEmpty, rate != target else { return source }
         guard let input = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1), let output = AVAudioFormat(standardFormatWithSampleRate: target, channels: 1),
               let converter = AVAudioConverter(from: input, to: output),
@@ -90,7 +104,7 @@ final class SpeechInput {
     struct System {
         var isAllowed: @MainActor () async -> Bool = { await AVAudioApplication.requestRecordPermission() }
         /// Starts the recording and returns its sound and the action that ends it.
-        var record: @MainActor () throws -> (sound: SpeechSound, stop: @MainActor () -> Void) = SpeechInput.record
+        var record: @MainActor () throws -> (sound: SpeechSound, stop: @MainActor () -> Void) = { try SpeechInput.record() }
         var write: @Sendable (SpeechSound, String, InstalledPackage) async throws -> String = { try await SpeechModels.write($0, language: $1, package: $2) }
     }
 
@@ -173,7 +187,7 @@ final class SpeechInput {
         recording = nil
     }
 
-    private static func record() throws -> (sound: SpeechSound, stop: @MainActor () -> Void) {
+    static func record(limit: Double = SpeechSound.limit) throws -> (sound: SpeechSound, stop: @MainActor () -> Void) {
         let session = AVAudioSession.sharedInstance()
         let engine = AVAudioEngine()
         let stop: @MainActor () -> Void = {
@@ -188,7 +202,7 @@ final class SpeechInput {
             try session.setActive(true)
             let format = engine.inputNode.outputFormat(forBus: 0)
             guard format.sampleRate > 0, format.channelCount > 0 else { throw CocoaError(.featureUnsupported) }
-            let sound = SpeechSound(rate: format.sampleRate)
+            let sound = SpeechSound(rate: format.sampleRate, limit: limit)
             try engine.inputNode.installAudioTap(onBus: 0, bufferSize: 4096, format: format) { buffer, _ in sound.append(buffer) }
             engine.prepare()
             try engine.start()
@@ -254,10 +268,11 @@ struct SpeechRows: View {
 }
 
 /// Downloads the package for the language. Nothing goes to the server before the tap.
-private struct SpeechOffer: View {
+struct SpeechOffer: View {
     @Environment(\.appLocale) private var app
     let store: PackageStore
     let language: String
+    var forAudio = false
     /// Another screen can also check the list. Its result is not an answer to this tap.
     @State private var asked = false
 
@@ -282,7 +297,9 @@ private struct SpeechOffer: View {
                     EmptyView()
                 }
             }
-            Text(app.text("After a download of about 40 MB, you can speak and not type. The server can see your IP address and the selected package.", table: "Speech"))
+            Text(forAudio
+                ? app.text("TinyASR · ≈40 MB. The server can see your IP address and the selected package.", table: "Speech")
+                : app.text("After a download of about 40 MB, you can speak and not type. The server can see your IP address and the selected package.", table: "Speech"))
                 .font(.footnote).foregroundStyle(.secondary)
         }
     }

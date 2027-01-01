@@ -136,6 +136,7 @@
 		3549837A29AB6458A5F9D32F /* Belongings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6CC17AE5659933610A3544 /* Belongings.swift */; };
 		3569E8502EA5142C2EB02EA5 /* AppLocale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C291C5433636CF93D0640F /* AppLocale.swift */; };
 		35B76F7CFA5ACA318901B30A /* answers-en.zim in Resources */ = {isa = PBXBuildFile; fileRef = C54C3EBECDDF86AFF1B64677 /* answers-en.zim */; };
+		35EB1E280D5CB7A7C4EFA235 /* AnnouncementAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5F152AC3FC32D95768D20E2 /* AnnouncementAudio.swift */; };
 		35FC39E6EA72784F9184D565 /* answers-ru.zim in Resources */ = {isa = PBXBuildFile; fileRef = 8946CE3708643BDAD1257363 /* answers-ru.zim */; };
 		36318049AB587137452FCD55 /* BooksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A903CAE6EB19A104A8E2DB1 /* BooksView.swift */; };
 		367127FF1C8BC533CDF8EAA9 /* HeatSourceStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767DB6370AD6AC36683ED4DE /* HeatSourceStudyTests.swift */; };
@@ -205,6 +206,7 @@
 		50096B37B4F495BC0BE0D3AC /* SatelliteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C9AE0C999DAE3D80CBFAB7 /* SatelliteTests.swift */; };
 		501DAE7CE08333F274EAD206 /* SearchSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0468AD6DA00209F5BC8E7BDC /* SearchSources.swift */; };
 		509B50331B61A1B7BA064076 /* andorra.pmtiles in Resources */ = {isa = PBXBuildFile; fileRef = 61C415619232E652003ED570 /* andorra.pmtiles */; };
+		50B2E9F2250C9D9B8D522332 /* Announcements.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE8D6BB792628B4940303BEE /* Announcements.swift */; };
 		51199D9F2A88A951D0A95439 /* ResponseHazardStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10271A50E34603085756E848 /* ResponseHazardStudyTests.swift */; };
 		513E4FF1649BA7186E74D13C /* CoreKiwix.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0D3747FC05C0748D0B729CF5 /* CoreKiwix.xcframework */; };
 		51C27AE7BA58229D4C34F770 /* SharingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEA6F94EC2BF208B23C410D3 /* SharingView.swift */; };
@@ -249,6 +251,7 @@
 		6176345ED1AE90C28BC659F8 /* RouteVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39E9389B32A6DE35D8EDF608 /* RouteVoice.swift */; };
 		618FAAC530BC146860AF2251 /* WeatherGuides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00375348FB6C277E9B0A76D4 /* WeatherGuides.swift */; };
 		62ACDD677DF9A060FDD0BEB0 /* PhrasebookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3546DD9C3DB3D132659089E8 /* PhrasebookTests.swift */; };
+		62F0B08CE73BA9F312B9F132 /* AnnouncementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FCA83C5F7442B723050719 /* AnnouncementTests.swift */; };
 		6391219D1700612A0289BD65 /* LocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42785996063B271004DB4487 /* LocationView.swift */; };
 		656C4FD72F19E9BDAA9B8484 /* FileTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ADD1B0108D7E6F8350A1185 /* FileTransfer.swift */; };
 		6650312F9BD2329B8ECD2CAF /* HeatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3907097D68DC3781527FADE1 /* HeatingView.swift */; };
@@ -260,6 +263,7 @@
 		6843B81186F8CA8D8782DDBA /* WaterGuideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D418B77ED37E5C24B0D0CFC /* WaterGuideTests.swift */; };
 		68BF537F089D1101374DB275 /* ObservationBodyStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F1FB919DCCE1FC606A5BDC /* ObservationBodyStudies.swift */; };
 		68F8F67B3DCFB524078D21C5 /* CareSearchStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8AC9481C2167B88493C263 /* CareSearchStudies.swift */; };
+		690BF2C67B2A1590FF4998E5 /* AnnouncementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67025A92F02A7BB97C70CFE2 /* AnnouncementsView.swift */; };
 		692731864EE786D98E867357 /* independent-2-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 3609BD52B236DED84B4BDDC2 /* independent-2-ru.json */; };
 		692C3260BCC4FD3D3BC9398F /* Answers.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 554F81BC7FD6DF0680735A1A /* Answers.xcstrings */; };
 		694A4EFD6C89D50371AA583D /* andorra.pmtiles in Resources */ = {isa = PBXBuildFile; fileRef = 61C415619232E652003ED570 /* andorra.pmtiles */; };
@@ -296,6 +300,7 @@
 		7A5AA3F61E248A2853462257 /* Solar.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FF5F32684D1CE06B693FE9A5 /* Solar.xcstrings */; };
 		7A5CB3D16868E08C7B24749B /* Energy.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 00010B32C7616CE9D59DE097 /* Energy.xcstrings */; };
 		7AF769CC49457C29BA588751 /* CarFuel.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EA80731BC937060A40409771 /* CarFuel.xcstrings */; };
+		7B8297E259BE98455F2100F4 /* AnnouncementFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEB5189DFB73757F5C3626EA /* AnnouncementFlowTests.swift */; };
 		7C03E2D26C14C0E01ABBD9E7 /* AppIconDebug.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6BB9FE7D7CC250F0220565DB /* AppIconDebug.icon */; };
 		7C16AC93087654D9EA250B1F /* TranslationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8A7F9109F7760A4BE997AC /* TranslationView.swift */; };
 		7CB0246411CC4F309C1AFD1A /* helper.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 96F87CE8F37A69E049B76C54 /* helper.usdz */; };
@@ -592,6 +597,7 @@
 		FB581EE6BEF816A1ACA3D2D0 /* PackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50AE509BB2A06A43EA57D567 /* PackTests.swift */; };
 		FB8EE80603F2728816B8392E /* InstrumentScenes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FF898A1D229A08894A244F4 /* InstrumentScenes.swift */; };
 		FBAEC78E0F4C00249A3B43F2 /* PaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454D929B9249EC32CA35B7DD /* PaperView.swift */; };
+		FBE6A27420018736A6FBE009 /* AnnouncementSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA3CC50608B551E5FDBE0FD /* AnnouncementSession.swift */; };
 		FC03662A4AC4F820B69A294B /* RestoreSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E03453AA5D83CCD7F6AD98F3 /* RestoreSection.swift */; };
 		FC1AFB1A805C8FEED61001F0 /* FireStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848ACACCC35DA7FFB53188AC /* FireStudies.swift */; };
 		FCEC6A05177E59BDA27A77EE /* MLXLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = 2E397D336602BBC632941F03 /* MLXLibrary */; };
@@ -784,6 +790,7 @@
 		40731DDF681BD7D6CFE72B91 /* SignalSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalSound.swift; sourceTree = "<group>"; };
 		410C155C6E09B97EA0B39AB2 /* ScenePlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenePlaybackTests.swift; sourceTree = "<group>"; };
 		4176053C3F6CEA249577E223 /* adult.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = adult.json; sourceTree = "<group>"; };
+		41FCA83C5F7442B723050719 /* AnnouncementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnouncementTests.swift; sourceTree = "<group>"; };
 		421247380D4C74A361C49513 /* SharingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharingTests.swift; sourceTree = "<group>"; };
 		425E7E1FC4070A4F14503C15 /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
 		42785996063B271004DB4487 /* LocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationView.swift; sourceTree = "<group>"; };
@@ -868,6 +875,7 @@
 		660C474CE68A4F093870BBE4 /* MakeHuman-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "MakeHuman-LICENSE.txt"; sourceTree = "<group>"; };
 		66A8D5F0A3614D5BCE7DABFD /* ShelterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterView.swift; sourceTree = "<group>"; };
 		66C1B50F7AE1A1A0B562B9D1 /* ConnectivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectivityTests.swift; sourceTree = "<group>"; };
+		67025A92F02A7BB97C70CFE2 /* AnnouncementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnouncementsView.swift; sourceTree = "<group>"; };
 		6733A18E82B0023BFB3E597F /* Bulletin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bulletin.swift; sourceTree = "<group>"; };
 		67E16F693CAED5A54E75F685 /* address-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "address-words.json"; sourceTree = "<group>"; };
 		694633005BD06FAB902DA1D4 /* MapStyle.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = MapStyle.json; sourceTree = "<group>"; };
@@ -1015,6 +1023,7 @@
 		AC8654B1EA8F7E49A71A8F8C /* ToolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolTests.swift; sourceTree = "<group>"; };
 		AD01DE9D10E4A042FFD32B49 /* Readiness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Readiness.swift; sourceTree = "<group>"; };
 		AE676C39732798C8D68550C9 /* ObjectHandStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObjectHandStudyTests.swift; sourceTree = "<group>"; };
+		AEB5189DFB73757F5C3626EA /* AnnouncementFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnouncementFlowTests.swift; sourceTree = "<group>"; };
 		AF0DAD2A8EC4954BB4266734 /* RoutePairStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutePairStudyTests.swift; sourceTree = "<group>"; };
 		AF9FBD9E38281DE26F205951 /* independent-3-en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "independent-3-en.json"; sourceTree = "<group>"; };
 		AFECFA3F813BF9C96B2BB4B1 /* LegacyPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyPlan.swift; sourceTree = "<group>"; };
@@ -1117,6 +1126,7 @@
 		D54E1A7A039D58D004F3BF5E /* Valhalla-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Valhalla-LICENSE.txt"; sourceTree = "<group>"; };
 		D555011913B5E03C15A1D567 /* ExchangeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeTests.swift; sourceTree = "<group>"; };
 		D5E492730729DB4FF67D6DE0 /* ShelterTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShelterTimer.swift; sourceTree = "<group>"; };
+		D5F152AC3FC32D95768D20E2 /* AnnouncementAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnouncementAudio.swift; sourceTree = "<group>"; };
 		D67901E801D3EBE78068686A /* Family.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Family.xcstrings; sourceTree = "<group>"; };
 		D69E3E7C31E6E826E7D16AE0 /* PowerStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerStudies.swift; sourceTree = "<group>"; };
 		D730FFD055AE0A32AD847FEA /* PlanSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanSearch.swift; sourceTree = "<group>"; };
@@ -1157,6 +1167,7 @@
 		E90A5FE19BC30BF449CEA0D0 /* WaterFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterFlowTests.swift; sourceTree = "<group>"; };
 		EA412687DEE3CC979C7244EB /* AccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessTests.swift; sourceTree = "<group>"; };
 		EA80731BC937060A40409771 /* CarFuel.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = CarFuel.xcstrings; sourceTree = "<group>"; };
+		EAA3CC50608B551E5FDBE0FD /* AnnouncementSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnouncementSession.swift; sourceTree = "<group>"; };
 		EAC276229E68959E45AB3635 /* WashHandStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WashHandStudyTests.swift; sourceTree = "<group>"; };
 		EAD9ED9720B611F17E3EAE85 /* DepartureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepartureView.swift; sourceTree = "<group>"; };
 		EC305431CCDF44EDA6FC093D /* RestBodyStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestBodyStudyTests.swift; sourceTree = "<group>"; };
@@ -1165,6 +1176,7 @@
 		ED97840CE72798C928C881E2 /* Tracks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracks.swift; sourceTree = "<group>"; };
 		EE69395A08C3411F467C1991 /* MedicineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicineTests.swift; sourceTree = "<group>"; };
 		EE6D5CB493DE985AD0611F40 /* GuideFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideFunctions.swift; sourceTree = "<group>"; };
+		EE8D6BB792628B4940303BEE /* Announcements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Announcements.swift; sourceTree = "<group>"; };
 		EEA8AFDE50FD04547502C7CC /* IceRescueStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IceRescueStudies.swift; sourceTree = "<group>"; };
 		EED6E24468584EA977CC4618 /* SystemGuides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemGuides.swift; sourceTree = "<group>"; };
 		EF0CB07A3015793404F4763B /* Fridge.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Fridge.xcstrings; sourceTree = "<group>"; };
@@ -1387,6 +1399,9 @@
 		36E24DB44B6CCEBCC6DC9AD9 /* Speech */ = {
 			isa = PBXGroup;
 			children = (
+				D5F152AC3FC32D95768D20E2 /* AnnouncementAudio.swift */,
+				EAA3CC50608B551E5FDBE0FD /* AnnouncementSession.swift */,
+				67025A92F02A7BB97C70CFE2 /* AnnouncementsView.swift */,
 				F5912CCC5DE2DF4AECFCF17F /* SpeechInput.swift */,
 			);
 			path = Speech;
@@ -1471,6 +1486,7 @@
 			isa = PBXGroup;
 			children = (
 				EA412687DEE3CC979C7244EB /* AccessTests.swift */,
+				AEB5189DFB73757F5C3626EA /* AnnouncementFlowTests.swift */,
 				9FA193BA7E34AA0D631D98AB /* AnswerFlowTests.swift */,
 				C60A4141B2E256F7DE017379 /* BelongingsFlowTests.swift */,
 				7E6F09DCE6083625124037F2 /* BookFlowTests.swift */,
@@ -1894,6 +1910,7 @@
 			isa = PBXGroup;
 			children = (
 				8FB9978A7550C10C37CC6AAB /* AdultAidStudyTests.swift */,
+				41FCA83C5F7442B723050719 /* AnnouncementTests.swift */,
 				E4036952980BA9FD17553BAD /* AnswerTests.swift */,
 				CD4C56ADE05B4762604EA64D /* BackcountryStudyTests.swift */,
 				B2C4D5271B6997AB776EC905 /* BelongingsTests.swift */,
@@ -2017,6 +2034,7 @@
 			children = (
 				A41024F05FC7E3ED59DDF870 /* Addresses.swift */,
 				508FDAD358022E195E76C1F3 /* Agreement.swift */,
+				EE8D6BB792628B4940303BEE /* Announcements.swift */,
 				2D6CC17AE5659933610A3544 /* Belongings.swift */,
 				6733A18E82B0023BFB3E597F /* Bulletin.swift */,
 				043AC443D606949510077D89 /* BulletinStore.swift */,
@@ -2442,6 +2460,10 @@
 				3436487921B662A646B77153 /* AddressViews.swift in Sources */,
 				4C8758BC3C694ABE119036C2 /* Addresses.swift in Sources */,
 				603F09830919502799D07A20 /* Agreement.swift in Sources */,
+				35EB1E280D5CB7A7C4EFA235 /* AnnouncementAudio.swift in Sources */,
+				FBE6A27420018736A6FBE009 /* AnnouncementSession.swift in Sources */,
+				50B2E9F2250C9D9B8D522332 /* Announcements.swift in Sources */,
+				690BF2C67B2A1590FF4998E5 /* AnnouncementsView.swift in Sources */,
 				8EFCD739C5D9E93A2A9B7028 /* AnswerFinder.swift in Sources */,
 				F84BEBC8F668F936724DF632 /* AnswerModel.swift in Sources */,
 				F121D036EAC990B733E4FC31 /* AnswersView.swift in Sources */,
@@ -2731,6 +2753,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1B73972B15A4C0A17C4D625 /* AdultAidStudyTests.swift in Sources */,
+				62F0B08CE73BA9F312B9F132 /* AnnouncementTests.swift in Sources */,
 				8F1AC32F51A5AE02BB93F8D5 /* AnswerTests.swift in Sources */,
 				E668308355357414511EEF66 /* BackcountryStudyTests.swift in Sources */,
 				C3BB326CCD1629A36D70B840 /* BelongingsTests.swift in Sources */,
@@ -2853,6 +2876,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E168D9F96FCF111040AB661F /* AccessTests.swift in Sources */,
+				7B8297E259BE98455F2100F4 /* AnnouncementFlowTests.swift in Sources */,
 				B0484FBA5D698B26B1B5FA3B /* AnswerFlowTests.swift in Sources */,
 				ABD229309153AA7B033C0B93 /* BelongingsFlowTests.swift in Sources */,
 				ACC32DBB319CA10967978C4A /* BookFlowTests.swift in Sources */,
@@ -2959,7 +2983,7 @@
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your family plan, meeting points and supplies.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it. Record your track and guide you along a route when you ask for it, also while the iPhone is locked.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak. Tap Record to save an announcement with audio.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Read the air pressure sensor to show the pressure and altitude on this iPhone.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -3276,7 +3300,7 @@
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your family plan, meeting points and supplies.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it. Record your track and guide you along a route when you ask for it, also while the iPhone is locked.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak. Tap Record to save an announcement with audio.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Read the air pressure sensor to show the pressure and altitude on this iPhone.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -3314,7 +3338,7 @@
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your family plan, meeting points and supplies.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it. Record your track and guide you along a route when you ask for it, also while the iPhone is locked.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak. Tap Record to save an announcement with audio.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Read the air pressure sensor to show the pressure and altitude on this iPhone.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -3507,7 +3531,7 @@
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your family plan, meeting points and supplies.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it. Record your track and guide you along a route when you ask for it, also while the iPhone is locked.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Write down your speech as text on this iPhone when you tap Speak. Tap Record to save an announcement with audio.";
 				INFOPLIST_KEY_NSMotionUsageDescription = "Read the air pressure sensor to show the pressure and altitude on this iPhone.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
