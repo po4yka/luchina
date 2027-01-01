@@ -65,6 +65,7 @@ extension SceneDrawing {
     }
 
     mutating func snowTailpipe(_ t: Float) {
+        contact([0, -0.105, 0], width: 4.84, depth: 3.68)
         box([0, -0.05, 0], [4, 0.1, 2.9], .still, radius: 0.04)
         // The backs of the two cars face the reader.
         for side: Float in [-1, 1] {
@@ -93,6 +94,7 @@ extension SceneDrawing {
     }
 
     mutating func closedBridge(_ t: Float) {
+        contact([0, -0.605, -0.1], width: 4.84, depth: 4.93)
         // The river runs along X between two banks. The road runs along Z.
         box([0, -0.3, 1], [4, 0.6, 1.7], .sage)
         box([0, -0.3, -1.62], [4, 0.6, 0.86], .sage)
@@ -117,6 +119,7 @@ extension SceneDrawing {
     }
 
     mutating func hiddenWashout(_ t: Float) {
+        contact([0, -0.765, 0], width: 5.08, depth: 3.12)
         // The road goes down into a low place. Banks on each side hide the hole until the water goes down.
         for z: Float in [-0.98, 0.98] { box([0, -0.31, z], [4.2, 0.9, 0.5], .sage) }
         for x: Float in [-1.68, 1.68] {
@@ -162,7 +165,7 @@ extension SceneDrawing {
         // Each person leaves on the side away from the traffic and goes behind the barrier.
         for i in 0 ..< 3 {
             let n = Float(i)
-            let path: [V3] = [[0.13 + 0.14 * n, 0.02, 0.22], [0.8, 0, 0.24], [0.8, 0, 0.66], [1.2 + 0.34 * n, 0, 1.4]]
+            let path: [V3] = [[0.13 + 0.14 * n, 0.02, 0.22], [0.8, 0.02, 0.24], [0.8, 0.02, 0.66], [1.2 + 0.34 * n, 0.02, 1.4]]
             let p = along(path, phase(t, 0.08 + 0.1 * (2 - n), 0.68 + 0.1 * (2 - n)))
             pawn(p.place, [.gold, .teal, .blue][i], scale: 0.72)
         }
