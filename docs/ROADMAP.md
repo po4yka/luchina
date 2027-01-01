@@ -347,7 +347,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Current gallery and earlier comparisons
 
-Readers can open **512 studies on 500 steps in 164 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **518 models on 506 distinct steps in 166 guides** for the base instructions. The count includes the original 417 studies, 11 [water and ice studies](guide-scenes/README.md#water-and-ice-safety), eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift), 24 [backcountry studies](../Luchina/Features/Visualizations/BackcountryStudies.swift), nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift) 12 more scenes of [child and infant CPR](../Luchina/Features/Visualizations/ChildCPRStories.swift) and 16 studies of [home hazards and routes](guide-scenes/README.md#home-hazards-and-routes). The three tools and six examples of objects and people are separate.
+Readers can open **526 studies on 514 steps in 176 guides** in the gallery or directly below the step controls. The two app guides add six models on six steps. Together these give **532 models on 520 distinct steps in 178 guides** for the base instructions. The count includes the original 417 studies, 11 [water and ice studies](guide-scenes/README.md#water-and-ice-safety), eight [fire studies](guide-scenes/README.md#fire-and-smoke), nine [power studies](../Luchina/Features/Visualizations/PowerStudies.swift), 24 [backcountry studies](../Luchina/Features/Visualizations/BackcountryStudies.swift), nine more steps of [adult CPR](../Luchina/Features/Visualizations/CPRPoses.swift) 12 more scenes of [child and infant CPR](../Luchina/Features/Visualizations/ChildCPRStories.swift), 16 studies of [home hazards and routes](guide-scenes/README.md#home-hazards-and-routes) and 14 studies of [food, care and communication](guide-scenes/README.md#food-care-and-communication). The three tools and six examples of objects and people are separate.
 
 The [step view](../Luchina/Features/KnowledgeView.swift) keeps the instruction, call, timer, rhythm and navigation in the guide. Choose a model by name. The outdoor collection opens a sheet. The other routes show the player in the step. Each model has one button and starts paused. Changing the model or step ends playback. The [source check](../Luchina/Features/Visualizations/VisualScene.swift) compares the open guide with the current library. A replacement, withdrawal, missing step or changed content hides the model. A regional instruction replaces only the affected step. That step keeps its text without the base model.
 
@@ -387,12 +387,12 @@ With the first aid, family, fire, outdoor, water safety, food and offline commun
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 486 | 2,913 | 503 | 2,410 |
+| Current | 486 | 2,913 | 517 | 2,396 |
 | Compare again | 3 | 24 | 3 | 21 |
 | First design needed | 0 | 0 | 0 | 0 |
-| Total | 489 | 2,937 | 506 | 2,431 |
+| Total | 489 | 2,937 | 520 | 2,417 |
 
-Of the 2,410 current steps without a model, 2,396 use text first. The other **14 steps** have a [plan for a model](guide-scenes/README.md#open-model-plans). Check the viewer task before building each model. Compare `after-earthquake`, `gas-cylinder` and `gas-smell` after the merge of the gas, carbon monoxide and stove guides.
+The 2,396 current steps without a model use text first. No [plan for a model](guide-scenes/README.md#open-model-plans) remains. Compare `after-earthquake`, `gas-cylinder` and `gas-smell` after the merge of the gas, carbon monoxide and stove guides.
 
 The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The other 79 use text and speech. The two river guides also appear in the outdoor section.
 
@@ -407,7 +407,7 @@ Before the power, backcountry, fire and water updates, these 289 studies referre
 | Care, search, protection and personal safety | 20 | 90 | 90 | 7 |
 | Total | 68 | 289 | 289 | 15 |
 
-The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 119 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
+The [home, camp and roadside group](guide-scenes/README.md#home-camp-and-roadside) shows all 133 entries. Compare conditions at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each model. A diagram can show only part of a step.
 
 The [fire and smoke review](guide-scenes/README.md#fire-and-smoke) covers all 18 guides and 91 steps. There are 24 models for 21 steps across 13 guides. The other 70 steps keep the text first. Six wildfire models moved to the guides for preparation, blocked routes, smoke or return. Compare both source steps when checking a move. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 

@@ -317,7 +317,9 @@ import UIKit
                             .imageFingerprint, .otherDevice,
                             .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal,
                             .quakeHazards, .wallFixing, .shelfLatch, .bedClear, .sinkDrip, .snowVent, .sealedRoom, .pramCover,
-                            .clearPath, .emptyCot, .snowTailpipe, .closedBridge, .hiddenWashout, .behindBarrier, .mudflowValley, .threeRoutes]
+                            .clearPath, .emptyCot, .snowTailpipe, .closedBridge, .hiddenWashout, .behindBarrier, .mudflowValley, .threeRoutes,
+                            .canDamage, .probeCenter, .rawBelow, .shallowBoxes, .cupLevel, .coolerPacks, .wetInside, .beltedCarrier,
+                            .upperWindow, .openSky, .toothCrown, .sealedPart, .coldCloth, .dogTowels]
         #expect(all.filter(\.firstAidStudy).count == 176)
         #expect(all.filter(\.interactionStudy).count == 33)
         let body = all.filter(\.bodyStudy)
@@ -333,7 +335,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 119)
+        #expect(home.count == 133)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -403,6 +405,20 @@ import UIKit
             ("oven-fire", [(.ovenClosed, 1)]),
             ("battery-fire", [(.packExit, 1)]),
             ("battery-warning", [(.swollenCell, 3)]),
+            ("unsafe-cans", [(.canDamage, 3)]),
+            ("cooking-temperatures", [(.probeCenter, 1)]),
+            ("food-hygiene", [(.rawBelow, 2)]),
+            ("leftovers", [(.shallowBoxes, 1)]),
+            ("cup-feeding", [(.cupLevel, 2)]),
+            ("expressed-milk", [(.coolerPacks, 3)]),
+            ("water-containers", [(.wetInside, 7)]),
+            ("pet-evacuate", [(.beltedCarrier, 3)]),
+            ("radio-mesh", [(.upperWindow, 5)]),
+            ("satellite-communication", [(.openSky, 5)]),
+            ("tooth-injury", [(.toothCrown, 2)]),
+            ("amputation", [(.sealedPart, 4)]),
+            ("sprain", [(.coldCloth, 4)]),
+            ("pet-heat", [(.dogTowels, 2)]),
             ("extreme-cold", [(.sinkDrip, 11), (.snowVent, 14)]),
             ("hot-weather", [(.pramCover, 10)]),
             ("fall-prevention", [(.clearPath, 2)]),
