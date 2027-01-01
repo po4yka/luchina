@@ -1709,6 +1709,2773 @@
           ]
         }
       ]
+    },
+    {
+      "id": "return-home",
+      "kind": "now",
+      "symbol": "house",
+      "title": {
+        "en": "Returning home",
+        "ru": "Возвращение домой"
+      },
+      "note": {
+        "text": {
+          "en": "Sparks, or electrical buzzing or crackling? Do the roof, a chimney or the foundation look unstable? Leave at once and stay out until a specialist confirms that it is safe.\nDo you smell gas or hear a hiss? Leave at once and warn others away. Use no flames. Do not switch anything on or off, and do not use phones, lifts, vehicles or tools nearby. Call the gas company from a safe place and stay out until it confirms that you can return.",
+          "ru": "Видны искры, слышно гудение или треск проводки? Крыша, дымоход или фундамент выглядят неустойчиво? Сразу уходите и не возвращайтесь, пока специалист не подтвердит, что это безопасно.\nПахнет газом или слышно шипение? Сразу уходите и предупредите других. Не зажигайте огонь. Ничего не включайте и не выключайте, рядом не пользуйтесь телефоном, лифтом, машиной и инструментами. Вызовите газовую службу из безопасного места и не возвращайтесь без её разрешения."
+        },
+        "basis": [
+          {
+            "guide": "return-home",
+            "step": 5,
+            "code": "f837fd09f0eb2f83"
+          },
+          {
+            "guide": "return-home",
+            "step": 6,
+            "code": "a0a346648edbd29e"
+          },
+          {
+            "guide": "return-home",
+            "step": 8,
+            "code": "81ed14506fdbae18"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Before you go",
+            "ru": "До выхода"
+          },
+          "items": [
+            {
+              "id": "permission",
+              "text": {
+                "en": "Officials allow people to return to your area",
+                "ru": "Власти разрешили вернуться в ваш район"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 1,
+                  "code": "36ab1c1d12ab33fe"
+                }
+              ]
+            },
+            {
+              "id": "route",
+              "text": {
+                "en": "You checked the route with officials where you are and at home",
+                "ru": "Вы уточнили маршрут у властей там, где вы сейчас, и дома"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 1,
+                  "code": "36ab1c1d12ab33fe"
+                }
+              ]
+            },
+            {
+              "id": "daylight",
+              "text": {
+                "en": "You go in daylight if possible",
+                "ru": "Вы едете по возможности в светлое время"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 2,
+                  "code": "2111e6aea514ec02"
+                }
+              ]
+            },
+            {
+              "id": "supplies",
+              "text": {
+                "en": "The phone is charged, and you have drinking water and food with you",
+                "ru": "Телефон заряжен, с собой есть питьевая вода и еда"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 2,
+                  "code": "2111e6aea514ec02"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Outside the home",
+            "ru": "Снаружи дома"
+          },
+          "items": [
+            {
+              "id": "way",
+              "text": {
+                "en": "You do not walk or drive through floodwater or around barriers. You stay away from fallen wires and report them to the power company at once",
+                "ru": "Вы не идёте и не едете через паводковую воду и в обход ограждений. К упавшим проводам не подходите и сразу сообщаете о них электросетям"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 3,
+                  "code": "6b3e5ff800d3e322"
+                }
+              ]
+            },
+            {
+              "id": "walls",
+              "text": {
+                "en": "From outside, you see no damage: no cracks in the walls or foundation and no fallen trees. If you see damage or are not sure, stay out until a specialist confirms that it is safe",
+                "ru": "Снаружи не видно повреждений: нет трещин в стенах и фундаменте и упавших деревьев. Если они есть или вы не уверены, не входите, пока специалист не подтвердит безопасность"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 4,
+                  "code": "b44c3b56fe5a5a25"
+                }
+              ]
+            },
+            {
+              "id": "gas",
+              "text": {
+                "en": "There is no smell of gas and no hiss. If there is, leave at once and do not look for the leak",
+                "ru": "Нет запаха газа и шипения. Если есть, сразу уходите и не ищите утечку"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 4,
+                  "code": "b44c3b56fe5a5a25"
+                },
+                {
+                  "guide": "return-home",
+                  "step": 5,
+                  "code": "f837fd09f0eb2f83"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Inside, only if it is safe",
+            "ru": "Внутри, только если безопасно"
+          },
+          "items": [
+            {
+              "id": "water",
+              "text": {
+                "en": "You stay out of rooms where water covers sockets or cords",
+                "ru": "Вы не входите в комнаты, где вода закрывает розетки или шнуры"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 6,
+                  "code": "a0a346648edbd29e"
+                }
+              ]
+            },
+            {
+              "id": "electrics",
+              "text": {
+                "en": "You do not touch wet electrical equipment, or any electrical equipment if you are wet or standing in water. An electrician checks it before the power is on again",
+                "ru": "Вы не трогаете мокрое электрооборудование, а если промокли или стоите в воде, то никакое. Электрик проверит его до включения тока"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 7,
+                  "code": "95bee2b721e75d9b"
+                }
+              ]
+            },
+            {
+              "id": "utilities",
+              "text": {
+                "en": "You did not turn the gas on yourself. The gas company does this",
+                "ru": "Вы не включали газ сами. Это делает газовая служба"
+              },
+              "basis": [
+                {
+                  "guide": "return-home",
+                  "step": 5,
+                  "code": "f837fd09f0eb2f83"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-restored",
+      "kind": "now",
+      "symbol": "powerplug",
+      "title": {
+        "en": "Power is back",
+        "ru": "Свет включили"
+      },
+      "note": {
+        "text": {
+          "en": "Smoke, fire or suspected gas? Leave without the lift, call emergency services from outside, report anyone missing and stay out. For gas, do not touch switches or phones inside. If fire blocks the way out, close the door and call at once.\nIf life depends on a medical device and its power or operation is at risk, call emergency services now, even if the device runs on backup. Do not use this list first.",
+          "ru": "Дым, огонь или подозрение на утечку газа? Выходите без лифта, снаружи звоните в экстренную службу, сообщите, кого не хватает, и не возвращайтесь. При утечке газа не трогайте выключатели и телефоны внутри. Если огонь закрыл выход, закройте дверь и сразу звоните.\nЕсли жизнь зависит от медицинского прибора, а его питание или работа под угрозой, сразу звоните в экстренную службу, даже если прибор питается от резерва. Не начинайте с этого списка."
+        },
+        "basis": [
+          {
+            "guide": "power-restored",
+            "step": 1,
+            "code": "3a016b75ad423ba1"
+          },
+          {
+            "guide": "power-restored",
+            "step": 2,
+            "code": "330d138f5dc6ea7f"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "First, safety",
+            "ru": "Сначала безопасность"
+          },
+          "items": [
+            {
+              "id": "wiring",
+              "text": {
+                "en": "There are no sparks, frayed wires or burning smells. If there are, without smoke, fire or gas, switch off the mains only if it is safe and dry. In a storm, stay back from the panel. Also stay back if it is hot, wet, noisy or sparking, or if you cannot switch it off safely. Call emergency services for danger and an electrician to cut off the power",
+                "ru": "Нет искр, повреждённых проводов и запаха гари. Если они есть, но нет дыма, огня и газа, отключите ток на вводе, только если сухо и безопасно. В грозу не подходите к щитку. Не подходите и если он горячий, мокрый, шумит или искрит либо если отключить ток безопасно нельзя. При опасности звоните в экстренную службу, а чтобы отключить ток, вызовите электрика"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 1,
+                  "code": "3a016b75ad423ba1"
+                },
+                {
+                  "guide": "power-restored",
+                  "step": 3,
+                  "code": "2e2a5352ec9a54ba"
+                }
+              ]
+            },
+            {
+              "id": "wet",
+              "text": {
+                "en": "Nothing electrical got wet. If it did, the power stays off until everything is dry and an electrician has checked it",
+                "ru": "Электрооборудование не намокло. Если намокло, ток остаётся выключен, пока всё не высохнет и электрик не проверит"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 3,
+                  "code": "2e2a5352ec9a54ba"
+                }
+              ]
+            },
+            {
+              "id": "device-condition",
+              "text": {
+                "en": "Before you connect a medical device, it is dry and undamaged, with its cords and batteries. After flooding, connect it only after a specialist confirms that the device is safe and an electrician confirms that the mains are safe",
+                "ru": "Перед подключением медицинский прибор, его шнуры и батареи сухие и целые. После затопления подключайте его, только когда специалист подтвердит безопасность прибора, а электрик подтвердит безопасность электросети"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 2,
+                  "code": "330d138f5dc6ea7f"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 7,
+                  "code": "93378a8247acc72b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Turn things on",
+            "ru": "Включение"
+          },
+          "items": [
+            {
+              "id": "heaters",
+              "text": {
+                "en": "Heaters and cookers are off",
+                "ru": "Обогреватели и плиты выключены"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 3,
+                  "code": "2e2a5352ec9a54ba"
+                }
+              ]
+            },
+            {
+              "id": "gradually",
+              "text": {
+                "en": "Once it is safe, you connect the essential devices one after another. In a storm, do not touch cords",
+                "ru": "Когда это безопасно, вы включаете нужные приборы по одному. В грозу не трогайте шнуры"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 3,
+                  "code": "2e2a5352ec9a54ba"
+                }
+              ]
+            },
+            {
+              "id": "medical",
+              "text": {
+                "en": "After the power is back at each medical device, you checked its settings against the care plan. For a change or a doubt, get help from the care team at once",
+                "ru": "Когда питание каждого медицинского прибора вернулось, вы сверили его настройки с планом лечения. Если они изменились или есть сомнения, сразу обратитесь к медработникам"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 2,
+                  "code": "330d138f5dc6ea7f"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 7,
+                  "code": "93378a8247acc72b"
+                }
+              ]
+            },
+            {
+              "id": "flicker",
+              "text": {
+                "en": "The power is steady. If it flickers or fails again, leave the appliances off and report it to the electricity company",
+                "ru": "Напряжение стабильно. Если свет мигает или снова пропал, не включайте приборы и сообщите электросетям"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 3,
+                  "code": "2e2a5352ec9a54ba"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Then check",
+            "ru": "Затем проверьте"
+          },
+          "items": [
+            {
+              "id": "food",
+              "text": {
+                "en": "You checked the fridge and freezer with a thermometer at once and threw away anything uncertain. Food that is cold now could be warm during an outage. If you cannot confirm safe storage, throw perishable food away. Never taste food to check it",
+                "ru": "Вы сразу проверили холодильник и морозильник термометром и выбросили всё сомнительное. Холодные сейчас продукты могли нагреться без света. Если нельзя подтвердить, что скоропортящиеся продукты хранились безопасно, выбросьте их. Не пробуйте еду для проверки"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 4,
+                  "code": "c5ad51f1cd541b9b"
+                },
+                {
+                  "guide": "food-after-power-cut",
+                  "step": 2,
+                  "code": "c8b2a7ae416ae8a7"
+                },
+                {
+                  "guide": "food-after-power-cut",
+                  "step": 3,
+                  "code": "1e17711a6726104f"
+                }
+              ]
+            },
+            {
+              "id": "medicines",
+              "text": {
+                "en": "You checked if the medicines were stored as their instructions say, especially those from the fridge",
+                "ru": "Вы проверили, соблюдались ли условия хранения лекарств, особенно тех, что хранятся в холодильнике"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 4,
+                  "code": "c5ad51f1cd541b9b"
+                }
+              ]
+            },
+            {
+              "id": "recharge",
+              "text": {
+                "en": "Undamaged backup batteries are charging according to their instructions",
+                "ru": "Исправные резервные батареи заряжаются по инструкции"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 4,
+                  "code": "c5ad51f1cd541b9b"
+                }
+              ]
+            },
+            {
+              "id": "notes",
+              "text": {
+                "en": "You wrote down what ran out",
+                "ru": "Вы записали, что закончилось"
+              },
+              "basis": [
+                {
+                  "guide": "power-restored",
+                  "step": 4,
+                  "code": "c5ad51f1cd541b9b"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earthquake-ready",
+      "kind": "prepare",
+      "symbol": "waveform.path.ecg",
+      "title": {
+        "en": "Earthquake",
+        "ru": "Землетрясение"
+      },
+      "note": {
+        "text": {
+          "en": "Is the ground shaking now? Stop. Indoors, stay inside. If you can, drop to your hands and knees. Cover your head and neck, under a sturdy table if one is near, and hold on until the shaking stops. In bed, stay there, turn face down and cover your head with a pillow. If you cannot get down, sit and cover your head and neck. In a stadium or theatre, stay in your seat and do the same.\nAt the waterfront, after any shaking go uphill or inland at once. On a low coast or in a tsunami zone, do so after strong or long shaking, a roar from the sea, a sudden change in sea level or a tsunami warning. Stay out until officials say that it is safe.",
+          "ru": "Трясёт прямо сейчас? Остановитесь. В здании оставайтесь внутри. Если можете, опуститесь на четвереньки. Закройте голову и шею, по возможности под крепким столом рядом, и держитесь, пока толчки не прекратятся. В постели оставайтесь на месте, повернитесь лицом вниз и закройте голову подушкой. Если не можете опуститься, сядьте и закройте голову и шею. На стадионе или в театре оставайтесь на своём месте и сделайте то же самое.\nУ самой воды после любых толчков сразу идите вверх по склону или вглубь суши. На низком берегу и в зоне цунами сделайте это после сильных или долгих толчков, при гуле моря, резкой смене уровня воды или предупреждении о цунами. Не возвращайтесь до разрешения служб."
+        },
+        "basis": [
+          {
+            "guide": "earthquake",
+            "step": 1,
+            "code": "be1ec72f16d3656b"
+          },
+          {
+            "guide": "earthquake",
+            "step": 6,
+            "code": "02d9e10f3309659f"
+          },
+          {
+            "guide": "earthquake",
+            "step": 10,
+            "code": "bd795dd66075f313"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Agree and practise",
+            "ru": "Договоритесь и потренируйтесь"
+          },
+          "items": [
+            {
+              "id": "advice",
+              "text": {
+                "en": "You know the local advice for your building and floor",
+                "ru": "Вы знаете местные рекомендации для вашего дома и этажа"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 1,
+                  "code": "7398b4147cb813bb"
+                }
+              ]
+            },
+            {
+              "id": "shelter",
+              "text": {
+                "en": "Unless the local advice differs, each room has a chosen sturdy shelter nearby, such as a table. Only if there is none, it is an inside wall away from glass and furniture that can fall",
+                "ru": "Если местные рекомендации не говорят иное, в каждой комнате выбрано крепкое укрытие рядом, например стол. Только там, где рядом нет никакого крепкого укрытия, выбрано место у внутренней стены вдали от стекла и мебели, которая может упасть"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 2,
+                  "code": "661b8f99be546b1e"
+                }
+              ]
+            },
+            {
+              "id": "helpers",
+              "text": {
+                "en": "You agreed who protects the children and people who cannot get down without help, and how",
+                "ru": "Вы договорились, кто и как защитит детей и тех, кто не может опуститься на пол без помощи"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 1,
+                  "code": "7398b4147cb813bb"
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "text": {
+                "en": "Everyone practised the local plan, also how to protect the head and neck without shelter or while seated",
+                "ru": "Все потренировались по местному плану, в том числе закрывать голову и шею без укрытия или сидя"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 3,
+                  "code": "1cfad308967fd214"
+                }
+              ]
+            },
+            {
+              "id": "meeting",
+              "text": {
+                "en": "The family has a meeting place outside the home, and you know how the school gives children back to parents",
+                "ru": "У семьи есть место встречи вне дома, и вы знаете, как школа передаёт детей родителям"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 9,
+                  "code": "56f614f71f3b0400"
+                }
+              ],
+              "fact": "point"
+            },
+            {
+              "id": "coast",
+              "text": {
+                "en": "Near the sea, everyone knows the way to high ground and has walked it",
+                "ru": "У моря все знают путь на возвышенность и прошли его пешком"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 10,
+                  "code": "77b309904ccad1db"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "At home",
+            "ru": "Дома"
+          },
+          "items": [
+            {
+              "id": "furniture",
+              "text": {
+                "en": "Cupboards, shelves, the fridge and the water heater are fixed to the wall",
+                "ru": "Шкафы, полки, холодильник и водонагреватель прикреплены к стене"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 4,
+                  "code": "b1a7905281a52c9e"
+                }
+              ]
+            },
+            {
+              "id": "shelves",
+              "text": {
+                "en": "Heavy things are on the lower shelves, and the cupboard doors have latches",
+                "ru": "Тяжёлые вещи лежат на нижних полках, а на дверцах шкафов есть защёлки"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 5,
+                  "code": "2a7e7d7429d90583"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Cupboard latches",
+                    "ru": "Защёлки для шкафов"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "beds",
+              "text": {
+                "en": "No heavy pictures or mirrors hang above beds and chairs, and the beds are away from windows",
+                "ru": "Над кроватями и креслами нет тяжёлых картин и зеркал, а кровати стоят не у окон"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 6,
+                  "code": "0e868a027b9e5cc2"
+                }
+              ]
+            },
+            {
+              "id": "shutoffs",
+              "text": {
+                "en": "You know where and how to turn off the gas, electricity and water",
+                "ru": "Вы знаете, где и как отключить газ, электричество и воду"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 7,
+                  "code": "8946da405b5a281e"
+                }
+              ]
+            },
+            {
+              "id": "kit",
+              "text": {
+                "en": "Strong shoes, work gloves, a torch, a whistle and a first aid kit are ready",
+                "ru": "Готовы прочная обувь, рабочие перчатки, фонарь, свисток и аптечка"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 8,
+                  "code": "2f2f6e40602101c9"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Work gloves",
+                    "ru": "Рабочие перчатки"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Torch",
+                    "ru": "Фонарь"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Whistle",
+                    "ru": "Свисток"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "text": {
+                "en": "Food and water are stored for the days that the guide names",
+                "ru": "Еды и воды хватит на срок из инструкции"
+              },
+              "basis": [
+                {
+                  "guide": "earthquake-prepare",
+                  "step": 8,
+                  "code": "2f2f6e40602101c9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wildfire-ready",
+      "kind": "prepare",
+      "symbol": "flame",
+      "title": {
+        "en": "Wildfire",
+        "ru": "Природный пожар"
+      },
+      "note": {
+        "text": {
+          "en": "Does fire threaten you or your way out, or did officials tell you to leave? Stop and leave now by a safe route. Do not wait for an order and do not delay for belongings or pets. If you are cut off, take cover, call emergency services at once and give your location.",
+          "ru": "Огонь угрожает вам или пути отхода либо велено уходить? Бросьте список и сразу уходите безопасным путём. Не ждите приказа и не задерживайтесь ради вещей и животных. Если путь отрезан, укройтесь, сразу звоните в экстренную службу и скажите, где вы находитесь."
+        },
+        "basis": [
+          {
+            "guide": "wildfire-near-home",
+            "step": 1,
+            "code": "bb4c6a173483ffcd"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Ready to leave",
+            "ru": "Готовность уйти"
+          },
+          "items": [
+            {
+              "id": "alerts",
+              "text": {
+                "en": "You are signed up for local emergency alerts and follow the weather and fires nearby",
+                "ru": "Вы подписаны на местные экстренные оповещения и следите за погодой и пожарами рядом"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 3,
+                  "code": "b45bf4b2bd764b96"
+                }
+              ]
+            },
+            {
+              "id": "routes",
+              "text": {
+                "en": "You chose different routes, a meeting place and where to go if you must evacuate",
+                "ru": "Вы выбрали разные маршруты, место встречи и место, куда поедете при эвакуации"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 1,
+                  "code": "9e79790baa3e940b"
+                },
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 3,
+                  "code": "b45bf4b2bd764b96"
+                },
+                {
+                  "guide": "wildfire-near-home",
+                  "step": 6,
+                  "code": "eb70fe382348168d"
+                }
+              ],
+              "fact": "point"
+            },
+            {
+              "id": "practice",
+              "text": {
+                "en": "The household practised leaving together with the pets",
+                "ru": "Домашние потренировались уходить вместе с животными"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 1,
+                  "code": "9e79790baa3e940b"
+                },
+                {
+                  "guide": "wildfire-near-home",
+                  "step": 6,
+                  "code": "eb70fe382348168d"
+                }
+              ]
+            },
+            {
+              "id": "bag",
+              "text": {
+                "en": "The bag has food and water for the days that the guide names, medicines, first aid supplies and important papers",
+                "ru": "В сумке есть еда и вода на срок из инструкции, лекарства, средства первой помощи и важные документы"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 1,
+                  "code": "9e79790baa3e940b"
+                }
+              ]
+            },
+            {
+              "id": "medicine-reserve",
+              "text": {
+                "en": "A separate reserve of medicines is in a childproof container",
+                "ru": "Отдельный запас лекарств лежит в упаковке с защитой от детей"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 1,
+                  "code": "9e79790baa3e940b"
+                }
+              ]
+            },
+            {
+              "id": "pets",
+              "text": {
+                "en": "Carriers, pet food and water are ready, and you know which shelters take pets",
+                "ru": "Готовы переноски, корм и вода для животных, и вы знаете, какие убежища их принимают"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 1,
+                  "code": "9e79790baa3e940b"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "pets",
+                  "text": {
+                    "en": "Pet carrier",
+                    "ru": "Переноска для животного"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "radio",
+              "text": {
+                "en": "You have a battery radio and a way to charge the phone",
+                "ru": "Есть радио на батарейках и способ зарядить телефон"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 3,
+                  "code": "b45bf4b2bd764b96"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Battery radio",
+                    "ru": "Радио на батарейках"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "devices",
+              "text": {
+                "en": "You know how to power medical devices during a power cut",
+                "ru": "Вы знаете, чем питать медицинские приборы при отключении света"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 3,
+                  "code": "b45bf4b2bd764b96"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Around the home, before the fire season",
+            "ru": "Вокруг дома, до пожароопасного сезона"
+          },
+          "items": [
+            {
+              "id": "debris",
+              "text": {
+                "en": "Dry leaves, branches and rubbish are gone",
+                "ru": "Сухие листья, ветки и мусор убраны"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-near-home",
+                  "step": 6,
+                  "code": "eb70fe382348168d"
+                }
+              ]
+            },
+            {
+              "id": "firewood",
+              "text": {
+                "en": "Firewood, propane cylinders and building materials are as far from the house as the local rules say",
+                "ru": "Дрова, баллоны с пропаном и стройматериалы хранятся от дома не ближе, чем велят местные правила"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 2,
+                  "code": "0caec66f7b642c3e"
+                }
+              ]
+            },
+            {
+              "id": "plants",
+              "text": {
+                "en": "No flammable plants grow next to the house or its attachments",
+                "ru": "Рядом с домом и пристройками нет легковоспламеняющихся растений"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-preparation",
+                  "step": 2,
+                  "code": "0caec66f7b642c3e"
+                }
+              ]
+            },
+            {
+              "id": "hose",
+              "text": {
+                "en": "A garden hose reaches all sides of the house",
+                "ru": "Садовый шланг достаёт до всех сторон дома"
+              },
+              "basis": [
+                {
+                  "guide": "wildfire-near-home",
+                  "step": 6,
+                  "code": "eb70fe382348168d"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Garden hose",
+                    "ru": "Садовый шланг"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "severe-cold",
+      "kind": "prepare",
+      "symbol": "snowflake",
+      "title": {
+        "en": "Severe cold",
+        "ru": "Сильный мороз"
+      },
+      "note": {
+        "text": {
+          "en": "Shivering, confusion, slurred speech or extreme tiredness? Does a baby have cold skin, or is the baby unusually sleepy or limp? Call emergency services now.\nDoes a carbon monoxide alarm sound, or do you suspect this gas? Get everyone out into fresh air at once. Do not look for the source. Call emergency services from outside and do not go back in until a professional has fixed the problem.",
+          "ru": "Дрожь, спутанность сознания, невнятная речь или сильная усталость? У младенца холодная кожа или вялость? Сразу звоните в экстренную службу.\nСработал датчик угарного газа или вы подозреваете этот газ? Немедленно выведите всех на свежий воздух. Не ищите источник. Звоните в экстренную службу снаружи и не возвращайтесь, пока специалист не устранит причину."
+        },
+        "basis": [
+          {
+            "guide": "extreme-cold",
+            "step": 2,
+            "code": "61fe46fb252246db"
+          },
+          {
+            "guide": "extreme-cold",
+            "step": 12,
+            "code": "122298630049efc4"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "People",
+            "ru": "Люди"
+          },
+          "items": [
+            {
+              "id": "baby",
+              "text": {
+                "en": "The baby has a warm place to sleep and warm sleep clothing. The cot has no pillows, blankets or other soft bedding",
+                "ru": "У младенца есть тёплое место для сна и тёплая одежда для сна. В кроватке нет подушек, одеял и других мягких вещей"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 3,
+                  "code": "645932d5ee5c709b"
+                }
+              ]
+            },
+            {
+              "id": "warm-place",
+              "text": {
+                "en": "You know where to go if the home gets cold",
+                "ru": "Вы знаете, куда идти, если дома станет холодно"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 3,
+                  "code": "645932d5ee5c709b"
+                }
+              ]
+            },
+            {
+              "id": "older",
+              "text": {
+                "en": "You agreed who checks often that older people are warm",
+                "ru": "Вы договорились, кто часто проверяет, тепло ли пожилым людям"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 5,
+                  "code": "f34f53b20746a187"
+                }
+              ]
+            },
+            {
+              "id": "clothes",
+              "text": {
+                "en": "Everyone has a hat, a face covering, mittens, a water-resistant coat and boots, and several loose layers of clothing",
+                "ru": "У каждого есть шапка, защита для лица, варежки, непромокаемая куртка и обувь и несколько слоёв свободной одежды"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 7,
+                  "code": "9683cdf312a4f822"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Heat and air",
+            "ru": "Тепло и воздух"
+          },
+          "items": [
+            {
+              "id": "co-alarm",
+              "text": {
+                "en": "A battery carbon monoxide alarm is in the hall outside the sleeping areas, in any case before you use a generator",
+                "ru": "В коридоре у спален есть датчик угарного газа на батарейках, обязательно до запуска генератора"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 12,
+                  "code": "122298630049efc4"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Battery carbon monoxide alarm",
+                    "ru": "Датчик угарного газа на батарейках"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "no-burning",
+              "text": {
+                "en": "Everyone knows: no barbecue, camping stove or generator indoors, in a garage or near doors and windows, and no heating with a cooker or an oven",
+                "ru": "Все знают: мангал, походную горелку и генератор нельзя использовать в помещении, в гараже и возле дверей и окон, а плитой и духовкой нельзя греть комнату"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 6,
+                  "code": "35d86a893976e2d3"
+                }
+              ]
+            },
+            {
+              "id": "vents",
+              "text": {
+                "en": "Necessary vents are open. You check the outside vent of a gas heater for snow only when it is safe to go out. If it is blocked, the heater stays off until the vent is clear",
+                "ru": "Необходимые вентиляционные отверстия открыты. Вы проверяете, не занесло ли снегом наружный отвод газового отопительного прибора, только когда выходить безопасно. Если он забит, прибор выключен, пока отвод не очищен"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 6,
+                  "code": "35d86a893976e2d3"
+                },
+                {
+                  "guide": "extreme-cold",
+                  "step": 14,
+                  "code": "94a5dc6f3191f92e"
+                }
+              ]
+            },
+            {
+              "id": "pipes",
+              "text": {
+                "en": "You know how to protect the pipes: let the taps drip and open the cupboards under the sinks. Never thaw a pipe with a flame",
+                "ru": "Вы знаете, как уберечь трубы: приоткрыть краны, чтобы вода капала, и открыть шкафы под раковинами. Не отогревайте трубу огнём"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 11,
+                  "code": "e21f6bbb61ab7e07"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Outside",
+            "ru": "На улице"
+          },
+          "items": [
+            {
+              "id": "trips",
+              "text": {
+                "en": "You keep trips outside short",
+                "ru": "Вы выходите ненадолго"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 1,
+                  "code": "dbd0d38cabe07934"
+                }
+              ]
+            },
+            {
+              "id": "snow",
+              "text": {
+                "en": "Nobody overworks when clearing snow. People with heart disease or high blood pressure follow the advice of their doctor first",
+                "ru": "Никто не перенапрягается при уборке снега. Люди с болезнью сердца или высоким давлением сначала следуют совету врача"
+              },
+              "basis": [
+                {
+                  "guide": "extreme-cold",
+                  "step": 9,
+                  "code": "568e4d0b9a923ea8"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car-kit",
+      "kind": "pack",
+      "symbol": "car",
+      "title": {
+        "en": "Car",
+        "ru": "Машина"
+      },
+      "note": {
+        "text": {
+          "en": "Must you leave now? Follow the current official route and do not delay to pack or refuel. This list is for preparation.",
+          "ru": "Нужно уезжать сейчас? Следуйте по маршруту, который указывают службы, и не задерживайтесь ради сборов и заправки. Этот список для подготовки."
+        },
+        "basis": [
+          {
+            "guide": "evacuation-by-car",
+            "step": 1,
+            "code": "823116a9c598e78b"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "In the car",
+            "ru": "В машине"
+          },
+          "items": [
+            {
+              "id": "water",
+              "text": {
+                "en": "Drinking water",
+                "ru": "Питьевая вода"
+              },
+              "basis": [
+                {
+                  "guide": "car-in-snow",
+                  "step": 10,
+                  "code": "871416d7c36b0338"
+                },
+                {
+                  "guide": "evacuation-by-car",
+                  "step": 4,
+                  "code": "7a4a06cbb2378215"
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "text": {
+                "en": "Food that needs no cooking",
+                "ru": "Еда, которую не надо готовить"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-by-car",
+                  "step": 4,
+                  "code": "7a4a06cbb2378215"
+                },
+                {
+                  "guide": "hiking-kit",
+                  "step": 3,
+                  "code": "ccccd8db03f92e61"
+                }
+              ]
+            },
+            {
+              "id": "warmth",
+              "text": {
+                "en": "Blankets and dry layers of clothing for each person",
+                "ru": "Одеяла и несколько слоёв сухой одежды для каждого"
+              },
+              "basis": [
+                {
+                  "guide": "car-in-snow",
+                  "step": 8,
+                  "code": "a029b56f3bc90bb0"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Blanket",
+                    "ru": "Одеяло"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "charger",
+              "text": {
+                "en": "A phone charger with an approved adapter that stays within the power rating of the socket",
+                "ru": "Зарядка для телефона с разрешённым адаптером, мощность которого не превышает допустимую для гнезда"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-by-car",
+                  "step": 4,
+                  "code": "7a4a06cbb2378215"
+                },
+                {
+                  "guide": "vehicle-charging",
+                  "step": 3,
+                  "code": "866072f88844125b"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Car phone charger",
+                    "ru": "Автомобильная зарядка"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cloth",
+              "text": {
+                "en": "A bright cloth to mark the car",
+                "ru": "Яркая ткань, чтобы обозначить машину"
+              },
+              "basis": [
+                {
+                  "guide": "car-in-snow",
+                  "step": 6,
+                  "code": "4c0e7a851479e140"
+                }
+              ]
+            },
+            {
+              "id": "triangle",
+              "text": {
+                "en": "A warning triangle if the local rules require it. You know where it must not be used, and you never walk into traffic to place it",
+                "ru": "Знак аварийной остановки, если его требуют местные правила. Вы знаете, где его ставить нельзя, и не выходите ради него в поток машин"
+              },
+              "basis": [
+                {
+                  "guide": "road-breakdown",
+                  "step": 3,
+                  "code": "c121284660245b98"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Warning triangle",
+                    "ru": "Знак аварийной остановки"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "map",
+              "text": {
+                "en": "A paper map",
+                "ru": "Бумажная карта"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 1,
+                  "code": "3a3ea919f7926764"
+                },
+                {
+                  "guide": "family-drill",
+                  "step": 4,
+                  "code": "40823e3ab78a27fe"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Paper map",
+                    "ru": "Бумажная карта"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "medicines",
+              "text": {
+                "en": "The phone and the medicines that each person needs are ready to take. Do not delay an urgent departure for them",
+                "ru": "Телефон и нужные каждому лекарства готовы к выезду. При срочном отъезде не задерживайтесь ради них"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-by-car",
+                  "step": 4,
+                  "code": "7a4a06cbb2378215"
+                }
+              ]
+            },
+            {
+              "id": "assistance",
+              "text": {
+                "en": "The number of roadside assistance",
+                "ru": "Номер дорожной помощи"
+              },
+              "basis": [
+                {
+                  "guide": "road-breakdown",
+                  "step": 3,
+                  "code": "c121284660245b98"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "People and animals",
+            "ru": "Люди и животные"
+          },
+          "items": [
+            {
+              "id": "children",
+              "text": {
+                "en": "The right restraint for each child",
+                "ru": "Подходящее удерживающее устройство для каждого ребёнка"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-by-car",
+                  "step": 3,
+                  "code": "e2d2ff35f7e3272d"
+                }
+              ]
+            },
+            {
+              "id": "pets",
+              "text": {
+                "en": "A carrier or car harness for each pet",
+                "ru": "Переноска или автомобильная шлейка для каждого животного"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-by-car",
+                  "step": 3,
+                  "code": "e2d2ff35f7e3272d"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "pets",
+                  "text": {
+                    "en": "Pet carrier",
+                    "ru": "Переноска для животного"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Before a trip",
+            "ru": "Перед поездкой"
+          },
+          "items": [
+            {
+              "id": "range",
+              "text": {
+                "en": "The fuel or the battery is enough to reach safety without relying on pumps or chargers on the way. Never drive or charge a flooded electric car",
+                "ru": "Топлива или заряда хватит до безопасного места без расчёта на заправки и зарядки в пути. Никогда не ездите на затопленном электромобиле и не заряжайте его"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-by-car",
+                  "step": 2,
+                  "code": "2ce5dd88c23cca5d"
+                }
+              ]
+            },
+            {
+              "id": "exhaust",
+              "text": {
+                "en": "The exhaust works. In snow, clear the tailpipe before each start. If the exhaust is faulty, it is unsafe to get out and check, or you cannot keep the pipe clear, turn the engine off and keep it off",
+                "ru": "Выхлопная система исправна. Когда лежит снег, очищайте трубу перед каждым запуском. Если система неисправна, выходить для проверки опасно или трубу снова заносит, заглушите двигатель и не запускайте его"
+              },
+              "basis": [
+                {
+                  "guide": "car-in-snow",
+                  "step": 3,
+                  "code": "aca6eeab1dc45538"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hike-kit",
+      "kind": "pack",
+      "symbol": "figure.hiking",
+      "title": {
+        "en": "Hike",
+        "ru": "Поход"
+      },
+      "note": {
+        "text": {
+          "en": "The list does not show that the route is safe. In danger, call the rescuers at once. Do not wait for the agreed return time.",
+          "ru": "Список не говорит, что маршрут безопасен. При опасности сразу звоните спасателям. Не ждите условленного времени возвращения."
+        },
+        "basis": [
+          {
+            "guide": "trip-plan",
+            "step": 4,
+            "code": "a95fe2f421962722"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Before you go",
+            "ru": "До выхода"
+          },
+          "items": [
+            {
+              "id": "plan",
+              "text": {
+                "en": "Someone you trust who stays behind confirmed that they have the full plan: the route, the return time, the contacts of the group, health needs and the transport",
+                "ru": "Тот, кому вы доверяете и кто не идёт с вами, подтвердил, что получил полный план: маршрут, время возвращения, контакты группы, особенности здоровья и транспорт"
+              },
+              "basis": [
+                {
+                  "guide": "trip-plan",
+                  "step": 1,
+                  "code": "7095a32441f01e85"
+                },
+                {
+                  "guide": "trip-plan",
+                  "step": 2,
+                  "code": "500b427c157add75"
+                },
+                {
+                  "guide": "trip-plan",
+                  "step": 3,
+                  "code": "3d95aebcf1bbedc0"
+                }
+              ]
+            },
+            {
+              "id": "alarm",
+              "text": {
+                "en": "You agreed what this person does without news by the return time: at once try to reach you, then others in the group. If that fails, they alert rescuers",
+                "ru": "Вы договорились, что этот человек сделает, если к сроку нет вестей: сразу попробует связаться с вами, затем с другими в группе. Если никто не ответит, он вызовет спасателей"
+              },
+              "basis": [
+                {
+                  "guide": "trip-plan",
+                  "step": 3,
+                  "code": "3d95aebcf1bbedc0"
+                },
+                {
+                  "guide": "trip-plan",
+                  "step": 4,
+                  "code": "a95fe2f421962722"
+                }
+              ]
+            },
+            {
+              "id": "updates",
+              "text": {
+                "en": "You agreed to report changes to the plan and your safe return",
+                "ru": "Вы договорились сообщать об изменениях плана и о благополучном возвращении"
+              },
+              "basis": [
+                {
+                  "guide": "trip-plan",
+                  "step": 4,
+                  "code": "a95fe2f421962722"
+                }
+              ]
+            },
+            {
+              "id": "coverage",
+              "text": {
+                "en": "You have a way to call for help without mobile coverage",
+                "ru": "Есть способ позвать на помощь без мобильной связи"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 5,
+                  "code": "fbb477c515401ae2"
+                }
+              ]
+            },
+            {
+              "id": "refill",
+              "text": {
+                "en": "You know where to get water on the route",
+                "ru": "Вы знаете, где на маршруте набрать воду"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 3,
+                  "code": "ccccd8db03f92e61"
+                }
+              ]
+            },
+            {
+              "id": "fire-rules",
+              "text": {
+                "en": "You checked the local fire restrictions",
+                "ru": "Вы проверили местные запреты на огонь"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 4,
+                  "code": "d2adeb909fd1e666"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "In the backpack",
+            "ru": "В рюкзаке"
+          },
+          "items": [
+            {
+              "id": "navigation",
+              "text": {
+                "en": "A paper map and a compass that you know how to use, and a saved offline map",
+                "ru": "Бумажная карта и компас, которыми вы умеете пользоваться, и сохранённая офлайн-карта"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 1,
+                  "code": "3a3ea919f7926764"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Paper map",
+                    "ru": "Бумажная карта"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Compass",
+                    "ru": "Компас"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "light",
+              "text": {
+                "en": "A headlamp and spare batteries",
+                "ru": "Налобный фонарь и запасные батарейки"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 1,
+                  "code": "3a3ea919f7926764"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Headlamp",
+                    "ru": "Налобный фонарь"
+                  }
+                },
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Spare batteries",
+                    "ru": "Запасные батарейки"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "phone",
+              "text": {
+                "en": "A charged phone and a charged backup battery",
+                "ru": "Заряженный телефон и заряженный внешний аккумулятор"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 1,
+                  "code": "3a3ea919f7926764"
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "text": {
+                "en": "Drinking water and a way to treat more",
+                "ru": "Питьевая вода и средство для обработки воды, набранной в пути"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 3,
+                  "code": "ccccd8db03f92e61"
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "text": {
+                "en": "An extra day’s food that needs no cooking",
+                "ru": "Еда, которую не надо готовить, с запасом ещё на один день"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 3,
+                  "code": "ccccd8db03f92e61"
+                }
+              ]
+            },
+            {
+              "id": "layers",
+              "text": {
+                "en": "Layers for the worst weather possible on the route and rain protection",
+                "ru": "Несколько слоёв одежды на случай самой плохой погоды на маршруте и защита от дождя"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 2,
+                  "code": "a8e1ef38fede4529"
+                }
+              ]
+            },
+            {
+              "id": "shelter",
+              "text": {
+                "en": "An emergency shelter",
+                "ru": "Аварийное укрытие"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 2,
+                  "code": "a8e1ef38fede4529"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Emergency shelter",
+                    "ru": "Аварийное укрытие"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sun",
+              "text": {
+                "en": "A hat, sunglasses and sunscreen",
+                "ru": "Головной убор, солнечные очки и солнцезащитный крем"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 2,
+                  "code": "a8e1ef38fede4529"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "hygiene",
+                  "text": {
+                    "en": "Sunscreen",
+                    "ru": "Солнцезащитный крем"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "first-aid",
+              "text": {
+                "en": "A first aid kit and your regular medicines. You checked the expiry dates",
+                "ru": "Аптечка и лекарства, которые вы принимаете постоянно. Сроки годности проверены"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 4,
+                  "code": "d2adeb909fd1e666"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "First aid kit",
+                    "ru": "Аптечка"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "repair",
+              "text": {
+                "en": "Repair tools, fire starters and waterproof matches or a lighter",
+                "ru": "Инструменты для ремонта, растопка и непромокаемые спички или зажигалка"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 4,
+                  "code": "d2adeb909fd1e666"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Waterproof matches",
+                    "ru": "Непромокаемые спички"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "whistle",
+              "text": {
+                "en": "A whistle",
+                "ru": "Свисток"
+              },
+              "basis": [
+                {
+                  "guide": "hiking-kit",
+                  "step": 5,
+                  "code": "fbb477c515401ae2"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Whistle",
+                    "ru": "Свисток"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baby-kit",
+      "kind": "pack",
+      "symbol": "figure.and.child.holdinghands",
+      "title": {
+        "en": "Baby",
+        "ru": "Младенец"
+      },
+      "note": {
+        "text": {
+          "en": "Told to evacuate? Take the baby and go. Do not delay to pack.",
+          "ru": "Велели эвакуироваться? Берите ребёнка и уходите. Не задерживайтесь ради сборов."
+        },
+        "basis": [
+          {
+            "guide": "evacuation-with-infant",
+            "step": 1,
+            "code": "1758452c9e80fd2a"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Feeding",
+            "ru": "Кормление"
+          },
+          "items": [
+            {
+              "id": "feeding",
+              "text": {
+                "en": "Everything that you need to feed the baby",
+                "ru": "Всё, что нужно для кормления ребёнка"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 2,
+                  "code": "3a90a836d73f9cca"
+                }
+              ]
+            },
+            {
+              "id": "formula",
+              "text": {
+                "en": "If you use formula: ready-to-feed formula if possible, not expired. Without a fridge, use single servings. Never add water to it. For powder: clean equipment and safe water, preferably bottled",
+                "ru": "Если кормите смесью: по возможности готовая жидкая смесь, срок годности не истёк. Без холодильника нужны порции на одно кормление. Не добавляйте в неё воду. Для порошка: чистая посуда и безопасная вода, лучше бутилированная"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 6,
+                  "code": "f38b39d295dde31d"
+                },
+                {
+                  "guide": "infant-feeding",
+                  "step": 9,
+                  "code": "54a3cd5f3d78b514"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "baby",
+                  "text": {
+                    "en": "Ready-to-feed formula",
+                    "ru": "Готовая жидкая смесь"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cups",
+              "text": {
+                "en": "Clean disposable cups in case bottles cannot be washed safely. You know to feed only an awake baby who is ready, to hold the baby upright with the head, neck and body supported, and never to pour milk into the mouth",
+                "ru": "Чистые одноразовые стаканчики на случай, если бутылочки нельзя безопасно вымыть. Вы знаете, что так кормят только бодрствующего и готового есть ребёнка, держат его вертикально, поддерживая голову, шею и туловище, и не вливают молоко в рот"
+              },
+              "basis": [
+                {
+                  "guide": "infant-feeding",
+                  "step": 7,
+                  "code": "7ece01918a6fb853"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "baby",
+                  "text": {
+                    "en": "Disposable feeding cups",
+                    "ru": "Одноразовые стаканчики для кормления"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "milk",
+              "text": {
+                "en": "If you express milk: labels and an insulated cooler with frozen ice packs",
+                "ru": "Если сцеживаете молоко: этикетки и термосумка с замороженными хладоэлементами"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 8,
+                  "code": "75d5970b5822b843"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "baby",
+                  "text": {
+                    "en": "Insulated cooler",
+                    "ru": "Термосумка"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "hands",
+              "text": {
+                "en": "Soap, and hand sanitizer with at least the alcohol content in the guide for when you cannot wash your hands with soap and safe water",
+                "ru": "Мыло и антисептик для рук с содержанием спирта не ниже указанного в инструкции на случай, если нельзя вымыть руки безопасной водой с мылом"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 5,
+                  "code": "11d8dbf37c6f9c06"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "hygiene",
+                  "text": {
+                    "en": "Alcohol hand sanitizer",
+                    "ru": "Спиртовой антисептик для рук"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Care",
+            "ru": "Уход"
+          },
+          "items": [
+            {
+              "id": "nappies",
+              "text": {
+                "en": "Nappies, wipes and bags for dirty items",
+                "ru": "Подгузники, салфетки и пакеты для грязных вещей"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 2,
+                  "code": "3a90a836d73f9cca"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "baby",
+                  "text": {
+                    "en": "Nappies",
+                    "ru": "Подгузники"
+                  }
+                },
+                {
+                  "group": "baby",
+                  "text": {
+                    "en": "Baby wipes",
+                    "ru": "Детские салфетки"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "medicines",
+              "text": {
+                "en": "The medicines of the baby",
+                "ru": "Лекарства ребёнка"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 2,
+                  "code": "3a90a836d73f9cca"
+                }
+              ]
+            },
+            {
+              "id": "documents",
+              "text": {
+                "en": "Identity documents",
+                "ru": "Документы, удостоверяющие личность"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 2,
+                  "code": "3a90a836d73f9cca"
+                }
+              ]
+            },
+            {
+              "id": "phone",
+              "text": {
+                "en": "A phone and a charger, if they are at hand",
+                "ru": "Телефон и зарядка, если они под рукой"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 2,
+                  "code": "3a90a836d73f9cca"
+                }
+              ]
+            },
+            {
+              "id": "sleep",
+              "text": {
+                "en": "A plan for safe sleep: a safe crib or bassinet in your room, apart from your bed. The baby sleeps on the back on a firm, flat and level surface without pillows, blankets, loose sheets, toys or bumpers",
+                "ru": "План безопасного сна: безопасная детская кроватка или люлька в вашей комнате, отдельно от вашей постели. Малыш спит на спине на твёрдой, ровной и горизонтальной поверхности без подушек, одеял, незакреплённых простыней, игрушек и мягких бортиков"
+              },
+              "basis": [
+                {
+                  "guide": "infant-sleep",
+                  "step": 1,
+                  "code": "bd3e64f2e95adeaa"
+                },
+                {
+                  "guide": "infant-sleep",
+                  "step": 2,
+                  "code": "0903128a516c0be4"
+                },
+                {
+                  "guide": "infant-sleep",
+                  "step": 3,
+                  "code": "c6f4eb5fe7eaaa65"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "On the way",
+            "ru": "В дороге"
+          },
+          "items": [
+            {
+              "id": "carrier",
+              "text": {
+                "en": "A front carrier or sling, and you know how to hold the baby upright with the back supported, the face in view, the nose and mouth clear and the chin off the chest. Take the baby out to feed",
+                "ru": "Переноска спереди или слинг, и вы знаете, как держать малыша вертикально: спина поддержана, лицо на виду, нос и рот свободны, подбородок не прижат к груди. Для кормления вынимайте ребёнка"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 3,
+                  "code": "03da5ec74eaf0497"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "baby",
+                  "text": {
+                    "en": "Baby carrier",
+                    "ru": "Переноска для младенца"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "seat",
+              "text": {
+                "en": "A rear-facing seat for the back of the car that fits the weight and height of the baby",
+                "ru": "Кресло для установки на заднее сиденье против хода движения, подходящее ребёнку по весу и росту"
+              },
+              "basis": [
+                {
+                  "guide": "evacuation-with-infant",
+                  "step": 4,
+                  "code": "ea020f68900ab6b2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pet-kit",
+      "kind": "pack",
+      "symbol": "pawprint",
+      "title": {
+        "en": "Pet",
+        "ru": "Питомец"
+      },
+      "note": {
+        "text": {
+          "en": "Fire in the building? Get out now and call the fire service. Never go back for a pet. Tell the firefighters where it can be.",
+          "ru": "Пожар в здании? Сразу выходите и звоните пожарным. Никогда не возвращайтесь за животным. Скажите пожарным, где оно может быть."
+        },
+        "basis": [
+          {
+            "guide": "pet-evacuate",
+            "step": 1,
+            "code": "9177ed57bd201a72"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Pack",
+            "ru": "Собрать"
+          },
+          "items": [
+            {
+              "id": "food",
+              "text": {
+                "en": "Fresh food and water for several days and a bowl",
+                "ru": "Свежий корм и вода на несколько дней и миска"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 4,
+                  "code": "a82806e84c95f83c"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "pets",
+                  "text": {
+                    "en": "Pet food",
+                    "ru": "Корм для животного"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "medicines",
+              "text": {
+                "en": "The regular medicines of the pet in a waterproof container. You checked the expiry dates",
+                "ru": "Лекарства, которые животное принимает постоянно, в непромокаемой упаковке. Сроки годности проверены"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 4,
+                  "code": "a82806e84c95f83c"
+                }
+              ]
+            },
+            {
+              "id": "first-aid",
+              "text": {
+                "en": "A pet first aid kit",
+                "ru": "Аптечка для животного"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 4,
+                  "code": "a82806e84c95f83c"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "pets",
+                  "text": {
+                    "en": "Pet first aid kit",
+                    "ru": "Аптечка для животного"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "litter",
+              "text": {
+                "en": "Litter, if your pet uses it",
+                "ru": "Наполнитель, если животное им пользуется"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 4,
+                  "code": "a82806e84c95f83c"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "pets",
+                  "text": {
+                    "en": "Litter",
+                    "ru": "Наполнитель для лотка"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "papers",
+              "text": {
+                "en": "Copies of the records and a photo of you with your pet",
+                "ru": "Копии документов и фото, где вы вместе с животным"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 5,
+                  "code": "e751b093b6f9d417"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "By the exit",
+            "ru": "У выхода"
+          },
+          "items": [
+            {
+              "id": "carrier",
+              "text": {
+                "en": "A carrier and a leash near the exit",
+                "ru": "Переноска и поводок у выхода"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 5,
+                  "code": "e751b093b6f9d417"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "pets",
+                  "text": {
+                    "en": "Pet carrier",
+                    "ru": "Переноска для животного"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "tag",
+              "text": {
+                "en": "The pet wears a collar with a current ID tag, if a collar suits it. The microchip is registered with its maker, and your address, phone and a contact outside the area are current",
+                "ru": "Животное носит ошейник с актуальным адресником, если ошейник ему подходит. Чип зарегистрирован у производителя, а ваш адрес, телефон и контакт вне района актуальны"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 5,
+                  "code": "e751b093b6f9d417"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Agree",
+            "ru": "Договориться"
+          },
+          "items": [
+            {
+              "id": "place",
+              "text": {
+                "en": "You know where the pet can stay. Some shelters refuse pets",
+                "ru": "Вы знаете, где животное может остаться. Некоторые убежища не принимают животных"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 2,
+                  "code": "635dd3713f6d8b21"
+                }
+              ]
+            },
+            {
+              "id": "helper",
+              "text": {
+                "en": "Someone agreed to collect or care for the pet safely if you are away and knows where to find the pet, the carrier and the supplies",
+                "ru": "Кто-то согласился безопасно забрать животное или позаботиться о нём без вас и знает, где искать животное, переноску и припасы"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 3,
+                  "code": "ce0dbc96d61b4762"
+                }
+              ]
+            },
+            {
+              "id": "training",
+              "text": {
+                "en": "The pet is used to the carrier, you know where it hides, and the whole family practised leaving with it",
+                "ru": "Животное привыкло к переноске, вы знаете, где оно прячется, и вся семья потренировалась уходить вместе с ним"
+              },
+              "basis": [
+                {
+                  "guide": "pets",
+                  "step": 6,
+                  "code": "43c11dfad1a48736"
+                }
+              ]
+            },
+            {
+              "id": "small",
+              "text": {
+                "en": "For a bird: a secure travel cage, a cage for the stay and protection from cold and heat. For a reptile: a secure carrier, an enclosure at the destination and a plan agreed with a vet to keep the right temperature on the way. For a small mammal: a labelled carrier, bedding, familiar food and a water bottle",
+                "ru": "Для птицы: надёжная клетка для перевозки, клетка для временного содержания и защита от холода и жары. Для рептилии: надёжная переноска, террариум на новом месте и согласованный с ветеринаром план, как держать нужную температуру в пути. Для мелкого млекопитающего: подписанная переноска, подстилка, привычный корм и поилка"
+              },
+              "basis": [
+                {
+                  "guide": "pet-small",
+                  "step": 1,
+                  "code": "ae395bcd4c34faae"
+                },
+                {
+                  "guide": "pet-small",
+                  "step": 2,
+                  "code": "774f71b118a14d42"
+                },
+                {
+                  "guide": "pet-small",
+                  "step": 3,
+                  "code": "80877249e1ded100"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family-drill",
+      "kind": "regular",
+      "symbol": "person.3",
+      "title": {
+        "en": "Family drill",
+        "ru": "Семейная тренировка"
+      },
+      "note": {
+        "text": {
+          "en": "Is this a real emergency? Stop the drill. In a fire or with suspected carbon monoxide, get everyone out by a safe exit and call from outside. Count everyone, tell the firefighters at once who is missing, and do not go back in. If you smell gas or hear a hiss, leave at once, warn others, do not touch switches or phones nearby, and call the gas company from a safe place. If there is no safe way out of a fire, shelter in a room with a window, shut the door and call at once. In other emergencies, call now.\nFor practice, never dial the number. If you called by mistake, stay on the line and explain.",
+          "ru": "Это настоящая беда? Прекратите тренировку. При пожаре или подозрении на угарный газ выведите всех безопасным путём и звоните снаружи. Пересчитайте всех, сразу сообщите пожарным, кого не хватает, и не возвращайтесь. Если пахнет газом или слышно шипение, сразу уходите, предупредите других, не трогайте рядом выключатели и телефоны и вызовите газовую службу из безопасного места. Если при пожаре нет безопасного выхода, укройтесь в комнате с окном, закройте дверь и сразу звоните. В других случаях звоните сейчас.\nДля тренировки номер не набирайте. Если позвонили по ошибке, не кладите трубку и объясните."
+        },
+        "basis": [
+          {
+            "guide": "family-drill",
+            "step": 2,
+            "code": "69d3b765249acbc2"
+          },
+          {
+            "guide": "home-fire-plan",
+            "step": 5,
+            "code": "526233a866091b99"
+          },
+          {
+            "guide": "return-home",
+            "step": 5,
+            "code": "f837fd09f0eb2f83"
+          },
+          {
+            "guide": "extreme-cold",
+            "step": 12,
+            "code": "122298630049efc4"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "Start",
+            "ru": "Начало"
+          },
+          "items": [
+            {
+              "id": "announce",
+              "text": {
+                "en": "Everyone knows that this is a drill, and you chose the emergency",
+                "ru": "Все знают, что это тренировка, и вы выбрали ситуацию"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 1,
+                  "code": "852d03b1864c922d"
+                }
+              ]
+            },
+            {
+              "id": "roles",
+              "text": {
+                "en": "Each person said what they do first and who helps children, adults who need assistance and pets",
+                "ru": "Каждый сказал, что сделает сначала и кто поможет детям, взрослым, которым нужна помощь, и животным"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 1,
+                  "code": "852d03b1864c922d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Practise",
+            "ru": "Отработать"
+          },
+          "items": [
+            {
+              "id": "call",
+              "text": {
+                "en": "Everyone practised an emergency call without dialling: first the address and landmarks, then what happened",
+                "ru": "Все отработали звонок в экстренную службу, не набирая номер: сначала адрес и ориентиры, потом что случилось"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 2,
+                  "code": "69d3b765249acbc2"
+                }
+              ]
+            },
+            {
+              "id": "lost-child",
+              "text": {
+                "en": "Children practised asking a police officer, a shop worker or a parent with children for help if they are lost",
+                "ru": "Дети потренировались просить о помощи полицейского, продавца или родителя с детьми, если потеряются"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 2,
+                  "code": "69d3b765249acbc2"
+                }
+              ]
+            },
+            {
+              "id": "fire",
+              "text": {
+                "en": "At the alarm everyone left without collecting belongings, met outside and was counted. You also practised what to do without a safe exit",
+                "ru": "По сигналу датчика все вышли, не собирая вещи, встретились снаружи, и вы всех пересчитали. Вы отработали и случай, когда безопасного выхода нет"
+              },
+              "basis": [
+                {
+                  "guide": "home-fire-plan",
+                  "step": 5,
+                  "code": "526233a866091b99"
+                }
+              ],
+              "fact": "point"
+            },
+            {
+              "id": "nearby",
+              "text": {
+                "en": "Everyone practised going to the safe spot near home. Young children know to wait on the same side of the street for a parent or a trusted adult",
+                "ru": "Все потренировались идти в безопасное место рядом с домом. Маленькие дети знают, что надо ждать родителя или взрослого, которому доверяют, на той же стороне улицы"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 3,
+                  "code": "e65d24cd15b87ca7"
+                }
+              ]
+            },
+            {
+              "id": "message",
+              "text": {
+                "en": "You sent a practice text to the contact in another region after you agreed on the drill",
+                "ru": "Вы договорились о тренировке с контактом в другом регионе и отправили ему пробное сообщение"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 3,
+                  "code": "e65d24cd15b87ca7"
+                }
+              ],
+              "fact": "contact"
+            },
+            {
+              "id": "paper",
+              "text": {
+                "en": "Everyone found the numbers and meeting places on paper, without a phone",
+                "ru": "Все нашли номера и места встречи на бумаге, без телефона"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 3,
+                  "code": "e65d24cd15b87ca7"
+                }
+              ]
+            },
+            {
+              "id": "backup",
+              "text": {
+                "en": "Everyone practised reaching the backup meeting point outside the area with the emergency bags, and you found another route on a paper map",
+                "ru": "Все потренировались добираться с тревожными сумками до запасного места встречи вне района, и вы нашли другой путь на бумажной карте"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 4,
+                  "code": "40823e3ab78a27fe"
+                }
+              ]
+            },
+            {
+              "id": "indoors",
+              "text": {
+                "en": "You practised staying inside until the all-clear, getting alerts from different sources and staying in touch. Everyone knows to leave for a safer place if the shelter becomes unsafe or officials order it",
+                "ru": "Вы отработали укрытие в доме до отбоя, получение оповещений из разных источников и связь. Все знают, что нужно уйти в более безопасное место, если в укрытии опасно или объявили эвакуацию"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 5,
+                  "code": "bf7f3e6bfe4f9366"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "After the drill",
+            "ru": "После тренировки"
+          },
+          "items": [
+            {
+              "id": "review",
+              "text": {
+                "en": "You agreed what needs to change",
+                "ru": "Вы решили, что нужно изменить"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 6,
+                  "code": "be5ef7e93fb58028"
+                }
+              ]
+            },
+            {
+              "id": "copies",
+              "text": {
+                "en": "The plan and its copies are up to date, also at the school or day care",
+                "ru": "План и его копии обновлены, в том числе в школе или детском саду"
+              },
+              "basis": [
+                {
+                  "guide": "family-drill",
+                  "step": 6,
+                  "code": "be5ef7e93fb58028"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical-power",
+      "kind": "regular",
+      "symbol": "bolt.heart",
+      "title": {
+        "en": "Medical devices without power",
+        "ru": "Медицинские приборы без света"
+      },
+      "note": {
+        "text": {
+          "en": "Does a life depend on the device? If the mains power fails, call emergency services at once, even if the device still runs on its battery. Start the agreed emergency plan. Do not use this list first.",
+          "ru": "От прибора зависит жизнь? Если пропало электричество, сразу звоните в экстренную службу, даже если прибор ещё работает от батареи. Начните действовать по согласованному плану. Не начинайте с этого списка."
+        },
+        "basis": [
+          {
+            "guide": "medical-devices-without-power",
+            "step": 1,
+            "code": "c0a34485b6247267"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "title": {
+            "en": "The plan",
+            "ru": "План"
+          },
+          "items": [
+            {
+              "id": "care-team",
+              "text": {
+                "en": "You agreed with the care team and the supplier on backup power, a care facility and transport",
+                "ru": "Вы согласовали с медработниками и поставщиком резервное питание, медицинское учреждение и транспорт"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 6,
+                  "code": "ee885478dfbe6179"
+                }
+              ]
+            },
+            {
+              "id": "numbers",
+              "text": {
+                "en": "The numbers of the care team and the supplier are saved",
+                "ru": "Номера медработников и поставщика сохранены"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 6,
+                  "code": "ee885478dfbe6179"
+                }
+              ]
+            },
+            {
+              "id": "notified",
+              "text": {
+                "en": "The electricity company and the fire service know about the device. To plan ahead, use their contacts that are not for emergencies",
+                "ru": "Электросети и пожарная служба знают о приборе. Чтобы сообщить заранее, используйте их неэкстренные контакты"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 6,
+                  "code": "ee885478dfbe6179"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "The equipment",
+            "ru": "Оборудование"
+          },
+          "items": [
+            {
+              "id": "backup",
+              "text": {
+                "en": "The manufacturer confirmed that the backup supply suits the device",
+                "ru": "Производитель подтвердил, что резервное питание подходит прибору"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 2,
+                  "code": "6be31e8b5fe77c30"
+                }
+              ]
+            },
+            {
+              "id": "condition",
+              "text": {
+                "en": "The device, cords and batteries are dry and undamaged, and you know to check them again before you reconnect them. After flooding, a specialist tests the equipment before use, even if it is dry, and an electrician confirms that the mains are safe",
+                "ru": "Прибор, шнуры и батареи сухие и без повреждений, и вы знаете, что перед новым подключением их надо проверить снова. После затопления даже сухое оборудование до использования проверяет специалист, а безопасность электросети подтверждает электрик"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 2,
+                  "code": "6be31e8b5fe77c30"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 7,
+                  "code": "93378a8247acc72b"
+                }
+              ]
+            },
+            {
+              "id": "light",
+              "text": {
+                "en": "Battery lights are ready. Near oxygen, use only battery lights and no flames",
+                "ru": "Готовы фонари на батарейках. Рядом с кислородом пользуйтесь только ими, без открытого огня"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 2,
+                  "code": "6be31e8b5fe77c30"
+                },
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 3,
+                  "code": "5095950b25322c2d"
+                }
+              ],
+              "buy": [
+                {
+                  "group": "equipment",
+                  "text": {
+                    "en": "Torch",
+                    "ru": "Фонарь"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "generator",
+              "text": {
+                "en": "Everyone knows that a fuel generator never runs indoors or in a garage. It stands outside, as far from buildings as the guide says, with the exhaust away from windows, doors and vents",
+                "ru": "Все знают, что топливный генератор нельзя запускать в помещении и в гараже. Он стоит на улице не ближе к зданиям, чем указано в инструкции, а выхлоп направлен в сторону от окон, дверей и вентиляции"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 3,
+                  "code": "5095950b25322c2d"
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "text": {
+                "en": "If the device needs water, you know from the care team which water is suitable and where to get it. Never use contaminated water, also not for cleaning. Without suitable water for essential care, get urgent medical help",
+                "ru": "Если прибору нужна вода, вы знаете от медработников, какая подходит и где её взять. Не используйте загрязнённую воду даже для очистки. Если подходящей воды для необходимого лечения нет, срочно обратитесь за медицинской помощью"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 5,
+                  "code": "466f2683aaa02ea3"
+                }
+              ]
+            },
+            {
+              "id": "settings",
+              "text": {
+                "en": "You know how to compare the settings with the care plan when the power returns. For a change or a doubt, get help from the care team at once",
+                "ru": "Вы знаете, как сверить настройки с планом лечения, когда дадут свет. Если они изменились или есть сомнения, сразу обратитесь к медработникам"
+              },
+              "basis": [
+                {
+                  "guide": "medical-devices-without-power",
+                  "step": 7,
+                  "code": "93378a8247acc72b"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

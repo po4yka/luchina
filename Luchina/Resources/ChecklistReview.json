@@ -1,5 +1,5 @@
 {
-  "content": "45e82a851646684b",
+  "content": "5948d4783a3b99f5",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -293,6 +293,636 @@
         {
           "text": "storm mobile-home, major: the text applies only to residents and not to visitors.",
           "resolution": "The text now applies to everyone who was in a mobile home."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2027-01-01",
+      "content": null,
+      "findings": [
+        {
+          "text": "return-home note, major: no flames and the condition to go back in are missing.",
+          "resolution": "Added for gas and for an unstable building."
+        },
+        {
+          "text": "return-home way, Russian, major: only walking is forbidden.",
+          "resolution": "Driving added."
+        },
+        {
+          "text": "return-home electrics, major: a person who is wet or stands in water is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-restored note, minor: stay out is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-restored food, major: a cold reading looks sufficient.",
+          "resolution": "The item tells that the food could be warm during the outage."
+        },
+        {
+          "text": "earthquake-ready note, major: no protection without a table or for a person who cannot get down.",
+          "resolution": "Added."
+        },
+        {
+          "text": "earthquake-ready note, major: the tsunami signs on low coasts are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "wildfire-ready routes, minor: the destination is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "severe-cold note, major: the signs of a baby are joined with \"and\".",
+          "resolution": "One sign is sufficient."
+        },
+        {
+          "text": "severe-cold vents, major: the action for a blocked vent is missing.",
+          "resolution": "The heater stays off until the vent is clear."
+        },
+        {
+          "text": "severe-cold pipes, Russian, minor: a stream and not drips.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "car-kit, major: medicines are missing.",
+          "resolution": "New item."
+        },
+        {
+          "text": "car-kit exhaust, major: no action if the check is unsafe.",
+          "resolution": "Added."
+        },
+        {
+          "text": "car-kit triangle, minor: the ban to walk into traffic is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "car-kit charger, Russian, minor: the wording means a physical fit.",
+          "resolution": "The item names the electrical rating."
+        },
+        {
+          "text": "hike-kit navigation, minor: the skill is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "hike-kit water, Russian, minor: an unfinished phrase.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "hike-kit first-aid and baby-kit formula, Russian, minor: unnatural wording for expiry dates.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "baby-kit carrier, major: the upright position and the chin are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "baby-kit hands, minor: the alcohol content is missing.",
+          "resolution": "Added, with a reference to the guide."
+        },
+        {
+          "text": "baby-kit formula, minor: no requirement for powder.",
+          "resolution": "Clean equipment and safe water added."
+        },
+        {
+          "text": "baby-kit, minor: phone and charger are missing.",
+          "resolution": "New item."
+        },
+        {
+          "text": "family-drill note, major: the call comes before the escape from a fire.",
+          "resolution": "The escape comes first."
+        },
+        {
+          "text": "family-drill indoors, minor: no exception for an unsafe shelter.",
+          "resolution": "Added."
+        },
+        {
+          "text": "medical-power condition, major: flooded equipment that dried passes the check.",
+          "resolution": "A specialist tests it first."
+        },
+        {
+          "text": "medical-power generator, major: distance and exhaust direction are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "medical-power care team, Russian, minor: a calque.",
+          "resolution": "Replaced in all items."
+        },
+        {
+          "text": "medical-power light, Russian, minor: a phrase without a verb.",
+          "resolution": "Corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2027-01-01",
+      "content": null,
+      "findings": [
+        {
+          "text": "return-home note, critical: crackling is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "return-home note, critical: flames, tools, the gas company and its permission are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "return-home note, major: no condition for an unstable building.",
+          "resolution": "Added."
+        },
+        {
+          "text": "return-home way, major: driving and the report of fallen wires are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "return-home electrics, critical: a wet person is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-restored note, major: missing people and staying out are not named.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-restored wiring, critical: a storm and a dangerous panel are not excluded.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-restored wet, major: full drying is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-restored medical, critical: no check of the device before connection.",
+          "resolution": "New item before the settings."
+        },
+        {
+          "text": "power-restored food, major: cooling again gives false confidence.",
+          "resolution": "Rewritten."
+        },
+        {
+          "text": "power-restored medicines, minor: unnatural Russian and too narrow.",
+          "resolution": "Rewritten for all storage conditions."
+        },
+        {
+          "text": "power-restored notes, minor: the languages differ.",
+          "resolution": "Both name what ran out."
+        },
+        {
+          "text": "earthquake-ready note, critical: staying indoors and the rule for a person in bed are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "earthquake-ready note, critical: the tsunami warning is too narrow and has no condition to return.",
+          "resolution": "Added."
+        },
+        {
+          "text": "earthquake-ready shelter, major: local advice and another sturdy shelter are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "earthquake-ready helpers, major: the way to help is not agreed.",
+          "resolution": "Added."
+        },
+        {
+          "text": "earthquake-ready practice, major: no practice without shelter or while seated.",
+          "resolution": "Added."
+        },
+        {
+          "text": "earthquake-ready furniture, Russian, minor: the wording means hung on the wall.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "wildfire-ready note, Russian, minor: unnatural wording; \"at once\" is missing.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "wildfire-ready routes, major: the destination is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "wildfire-ready bag, major: the quantity is not checked.",
+          "resolution": "The item refers to the days in the guide."
+        },
+        {
+          "text": "wildfire-ready, major: the separate reserve of medicines is missing.",
+          "resolution": "New item."
+        },
+        {
+          "text": "wildfire-ready devices, minor: the power cut is not named.",
+          "resolution": "Added."
+        },
+        {
+          "text": "wildfire-ready firewood, major: propane cylinders and local rules are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "wildfire-ready plants, minor: attachments to the house are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "severe-cold note, critical: the signs of a baby are joined with \"and\".",
+          "resolution": "One sign is sufficient."
+        },
+        {
+          "text": "severe-cold note, major: carbon monoxide has no source ban, call or condition to return.",
+          "resolution": "Added."
+        },
+        {
+          "text": "severe-cold co-alarm, major: the alarm must come before the generator.",
+          "resolution": "Added."
+        },
+        {
+          "text": "severe-cold vents, critical: no action for a blocked vent.",
+          "resolution": "Added."
+        },
+        {
+          "text": "severe-cold pipes, Russian, minor: a stream and not drips.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "severe-cold snow, major: a question to a doctor is not advice that people follow.",
+          "resolution": "Rewritten, with no overwork."
+        },
+        {
+          "text": "severe-cold clothes, Russian, minor: hard to read.",
+          "resolution": "Rewritten."
+        },
+        {
+          "text": "car-kit note, major: the current official route is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "car-kit, major: phone and medicines are missing.",
+          "resolution": "New item."
+        },
+        {
+          "text": "car-kit charger, major: the power rating is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "car-kit triangle, major: the ban to walk into traffic is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "car-kit range, critical: a flooded electric car is not excluded.",
+          "resolution": "Added."
+        },
+        {
+          "text": "car-kit exhaust, critical: no action if the check is unsafe.",
+          "resolution": "Added."
+        },
+        {
+          "text": "hike-kit plan, major: contacts, health needs and transport are missing.",
+          "resolution": "Added, with confirmation."
+        },
+        {
+          "text": "hike-kit alarm, major: the time to start is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "hike-kit, major: no agreement to report changes and the return.",
+          "resolution": "New item."
+        },
+        {
+          "text": "hike-kit repair, major: fire starters are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "hike-kit water, Russian, minor: unfinished phrase.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "hike-kit food, Russian, minor: unnatural wording.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "hike-kit layers, Russian, minor: a calque.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "hike-kit first-aid, Russian, minor: unnatural wording.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "baby-kit formula, major: single servings and the ban to add water are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "baby-kit cups, major: the danger of a cup is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "baby-kit milk, major: the ice packs must be frozen.",
+          "resolution": "Added."
+        },
+        {
+          "text": "baby-kit hands, major: the alcohol content is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "baby-kit sleep, critical: a fixed blanket looks permitted.",
+          "resolution": "All blankets are excluded; the surface is level."
+        },
+        {
+          "text": "baby-kit carrier, critical: chin, upright position and back support are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "baby-kit, major: phone and charger are missing.",
+          "resolution": "New item."
+        },
+        {
+          "text": "pet-kit medicines, major: expiry dates are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "pet-kit tag, major: the registration of the chip and the contact outside the area are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "pet-kit helper, major: the helper does not know where to find the pet.",
+          "resolution": "Added."
+        },
+        {
+          "text": "pet-kit small, major: warmth is not correct for all animals.",
+          "resolution": "Rewritten for the species."
+        },
+        {
+          "text": "pet-kit training, major: no practice with the family.",
+          "resolution": "Added."
+        },
+        {
+          "text": "family-drill note, critical: the call comes before the escape from a fire.",
+          "resolution": "The escape comes first."
+        },
+        {
+          "text": "family-drill call, minor: childish Russian wording.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "family-drill, major: a lost child is missing.",
+          "resolution": "New item."
+        },
+        {
+          "text": "family-drill fire, major: counting and the case without an exit are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "family-drill, major: the nearby safe place is missing.",
+          "resolution": "New item."
+        },
+        {
+          "text": "family-drill backup, major: no practice with bags and a paper map.",
+          "resolution": "Added."
+        },
+        {
+          "text": "family-drill indoors, critical: no exception for an unsafe shelter.",
+          "resolution": "Added."
+        },
+        {
+          "text": "medical-power note, critical: the text can mean a failure of the device and not of the mains.",
+          "resolution": "It names mains power and the battery."
+        },
+        {
+          "text": "medical-power care team, major: the place of care and transport are not agreed.",
+          "resolution": "Joined in one item."
+        },
+        {
+          "text": "medical-power notified, major: the contact rule looks general.",
+          "resolution": "Limited to planning ahead."
+        },
+        {
+          "text": "medical-power condition, critical: flooded equipment that dried passes the check.",
+          "resolution": "A specialist and an electrician check it first."
+        },
+        {
+          "text": "medical-power light, major: only battery lights near oxygen.",
+          "resolution": "Added."
+        },
+        {
+          "text": "medical-power generator, critical: distance and exhaust direction are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "medical-power water, major: contaminated water and the action without water are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "medical-power settings, major: no action for changed settings.",
+          "resolution": "Added."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2027-01-01",
+      "content": "79c9450760986ecd",
+      "findings": [
+        {
+          "text": "family-drill note, major: \"call now\" is unsafe near gas or carbon monoxide.",
+          "resolution": "The escape comes first for both."
+        },
+        {
+          "text": "wildfire-ready note, Russian, major: the fire already blocks the way out.",
+          "resolution": "It threatens the way out."
+        },
+        {
+          "text": "power-restored and medical-power, Russian, minor: a verb is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "car-kit warmth, Russian, minor: unnatural wording.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "hike-kit food, Russian, minor: the clause is at the wrong noun.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "baby-kit seat, Russian, minor: the baby is not named.",
+          "resolution": "Added."
+        },
+        {
+          "text": "pet-kit tag, Russian, minor: the tag is not described as current.",
+          "resolution": "Added."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2027-01-01",
+      "content": "79c9450760986ecd",
+      "findings": [
+        {
+          "text": "power-restored note, critical: life support can be at risk while the device runs.",
+          "resolution": "The condition is a risk to life support."
+        },
+        {
+          "text": "power-restored wiring, critical: no action if the mains cannot be switched off safely.",
+          "resolution": "Added, with the service to call."
+        },
+        {
+          "text": "power-restored gradually, major: cords in a storm are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "power-restored device-condition, major: the check alone looks sufficient.",
+          "resolution": "A specialist and an electrician must confirm safety."
+        },
+        {
+          "text": "earthquake-ready note, major: a stadium or theatre is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "wildfire-ready note, Russian, critical: the fire already blocks the way out.",
+          "resolution": "It threatens the way out."
+        },
+        {
+          "text": "severe-cold baby, major: other soft bedding is missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "severe-cold no-burning, Russian, major: \"at home\" is narrower than \"indoors\".",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "severe-cold vents, Russian, major: only a boiler is named.",
+          "resolution": "All gas heaters are named."
+        },
+        {
+          "text": "car-kit exhaust, critical: an engine that runs is not switched off.",
+          "resolution": "Added."
+        },
+        {
+          "text": "hike-kit alarm, major: the call to rescuers looks unconditional.",
+          "resolution": "It follows failed contact."
+        },
+        {
+          "text": "baby-kit cups, major: readiness and head support are missing.",
+          "resolution": "Added."
+        },
+        {
+          "text": "baby-kit hands, major: a minimum alcohol content is not clear.",
+          "resolution": "Rewritten."
+        },
+        {
+          "text": "baby-kit sleep, major: a safe crib is missing; the Russian can mean the sides of the cot.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "pet-kit tag, major: the pet must wear the collar.",
+          "resolution": "Rewritten."
+        },
+        {
+          "text": "pet-kit small, major: items for small mammals are missing.",
+          "resolution": "Rewritten for each group."
+        },
+        {
+          "text": "family-drill note, major: the condition must be a safe exit.",
+          "resolution": "Corrected, with a room that has a window."
+        },
+        {
+          "text": "medical-power condition, major: no check before reconnection.",
+          "resolution": "Added."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2027-01-01",
+      "content": "1369fbe35916e861",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2027-01-01",
+      "content": "1369fbe35916e861",
+      "findings": [
+        {
+          "text": "return-home note, English, major: signs of an unstable building are sufficient.",
+          "resolution": "The building looks unstable."
+        },
+        {
+          "text": "power-restored wiring, major: the danger signs of the panel can read as limited to a storm.",
+          "resolution": "Two separate sentences."
+        },
+        {
+          "text": "power-restored note, Russian, major: an unnatural condition.",
+          "resolution": "It names the medical device."
+        },
+        {
+          "text": "power-restored food, Russian, minor: an adjective without a noun.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "earthquake-ready shelter, Russian, major: the pronoun can mean the table only.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "severe-cold vents, Russian, minor: unnatural wording.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "car-kit charger, Russian, major: certified is not the same as approved.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "car-kit exhaust, major: a faulty exhaust does not stop the engine.",
+          "resolution": "Added."
+        },
+        {
+          "text": "hike-kit note, major: \"call for help\" can mean to shout.",
+          "resolution": "It names the rescuers."
+        },
+        {
+          "text": "baby-kit feeding, Russian, major: only food is meant.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "pet-kit small, Russian, major: unnatural wording for housing.",
+          "resolution": "Rewritten."
+        },
+        {
+          "text": "family-drill note, major: a gas leak needs departure and a call to the gas company.",
+          "resolution": "Separate order of actions."
+        },
+        {
+          "text": "medical-power generator, Russian, major: \"in the house\" is narrower than \"indoors\".",
+          "resolution": "Corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2027-01-01",
+      "content": "43668cbf7512c0ab",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2027-01-01",
+      "content": "43668cbf7512c0ab",
+      "findings": [
+        {
+          "text": "power-restored medical, critical: the check of the settings comes before the connection.",
+          "resolution": "Moved after the connection, and the text names the time."
+        },
+        {
+          "text": "family-drill note, critical: the smell or the hiss of gas is sufficient to leave.",
+          "resolution": "Added."
+        },
+        {
+          "text": "family-drill note, critical: staying out and the report of missing people are not named.",
+          "resolution": "Added."
         }
       ]
     }

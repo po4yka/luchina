@@ -159,7 +159,7 @@ The extension has the bundle identifier of the app with the suffix `.widgets` in
 
 ## Data
 
-The mode, the tour, the simple view, the package size, the rehearsal and the date of the last backup are in `UserDefaults`. They contain no part of the plan. The plan format has no change.
+The mode, the tour, the simple view, the package size, the date of the last rehearsal and the date of the last backup are in `UserDefaults`. The marks on the steps of the rehearsal are in the [public file of the checklists](CHECKLISTS.md#storage). They contain no part of the plan. The plan format has no change.
 
 ## Open checks
 
