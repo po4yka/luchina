@@ -56,7 +56,7 @@ An optional package has EmbeddingGemma 2, a model that compares the meaning of t
 - The index adds five times this value to its own value. A constant start and scale then keep the limits of the index.
 - A guide is an answer if it is near the question and nearer than the ordinary questions. Two times its value, without the value of the ordinary questions and with 17 % of the value of the letters, must be at least 0.97.
 - The 30 nearest texts of all guides and ordinary questions decide together about danger, with the same weights. The model marks the question as urgent if texts about danger have more than 65 % of the weight. One wrong neighbour does not decide.
-- The model can add the mark for an urgent question, but it never removes a mark that the words give.
+- The model can add the mark for an urgent question, but it never removes a mark that the words give. This is a [decision of the owner](#choice-of-the-rule-for-danger).
 - The model compares the question with the six best passages of the books. A value of at least 0.84 is sufficient evidence, for example for "boat" and "ferry". The value must not be more than 0.05 below the nearest guide, and the passage must have the names and the numbers of the question. Such a passage is only for reading: the app writes no text from it, because no rule compared the words. The app knows a name only by its capital letter, so a name in small letters does not stop such a passage.
 - The four used sets of questions gave these numbers.
 - `vectors.bin` in the package has the first 256 numbers of the value of each text, with 8 bits for each number, and the start of the SHA-256 of the text. A text that the package does not know gets its value on the iPhone one time. Thus, a changed text in the app never uses an old value. A guide that a package of guides updated uses its text in the app, as in the index. The iPhone does not calculate values in low power mode or when it is hot.
@@ -208,7 +208,7 @@ The model can only add a mark for danger. A weaker rule lets a clear result of t
 | Urgent guide first | 243 | 239 | 228 | 227 |
 | Falsely urgent | 58 | 29 | 63 | 40 |
 
-Only the weaker rule misses ten urgent questions. In English, they are a ransom demand, a leg bent below the knee, hypothermia, a birth that starts now, a siren while the sea goes out, and an adder bite. In Russian, they are an earthquake in Latin letters, a burn from hot soup, a twisted leg and acid on a hand. The weaker rule does not help to reach the 95 % target. The project keeps the current rule. A change is a decision of the owner.
+Only the weaker rule misses ten urgent questions. In English, they are a ransom demand, a leg bent below the knee, hypothermia, a birth that starts now, a siren while the sea goes out, and an adder bite. In Russian, they are an earthquake in Latin letters, a burn from hot soup, a twisted leg and acid on a hand. The weaker rule does not help to reach the 95 % target. On 1 January 2027, the owner decided to keep the current rule.
 
 ### Independent measurement of the search by meaning of 31 December 2026
 

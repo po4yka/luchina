@@ -770,6 +770,8 @@ struct GuideSearch: Sendable {
             if let match = guides[id], match.urgency == .immediate { return match }
         }
         if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return exactGuide(id, text: text) }
+        // A description such as "she drank drain cleaner" tells the subject better than near letters do.
+        if let id = describedDangers(text: text, language: language).first { return guides[id] ?? guides[SearchTerms.call] }
         if Self.animalQuery(text, language: language) { return animalResults(text).first { $0.urgency == .immediate } }
         if let match = scenario(text), match.danger { return guides[match.id] ?? guides[SearchTerms.call] }
         let found = index(for: text)?.find(text: text, meaning: meaning) ?? []
@@ -911,7 +913,8 @@ struct SubjectCheck: Sendable {
 
     /// A false mark shows the emergency call above the answer, and a missed emergency can cost a life. So the example phrases also count, although they mark some ordinary questions.
     func isUrgent(_ text: String) -> Bool {
-        parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
+        // A description can go through several sentences, so this check reads the complete text.
+        !describedDangers(text: text, language: language).isEmpty || parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
     }
 
     /// Only the words of the text, without the example phrases. A false mark stops a translation completely.
