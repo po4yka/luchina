@@ -823,9 +823,11 @@ final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
     var active: Bool { lookup != nil || current != nil }
     private(set) var voiceUnavailable = false
 
-    func read(_ text: String, language: String) {
+    /// The task ends when voice selection finishes, before any speech has to finish.
+    @discardableResult
+    func read(_ text: String, language: String) -> Task<Void, Never> {
         stop()
-        lookup = Task { [weak self] in
+        let selection = Task { [weak self] in
             let voice = await Task.detached { PhraseSpeaker.voice(for: language) }.value
             guard let self, !Task.isCancelled else { return }
             lookup = nil
@@ -839,6 +841,8 @@ final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
             speaker.delegate = self
             speaker.speak(speech)
         }
+        lookup = selection
+        return selection
     }
 
     func stop() {

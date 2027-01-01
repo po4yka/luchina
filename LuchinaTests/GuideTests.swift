@@ -646,16 +646,19 @@ private final class ClickRecorder: @unchecked Sendable {
     #expect(condition())
 }
 
-@Test @MainActor func `a guide without a voice stays silent and clears the message on stop`() async throws {
+@Test(.timeLimit(.minutes(1))) @MainActor func `a guide without a voice stays silent and clears the message on stop`() async {
     let reader = GuideReader()
     // The language code zxx identifies content without a spoken language.
-    reader.read("Test", language: "zxx")
-    try await wait { !reader.active }
+    await reader.read("Test", language: "zxx").value
+    #expect(!reader.active)
     #expect(reader.voiceUnavailable)
     reader.stop()
     #expect(!reader.voiceUnavailable)
-    reader.read("Test", language: "zxx")
+    let pending = reader.read("Test", language: "zxx")
     reader.stop()
+    #expect(!reader.active && !reader.voiceUnavailable)
+    await pending.value
+    #expect(pending.isCancelled)
     #expect(!reader.active && !reader.voiceUnavailable)
 }
 
