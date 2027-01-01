@@ -1,5 +1,5 @@
 {
-  "content": "67b685addf59df9144f40816ae80a3a0e6e46f309dd0967f214a0ecb58adce73",
+  "content": "20263a19fe4b526d6d8ec8837006fb650d5f279bd35fc4dba12aac624c859804",
   "checked": "2026-12-31",
   "reviews": [
     {
@@ -19,6 +19,18 @@
       "model": "gpt-6.3-astra",
       "date": "2026-12-31",
       "findings": "Repeated check of the complete text: 3 major. Resolved: the scope of the FSANZ time and the Italian word for infants."
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-31",
+      "findings": "Check of the translations into 19 added languages: 1 medium, 7 low. The findings of the two vendors were compared with the source. 15 texts changed in Kazakh, Czech, Danish, Finnish, Kyrgyz, Tajik and Turkmen. A repeated check of the changed texts had no findings for this tool. Rejected: the Kazakh word for a card is the word that the guides use, the Finnish note gives examples with the same meaning, and the Tajik label asks how full the freezer is. The English text did not change."
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "findings": "Check of the translations into 19 added languages: 5 high, 7 medium, 5 low. Resolved: a door that was always closed or was opened, the time above 4 °C, and the closed doors of the fridge and the freezer. A repeated check of the changed texts had no findings for this tool. Rejected: one Swedish term is the usual term. No native speaker read these texts."
     }
   ],
   "notes": [

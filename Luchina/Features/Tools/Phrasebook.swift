@@ -14,10 +14,11 @@ struct Phrase: Decodable, Identifiable {
 
 /// These languages are separate from the interface languages.
 struct Phrasebook {
-    /// The first 22 languages of the rollout in `docs/ROADMAP.md`, in the same order.
+    /// The first 22 languages of the rollout in `docs/ROADMAP.md`, in the same order, and then the other languages of the interface.
     static let languages = ["en", "ru", "de", "fr", "es", "it", "pl", "uk", "ka",
                             "pt", "nl", "ro", "cs", "el", "bg", "hu",
-                            "kk", "hy", "az", "be", "uz", "ky"]
+                            "kk", "hy", "az", "be", "uz", "ky",
+                            "lt", "lv", "et", "sv", "da", "fi", "sl", "tg", "tk"]
 
     let phrases: [Phrase]
     private let texts: [String: [String: String]]

@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Montar uma rede de rádio LoRa em malha",
+    "/scope": "Rádios pequenos que transmitem mensagens curtas sem internet nem rede móvel.",
+    "/terms": "Meshtastic LoRa nó fora da rede mensagens rádio repetidor canal chave longo alcance malha",
+    "/steps/0/text": "Para esta configuração, cada pessoa precisa de um rádio LoRa pequeno que funcione com o Meshtastic e tenha Bluetooth. O telemóvel liga-se a ele por Bluetooth. Os rádios passam entre si as mensagens curtas uns dos outros, sem rede móvel. Não transmitem chamadas, fotografias nem páginas web. Um rádio sozinho não o liga a ninguém.",
+    "/steps/1/text": "Verifique a frequência, a potência e o tempo de emissão permitidos antes de comprar ou ligar um rádio. Um dispositivo para outra região pode usar uma banda que é ilegal onde vive. Não envie nada até ter definido a sua região na app. O passo seguinte indica a ordem. Não use o modo de radioamador para uma rede privada: envia as mensagens sem encriptação e exige licença.",
+    "/steps/1/regional/GE/text": "Na Geórgia, antes de comprar ou ligar um rádio, consulte no plano nacional de frequências a banda, a potência e o tempo de emissão permitidos. O Meshtastic tem várias definições europeias. Verifique estes limites para o seu modelo e para as definições exatas que pensa usar. Em caso de dúvida, pergunte à Comissão de Comunicações antes de emitir. Siga o passo seguinte para definir a região. Não use o modo de radioamador para uma rede privada. Exige licença e envia as mensagens sem encriptação.",
+    "/steps/2/text": "Monte a antena antes de ligar o rádio. Sem ela, o rádio pode ficar danificado. Alguns dispositivos foram vendidos com chaves repetidas. Num dispositivo novo, instale o firmware atual a partir do site oficial, faça uma reposição completa (isto apaga as definições e as chaves), desligue a partilha da localização em todos os canais e só depois defina a região permitida e crie chaves novas.",
+    "/steps/3/text": "Crie o seu próprio canal com uma chave nova e partilhe-o pessoalmente. Qualquer pessoa pode ler o canal predefinido. Use a mesma predefinição de rádio e a mesma posição de frequência em todos os dispositivos. Se a posição for automática, use também o mesmo nome do canal principal. Desligue a partilha da localização em todos os canais, ou outras pessoas ao alcance podem ver onde está. Não envie o seu canal para a internet através de MQTT. Verifique outra vez a região depois de escolher a predefinição. Pode mudar automaticamente.",
+    "/steps/4/text": "Mantenha a função habitual do dispositivo, chamada CLIENT. Ponha um rádio mais alto, por exemplo numa janela de um andar superior, e teste a ligação entre as moradas do grupo. As paredes, os montes e a distância contam mais do que o que diz a caixa. Não trabalhe num telhado nem perto de linhas elétricas.",
+    "/steps/5/text": "Envie mensagens curtas. Uma retransmissão só lhe diz que um rádio próximo ouviu a mensagem. Um indicador de entrega pode induzir em erro e nunca lhe diz que a pessoa a leu. Peça à pessoa que responda às mensagens importantes. Um nome numa mensagem do canal não prova quem a enviou. Combine horas para dar notícias.",
+    "/steps/6/text": "Mesmo com uma chave privada, outros podem ver que o seu rádio emite e que rádios trocam pacotes. Se um rádio se perder ou for roubado, mude a chave do canal em todos os outros. Não use uma rede em malha para se esconder de alguém que possa procurar o sinal."
+  },
+  "phrases": [
+    "como configuro o meshtastic para a família",
+    "que região lora devo escolher",
+    "roubaram-me o nó meshtastic, o que tenho de mudar",
+    "como faço um canal privado no meshtastic",
+    "a rede lora funciona sem rede móvel",
+    "onde ponho um nó lora"
+  ]
+}

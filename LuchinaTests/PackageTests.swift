@@ -214,7 +214,9 @@ private let part = "tiles/a.bin"
         test.server.publish(TestPackage(id: "speech.ka-hy", type: "speech", files: files, changes: ["languages": ["ka", "hy"]]))
         test.server.publish(TestPackage(id: "speech.pl", type: "speech", files: files, changes: ["languages": ["pl"]]))
         #expect(SpeechModels.hasRows(for: "ka", in: test.store) && !SpeechModels.hasRows(for: "ar", in: test.store))
-        #expect(AppLanguage.allCases.allSatisfy { SpeechModels.languages.contains($0.rawValue) })
+        // No model exists for the other languages, and the screen tells this.
+        #expect(AppLanguage.allCases.filter { SpeechModels.languages.contains($0.rawValue) }.map(\.rawValue)
+            == ["en", "ru", "de", "fr", "es", "it", "pl", "uk", "ka", "pt", "cs", "hy"])
         #expect(SpeechModels.offer(for: "ka", in: test.store) == nil && test.server.requests.isEmpty)
         await test.store.checkForPackages()
         let offer = try #require(SpeechModels.offer(for: "ka", in: test.store))

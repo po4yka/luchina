@@ -1,0 +1,75 @@
+{
+  "content": "d1d7436beff9399c",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "976a3ed33444953a",
+      "findings": [
+        {
+          "text": "unexploded-device callWarning: \"Do not move to call\" could be read as \"to make the call, stay where you are\".",
+          "resolution": "Changed to «Qo‘ng‘iroq qilish maqsadida ham joyingizdan siljimang», also in step 4 of the guide."
+        },
+        {
+          "text": "crash-occupant callWarning: the verb «oqmoq» is for a liquid, not for a gas.",
+          "resolution": "Changed to «Yoqilg‘i oqayotgan yoki gaz sizayotgan bo‘lsa»."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "976a3ed33444953a",
+      "findings": [
+        {
+          "text": "Guides \"Try the sound again\": the text said to turn the sound on again.",
+          "resolution": "Changed to «Ovozni qayta sinab ko‘rish»."
+        },
+        {
+          "text": "suspicious-item callWarning: the text said that the item must be out of sight. The person must get out of sight behind cover.",
+          "resolution": "Changed. The next check found that the new text was still not clear."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "1232dd3f195e722d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "1232dd3f195e722d",
+      "findings": [
+        {
+          "text": "suspicious-item callWarning: «u ko‘rinmasin» still said that the item must be out of sight.",
+          "resolution": "Changed to «to‘siq ortiga, buyum tomondan ko‘rinmaydigan joyga o‘ting»."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "d1d7436beff9399c",
+      "findings": [
+        {
+          "text": "suspicious-item callWarning (low): step 0 of the guide uses «pana» for cover, and this text uses «to‘siq».",
+          "resolution": "No change. The text also says that the place cannot be seen from the item, so a rope or a light fence is not sufficient. The other vendor proposed «to‘siq»."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "d1d7436beff9399c",
+      "findings": []
+    }
+  ]
+}

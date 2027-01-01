@@ -1,0 +1,68 @@
+{
+  "content": "798459d47800aede",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "cf8ef79bda3a3a30",
+      "findings": [
+        {
+          "text": "Guides, visible beat: the Armenian text reads as blows on the screen.",
+          "resolution": "Corrected: the text now says to follow the rhythm shown on the screen."
+        },
+        {
+          "text": "DigitalSafety, quick close: the genitive form of the word for browser is wrong.",
+          "resolution": "Corrected in all interface texts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "cf8ef79bda3a3a30",
+      "findings": [
+        {
+          "text": "Guides: \"Luchina guide\" uses the word for card.",
+          "resolution": "No change: the app uses this word for a guide in all texts."
+        },
+        {
+          "text": "Guides, visible beat: the Armenian text suggests physical blows to the screen.",
+          "resolution": "Corrected: the text now says to follow the rhythm shown on the screen."
+        },
+        {
+          "text": "building-explosion: the place for the call is not clear.",
+          "resolution": "Corrected: the text now says to call when you are far from the place of the leak."
+        },
+        {
+          "text": "rail-crossing: the word for tracks can mean road markings.",
+          "resolution": "Corrected: the text now names the railway tracks."
+        },
+        {
+          "text": "suspicious-item: the text says that the item is out of sight, not the reader.",
+          "resolution": "Corrected: the text now asks for cover without a direct line of sight between the reader and the item."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "798459d47800aede",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "798459d47800aede",
+      "findings": [
+        {
+          "text": "Guides: \"Luchina guide\" uses the word for card.",
+          "resolution": "No change: the app uses this word for a guide in all texts."
+        }
+      ]
+    }
+  ]
+}

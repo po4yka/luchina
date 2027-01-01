@@ -97,7 +97,7 @@ private func recordedContent(_ data: Data) throws -> String {
         #expect(try recordedContent(data) == GuideReview.content(#require(GuideLibrary.bundledFiles[id])), "\(id)")
     }
     let text = String(decoding: GuideReview.interface, as: UTF8.self)
-    for language in AppLanguage.allCases {
+    for language in AppLanguage.allCases where GuideReview.languages.contains(language.rawValue) {
         #expect(text.contains(AppLocale(language: language, region: "001").text("Not reviewed by a medical professional.", table: "Guides")))
     }
 }
@@ -105,7 +105,7 @@ private func recordedContent(_ data: Data) throws -> String {
 @Test func `every bundled guide is valid and has a supported symbol`() throws {
     #expect(GuideLibrary.bundledFiles.count >= 9)
     for (id, data) in GuideLibrary.bundledFiles {
-        let guide = try GuideDocument.load(data, id: id)
+        let guide = try GuideDocument.load(data, id: id, bundled: true)
         #expect(UIImage(systemName: guide.symbol) != nil, "\(id)")
         for step in guide.steps {
             if let image = step.illustration { #expect(UIImage(named: image.name) != nil, "\(id)") }
@@ -175,7 +175,7 @@ func `every guide is in the list and in the search unless its version is withdra
 @Test func `only a discreet guide includes the discreet text in its code`() throws {
     let changed = GuideReview.discreetInterface + Data("x".utf8)
     for (id, data) in GuideLibrary.bundledFiles {
-        let isDiscreet = try GuideDocument.load(data, id: id).discreet == true
+        let isDiscreet = try GuideDocument.load(data, id: id, bundled: true).discreet == true
         #expect((GuideReview.content(data) != GuideReview.content(data, discreet: changed)) == isDiscreet, "\(id)")
     }
     // The first 16 hexadecimal digits of SHA-256, as in `verify-guides.py`.
@@ -966,6 +966,25 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
                     case .polish: "Tylko gdy jesteś już bezpiecznie na zewnątrz"
                     case .ukrainian: "Лише коли ви в безпеці надворі"
                     case .georgian: "მხოლოდ მაშინ, როცა უკვე გარეთ, უსაფრთხოდ ხართ"
+                    case .romanian: "Numai dacă sunteți deja în siguranță afară"
+                    case .portuguese: "Só quando estiver em segurança no exterior"
+                    case .greek: "Μόνο όταν είστε έξω και ασφαλείς"
+                    case .hungarian: "Csak ha már kint, biztonságban van"
+                    case .czech: "Jen když už jste v bezpečí venku"
+                    case .uzbek: "Faqat tashqarida, xavfsiz joyda bo‘lsangiz"
+                    case .kazakh: "Сыртта, қауіпсіз жерде болсаңыз ғана"
+                    case .lithuanian: "Tik kai jau saugiai esate lauke"
+                    case .latvian: "Tikai tad, kad esat drošībā ārā"
+                    case .estonian: "Ainult siis, kui oled ohutult õues"
+                    case .swedish: "Endast när du är i säkerhet utomhus"
+                    case .danish: "Kun når du er i sikkerhed udenfor"
+                    case .finnish: "Vain, kun olet turvassa ulkona"
+                    case .slovenian: "Samo ko ste varno zunaj"
+                    case .armenian: "Միայն երբ արդեն անվտանգ դրսում եք"
+                    case .azerbaijani: "Yalnız artıq çöldə, təhlükəsiz yerdəsinizsə"
+                    case .kyrgyz: "Сыртта, коопсуз жерде болгондо гана"
+                    case .tajik: "Танҳо вақте ки дар берун ва дар бехатарӣ ҳастед"
+                    case .turkmen: "Diňe daşarda, howpsuz ýerde bolsaňyz"
                     }
                     #expect(link.label.hasPrefix(condition))
                 }

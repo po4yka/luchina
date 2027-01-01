@@ -14,6 +14,8 @@ LANGUAGES = {
     "pl": "Polish", "uk": "Ukrainian", "ka": "Georgian", "pt": "Portuguese (Portugal)", "nl": "Dutch",
     "ro": "Romanian", "cs": "Czech", "el": "Greek", "bg": "Bulgarian", "hu": "Hungarian", "kk": "Kazakh",
     "hy": "Armenian", "az": "Azerbaijani", "be": "Belarusian", "uz": "Uzbek (Latin script)", "ky": "Kyrgyz",
+    "lt": "Lithuanian", "lv": "Latvian", "et": "Estonian", "sv": "Swedish", "da": "Danish", "fi": "Finnish", "sl": "Slovenian",
+    "tg": "Tajik (Cyrillic script)", "tk": "Turkmen (Latin script)",
 }
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 TOPICS = {"medical", "danger", "allergies", "water", "shelter", "way", "family", "communication"}

@@ -43,7 +43,7 @@ Each paragraph shows the original and the translation below it. The label tells 
 
 A paragraph about a danger stays in the original language. An error in an urgent text is dangerous, so the [limits of the translation](TRANSLATION.md#limits) also apply here. The other paragraphs are translated. As a result, the most important part of an evacuation notice can have no translation. The screen tells the reason and asks the user to show the original to a person who reads the language.
 
-The app checks the original and the translation for a danger. The words for a danger exist only in the nine languages of the interface, so the app can miss one. The screen tells the user not to rely on the translation in an emergency.
+The app checks the original and the translation for a danger. The words for a danger exist only in the languages of the interface, so the app can miss one. The screen tells the user not to rely on the translation in an emergency.
 
 ## Privacy
 

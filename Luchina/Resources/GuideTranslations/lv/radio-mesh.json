@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Kā izveidot LoRa radiotīklu",
+    "/scope": "Nelielas radioierīces, kas nodod īsus tekstus bez interneta vai mobilajiem sakariem.",
+    "/terms": "meshtastic, lora, mezgls, radiotīkls, mesh tīkls, īsziņas pa radio, retranslators, kanāla atslēga, liels attālums, rācija, bez interneta, radiotikls, mesh tikls, kanala atslega, retranslators antena",
+    "/steps/0/text": "Šim risinājumam katram cilvēkam vajadzīga neliela LoRa radioierīce, kas darbojas ar Meshtastic un kurai ir Bluetooth. Tālrunis ar to savienojas caur Bluetooth. Radioierīces nodod cita citas īsos tekstus bez mobilajiem sakariem. Tās nepārraida zvanus, fotoattēlus vai tīmekļa lapas. Viena radioierīce pati par sevi jūs nesavieno ne ar vienu.",
+    "/steps/1/text": "Pirms pērkat vai ieslēdzat radioierīci, pārbaudiet atļauto frekvenci, jaudu un raidīšanas laiku. Citam reģionam paredzēta ierīce var izmantot frekvenču joslu, kas jūsu dzīvesvietā ir aizliegta. Neko nesūtiet, līdz lietotnē esat iestatījuši savu reģionu. Secība ir aprakstīta nākamajā solī. Privātam tīklam nelietojiet amatieru radio režīmu: tas sūta ziņas bez šifrēšanas, un tam vajadzīga licence.",
+    "/steps/1/regional/GE/text": "Gruzijā, pirms pērkat vai ieslēdzat radioierīci, valsts frekvenču plānā pārbaudiet atļauto joslu, jaudu un raidīšanas laiku. Meshtastic ir vairāki Eiropas iestatījumi. Pārbaudiet šos ierobežojumus savam modelim un tieši tiem iestatījumiem, kurus plānojat lietot. Ja neesat pārliecināti, pirms raidāt, jautājiet Sakaru komisijai. Lai iestatītu reģionu, izpildiet nākamo soli. Privātam tīklam nelietojiet amatieru radio režīmu. Tam vajadzīga licence, un tas sūta ziņas bez šifrēšanas.",
+    "/steps/2/text": "Pirms ieslēdzat radioierīci, pievienojiet antenu. Bez tās radioierīce var sabojāties. Dažas ierīces pārdotas ar atslēgām, kas atkārtojas. Jaunā ierīcē uzstādiet aktuālo programmaparatūru no oficiālās vietnes, veiciet pilnu atiestatīšanu (tā izdzēš iestatījumus un atslēgas), visos kanālos izslēdziet atrašanās vietas kopīgošanu un tikai tad iestatiet atļauto reģionu un izveidojiet jaunas atslēgas.",
+    "/steps/3/text": "Izveidojiet savu kanālu ar jaunu atslēgu un nododiet to klātienē. Noklusējuma kanālu var lasīt ikviens. Visās ierīcēs lietojiet vienu un to pašu radio priekšiestatījumu (preset) un frekvences slotu. Ja slots ir automātisks, lietojiet arī vienu un to pašu primārā kanāla nosaukumu. Visos kanālos izslēdziet atrašanās vietas kopīgošanu, citādi citi uztveršanas attālumā var redzēt, kur esat. Nesūtiet savu kanālu internetā caur MQTT. Pēc priekšiestatījuma izvēles vēlreiz pārbaudiet reģionu. Tas var automātiski mainīties.",
+    "/steps/4/text": "Atstājiet parasto ierīces lomu, ko sauc CLIENT. Vienu radioierīci novietojiet augstāk, piemēram, pie augšstāva loga, un pārbaudiet savienojumu starp savām adresēm. Sienas, pakalni un attālums ietekmē vairāk, nekā rakstīts uz kastes. Nestrādājiet uz jumta vai elektrolīniju tuvumā.",
+    "/steps/5/text": "Sūtiet īsas ziņas. Pārsūtīšanas atzīme rāda tikai to, ka ziņu uztvēra tuvumā esoša radioierīce. Piegādes rādītājs var maldināt un nekad nenozīmē, ka cilvēks ziņu izlasīja. Lūdziet, lai uz svarīgām ziņām cilvēks atbild. Vārds pie kanāla ziņas nepierāda, kas to nosūtīja. Vienojieties par saziņas laikiem.",
+    "/steps/6/text": "Pat ar privātu atslēgu citi var redzēt, ka jūsu radioierīce raida un kuras radioierīces apmainās ar paketēm. Ja radioierīce ir pazudusi vai nozagta, nomainiet kanāla atslēgu visās pārējās. Nelietojiet radiotīklu, lai slēptos no cilvēka, kurš var meklēt signālu."
+  },
+  "phrases": [
+    "kā uzstādīt meshtastic ģimenei",
+    "kuru lora regionu izveleties",
+    "nozagts mans meshtastic mezgls, ko mainīt",
+    "kā izveidot privātu meshtastic kanālu",
+    "vai lora tikls darbojas bez mobilajiem sakariem",
+    "kur novietot lora mezglu"
+  ]
+}

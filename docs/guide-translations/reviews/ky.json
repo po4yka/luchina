@@ -1,0 +1,92 @@
+{
+  "content": "fca676eac702afbc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "c4139c5a915987b4",
+      "findings": [
+        {
+          "text": "hazardous-spill callWarning: the text adds gas, which is not in the English warning.",
+          "resolution": "Corrected: «Телефонду күйүүчү жүктөн же буудан алыс жерде гана колдонуңуз.»"
+        },
+        {
+          "text": "road-crash callWarning: «күйүүчү зат» (combustible substance) is broader than vehicle fuel.",
+          "resolution": "Corrected: «күйүүчү майдын же газдын буусунан»."
+        },
+        {
+          "text": "suspicious-item callWarning: the text says that the item must not be visible. The reader must go out of sight behind cover.",
+          "resolution": "Corrected: «Чалуудан мурун тосмонун артына өтүп, көздөн далдаа болуңуз.»"
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "413e545ce2ab58f8",
+      "findings": [
+        {
+          "text": "Guides, “No sound. Follow the visible beat.”: the loanword «ритм» has the Kyrgyz equivalent «ыргак».",
+          "resolution": "Rejected. «Ритм» is in daily use in Kyrgyz and the whole app uses it."
+        },
+        {
+          "text": "Guides, “Start the rhythm”: the loanword «ритм» has the Kyrgyz equivalent «ыргак».",
+          "resolution": "Rejected. «Ритм» is in daily use in Kyrgyz and the whole app uses it."
+        },
+        {
+          "text": "Guides, “Stop the rhythm”: the loanword «ритм» has the Kyrgyz equivalent «ыргак».",
+          "resolution": "Rejected. «Ритм» is in daily use in Kyrgyz and the whole app uses it."
+        },
+        {
+          "text": "rail-crossing callWarning: «рельстен» is a single rail. The English says to get clear of the tracks.",
+          "resolution": "Corrected: «Чалуудан мурун темир жолдон алыстаңыз.»"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "413e545ce2ab58f8",
+      "findings": [
+        {
+          "text": "building-explosion callWarning: «чыгып жаткан болушу мүмкүн болсо» is clumsy and is different from the other gas warnings.",
+          "resolution": "Corrected: «Газ чыгып жатышы мүмкүн болсо»."
+        },
+        {
+          "text": "suspicious-item callWarning: «көздөн далдаа болуңуз» does not say from what the reader must hide.",
+          "resolution": "Kept. The English warning also does not say it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "fca676eac702afbc",
+      "findings": [
+        {
+          "text": "Guides, “No sound. Follow the visible beat.”: the loanword «ритм» has the Kyrgyz equivalent «ыргак».",
+          "resolution": "Rejected. «Ритм» is in daily use in Kyrgyz and the whole app uses it."
+        },
+        {
+          "text": "Guides, “Start the rhythm”: the loanword «ритм» has the Kyrgyz equivalent «ыргак».",
+          "resolution": "Rejected. «Ритм» is in daily use in Kyrgyz and the whole app uses it."
+        },
+        {
+          "text": "Guides, “Stop the rhythm”: the loanword «ритм» has the Kyrgyz equivalent «ыргак».",
+          "resolution": "Rejected. «Ритм» is in daily use in Kyrgyz and the whole app uses it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "fca676eac702afbc",
+      "findings": []
+    }
+  ]
+}

@@ -199,11 +199,16 @@ struct BelongingTotals: Equatable {
 
 /// Text from a photo that can be a serial number. The user compares it with the thing.
 enum SerialNumber {
-    // The label in the nine languages of the interface.
+    // The label in the languages of the interface.
     private nonisolated(unsafe) static let label = try! Regex(
-        #"(?i)(?:\bs\s*/\s*n\b|\bsn\b|serial(?:\s*(?:no|number|nr))?\b|serien-?\s*(?:nr|nummer)|(?:num[eé]ro|número|n[°ºo])\.?\s*(?:de|di)\s*s[eé]rie|numer seryjny|nr seryjny|серийный\s*(?:номер|№)|серійний\s*(?:номер|№)|зав(?:одской|одський)?\.?\s*№|სერიული\s*ნომერი)[\s.:#№]*(.*)"#,
+        #"(?i)(?:\bs\s*/\s*n\b|\bsn\b|serial(?:\s*(?:no|number|nr))?\b|serien-?\s*(?:nr|nummer)|(?:num[eé]ro|número|n[°ºo])\.?\s*(?:de|di)\s*s[eé]rie|numer seryjny|nr seryjny|серийный\s*(?:номер|№)|серійний\s*(?:номер|№)|зав(?:одской|одський)?\.?\s*№|სერიული\s*ნომერი"# + own + #")[\s.:#№]*(.*)"#,
         as: (Substring, Substring).self
     )
+
+    /// The longest label first, so that "nr. serie" does not leave "serie" in the number.
+    private static let own = LanguageWords.bundled.values.flatMap(\.serialNumber).sorted { ($0.count, $0) > ($1.count, $1) }.map { label in
+        "|" + label.split(separator: " ").map { NSRegularExpression.escapedPattern(for: String($0)) }.joined(separator: #"\s*"#)
+    }.joined()
 
     static func suggestions(_ candidates: [LabelCandidate]) -> [String] {
         var labeled: [String] = []

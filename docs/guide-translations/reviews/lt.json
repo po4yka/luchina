@@ -1,0 +1,87 @@
+{
+ "content": "d72607b7e477b618",
+ "checks": [
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "02d49eb69eeb93fb",
+   "findings": [
+    {
+     "text": "suspicious-item callWarning: \"už priedangos, kad daikto nematytumėte\" changes who must be out of sight.",
+     "resolution": "Changed to \"pasislėpkite už tvirtos kliūties, kad daikto nematytumėte\". The part about who sees whom is rejected: the line of sight is the same in the two directions."
+    },
+    {
+     "text": "gas-cylinder callWarning: \"gali tekėti dujos\" does not always mean a leak.",
+     "resolution": "Corrected: \"Jei gali būti dujų nuotėkis, šalia jo nenaudokite telefono.\""
+    },
+    {
+     "text": "gas-smell callWarning: \"gali tekėti dujos\" does not always mean a leak.",
+     "resolution": "Corrected: \"Jei gali būti dujų nuotėkis, šalia jo nenaudokite telefono.\""
+    },
+    {
+     "text": "road-crash callWarning: \"dujų garų\" is a wrong technical term.",
+     "resolution": "Corrected: \"nuo degalų garų ar dujų\"."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "02d49eb69eeb93fb",
+   "findings": [
+    {
+     "text": "suspicious-item callWarning: \"priedanga\" is the term for a shelter in the app.",
+     "resolution": "Corrected: the text now names a solid barrier, \"tvirta kliūtis\"."
+    },
+    {
+     "text": "gas-cylinder and gas-smell callWarning: \"tekėti\" and \"šalia\" have no object.",
+     "resolution": "Corrected: the text now names the leak, \"dujų nuotėkis\", and \"šalia jo\"."
+    }
+   ]
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "0a80b6afaf1720da",
+   "findings": [
+    {
+     "text": "suspicious-item callWarning: \"už pastato ar tvirtos sienos\" limits the cover, and the text changes who must be out of sight.",
+     "resolution": "Corrected: \"už tvirtos kliūties\". The part about who sees whom is rejected: the line of sight is the same in the two directions."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "0a80b6afaf1720da",
+   "findings": []
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "d72607b7e477b618",
+   "findings": [
+    {
+     "text": "suspicious-item callWarning: \"kad daikto nematytumėte\" must say that the reader cannot be seen from the item.",
+     "resolution": "Rejected. The line of sight is the same in the two directions, and the reader can check only what they can see."
+    },
+    {
+     "text": "rubble-witness callWarning: the text does not say what to move away from.",
+     "resolution": "Rejected. The sentence starts with \"Jei įtariate dujų nuotėkį\" (if you suspect a gas leak), so the place is clear."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "d72607b7e477b618",
+   "findings": []
+  }
+ ]
+}

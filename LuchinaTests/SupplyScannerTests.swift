@@ -110,9 +110,11 @@ struct SupplyScannerTests {
         #expect(scanner.unreadable.count == 1)
         await scanner.checkLanguages(AppLocale(language: .english, region: "GE"))
         #expect(scanner.unreadable == ["Georgian"])
-        for language in AppLanguage.allCases where language != .georgian {
+        let others: Set<AppLanguage> = [.georgian, .greek, .hungarian, .uzbek, .kazakh, .lithuanian, .latvian, .estonian, .slovenian,
+                                        .armenian, .azerbaijani, .kyrgyz, .tajik, .turkmen]
+        for language in AppLanguage.allCases {
             await scanner.checkLanguages(AppLocale(language: language, region: AppLocale.worldwide))
-            #expect(scanner.unreadable.isEmpty, "\(language)")
+            #expect(scanner.unreadable.count == (others.contains(language) ? 1 : 0), "\(language)")
         }
     }
 

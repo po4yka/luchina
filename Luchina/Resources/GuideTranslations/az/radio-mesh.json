@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "LoRa radio şəbəkəsi qurun",
+    "/scope": "İnternet və mobil rabitə olmadan qısa mətnlər ötürən kiçik radiocihazlar.",
+    "/terms": "Meshtastic LoRa qovşaq şəbəkəsiz mətn radio ötürücü repiter kanal açar uzaq məsafə qovsaq sebekesiz acar",
+    "/steps/0/text": "Bu quraşdırma üçün hər adama Meshtastic ilə işləyən və Bluetooth-u olan kiçik LoRa radiocihazı lazımdır. Telefon ona Bluetooth ilə qoşulur. Radiocihazlar bir-birinin qısa mətnlərini mobil rabitə olmadan ötürür. Onlar zəng, foto və ya veb-səhifə ötürmür. Tək bir radiocihaz sizi heç kimlə əlaqələndirmir.",
+    "/steps/1/text": "Radiocihazı almazdan və ya işə salmazdan əvvəl icazə verilən tezliyi, gücü və efir vaxtını yoxlayın. Başqa region üçün nəzərdə tutulmuş cihaz yaşadığınız yerdə qanunsuz olan diapazondan istifadə edə bilər. Tətbiqdə regionunuzu təyin etməyincə heç nə göndərməyin. Növbəti addımda ardıcıllıq verilir. Şəxsi şəbəkə üçün radiohəvəskar rejimindən istifadə etməyin: o, mesajları şifrələmədən göndərir və lisenziya tələb edir.",
+    "/steps/1/regional/GE/text": "Gürcüstanda radiocihazı almazdan və ya işə salmazdan əvvəl icazə verilən diapazonu, gücü və efir vaxtını milli tezlik planından yoxlayın. Meshtastic-də Avropa üçün bir neçə ayar var. Bu hədləri öz modeliniz və istifadə edəcəyiniz dəqiq ayarlar üçün yoxlayın. Əmin deyilsinizsə, ötürməyə başlamazdan əvvəl Kommunikasiyalar Komissiyasından soruşun. Regionu təyin etmək üçün növbəti addıma əməl edin. Şəxsi şəbəkə üçün radiohəvəskar rejimindən istifadə etməyin. O, lisenziya tələb edir və mesajları şifrələmədən göndərir.",
+    "/steps/2/text": "Radiocihazı işə salmazdan əvvəl antenanı qoşun. Antenasız radiocihaz xarab ola bilər. Bəzi cihazlar təkrarlanan açarlarla satılıb. Yeni cihazda rəsmi saytdan cihazın cari daxili proqram təminatını (firmware) quraşdırın, tam sıfırlama edin (bu, ayarları və açarları silir), hər kanalda yerin paylaşılmasını söndürün və yalnız bundan sonra icazə verilən regionu təyin edib yeni açarlar yaradın.",
+    "/steps/3/text": "Yeni açarla öz kanalınızı yaradın və onu şəxsən, üz-üzə paylaşın. Standart kanalı hər kəs oxuya bilər. Hər cihazda eyni radio rejimindən (preset) və eyni tezlik slotundan istifadə edin. Slot avtomatikdirsə, əsas kanalın adı da eyni olsun. Hər kanalda yerin paylaşılmasını söndürün, əks halda əhatə dairəsindəki başqaları harada olduğunuzu görə bilər. Kanalınızı MQTT vasitəsilə internetə göndərməyin. Rejimi seçəndən sonra regionu yenidən yoxlayın. O, avtomatik dəyişə bilər.",
+    "/steps/4/text": "Cihazın CLIENT adlanan adi rolunu saxlayın. Bir radiocihazı hündür yerə, məsələn, yuxarı pəncərənin yanına qoyun və öz ünvanlarınız arasında əlaqəni sınayın. Divarlar, təpələr və məsafə qutuda yazılandan daha vacibdir. Damda və ya elektrik xətlərinin yaxınlığında işləməyin.",
+    "/steps/5/text": "Qısa mesajlar göndərin. Mesajın başqa radiocihaz tərəfindən ötürülməsi yalnız yaxınlıqdakı radiocihazın onu eşitdiyini göstərir. Çatdırılma göstəricisi çaşdıra bilər və heç vaxt adamın mesajı oxuduğunu bildirmir. Həmin adamdan vacib mesajlara cavab verməyi xahiş edin. Kanaldakı mesajın yanındakı ad onu kimin göndərdiyini sübut etmir. Əlaqə vaxtlarını razılaşdırın.",
+    "/steps/6/text": "Şəxsi açarınız olsa belə, başqaları radiocihazınızın siqnal ötürdüyünü və hansı radiocihazların paket mübadiləsi etdiyini görə bilər. Radiocihaz itibsə və ya oğurlanıbsa, bütün qalanlarında kanalın açarını dəyişin. Siqnalı axtara bilən adamdan gizlənmək üçün belə şəbəkədən istifadə etməyin."
+  },
+  "phrases": [
+    "ailə üçün meshtastic necə qurulur",
+    "lora üçün hansı regionu seçim",
+    "meshtastic cihazım oğurlanıb nəyi dəyişim",
+    "meshtastic-də şəxsi kanal necə yaradılır",
+    "lora şəbəkəsi mobil rabitəsiz işləyir",
+    "lora cihazını hara qoyum"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "content": "13e8bebe9149995d",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "13e8bebe9149995d",
+      "findings": [
+        {
+          "text": "gas-cylinder and gas-smell: the call warning could say «εκεί κοντά», as in the other two cards with the same English text.",
+          "resolution": "Corrected. The four cards have the same text."
+        },
+        {
+          "text": "Guides, Try the sound again: «Νέα δοκιμή ήχου» is more natural on a button than «Δοκιμή του ήχου ξανά».",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "unexploded-device: the call warning could use the wording of step 4.",
+          "resolution": "Not changed. The text is a clear prohibition with the same limit as the English text."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "13e8bebe9149995d",
+      "findings": [
+        {
+          "text": "suspicious-item: the call warning told the reader to go where the reader does not see the item, not to be out of sight behind cover.",
+          "resolution": "Corrected to «καλυφθείτε πίσω από κάτι στερεό, χωρίς οπτική επαφή με το αντικείμενο». The two models then read the new text and had no findings."
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,7 @@ struct PlanRecord: Identifiable, Equatable {
         let records = all(plan, app).filter { !$0.title.trimmed.isEmpty }
         let index = SearchIndex(entries: records.map {
             SearchEntry(id: $0.id, title: $0.title, names: "", terms: $0.words, translated: "", text: "", urgent: false, general: false)
-        })
+        }, language: app.language.rawValue)
         let found = Dictionary(records.map { ($0.id, $0) }) { first, _ in first }
         return index.search(query: text).compactMap { found[$0] }
     }
