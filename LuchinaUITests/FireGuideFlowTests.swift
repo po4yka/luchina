@@ -114,12 +114,16 @@ final class FireGuideFlowTests: XCTestCase {
     }
 
     func testFireSearchInEveryInterfaceLanguage() {
-        for (locale, query, finish) in [
-            ("en-001", "microwave", "Done"), ("ru-GE", "микроволновка", "Готово"),
-            ("de-GE", "mikrowelle", "Fertig"), ("fr-001", "micro-ondes", "Terminé"),
-            ("es-GE", "microondas", "Listo"), ("it-001", "microonde", "Fine"),
-            ("pl-GE", "mikrofalówka", "Gotowe"), ("uk-001", "мікрохвильовка", "Готово"),
-            ("ka-GE", "მიკროტალღური", "მზადაა"),
+        for (locale, query, finish, expected) in [
+            ("en-001", "microwave", "Done", "Keep the appliance door shut"),
+            ("ru-GE", "микроволновка", "Готово", "Не открывайте дверцу"),
+            ("de-GE", "mikrowelle", "Fertig", "Lass die Gerätetür zu"),
+            ("fr-001", "micro-ondes", "Terminé", "Laissez fermée la porte de l’appareil"),
+            ("es-GE", "microondas", "Listo", "Deja cerrada la puerta del aparato"),
+            ("it-001", "microonde", "Fine", "Tieni chiuso lo sportello dell’apparecchio"),
+            ("pl-GE", "mikrofalówka", "Gotowe", "Trzymaj drzwiczki urządzenia zamknięte"),
+            ("uk-001", "мікрохвильовка", "Готово", "Не відчиняйте дверцята приладу"),
+            ("ka-GE", "მიკროტალღური", "მზადაა", "ღუმლის ან მიკროტალღურის კარი დახურული დატოვეთ"),
         ] {
             launch(locale, large: locale == "ru-GE" || locale == "en-001")
             openUrgent()
@@ -135,7 +139,6 @@ final class FireGuideFlowTests: XCTestCase {
             XCTAssertEqual(first.identifier, "guide.oven-fire", locale)
             result.tap()
             XCTAssertTrue(instruction.appears(), locale)
-            let expected = locale == "ru-GE" ? "Не открывайте дверцу" : "Keep the appliance door shut"
             XCTAssertTrue(instruction.label.contains(expected), locale)
             let call = app.descendants(matching: .any)["guide.call"].firstMatch
             if locale.hasSuffix("-GE") {

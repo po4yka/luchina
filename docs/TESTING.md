@@ -10,8 +10,10 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
-| `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
-| `unit` | All unit tests | A push to `main`, or a pull request with the label `full-ui` |
+| `guide-search` | All of `GuideSearchTests` | Each app run |
+| `guide-content` | All of `AnswerFinderTests` and `GuideTranslationTests` | Each app run |
+| `fast` | All other unit tests and five interface tests for urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
+| `unit` | All other unit tests | A push to `main`, or a pull request with the label `full-ui` |
 | `urgent` | Weather, disaster shortcuts, urgent guides, startup and landscape instructions | The same |
 | `access` | All other `AccessTests` | The same |
 | `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
@@ -24,7 +26,9 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `scenes` | `VisualizationFlowTests` and `ExperienceFlowTests` | The same |
 | `flows` | All other interface test classes, including `PackageFlowTests` | The same |
 
-Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
+Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the three parts `unit`, `guide-search` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
+
+Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because the default pull request jobs run only five interface tests. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
 ### 3D guide coverage
 
@@ -84,7 +88,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Connectivity](../LuchinaTests/ConnectivityTests.swift), [energy](../LuchinaTests/EnergyTests.swift) and [UI tests](../LuchinaUITests/ConnectivityFlowTests.swift) | The [network check and energy](CONNECTIVITY.md) with a local server and a locked plan |
 | [Map tests](../LuchinaTests/MapTests.swift) and [map UI tests](../LuchinaUITests/MapFlowTests.swift) | The [map](MAPS.md) without network requests, damaged files, the search in several scripts, the letters, and a hospital, a water point and a meeting point with a locked plan. |
 | [Experience tests](../LuchinaTests/ExperienceTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The [modes, tour, readiness check and simple view](EXPERIENCE.md), and the public lines with a locked plan |
-| [Checklist tests](../LuchinaTests/ChecklistTests.swift) and [checklist UI tests](../LuchinaUITests/ChecklistFlowTests.swift) | The [checklists](CHECKLISTS.md), withdrawn guides, the marks with a locked plan, the version of the plan and a damaged file |
+| [Checklist tests](../LuchinaTests/ChecklistTests.swift) and [checklist UI tests](../LuchinaUITests/ChecklistFlowTests.swift) | The [checklists](CHECKLISTS.md), withdrawn guides, the marks with a locked plan, the next check, the shopping list, the version of the plan and a damaged file |
 | [Earthquake check tests](../LuchinaTests/QuakeTests.swift) | The geometry and rules with synthetic rooms, the list without a scan, marks after a new scan, own items and plans from earlier versions |
 | [Satellite tests](../LuchinaTests/SatelliteTests.swift) | The lists of countries, damaged data, the models, the steps for the selected countries and the readiness line |
 | [Phrasebook tests](../LuchinaTests/PhrasebookTests.swift) | Files and review records of 22 languages, suggested language, direction, fonts and voices |

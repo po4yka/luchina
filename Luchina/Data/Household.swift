@@ -247,7 +247,7 @@ struct Household: Codable, Equatable {
 
 /// The envelope is inside the authenticated payload. A read never rewrites a plan.
 struct PlanSnapshot: Codable {
-    static let current = 10
+    static let current = 11
     let version: Int
     let plan: Household
     /// Only a backup or a family copy has it.
@@ -255,7 +255,7 @@ struct PlanSnapshot: Codable {
 
     init(plan: Household, created: Date? = nil) {
         // Keep a plan without the newer data readable by an older app.
-        version = plan.checklists != nil ? Self.current : plan.privateBook != nil ? 9 : 8
+        version = plan.hasCheckIntervals ? Self.current : plan.checklists != nil ? 10 : plan.privateBook != nil ? 9 : 8
         self.created = created
         self.plan = plan
     }
@@ -271,7 +271,7 @@ struct PlanSnapshot: Codable {
                 guard version > 5 || (plan.documents == nil && plan.recovery == nil), version > 6 || plan.exchange?.relay == nil,
                       version > 7 || (plan.rooms == nil && plan.home == nil && plan.quakeRooms == nil && plan.belongings == nil),
                       version != 9 || plan.privateBook != nil, version > 8 || plan.privateBook == nil,
-                      (version == 10) == (plan.checklists != nil) else { throw CocoaError(.fileReadCorruptFile) }
+                      (version > 9) == (plan.checklists != nil), (version == 11) == plan.hasCheckIntervals else { throw CocoaError(.fileReadCorruptFile) }
             case 2 ... 4: plan = try fields.decode(LegacyHousehold.self, forKey: .plan).upgraded(from: version)
             default: throw CocoaError(.fileReadUnsupportedScheme)
             }

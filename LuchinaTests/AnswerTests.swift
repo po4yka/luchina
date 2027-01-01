@@ -45,7 +45,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
 
 /// The values that a model gives when one guide is near and all others are far.
 private func near(_ id: String, danger: Bool = false) -> @Sendable (String) async -> [GuideMeaning] {
-    { _ in Set(GuideMeaningText.bundled.map(\.id)).map { GuideMeaning(id: $0, score: $0 == id ? 0.95 : 0.55, danger: $0 == id && danger) } }
+    // MeaningModel loads the corpus at initialization. Only the query runs on the one-second clock.
+    let ids = Set(GuideMeaningText.bundled.map(\.id))
+    return { _ in ids.map { GuideMeaning(id: $0, score: $0 == id ? 0.95 : 0.55, danger: $0 == id && danger) } }
 }
 
 /// Set TEST_RUNNER_SEARCH_MODEL to a folder with `model.litertlm` and `vectors.bin` for the checks with the real model. On an iPhone, the path starts in the documents of the app.

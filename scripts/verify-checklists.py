@@ -9,7 +9,8 @@ from pathlib import Path
 
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
-KINDS = {"now", "pack", "regular"}  # The same list is in Checklists.swift.
+KINDS = {"now", "prepare", "pack", "regular"}  # The same list is in Checklists.swift.
+BUY = {"fuel", "hygiene", "baby", "pets", "equipment", "other"}  # The supplies calculate the other groups.
 FACTS = {"contact", "point"}
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}
 
@@ -73,10 +74,13 @@ def check_lists(document, guides, withdrawn=frozenset()):
             require(group["items"], f"{name} has an empty group")
         for entry in entries:
             label = f"{name}/{entry['id']}"
-            require(set(entry) - {"fact"} == {"id", "text", "basis"}, f"{label} has missing or unknown fields")
+            require(set(entry) - {"fact", "buy"} == {"id", "text", "basis"}, f"{label} has missing or unknown fields")
             require(re.fullmatch(r"[a-z]+(-[a-z]+)*", entry["id"]), f"{label} has an invalid ID")
             require(entry.get("fact", "contact") in FACTS, f"{label} has an unknown fact")
             check_text(label, entry["text"])
+            for thing in entry.get("buy", []):
+                require(set(thing) == {"group", "text"} and thing["group"] in BUY, f"{label} has an unknown thing to buy")
+                check_text(f"{label}/buy", thing["text"])
             check_basis(label, entry["basis"], guides, withdrawn)
 
 

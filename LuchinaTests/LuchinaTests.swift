@@ -27,8 +27,9 @@ import Testing
     let app = AppLocale(language: .russian, region: "GE")
     #expect(Guide.matching("ПОЖАР!", in: app).first?.id == "home-fire")
     #expect(Guide.matching("семья связь", in: app).first?.id == "contact-plan")
-    // Only the dose of the bleach for water. No guide gives the dose of a medicine for this word.
-    #expect(Guide.matching("дозировка", in: app).map(\.id) == ["safer-water"])
+    // The word alone can be about a medicine, and no guide gives the dose of a medicine. The only dose is that of the bleach for water.
+    #expect(Guide.matching("дозировка", in: app).isEmpty)
+    #expect(Guide.matching("дозировка хлора для воды", in: app).prefix(2).map(\.id) == ["emergency-call", "safer-water"])
     #expect(Guide.matching("", in: app).count == Guide.catalog(app).count)
 }
 
@@ -141,4 +142,21 @@ private struct QuestionScreen: View {
     try await wait { cover() == nil }
     #expect(cover() == nil)
     #expect(host.presentedViewController === question && !question.isBeingDismissed)
+}
+
+/// The emergency call has the words of all urgent guides, so these words alone are not an emergency.
+@Test(arguments: [(AppLanguage.english, "chlorine for water"), (.english, "bleach for water"), (.russian, "хлор для воды"), (.russian, "отбеливатель для воды"), (.russian, "таблетки для воды")])
+func aQuestionAboutSafeWaterIsNotAnEmergency(_ language: AppLanguage, _ query: String) {
+    #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == "safer-water")
+}
+
+@Test(arguments: [(AppLanguage.english, "smell of chlorine", "chemical-release"), (.russian, "пахнет хлором", "chemical-release"), (.english, "My baby is turning blue", "emergency-call")])
+func aSignOfAnEmergencyStaysFirst(_ language: AppLanguage, _ query: String, _ first: String) {
+    #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == first)
+}
+
+/// The English "fell" has a danger mark, so its translations gave only the emergency call.
+@Test(arguments: [(AppLanguage.english, "fell"), (.russian, "упал"), (.german, "gestürzt"), (.french, "tombé"), (.italian, "caduta"), (.polish, "upadek"), (.ukrainian, "падіння"), (.georgian, "დაეცა")])
+func aFallAloneFindsItsGuide(_ language: AppLanguage, _ query: String) {
+    #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == "older-fall")
 }

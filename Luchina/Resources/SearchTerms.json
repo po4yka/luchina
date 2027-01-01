@@ -792,7 +792,10 @@
   },
   "fr": {
    "names": "suivi poursuivi",
-   "terms": "me suit harceleur"
+   "terms": "me suit harceleur",
+   "exact": [
+    "quelqu’un me suit"
+   ]
   },
   "it": {
    "names": "mi seguono inseguito",
@@ -1056,7 +1059,13 @@
   },
   "es": {
    "names": "quemadura",
-   "terms": "quemadura quemado escaldadura agua caliente vapor piel ampolla enfriar ácido químico"
+   "terms": "quemadura quemado escaldadura agua caliente vapor piel ampolla enfriar ácido químico",
+   "exact": [
+    "quemaduras",
+    "quemadura",
+    "quemadura térmica",
+    "quemaduras térmicas"
+   ]
   },
   "fr": {
    "names": "brûlure",
@@ -1161,7 +1170,7 @@
    "terms": "giving birth water broke pregnant contractions"
   },
   "es": {
-   "names": "parto parir",
+   "names": "parto parir rompióaguas",
    "terms": "rompió aguas embarazada contracciones"
   },
   "fr": {
@@ -1512,7 +1521,12 @@
   },
   "uk": {
    "names": "чадний чадом",
-   "terms": "чадний газ отруєння чадом датчик голова болить піч котел генератор вчадів"
+   "terms": "чадний газ отруєння чадом датчик голова болить піч котел генератор вчадів",
+   "exact": [
+    "чадний газ",
+    "чадним газом",
+    "отруєння чадним газом"
+   ]
   }
  },
  "carbon-monoxide-prevention": {
@@ -1792,7 +1806,10 @@
   },
   "pl": {
    "names": "zadławienie udławił zakrztuszenie dławi krztusi dusi",
-   "terms": "nie oddycha brak tętna zadławienie zakrztuszenie dławi krztusi jedzenie utknęło kaszel heimlich zakrztusił zakrztusiła zakrztusiło"
+   "terms": "nie oddycha brak tętna zadławienie zakrztuszenie dławi krztusi jedzenie utknęło kaszel heimlich zakrztusił zakrztusiła zakrztusiło",
+   "exact": [
+    "ktoś się dusi"
+   ]
   },
   "ru": {
    "names": "подавился поперхнулся",
@@ -1880,7 +1897,11 @@
  "cold-water": {
   "de": {
    "names": "kaltes Wasser Kälteschock",
-   "terms": "kaltes Wasser Kälteschock über Bord schwimmen treiben"
+   "terms": "kaltes Wasser Kälteschock über Bord schwimmen treiben",
+   "exact": [
+    "ins kalte Wasser gefallen",
+    "in kaltes Wasser gefallen"
+   ]
   },
   "en": {
    "names": "cold water shock freezing"
@@ -5568,7 +5589,7 @@
   },
   "fr": {
    "names": "mercure thermomètre cassé",
-   "terms": "mercure thermomètre cassé billes ramasser"
+   "terms": "mercure thermomètre cassé ramasser"
   },
   "it": {
    "names": "mercurio termometro rotto",
@@ -5890,7 +5911,11 @@
   },
   "es": {
    "names": "cayó caído caída levantarse escaleras escalera",
-   "terms": "caída anciano persona mayor abuela abuelo levantarse cadera suelo cayó caído"
+   "terms": "caída anciano persona mayor abuela abuelo levantarse cadera suelo cayó caído",
+   "exact": [
+    "se ha caído y no se puede levantar",
+    "se cayó y no puede levantarse"
+   ]
   },
   "fr": {
    "names": "tombé tombée chute relever escaliers escalier échelle",
@@ -5965,7 +5990,10 @@
   },
   "es": {
    "names": "se ahoga en el agua ahogamiento",
-   "terms": "ahogando agua salvavidas río lago mar cuerda"
+   "terms": "ahogando agua salvavidas río lago mar cuerda",
+   "exact": [
+    "alguien se ahoga"
+   ]
   },
   "fr": {
    "names": "noyade se noie",
@@ -6109,7 +6137,12 @@
    ]
   },
   "uk": {
-   "terms": "шпигунська програма стежать через телефон доступ до телефону повідомлення обліковий запис геолокація"
+   "terms": "шпигунська програма стежать через телефон доступ до телефону повідомлення обліковий запис геолокація",
+   "exact": [
+    "хтось читає мої повідомлення",
+    "читають мої повідомлення",
+    "за мною стежать через телефон"
+   ]
   },
   "en": {
    "names": "readsmymessages readingmymessages"
@@ -6666,15 +6699,27 @@
   },
   "es": {
    "names": "desmayo desmayado inconsciente perdió conocimiento conciencia",
-   "terms": "inconsciente desmayo desmayado posición lateral de seguridad no responde respira vómito"
+   "terms": "inconsciente desmayo desmayado posición lateral de seguridad no responde respira vómito",
+   "exact": [
+    "se desmayó pero respira",
+    "se desmayo pero respira"
+   ]
   },
   "fr": {
    "names": "évanoui évanouissement inconscient malaise perdu connaissance conscience",
-   "terms": "respire inconscient évanoui malaise position latérale de sécurité PLS ne répond pas vomit"
+   "terms": "respire inconscient évanoui malaise position latérale de sécurité PLS ne répond pas vomit",
+   "exact": [
+    "évanoui mais respire",
+    "évanouie mais respire"
+   ]
   },
   "it": {
    "names": "svenuto svenimento incosciente conoscenza coscienza",
-   "terms": "incosciente svenuto svenimento posizione laterale di sicurezza non risponde respira vomito"
+   "terms": "incosciente svenuto svenimento posizione laterale di sicurezza non risponde respira vomito",
+   "exact": [
+    "una persona ha perso conoscenza",
+    "ha perso conoscenza ma respira"
+   ]
   },
   "ka": {
    "names": "უგონოდ გონება დაკარგა",
@@ -7152,7 +7197,11 @@
   },
   "it": {
    "names": "convulsioni epilessia",
-   "terms": "convulsioni crisi epilettica epilessia epilettico trema febbrili scosse schiuma"
+   "terms": "convulsioni crisi epilettica epilessia epilettico trema febbrili scosse schiuma",
+   "exact": [
+    "attacco epilettico",
+    "ha un attacco epilettico"
+   ]
   },
   "ka": {
    "names": "კრუნჩხვა გულყრა ეპილეფსია",
@@ -7253,7 +7302,7 @@
  },
  "severe-bleeding": {
   "de": {
-   "names": "Blutung blutet Blut Blutverlust Tourniquet Stichwunde niedergestochen",
+   "names": "Blutung blutet Blut Blutverlust Tourniquet Stichwunde niedergestochen Blutungenstoppen Blutungstoppen Blutungenstillen Blutungstillen",
    "terms": "Blutung starke Blutung blutet Blut Wunde Tourniquet Verband Druckverband verblutet Verletzung Messerstich"
   },
   "en": {
@@ -7282,7 +7331,10 @@
   },
   "pl": {
    "names": "krwotok krwawienie krwawi krew krwi kłuta dźgnięty rana ranakłuta",
-   "terms": "krwotok krwawienie krwawi krew rana opaska uciskowa staza bandaż opatrunek ucisk cios nożem"
+   "terms": "krwotok krwawienie krwawi krew rana opaska uciskowa staza bandaż opatrunek ucisk cios nożem",
+   "exact": [
+    "leci krew"
+   ]
   },
   "ru": {
    "names": "кровотечение кровь жгут ножевое ножевая рана ранение пырнули сильноекровотечение хлещеткровь идеткровь",
@@ -8490,7 +8542,12 @@
   },
   "fr": {
    "names": "frappe violence conjugale menace frappée battue bat tabassé",
-   "terms": "mari coups battue menace"
+   "terms": "mari coups battue menace",
+   "exact": [
+    "mon partenaire me menace",
+    "mon conjoint me menace",
+    "mon mari me menace"
+   ]
   },
   "it": {
    "names": "picchia violenza domestica minaccia picchiata picchiato mena colpita",
@@ -8498,11 +8555,17 @@
   },
   "ka": {
    "names": "მცემს ოჯახური ძალადობა მემუქრება მცემა დამარტყა მირტყამს",
-   "terms": "მემუქრება"
+   "terms": "მემუქრება",
+   "exact": [
+    "პარტნიორი მემუქრება"
+   ]
   },
   "pl": {
    "names": "bije przemoc domowa grozi pobił uderzył biją",
-   "terms": "pobicie grozi"
+   "terms": "pobicie grozi",
+   "exact": [
+    "ktoś mnie bije"
+   ]
   },
   "ru": {
    "names": "бьёт избивает домашнее насилие угрожает угрожают избил побил ударил ударила бьют домашнее насилие муж бьет избивает"
@@ -10537,8 +10600,8 @@
    ]
   },
   "pl": {
-   "names": "stalking",
-   "terms": "śledzi czeka nachodzi wydzwania nękanie byłego partnera",
+   "names": "stalking byłypartner byłegopartnera",
+   "terms": "śledzi czeka nachodzi wydzwania nękanie partnera",
    "exact": [
     "nękanie przez byłego partnera stalking"
    ]
@@ -16628,7 +16691,12 @@
    "names": "telefono rubato"
   },
   "ka": {
-   "names": "ტელეფონი მომპარეს"
+   "names": "დაკარგული ტელეფონი",
+   "exact": [
+    "დაკარგული ტელეფონი",
+    "ტელეფონი დავკარგე",
+    "დავკარგე ტელეფონი"
+   ]
   },
   "pl": {
    "names": "skradziony telefon"
@@ -17379,8 +17447,10 @@
    "terms": "laisser un mot"
   },
   "it": {
-   "exact": ["lasciare un biglietto"],
-   "terms": "lasciare un biglietto"
+   "exact": [
+    "lasciare un biglietto"
+   ],
+   "terms": "lasciare messaggio scritto"
   },
   "ka": {
    "exact": ["წერილის დატოვება"],

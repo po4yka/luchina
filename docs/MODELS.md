@@ -50,7 +50,30 @@ On 30 December 2026, the four models ran in a debug build of Luchina on the same
     cd Packages/MLXLibrary && TEST_RUNNER_MLX_MODEL=<folder> xcodebuild test -scheme MLXLibrary -destination 'platform=macOS,arch=arm64'
     ```
 
-MiniCPM5-15B-A2.5B is not in the app. Its [MLX version](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-MLX) has 9.2 GB of weights, and MLX keeps all of them in the memory. An iPhone with 12 GB does not give an app so much. The library also does not know this architecture. The [authors](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md) use a different file of 6.8 GB on an iPhone, with their own app that reads parts of the model from the storage. This needs a third library.
+## MiniCPM models that are not in the app
+
+On 31 December 2026, a small test app ran two models on an iPhone 17 Pro Max with 12 GB and iOS 27.3.1. The app used [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni/tree/47bc1885be04786a5bc4f117a7dc3ad9961eeb0b), because this library can read parts of a model from the storage. The [MLX version of MiniCPM5](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-MLX) has 9.2 GB of weights and the MLX versions of MiniCPM-o have 20 GB or more. MLX keeps all of them in the memory, and iOS does not give an app so much.
+
+Each model got the instructions of Luchina and 21 questions about synthetic passages: 9 in English, 8 in Russian and one each in German, Polish, Ukrainian and Georgian. An answer was correct if each line was a complete sentence of the passage that it named, and the necessary sentence was there.
+
+| | [MiniCPM5-15B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF), file mapped | MiniCPM5-15B, parts read from the storage | [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf), text only, parts read from the storage |
+| --- | --- | --- | --- |
+| Download | 6.8 GB | 6.8 GB | 15.5 GB |
+| Mean time for a short question and its answer | 1.7 s | 2.8 s | 4.3 s |
+| Time before the first word, 3,059 tokens of input | 8.2 s | 8.6 s | 19.5 s |
+| Highest memory of the app | 0.2 GB, without the mapped file | 2.3 GB | 2.8 GB |
+| Continuous work before the thermal state `serious` | 268 s, 135 answers | 233 s, 77 answers | 150 s, 30 answers |
+| Correct answers | 18 of 21 | 18 of 21 | 19 of 21 |
+
+The app does not have these models, because they do not answer better than Bonsai 27B and need a third library. Bonsai 27B gave 19 correct answers to the same questions on a Mac. The test is too small to show that one model is better than the other.
+
+- MiniCPM5 wrote three times that there was no answer, although the passage had it. One of these questions was about honey for a baby.
+- MiniCPM-o 5.5 left out the number of the passage in two lines. The necessary sentence had its number.
+- MiniCPM-o 5.5 with a mapped file needed 210 s for one answer.
+- `devicectl` could not copy the file of 15.5 GB to the iPhone in one piece. Parts of 1 GB worked.
+- An iPhone with 8 GB, the use of the battery, sound, images and the work in Luchina are not tested.
+
+Examine MiniCPM5 again if the app must run a larger model on an iPhone with 8 GB. The [authors](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md) permit 8 GB for the mode that reads parts from the storage.
 
 ## Server
 

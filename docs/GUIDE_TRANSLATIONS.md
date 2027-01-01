@@ -32,6 +32,6 @@ The file `<id>.json` has three fields:
 
 [GuideTranslations.swift](../Luchina/App/GuideTranslations.swift) reads one language when a screen needs it. A translation applies only to a bundled guide. An update package can bring a different edition, so the app shows and reads that guide in English.
 
-Search uses the translated titles, terms and steps. A complete search phrase selects its guide. The [index for answers](ANSWERS.md) and its danger limits stay in English and Russian, because no test set confirms the limits for the other languages.
+Search uses the translated titles, terms and steps. A complete search phrase selects its guide. If the phrase tells about a danger to life and its guide is not urgent, it selects the emergency call. [SEARCH.md](SEARCH.md) tells how much a translated word counts. The [index for answers](ANSWERS.md) and its danger limits stay in English and Russian, because no test set confirms the limits for the other languages.
 
 If you change a guide, translate its changed text in all seven languages in the same pull request. The script test in CI fails until the source codes agree.

@@ -16,7 +16,12 @@ if [[ "$phase" == build || "$phase" == all ]]; then
     run 'generic/platform=iOS Simulator' ARCHS=arm64 build-for-testing
 fi
 if [[ "$phase" != build ]]; then
-    # A pull request runs the "fast" part: all unit tests and a few interface tests of the most important flows.
+    # Both matrices run the same unit tests. Move the longest suites to separate
+    # jobs. Select the rest by target so new suites and standalone tests still run.
+    guideSearch=(GuideSearchTests)
+    guideContent=(AnswerFinderTests GuideTranslationTests)
+    separate=("${guideSearch[@]}" "${guideContent[@]}")
+    remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
     # The full run separates long language loops from their suites. The rest of each suite
     # stays in one part. New interface test classes run in "flows" by default.
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
@@ -36,8 +41,10 @@ if [[ "$phase" != build ]]; then
     scenes=(VisualizationFlowTests ExperienceFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
-        fast) tests=(-only-testing:LuchinaTests "${smoke[@]/#/-only-testing:LuchinaUITests/}") ;;
-        unit) tests=(-only-testing:LuchinaTests) ;;
+        fast) tests=("${remaining[@]}" "${smoke[@]/#/-only-testing:LuchinaUITests/}") ;;
+        unit) tests=("${remaining[@]}") ;;
+        guide-search) tests=("${guideSearch[@]/#/-only-testing:LuchinaTests/}") ;;
+        guide-content) tests=("${guideContent[@]/#/-only-testing:LuchinaTests/}") ;;
         urgent) tests=("${urgent[@]/#/-only-testing:LuchinaUITests/}") ;;
         access) tests=(-only-testing:LuchinaUITests/AccessTests "${urgent[@]/#/-skip-testing:LuchinaUITests/}") ;;
         topics) tests=("${topics[@]/#/-only-testing:LuchinaUITests/}") ;;
