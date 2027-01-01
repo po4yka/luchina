@@ -86,6 +86,24 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(found.isUrgent && found.evidence.isEmpty)
     }
 
+    @Test func preparedSubjectsKeepWithdrawalsAndModelResultsSeparate() async throws {
+        let finder = AnswerFinder()
+        finder.prepareSubjects(for: english)
+        let question = "my baby is choking"
+        await finder.ask(question, app: english, library: everyGuide, packages: [])
+        #expect(finder.result?.urgent?.id == "choking-infant")
+        await finder.ask(question, app: english, library: appGuides, packages: [])
+        let hidden = try #require(finder.result)
+        #expect(hidden.isUrgent && hidden.needsReview && hidden.urgent?.id != "choking-infant")
+        #expect(hidden.evidence.isEmpty)
+
+        let id = try #require(GuideMeaningText.bundled.first { $0.danger && $0.id != SearchTerms.call }).id
+        await finder.ask("zzzz qqqq", app: english, library: everyGuide, packages: [], meaning: near(id, danger: true))
+        #expect(finder.result?.isUrgent == true)
+        await finder.ask("zzzz qqqq", app: english, library: everyGuide, packages: [])
+        #expect(finder.result?.isUrgent == false)
+    }
+
     @Test func aModelOfMeaningNeverRemovesADangerThatTheWordsShow() async throws {
         for (question, app) in [("skovorodka gorit na plite", russian), ("горит сковородка", russian), ("There is smoke in my kitchen", english), ("The house is filling with smoke", english)] {
             let words = try await ask(question, app, books: [])

@@ -199,7 +199,8 @@ struct ConversationView: View {
         voiceSearch = Task {
             // The voice service can take minutes to answer. The screen must work during this time.
             voices = await Task.detached { [mine, theirs] in
-                [mine, theirs].reduce(into: [:]) { $0[$1] = PhraseSpeaker.voice(for: $1) }
+                let installed = AVSpeechSynthesisVoice.speechVoices()
+                return [mine, theirs].reduce(into: [:]) { $0[$1] = PhraseSpeaker.voice(for: $1, in: installed) }
             }.value
             areVoicesKnown = true
         }
@@ -236,12 +237,15 @@ private struct TurnRows: View {
                 line(turn.translation, turn.target).font(isNewest ? .system(size: size, weight: .bold) : .title3.bold()).accessibilityIdentifier("conversation.translation")
             }
             .id("turn \(turn.id)")
-            if let voice {
-                Button(isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"), systemImage: isSpeaking ? "stop.fill" : "speaker.wave.2.fill") {
-                    if isSpeaking { stop() } else { speak(voice) }
+            // Reserve the row while iOS finds voices. Inserting a button later can push
+            // the machine translation warning off the screen at large text sizes.
+            if voice != nil || !isVoiceKnown {
+                Button(isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"),
+                       systemImage: isVoiceKnown ? (isSpeaking ? "stop.fill" : "speaker.wave.2.fill") : "hourglass") {
+                    if isSpeaking { stop() } else if let voice { speak(voice) }
                 }
                 .dimmedWhenDisabled()
-                .disabled(isRecording)
+                .disabled(isRecording || voice == nil)
                 .accessibilityIdentifier("conversation.speak")
             } else if isNewest, isVoiceKnown {
                 Label(app.text("This iPhone has no voice for this language. Show the text to the other person.", table: "Phrasebook"), systemImage: "speaker.slash")
