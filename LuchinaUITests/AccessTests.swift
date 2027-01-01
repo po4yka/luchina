@@ -1067,8 +1067,10 @@ extension XCUIApplication {
 
     /// A large row can extend past both bars. Tap the middle of the part between them.
     func tapVisibleRow(_ row: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(reach(row, shortDrags: true), file: file, line: line)
         let top = navigationBars.firstMatch.frame.maxY
+        // XCTest reports a row behind the navigation bar as hittable, and `reach` only scrolls to later rows.
+        for _ in 0 ..< 8 where !(row.exists && row.frame.maxY > top + 44) { swipeDown() }
+        XCTAssertTrue(reach(row, shortDrags: true), file: file, line: line)
         let bottom = tabBars.firstMatch.frame.minY
         let bounds = row.frame
         let visible = bounds.intersection(CGRect(x: frame.minX, y: top, width: frame.width, height: bottom - top))

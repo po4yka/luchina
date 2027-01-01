@@ -62,7 +62,6 @@ final class BelongingsFlowTests: XCTestCase {
         tap(any("record.advice.close"))
         XCTAssertTrue(any("record.advice").disappears())
         let room = any("record.room")
-        for _ in 0 ..< 8 where !(room.exists && room.isHittable) { app.swipeDown() }
         app.tapVisibleRow(room)
         XCTAssertTrue(any("room.edit").appears(), locale)
         let add = any("room.addThing")
