@@ -85,6 +85,19 @@ A missed emergency is worse than a false one, and the passages are below the urg
 
 [urgent-sentences.json](../LuchinaTests/Fixtures/urgent-sentences.json) has urgent and ordinary sentences for each language. The author of the rule and two reviews wrote them, and all of them were used for corrections. A review of an earlier version had 33 new urgent sentences and 17 quiet ones in English and Russian: that version missed 32 of the 33 and marked 12 of the 17. The test has no error now, so its result is not a measurement for new sentences.
 
+`SIGNS` and `MORE_SIGNS` have pairs of words that tell of an accident only together, for example "finger" and "crushed". `MORE_SIGNS` has only English and Russian words. These pairs also stop a translation, so a pair that is usual in ordinary texts is not in the lists. "I have a plan to end it tonight" stays without a mark for this reason.
+
+On 1 January 2027, a new set of 100 urgent and 100 ordinary texts ran one time before and one time after `MORE_SIGNS`. A language model wrote the texts and their labels. It did not see the code, the words or the earlier sets, and no person compared the labels. The texts are in [independent-urgent.json](../LuchinaTests/Fixtures/independent-urgent.json).
+
+| Mark as urgent | Before | After |
+| --- | ---: | ---: |
+| Urgent texts, English | 36 of 50 | 37 of 50 |
+| Urgent texts, Russian | 35 of 50 | 39 of 50 |
+| Ordinary texts, English | 11 of 50 | 12 of 50 |
+| Ordinary texts, Russian | 7 of 50 | 7 of 50 |
+
+The four older sets were used to select the words. In them, the marks for urgent texts went from 525 to 548 of 559. This is not a measurement for new texts.
+
 ## Example phrases
 
 [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) has phrases for each guide as people type them, in English and Russian. The [translation files](GUIDE_TRANSLATIONS.md) have them in the other languages, where only a complete phrase selects a guide. The phrases are not a part of the content of a guide, and the user does not see them. Programs wrote and reviewed them, so no person has approved them.

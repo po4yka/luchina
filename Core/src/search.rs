@@ -98,7 +98,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "electrocuted electrocution",
             "fire burning flames",
             "stroke",
-            "drowning drowned stabbed shot shooting gunman grenade explosion exploded avalanche accident crash crashed suicide suicidal",
+            "drowning drowing drowned stabbed shot shooting gunman grenade explosion exploded avalanche accident crash crashed suicide suicidal",
         ],
     ),
     (
@@ -340,6 +340,156 @@ const SIGNS: [(&str, &str, usize, bool); 20] = [
         NO_GUIDE,
         true,
     ),
+];
+
+/// More pairs in English and Russian only. They also stop a translation, so an ordinary pair such as "end" and "tonight" is not here.
+const MORE_SIGNS: [(&str, &str, bool); 30] = [
+    // A limb in a machine.
+    (
+        "arm arms leg legs hand hands finger fingers toe toes foot thigh руку рука руки ногу нога ноги кисть палец пальцы бедро бедру",
+        "severed amputated crushed mangled ripped sawn отрезало отрезал отрезала оторвало отпилил отпилило отрубил отрубило раздавило зажало затянуло придавило",
+        false,
+    ),
+    (
+        "arm leg thigh finger fingers ногу ноге бедро бедру руку палец",
+        "chainsaw saw grinder axe machete пилой бензопилой болгаркой топором циркуляркой станок станком",
+        true,
+    ),
+    // A burn by a hot liquid or a chemical.
+    (
+        "boiling scalding кипяток кипятком кипятка",
+        "herself himself myself skin chest face lap him front облился облилась обварился обварилась опрокинул опрокинула вылил вылила себя",
+        false,
+    ),
+    (
+        "acid lye кислота кислоту кислотой щелочь щёлочь",
+        "spilled spilt splashed burning burns пролилась пролил пролила попала брызнула облился облилась жжет жжёт",
+        false,
+    ),
+    (
+        "splashed sprayed squirted брызнуло брызнула брызнул плеснуло попало",
+        "eye eyes глаз глаза глазах глас",
+        false,
+    ),
+    // Cold.
+    (
+        "toes fingers пальцы пальцев",
+        "white белые побелели побелел",
+        false,
+    ),
+    (
+        "cold snow мороза мороз холода снегу",
+        "slurring mumbling confused shivering заговаривается бормочет шевелится",
+        false,
+    ),
+    // A snake without its name.
+    (
+        "slithered slither fangs уползла уползло",
+        "puncture punctures bite ankle leg hand укус ранки ногу руку",
+        false,
+    ),
+    // Violence now.
+    (
+        "throwing throws swinging швыряет швыряется кидается замахивается угрожает",
+        "me us меня мной нас мне",
+        false,
+    ),
+    // A farewell.
+    (
+        "goodbye farewell попрощался попрощалась прощальное прощальную",
+        "texted wrote note letter pills написал написала записку письмо таблетки",
+        false,
+    ),
+    ("end ending", "life", false),
+    // Carbon monoxide.
+    (
+        "alarm detector датчик сигнализация",
+        "dizzy headache sick carbon boiler кружится тошнит угарный угарного",
+        false,
+    ),
+    // Fire.
+    (
+        "smoke дым дыма fire огонь",
+        "everywhere везде повсюду кругом",
+        true,
+    ),
+    // Lightning.
+    (
+        "storm thunder thunderstorm lightning гроза молния молнии",
+        "hair field hilltop ridge волосы поле поляне",
+        true,
+    ),
+    // Ammunition.
+    (
+        "dug откопали выкопали нашли found",
+        "grenade landmine rusty ammunition снаряд гранату мину боеприпас ржавый",
+        false,
+    ),
+    // A product for cleaning.
+    (
+        "drank выпил выпила глотнул глотнула",
+        "sink cleaner under bleach petrol antifreeze раковиной средство средства хлорку растворитель бензин",
+        false,
+    ),
+    // A blow to the head.
+    (
+        "ударился ударилась стукнулся стукнулась",
+        "затылком головой виском",
+        false,
+    ),
+    (
+        "keeps repeating repeats asking переспрашивает",
+        "same одно",
+        false,
+    ),
+    // An intruder.
+    (
+        "someone somebody кто",
+        "downstairs inside ломится вломился лезет",
+        false,
+    ),
+    ("разбили выбили взломали ломятся", "окно дверь двери", false),
+    // A sick newborn.
+    (
+        "newborn новорожденный новорождённый новорожденная новорождённая",
+        "cold limp floppy blue feeding холодный холодная вялый вялая берет берёт",
+        false,
+    ),
+    // Altitude.
+    (
+        "altitude mountains горах высоте",
+        "vomiting dizzy headache sick тошнит рвет рвёт шатает голова раскалывается",
+        false,
+    ),
+    // An allergy.
+    (
+        "face lips tongue throat лицо губы язык горло",
+        "swelling swollen swells отекает отекло отекли опухает опухло распухает распух",
+        false,
+    ),
+    // An object in the body.
+    (
+        "stuck sticking impaled торчит торчат",
+        "thigh chest stomach belly palm skull ладони груди животе бедре ноге руке",
+        false,
+    ),
+    // A fracture far from help.
+    (
+        "сломал сломала broke broken",
+        "походе лесу горах hike trail wilderness",
+        false,
+    ),
+    // Breath.
+    ("нечем", "дышать дышит", false),
+    (
+        "хватаю хватает ловит gasping catch",
+        "воздух air breath",
+        false,
+    ),
+    // Other words for the situations above.
+    ("punctures", "ankle leg hand foot arm", false),
+    ("hair волосы", "standing дыбом", false),
+    ("берет берёт", "грудь", false),
 ];
 /// Words that tell of a time before or after the danger. They win only over a weak sign: a word of a name or a near phrase.
 const PREPARATION: &str = "charge pay open allowed dose doza доза дозу зарядить оплатить открыт открыто страховку wash сколько prepare preparing store storing buy test check choose install week tomorrow prevent plan подготовиться подготовить хранить купить проверить проверять выбрать установить неделе завтра заранее предотвратить план підготуватися підготувати зберігати купити перевірити вибрати потрібно тижні завтра заздалегідь vorbereiten lagern kaufen prüfen wählen woche morgen vorbeugen préparer stocker acheter vérifier choisir semaine demain prévenir preparar prepararse guardar comprar comprobar elegir semana mañana prevenir preparare prepararsi conservare comprare controllare scegliere settimana domani prevenire przygotować przechowywać kupić sprawdzić wybrać tydzień jutro zapobiec მოვემზადო მომზადება შევინახო ვიყიდო შევამოწმო ხვალ კვირაში";
@@ -677,6 +827,7 @@ static VOCABULARY: ByLanguage<Vocabulary> = ByLanguage::new(|own| Vocabulary {
             let pairs = own.signs.iter().zip(SIGNS);
             pairs.map(|((a, b), sign)| (*a, *b, sign.2, sign.3))
         }))
+        .chain(MORE_SIGNS.map(|(a, b, is_weak)| (a, b, NO_GUIDE, is_weak)))
         .map(|(a, b, state, is_weak)| (words(a), words(b), state, is_weak))
         .collect(),
     preparation: words(&join(PREPARATION, own, |own| own.preparation)),
@@ -1878,6 +2029,34 @@ mod tests {
         assert_eq!(index().search("огонь"), ["fire", "burns"]);
         // Only this title has the word, so an urgent card with a weaker match is not first.
         assert_eq!(index().search("воду")[0], "water");
+    }
+
+    #[test]
+    fn two_near_words_tell_of_an_accident() {
+        for (text, language) in [
+            ("my finger got crushed in the press", "en"),
+            ("he spilled acid on his leg", "en"),
+            ("she keeps asking the same thing after the fall", "en"),
+            ("there is smoke everywhere", "en"),
+            ("ногу затянуло в станок", "ru"),
+            ("опрокинула на себя кипяток", "ru"),
+            ("у него отекает язык", "ru"),
+            ("нечем дышать", "ru"),
+        ] {
+            assert!(tells_danger(text, language), "{text}");
+        }
+        // A false mark also stops a translation.
+        for (text, language) in [
+            ("when does the concert end tonight", "en"),
+            ("where can i buy a hand saw", "en"),
+            ("how do i boil an egg", "en"),
+            ("her face lights up", "en"),
+            ("сколько стоит билет в горы", "ru"),
+            ("как помыть окно снаружи", "ru"),
+            ("какой станок купить для дома", "ru"),
+        ] {
+            assert!(!tells_danger(text, language), "{text}");
+        }
     }
 
     #[test]
