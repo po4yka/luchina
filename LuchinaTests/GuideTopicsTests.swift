@@ -25,7 +25,8 @@ import UIKit
         let document = try GuideDocument.load(data, id: "hidden-tracker", bundled: true)
         for language in AppLanguage.allCases {
             let guide = Guide(document, language)
-            #expect(guide.steps.contains { $0.text.contains("iOS 14.5") && $0.text.contains("iOS 17.5") })
+            // Finnish and Estonian have a word between the name and the number.
+            #expect(guide.steps.contains { $0.text.contains("iOS") && $0.text.contains(" 14.5") && $0.text.contains(" 17.5") }, "\(language)")
         }
     }
 

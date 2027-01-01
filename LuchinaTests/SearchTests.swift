@@ -781,12 +781,19 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     /// The app can withdraw a guide. A guide with a similar name must not replace a hidden one.
     @Test(arguments: AppLanguage.allCases)
-    func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) throws {
-        for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
-            let hidden = Set(answers.split(separator: "|").map(String.init))
-            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
-            let search = GuideSearch(app(language), library: library)
-            for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
+    func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) async throws {
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
+                group.addTask {
+                    // To read all files again for each group takes seconds.
+                    var library = complete
+                    let hidden = Set(answers.split(separator: "|").map(String.init))
+                    library.guides.removeAll { hidden.contains($0.id) }
+                    let search = GuideSearch(app(language), library: library)
+                    for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
+                }
+            }
+            try await group.waitForAll()
         }
     }
 

@@ -77,6 +77,19 @@ extension VisualScene {
         default: nil
         }
     }
+
+    /// The same poses with the time to read each caption. A quiet reader needs about a second for 20 characters, and a translation can be longer.
+    /// The first and the last pose have no time limit.
+    func keyPoses(readIn app: AppLocale) -> [SceneKeyPose]? {
+        guard let poses = keyPoses() else { return nil }
+        // Both variants of a comparison use the same times.
+        let others = comparison == nil ? poses : keyPoses(alternate: true) ?? poses
+        return zip(poses, others).map { pose, other in
+            guard pose.position > 0, pose.position < 1 else { return pose }
+            let letters = [pose.caption, other.caption].map { app.text($0, table: "Visualizations").count }.max() ?? 0
+            return SceneKeyPose(pose.position, travel: pose.travel, hold: max(pose.hold, Float(letters) / 20 - pose.travel), pose.caption)
+        }
+    }
 }
 
 /// `progress` is the fraction of the playing time. The poses convert it into the position of the scene.

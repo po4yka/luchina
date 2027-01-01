@@ -38,6 +38,32 @@ struct SearchTerms {
 extension String {
     /// Armenian has the signs of a question, a stress and an exclamation inside a word.
     fileprivate var withoutArmenianSigns: String { filter { !"\u{55B}\u{55C}\u{55E}".contains($0) } }
+
+    /// Capital letters lose a part of a word: "ı" becomes "I", "ß" becomes "SS", "և" becomes "ԵՒ", and a reader types Greek capitals without accents.
+    /// So both the query and the phrase lose this part.
+    fileprivate var withoutLettersOfOneCase: String {
+        var result = String.UnicodeScalarView()
+        for letter in precomposedStringWithCanonicalMapping.unicodeScalars {
+            switch letter {
+            case "ё": result.append("е")
+            case "ß": result.append(contentsOf: "ss".unicodeScalars)
+            case "ı": result.append("i")
+            // The lowercase form of "İ" has this dot as a separate character.
+            case "\u{307}": break
+            case "և": result.append(contentsOf: "եւ".unicodeScalars)
+            case "ς": result.append("σ")
+            case "ά": result.append("α")
+            case "έ": result.append("ε")
+            case "ή": result.append("η")
+            case "ί", "ϊ", "ΐ": result.append("ι")
+            case "ό": result.append("ο")
+            case "ύ", "ϋ", "ΰ": result.append("υ")
+            case "ώ": result.append("ω")
+            default: result.append(letter)
+            }
+        }
+        return String(result)
+    }
 }
 
 /// Example phrases for each guide, as people type them, in English and Russian. They are not a part of the content of a guide. `docs/ANSWERS.md` describes the file.
@@ -66,8 +92,7 @@ struct GuidePhrases: Decodable {
     // Match whole phrases before the word index drops details such as who was taken.
     // Do not match a fragment of a longer sentence. It can change the meaning.
     fileprivate static func key(_ text: String) -> String {
-        // German ß becomes SS when the reader types in capitals.
-        text.lowercased().replacingOccurrences(of: "ё", with: "е").replacingOccurrences(of: "ß", with: "ss")
+        text.lowercased().withoutLettersOfOneCase
             .withoutArmenianSigns.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
@@ -249,6 +274,8 @@ struct GuideSearch: Sendable {
             return injury.danger ? guides[SearchTerms.call] : nil
         }
         if guides[id] == nil, GuideTopics.membership[id]?.contains(.violence) == true { return guides[SearchTerms.call] }
+        // A fall can be an emergency, although its guide is not for immediate use.
+        if guides[id] == nil, id == "older-fall" { return guides[SearchTerms.call] }
         return guides[hidden.contains(id) ? SearchTerms.call : id]
     }
     private let phrases: PhraseIndex?
@@ -273,7 +300,7 @@ struct GuideSearch: Sendable {
 
     private static func normalize(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
-            .withoutArmenianSigns.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
+            .withoutLettersOfOneCase.withoutArmenianSigns.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
     // A hidden choking guide can otherwise displace the available child CPR guide.
@@ -361,7 +388,7 @@ struct GuideSearch: Sendable {
     }
 
     func isUnavailableEmergency(_ text: String) -> Bool {
-        if let id = priority(text) { return hidden.contains(id) }
+        if let id = priority(text) { return hidden.contains(id) || id == SearchTerms.call && guides[id] == nil }
         return index.search(query: text).first == SearchTerms.call && guides[SearchTerms.call] == nil
     }
 
@@ -408,7 +435,8 @@ struct GuideSearch: Sendable {
             || SearchTerms.fireSubjects.contains(guide.id) || CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
             candidates[Self.key(guide.title), default: []].insert(guide.id)
         }
-        let aliases = candidates.compactMapValues { $0.count == 1 ? $0.first : nil }
+        // Some calls have their own words, such as "call.birth", but no guide.
+        let aliases = candidates.compactMapValues { $0.count == 1 ? $0.first.map { $0.hasPrefix("call.") ? SearchTerms.call : $0 } : nil }
         let injuryTerms = Self.injuryAliases(languages).filter { candidates[$0.key] == nil || aliases[$0.key] == $0.value.id }
         injuries = injuryTerms
         exact = aliases.merging(injuryTerms.mapValues { $0.id }) { original, _ in original }

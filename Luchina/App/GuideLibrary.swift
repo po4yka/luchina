@@ -372,7 +372,7 @@ struct GuideLibrary {
         "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]
 
-    let guides: [GuideDocument]
+    var guides: [GuideDocument]
     let withdrawals: GuideWithdrawals
 
     private static let current = Mutex<GuideLibrary?>(nil)
