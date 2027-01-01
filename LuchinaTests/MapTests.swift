@@ -285,7 +285,9 @@ private func images(id: String = "images.andorra", _ data: Data? = nil, date: St
 }
 
 @Test @MainActor func symbolsExist() {
-    for name in PlaceKind.allCases.map(\.symbol) + ["drop.triangle.fill", "square.3.layers.3d", "scope", "ruler", "flag.fill"] + Route.Turn.all.map(\.symbol) {
+    let turns = Route.Turn.all.flatMap { [$0.symbol(.left), $0.symbol(.right)] }
+    let new = ["road.lanes", "externaldrive.badge.exclamationmark", "stop.fill", "eye.slash", "speaker.slash.fill", "house.fill", "point.bottomleft.forward.to.point.topright.scurvepath", "location.north.fill", "location.magnifyingglass", "arrow.trianglehead.2.clockwise", "record.circle", "location.north.line.fill"]
+    for name in PlaceKind.allCases.map(\.symbol) + ["drop.triangle.fill", "square.3.layers.3d", "scope", "ruler", "flag.fill"] + new + turns {
         #expect(UIImage(systemName: name) != nil, "\(name)")
     }
 }

@@ -15,7 +15,8 @@ final class MapFlowTests: XCTestCase {
             try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
         }
         server.publish(TestPackage(id: "map.andorra", type: "map", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json"),
-                                                           "routes.tar": try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data],
+                                                           "routes.tar": try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data,
+                                                           "addresses.sqlite": try sample("andorra-addresses", "sqlite")],
                                    changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
         if images {
             server.publish(TestPackage(id: "images.andorra", type: "images", files: ["images.pmtiles": try sample("andorra-images", "pmtiles")],
@@ -206,6 +207,70 @@ final class MapFlowTests: XCTestCase {
         capture("route-map-de")
         tap(app.buttons["map.route.remove"])
         XCTAssertTrue(app.buttons["map.route"].waitForNonExistence(timeout: 8))
+    }
+
+    /// The synthetic position goes to the east and comes back.
+    func testFindsAnAddressAndStartsTheGuidance() throws {
+        try open("ru-GE", sensors: "walk")
+        tap(app.buttons["map.places"])
+        let field = app.searchFields.firstMatch
+        tap(field)
+        field.typeText("Carlemany")
+        let street = app.buttons["address.14"]
+        XCTAssertTrue(app.reach(street), app.debugDescription)
+        XCTAssertTrue(street.label.contains("Avinguda Carlemany"), street.label)
+        capture("address-search-ru")
+        tap(street)
+        XCTAssertTrue(element("address.note").waitForExistence(timeout: 8))
+        capture("address-street-ru")
+        tap(app.buttons["address.show"])
+        XCTAssertTrue(app.buttons["map.places"].waitForExistence(timeout: 8))
+        capture("address-map-ru")
+        tap(app.buttons["map.locate"])
+        tap(app.buttons["map.places"])
+        tap(app.buttons["places.hospital"])
+        tap(app.buttons["place.w194554955"])
+        tap(app.buttons["place.route"])
+        tap(app.buttons["route.start"])
+        XCTAssertTrue(element("guidance.next").waitForExistence(timeout: 8), app.debugDescription)
+        // The first position can come some seconds later.
+        sleep(4)
+        capture("guidance-ru")
+        tap(element("guidance.next"))
+        XCTAssertTrue(app.navigationBars["Шаги"].waitForExistence(timeout: 8))
+        capture("guidance-steps-ru")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["guidance.end"])
+        XCTAssertTrue(element("guidance.next").waitForNonExistence(timeout: 8))
+    }
+
+    func testRecordsATrackAndGoesBack() throws { try recordTrack("en-001") }
+    func testRecordsATrackInGermanWithLargeText() throws { try recordTrack("de-DE", large: true) }
+
+    private func recordTrack(_ locale: String, large: Bool = false) throws {
+        try open(locale, large: large, sensors: "walk")
+        tap(app.buttons["map.tracks"])
+        // A track is a part of the plan.
+        capture("tracks-locked-\(locale)")
+        tap(app.buttons["private.unlock"])
+        XCTAssertTrue(element("track.none").waitForExistence(timeout: 8) || app.buttons["track.record"].exists, app.debugDescription)
+        capture("tracks-\(locale)")
+        tap(app.buttons["track.record"])
+        XCTAssertTrue(app.reach(app.buttons["track.stop"]))
+        sleep(12)
+        capture("track-recording-\(locale)")
+        tap(app.buttons["track.back"])
+        XCTAssertTrue(element("back.state").waitForExistence(timeout: 8), app.debugDescription)
+        sleep(3)
+        capture("track-back-\(locale)")
+        tap(app.buttons["back.end"])
+        tap(app.buttons["map.tracks"])
+        tap(app.buttons["track.saved"])
+        XCTAssertTrue(element("track.distance").waitForExistence(timeout: 8))
+        capture("track-\(locale)")
+        tap(app.buttons["track.delete"])
+        tap(app.buttons["track.confirmDelete"].firstMatch)
+        XCTAssertTrue(app.buttons["track.saved"].waitForNonExistence(timeout: 8))
     }
 
     /// Unlocks the plan and adds a synthetic meeting point in the saved area.
