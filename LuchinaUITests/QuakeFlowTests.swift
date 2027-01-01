@@ -93,7 +93,8 @@ final class QuakeFlowTests: XCTestCase {
         XCTAssertFalse(any("quake.scan").exists)
         tap(any("quake.room"))
         XCTAssertTrue(app.staticTexts["Found in the scan"].exists)
-        XCTAssertTrue(any("quake.item.tall").label.contains("1.2 m wide. Its top is about 2.0 m"))
+        let furniture = any("quake.item.tall").label
+        XCTAssertTrue(furniture.contains("1,2 m wide. Its top is about 2,0 m"), furniture)
         capture("Quake scanned room")
         tap(any("quake.item.tall"))
         tap(app.buttons["Done"].firstMatch)

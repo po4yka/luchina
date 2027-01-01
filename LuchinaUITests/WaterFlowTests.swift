@@ -56,7 +56,9 @@ import XCTest
 
     func testLockedBleachDose() {
         let app = launch("en-001")
-        element("water.method", in: app).tap()
+        let method = element("water.method", in: app)
+        XCTAssertTrue(app.reach(method, shortDrags: true))
+        method.tap()
         app.buttons["Household bleach"].firstMatch.tap()
         type("20", into: "water.volume", in: app)
         type("6", into: "water.percent", in: app)

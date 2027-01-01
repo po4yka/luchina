@@ -73,6 +73,9 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertTrue(save.disappears())
         XCTAssertTrue(app.reach(any("container.saved")))
 
+        // Leave the tool so its numeric keyboard does not cover the tabs.
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.disappears())
         app.tabBars.buttons["Supplies"].tap()
         let water = app.buttons["inventory.category.water"]
         XCTAssertTrue(water.appears())
