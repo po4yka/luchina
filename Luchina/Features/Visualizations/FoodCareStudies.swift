@@ -44,6 +44,7 @@ extension SceneDrawing {
     }
 
     mutating func probeCenter(_ t: Float) {
+        contact([0, -0.005, 0], width: 4.72, depth: 1.65)
         box([0, 0.03, 0], [3.9, 0.06, 1.3], .wood, radius: 0.03)
         let face = SceneProfile([[0, 0], [0, 1], [1, 1], [1, 0]])
         for side: Float in [-1, 1] {
@@ -210,6 +211,7 @@ extension SceneDrawing {
     // MARK: Transport and communication
 
     mutating func beltedCarrier(_ t: Float) {
+        contact([0, -0.125, 0.1], width: 3.99, depth: 2.67)
         box([0, -0.06, 0.1], [3.3, 0.12, 2.1], .still, radius: 0.04)
         let brake = phase(t, 0.3, 0.62)
         for side: Float in [-1, 1] {
@@ -255,6 +257,7 @@ extension SceneDrawing {
     }
 
     mutating func upperWindow(_ t: Float) {
+        contact([0, -0.125, 0], width: 5.57, depth: 3.05)
         box([0, -0.06, 0], [4.6, 0.12, 2.4], .sage, radius: 0.03)
         twoFloors([-1.6, 0, -0.2], .blue)
         twoFloors([1.7, 0, -0.2], .clay)
@@ -272,6 +275,7 @@ extension SceneDrawing {
     }
 
     mutating func openSky(_ t: Float) {
+        contact([0, -0.125, 0], width: 6.05, depth: 2.54)
         box([0, -0.06, 0], [5, 0.12, 2], .sage, radius: 0.03)
         // Left: a building, trees and a slope are round the device. Right: the sky is open to the horizon.
         let left = V3(-1.35, 0.5, 0.1), right = V3(1.3, 0.5, 0.1)
@@ -304,6 +308,7 @@ extension SceneDrawing {
     // MARK: Care
 
     mutating func toothCrown(_ t: Float) {
+        contact([-0.1, -0.005, 0.04], width: 0.95, depth: 0.85)
         // The crown is up and the root points down. Two pads hold only the two sides of the crown.
         let c = V3(-0.1, 0.78, 0)
         turned(c + [0, 0.03, 0.005], [0.22, 0.24, 0.185], SceneProfile([[0, 0.72], [0.25, 0.94], [0.6, 1], [0.88, 0.86], [1, 0.5]]), .porcelain)
