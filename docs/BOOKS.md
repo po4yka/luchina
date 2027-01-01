@@ -73,7 +73,7 @@ Only the owner does this. `<key>` is the file of the production key, and `<outpu
     hf upload po4yka/luchina-packages <packages>/sources sources --repo-type dataset
     ```
 
-5. Count the packages. The number must be the number on the server and the new books, 82 for the first set on 1 January 2027.
+5. Count the packages. The number must be the number on the server and the new books, 87 for the first set on 1 January 2027.
 
     ```sh
     python3 -c 'import json, sys; print(len(json.load(open(sys.argv[1]))["packages"]))' <output>/catalog.json
@@ -100,19 +100,25 @@ The files were downloaded on 1 January 2027, and their hashes agree with the has
 | `book.manual-python.en` | Python 3.15 | 2026-10-31 | 4,789,824 | PSF-2.0 | 27 links to examples and pictures of docs.python.org |
 | `book.manual-bash.en` | Bash 5.3 | 2026-10-05 | 595,492 | GFDL-1.3-or-later | No fault |
 | `book.manual-linux.en` | ArchWiki | 2026-10-21 | 38,334,242 | GFDL-1.3-or-later | 104 links to missing pages |
+| `book.wikivoyage.en` | Wikivoyage in English without pictures | 2026-12-12 | 278,598,553 | CC-BY-SA-4.0 | 3 false reports |
+| `book.wikivoyage.ru` | Викигид without pictures | 2026-12-16 | 121,969,976 | CC-BY-SA-4.0 | 2,817 false reports |
+| `book.wikivoyage.de` | Wikivoyage in German without pictures | 2026-10-13 | 217,213,091 | CC-BY-SA-4.0 | No fault |
+| `book.wikivoyage.fr` | Wikivoyage in French without pictures | 2026-10-22 | 68,417,508 | CC-BY-SA-4.0 | 2 links on a page that the site deleted |
+| `book.wikivoyage.it` | Wikivoyage in Italian without pictures | 2026-12-16 | 120,858,445 | CC-BY-SA-4.0 | No fault |
 | `book.wikivoyage.es` | Wikiviajes without pictures | 2026-12-16 | 48,036,361 | CC-BY-SA-4.0 | No fault |
 | `book.wikivoyage.pl` | Wikipodróże without pictures | 2026-12-16 | 51,415,440 | CC-BY-SA-4.0 | No fault |
 | `book.wikivoyage.ro` | Wikivoyage in Romanian without pictures | 2026-10-31 | 3,044,105 | CC-BY-SA-4.0 | No fault |
-| `book.wikivoyage.uk` | Вікімандри without pictures | 2026-12-16 | 12,329,761 | CC-BY-SA-4.0 | 1 link to a missing page |
+| `book.wikivoyage.uk` | Вікімандри without pictures | 2026-12-16 | 12,329,761 | CC-BY-SA-4.0 | 1 false report |
 
-The set has 160,190,402 bytes. The source text of the Git manual has 12.6 MB more on the server. The app does not download it.
+A false report is a link to a part of a page with a question mark in its name, such as `#How_high_is_high?`. `zimcheck` reads the question mark as the start of a query. The page is in the file.
 
-The set has no reference book in English, Russian, German, French or Italian, and no medical book. Each next step needs a larger download:
+The set has 967,247,975 bytes. The user downloads only the selected books. The source text of the Git manual has 12.6 MB more on the server. The app does not download it.
+
+The set has no medical book and no repair manual. Each next step needs another download:
 
 | Next books | Size | Open |
 | --- | --- | --- |
-| Wikivoyage without pictures in Russian, Italian, French, German and English | 121.9, 120.8, 68.4, 217.2 and 278.6 MB | The download and the checks of the files |
-| WikiMed without pictures, and the introductions in English | 94–321 MB, 1 GB in English, 174 MB for the introductions | The same. The app shows that the book is not reviewed. |
+| WikiMed without pictures, and the introductions in English | 94–321 MB, 1 GB in English, 174 MB for the introductions | The download and the checks of the files. The app shows that the book is not reviewed. |
 | MedlinePlus in English and Spanish | 1.9 and 1.8 GB | The editions are from January 2025 and December 2024. Do not publish health information of this age. Wait for a new edition. |
 | iFixit | 3.6–4.3 GB | The license does not permit commercial use, and only the English edition has an index for the text. |
 
@@ -197,7 +203,7 @@ The sizes are from the [Kiwix catalog](https://library.kiwix.org) on 1 January 2
 | Book | Languages of the interface | Size without pictures | Result |
 | --- | --- | --- | --- |
 | WikiMed, the medical part of Wikipedia | English, German, French, Italian, Russian, Spanish, Ukrainian | 1 GB in English, 94–321 MB in the others | Select. The Ukrainian edition has no index for the search in the text. |
-| Wikivoyage | English, German, French, Italian, Polish, Romanian, Russian, Spanish, Ukrainian | 3–279 MB | Select. The small editions are in the first set. |
+| Wikivoyage | English, German, French, Italian, Polish, Romanian, Russian, Spanish, Ukrainian | 3–279 MB | Select. All nine are in the first set. |
 | MedlinePlus | English, Spanish | 1.8–1.9 GB with pictures | Wait for a new edition. The files are from about two years ago, and the site has content of other owners. |
 | iFixit | English, German, Italian, Russian and others | 3.6–4.3 GB with pictures | Check first. CC BY-NC-SA does not permit commercial use. The German, Italian and Russian editions have no index for the search in the text. |
 | Wikipedia, selected articles | German, Italian, Polish, Russian, Ukrainian, Georgian | 0.1–0.2 GB for introductions, 0.4–1.3 GB for full text | Select. It is the only group with a Georgian book. |
@@ -231,7 +237,7 @@ A signature proves the origin of a book and not that its content is safe.
 
 ## Limits
 
-- The first pages of some Wikivoyage editions are wider than an iPhone, because the site gives them a fixed width: 824 points in Ukrainian, 474 in Polish and 399 in Spanish on a screen of 390 points. The user scrolls these pages to the side. The article pages in the check had the width of the screen.
+- The first pages of some Wikivoyage editions are wider than an iPhone, because the site gives them a fixed width: 824 points in Ukrainian, 474 in Polish, 443 in French and 399 in Spanish on a screen of 390 points. The user scrolls these pages to the side. The article pages in the check had the width of the screen.
 - The app does not show a page larger than 64 MB. The library can still unpack a larger block of a damaged book in memory, and iOS can then end the app.
 - The keyboard of iOS can learn words from the search. The app has no control of this.
 
@@ -276,6 +282,6 @@ The tests of software manuals use the synthetic manual. They check code that scr
 
 On 27 December 2026 the real files of Git, Python and ArchWiki were read in the iPhone 17e simulator. The test opened ten pages, also in the dark appearance and with a text size of 235%. The search found `git rebase --onto`, `os.path` and `systemd`. The Git and Python pages did not become wider than the screen. Some ArchWiki pages scroll to the side as a whole, because a long link or a table is wider than the screen. The text stays in the width of the screen.
 
-On 1 January 2027 the eight packages of the [first set](#first-set), signed with a temporary key, were installed and read in the iPhone 17e simulator with iOS 27.3. Each book has an index for the text, and a search in its language found pages. Five pages of each book opened. The pages of the four manuals were not wider than the screen.
+On 1 January 2027 the 13 packages of the [first set](#first-set), signed with a temporary key, were installed and read in the iPhone 17e simulator with iOS 27.3. Each book has an index for the text, and a search in its language found pages. Five pages of each book opened. The pages of the four manuals were not wider than the screen.
 
-Not checked: a physical iPhone, a download of the first set from the real server, a book larger than 122 MB, and VoiceOver by hand.
+Not checked: a physical iPhone, a download of the first set from the real server, a book larger than 279 MB, and VoiceOver by hand.

@@ -416,7 +416,9 @@ private func use(_ url: URL) async -> Bool {
             try folder.install(id)
         }
         let queries = ["book.manual-git.en": "git rebase --onto", "book.manual-python.en": "os.path", "book.manual-bash.en": "redirect output", "book.manual-linux.en": "systemd",
-                       "book.wikivoyage.es": "aeropuertos de Madrid", "book.wikivoyage.pl": "lotnisko Warszawa", "book.wikivoyage.ro": "București", "book.wikivoyage.uk": "Київ метро"]
+                       "book.wikivoyage.es": "aeropuertos de Madrid", "book.wikivoyage.pl": "lotnisko Warszawa", "book.wikivoyage.ro": "București", "book.wikivoyage.uk": "Київ метро",
+                       "book.wikivoyage.ru": "аэропорт Тбилиси", "book.wikivoyage.en": "Berlin airport", "book.wikivoyage.de": "Flughafen Berlin",
+                       "book.wikivoyage.fr": "aéroport de Paris", "book.wikivoyage.it": "aeroporto di Roma"]
         let books = folder.installed().packages.values.filter { $0.manifest.type == .book }
         #expect(!books.isEmpty && books.count == catalog.packages.keys.count { $0.hasPrefix("book.") })
         for book in books {
@@ -430,9 +432,16 @@ private func use(_ url: URL) async -> Bool {
             let browser = BookBrowser(isManual: BookSet.isManual(book.id), resolve: reader.resolve, load: reader.page)
             browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
             for path in [reader.home] + (hits.titles + hits.text).prefix(4).map(\.path) {
-                let target = try #require(await reader.resolve(path))
+                var target = try #require(await reader.resolve(path))
+                // Some titles of Wikivoyage are a page that only sends the reader to a part of another page.
+                if let html = await reader.page(target).map({ String(decoding: $0.data, as: UTF8.self) }), let next = html.firstMatch(of: /http-equiv="refresh" content="0;URL='([^'#]+)/)?.1 {
+                    let url = try #require(URL(string: String(next), relativeTo: BookPages.url(target)))
+                    target = try #require(await reader.resolve(BookPages.path(url.absoluteURL)))
+                    print("PACKAGE \(book.id) | \(path) sends to \(target)")
+                }
+                let expected = target
                 browser.open(path)
-                try await wait { browser.page == target && browser.view.estimatedProgress == 1 && !browser.view.isLoading }
+                try await wait { browser.page == expected && browser.view.estimatedProgress == 1 && !browser.view.isLoading }
                 let width = await value(browser.view, "document.scrollingElement.scrollWidth + ' ' + innerWidth")
                 print("PACKAGE \(book.id) | \(target) | width \(width ?? "-")")
                 #expect(await value(browser.view, "String(document.body.innerText.trim().length > 50)") == "true", "\(book.id) \(target)")

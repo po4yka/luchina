@@ -36,7 +36,7 @@ def wikivoyage(code, language, name, title, published, sha256, faults=None):
         "faults": faults or {},
         "language": code,
         "published": published,
-        "name": {"en": f"Wikivoyage, {name}", code: title},
+        "name": {code: title, "en": f"Wikivoyage, {name}"},
         "license": "CC-BY-SA-4.0",
         "attribution": f"{title}: the authors of {code}.wikivoyage.org. File: openZIM and Kiwix.",
         "source": f"https://{code}.wikivoyage.org/",
@@ -116,6 +116,13 @@ BOOKS = {
         "notice": f"ArchWiki\nCopyright: the authors of https://wiki.archlinux.org/\nLicense: GNU Free Documentation License 1.3 or later\n{WIKI_NOTE}",
         "redistribution": True,
     },
+    # In the English and Russian files, zimcheck reads a question mark in `#How_high_is_high?` as the start of a query. The pages exist.
+    "book.wikivoyage.en": wikivoyage("en", "eng", "English", "Wikivoyage", "2026-12-12", "79a470885a0d93970c2181cdeed55915fdbb62ca9486959c60b2574371c7ee30", {"url_internal": 3}),
+    "book.wikivoyage.ru": wikivoyage("ru", "rus", "русский", "Викигид", "2026-12-16", "9d7292a0d827affe89ad3022883bb8b699b57ec2829ff12e95e6d93b423e61dc", {"url_internal": 2817}),
+    "book.wikivoyage.de": wikivoyage("de", "deu", "Deutsch", "Wikivoyage", "2026-10-13", "8bec5c58f10971d10e464a50a8c7cea77751f424b31cd7eabe81adaa0fc17c69"),
+    # One category page is a message that the site deleted the page.
+    "book.wikivoyage.fr": wikivoyage("fr", "fra", "français", "Wikivoyage", "2026-10-22", "c25c4c616f4c283508d8fea1c4b8ef9f1df8ae7d3f72354e608be97f645356ad", {"url_internal": 2}),
+    "book.wikivoyage.it": wikivoyage("it", "ita", "italiano", "Wikivoyage", "2026-12-16", "9021aa73ebda76a50a907630d2037ebdfdf23d23ec801975a078a7574f9c63ef"),
     "book.wikivoyage.es": wikivoyage("es", "spa", "español", "Wikiviajes", "2026-12-16", "8198340da14ff45c41062b5c9a6ef10796f358e2bb20c7dfd6b2343668e32a92"),
     "book.wikivoyage.pl": wikivoyage("pl", "pol", "polski", "Wikipodróże", "2026-12-16", "48aa8427e13303c0e515567806d549379c332b2259aeb1b0e69535688f9fd254"),
     "book.wikivoyage.ro": wikivoyage("ro", "ron", "română", "Wikivoyage", "2026-10-31", "cff5398d80b2180800dcc8d34b9c1ce609e03190fedfe9ca1c621ad95817d904"),
