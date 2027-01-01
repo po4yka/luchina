@@ -155,8 +155,8 @@ pub fn sky(latitude: f64, longitude: f64, time: f64) -> Option<Sky> {
         let position = engine::horizontal(body, place, now)?;
         objects.push((name, kind, position, engine::light(body, now)?.0));
     }
-    for &(name, ra, dec, magnitude) in stars::STARS {
-        let position = engine::star(ra, dec, place, now)?;
+    for &(name, ra, dec, magnitude, motion) in stars::STARS {
+        let position = engine::star(ra, dec, motion, place, now)?;
         objects.push((name, SkyKind::Star, position, magnitude));
     }
     let mut objects: Vec<_> = objects

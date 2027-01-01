@@ -171,15 +171,30 @@ pub(super) fn horizontal(body: c_int, place: Observer, mut time: Time) -> Option
     Some((seen.azimuth, seen.altitude))
 }
 
-pub(super) fn star(ra: f64, dec: f64, place: Observer, mut time: Time) -> Option<(f64, f64)> {
-    let (ra, dec) = (ra.to_radians(), dec.to_radians());
-    let vector = Vector {
+fn direction(ra: f64, dec: f64, motion: [f64; 2], time: Time) -> Vector {
+    let (sin_ra, cos_ra) = ra.to_radians().sin_cos();
+    let (sin_dec, cos_dec) = dec.to_radians().sin_cos();
+    let years_since_j2000 = time.ut / 365.25;
+    let [east, north] = motion.map(|mas| (mas * years_since_j2000 / 3_600_000.).to_radians());
+    let radius = cos_dec - north * sin_dec;
+    let length = (1. + east * east + north * north).sqrt();
+    Vector {
         status: SUCCESS,
-        x: dec.cos() * ra.cos(),
-        y: dec.cos() * ra.sin(),
-        z: dec.sin(),
+        x: (radius * cos_ra - east * sin_ra) / length,
+        y: (radius * sin_ra + east * cos_ra) / length,
+        z: (sin_dec + north * cos_dec) / length,
         t: time,
-    };
+    }
+}
+
+pub(super) fn star(
+    ra: f64,
+    dec: f64,
+    motion: [f64; 2],
+    place: Observer,
+    mut time: Time,
+) -> Option<(f64, f64)> {
+    let vector = direction(ra, dec, motion, time);
     let rotation = Astronomy_Rotation_EQJ_HOR(&mut time, place);
     let seen =
         Astronomy_HorizonFromVector(Astronomy_RotateVector(rotation, vector), NORMAL_REFRACTION);
@@ -198,4 +213,48 @@ pub(super) fn next_moon_angle(angle: f64, start: f64) -> Option<f64> {
 pub(super) fn light(body: c_int, time: Time) -> Option<(f64, f64)> {
     let light = Astronomy_Illumination(body, time);
     (light.status == SUCCESS).then_some((light.mag, light.phase_fraction))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn catalog_directions_match_erfa_at_the_epoch_and_date_limits() {
+        const TOLERANCE_ARCSEC: f64 = 0.1;
+        for (name, epoch, ra, dec) in [
+            ("Arcturus", -2208988800., 213.947469730, 19.237945682),
+            ("Arcturus", 946728000., 213.915300150, 19.182410380),
+            ("Arcturus", 4102444799., 213.883152259, 19.126869477),
+            (
+                "Rigil Kentaurus",
+                -2208988800.,
+                220.111802281,
+                -60.847196828,
+            ),
+            ("Rigil Kentaurus", 946728000., 219.902066850, -60.833975880),
+            ("Rigil Kentaurus", 4102444799., 219.692506917, -60.820428485),
+            ("Deneb", -2208988800., 310.357916466, 45.280294945),
+            ("Deneb", 946728000., 310.357978050, 45.280338000),
+            ("Deneb", 4102444799., 310.358039634, 45.280381055),
+            ("Polaris", -2208988800., 37.858834432, 89.264434571),
+            ("Polaris", 946728000., 37.954515000, 89.264109490),
+            ("Polaris", 4102444799., 38.050110810, 89.263782359),
+        ] {
+            let entry = super::super::stars::STARS
+                .iter()
+                .find(|s| s.0 == name)
+                .unwrap();
+            let v = direction(entry.1, entry.2, entry.4, Time::from_unix(epoch));
+            let (ra, dec) = (f64::to_radians(ra), f64::to_radians(dec));
+            let chord = (v.x - dec.cos() * ra.cos())
+                .hypot(v.y - dec.cos() * ra.sin())
+                .hypot(v.z - dec.sin());
+            let error = 2. * (chord / 2.).asin().to_degrees() * 3600.;
+            assert!(
+                error < TOLERANCE_ARCSEC,
+                "{name} at {epoch}: {error} arcsec"
+            );
+        }
+    }
 }

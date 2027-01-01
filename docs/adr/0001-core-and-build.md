@@ -107,7 +107,9 @@ same version of the app can read.
   in Rust. Keep global mutations and process termination outside this interface.
   Exclude Pluto, star bodies, DefineStar, Constellation, SetDeltaTFunction, Reset and
   VectorObserver. Recheck these conditions and the ABI on every update.
-- The catalog uses Wikidata J2000 coordinates. Use true north and refracted altitude.
+- The catalog uses Wikidata J2000 coordinates and Hipparcos proper motion.
+  Apply motion along the local east and north axes before rotation. This avoids
+  division by the cosine of declination near a pole. Use true north and refracted altitude.
   Avoid objects too high for a stable bearing or too low for visibility. Polaris needs
   less twilight than brighter stars. Exclude thin crescents in daylight. Limit dates
   to 1900–2100. For the verification data, keep the US Naval Observatory API 4.0.1
