@@ -343,7 +343,7 @@ const SIGNS: [(&str, &str, usize, bool); 20] = [
 ];
 
 /// More pairs in English and Russian only. They also stop a translation, so an ordinary pair such as "end" and "tonight" is not here.
-const MORE_SIGNS: [(&str, &str, bool); 30] = [
+const MORE_SIGNS: [(&str, &str, bool); 66] = [
     // A limb in a machine.
     (
         "arm arms leg legs hand hands finger fingers toe toes foot thigh руку рука руки ногу нога ноги кисть палец пальцы бедро бедру",
@@ -490,6 +490,165 @@ const MORE_SIGNS: [(&str, &str, bool); 30] = [
     ("punctures", "ankle leg hand foot arm", false),
     ("hair волосы", "standing дыбом", false),
     ("берет берёт", "грудь", false),
+    // A cut with a tool.
+    (
+        "shin wrist forearm запястье запястью голень предплечье",
+        "axe knife saw chainsaw machete топор топором ножом ножовкой пилой болгаркой",
+        false,
+    ),
+    // Frozen skin.
+    (
+        "toes fingers пальцы пальцев",
+        "black черные чёрные почернели",
+        false,
+    ),
+    // A snake without the word bite.
+    ("snake змея", "holes dizzy swollen дырки дырочки", false),
+    // A wish to die.
+    (
+        "pills таблетки таблеток",
+        "counted goodbye отсчитала отсчитал",
+        false,
+    ),
+    ("больше", "увидимся", false),
+    ("edge ledge краю карнизе", "roof rooftop крыши моста", false),
+    // Bad weather outdoors.
+    (
+        "caught попали застала застал",
+        "storm thunderstorm blizzard avalanche грозу гроза метель буря бурю лавину",
+        false,
+    ),
+    // A missing child.
+    (
+        "missing disappeared пропал пропала потерялся потерялась",
+        "son daughter toddler сын дочь дочка ребенок ребёнок мальчик девочка",
+        false,
+    ),
+    // An intruder.
+    (
+        "ковыряет ковыряют вскрывают взламывают picking forcing",
+        "замок замке дверь lock door",
+        false,
+    ),
+    // A newborn that does not drink.
+    ("feed nurse", "wont refuses refusing", false),
+    ("сосет сосёт", "грудь", false),
+    // An object in the body.
+    (
+        "nail hook гвоздь крючок",
+        "palm eyelid eye skull ладонь ладони веке глазу стопу стопе пятку",
+        false,
+    ),
+    // An open fracture.
+    ("bone кость", "see sticking видно видна торчит", false),
+    // No reaction.
+    ("shaking трясу тормошу", "nothing реагирует", false),
+    // A burn.
+    (
+        "petrol gasoline бензином бензин",
+        "flames exploded burned burnt разжигал вспыхнул вспыхнуло обгорел",
+        false,
+    ),
+    (
+        "clothes sleeve shirt одежда рукав волосы",
+        "fire flames burning горит горят загорелась загорелся загорелись",
+        false,
+    ),
+    // An allergy.
+    ("throat lips горло губы", "closing раздуло сжимает", false),
+    // A fall or a fracture far from help.
+    ("сломал сломала", "тайге идти", false),
+    (
+        "fell slipped свалился свалилась сорвался сорвалась упал упала",
+        "ravine cliff gully scree crevasse овраг обрыв обрыва скалы пропасть",
+        false,
+    ),
+    // Electricity.
+    ("ударило shocked", "током electricity electric", false),
+    // A collapse.
+    (
+        "collapsed рухнул рухнула обвалился обвалилась обрушился обрушилась",
+        "building ceiling roof wall дом потолок стена крыша подъезд",
+        false,
+    ),
+    // An attack.
+    (
+        "attacked attacking напал напали нападает",
+        "me him her us меня нас него нее неё",
+        false,
+    ),
+    (
+        "душит душил strangling strangled",
+        "меня ее её me her",
+        false,
+    ),
+    (
+        "dog собака пес пёс",
+        "mauled attacking вцепилась вцепился покусала",
+        false,
+    ),
+    // The heart.
+    (
+        "chest груди грудью грудь",
+        "squeezing crushing давит сдавило сжимает жмет жмёт",
+        false,
+    ),
+    // A stroke.
+    (
+        "face mouth лицо рот",
+        "drooping droops droopy перекосило перекошено",
+        false,
+    ),
+    (
+        "arm leg speech рука нога речь",
+        "slurred slurring отнялась отнялись невнятная",
+        false,
+    ),
+    // A low blood sugar.
+    (
+        "sugar сахар",
+        "confused shaking sweating трясет трясёт потеет путается",
+        false,
+    ),
+    // A birth.
+    ("waters воды", "broke broken отошли", false),
+    // A sick child.
+    (
+        "baby infant toddler младенец малыш ребенок ребёнок",
+        "limp floppy обмяк обмякла обмяк синеет",
+        false,
+    ),
+    // A crash.
+    (
+        "car truck bus машина автобус машиной",
+        "flipped overturned перевернулась перевернулся перевернулись кювет кювете",
+        false,
+    ),
+    // Poison.
+    (
+        "mushrooms berries грибы грибов ягоды ягод",
+        "vomiting vomits тошнит рвет рвёт",
+        false,
+    ),
+    (
+        "took swallowed принял приняла выпил выпила",
+        "packet пачку упаковку блистер",
+        false,
+    ),
+    // Asthma.
+    (
+        "inhaler ингалятор",
+        "empty помогает кончился закончился",
+        false,
+    ),
+    // The heat.
+    (
+        "heat sun жаре солнце",
+        "confused бредит отключился отключилась",
+        false,
+    ),
+    // An avalanche.
+    ("avalanche лавина", "buried накрыла накрыло сошла", false),
 ];
 /// Words that tell of a time before or after the danger. They win only over a weak sign: a word of a name or a near phrase.
 const PREPARATION: &str = "charge pay open allowed dose doza доза дозу зарядить оплатить открыт открыто страховку wash сколько prepare preparing store storing buy test check choose install week tomorrow prevent plan подготовиться подготовить хранить купить проверить проверять выбрать установить неделе завтра заранее предотвратить план підготуватися підготувати зберігати купити перевірити вибрати потрібно тижні завтра заздалегідь vorbereiten lagern kaufen prüfen wählen woche morgen vorbeugen préparer stocker acheter vérifier choisir semaine demain prévenir preparar prepararse guardar comprar comprobar elegir semana mañana prevenir preparare prepararsi conservare comprare controllare scegliere settimana domani prevenire przygotować przechowywać kupić sprawdzić wybrać tydzień jutro zapobiec მოვემზადო მომზადება შევინახო ვიყიდო შევამოწმო ხვალ კვირაში";
@@ -2042,6 +2201,12 @@ mod tests {
             ("опрокинула на себя кипяток", "ru"),
             ("у него отекает язык", "ru"),
             ("нечем дышать", "ru"),
+            ("the ceiling collapsed on us", "en"),
+            ("her waters broke", "en"),
+            ("a stranger is picking the lock", "en"),
+            ("стою на краю крыши", "ru"),
+            ("брата ударило током", "ru"),
+            ("машина перевернулась в кювет", "ru"),
         ] {
             assert!(tells_danger(text, language), "{text}");
         }
@@ -2051,9 +2216,17 @@ mod tests {
             ("where can i buy a hand saw", "en"),
             ("how do i boil an egg", "en"),
             ("her face lights up", "en"),
+            ("how to lock the front door", "en"),
+            ("which nail polish is best for toes", "en"),
+            ("what to wear in the heat", "en"),
+            ("how many pills are in a pack", "en"),
             ("сколько стоит билет в горы", "ru"),
             ("как помыть окно снаружи", "ru"),
             ("какой станок купить для дома", "ru"),
+            ("какой замок поставить на дверь", "ru"),
+            ("где растут грибы", "ru"),
+            ("сколько стоит покраска потолка", "ru"),
+            ("больше не могу ждать автобус", "ru"),
         ] {
             assert!(!tells_danger(text, language), "{text}");
         }
