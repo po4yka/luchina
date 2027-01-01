@@ -29,6 +29,7 @@ import SwiftUI
         .storm,
         .fridge,
         .cookingFuel,
+        .heating,
         .waterCollection,
         .units,
         .water,
