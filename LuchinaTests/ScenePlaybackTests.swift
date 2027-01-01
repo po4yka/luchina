@@ -200,7 +200,7 @@ import UIKit
                             .childPads, .childClear, .childUntil, .childGasps,
                             .infantSupport, .infantBack, .infantTurn, .infantHold,
                             .bleedContact, .clothContact, .clearWrist, .legSupport,
-                            .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
+                            .coughExchange, .backSupport, .childBlows, .abdominalGrip, .childThrusts, .chestGrip, .chokingCycle,
                             .alignedRoll, .clearHazards,
                             .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
                             .uprightSeat, .responseWatch, .conversationCheck, .introduction,
@@ -316,8 +316,8 @@ import UIKit
                             .listeningPause, .offerChoices, .supportRemains,
                             .imageFingerprint, .otherDevice,
                             .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal]
-        #expect(all.filter(\.firstAidStudy).count == 173)
-        #expect(all.filter(\.interactionStudy).count == 30)
+        #expect(all.filter(\.firstAidStudy).count == 176)
+        #expect(all.filter(\.interactionStudy).count == 33)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 54)
         #expect(body == VisualScene.bodyGroups.flatMap(\.scenes))
@@ -386,6 +386,7 @@ import UIKit
                            (.childPads, 12), (.childClear, 13), (.childUntil, 14), (.childGasps, 15)]),
             ("recovery-position", [(.recoveryBreathing, 1), (.infantHold, 4), (.recoveryArm, 5), (.recoveryCheek, 6),
                                    (.recoveryRoll, 7), (.recoveryNeck, 8), (.alignedRoll, 9), (.recoveryWatch, 10)]),
+            ("choking", [(.coughExchange, 1), (.backSupport, 3), (.childBlows, 3), (.abdominalGrip, 4), (.childThrusts, 4), (.chestGrip, 5), (.chokingCycle, 6)]),
             ("severe-bleeding", [(.bleedContact, 1)]),
             ("heart-attack", [(.responseWatch, 3)]),
             ("earthquake", [(.seatedCover, 6), (.quakeDrop, 1)]),

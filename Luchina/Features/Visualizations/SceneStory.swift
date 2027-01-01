@@ -23,9 +23,11 @@ struct ScenePerson {
     /// Each look has a model with its own face, hair and clothes. A patient lies on the back and gets help.
     enum Look: String {
         case patient, child, infant, helper, second
+        /// An adult who can still act and show effort. The body is the one of the second helper in the clothes of a patient.
+        case choking
 
         var isPatient: Bool { self != .helper && self != .second }
-        var file: String { self == .patient ? "adult" : rawValue }
+        var file: String { self == .patient ? "adult" : self == .choking ? "second" : rawValue }
         /// The helpers have the skeleton of the adult.
         var rig: BodyRig { self == .child ? .child : self == .infant ? .infant : .adult }
     }
@@ -461,7 +463,9 @@ struct SceneStory {
                 pose.right.wrist += arc
                 if !carries { pose.keepHandsInReach() }
             }
-            if let from = beats[eyes.index - 1].stage.point, let to = beats[eyes.index].stage.point {
+            // A pose can have its own place for the eyes.
+            func aim(_ beat: Int) -> V3? { beats[beat].stage.people[person].pose.gaze ?? beats[beat].stage.point }
+            if let from = aim(eyes.index - 1), let to = aim(eyes.index) {
                 pose.gaze = simd_mix(from, to, V3(repeating: eyes.part))
             }
             // Who presses looks at their own hands.
@@ -470,7 +474,12 @@ struct SceneStory {
         }
         // A repeated movement keeps its own even time.
         let now = place(time, in: run)
-        if !over, now.part < 1 { beats[now.index].cycle?.move(&stage, now.part) }
+        if !over, now.part < 1, let cycle = beats[now.index].cycle {
+            let eyes = stage.people.map(\.pose.gaze)
+            cycle.move(&stage, now.part)
+            // The eyes do not jump when a repeated movement says nothing about them.
+            for person in eyes.indices where stage.people[person].pose.gaze == nil { stage.people[person].pose.gaze = eyes[person] }
+        }
         return stage
     }
 
@@ -493,10 +502,14 @@ struct SceneStory {
 
 extension SceneStage {
     /// Small movements of a waiting helper: breath, a shift of weight, the head and a rare blink.
-    /// The patient does not get them. A patient without breath stays completely still.
+    /// A patient with open eyes only blinks. A patient without breath stays completely still.
     mutating func live(_ clock: Float) {
-        for index in people.indices where !people[index].look.isPatient {
+        for index in people.indices where !people[index].look.isPatient || people[index].eyesClosed == 0 {
             let own = Float(index) * 2.3
+            // A blink takes 0.16 seconds.
+            let blink = (clock + own * 1.7).truncatingRemainder(dividingBy: 4.6)
+            people[index].eyesClosed = max(people[index].eyesClosed, max(0, 1 - abs(blink - 0.08) / 0.08))
+            guard !people[index].look.isPatient else { continue }
             func wave(_ period: Float) -> Float { sin(2 * .pi * clock / period + own) }
             var pose = people[index].pose
             // Straight arms that press stay as they are.
@@ -508,9 +521,6 @@ extension SceneStage {
             people[index].pose = pose
             // Who speaks opens and closes the mouth slowly.
             people[index].expression.weights[2] *= 0.6 + 0.4 * wave(0.9)
-            // A blink takes 0.16 seconds.
-            let blink = (clock + own * 1.7).truncatingRemainder(dividingBy: 4.6)
-            people[index].eyesClosed = max(people[index].eyesClosed, max(0, 1 - abs(blink - 0.08) / 0.08))
         }
     }
 }
