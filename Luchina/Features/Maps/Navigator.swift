@@ -94,6 +94,8 @@ final class Navigator {
     private func update() {
         // A recording needs no screen.
         KeepAwake.set(isGuiding, for: self)
+        // A recording can continue, but a direction must not.
+        if !isGuiding { stopVoice() }
         if isActive, feed == nil {
             (problem, lastGood) = (nil, .now)
             let feed = PositionFeed { [weak self] in self?.receive($0) }
@@ -110,7 +112,6 @@ final class Navigator {
         } else {
             feed?.stop()
             watch?.cancel()
-            stopVoice()
             (feed, watch, fix, heading, lastGood) = (nil, nil, nil, nil, nil)
             problem = nil
         }

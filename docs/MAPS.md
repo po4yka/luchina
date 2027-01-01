@@ -295,7 +295,7 @@ A comparison of about 1,160 requests in Andorra with the marks in OpenStreetMap 
 - The user is off the route after three positions in at least 4 seconds that are more than 30 m (on foot) or 40 m (by car) from the line. An inaccurate position increases this limit. The app then finds a new route from the position. While the user is off the route, it tries again each 15 seconds.
 - A position with an error of more than 50 m is not used for the guidance or for a track.
 - If there is no good position for 15 seconds, the panel and the voice tell it. The guidance continues with the next good position.
-- The [quick close](DIGITAL_SAFETY.md) ends each guidance and its voice. A recording continues.
+- The [quick close](DIGITAL_SAFETY.md) ends each guidance and its voice at once. It also removes each route, place and address from the map, and closes the panels of the map. A recording continues.
 - The guidance and the voice continue while the iPhone is locked or another app is open. They end with the button End the guidance. During a direction, music becomes quiet and a podcast stops. Then the app releases the sound.
 - The app puts no text on the lock screen. iOS shows only its own sign for the use of the position. After the iPhone locks, the panel for a way back or a meeting point shows only that the guidance continues. The user must open the plan to see the way.
 - A guidance to the position of a person always ends with the lock. If the user selected the start on the map, the app finds a route from the position of the iPhone first. Until then, the lock ends the guidance, because this start can be the position of a person.

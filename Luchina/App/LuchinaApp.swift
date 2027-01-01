@@ -236,6 +236,7 @@ private struct MainTabs: View {
             Navigator.shared.stopDrive()
             Navigator.shared.stopBack()
             lock()
+            map.forgetAll()
         }
         .onChange(of: app) {
             network = NetworkCheck()

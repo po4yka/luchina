@@ -207,6 +207,16 @@ final class MapModel {
         (center, zoom, command) = (nil, nil, Command(action: .area))
     }
 
+    /// The quick close leaves no place, address or route on the map, also no public one. Each open panel of the map closes.
+    func forgetAll() {
+        keepsStart = false
+        removeRoute()
+        (opening, selected, address, center, zoom) = (nil, nil, nil, nil, nil)
+        (origin, showedPrivate, follows, locationFailed) = (.center, false, false, false)
+        command = Command(action: .area)
+        openings += 1
+    }
+
     func removeRoute() {
         (destination, route) = (nil, .none)
         if keepsStart, case .point = origin { origin = .center }

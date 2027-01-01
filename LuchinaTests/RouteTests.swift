@@ -170,6 +170,22 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(model.destination == nil)
     }
 
+    /// Another person must not see where the user wanted to go, also if the place is public.
+    @Test @MainActor func theQuickCloseLeavesNothingOnTheMap() throws {
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        model.show(escaldes)
+        model.origin = .point(encamp)
+        model.go(to: Destination(name: "Shelter", coordinate: escaldes))
+        let openings = model.openings
+        model.forgetAll()
+        #expect(model.destination == nil && model.address == nil && model.selected == nil && model.origin == .center && !model.follows)
+        #expect(model.openings > openings)
+        guard case .none = model.route, case .area = model.command?.action else { return #expect(Bool(false), "The map still shows the route.") }
+    }
+
     /// The line of the route and the position of the map tell where the meeting point is, also after the user removes the route.
     @Test(arguments: [true, false]) @MainActor func aLockForgetsThePositionOfAPrivateRoute(isRemoved: Bool) async throws {
         let name = "map-\(UUID().uuidString)"
