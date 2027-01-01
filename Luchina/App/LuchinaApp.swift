@@ -177,6 +177,10 @@ private struct MainTabs: View {
                     }
                     // A tool can lock the plan without a full reset. Drop private screens in the other tabs.
                     .environment(\.openFunction, openFunction)
+                    .environment(\.showOnMap) { destination in
+                        map.opening = .point(destination)
+                        tab = .map
+                    }
                     .id(item == .map ? map.openings : item.isPrivate && session.household != nil ? 1 + (item == .family ? requests : 0) : 0)
                     // Knowledge has no private data and can show the running rhythm.
                     .overlay { if session.hidden, item != .knowledge { PrivacyCover() } }

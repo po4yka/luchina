@@ -93,6 +93,8 @@ struct CheckIn: Identifiable, Codable, Equatable {
     var time: Date { received.map { min($0, created) } ?? created }
     /// When this iPhone learned about the report. It does not depend on the clock of another iPhone.
     var known: Date { received ?? created }
+    /// A wrong clock cannot make a position newer than the receipt of its report.
+    var locationTime: Date? { location.map { point in received.map { min($0, point.date) } ?? point.date } }
 
     mutating func acknowledge(_ member: UUID, at date: Date = .now) {
         guard !acknowledgements.contains(where: { $0.member == member }) else { return }
@@ -106,9 +108,17 @@ struct CheckIn: Identifiable, Codable, Equatable {
     }
 
     /// The recipient can be in another zone, so the time names its zone.
-    func text(_ app: AppLocale, zone: TimeZone = .current) -> String {
-        [kind.title(app), place, location?.text ?? "", app.timestamp(created) + " " + app.zoneOffset(zone, at: created)]
+    func text(_ app: AppLocale, zone: TimeZone = .current, withLocation: Bool = true) -> String {
+        [kind.title(app), place, withLocation ? locationText(app) : "", app.timestamp(created) + " " + app.zoneOffset(zone, at: created)]
             .filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// The time of the position follows only if it is not the time of the status.
+    private func locationText(_ app: AppLocale) -> String {
+        guard let location else { return "" }
+        let accuracy = app.text("±\(app.decimal(location.accuracy)) m", table: "Compass")
+        let time = abs(created.timeIntervalSince(location.date)) < 60 ? "" : ", " + app.timestamp(location.date)
+        return location.text + " (" + accuracy + time + ")"
     }
 }
 

@@ -134,7 +134,9 @@ Provide an A4 plan and wallet PDF with a preview of selected contacts, meeting p
 
 Exit when two people in different time zones agree on the next check-in across daylight saving changes. Display author, creation, receipt, age, source and acknowledgement. Never present an old update as current safety.
 
-Status on 26 December 2026: the protocol is implemented with plan format 5 and passes the simulator checks, including clock changes. Location sharing is a stored choice, and nothing reads a location yet. The test with a relative without the app, printing and SMS on a physical iPhone and the review of the translations by speakers are open.
+Status on 26 December 2026: the protocol is implemented with plan format 5 and passes the simulator checks, including clock changes. The test with a relative without the app, printing and SMS on a physical iPhone and the review of the translations by speakers are open.
+
+Status of the optional location on 1 January 2027: the complete path works, from the consent to the map of the recipient. See [Location in a status](ARCHITECTURE.md#location-in-a-status). Tests use synthetic positions. A reading outdoors and indoors, the system question for access and a transfer between two physical iPhones are open.
 
 ## 0.6 — Offline family exchange
 

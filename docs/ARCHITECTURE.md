@@ -144,7 +144,7 @@ The JPEG is limited to 1800 pixels on its longest side and 900 KiB. The importer
 
 | Record | Identity and ownership |
 | --- | --- |
-| Member | A random UUID. It never changes and a new person never receives it. The name, role, language, time zone, phone and responsibilities can change. `sharesLocation` is off by default. It enables the button that adds a location to my own report. The app never sends this choice. |
+| Member | A random UUID. It never changes and a new person never receives it. The name, role, language, time zone, phone and responsibilities can change. `sharesLocation` is off by default. It enables the button that adds a location to my own report, and the app sends a location only while it is on. The app never sends this choice. |
 | Pet | A random UUID with an optional caregiver |
 | Group | A random UUID and a list of member IDs. A member can belong to several groups. |
 | Device | A random UUID for one installation and an optional owner. A member can own several devices. `thisDevice` selects the record of this iPhone. |
@@ -198,6 +198,19 @@ An event goes from one device to one other device. A report to three iPhones mak
 A status contains the report ID, state, place, creation, source, optional location, member and author. An empty member means the person who uses the sending iPhone, because two plans can have different IDs for one person. A status of that person also has its position among the reports of the sending iPhone. A plan contains the city, members, pets, groups, contacts, points, contact times and rules with the revision and its earlier UUIDs. It contains no supplies, medicines, reports, device records, keys, location choices or choices about who uses the supplies. The last two choices belong to each iPhone, and a plan from another iPhone does not change them. A person who is new in the plan uses the supplies until the user changes this.
 
 Schema 1 has no expiry and no relay. A trusted iPhone can carry its events only in a sealed [envelope](SHARING.md#relay) with an end time. An old report changes to Unknown on the receiving iPhone by its age, so an expiry of the event would only hide the last known report. A report from a trusted iPhone cannot be sent again. Each person sends their own report to each iPhone.
+
+### Location in a status
+
+[LocationView](../Luchina/Features/Exchange/LocationView.swift) reads and shows the positions. One position belongs to one status.
+
+- **Consent** — The choice in my own member record shows the button. If the user turns it off, the app removes the location from each status that has no receipt. The event keeps its ID and counter, so the recipient accepts only one version. The app also seals the waiting [envelopes](SHARING.md#relay) again. A carrier keeps the earlier envelope until it meets this iPhone. Saved statuses keep their location on this iPhone, but the app does not send it.
+- **Reading** — The app reads only after a tap. It refuses a position that is older than 60 seconds. It stops at an accuracy of 50 m. After 10 seconds it uses the best position that it has, and after 30 seconds it stops. A refused access and a missing position have different messages.
+- **Before sending** — The user can remove the position or read it again in the editor. The send screen has a switch for the location. The switch applies to the exchange and to the SMS text.
+- **Recipient** — The report shows the coordinates, accuracy, time and age of the position. The time of the position is not the time of the status. It cannot be later than the receipt. From an error of 100 m, a warning tells that the position is approximate.
+- **Distance** — After a tap, the app reads the position of the recipient once and keeps it in memory. It shows the distance in a straight line. It shows a direction only if the distance is larger than the sum of the two errors.
+- **Map** — The report can put the position on the saved map. The mark has the name and the time. A tap on the mark opens the route. The map tells if the position is outside its area. A lock removes the mark and the position of the map.
+
+The SMS text has the coordinates and the accuracy. It also has the time of the position if it differs from the status by one minute or more. The lists of reports, the notifications and the PDF files have no position of a person. A position never selects a country.
 
 ### Order and duplicates
 

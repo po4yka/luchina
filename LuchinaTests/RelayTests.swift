@@ -104,6 +104,38 @@ private extension Household {
         }
     }
 
+    @Test func `a withdrawn consent replaces the envelope at the carrier`() throws {
+        var trio = try Trio()
+        let (ben, cid) = (trio.ben.thisDevice, trio.cid.thisDevice)
+        trio.ann.members[0].sharesLocation = true
+        var status = CheckIn(kind: .help, place: "Gate", created: start, member: trio.ann.me, author: trio.ann.me, device: trio.ann.thisDevice)
+        status.location = GeoPoint(latitude: 42.5063, longitude: 1.5218, accuracy: 12, date: start)
+        trio.ann.history.append(status)
+        try trio.ann.sendReport(status.id, to: ben, at: start)
+        try trio.ann.give(to: ben, through: cid, at: start)
+        var early = trio
+        func withdraw(_ plan: inout Household) {
+            plan.members[0].sharesLocation = false
+            plan.stopSharedLocations(at: start)
+        }
+        // The first envelope did not leave the iPhone.
+        withdraw(&early.ann)
+        #expect(early.ann.given.count == 1 && early.ann.given[0].id != trio.ann.given[0].id)
+        meet(&early.ann, &early.cid)
+        meet(&early.cid, &early.ben)
+        #expect(early.ben.history.map(\.place) == ["Gate"] && early.ben.history[0].location == nil)
+
+        // The carrier has the first envelope. It deletes this one at the next meeting.
+        meet(&trio.ann, &trio.cid)
+        let first = try #require(trio.cid.carried.first).envelope.id
+        withdraw(&trio.ann)
+        meet(&trio.ann, &trio.cid)
+        meet(&trio.ann, &trio.cid)
+        #expect(!trio.cid.carried.isEmpty && !trio.cid.carried.contains { $0.envelope.id == first })
+        meet(&trio.cid, &trio.ben)
+        #expect(trio.ben.history.map(\.place) == ["Gate"] && trio.ben.history[0].location == nil)
+    }
+
     @Test func `late, repeated and reversed envelopes have one effect`() throws {
         var trio = try Trio()
         let (ben, cid, ann) = (trio.ben.thisDevice, trio.cid.thisDevice, trio.ann.thisDevice)

@@ -1,6 +1,6 @@
 # Maps
 
-The Map tab shows a saved area with streets and paths, and lists the places in it. It works without internet and with a locked plan. Only the meeting points need an unlocked plan.
+The Map tab shows a saved area with streets and paths, and lists the places in it. It works without internet and with a locked plan. Only the meeting points and a position from a family status need an unlocked plan.
 
 ## Files of a map package
 
@@ -201,6 +201,8 @@ Distances are in a straight line. They start from the center of the visible map,
 The app never says that a place is open or that water is safe. Each list shows the data date. A list of hospitals tells the user that a small clinic can be marked as a hospital. The app also says that a nearer place can be outside the map. Each water point has a warning, and a mark in the data that the water is not for drinking has its own warning.
 
 The meeting points are on the map only while the plan is unlocked. After a lock, the app removes them from the map. If the map showed meeting points or a route to one, it goes back to the complete saved area, because its position can tell where a point is. A route to a public place stays, with its start.
+
+A report with a location can [put this position on the map](ARCHITECTURE.md#location-in-a-status). The mark has the name of the person and the time of the position. A lock removes the mark. It also removes a route that starts at a selected point, because this point can be the position of the person.
 
 ## Routes
 

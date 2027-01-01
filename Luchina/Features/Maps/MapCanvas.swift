@@ -40,6 +40,8 @@ struct MapPin: Equatable {
         session.hidden ? [] : session.household?.points.compactMap(MapPin.init) ?? []
     }
 
+    init(name: String, coordinate: CLLocationCoordinate2D) { (self.name, self.coordinate) = (name, coordinate) }
+
     init?(_ point: MeetingPoint) {
         guard let latitude = point.latitude, let longitude = point.longitude,
               (-90 ... 90).contains(latitude), (-180 ... 180).contains(longitude) else { return nil }

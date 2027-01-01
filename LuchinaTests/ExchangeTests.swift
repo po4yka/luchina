@@ -334,6 +334,7 @@ private extension Household {
     @Test func `an optional location goes with the status`() throws {
         var (ann, ben) = try family()
         ann.report(.safe)
+        ann.members[0].sharesLocation = true
         ann.history[0].location = GeoPoint(latitude: 41.71512, longitude: 44.82712, accuracy: 12, date: start)
         try ann.sendReport(ann.history[0].id, to: ann.peer)
         try ben.receive(from: ann)
