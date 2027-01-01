@@ -10,11 +10,13 @@ final class DiscreetFlowTests: XCTestCase {
     func testQuickCloseFromDigitalSearchAndRelatedGuide() {
         launch()
         openUrgent()
-        search("AirTag")
+        search("AirTag", expecting: "hidden-tracker")
         tap(app.buttons["search.quickClose"].firstMatch)
         checkStart()
         openUrgent()
-        search("AirTag")
+        app.searchFields.firstMatch.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.appears(timeout: 12))
+        search("AirTag", expecting: "hidden-tracker")
         tap(app.buttons["guide.hidden-tracker"].firstMatch)
         tap(app.buttons["related.phone-surveillance"].firstMatch)
         XCTAssertTrue(app.staticTexts["guide.instruction"].appears())
@@ -41,15 +43,17 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["public.close"].appears())
     }
 
-    private func search(_ word: String) {
+    private func search(_ word: String, expecting guide: String) {
         let field = app.searchFields.firstMatch
+        let keyboard = app.keyboards.firstMatch
         XCTAssertTrue(field.appears() && field.becomesHittable(timeout: 6))
-        field.tap()
-        if !app.keyboards.firstMatch.waitForExistence(timeout: 5) { field.tap() }
-        Thread.sleep(forTimeInterval: 2)
+        if !keyboard.exists { field.tap() }
+        let letter = keyboard.keys.matching(NSPredicate(format: "label MATCHES %@", "\\p{L}")).firstMatch
+        XCTAssertTrue(letter.becomesHittable(timeout: 12))
         field.typeText(word)
-        Thread.sleep(forTimeInterval: 1)
+        XCTAssertTrue(field.shows(word))
         field.typeText("\n")
+        XCTAssertTrue(app.buttons["guide.\(guide)"].firstMatch.appears(timeout: 12))
     }
 
     private func checkStart(file: StaticString = #filePath, line: UInt = #line) {
@@ -94,7 +98,7 @@ final class DiscreetFlowTests: XCTestCase {
     func testQuickCloseIsOnEachStepAndRemovesTheSearch() throws {
         launch()
         app.tabBars.buttons["Guides"].tap()
-        search("burn")
+        search("burn", expecting: "burns")
         tap(app.buttons["guide.burns"].firstMatch)
         let count = try stepCount()
         for step in 1 ... count {
@@ -116,11 +120,11 @@ final class DiscreetFlowTests: XCTestCase {
     func testCloseBeforeOpeningAGuideAndAfterFollowingALink() {
         launch()
         openUrgent()
-        search("he choked me")
+        search("he choked me", expecting: "after-strangulation")
         tap(app.buttons["search.quickClose"])
         checkStart()
         openUrgent()
-        search("he choked me")
+        search("he choked me", expecting: "after-strangulation")
         tap(app.buttons["guide.after-strangulation"].firstMatch)
         tap(app.buttons["guide.related.cannot-call-safely"].firstMatch)
         XCTAssertTrue(app.reach(app.descendants(matching: .any)["guide.textService.GE"].firstMatch))
@@ -179,7 +183,7 @@ final class DiscreetFlowTests: XCTestCase {
         app.activate()
         XCTAssertTrue(app.navigationBars["Urgent"].appears(timeout: 12))
         XCTAssertFalse(app.secondStep.exists || app.alerts.firstMatch.exists)
-        search("burns")
+        search("burns", expecting: "burns")
         tap(app.buttons["guide.burns"].firstMatch)
         XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
         quickClose.tap()
@@ -216,7 +220,7 @@ final class DiscreetFlowTests: XCTestCase {
 
     private func openBurns(_ language: String = "en") {
         openUrgent()
-        search(language == "ru" ? "ожоги" : "burns")
+        search(language == "ru" ? "ожоги" : "burns", expecting: "burns")
         tap(app.buttons["guide.burns"].firstMatch)
     }
 
