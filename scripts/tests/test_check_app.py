@@ -27,6 +27,7 @@ class CheckAppTests(unittest.TestCase):
         # represents all other tests, including new suites and top-level functions.
         suites = {
             "GuideSearchTests": "SearchTests.swift",
+            "GuideWithdrawalTests": "SearchTests.swift",
             "GuideTranslationTests": "GuideTranslationTests.swift",
             "AnswerFinderTests": "AnswerTests.swift",
         }
@@ -55,6 +56,7 @@ class CheckAppTests(unittest.TestCase):
         self.assertEqual(self.selected("all"), self.tests)
         self.assertEqual(self.selected("unit"), {"LuchinaTests"})
         self.assertEqual(self.selected("guide-search"), {"LuchinaTests/GuideSearchTests"})
+        self.assertEqual(self.selected("guide-withdrawals"), {"LuchinaTests/GuideWithdrawalTests"})
         self.assertEqual(self.selected("guide-content"), {
             "LuchinaTests/GuideTranslationTests", "LuchinaTests/AnswerFinderTests",
         })
@@ -69,7 +71,7 @@ class CheckAppTests(unittest.TestCase):
     def test_both_matrices_run_each_required_test_once(self):
         workflow = (root / ".github/workflows/check.yml").read_text()
         fast, full = re.findall(r"parts='(\[.*?\])'", workflow)
-        self.assertCountEqual(json.loads(fast), ["fast", "guide-search", "guide-content"])
+        self.assertCountEqual(json.loads(fast), ["fast", "guide-search", "guide-withdrawals", "guide-content"])
         self.assertCountEqual(
             [test for part in json.loads(fast) for test in self.selected(part)],
             self.units | self.selected("fast"),
