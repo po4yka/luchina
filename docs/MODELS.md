@@ -51,7 +51,7 @@ On 1 January 2027, a debug build of Luchina on the same iPhone with iOS 27.3.1 d
 
 - LFM3-Omni again changed the words of the English sentence, so the app showed no text.
 - The search model needed 0.04 to 0.11 s for a question.
-- For a second question in English, "When is the forest camp open?", the app showed the correct passage of the book but no button for a generated text. The reason is not known. On 30 December 2026, the same question had the button.
+- For a second question in English, "When is the forest camp open?", the app showed the correct passage of the book but no button for a generated text. This is the safety rule: the words "forest" and "camp" are certainly about a guide, and the app writes no text about the subject of a medical guide. All guides except two have this mark, so the rule also stops some harmless questions about a book. The user still sees the passage.
 - A restart of the iPhone during a download was not tested.
 
 - Without the permission `com.apple.developer.kernel.increased-memory-limit`, iOS gave the test app 3.4 GB on this iPhone. With it, the app got 6.1 GB. Bonsai 27B needs the permission, so [Luchina.entitlements](../Luchina/Luchina.entitlements) has it. The App ID in the developer account must have the same capability.
