@@ -152,3 +152,9 @@ The expression «{phone} метрден жакын» (nearer than) stays for "wi
 - `doxing` and `doxxing` are almost the same card.
 - `child-dehydration` names the same card two times.
 - `power-line-down` 8 is different in English and in Russian.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the counter, the instruction to take cover without furniture, full certainty before an escape, irritation in place of stinging, and all types of eye drops. The last wording corrections had no second check.

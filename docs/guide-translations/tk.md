@@ -127,3 +127,9 @@ The translation does not correct these problems.
 - `sewage-spill` 17 repeats a sentence.
 - `food-dates` and `food-supply` use rules of the United Kingdom. `kitchen-cleaning` and `infant-feeding` use rules of the United States.
 - `doxing` and `doxxing` are two almost equal guides.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the formal address, the instruction to take cover without furniture, and the verb for safe movement. The last wording corrections had no second check.

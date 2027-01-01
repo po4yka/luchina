@@ -426,3 +426,9 @@ English text after the change and reported no error.
 - The second vendor did not compare the test sentences again.
 - No one ran the app, the Rust tests or the Swift tests with the Hungarian text.
 - No one examined the length of the texts on a screen or the speech of the Hungarian voice.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The age limit in `sepsis` now means younger than the given age. A weak response is now a sign without a comparison with the usual response. The last wording corrections had no second check.

@@ -216,3 +216,9 @@ The English text did not change. The Uzbek text follows it, unless the table giv
 - «Bilakuzuk bo‘g‘imi» (wrist), «chanoq-son bo‘g‘imi» (hip joint) and «inqillab nafas olish» (grunting) are clear to a doctor, but a reader can need more time.
 - «Pastroq darajadagi tsunami xabarnomasi» translates "tsunami advisory". This wording is not compared with an official Uzbek term.
 - «Aralashma» translates "infant formula". It is a general word, so the text adds «chaqaloq» where the meaning is not clear.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the instruction to take cover without furniture and the verb for safe movement. The last wording corrections had no second check.

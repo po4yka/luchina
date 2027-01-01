@@ -289,3 +289,9 @@ The numbers include questions, repeated findings and rejected findings.
   "režģtīkls" (mesh network).
 - `older-weather` and `sudden-confusion` name the card "Heatstroke and heat exhaustion",
   which does not exist. The Latvian text names the cards that exist.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the words for being held, alerting the police, taking off clothing and a burning feeling in the eye. The last wording corrections had no second check.

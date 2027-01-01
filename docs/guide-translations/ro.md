@@ -322,3 +322,9 @@ A person who speaks Romanian must decide these items:
 - The last six corrections, in `electricity-water`, `older-weather`, `unresponsive`, `wildfire-smoke` and
   `answers.ORDINARY`, use the words of the second vendor. They did not get another check.
 - The phrasebook was not compared again.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The water is now cool and not cold. The phrase for changes in vision is natural. The last wording corrections had no second check.

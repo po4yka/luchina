@@ -276,3 +276,9 @@ The required query `asthma-attack|choking` does not accept `difficulty-breathing
 - The subagent for the words did not compare `queries.json` with the German file row by row. It compared about 10 entries of `terms.json` with the other languages.
 - No subagent could check the names of functions in iOS and other apps.
 - The second model did not read the catalogs that the scope does not name, or `Luchina/Resources/Phrasebook/pt.json`. This phrasebook did not change.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The removal of dry chemicals no longer requires a brush. The last wording corrections had no second check.

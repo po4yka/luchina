@@ -623,8 +623,62 @@
       "date": "2026-12-30",
       "content": "2cae7254a9c43c15",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2027-01-01",
+      "content": "c3e336586c63334b",
+      "findings": [
+        {
+          "text": "Step 10: The AppleCare+ instruction covers keeping the stolen iPhone in the Apple Account until approval but omits the separate eligibility requirement that Find My must have been enabled at the time of theft and remain enabled throughout the claims process. The warning against removing the device from Find My does not state the initial eligibility condition.",
+          "resolution": "Not added. The step keeps the iPhone in the account and in Find My during the claim. Plan eligibility belongs to the claim form."
+        },
+        {
+          "text": "Step 10: The card mentions what to do after erasing a stolen iPhone but never gives Apple’s conditional instruction to erase it remotely if it cannot be recovered. It also omits the warning that erasure is irreversible and should follow other recovery attempts.",
+          "resolution": "Not added. The card only keeps a stolen iPhone in Find My. The lost-phone and stolen-phone cards cover erasing."
+        },
+        {
+          "text": "Step 10: The supplied Apple passages support reviewing account addresses, phone numbers, recovery methods and devices. They do not substantiate the instructions to confirm control with the email provider and mobile carrier or to remove unauthorized SMS forwarding.",
+          "resolution": "Not changed. Other sources of the card support these instructions. The packet contained only the Apple passages for this step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2027-01-01",
+      "content": "c3e336586c63334b",
+      "findings": [
+        {
+          "text": "Step 10: The Russian text limited untrusted devices to devices that other people control.",
+          "resolution": "Corrected. The Russian step now covers every device that the reader does not trust."
+        },
+        {
+          "text": "Step 10: The Russian word for the action that turns off Activation Lock was not clear.",
+          "resolution": "Corrected. The Russian step now names the removal."
+        },
+        {
+          "text": "Step 10: The card does not say what to do with the iPhone without a claim or after approval.",
+          "resolution": "Not added. The reader keeps the iPhone in Find My in each case. The account list is a separate detail."
+        },
+        {
+          "text": "Step 10: No step mentions remote erase.",
+          "resolution": "Not added. The card only keeps a stolen iPhone in Find My. The lost-phone and stolen-phone cards cover erasing."
+        },
+        {
+          "text": "Step 7: The Russian text describes the passcode option but does not give its label.",
+          "resolution": "Not changed. No cited Apple page in the packet gives the Russian label, and the step describes the action."
+        },
+        {
+          "text": "Step 8: The Russian text says personal recovery method, while steps 9 and 10 name exclusive control.",
+          "resolution": "Not changed. English step 8 says private recovery method, and the next step gives the exact condition."
+        }
+      ]
     }
   ],
-  "content": "2cae7254a9c43c15",
+  "content": "c3e336586c63334b",
   "decision": null
 }

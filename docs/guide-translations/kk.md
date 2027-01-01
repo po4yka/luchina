@@ -340,3 +340,9 @@ The translation does not correct these problems.
 - `food-supply` 3 gives a planning figure of the United Kingdom in the general text. `unsafe-cans` 5 names foods of Alaska Native people.
 - `botulism` 1, `wild-food` 1 and `food-poisoning` 2 say "put on their side" without the exception for an injury that `heat-exhaustion` has.
 - `kitchen-cleaning` 1 names "the flood food guide" without its exact title. The Kazakh text gives the exact title.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover gas in addition to vapor, irritation in place of stinging, all types of eye drops, and the instruction to take cover without furniture. The last wording corrections had no second check.

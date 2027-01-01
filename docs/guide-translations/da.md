@@ -781,3 +781,9 @@ written together, for example `trækkerikkevejret`. They are rejected, because t
 | power-station /steps/1/text | Repeat check 8 | high | Stopping charging does not necessarily disconnect the charging input as required. | Accepted with different words. |
 | child-blackmail /steps/4/text | Repeat check 8 | medium | Changes “stop responding” into an instruction to ensure that nobody responds. | Accepted with different words. |
 | altitude-sickness /steps/5/text | Repeat check 8 | low | The independent imperative sentence after the colon must begin with a capital letter. | Rejected. A small letter after a colon is correct in Danish. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the word for the front of the neck, the article and the agreement of adjectives, and the sentence about a child, which now lists separate signs. The last wording corrections had no second check.

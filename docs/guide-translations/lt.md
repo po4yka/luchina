@@ -290,3 +290,9 @@ These groups of findings were rejected:
 - `unsafe-cans`: "slėginis konservavimo puodas" (pressure canner) is not a common product in Lithuania.
 - `tick-bite`: "eterio purškalas" is for the ether spray that pharmacies in Australia sell.
 - `after-flood`, `strong-wind`, `field-toilet`, `flood-mould`: distances are only in feet, as in the English text.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the verb for taking off clothing and the name of the emergency number. The last wording corrections had no second check.

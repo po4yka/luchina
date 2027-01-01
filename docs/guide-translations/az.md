@@ -152,3 +152,9 @@ The subagents gave approximately 1,500 corrections for the guides, 114 for the i
 - `water-seizure` and the infant guides give different head positions.
 - `sewage-spill` step 14 and one sentence of `dehydration` are duplicates.
 - `intimate-images-shared` step 7 says "over" an age. The rule of the service can be "at least" this age. This was not checked with the service.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+Two corrections came from the check: taking cover does not depend on furniture, and the condition about another person now means that this person may already be held. The translation keeps “places with weapons”, because the cited hotlines tell the reader to avoid such rooms. The last wording corrections had no second check.

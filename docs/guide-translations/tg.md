@@ -195,3 +195,9 @@ The source did not change. These lines can be read in two ways or are not consis
 - `dehydration`, step 5, `child-dehydration`, step 1, `frostbite`, steps 2 and 9, and `fainting`, steps 1 and 2, say the same thing two times.
 - `asthma-attack`, step 1, identifies the inhaler by its blue colour. The colour can be different in other countries.
 - `sewer-backup`, step 4, is only for Seattle.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check corrected the ambulance sentence of `sepsis`: temperature, touch and shivering are now three separate signs. Liquid is now absorbed with a cloth. The last wording corrections had no second check.

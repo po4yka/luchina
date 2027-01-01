@@ -302,3 +302,9 @@ These points were not changed. The source text is not in the scope of a translat
 - The app was not built. The length of the labels, the speech and the search were not tried on a simulator or an iPhone.
 - The official pages in the section about sources were not read, because they did not open.
 - The Rust code did not run with the Greek words. A script outside the repository copied a part of its comparison and tried the test sentences.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check found no error.

@@ -749,3 +749,9 @@ All these findings changed the text, some in other words. The number of findings
 - smoke-inhalation /steps/2/text: Changes the combined breathing signs into alternatives, broadening the CPR criterion.
 - smoke-inhalation /steps/3/text: Changes the combined breathing signs into alternatives, broadening the CPR criterion.
 - hypothermia /steps/1/text: "slow or laboured" became "slow and laboured"; slow breathing alone must also count as abnormal and lead to CPR.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+Fumes now include gas and vapor. Dry chemicals are brushed off. The sentence about shivering is complete. The last wording corrections had no second check.

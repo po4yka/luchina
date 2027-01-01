@@ -298,3 +298,9 @@ Known risks:
 - `cook-without-power`, step 2: "Do not use a barbecue in a power cut" has no exception for outdoor use.
 - `cup-feeding`, step 1: "This is the safest formula option" does not say which option.
 - `known-passcode`, step 2, and other digital guides: "the person" has no earlier mention.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check proposed a different word for contaminated clothing. The translation keeps “likaantunut”, because the full card uses this word. The last wording corrections had no second check.

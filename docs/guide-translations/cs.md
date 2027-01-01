@@ -333,3 +333,9 @@ forms that show the gender of the reader.
   texts that changed later.
 - No second-vendor check of the search terms after the first translation.
 - The phrasebook was not part of this check.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check corrected the ambulance sentence of `sepsis`: temperature, touch and shivering are now three separate signs. The last wording corrections had no second check.
