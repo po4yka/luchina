@@ -37,7 +37,7 @@ if [[ "$phase" != build ]]; then
     plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
     home=(FamilyFlowTests HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
     tools=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests SupplyFlowTests
-        NoticeFlowTests QuakeFlowTests DepartureFlowTests)
+        NoticeFlowTests QuakeFlowTests DepartureFlowTests CalculatorFlowTests)
     scenes=(VisualizationFlowTests ExperienceFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
