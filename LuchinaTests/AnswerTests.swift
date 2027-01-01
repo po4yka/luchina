@@ -302,6 +302,15 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(try await ask("he is not breathing", books: books).isUrgent)
     }
 
+    /// The call above the answer is only for an event. A generated text stays off, because the text still has the name of a danger.
+    @Test func aQuestionAboutAFilmOrAPriceIsNotAnEmergency() async throws {
+        for question in ["movies about a building collapse rescue", "fire extinguisher price for a small kitchen"] {
+            let result = try await ask(question, books: [book("en")])
+            #expect(!result.isUrgent && result.needsReview && result.evidence.isEmpty, "\(question)")
+        }
+        #expect(try await ask("we were at the movies and my friend is not breathing", books: [book("en")]).isUrgent)
+    }
+
     @Test func aMedicalBookIsOnlyForReading() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en", id: "book.wikimed.en")])
         #expect(result.isEnough && result.evidence.isEmpty)

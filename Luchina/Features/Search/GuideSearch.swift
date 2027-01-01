@@ -913,8 +913,9 @@ struct SubjectCheck: Sendable {
 
     /// A false mark shows the emergency call above the answer, and a missed emergency can cost a life. So the example phrases also count, although they mark some ordinary questions.
     func isUrgent(_ text: String) -> Bool {
-        // A description can go through several sentences, so this check reads the complete text.
-        !describedDangers(text: text, language: language).isEmpty || parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
+        // A description can go through several sentences, so this check reads the complete text. It knows the ordinary uses of its words, so a calm question does not remove its result.
+        !describedDangers(text: text, language: language).isEmpty
+            || !isCalm(text: text) && parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
     }
 
     /// Only the words of the text, without the example phrases. A false mark stops a translation completely.
