@@ -22,6 +22,7 @@ import SwiftUI
         .sky,
         .departure,
         .pack,
+        .carFuel,
         .pressure,
         .measure,
         .container,

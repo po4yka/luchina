@@ -38,3 +38,15 @@ The input is the user's own measurement: the weight of the canister before and a
 - The higher use includes the margin of one third.
 - For more wind, colder air or snow, the higher use is 4 times the measurement. [MSR](https://cascadedesigns.com/blogs/msr-gear-guides/stoves-101-how-much-fuel-should-i-carry), a stove manufacturer, gives 3 to 4 times.
 - The first line of the screen tells the user to use the stove only outdoors, at least 20 feet from windows. The source is [Ready.gov](https://www.ready.gov/power-outages).
+
+## Evacuation by car
+
+[CarFuelView](../Luchina/Features/Tools/CarFuelView.swift), [drive.rs](../Core/src/drive.rs). Guide: `evacuation-by-car`.
+
+| Value | Source | Limits |
+| --- | --- | --- |
+| 10% to 40% less distance for the same fuel. The worst case uses 40%. | [US DOE and EPA](https://www.fueleconomy.gov/feg/driveHabits.jsp) | For aggressive driving in stop-and-go traffic |
+| 0.25 to 0.5 US gallon for each hour of a stationary engine. The worst case uses 0.5. | Same page | Depends on the engine and the air conditioner |
+| 235.215 divided by miles for one US gallon gives litres for 100 km | [NIST SP 811](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) | The core uses the exact definitions |
+
+The best case is the distance at the average consumption of the user. The worst case adds the detour, the delay and the slow traffic. The tool says that the fuel covers the route only if the worst case leaves the reserve in the tank. Cold, air conditioning, a roof box and mountains are not in the estimate, and the screen says this. The user enters the distance by road. The map has no stable entry point for a car route, so the tool does not open from it. The tool does not cover electric cars.

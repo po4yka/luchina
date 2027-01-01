@@ -13,6 +13,7 @@
 		03107A8F292F310F304C1DD9 /* Maps.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A6BD30F9475B17AC2B357D6B /* Maps.xcstrings */; };
 		03485F8D97D16A13CF2CAB8B /* CareSearchStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEBDF6DFF3D04F7AF0A877F0 /* CareSearchStudyTests.swift */; };
 		039D3C035475E64BC7097EE3 /* PowerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C73BF44A86B69A9446DF774 /* PowerTests.swift */; };
+		04416E7F529C22C872616CA4 /* CarFuelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508286FF29C55AB437557834 /* CarFuelView.swift */; };
 		04B8DDE77CB6164560D6EAFE /* ContactAlarms.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6AC28CADB569C3F2A273C3A /* ContactAlarms.swift */; };
 		053B3F41B88DD2E1F574C857 /* VisualizationFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58AAD054DD15EAA783BC60CB /* VisualizationFlowTests.swift */; };
 		06E7DEE8E9523B7297A7D405 /* WaterCollection.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 63C36F337E1C17A83769134E /* WaterCollection.xcstrings */; };
@@ -265,6 +266,7 @@
 		79B01F5A2094F05DC7C28B6F /* SupportPairStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4CEE19BAEFD1D260ED4A071 /* SupportPairStudyTests.swift */; };
 		79F7E20D2DF807964C7F859C /* ObserverPairStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = F908A67E6DC0536883550121 /* ObserverPairStudies.swift */; };
 		7A5CB3D16868E08C7B24749B /* Energy.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 00010B32C7616CE9D59DE097 /* Energy.xcstrings */; };
+		7AF769CC49457C29BA588751 /* CarFuel.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EA80731BC937060A40409771 /* CarFuel.xcstrings */; };
 		7C03E2D26C14C0E01ABBD9E7 /* AppIconDebug.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6BB9FE7D7CC250F0220565DB /* AppIconDebug.icon */; };
 		7C16AC93087654D9EA250B1F /* TranslationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E8A7F9109F7760A4BE997AC /* TranslationView.swift */; };
 		7CB0246411CC4F309C1AFD1A /* helper.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 96F87CE8F37A69E049B76C54 /* helper.usdz */; };
@@ -308,6 +310,7 @@
 		8CA9D9292B2F8D13C511F3F2 /* ObjectHandStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 633E33395946945034071582 /* ObjectHandStudies.swift */; };
 		8CE4947FB521779352678E1F /* TrailNavigationStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1755CA5ECEEDD6D4DB1B19D /* TrailNavigationStudies.swift */; };
 		8D77ECC802984F96F9F9FBB6 /* GuideTranslationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D378A8AF8B4002B22178FB71 /* GuideTranslationTests.swift */; };
+		8D816759ABAF1A98994C2287 /* CarFuelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0677A0217257265C4D3698A /* CarFuelTests.swift */; };
 		8D900DEFF7B90AA415BB1172 /* SystemFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15655E2B411525C91587F6B /* SystemFunctions.swift */; };
 		8D9951BFD633F7548C15679F /* independent-3-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = B28F0C2A60D127222407C3C3 /* independent-3-ru.json */; };
 		8E432147F986A8B3ED928DEF /* ContainerFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1EE4990DE069C30622E7DD6 /* ContainerFlowTests.swift */; };
@@ -747,6 +750,7 @@
 		4F5F47A0AC5CB5B985CDC45D /* Pressure.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Pressure.xcstrings; sourceTree = "<group>"; };
 		4F6434FC372A4EC06AABF99F /* BulletinsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinsView.swift; sourceTree = "<group>"; };
 		4FD2A4959F1624730FB6F601 /* ComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonView.swift; sourceTree = "<group>"; };
+		508286FF29C55AB437557834 /* CarFuelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarFuelView.swift; sourceTree = "<group>"; };
 		508FDAD358022E195E76C1F3 /* Agreement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Agreement.swift; sourceTree = "<group>"; };
 		50AE509BB2A06A43EA57D567 /* PackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackTests.swift; sourceTree = "<group>"; };
 		519D97473F8783272F961141 /* ShareChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareChannel.swift; sourceTree = "<group>"; };
@@ -935,6 +939,7 @@
 		AF9FBD9E38281DE26F205951 /* independent-3-en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "independent-3-en.json"; sourceTree = "<group>"; };
 		AFECFA3F813BF9C96B2BB4B1 /* LegacyPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyPlan.swift; sourceTree = "<group>"; };
 		B025E5FBD27A5701103A5E24 /* RecordPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordPhotos.swift; sourceTree = "<group>"; };
+		B0677A0217257265C4D3698A /* CarFuelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarFuelTests.swift; sourceTree = "<group>"; };
 		B114F28223052BF1F1775EDB /* HelplineSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelplineSection.swift; sourceTree = "<group>"; };
 		B1778A4BAFC35F9EA559285E /* CheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckIn.swift; sourceTree = "<group>"; };
 		B1FA02CB8E794416688A15A2 /* LanguageWords.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = LanguageWords.json; sourceTree = "<group>"; };
@@ -1059,6 +1064,7 @@
 		E8EE8E7E51CBCDD2A547757B /* ConnectivityFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectivityFlowTests.swift; sourceTree = "<group>"; };
 		E90A5FE19BC30BF449CEA0D0 /* WaterFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterFlowTests.swift; sourceTree = "<group>"; };
 		EA412687DEE3CC979C7244EB /* AccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessTests.swift; sourceTree = "<group>"; };
+		EA80731BC937060A40409771 /* CarFuel.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = CarFuel.xcstrings; sourceTree = "<group>"; };
 		EAC276229E68959E45AB3635 /* WashHandStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WashHandStudyTests.swift; sourceTree = "<group>"; };
 		EAD9ED9720B611F17E3EAE85 /* DepartureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepartureView.swift; sourceTree = "<group>"; };
 		EC305431CCDF44EDA6FC093D /* RestBodyStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestBodyStudyTests.swift; sourceTree = "<group>"; };
@@ -1130,6 +1136,7 @@
 				A5B2BA1CA7CC22C05E145B0F /* Belongings.xcstrings */,
 				FD66742E5D6AF39BC230E67C /* Books.xcstrings */,
 				BD93FCC0E37670957C711FDF /* Calculators.xcstrings */,
+				EA80731BC937060A40409771 /* CarFuel.xcstrings */,
 				92E1FFD63BF7760D84EB253E /* ChecklistReview.json */,
 				D760CA5F31EC3B500F387B1A /* Checklists.json */,
 				BFA8CE87C271087017F10824 /* Checklists.xcstrings */,
@@ -1501,6 +1508,7 @@
 			isa = PBXGroup;
 			children = (
 				C3FAD3C75445FA5AF1A8A0DF /* CalculatorSupport.swift */,
+				508286FF29C55AB437557834 /* CarFuelView.swift */,
 				89746A15972CABAC996ED724 /* CompassView.swift */,
 				851192FE5AF69C85CA28C8DE /* ContainerCamera.swift */,
 				702E245082F1B645BF1F4A6A /* ContainerView.swift */,
@@ -1765,6 +1773,7 @@
 				BD663C8E3B59C4D6B4E07270 /* CampsiteStudyTests.swift */,
 				56D1E09B511E43B1CDF4BADC /* CareBodyStudyTests.swift */,
 				FEBDF6DFF3D04F7AF0A877F0 /* CareSearchStudyTests.swift */,
+				B0677A0217257265C4D3698A /* CarFuelTests.swift */,
 				9392AEC4115860AD82AA3753 /* ChecklistTests.swift */,
 				7792E67D9D07D8D8E001A679 /* ChildStudyTests.swift */,
 				16A842FDC6868D6A7E6650C5 /* ChokingStoryTests.swift */,
@@ -2144,6 +2153,7 @@
 				ADD188F80401EAEB4F30B5D5 /* Belongings.xcstrings in Resources */,
 				298BB1302007AAF898554E92 /* Books.xcstrings in Resources */,
 				A9008F358711CED918935134 /* Calculators.xcstrings in Resources */,
+				7AF769CC49457C29BA588751 /* CarFuel.xcstrings in Resources */,
 				21EC71E94039F591EDE0FCBD /* ChecklistReview.json in Resources */,
 				AE95951D16986A55F0BC2958 /* Checklists.json in Resources */,
 				3DFD28C1A302BF4C9278B169 /* Checklists.xcstrings in Resources */,
@@ -2292,6 +2302,7 @@
 				36988C1211E018BBCCC8E6F4 /* CalculatorSupport.swift in Sources */,
 				A3717A90F9072EE9039F8AB3 /* CampHazardStudies.swift in Sources */,
 				31B21A575FF6305C53A0D1D2 /* CampsiteStudies.swift in Sources */,
+				04416E7F529C22C872616CA4 /* CarFuelView.swift in Sources */,
 				695ABF9DAAA47D864040C104 /* CareBodyStudies.swift in Sources */,
 				68F8F67B3DCFB524078D21C5 /* CareSearchStudies.swift in Sources */,
 				D6F8D394AEDD28E2B36F278A /* Carrier.swift in Sources */,
@@ -2543,6 +2554,7 @@
 				CA327F0652F2ACF505C340E2 /* CPRStoryTests.swift in Sources */,
 				B2DEFDDFB28140041A2DDA6C /* CampHazardStudyTests.swift in Sources */,
 				88215A968AA553C7F195F6FD /* CampsiteStudyTests.swift in Sources */,
+				8D816759ABAF1A98994C2287 /* CarFuelTests.swift in Sources */,
 				DBC03C534670B70EE4032669 /* CareBodyStudyTests.swift in Sources */,
 				03485F8D97D16A13CF2CAB8B /* CareSearchStudyTests.swift in Sources */,
 				C388E58E0827128CCFC820A5 /* ChecklistTests.swift in Sources */,
