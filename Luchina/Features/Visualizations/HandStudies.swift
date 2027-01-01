@@ -193,8 +193,8 @@ extension SceneDrawing {
 
 // The origin of the hand is the middle of the row of knuckles. Its back faces
 // local +Y. The index is on the +Z side, next to the thumb.
-private extension SceneDrawing {
-    mutating func studyHand(at target: V3, pointing: Bool, angle: Float) {
+extension SceneDrawing {
+    private mutating func studyHand(at target: V3, pointing: Bool, angle: Float) {
         let frame = simd_quatf(angle: angle, axis: [0, 0, 1])
         let anchor = pointing ? V3(-0.588, 0, 0.189) : V3(-0.282 * cos(0.365), -0.282 * sin(0.365), 0.064)
         let origin = target - frame.act(anchor)
@@ -266,7 +266,7 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func handBase(at base: V3, frame: simd_quatf) {
+    private mutating func handBase(at base: V3, frame: simd_quatf) {
         func point(_ offset: V3) -> V3 { base + frame.act(offset) }
         let forward = frame * simd_quatf(angle: .pi / 2, axis: [0, 0, 1])
         let flat = forward * simd_quatf(angle: .pi / 2, axis: [0, 1, 0])
@@ -277,7 +277,7 @@ private extension SceneDrawing {
         turned(point([0.676, 0, 0]), [0.391, 0.038, 0.303], .knuckle, .sky, rotation: flat)
     }
 
-    mutating func handLink(_ a: V3, _ b: V3, width: Float, nail: V3? = nil) {
+    private mutating func handLink(_ a: V3, _ b: V3, width: Float, nail: V3? = nil) {
         limb(a, b, width: width, overlap: width * 0.44, profile: .knuckle, tint: .skin)
         ball(a, V3(repeating: width), .skin)
         guard let nail else { return }
