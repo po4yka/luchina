@@ -1,4 +1,3 @@
-import CoreLocation
 import MessageUI
 import SwiftUI
 
@@ -11,6 +10,7 @@ struct SendReportView: View {
     @State private var target: Peer?
     @State private var codes: Peer?
     @State private var problem: String?
+    @State private var withLocation = true
 
     private var person: String { target?.person ?? "" }
 
@@ -19,7 +19,14 @@ struct SendReportView: View {
             if let plan = session.household, let report = plan.history.first(where: { $0.id == id }) {
                 Section {
                     ReportLabel(plan: plan, report: report)
-                    if let location = report.location { LabeledContent(app.text("Location", table: "Exchange"), value: location.text) }
+                    if let location = report.location {
+                        LocationRows(location: location, time: report.locationTime ?? location.date)
+                        if plan.canSendLocation(of: report) {
+                            Toggle(app.text("Include the location", table: "Location"), isOn: $withLocation).accessibilityIdentifier("send.location")
+                        } else {
+                            Text(app.text("Location sharing is off, so the app does not send the location.", table: "Location")).accessibilityIdentifier("send.location.off")
+                        }
+                    }
                 }
                 let exchange = plan.exchange
                 Section {
@@ -43,7 +50,7 @@ struct SendReportView: View {
                     Text(app.text("The status is received only after the other iPhone confirms it. A receipt does not mean that the person read it.", table: "Exchange"))
                 }
                 if exchange?.active.isEmpty == false { NearbySection() }
-                if report.member == nil || report.member == plan.me { SMSSection(plan: plan, report: report) }
+                if report.member == nil || report.member == plan.me { SMSSection(plan: plan, report: report, withLocation: withLocation && plan.canSendLocation(of: report)) }
             }
         }
         .confirmationDialog(app.text("Send this status to \(person)?", table: "Exchange"),
@@ -56,7 +63,7 @@ struct SendReportView: View {
 
     private func send(to peer: UUID) {
         do {
-            try session.exchange { try $0.sendReport(id, to: peer) }
+            try session.exchange { try $0.sendReport(id, to: peer, withLocation: withLocation) }
             nearby.start()
             nearby.flush()
         } catch { problem = error.exchangeText(app) }
@@ -75,6 +82,7 @@ private struct SMSSection: View {
     @Environment(\.appLocale) private var app
     let plan: Household
     let report: CheckIn
+    let withLocation: Bool
     @State private var recipient: Recipient?
     @State private var language: AppLanguage?
     @State private var composing = false
@@ -85,7 +93,7 @@ private struct SMSSection: View {
         } + plan.contacts.filter { !$0.phone.isEmpty }.map { Recipient(id: $0.id, name: $0.name.isEmpty ? $0.phone : $0.name, phone: $0.phone, language: nil) }
     }
 
-    private var text: String { report.text(app.with(language ?? app.language)) }
+    private var text: String { report.text(app.with(language ?? app.language), withLocation: withLocation) }
 
     var body: some View {
         Section {
@@ -120,59 +128,5 @@ extension AppLocale {
         value.language = language
         value.formatRegion = nil
         return value
-    }
-}
-
-/// Reads one position after the user taps the button. Nothing is read in the background.
-struct LocationField: View {
-    @Environment(\.appLocale) private var app
-    @Binding var location: GeoPoint?
-    @State private var reading = false
-    @State private var failed = false
-
-    var body: some View {
-        Section {
-            if let location {
-                LabeledContent(app.text("Location", table: "Exchange"), value: location.text + " ±" + String(Int(location.accuracy)) + " " + app.text("m", table: "Exchange"))
-                Button(app.text("Remove the location", table: "Exchange"), systemImage: "location.slash", role: .destructive) { self.location = nil }
-            } else {
-                Button(app.text("Add my location", table: "Exchange"), systemImage: "location") { reading = true }
-                    .disabled(reading).accessibilityIdentifier("status.location")
-                if reading { ProgressView() }
-            }
-        } footer: {
-            Text(failed
-                ? app.text("The location is not available. You can enter a place as text.", table: "Exchange")
-                : app.text("Optional. The app reads the location once and saves it with this status.", table: "Exchange"))
-        }
-        .task(id: reading) {
-            guard reading else { return }
-            let value = await Self.read()
-            guard !Task.isCancelled else { return }
-            location = value
-            failed = value == nil
-            reading = false
-        }
-    }
-
-    static func read() async -> GeoPoint? {
-        let permission = CLServiceSession(authorization: .whenInUse)
-        defer { permission.invalidate() }
-        return await withTaskGroup(of: GeoPoint?.self) { group in
-            group.addTask {
-                var iterator = CLLocationUpdate.liveUpdates().makeAsyncIterator()
-                while let update = try? await iterator.next() {
-                    if update.authorizationDenied || update.authorizationDeniedGlobally { return nil }
-                    guard let place = update.location, place.horizontalAccuracy >= 0, place.timestamp.timeIntervalSinceNow > -60 else { continue }
-                    return GeoPoint(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude,
-                                    accuracy: place.horizontalAccuracy.rounded(.up), date: place.timestamp)
-                }
-                return nil
-            }
-            group.addTask { try? await Task.sleep(for: .seconds(30)); return nil }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
-        }
     }
 }
