@@ -899,6 +899,16 @@ extension VisualScene {
         }
     }
 
+    /// The virtual GPU of a CI machine needs seconds for the shadows of detailed people. macOS then stops the graphics of the simulator and the app.
+    private static let drawsShadows: Bool = {
+        #if targetEnvironment(simulator)
+        var virtual: Int32 = 0, size = MemoryLayout<Int32>.size
+        return sysctlbyname("kern.hv_vmm_present", &virtual, &size, nil, 0) != 0 || virtual == 0
+        #else
+        return true
+        #endif
+    }()
+
     /// The side is -1 when a story shows the mirror image of the people. The light then stays on the same side of them.
     static func lights(at target: V3, size: Float, side: Float) -> [Entity] {
         let key = DirectionalLight()
@@ -907,8 +917,10 @@ extension VisualScene {
         key.look(at: target, from: target + [-3.4 * side, 6.2, 3.2], relativeTo: nil)
         // One shadow map covers the whole motion, even when the camera moves.
         // A map wider than the scene has larger texels, so the edge of each shadow is soft.
-        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: size * 2.5),
-                           depthBias: 1.5)
+        if drawsShadows {
+            key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: size * 2.5),
+                               depthBias: 1.5)
+        }
         let rim = PointLight()
         rim.position = target + [2.4 * side, 2.1, -2.7]
         rim.light.color = UIColor(red: 0.76, green: 0.88, blue: 1, alpha: 1)
