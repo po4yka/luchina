@@ -73,7 +73,9 @@ def find_mosaics(quarter, box, wanted, get=get):
         for product in page["value"]:
             shape = product["GeoFootprint"]
             parts = [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]
-            if images.cover(box, [part[0] for part in parts])[-1] & wanted:
+            rings = [part[0] for part in parts]
+            # The box of the mosaic is small. The box of a large country has millions of tiles.
+            if images.cover(box_of(rings), rings)[-1] & wanted:
                 found[product["Name"]] = product["S3Path"]
         address = page.get("@odata.nextLink")
     return found
