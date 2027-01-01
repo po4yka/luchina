@@ -482,6 +482,7 @@ mod tests {
             ("ru", "Сколько стоит новый котёл?"),
             ("ru", "Сын съел весь суп"),
             ("ru", "Кот не ест новый корм"),
+            ("ru", "Зачем на корабле шлюпки с двух сторон?"),
             ("en", "Can I take my life jacket on the plane?"),
             ("en", "What stitch do I use to end it?"),
             (
