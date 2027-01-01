@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "light-and-heat-without-power",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "lightbulb.slash.fill",
@@ -151,6 +151,15 @@
       "published": "2023-09-11",
       "checked": "2026-12-30",
       "license": "Facts only, in our own words."
+    },
+    "femaco": {
+      "title": "Be Prepared for a Power Outage",
+      "publisher": "US FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2025-02/fema_full-suite-hazard-info-sheets.pdf#page=23",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -183,6 +192,12 @@
       "unit": "foot",
       "source": "candlegap",
       "quote": "Keep candles at least one foot away from anything that can burn"
+    },
+    "cooking-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "femaco",
+      "quote": "outdoors, at least 20 feet away from any building openings"
     }
   },
   "title": {
@@ -200,8 +215,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it.",
-        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей."
+        "en": "If a carbon monoxide alarm sounds, you suspect exposure or anyone feels ill near a fuel appliance, everyone must get outside into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Check that everyone got out and tell responders who may still be inside. Do not search for the source. Get urgent medical advice after possible exposure. Stay out until a professional corrects the cause and responders allow entry.",
+        "ru": "При тревоге датчика угарного газа, возможном воздействии газа или недомогании рядом с топливным прибором всем нужно немедленно выйти на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли, и скажите спасателям, кто мог остаться внутри. Не ищите источник. Если вы могли надышаться угарным газом, срочно обратитесь к медикам. Не возвращайтесь, пока специалист не устранит причину и спасатели не разрешат войти."
       },
       "support": [
         {
@@ -319,8 +334,8 @@
     },
     {
       "text": {
-        "en": "Use working carbon monoxide alarms with battery backup on every level. Before burning fuel indoors, make sure battery carbon monoxide alarms work in the rooms where you burn fuel and near sleepers. Smoke alarms do not detect this gas. Use only indoor-rated heaters and lamps inside. Ventilate as instructed. Check flues for obstructions, especially after snow. Never move them while lit. Use working smoke alarms too. Keep heaters stable, at least {clear-metre} metre and more than {clear} feet from combustibles. Switch off before sleep or leaving the room. No portable gas cylinder heaters in high-rise flats. Keep fuel lamps clear of fabrics. Never cover them. Change gas cylinders outdoors only.",
-        "ru": "На каждом этаже нужны исправные датчики угарного газа с резервным питанием. Прежде чем жечь топливо в доме, убедитесь, что в комнатах, где будет гореть топливо, и у мест сна работают датчики угарного газа на батарейках. Датчик дыма этот газ не обнаружит. В помещении используйте только предназначенные для него обогреватели и лампы. Проветривайте по инструкции. Проверяйте, свободны ли дымоходы, особенно после снегопада. Не переносите горящие приборы. Проверьте и дымовые извещатели. Ставьте обогреватели устойчиво, не менее чем в {clear-metre} метре и более чем в {clear} футах от горючего. Выключайте перед сном и выходом из комнаты. В квартирах высотных домов не используйте переносные обогреватели с газовым баллоном. Уберите топливные лампы подальше от тканей. Не накрывайте их. Газовые баллоны меняйте только на улице."
+        "en": "Check battery or battery-backup carbon monoxide alarms on every level and outside sleeping areas before burning fuel. For rooms with fuel appliances follow local rules and the alarm instructions. Do not mount alarms directly above appliances. Smoke alarms do not detect this gas. Use only indoor-rated heaters and lamps inside. Ventilate as instructed. Check flues for obstructions, especially after snow. Never move them while lit. Use working smoke alarms too. Keep heaters stable, at least {clear-metre} metre and more than {clear} feet from combustibles. Switch off before sleep or leaving the room. No portable gas cylinder heaters in high-rise flats. Keep fuel lamps clear of fabrics. Never cover them. Change gas cylinders outdoors only.",
+        "ru": "Перед использованием топлива проверьте датчики угарного газа с питанием или резервным питанием от батареи на каждом этаже и снаружи у входа в спальни. В комнатах с топливными приборами учитывайте местные правила и инструкцию к датчику. Не ставьте датчик прямо над прибором. Датчик дыма этот газ не обнаружит. В помещении используйте только предназначенные для него обогреватели и лампы. Проветривайте по инструкции. Проверяйте, свободны ли дымоходы, особенно после снегопада. Не переносите горящие приборы. Проверьте и дымовые извещатели. Ставьте обогреватели устойчиво, не менее чем в {clear-metre} метре и более чем в {clear} футах от горючего. Выключайте перед сном и выходом из комнаты. В квартирах высотных домов не используйте переносные обогреватели с газовым баллоном. Уберите топливные лампы подальше от тканей. Не накрывайте их. Газовые баллоны меняйте только на улице."
       },
       "support": [
         {
@@ -354,6 +369,10 @@
         {
           "source": "fires",
           "passage": "Portable heating devices"
+        },
+        {
+          "source": "carbon",
+          "passage": "Audible alarms on every level and outside sleeping areas. Follow manufacturer instructions. Avoid kitchens and placement directly above appliances."
         }
       ]
     },
@@ -423,8 +442,8 @@
     },
     {
       "text": {
-        "en": "No generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors.",
-        "ru": "Не используйте генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте и не оставляйте работающим двигатель в гараже даже с открытыми воротами."
+        "en": "No generators, grills or camping stoves inside, in a garage, tent or vehicle, or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, shed or other enclosed space, even with open doors. Use camp stoves only where permitted outdoors. Do not use a barbecue during a power cut. Keep camp stoves at least {cooking-feet} feet from any building opening. Never burn charcoal indoors, in a tent or in a vehicle.",
+        "ru": "Не используйте генератор, гриль, мангал или походную горелку в помещении, гараже, палатке, машине или на балконе. Не грейтесь плитой или духовкой. Не запускайте и не оставляйте работающим двигатель в гараже, сарае или другом закрытом помещении даже с открытыми дверями. Походные горелки используйте только на улице, где это разрешено. При отключении электричества не используйте гриль или мангал. Ставьте походные горелки не ближе {cooking-feet} футов от любых проёмов зданий. Не жгите уголь в помещении, палатке или машине."
       },
       "support": [
         {
@@ -434,6 +453,22 @@
         {
           "source": "outage",
           "passage": "During a power outage"
+        },
+        {
+          "source": "cohome",
+          "passage": "Fuel-burning engines in enclosed spaces"
+        },
+        {
+          "source": "femaco",
+          "passage": "Page 23, power outage, distance from building openings for charcoal grills and camp stoves"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, charcoal and enclosed spaces"
+        },
+        {
+          "source": "cuts",
+          "passage": "Do not use a barbecue during a power cut"
         }
       ],
       "links": [

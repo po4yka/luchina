@@ -289,3 +289,28 @@ The numbers include questions, repeated findings and rejected findings.
   "režģtīkls" (mesh network).
 - `older-weather` and `sudden-confusion` name the card "Heatstroke and heat exhaustion",
   which does not exist. The Latvian text names the cards that exist.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `camping-carbon-monoxide/steps/4/text` | "pat kamēr dziest" is ambiguous. For lamps, stoves and grills it reads naturally as "even while going out", not "even as they cool". This weakens the warning that equipment stays dangerous after the flame is out. | Updated the translation to match the English source. |
+| Anthropic | `gas-appliance-fault/steps/0/text` | Source "possible exposure" covers both fuel gas and carbon monoxide. "saskares ar gāzi" can be read as fuel gas only, because this text uses "gāze" for fuel gas and "tvana gāze" for carbon monoxide. The urgent medical advice may then seem not to apply to carbon monoxide. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/12` | The search phrase omits carbon monoxide and describes a single beep rather than an alarm that sounded and then stopped. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/8/text` | The prohibition on using appliances during a suspected gas leak is narrowed to electrical appliances, excluding other appliances. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/2` | The search phrase narrows a general heater to a heating boiler. | Corrected the search query. |
+| OpenAI | `cook-without-power/steps/5/text` | The prohibition on using water is narrowed to pouring water. The instruction to report missing people also leaves the object of the report unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The pronoun referring to carbon monoxide limits the urgent medical advice requirement to possible carbon monoxide exposure. The source leaves exposure unrestricted. | Updated the translation to match the English source. |
+| OpenAI | `gas-appliance-fault/steps/2/text` | The translation requires a certified gas professional instead of a registered gas professional. These credentials are not necessarily equivalent. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/3/text` | The suffocation warning lacks an explicit object, making it unclear that accumulated gas can suffocate people. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/4/text` | The requirement for a licensed professional is changed to certification, which does not necessarily establish licensing. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder-safety/steps/2/text` | The conditions for shutting off the supply are joined ambiguously. The instruction must clearly require both the absence of fire and the absence of a gas cloud, along with safe reach, exclusively during the routine test. | Updated the translation to match the English source. |
+| OpenAI | `gas-leak-outside/steps/0/text` | The placement of the clause about entering the flat can imply that entry is still intended. The source requires keeping the door closed when gas is smelled before entry. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the words for being held, alerting the police, taking off clothing and a burning feeling in the eye. The last wording corrections had no second check.

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "generator-safety",
-  "version": 2,
+  "version": 3,
   "urgency": "plan",
   "medical": true,
   "symbol": "engine.combustion.fill",
@@ -146,8 +146,8 @@
   "steps": [
     {
       "text": {
-        "en": "For a carbon monoxide alarm or suspected poisoning, move into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Account for everyone. Do not search for the source or go back until responders allow it. Do not restart faulty equipment before professional service.",
-        "ru": "При сигнале датчика угарного газа или подозрении на отравление немедленно выйдите на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли. Не ищите источник и не возвращайтесь без разрешения спасателей. Не запускайте неисправное оборудование до обслуживания специалистом."
+        "en": "If a carbon monoxide alarm sounds, you suspect exposure or anyone feels ill near a fuel appliance, everyone must get outside into fresh air away from exhaust now. Headache, dizziness, weakness or nausea can be signs even without an alarm. Call emergency services from outside. Check that everyone got out and tell responders who may still be inside. Do not search for the source. Get urgent medical advice after possible exposure. Stay out until a professional corrects the cause and responders allow entry. Do not restart faulty equipment before professional service. If life depends on powered equipment, call emergency services immediately from safety during an outage.",
+        "ru": "При тревоге датчика угарного газа, возможном воздействии газа или недомогании рядом с топливным прибором всем нужно немедленно выйти на свежий воздух подальше от выхлопа. Головная боль, головокружение, слабость или тошнота возможны и без сигнала. Снаружи вызовите экстренную службу. Проверьте, все ли вышли, и скажите спасателям, кто мог остаться внутри. Не ищите источник. Если вы могли надышаться угарным газом, срочно обратитесь к медикам. Не возвращайтесь, пока специалист не устранит причину и спасатели не разрешат войти. Не запускайте неисправное оборудование до обслуживания специалистом. Если от питания прибора зависит жизнь, при отключении электричества сразу вызовите экстренную службу из безопасного места."
       },
       "support": [
         {
@@ -161,6 +161,10 @@
         {
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "devices",
+          "passage": "Life-sustaining devices during an outage"
         }
       ],
       "links": [
@@ -169,8 +173,8 @@
     },
     {
       "text": {
-        "en": "Use a generator only outdoors. Never in a home, cellar, garage, shed, vehicle, camper or tent, even with doors and windows open. The carbon monoxide in its exhaust has no smell and can kill.",
-        "ru": "Генератор должен работать только на улице. Он не должен работать в доме, подвале, гараже, сарае, машине, кемпере или палатке, даже с открытыми дверями и окнами. Угарный газ из выхлопа не пахнет и может убить."
+        "en": "Use a generator only outdoors. Never in a home, cellar, garage, shed, vehicle, camper or tent, even with doors and windows open. The carbon monoxide in its exhaust has no smell and can kill. Before starting, check that carbon monoxide alarms work. Point exhaust away from buildings and openings. Follow the clearances in the next step.",
+        "ru": "Генератор должен работать только на улице. Он не должен работать в доме, подвале, гараже, сарае, машине, кемпере или палатке, даже с открытыми дверями и окнами. Угарный газ из выхлопа не пахнет и может убить. До запуска проверьте, работают ли датчики угарного газа. Направьте выхлоп от зданий и проёмов. Соблюдайте расстояния из следующего шага."
       },
       "support": [
         {
@@ -188,6 +192,14 @@
         {
           "source": "cobasics",
           "passage": "What it is"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Portable generator exhaust and carbon monoxide alarms"
+        },
+        {
+          "source": "cohome",
+          "passage": "Generator exhaust and testing alarms"
         }
       ]
     },
@@ -255,8 +267,8 @@
     },
     {
       "text": {
-        "en": "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance. Test them. Check batteries regularly. Replace alarms and batteries as the manufacturer directs.",
-        "ru": "Поставьте датчики угарного газа с батарейкой у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их. Регулярно проверяйте батарейки. Заменяйте датчики и батарейки по инструкции."
+        "en": "Carbon monoxide has no smell and can kill. Use audible battery or battery-backup alarms on every level and outside sleeping areas. For rooms with fuel appliances, follow local rules and the alarm instructions. Do not mount an alarm directly above an appliance. Test alarms and check batteries regularly. Replace them as the manufacturer directs. A smoke-only alarm does not detect carbon monoxide. Choose a generator with automatic shutdown for high carbon monoxide levels. You still need home alarms.",
+        "ru": "Угарный газ не пахнет и может убить. Поставьте звуковые датчики угарного газа с питанием или резервным питанием от батареи на каждом этаже и снаружи у входа в спальни. В помещениях с топливными приборами учитывайте местные правила и инструкцию к датчику. Не ставьте его прямо над прибором. Регулярно проверяйте датчики и батарейки. Меняйте их по инструкции производителя. Датчик только для дыма не обнаруживает угарный газ. Выбирайте генератор с автоматическим отключением при высоком уровне угарного газа. Домашние датчики всё равно нужны."
       },
       "support": [
         {
@@ -278,6 +290,14 @@
         {
           "source": "co",
           "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "carbon",
+          "passage": "Audible alarms on every level and outside sleeping areas. Follow manufacturer instructions. Avoid kitchens and placement directly above appliances."
+        },
+        {
+          "source": "cobasics",
+          "passage": "Use carbon monoxide detectors and portable generators with automatic shutoff"
         }
       ]
     },

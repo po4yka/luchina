@@ -795,3 +795,29 @@ This was a model check of known defects, not a full or professional review.
 ## Exchange between iPhones
 
 On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the range, the uncertain delivery and the name of the team. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
+
+## Gas, carbon monoxide and stove heating
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
+
+| Model vendor | Guide and field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `carbon-monoxide/phrase/20` | The translation loses the timing of symptom onset after lantern use and specifies a gas lantern where the source does not specify the fuel. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The prohibition on cooking or burning anything on an unvented stove is narrowed to doing so inside an oven or fireplace, omitting stovetop use. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/phrase/7` | The search phrase narrows a general gas appliance to a gas boiler. | Updated the translation. |
+| OpenAI | `gas-alarm/steps/1/text` | The pronoun “damit” restricts the urgent medical advice instruction to carbon monoxide exposure, whereas the source leaves possible exposure unrestricted. | Updated the translation. |
+| OpenAI | `gas-appliance-fault/steps/2/text` | “Geh … weg” can mean moving away from the appliance without leaving the building. The emergency instruction requires leaving. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/2` | The search phrase omits the canister as the suspected source of the smell, losing the cylinder-specific search intent. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/8` | The search phrase drops the LPG specification and narrows moving the cylinder to carrying it away. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/11` | The translation omits the gas tank as the source of the smell and changes the van to a motorhome, weakening the tank-specific search intent. | Updated the translation. |
+| OpenAI | `generator-safety/steps/4/text` | “Niemals selbst etwas” extends the prohibition to connecting anything to the building wiring. The source specifically prohibits connecting the generator yourself. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The text now says to leave the area immediately without touching the controls.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+Shivering is now “zittert” or “Schüttelfrost”, and not “fröstelt”. Each sign in `sepsis` is now a separate reason to call. The translation keeps “verschmutzt” for contaminated clothing, because the full card uses this word. The last wording corrections had no second check.

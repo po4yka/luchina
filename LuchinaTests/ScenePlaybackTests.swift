@@ -244,6 +244,9 @@ import UIKit
                             .outsideCylinder, .cabinAlarm,
                             .stoveExit, .fluePath, .stoveSurvey, .stoveGap, .stoveStarters, .fuelBasket,
                             .stoveService, .ashLid,
+                            .coEscape, .cylinderRetreat, .chimneySparks, .smokeRetreat,
+                            .cylinderHeat, .stairwellExit, .detectorExit, .alarmCheck,
+                            .generatorExhaust, .boilerSoot, .uprightBottle, .winterFlue,
                             .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot,
                             .wildfireDrill, .buriedHeat, .wetRubble,
                             .stopDropRoll, .sealDoor, .windowSignal, .panExit, .ovenClosed, .packExit, .vehicleExit, .recirculation,
@@ -335,7 +338,7 @@ import UIKit
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         let home = all.filter(\.homeStudy)
-        #expect(home.count == 133)
+        #expect(home.count == 145)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
         let outdoor = all.filter(\.outdoorStudy)
@@ -464,13 +467,13 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 354)
+        #expect(additional.count == 366)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 132)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 143)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
