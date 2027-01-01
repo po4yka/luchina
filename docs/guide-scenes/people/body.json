@@ -72,7 +72,7 @@
     ]
   },
   "earthquake/1": {
-    "content": "7fb6c7ab435773db",
+    "content": "00dfc7eaafb2e7f1",
     "view": "Room corner with floor, bed and doorway visible.",
     "start": "Select a standing person or someone already in bed. Mark the starting footprint.",
     "motion": "Bend the knees and hips in place and transfer support to hands and knees. In the bed branch keep the body on the mattress.",
@@ -80,7 +80,7 @@
     "scene": "quakeDrop"
   },
   "earthquake/3": {
-    "content": "7fb6c7ab435773db",
+    "content": "00dfc7eaafb2e7f1",
     "view": "Under the tabletop, looking across the grip toward the neck.",
     "start": "Place the figure on hands and knees with a table leg within reach. Keep the floor fixed.",
     "motion": "Move the table laterally. Keep one hand on its leg as the body follows. Without a table, bring both arms over the head and neck.",
@@ -88,7 +88,7 @@
     "scene": "tableGrip"
   },
   "earthquake/4": {
-    "content": "7fb6c7ab435773db",
+    "content": "00dfc7eaafb2e7f1",
     "view": "Oblique view across the mattress with a clear view of the nape and pillow.",
     "start": "Show a person on their side in bed. Place the pillow in reach at the head end.",
     "motion": "Turn the chest and face toward the mattress. Lift the pillow over the head and settle it across the back of the head and neck.",
@@ -96,11 +96,11 @@
     "scene": "pillowCover"
   },
   "earthquake/6": {
-    "content": "7fb6c7ab435773db",
+    "content": "00dfc7eaafb2e7f1",
     "view": "Three-quarter side view of the chair, feet, elbows and back of the head.",
     "start": "Select the case where the floor is out of reach. Seat the figure on the chair with feet supported.",
     "motion": "Incline the torso around the hips. Raise both forearms beside the head and bring the hands over the neck. Hold the cover.",
-    "check": "Look behind the shoulders to check the nape. The hips stay on the seat until shaking stops. The guide also allows a bed.",
+    "check": "Look behind the shoulders to check the nape. The hips stay on the seat until shaking stops. The guide permits a chair or a bed.",
     "scene": "seatedCover"
   },
   "head-injury/1": {
@@ -136,7 +136,7 @@
     "scene": "infantScalp"
   },
   "heart-attack/1": {
-    "content": "219cbe26e1ddb47f",
+    "content": "b8d8856ee51fe7d1",
     "view": "Frontal torso including both arms, neck, lips and jaw.",
     "start": "Keep a resting figure visible beside the immediate call option.",
     "motion": "Show chest pressure as an outline, then trace alternative pain paths. Separately select severe breathing difficulty, skin or lip changes, or fainting with poor response.",
@@ -144,18 +144,18 @@
     "scene": "chestPaths"
   },
   "heart-attack/5": {
-    "content": "219cbe26e1ddb47f",
+    "content": "b8d8856ee51fe7d1",
     "view": "Profile showing the back support, pelvis, knees and feet.",
     "start": "Show the seated figure on the floor against a support. Keep the chair alternative separate.",
     "motion": "Follow the supported seated posture, with a chair or lying position as alternatives for comfort.",
-    "check": "Check the back support and bent knees on the floor. None of the examples shows driving.",
+    "check": "Check the back support and bent knees on the floor. The alternatives are for comfort. None of the examples shows driving.",
     "scene": "supportedRest"
   },
   "heatstroke/1": {
-    "content": "943da2c6167879c9",
+    "content": "217ddf871b6d6593",
     "view": "Whole body beside separate close views of the face, chest and skin.",
-    "start": "Keep the immediate call visible. Use a selector for individual signs without an assessment sequence.",
-    "motion": "Compare coordination, speech and response, then isolate breathing, heartbeat, temperature or skin signs. Alternate dry and damp skin on the same patch.",
+    "start": "Keep the immediate call visible. Show the same patch of hot skin dry and then wet.",
+    "motion": "Alternate dry and damp skin on the same patch. Keep the other listed signs in the text.",
     "check": "One selected sign suffices. Damp skin does not remove the call option. The illustration supplies no measured vital signs.",
     "scene": "heatSkin"
   },
@@ -183,14 +183,6 @@
     "check": "Each branch keeps the emergency option in view. Skin temperature cannot be inferred from colour.",
     "scene": "infantTone"
   },
-  "poisoning/7": {
-    "content": "70f5105d6fc17f73",
-    "view": "Close profile of the exposed eye with the rinse path visible.",
-    "start": "Select chemical contact with the eye. Keep the guide link beside the view.",
-    "motion": "Begin the rinse immediately. Keep the stream in view while the eye injury card comes into focus.",
-    "check": "No action on the guide link is required before water reaches the eye.",
-    "scene": "eyeFlow"
-  },
   "power-line-down/2": {
     "content": "5a6418fe44ef3b4f",
     "view": "Ground-level view across both soles with a plan view of the line and boundary.",
@@ -216,20 +208,12 @@
     "scene": "landingShuffle"
   },
   "stroke/1": {
-    "content": "23741528f2b05941",
+    "content": "147fd0945d560e94",
     "view": "Front view with a vertical facial midline and a horizontal reference through both shoulders.",
     "start": "Show both mouth corners at rest and both arms in the same frame.",
     "motion": "Compare both sides of the smile, then both arm heights during the hold. Follow with the speech prompt. Keep reported numbness separate from visible movement.",
     "check": "The viewer can compare each side independently. A symmetric example does not rule out a problem.",
     "scene": "armDrift"
-  },
-  "stroke/5": {
-    "content": "23741528f2b05941",
-    "view": "Three-quarter figure with a separate field of view and a stable horizon.",
-    "start": "Use a stationary figure and a reference for usual movement, sight and balance.",
-    "motion": "Highlight one side of the body, then compare vision and balance changes independently. Keep confusion, pain and nausea as reported symptoms.",
-    "check": "The call path remains available on suspicion even if both arms appear level. No fall or walking test is required.",
-    "scene": "oneBodySide"
   },
   "sudden-confusion/3": {
     "content": "85f6a5d15c8a5318",
@@ -327,14 +311,6 @@
     "check": "The child stays clothed. No sponge reaches the skin and no extra blanket covers the figure.",
     "scene": "feverLayers"
   },
-  "dehydration/6": {
-    "content": "53c059fd6c45bc31",
-    "view": "Side view of the resting figure with a meal on a separate surface.",
-    "start": "Use a supported posture and keep readiness to eat separate from age and immune status.",
-    "motion": "Bring the meal into reach only when the person feels able to eat. Switch between the two early advice cases without changing the pose.",
-    "check": "The early advice path for older people or reduced immunity remains available without appetite. No forced feeding appears.",
-    "scene": "mealAtRest"
-  },
   "evacuation/4": {
     "content": "da54aa6358d063d9",
     "view": "Full-length rotating figure with close views of cuffs, ankles and soles.",
@@ -344,19 +320,19 @@
     "scene": "evacuationWear"
   },
   "extreme-cold/7": {
-    "content": "8ae6a6ef9a2a00ee",
+    "content": "be85a26211f81149",
     "view": "Three-quarter view with a cutaway across the torso and a profile of the scarf.",
-    "start": "Show the outdoor figure and the separate clothing layers. Keep the mouth outline visible.",
-    "motion": "Settle loose layers around the torso, bring the scarf over the mouth and show the hat, mittens and boots. Label the waterproof boots.",
-    "check": "The cutaway reveals space between layers. The scarf covers the mouth and both hands and feet have their own protection.",
+    "start": "Show the outdoor figure and the separate clothing layers. Keep the face outline visible.",
+    "motion": "Settle loose layers around the torso, bring the cover over the face and show the hat, mittens, coat and boots.",
+    "check": "The cutaway reveals space between layers. The face, both hands and both feet have their own protection.",
     "scene": "winterLayers"
   },
   "extreme-cold/8": {
-    "content": "8ae6a6ef9a2a00ee",
+    "content": "be85a26211f81149",
     "view": "Exterior doorway and close-up of the shoulders and outer fabric.",
     "start": "Keep a dry clothing example next to the figure. Show the indoor side of the threshold.",
-    "motion": "Compare dry and damp surfaces. Select persistent shivering independently, then follow the person indoors.",
-    "check": "Persistent shivering with dry clothing still leads inside. Crossing the threshold does not imply that the symptoms stop.",
+    "motion": "Compare dry and damp surfaces. Then follow the shivering person indoors.",
+    "check": "Shivering leads inside even with dry clothing. Crossing the threshold does not imply that the symptoms stop.",
     "scene": "coldDoorway"
   },
   "eye-injury/1": {
@@ -400,7 +376,7 @@
     "scene": "feetAtRest"
   },
   "hot-weather/4": {
-    "content": "028e6200683de9b5",
+    "content": "ccaafe9724b57888",
     "view": "Upper body in profile with a fabric cutaway over the shoulder.",
     "start": "Show the same figure and separate the skin and garment surfaces.",
     "motion": "Compare wet skin, damp clothing and a cool shower as alternatives. Rotate to show the clearance under light, loose clothes.",
@@ -456,11 +432,11 @@
     "scene": "spongeWash"
   },
   "unsafe-cans/1": {
-    "content": "b5b3b0831cbf7dff",
+    "content": "db4a7d6bf9d169f0",
     "view": "Face and upper body with a separate example of the reported visual field.",
     "start": "Keep the emergency path visible from the first frame and use single-sign selection.",
-    "motion": "Compare double or blurred vision with eyelid droop. Select weakness, loss of movement, or difficulty speaking, swallowing or breathing independently.",
-    "check": "Any listed change can reveal the immediate call. No tasting, swallowing test or wait for another sign appears.",
+    "motion": "Show the eyelid droop alone. Keep blurred vision, weakness and trouble with speech, swallowing or breathing in the text.",
+    "check": "One listed change is sufficient for the call. No tasting, swallowing test or wait for another sign appears.",
     "scene": "droopingLids"
   },
   "wildfire-smoke/3": {
@@ -472,7 +448,7 @@
     "scene": "chestToBack"
   },
   "earthquake-prepare/3": {
-    "content": "4115ae85110223ea",
+    "content": "34ecae0537a3e3b7",
     "view": "Wide rehearsal view with a low side angle for each participant.",
     "start": "Give each family member a separate starting position and support. Use verified age-specific figures.",
     "motion": "Show each transfer from standing to hands and knees, then the cover over the head and neck and the grip on a support.",
@@ -480,7 +456,7 @@
     "scene": "householdDrill"
   },
   "armed-attack/7": {
-    "content": "b8076168bf500eb5",
+    "content": "202ebd95f456d8b2",
     "view": "Front three-quarter view at chest height.",
     "start": "The figure stands still, weight on both feet, hands in view.",
     "motion": "The viewpoint shifts to the arriving officers while the figure holds position.",
@@ -686,5 +662,29 @@
     "motion": "The hull and the person rise together as both hands keep hold of the rail.",
     "check": "Inspect both grips through the wave cycle. Read the condition for leaving an unsafe boat.",
     "scene": "invertedHull"
+  },
+  "dehydration/4": {
+    "content": "bc49973d365b40d8",
+    "view": "Side view of the resting figure with a meal on a separate surface.",
+    "start": "Use a supported posture. Keep the warning signs apart from ordinary illness.",
+    "motion": "Bring the cup to the mouth for one small sip and lower it. Compare a smaller sip with the pose unchanged.",
+    "check": "The person holds the cup without help. No drink to avoid appears and no amount is claimed.",
+    "scene": "mealAtRest"
+  },
+  "poisoning/6": {
+    "content": "66736c6da25b7e90",
+    "view": "Close profile of the exposed eye with the rinse path visible.",
+    "start": "Select chemical contact with the eye. Keep the call in the text beside the view.",
+    "motion": "Begin the rinse immediately. Keep the stream in view across the open eye.",
+    "check": "Water reaches the eye before any other action. The playback does not show the end of the rinse.",
+    "scene": "eyeFlow"
+  },
+  "stroke/4": {
+    "content": "147fd0945d560e94",
+    "view": "Three-quarter figure with a separate field of view and a stable horizon.",
+    "start": "Use a stationary figure and a reference for usual movement, sight and balance.",
+    "motion": "Highlight one side of the body, then compare vision and balance changes independently. Keep confusion, pain and nausea as reported symptoms.",
+    "check": "The call path remains available on suspicion even if both arms appear level. No fall or walking test is required.",
+    "scene": "oneBodySide"
   }
 }

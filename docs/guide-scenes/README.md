@@ -209,6 +209,52 @@ The [register](../../Luchina/Resources/StudySources.json) uses the new content c
 4. Complete the [medical review](../SPECIFICATION.md#medical-content-review) before the merge. The study is visible to users as soon as it merges.
 
 
+## Open model plans
+
+Each step in the register has a model, a plan for a model or a recorded **Text first** decision. Only 30 plans remain. A step keeps a plan only if the reader must see a contact, a barrier, a flow or two physical states. Lists, calls, menus, symptoms and local decisions use the text. If a check fails during construction, change the record to **Text first** and give the reason.
+
+The designs of `after-earthquake`, `gas-cylinder` and `gas-smell` do not match the current text. Compare them after the merge of the gas, carbon monoxide and stove guides.
+
+### Home, roads and terrain
+
+| Step | Viewer check |
+| --- | --- |
+| `car-in-snow/3` | Look at the back of the car. Compare the covered pipe with the clear pipe before any start. |
+| `chemical-release/10` | Inspect each edge from inside. Find the gap under the door and the cover on the vent. |
+| `earthquake-prepare/4` | Look behind the cupboard. Compare the fixed cupboard with the free one during the same movement. |
+| `earthquake-prepare/5` | Compare the two cupboards during the same movement. Find the latch at the edge of the door. |
+| `earthquake-prepare/6` | Look from above. Compare the fall path of the frame and the glass with the place of the bed. |
+| `earthquake/7` | Look from above and from the side. Find each place that falling glass or furniture can reach. |
+| `evacuation-plan/3` | Block the main route. Follow the two other routes from the start to the destination. |
+| `extreme-cold/11` | Look into the cupboard. Trace the pipe from the wall to the tap and check that no flame is near it. |
+| `extreme-cold/14` | Raise the snow. Find the moment when it covers the vent and read when to turn the unit off. |
+| `fall-prevention/2` | Follow the full path from above. Then lower the view and look for an edge above the floor. |
+| `flash-flood/2` | Lower the water. Find the hole that the surface hid and read the other hidden danger in the text. |
+| `flood-warning/7` | Look along the road and from above. Check that no path goes round the barrier or onto the bridge. |
+| `hot-weather/10` | Compare the covered and the open pram at the same time. Read the rule for a thin damp cloth in the text. |
+| `infant-sleep/3` | Look at all four sides. Find any soft object that stays in the cot. |
+| `road-breakdown/2` | Find the side away from traffic, the barrier and the space between the car and approaching vehicles. |
+| `volcanic-eruption/2` | Rotate the terrain to compare the valley floor in the mudflow path with higher ground. |
+
+### Food, care and communication
+
+| Step | Viewer check |
+| --- | --- |
+| `amputation/4` | Look through the bag. Find the wall between the wrapped part and the ice. |
+| `cooking-temperatures/1` | Look at the cut face. Compare the tip at the bone with the tip in the thickest part. |
+| `cup-feeding/2` | Turn the cup to the side. Compare the level of the milk with the free space above it. |
+| `expressed-milk/3` | Look through the open side. Find the packs around the containers and the closed lid. |
+| `food-hygiene/2` | Compare the two shelf orders. Follow a drop from the raw meat to the food below it. |
+| `leftovers/1` | Compare the depth of the food in the pot with its depth in each container. |
+| `pet-evacuate/3` | Follow the belt round the carrier to the buckle. Compare the carrier with and without the belt. |
+| `pet-heat/2` | Look from the side and from below. Find all three places and check that the nose is free. |
+| `radio-mesh/5` | Rotate the scene and find the walls and hills between the radios, without judging the link. |
+| `satellite-communication/5` | Rotate the scene and find which objects block the sky view down to the horizon. |
+| `sprain/4` | Look at the edge from the side. Check that the pack does not touch the skin. |
+| `tooth-injury/2` | Rotate the tooth. Check that no pad touches the root from any side. |
+| `unsafe-cans/3` | Turn each can. Find the damage on the side that the front view hides. |
+| `water-containers/7` | Follow the liquid along the walls, the shoulder and the cap. Find the last dry part. |
+
 ## Power outage
 
 In the home gallery, compare the [power models](../../Luchina/Features/Visualizations/PowerStudies.swift) with the full [instructions](../POWER.md). The distance, heat and charge displays are schematic. The emergency instructions take priority.

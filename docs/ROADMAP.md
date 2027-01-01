@@ -383,16 +383,16 @@ Before the merge of a safety scene, apply the [guide checks](GUIDES.md#publicati
 
 ### Phase 4. Guide coverage
 
-With the first aid, family, fire, outdoor, water safety, food and offline communication updates, the bundle contains **489 guides and 2,937 steps**. The [design register](guide-scenes/README.md) has 300 records with 1,864 rows. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
+With the first aid, family, fire, outdoor, water safety, food and offline communication updates, the bundle contains **489 guides and 2,937 steps**. The [design register](guide-scenes/README.md) has a record for each guide. The table counts the current instructions. A model can match a step even when the design for the whole guide is old.
 
 | Design status | Guides | Steps | Steps with a model | Steps without a model |
 | --- | ---: | ---: | ---: | ---: |
-| Current | 259 | 1,534 | 384 | 1,150 |
-| Compare again | 41 | 361 | 105 | 256 |
-| First design needed | 189 | 1,042 | 0 | 1,042 |
-| Total | 489 | 2,937 | 489 | 2,448 |
+| Current | 486 | 2,913 | 487 | 2,426 |
+| Compare again | 3 | 24 | 3 | 21 |
+| First design needed | 0 | 0 | 0 | 0 |
+| Total | 489 | 2,937 | 490 | 2,447 |
 
-Of the 1,150 current steps without a model, 935 use text first. The other **215 proposals** cover 27 decisions, 56 communication tasks, 42 supply tasks, 41 equipment tasks, 28 terrain examples and 21 home tasks. Check the viewer task before building each model. Compare the [immediate](guide-scenes/immediate.json), [soon](guide-scenes/soon.json) and [plan](guide-scenes/plan.json) records with the current text before using an old design.
+Of the 2,426 current steps without a model, 2,396 use text first. The other **30 steps** have a [plan for a model](guide-scenes/README.md#open-model-plans). Check the viewer task before building each model. Compare `after-earthquake`, `gas-cylinder` and `gas-smell` after the merge of the gas, carbon monoxide and stove guides.
 
 The 34 water and ice guides have 129 steps. A study illustrates 50 steps. The other 79 use text and speech. The two river guides also appear in the outdoor section.
 
@@ -428,7 +428,7 @@ The entries marked **Text first** need information that a model cannot establish
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
 2. **Objects and places.** Reuse equipment, supplies, home and terrain models. Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
 3. **Communication and decisions.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People.** The [212 movement storyboards](guide-scenes/people/README.md) cover 85 guides. All 220 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
+4. **People.** The [211 movement storyboards](guide-scenes/people/README.md) cover 85 guides. All 220 linked models have a current source. The original studies include 12 movement examples, 18 first aid examples, 31 interactions, 55 body movements and 29 hand actions. Check the age group, side, joint motion and timing from two directions. Resolve the differences between sources for the child and infant models. Check each study in the gallery before the merge.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 
