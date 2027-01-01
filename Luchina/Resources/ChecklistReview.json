@@ -1,5 +1,5 @@
 {
-  "content": "45e82a851646684b",
+  "content": "c71a7478bbc24555",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -295,6 +295,98 @@
           "resolution": "The text now applies to everyone who was in a mobile home."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "624f7901b76e9e60",
+      "findings": [
+        {
+          "text": "EN/RU: The urgent warning says any alarm outside a test triggers evacuation and an emergency call. Specify smoke and carbon monoxide alarms.",
+          "resolution": "Name the smoke and carbon monoxide alarms."
+        },
+        {
+          "text": "EN/RU: The fire shelter instruction requires fire to block every exit. The source says to shelter whenever no safe exit exists, including when smoke makes escape unsafe.",
+          "resolution": "Use the shelter route when fire or smoke makes every exit unsafe."
+        },
+        {
+          "text": "EN/RU: The carbon monoxide warning omits illness near a fuel appliance as an independent trigger for immediate evacuation, even without an alarm or prior suspicion of exposure.",
+          "resolution": "Treat illness near a fuel appliance as an independent reason to leave now."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "ca42a4e6782be4f7",
+      "findings": [
+        {
+          "text": "The stay-out and return conditions appear under suspected CO exposure or illness only. An alarm alone also requires staying out, even when nobody feels ill.",
+          "resolution": "The rule for return now applies to an alarm alone."
+        },
+        {
+          "text": "«Подозреваете отравление» narrows suspected CO exposure to suspected poisoning. The source requires immediate escape even before symptoms appear.",
+          "resolution": "The Russian text now includes possible exposure even without symptoms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "79dd15b0955fb7ff",
+      "findings": [
+        {
+          "text": "Both versions say to report anyone still inside. The sources require reporting anyone missing or possibly still inside, even when their location is unknown.",
+          "resolution": "Ask who got out and report anyone missing or possibly still inside."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "2a862214464be050",
+      "findings": [
+        {
+          "text": "Both languages extend the responders’ permission to re-enter to fires. The fire source says to stay out. Only the carbon monoxide source specifies conditions for re-entry.",
+          "resolution": "Keep the fire instruction to stay out. Limit the return conditions to carbon monoxide."
+        },
+        {
+          "text": "Both languages apply the local rules and alarm instructions to all placements. The source explicitly scopes this requirement to rooms with fuel appliances.",
+          "resolution": "Specify rooms with fuel appliances for this check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "32eabb05303621f7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "32eabb05303621f7",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "c71a7478bbc24555",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "c71a7478bbc24555",
+      "findings": []
     }
   ]
 }

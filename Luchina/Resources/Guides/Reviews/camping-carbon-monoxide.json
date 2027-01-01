@@ -1,5 +1,5 @@
 {
-  "content": "06acb7537b9443a6",
+  "content": "e0ad7d2cf9193232",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -408,6 +408,204 @@
       "version": 1,
       "date": "2026-12-30",
       "content": "06acb7537b9443a6",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0574eda488c6ae2a",
+      "findings": [
+        {
+          "text": "Steps 1–8. Repeated calls and different terms for caravans and fumes may confuse the reader. Some passages were absent from the excerpt.",
+          "resolution": "The call is repeated for direct access to a later step. Both translations distinguish portable from installed equipment. The terms refer to the same accommodation. See nidirect and Cheshire Fire and Rescue Service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0574eda488c6ae2a",
+      "findings": [
+        {
+          "text": "Steps 3–8. Check symptoms, built-in appliances, cooling grills and storage against the complete sources.",
+          "resolution": "The full nidirect guidance covers symptoms, outdoor use of portable appliances and residual fumes. Cheshire covers separation and cooking outdoors. The card allows only serviced built-in equipment for its intended purpose."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0574eda488c6ae2a",
+      "findings": [
+        {
+          "text": "Steps 1–3: Make suspected exposure itself an evacuation trigger. The current opening condition depends on an alarm or illness near specified equipment and can exclude exposure from a cooling barbecue or incoming exhaust. Steps 4 and 7: Add the nidirect requirement to inspect gas equipment and hose attachments for damage before use and avoid use when their condition is uncertain. Steps 5–7: Add complete extinguishment of fire and ashes before barbecue disposal and keep combustible materials away from the cooking area. Both precautions appear in the supplied camping guidance.",
+          "resolution": "Added suspected exposure, inspection of hoses and safe cooking clearance. The camping guide covers exposure while a barbecue cools. The fire procedure is separate."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "988a8a5de72428b2",
+      "findings": [
+        {
+          "text": "Step 4 — The initial prohibition covers all fuel-burning appliances in caravans and cabins, conflicting with the subsequent built-in appliance exception. Make the portable-equipment restriction explicit in both languages. Step 7 — The hose check omits secure attachment and what to do if its condition is uncertain. The nidirect passage requires checking attachment and replacing doubtful hoses or withholding use.",
+          "resolution": "Clarified portable appliances in both languages. Added hose security and the action when there is doubt, from nidirect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c4b4da1720e43d7a",
+      "findings": [
+        {
+          "text": "Step 4 — Cheshire broadly prohibits fuel-burning equipment inside campers, while nidirect permits correctly installed permanent fixtures. Make the exception explicitly dependent on equipment designed for that enclosed setting and adequate ventilation. Step 6 — The spacing wording can imply that six metres applies only between a tent and a caravan. Clarify that it also applies between tents and between caravans, as supported by nidirect. Steps 5–6 — The barbecue instructions omit complete extinguishment of fire and ashes before disposal. Nidirect explicitly requires this because residual combustion remains hazardous.",
+          "resolution": "The prohibition concerns portable appliances. The nidirect exception is limited to equipment installed and serviced for that purpose. The revision clarifies spacing and extinguishment before disposal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "44652ea43fc43279",
+      "findings": [
+        {
+          "text": "Step 2: Both languages make the next action sound dependent on completing the emergency call. Separate the no-signal branch so users can seek help immediately when a call cannot connect. Step 6: The Russian spacing instruction can imply separation only between tents and caravans. Specify at least six metres between any two tents, caravans or mixed pairs. Step 7: The cylinder-storage instruction omits Cheshire's requirement to protect outdoor cylinders from direct sunlight and freezing temperatures. Include both restrictions.",
+          "resolution": "The first aid guide is available without a completed call. Clarified spacing between each pair of shelters and added protection from sunlight and heat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2ca7c2ad2b0ad1c6",
+      "findings": [
+        {
+          "text": "Steps 1–3: State the conditions for returning after suspected exposure. The NHS requires medical advice before return, and the supplied guidance requires safety checks and correction of the cause. Step 3: Russian uses a term meaning fainting where English and NHS cover any loss of consciousness. Use the broader Russian equivalent to avoid narrowing the emergency threshold. Step 7: The storage instruction omits protection from freezing temperatures specified by Cheshire Fire and Rescue. Include this alongside protection from sunlight and excessive heat.",
+          "resolution": "Added the return conditions, cylinder protection and the broader loss of consciousness term. See NHS, Health Canada and Cheshire Fire and Rescue Service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3470fd0000152cf6",
+      "findings": [
+        {
+          "text": "Step 2: Both languages allow return after correction without specifying professional verification. Health Canada requires professional correction, and nidirect requires a safety check before anyone returns. Step 2: The supplied sources do not establish the offline availability or functionality of the referenced emergency and signalling cards. Verify these interface claims separately. Step 4: The English and Russian wording permits properly installed built-in appliances without explicitly requiring adequate ventilation. The supplied nidirect guidance requires proper ventilation for indoor fuel-burning equipment.",
+          "resolution": "Professional correction now precedes return. Both linked cards are local resources. The portable appliance prohibition remains separate from the conditions for permanently installed equipment in the nidirect guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "be23a230e0c6ae6d",
+      "findings": [
+        {
+          "text": "Step 2: Both languages specify medical advice before returning without stating its urgency until the later symptom discussion. Make prompt medical assessment explicit here for suspected exposure, including when symptoms improve.",
+          "resolution": "The revised second step explicitly calls for urgent medical advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "524c1cc2d8cebd34",
+      "findings": [
+        {
+          "text": "Steps 1–2 — Both versions instruct users to call emergency services twice consecutively. Make the second instruction conditional on the first call not having connected, especially for spoken playback. Step 2 — Both versions place cross-card navigation before urgent medical advice. Move medical assessment and the return restriction ahead of navigation to avoid delaying care after exposure.",
+          "resolution": "Made the repeat call conditional and moved medical advice before the later guide references."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "5ed9a93124a4ff47",
+      "findings": [
+        {
+          "text": "Verify the fixed appliance exception, hose and alarm evidence and disposal of ashes.",
+          "resolution": "Nidirect explicitly distinguishes a permanent, correctly installed and maintained fixture from portable fuel appliances. It covers hoses, symptoms, audible alarms and cold ashes. Step 6 names ashes and charcoal in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "5ed9a93124a4ff47",
+      "findings": [
+        {
+          "text": "Check the caravan and boat exception and the complete nidirect source.",
+          "resolution": "Nidirect explicitly distinguishes a permanent, correctly installed and maintained fixture from portable fuel appliances. It covers hoses, symptoms, audible alarms and cold ashes. Step 6 names ashes and charcoal in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1324947bf6f126bd",
+      "findings": [
+        {
+          "text": "Evidence gap: the supplied nidirect and NHS symptom lists are incomplete. Loss of vision in step 3 cannot be verified from the supplied passages.",
+          "resolution": "The NHS symptom list includes loss of vision, tiredness and muscle pain. The full nidirect camping article includes drowsiness."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "1324947bf6f126bd",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied nidirect and NHS excerpts cut off their symptom lists. 'Loss of vision', 'sleepiness', 'tiredness' and the cited NHS emergency signs in step 3 could not be fully checked.",
+          "resolution": "The NHS symptom list includes loss of vision, tiredness and muscle pain. The full nidirect camping article includes drowsiness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e0ad7d2cf9193232",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "e0ad7d2cf9193232",
       "findings": []
     }
   ],

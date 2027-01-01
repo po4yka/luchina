@@ -393,21 +393,105 @@ extension SceneDrawing {
         group(visible: t > 0.82) { $0.heatCall([-0.968, 0, 0.949], phase(t, 0.82, 0.98)) }
     }
 
-    mutating func fluePath(_ t: Float) {
-        heatBase(3.326, 2.127, .bone)
-        // No more wood goes in. The fire burns down while the window opens.
-        let off = phase(t, 0.025, 0.96)
-        let inspect = phase(t, 0.518, 0.944)
-        heatStove([-0.706, 0, -0.248], opening: 0, flame: 1 - off, section: true)
-        box([0.843, 1.12, -0.918], [1.367, 2.24, 0.122], .silver, radius: 0.031)
-        heatWindow([0.833, 1.283, -0.849], open: phase(t, 0.215, 0.538))
-        // The damper remains edge-on. The two lines pass on opposite sides of its plate.
-        for x: Float in [-0.792, -0.621] {
-            let y = 1.154 + 1.156 * inspect
-            rod([x, 1.149, -0.254], [x, y, -0.254], radius: 0.016, .gold)
-            ball([x, y, -0.254], V3(repeating: 0.065), .amber)
+    // The call appears only once both people have left. No valve or switch moves.
+    mutating func heatingEscape(_ scene: VisualScene, _ t: Float) {
+        heatBase(4.8, 3.5, .sage)
+        box([-1.1, 0.025, -0.55], [2.53, 0.05, 2.24], .bone)
+        box([1.28, 0.025, 0], [2.23, 0.05, 3.46], .sage)
+        box([-1.1, 1.17, -1.62], [2.53, 2.34, 0.08], .silver)
+        let stove = V3(-1.49, 0.05, -0.72)
+        switch scene {
+        case .chimneySparks, .fluePath, .smokeRetreat:
+            heatStove(stove, opening: 0, flame: 0.68)
+            if scene == .chimneySparks {
+                for i in 0 ..< 6 {
+                    let u = phase(t, Float(i) * 0.033, 0.78 + Float(i) * 0.04)
+                    let x = Float(i) * 0.16 - 0.4
+                    let p = stove + V3(x * u, 2.23 + u * (1.32 - u), -0.087 + u * 0.15)
+                    rod(p, p + [x * 0.1, 0.072, 0], radius: 0.024, .amber)
+                }
+            } else {
+                // Smoke comes into the room. Do not depict invisible CO as smoke.
+                for i in 0 ..< 5 {
+                    let u = phase(t, Float(i) * 0.05, 0.8 + Float(i) * 0.05)
+                    let p = stove + V3(u * 0.56, 1.04 + 0.86 * u, 0.47 + 0.19 * u)
+                    ball(p, V3(repeating: 0.12 + u * 0.25), .grayHair)
+                }
+            }
+        case .cylinderRetreat, .cylinderHeat:
+            heatCylinder(stove, scale: 1, closure: 0, tint: .blue)
+            if scene == .cylinderHeat {
+                for x: Float in [-2.22, -2.09, -1.97] {
+                    let h: Float = 0.45 + 0.29 * sin(7 * t + 6 * x)
+                    ball([x, 0.05 + h / 2, -0.67], [0.18, h, 0.21], .amber)
+                }
+            }
+        case .stairwellExit:
+            box([-1.49, 0.92, -1.54], [1.09, 1.84, 0.086], .wood)
+            ball([-1.09, 0.93, -1.46], V3(repeating: 0.1), .brass)
+        default:
+            heatSounder([-0.84, 1.48, -1.58], scale: 0.79, push: 0, sound: phase(t, 0, 0.16))
+            if scene == .coEscape {
+                box([-1.47, 0.27, -0.75], [1.22, 0.44, 0.76], .wood, radius: 0.04)
+                box([-1.47, 0.55, -0.75], [1.24, 0.15, 0.77], .fabric, radius: 0.06)
+                box([-1.88, 0.67, -0.75], [0.35, 0.11, 0.56], .porcelain, radius: 0.05)
+            }
         }
-        group(visible: t > 0.742) { $0.heatCall([0.849, 0, 0.348], phase(t, 0.744, 0.988)) }
+        for i in 0 ..< 2 {
+            let u = phase(t, 0.04 + Float(i) * 0.08, 0.68 + Float(i) * 0.1)
+            let z = Float(i) * 0.44 - 0.28
+            heatPawn([-0.32 + u * 1.94, 0.05, z + u * 0.54], i == 0 ? .amber : .teal)
+        }
+        group(visible: t > 0.81) { $0.heatCall([1.57, 0.05, -0.7], phase(t, 0.81, 1)) }
+    }
+
+    mutating func heatingEquipment(_ scene: VisualScene, _ t: Float) {
+        if scene == .alarmCheck { cabinAlarm(t, alternate: false); return }
+        let u = phase(t, 0.04, 0.96)
+        heatBase(4.3, 2.5)
+        switch scene {
+        case .generatorExhaust:
+            // An orientation study. Distances are in the step, not to scale here.
+            box([-1.49, 0.83, -0.47], [1.23, 1.66, 1.17], .bone)
+            box([-1.47, 0.99, 0.13], [0.71, 0.54, 0.05], .sky)
+            box([0.63, 0.43, 0.18], [1.04, 0.78, 0.69], .slate, radius: 0.09)
+            box([0.63, 0.81, 0.18], [1.11, 0.14, 0.74], .amber, radius: 0.04)
+            for x: Float in [0.25, 1.01] {
+                rod([x, 0.05, 0.6], [x, 0.97, 0.6], radius: 0.046, .ink)
+            }
+            rod([1.11, 0.52, 0.2], [1.39, 0.52, 0.2], radius: 0.081, .ink)
+            let end = V3(1.58 + 0.45 * u, 0.52, 0.2)
+            rod([1.4, 0.52, 0.2], end, radius: 0.029, .amber)
+            for side: Float in [-1, 1] {
+                rod(end, end + [-0.13, side * 0.11, 0], radius: 0.029, .amber)
+            }
+        case .uprightBottle:
+            heatCylinder([0, 0, 0], scale: 1.4, closure: 1, tint: .teal)
+            for x: Float in [-0.66, 0.66] {
+                box([x, 0.79, -0.61], [0.09, 1.58, 0.11], .graphite)
+                rod([x, 0.91, -0.6], [x, 0.91, 0.56], radius: 0.045, .leather)
+            }
+            box([-0.66 + 0.33 * u, 0.91, 0.56], [0.03 + 0.66 * u, 0.12, 0.05], .leather)
+            box([0.66 - 0.33 * u, 0.91, 0.56], [0.03 + 0.66 * u, 0.12, 0.05], .leather)
+        case .boilerSoot:
+            box([0, 1.26, -0.44], [2.84, 2.52, 0.18], .bone)
+            box([0, 1.03, -0.02], [1.41, 1.61, 0.64], .porcelain, radius: 0.071)
+            cylinder([0, 2.17, -0.03], radius: 0.164, height: 0.68, .silver)
+            for i in 0 ..< 6 {
+                let h = Float(i) * 0.04
+                ball([0.24 + h, 1.87 + h, -0.34], [0.26 + h, 0.14, 0.035], .graphite)
+            }
+            let y = 1.26 + 0.7 * u
+            rod([0.87, y, 0.32], [0.49, y, -0.27], radius: 0.029, .amber)
+        case .winterFlue:
+            heatStove([0, 0, 0], opening: 0, flame: 0, section: true)
+            let y = 2.2 - 0.39 * u
+            rod([0, y, -0.087], [0, y + 0.76, -0.087], radius: 0.022, .wood)
+            for i in 0 ..< 4 {
+                cylinder([0, y + Float(i) * 0.04, -0.087], radius: 0.157, height: 0.019, .ink)
+            }
+        default: assertionFailure("Unknown heating equipment")
+        }
     }
 
     mutating func stoveSurvey(_ t: Float) {

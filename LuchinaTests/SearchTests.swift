@@ -190,6 +190,73 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(search.find("two-way radio").first?.id == "walkie-talkies")
     }
 
+    @Test(arguments: AppLanguage.allCases)
+    func heatingGuidesReadActionsBeforeScope(_ language: AppLanguage) throws {
+        let georgia = app(language)
+        let worldwide = app(language, "001")
+        #expect(georgia.resources.gasService?.number == "114")
+        #expect(worldwide.resources.gasService == nil)
+        #expect(Guide.heatingGuides.count == 15)
+        let search = GuideSearch(georgia, library: complete)
+        let catalog = Guide.catalog(georgia, library: complete)
+        for id in Guide.heatingGuides {
+            let guide = try #require(catalog.first { $0.id == id })
+            let scope = try #require(guide.scope)
+            let warning = guide.actionWarning.map { $0 + " " } ?? ""
+            #expect(guide.instruction(at: 0) == warning + guide.steps[0].text + " " + scope)
+            #expect(!guide.gasWarning || guide.actionWarning == nil)
+            for index in guide.steps.indices {
+                let speech = OpenGuide(guide: guide, step: index).spoken
+                #expect(speech == guide.instruction(at: index))
+                if index > 0, !guide.actionFirst, !guide.steps[index].links.isEmpty, Mode.blackout.guides.contains(id) {
+                    #expect(speech == guide.steps[index].spoken + " " + scope)
+                }
+                #expect(!speech.contains("{") && !speech.contains("СЛР") && !speech.contains("CPR"))
+            }
+            #expect(search.find(guide.title).prefix(3).contains { $0.id == id }, "\(guide.title)")
+            let phrases = try examples(id, language)
+            #expect(!phrases.isEmpty)
+            for phrase in phrases {
+                #expect(search.near(phrase).first?.guide.id == id, "\(id) — \(phrase)")
+            }
+        }
+    }
+
+    // A missing carbon monoxide guide must not lead to the guide for an unknown alarm.
+    @Test(arguments: AppLanguage.allCases)
+    func carbonMonoxideWithoutItsGuideUsesOnlyTheRegionalCall(_ language: AppLanguage) throws {
+        let queries = try #require(SearchTerms.bundled["carbon-monoxide"]?[language.rawValue]?.exact)
+        #expect(!queries.isEmpty)
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter {
+            $0.key != "carbon-monoxide"
+        }, withdrawals: GuideLibrary.bundledWithdrawals)
+        let visible = GuideSearch(app(language, "001"), library: complete)
+        let local = GuideSearch(app(language), library: library)
+        let worldwide = GuideSearch(app(language, "001"), library: library)
+        for query in queries {
+            #expect(visible.find(query).first?.id == "carbon-monoxide", "\(query)")
+            #expect(local.find(query).map(\.id) == [SearchTerms.call], "\(query)")
+            #expect(worldwide.find(query).isEmpty, "\(query)")
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func gasLeakQueriesRespectWithdrawalsAndTheCurrentRegion(_ language: AppLanguage) throws {
+        let queries = try #require(SearchTerms.bundled["gas-smell"]?[language.rawValue]?.exact)
+        #expect(!queries.isEmpty)
+        let hidden = GuideLibrary(files: GuideLibrary.bundledFiles.filter {
+            $0.key != "gas-smell" && $0.key != "gas-cylinder"
+        }, withdrawals: GuideLibrary.bundledWithdrawals)
+        let available = GuideSearch(app(language, "001"), library: complete)
+        let local = GuideSearch(app(language, "GE"), library: hidden)
+        let worldwide = GuideSearch(app(language, "001"), library: hidden)
+        for query in queries {
+            #expect(available.find(query).first?.id == "gas-smell", "\(query)")
+            #expect(local.find(query).map(\.id) == [SearchTerms.call], "\(query)")
+            #expect(worldwide.find(query).isEmpty, "\(query)")
+        }
+    }
+
     @Test(arguments: [(AppLanguage.english, "electric shock not breathing"), (.russian, "Ребёнка ударило током, не дышит"),
                       (.english, "electric shock, child pulled from pool not breathing"),
                       (.german, "Stromschlag, Kind atmet nicht"), (.french, "choc électrique, ne respire plus"),
@@ -557,6 +624,15 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         for text in ["feu de forêt pendant une randonnée", "pris dans un feu de forêt en randonnée"] {
             #expect(search.find(text).first?.id == "wildfire-outdoors", "\(text)")
         }
+    }
+
+    @Test(arguments: [(AppLanguage.german, "gestürzt"), (.french, "tombé")])
+    func aTranslatedFallKeepsTheGuideAndTheEmergencyCall(_ language: AppLanguage, _ query: String) {
+        let search = GuideSearch(app(language), library: complete)
+        #expect(search.find(query).map(\.id) == ["older-fall", SearchTerms.call])
+        #expect(search.urgent(query, certain: []).map(\.id) == SearchTerms.call)
+        #expect(GuideSearch(app(language), library: withdrawn).find(query).map(\.id) == [SearchTerms.call])
+        #expect(GuideSearch(app(language, "001"), library: withdrawn).find(query).isEmpty)
     }
 
     /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.

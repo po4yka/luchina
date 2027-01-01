@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "carbon-monoxide",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "carbon.monoxide.cloud.fill",
@@ -43,6 +43,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "clinical": {
+      "title": "Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
     }
   },
   "values": {},
@@ -61,8 +70,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get everyone into fresh air away from exhaust now. Do not search for the source. Call emergency services from outside. Count everyone and tell responders who is missing. Stay out.",
-        "ru": "Немедленно выведите всех на свежий воздух подальше от выхлопа. Не ищите источник. Снаружи вызовите экстренную службу. Пересчитайте людей и сообщите спасателям, кого не хватает. Не возвращайтесь."
+        "en": "Get outside into fresh air away from exhaust now. Warn others as you leave. Help only if safe. Do not search for the source or delay leaving. Call emergency services from outside. Count everyone and tell responders who is missing and where they may be. Stay out.",
+        "ru": "Немедленно выйдите на свежий воздух подальше от выхлопа. По пути предупредите остальных. Помогайте только без риска для себя. Не ищите источник и не задерживайтесь внутри. Снаружи вызовите экстренную службу. Пересчитайте людей и сообщите спасателям, кого не хватает и где они могут быть. Не возвращайтесь."
       },
       "support": [
         {
@@ -72,13 +81,17 @@
         {
           "source": "carbon",
           "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider, scene safety"
         }
       ]
     },
     {
       "text": {
-        "en": "From safety call emergency services and follow the dispatcher. If the affected person is unresponsive and not breathing normally, including gasping, start CPR. If responsiveness is reduced but breathing is normal and trauma is unlikely, turn onto the side. Watch breathing.",
-        "ru": "Из безопасного места вызовите экстренную службу и следуйте указаниям диспетчера. Если у пострадавшего нет реакции и нормального дыхания, в том числе при редких судорожных вдохах, начните реанимацию. При сниженной реакции, нормальном дыхании и отсутствии подозрения на травму уложите на бок. Контролируйте дыхание."
+        "en": "From safety follow the dispatcher’s instructions. If the affected person is unresponsive and not breathing normally, including gasping, start cardiopulmonary resuscitation. If responsiveness is reduced but breathing is normal and trauma is unlikely, turn onto the side. Watch breathing. If you start resuscitation, continue as the dispatcher directs.",
+        "ru": "В безопасном месте следуйте указаниям диспетчера. Если у пострадавшего нет реакции и нормального дыхания, в том числе при редких судорожных вдохах, начните реанимацию. При сниженной реакции, нормальном дыхании и отсутствии подозрения на травму уложите на бок. Контролируйте дыхание. Если начали реанимацию, продолжайте по указаниям диспетчера."
       },
       "support": [
         {
@@ -106,8 +119,8 @@
     },
     {
       "text": {
-        "en": "Get outside and call emergency services immediately. Report headache, dizziness, nausea, weakness, confusion, chest pain, breathing problems or loss of consciousness. Symptoms can improve outdoors. Everyone exposed needs urgent medical advice.",
-        "ru": "Выйдите наружу и немедленно вызовите экстренную службу. Сообщите о головной боли, головокружении, тошноте, слабости, спутанности, боли в груди, одышке или обмороке. На улице может стать легче. Всем, кто мог отравиться, срочно нужна медицинская консультация."
+        "en": "Without interrupting care, report headache, dizziness, nausea, weakness, confusion, chest pain, breathing problems or loss of consciousness. Symptoms can improve outdoors. Everyone exposed needs urgent medical advice. Carbon monoxide has no smell. Tell the dispatcher about pregnancy, infants, older people and anyone with anaemia, heart or lung disease.",
+        "ru": "Не прерывая помощь, сообщите о головной боли, головокружении, тошноте, слабости, спутанности, боли в груди, одышке или потере сознания. На улице может стать легче. Всем, кто мог отравиться, срочно нужна медицинская консультация. Угарный газ не пахнет. Сообщите диспетчеру о беременных, младенцах, пожилых людях и тех, у кого анемия, болезни сердца или лёгких."
       },
       "support": [
         {
@@ -117,6 +130,10 @@
         {
           "source": "carbon",
           "passage": "What should you do when the CO alarm sounds?"
+        },
+        {
+          "source": "clinical",
+          "passage": "Clinical features and populations at risk"
         }
       ]
     },
@@ -162,8 +179,8 @@
     },
     {
       "text": {
-        "en": "Stay out until responders confirm the air is safe and allow re-entry. Have all fuel-burning equipment checked by a qualified technician. Do not reuse suspect equipment until the cause is found and corrected.",
-        "ru": "Не входите, пока спасатели не подтвердят безопасность воздуха и не разрешат вернуться. Поручите специалисту проверить все приборы на топливе. Не запускайте подозрительное оборудование до выяснения и устранения причины."
+        "en": "Stay out until responders confirm the air is safe and allow re-entry. Do not reuse suspect equipment until the cause is found and corrected. After possible exposure get urgent medical advice before returning. Wait for a professional to find and fix the cause.",
+        "ru": "Не входите, пока спасатели не подтвердят безопасность воздуха и не разрешат вернуться. Не запускайте подозрительное оборудование до выяснения и устранения причины. Если вы могли надышаться угарным газом, срочно обратитесь за медицинской помощью до возвращения. Дождитесь, пока специалист найдёт и устранит причину."
       },
       "support": [
         {
@@ -173,6 +190,14 @@
         {
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Possible exposure and returning home"
+        },
+        {
+          "source": "cohome",
+          "passage": "Wait for professional correction of the cause"
         }
       ]
     }

@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "stove-season-preparation",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "fireplace.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-30",
+  "sources": {
+    "chimney": {
+      "title": "Winter safety – Chimneys",
+      "publisher": "Northamptonshire Fire and Rescue Service",
+      "url": "https://www.northantsfire.gov.uk/winter-safety-chimneys/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "damper": {
+      "title": "Fireplace, Wood Stove, and Chimney Safety",
+      "publisher": "Massachusetts Department of Fire Services",
+      "url": "https://www.mass.gov/info-details/fireplace-wood-stove-and-chimney-safety",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "epainstall": {
+      "title": "Wood-Burning Installation and Maintenance",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/wood-burning-installation-and-maintenance",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "epawood": {
+      "title": "Best Wood-Burning Practices",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/best-wood-burning-practices",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "escape": {
+      "title": "Home escape plans",
+      "publisher": "Fire and Rescue NSW",
+      "url": "https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/topics/escape-plans",
+      "region": "AU",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "gas": {
+      "title": "Domestic gas: frequently asked questions",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "smoke": {
+      "title": "Smoke Alarms",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "lethbridge": {
+      "title": "Winter heating safety reminders",
+      "publisher": "City of Lethbridge, Fire and Emergency Services",
+      "region": "CA",
+      "url": "https://www.lethbridge.ca/news/posts/winter-heating-safety-reminders/",
+      "published": "2025-02-05",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "coned": {
+      "title": "Gas Leak: Frequently Asked Questions",
+      "publisher": "Con Edison",
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety/gas-leak-faq",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "clear": {
+      "amount": 1,
+      "unit": "metre",
+      "source": "lethbridge",
+      "quote": "at least one metre away from all heaters, fireplaces and wood stoves"
+    }
+  },
+  "title": {
+    "en": "Before the first fire of winter",
+    "ru": "Как подготовить печь и дымоход к зиме"
+  },
+  "scope": {
+    "en": "A wood stove or fireplace after a long break.",
+    "ru": "Дровяная печь или камин после простоя."
+  },
+  "terms": {
+    "en": "winter inspect chimney sweep cracks first fire stove",
+    "ru": "зима первая растопка печь трубочист чистка дымоход осмотр трещины"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before lighting an unfamiliar or long unused stove, have a professional inspect and clean the stove and chimney. After damage or a chimney fire, wait for inspection and repairs. Do not share the flue with another appliance.",
+        "ru": "Перед растопкой незнакомой печи или после простоя поручите специалисту осмотр и чистку печи и дымохода. После повреждений или пожара в трубе дождитесь проверки и ремонта. Убедитесь, что к этому дымовому каналу не подключён другой прибор."
+      },
+      "support": [
+        {
+          "source": "epainstall",
+          "passage": "Do you smell smoke in your home?"
+        },
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "damper",
+          "passage": "Do not share a chimney flue"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep air inlets and exhaust outlets clear. Check smoke and carbon monoxide alarms, their batteries and expiry dates. Keep combustibles at least {clear} metre from the stove or fireplace. Prepare dry, untreated firewood.",
+        "ru": "Следите, чтобы приточные отверстия и выходы дымовых каналов были свободны. Проверьте датчики дыма и угарного газа, батареи и сроки службы. Держите горючие вещи не ближе {clear} метра от печи или камина. Подготовьте сухие необработанные дрова."
+      },
+      "support": [
+        {
+          "source": "gas",
+          "passage": "Signs of incomplete combustion and unsafe appliances"
+        },
+        {
+          "source": "smoke",
+          "passage": "Testing and accessible smoke alarms"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms and equipment maintenance"
+        },
+        {
+          "source": "epawood",
+          "passage": "Best Wood-Burning Practices"
+        },
+        {
+          "source": "lethbridge",
+          "passage": "Clearance around heaters, fireplaces and wood stoves"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If anyone feels ill, an alarm sounds, smoke enters the room, the chimney roars or sparks or flames come out, leave now. Stay low in smoke. Call emergency services from outside. Stay out. After possible carbon monoxide exposure get urgent medical advice. Wait for a specialist to correct the cause and approve entry. If you smell gas, do not light anything. Leave now. Call emergency services and the gas emergency service from safety. Do not light the stove until the gas service says it is safe.",
+        "ru": "Если кому-то плохо, сработал датчик, дым идёт в комнату, гудит труба, из неё летят искры или видно пламя, сразу уходите. В дыму двигайтесь пригнувшись. С улицы вызовите экстренную службу. Не возвращайтесь. Если вы могли надышаться угарным газом, срочно обратитесь к медикам. Дождитесь, пока специалист устранит причину и разрешит войти. При запахе газа ничего не зажигайте. Сразу уходите. Из безопасного места вызовите экстренную и аварийную газовую службы. Не топите печь без разрешения газовой службы."
+      },
+      "support": [
+        {
+          "source": "damper",
+          "passage": "Fireplace and wood stove safety"
+        },
+        {
+          "source": "chimney",
+          "passage": "Signs of a chimney fire and what to do"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms and equipment maintenance"
+        },
+        {
+          "source": "escape",
+          "passage": "Get out, stay out and call"
+        },
+        {
+          "source": "lethbridge",
+          "passage": "Smell of gas before lighting a heater"
+        },
+        {
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "co",
+          "passage": "Urgent medical assessment and safe return"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For normal use, follow the stove instructions. Open the flue damper before lighting. Keep it open until the fire is out and the embers are cold.",
+        "ru": "При обычной топке следуйте инструкции к печи. Перед растопкой откройте заслонку дымохода. Не закрывайте её, пока огонь не погаснет и угли не остынут."
+      },
+      "support": [
+        {
+          "source": "damper",
+          "passage": "Fireplace and wood stove safety"
+        },
+        {
+          "source": "lethbridge",
+          "passage": "Smell of gas before lighting a heater"
+        }
+      ]
+    }
+  ]
+}

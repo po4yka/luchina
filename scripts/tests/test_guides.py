@@ -213,6 +213,13 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "withdrawn card"):
             verifier["check_references"](guides, {"unexploded-device"})
 
+    def test_second_card_in_a_choice_also_needs_approval(self):
+        for language, value in (("en", "See the card “Adult” or “Child”."), ("ru", "См. карточку «Adult» или «Child».")):
+            guides = {i: dict(id=i, title=dict(ru=i, en=i), scope=None, steps=[]) for i in ("Start", "Adult", "Child")}
+            guides["Start"]["steps"] = [{"text": {language: value}}]
+            with self.assertRaisesRegex(ValueError, "withdrawn card Child"):
+                verifier["check_references"](guides, set(guides) - {"Start", "Adult"} - verifier["APP_GUIDES"])
+
     def test_a_second_title_in_speech_cannot_bypass_review(self):
         for language, line in [("ru", "Откройте карточку «A» или «B»."), ("en", "Open cards “A” or “B”.")]:
             guides = {key: dict(id=key, title=dict(ru=key, en=key), scope={}, steps=[]) for key in "ABC"}

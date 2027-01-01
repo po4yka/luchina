@@ -1,5 +1,5 @@
 {
-  "content": "7320f84f6e4d3fab",
+  "content": "532dcc51e7cf9330",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -423,6 +423,220 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "7320f84f6e4d3fab",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "724f598811e500f0",
+      "findings": [
+        {
+          "text": "Steps 1–6. Check symptom wording, the spoken titles, the call after suspected exposure and criteria for return. The excerpts were incomplete.",
+          "resolution": "The card keeps evacuation first. It distinguishes medical help from permission to return. The spoken titles expand CPR. NHS and CDC support the symptom list. The later text adds vomiting."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "61a3e02dcfb9a14c",
+      "findings": [
+        {
+          "text": "Steps 2, 3 and 5. Missing vomiting and incomplete excerpts for CPR and transport.",
+          "resolution": "Added vomiting from CDC. The Russian instruction specifies travel to hospital as in NHS. Resuscitation Council UK distinguishes abnormal breathing and normal breathing in an unresponsive person."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ec8179bdb8fc0a1",
+      "findings": [
+        {
+          "text": "Steps 1 and 5: Russian narrows suspected exposure to suspected poisoning. Preserve the broader exposure criterion so people without symptoms are not excluded from seeking advice. Step 3, text and speech: Add the RCUK instruction to follow the dispatcher during CPR and preserve the trauma exception before directing users to recovery positioning. Step 5: The CDC risk-group list includes anaemia, which both versions omit. Add it to the conditions reported to the dispatcher.",
+          "resolution": "The text now names possible exposure, dispatcher instructions and anaemia. See CDC on groups at risk and Resuscitation Council UK on dispatcher assistance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5a372f0dff3ac882",
+      "findings": [
+        {
+          "text": "Step 3 — The Russian scope describes suspected poisoning, while the English scope includes suspected exposure. Align the Russian wording with the broader exposure criterion used in step 5 so that absence of symptoms does not discourage action. Step 3 — The text and speech direct normally breathing, poorly responsive people to the recovery-position guide without mentioning suspected trauma. RCUK explicitly excludes trauma from routine recovery positioning. Ensure the referral preserves that exception.",
+          "resolution": "The Russian scope now says possible exposure. Both the text and speech include the trauma exception from Resuscitation Council UK."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf6b166eb6ca454b",
+      "findings": [
+        {
+          "text": "Step 3 — English text and speech describe gasping as no breathing. Use 'gasping is not normal breathing' to distinguish agonal breathing accurately. Step 3 — The trauma restriction follows the recovery-position referral and introduces an airway exception absent from the supplied RCUK passage. State the trauma restriction before the referral and verify the exception.",
+          "resolution": "The English text and speech now say that gasping is not normal breathing. The injury condition precedes the recovery guide. See the RCUK spinal precautions in the recovery guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "94d949aa7b5fe42b",
+      "findings": [
+        {
+          "text": "Step 3, text and speech: Both languages omit RCUK's recovery-position instruction for reduced responsiveness with normal breathing and no trauma. The reference to another card leaves the immediate action unstated. Step 3, text and speech: The clear-airway qualification on the trauma restriction is absent from the supplied RCUK passage. Provide supporting evidence or clarify when movement is permitted. Steps 4–6: NHS requires medical advice before returning after suspected poisoning. Make that condition explicit alongside professional correction of the source, so repair alone cannot be interpreted as sufficient.",
+          "resolution": "The recovery guide gives the positioning procedure and airway precautions for injury. It must be available before approval. The new step 6 adds the NHS medical advice condition."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0570fa5e769238de",
+      "findings": [
+        {
+          "text": "Step 3, text and speech: RCUK recommends lateral recovery positioning when breathing is normal, responsiveness is reduced and trauma is absent. The card leaves this action entirely to another guide. Step 3, text and speech: The supplied RCUK trauma exclusion does not contain the clear-airway qualification. Provide supporting evidence or remove the unsupported qualification. Step 4: The NHS specifies immediate notification of the gas emergency service for suspected appliance-related carbon monoxide leakage. Both languages omit that urgency.",
+          "resolution": "The linked recovery guide contains the positioning and spinal precautions. The gas notification now specifies immediate action from safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b0f159d9ca8c788f",
+      "findings": [
+        {
+          "text": "Step 3, text and speech: Both languages omit RCUK's immediate recovery-position instruction for reduced responsiveness with normal breathing and no trauma, relying entirely on another card. Step 3, text and speech: The supplied RCUK passage excludes trauma from recovery positioning without the card's clear-airway qualification. Obtain explicit support for that qualification. Step 4: The immediate second call to the gas service could interrupt CPR. Specify that another person should call when available and that lifesaving care must continue.",
+          "resolution": "The recovery guide has the positioning and spinal restrictions. The revised fourth step says to ask another caller and preserve uninterrupted first aid."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3b3e39336536a0eb",
+      "findings": [
+        {
+          "text": "Step 3 (text and speech): RCUK recommends the recovery position for reduced responsiveness with normal breathing and no trauma. Both languages defer the immediate positioning action to another card. Step 3 (text and speech): The supplied RCUK excerpt excludes trauma from recovery positioning without the added clear-airway condition. Verify that qualification against the appropriate passage.",
+          "resolution": "The movement is in the linked recovery guide. Its injury and airway exceptions cite the spinal guidance. This reference requires that guide before release."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f1c0c5991ca3b504",
+      "findings": [
+        {
+          "text": "Clarify the trauma exception and evidence for professional clearance and symptoms.",
+          "resolution": "Step 3 now gives the RCUK side position only without suspected injury. NHS lists muscle pain and return advice. Health Canada requires correction of the cause. The CDC clinical guidance lists older adults."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "f1c0c5991ca3b504",
+      "findings": [
+        {
+          "text": "State the recovery action, the trauma exception, and confirm symptoms, risk groups and return advice.",
+          "resolution": "Step 3 now gives the RCUK side position only without suspected injury. NHS lists muscle pain and return advice. Health Canada requires correction of the cause. The CDC clinical guidance lists older adults."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "97aecd0065caa812",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "97aecd0065caa812",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied NHS excerpt cuts off the emergency symptom list after 'has been exposed to carbon monoxide and:'. 'Muscle pain' and 'sleepiness' in step 2 could not be checked. The CDC clinical excerpt supports the other main warning signs.",
+          "resolution": "The complete NHS symptom list includes tiredness and chest and muscle pain. The nidirect symptom list also includes drowsiness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "50a20a54706c2e21",
+      "findings": [
+        {
+          "text": "Steps 1–3: Both languages repeat the emergency call instruction three times. Step 3 restarts the evacuation and calling sequence immediately after step 2 instructs the reader to start CPR. This could interrupt CPR. RCUK specifies that CPR should continue until a stopping condition is met.",
+          "resolution": "The first step says to warn others, help only when safe and leave immediately. Steps 2 and 3 do not restart the call sequence. Follow the dispatcher and continue care. The Russian text includes loss of consciousness. Removed the unconditional equipment inspection. Health Canada requires professional correction before return."
+        },
+        {
+          "text": "Step 3: Russian «обмороке» means fainting and is narrower than English “loss of consciousness.” The NHS and CDC include loss of consciousness generally, including prolonged unconsciousness.",
+          "resolution": "The first step says to warn others, help only when safe and leave immediately. Steps 2 and 3 do not restart the call sequence. Follow the dispatcher and continue care. The Russian text includes loss of consciousness. Removed the unconditional equipment inspection. Health Canada requires professional correction before return."
+        },
+        {
+          "text": "Step 6: Both languages make inspection of all fuel-burning equipment unconditional. CPSC specifies this comprehensive inspection when the alarm reactivates within 24 hours after authorised re-entry. The revision removes that condition.",
+          "resolution": "The first step says to warn others, help only when safe and leave immediately. Steps 2 and 3 do not restart the call sequence. Follow the dispatcher and continue care. The Russian text includes loss of consciousness. Removed the unconditional equipment inspection. Health Canada requires professional correction before return."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "50a20a54706c2e21",
+      "findings": [
+        {
+          "text": "Step 1 (EN and RU): 'Do not ... enter other rooms to look for people' / 'не заходите в другие комнаты за людьми' is not supported by the supplied excerpts. CPSC says to move outside immediately, not look for the source, count people after calling, and not re-enter. Health Canada says to leave immediately and not look for the source. The RCUK excerpt says only to check scene safety. None of them prohibits entering another room on the way out. This matters for a sleeping person or an infant in the next room, and it conflicts with 'Warn others as you leave. Help only if safe' in the same step.",
+          "resolution": "The first step says to warn others, help only when safe and leave immediately. Steps 2 and 3 do not restart the call sequence. Follow the dispatcher and continue care. The Russian text includes loss of consciousness. Removed the unconditional equipment inspection. Health Canada requires professional correction before return."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "532dcc51e7cf9330",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "532dcc51e7cf9330",
       "findings": []
     }
   ],
