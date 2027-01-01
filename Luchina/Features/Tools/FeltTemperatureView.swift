@@ -87,8 +87,11 @@ struct FeltTemperatureView: View {
                 CalculatorField(title: app.text("Wind speed", table: "FeltTemperature"), prompt: "20", text: $form.wind, id: "felt.wind")
                 CalculatorField(title: app.text("Relative humidity, %", table: "FeltTemperature"), prompt: "60", text: $form.humidity, id: "felt.humidity")
             } footer: {
-                Text(app.text("Enter the values from a forecast or your own instruments. At 10 °C (50 °F) or colder, the wind is necessary. In heat, the humidity is necessary.", table: "FeltTemperature"))
-                Text(app.text("For the wind, use the forecast. It gives the wind 10 m (33 ft) above open ground. A hand-held meter shows less wind, so the result can look less dangerous than it is.", table: "FeltTemperature"))
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(app.text("Enter the values from a forecast or your own instruments. At 10 °C (50 °F) or colder, the wind is necessary. In heat, the humidity is necessary.", table: "FeltTemperature"))
+                    Text(app.text("For the wind, use the forecast. It gives the wind 10 m (33 ft) above open ground. A hand-held meter shows less wind, so the result can look less dangerous than it is.", table: "FeltTemperature"))
+                        .accessibilityIdentifier("felt.windNote")
+                }
             }
             results
             Section(app.text("Limits", table: "FeltTemperature")) {

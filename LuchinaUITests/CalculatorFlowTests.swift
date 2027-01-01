@@ -17,7 +17,7 @@ final class CalculatorFlowTests: XCTestCase {
     }
 
     private func find(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.reach(element, shortDrags: true), "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element, shortDrags: !app.keyboards.firstMatch.exists), "\(element)", file: file, line: line)
     }
 
     private func item(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
@@ -82,8 +82,9 @@ final class CalculatorFlowTests: XCTestCase {
     func testWindChill() {
         open("feltTemperature", "pl-PL")
         enter([("felt.air", "-20"), ("felt.wind", "30")])
+        find(item("felt.windNote"))
         check("felt.value", "-33")
-        check("felt.level", "")
+        check("felt.level", "Wysokie ryzyko")
         find(item("felt.freezing"))
     }
 
@@ -103,8 +104,8 @@ final class CalculatorFlowTests: XCTestCase {
         let north = app.buttons["ჩრდილოეთი"].firstMatch
         XCTAssertTrue(north.appears(timeout: 4))
         north.tap()
-        enter([("solar.capacity", "1000"), ("solar.percent", "20")])
         check("solar.energy", "–")
+        enter([("solar.capacity", "1000"), ("solar.percent", "20")])
         check("solar.days", "–")
     }
 }

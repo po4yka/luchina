@@ -21,6 +21,8 @@ import Testing
         }
         #expect(AppLocale(language: .russian, region: "DE").symbol(.kilogram) == "кг")
         #expect(english.symbol(.celsius) == "°C")
+        #expect(english.symbol(.pound) == "lb")
+        #expect(english.symbol(.gram) == "g")
     }
 
     @Test func `a value rounds only to the selected side`() {

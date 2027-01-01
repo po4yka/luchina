@@ -43,11 +43,14 @@ enum Rounding { case down, up }
 
 extension AppLocale {
     /// The symbol follows the interface language. The format region can have another language.
+    /// The formatter gives the name of a unit alone in place of the symbol, so the text of a value is necessary.
     func symbol(_ unit: MeasureUnit) -> String {
         let formatter = MeasurementFormatter()
         formatter.locale = Locale(identifier: language.rawValue)
         formatter.unitStyle = .medium
-        return formatter.string(from: unit.foundation)
+        formatter.unitOptions = .providedUnit
+        let text = formatter.string(from: Measurement(value: 2, unit: unit.foundation))
+        return text.filter { !$0.isNumber }.trimmingCharacters(in: .whitespaces)
     }
 
     func title(_ text: String, _ unit: MeasureUnit) -> String { "\(text), \(symbol(unit))" }
