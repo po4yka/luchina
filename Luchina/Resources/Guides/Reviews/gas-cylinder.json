@@ -1,5 +1,5 @@
 {
-  "content": "130a398b5b920567",
+  "content": "eef190d883871872",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -292,6 +292,175 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "130a398b5b920567",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 2,
+      "content": "130a398b5b920567",
+      "findings": [
+        {
+          "text": "Cover ignition sources, touching a hot cylinder, fire clearance and the two sources with similar IDs.",
+          "resolution": "Steps 1 to 5 now cover these hazards. The PERC portable cylinder guide applies here. The CPSC generator leaflet applies only to generators. We do not direct a person to approach a leak. Only the separate routine outdoor test permits immediate shutoff at hand."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 2,
+      "content": "130a398b5b920567",
+      "findings": [
+        {
+          "text": "Explain the valve exception, vehicles and unresponsive people. Distinguish the portable cylinder source from the generator leaflet.",
+          "resolution": "Steps 1 to 5 now cover these hazards. The PERC portable cylinder guide applies here. The CPSC generator leaflet applies only to generators. We do not direct a person to approach a leak. Only the separate routine outdoor test permits immediate shutoff at hand."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "67a9f7480a81bd69",
+      "findings": [
+        {
+          "text": "Step 5, both languages: distinguish fire, smoke or heat damage from an ordinary leak. BCGA says not to use damaged equipment and to arrange supplier inspection or collection. Repairing a leak alone does not address fire damage.",
+          "resolution": "Step 5 separates fire damage from a leak without fire. GN 30, page 43, requires supplier inspection or collection. PERC, What To Do If You Smell Gas, step 6, applies to the entire system."
+        },
+        {
+          "text": "Evidence gap: the separate PERC article 'What To Do If You Smell Gas' is absent from the supplied excerpts. The portable-cylinder and general propane safety passages are available.",
+          "resolution": "Step 5 separates fire damage from a leak without fire. GN 30, page 43, requires supplier inspection or collection. PERC, What To Do If You Smell Gas, step 6, applies to the entire system."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "67a9f7480a81bd69",
+      "findings": [
+        {
+          "text": "Step 5 (EN and RU), post-fire reuse: the only condition for using the cylinder, hose or appliance again is that a licensed gas fitter has repaired the leak and the items have been checked. This also applies 'after a fire', where there may be no leak to repair. The guide's own source, BCGA GN 30 (firegas), says not to use any heat-, smoke- or fire-damaged cylinder or gas equipment, and to inform the supplier or owner, who inspects or collects it. The guide never says this. Suggested fix in both languages: do not use a cylinder or equipment exposed to fire, smoke or strong heat; contact the supplier for inspection or collection. The 'gas-cylinder-fire' guide already says this correctly.",
+          "resolution": "Step 5 separates fire damage from a leak without fire. GN 30, page 43, requires supplier inspection or collection. PERC, What To Do If You Smell Gas, step 6, applies to the entire system."
+        },
+        {
+          "text": "Evidence gap (not a finding): no text was supplied for the PERC page cited as 'propane' (what-to-do-if-you-smell-gas), so its passage could not be checked. The supplied PERC portable-cylinder and propane safety pages support the same evacuate, report, stay away and inspect instructions.",
+          "resolution": "Step 5 separates fire damage from a leak without fire. GN 30, page 43, requires supplier inspection or collection. PERC, What To Do If You Smell Gas, step 6, applies to the entire system."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6182261b2b98a1b5",
+      "findings": [
+        {
+          "text": "Step 3 in both languages places reporting ill, unconscious or trapped people after notifying the supplier and waiting for clearance. Report them during the initial emergency call in step 1 to avoid delaying rescue.",
+          "resolution": "Moved the report of people in danger to the initial emergency call before gas supplier contact or clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "6182261b2b98a1b5",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4172a30c24fc8ff8",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): Explicitly tell the dispatcher that an LPG cylinder is involved. Reporting fire, hissing or a visible cloud alone can leave responders unaware of the cylinder hazard.",
+          "resolution": "Step 1 identifies the cylinder in the first call. Step 2 covers any fire nearby. The BCGA source record now identifies the 2017 industry guide and its specific fire section. Household leak precautions also follow PERC. The dispatcher needs the location of people in danger."
+        },
+        {
+          "text": "Step 2 (EN/RU): The prohibition on moving a cylinder or operating its valve is limited to a hot cylinder. BCGA advises against either action whenever fire is at or near the cylinders, regardless of apparent temperature.",
+          "resolution": "Step 1 identifies the cylinder in the first call. Step 2 covers any fire nearby. The BCGA source record now identifies the 2017 industry guide and its specific fire section. Household leak precautions also follow PERC. The dispatcher needs the location of people in danger."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "4172a30c24fc8ff8",
+      "findings": [
+        {
+          "text": "Source record 'firegas': the title and date do not match the supplied document. GN 30 is 'The safe use of gases in the beverage dispense industry', Revision 1, first published 05/01/2017. The guide lists it as 'GN 30: Action in the event of fire', published 2026-12-29. The fire instructions in steps 2 and 5 do match its text, but the record hides that this is trade guidance from 2017 and not LPG household guidance.",
+          "resolution": "Step 1 identifies the cylinder in the first call. Step 2 covers any fire nearby. The BCGA source record now identifies the 2017 industry guide and its specific fire section. Household leak precautions also follow PERC. The dispatcher needs the location of people in danger."
+        },
+        {
+          "text": "EVIDENCE GAP (not a contradiction), steps 1, 2, 3 and 5: the cited page 'What To Do If You Smell Gas' (source 'propane') could not be opened. The only matching excerpt has no title or URL and shows items 2, 3, 4 and 6; items 1 and 5 are missing. The supplied 'odor' and portable cylinder passages independently support evacuating, avoiding ignition, reporting, staying away and having the system checked.",
+          "resolution": "Step 1 identifies the cylinder in the first call. Step 2 covers any fire nearby. The BCGA source record now identifies the 2017 industry guide and its specific fire section. Household leak precautions also follow PERC. The dispatcher needs the location of people in danger."
+        },
+        {
+          "text": "EVIDENCE GAP, step 1: no supplied passage covers telling the dispatcher that someone is ill, unconscious or still inside. The cited label 'Gas leak, symptoms and emergency response' does not match any heading in the supplied Queensland page.",
+          "resolution": "Step 1 identifies the cylinder in the first call. Step 2 covers any fire nearby. The BCGA source record now identifies the 2017 industry guide and its specific fire section. Household leak precautions also follow PERC. The dispatcher needs the location of people in danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3cdb4cbb910acc8a",
+      "findings": [
+        {
+          "text": "Шаг 1, EN и RU. При вызове пожарных сказано сообщить о баллоне, но пропущено его местоположение. Укажите, где находится баллон, если это известно, без возвращения к нему. Это соответствует инструкции Walcha §27.16.10.",
+          "resolution": "Step 1 includes the known location without a return. GN 30 revision 1 gives 5 January 2017 in its foreword. North Yorkshire Fire and Rescue Service covers location and cylinder hazards in a call. The London LPG fire precautions on page 21 also specify the cylinder location."
+        },
+        {
+          "text": "firegas.published указан как 2017-01-01. В предисловии BCGA GN 30 Revision 1 на странице 3 PDF прямо указана дата первой публикации 05/01/2017, то есть 2017-01-05. Правило для неизвестного дня здесь неприменимо.",
+          "resolution": "Step 1 includes the known location without a return. GN 30 revision 1 gives 5 January 2017 in its foreword. North Yorkshire Fire and Rescue Service covers location and cylinder hazards in a call. The London LPG fire precautions on page 21 also specify the cylinder location."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "3cdb4cbb910acc8a",
+      "findings": [
+        {
+          "text": "Source date (firegas): 'published' is 2017-01-01, but the supplied GN 30 preface says 'This document was first published on 05/01/2017', which is 5 January 2017 in UK format. The Jan 1 convention covers only dates with no verified day, so this should be 2017-01-05.",
+          "resolution": "Step 1 includes the known location without a return. GN 30 revision 1 gives 5 January 2017 in its foreword. North Yorkshire Fire and Rescue Service covers location and cylinder hazards in a call. The London LPG fire precautions on page 21 also specify the cylinder location."
+        },
+        {
+          "text": "Unresolved evidence, not a contradiction (step 1): the firegas passage 'Inform emergency fire services about the location of cylinders' is not in the supplied GN 30 text. PDF page 43 says only 'Contact the Fire and Rescue Services', and the excerpt starts mid-sentence, so the wording may be on the page before. Confirm the page or cite another source. The advice itself is sound.",
+          "resolution": "Step 1 includes the known location without a return. GN 30 revision 1 gives 5 January 2017 in its foreword. North Yorkshire Fire and Rescue Service covers location and cylinder hazards in a call. The London LPG fire precautions on page 21 also specify the cylinder location."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "eef190d883871872",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "eef190d883871872",
       "findings": []
     }
   ],

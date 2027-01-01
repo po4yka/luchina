@@ -115,6 +115,10 @@ def check_regions(catalog):
     profiles = catalog["profiles"]
     require(set(profiles) == set(expected.values()), "Missing or unused regional profile")
     require(profiles["world"] == {"contacts": []}, "Worldwide must have no call target")
+    require({code: profile["gasService"] for code, profile in profiles.items() if "gasService" in profile} == {
+        "GE": {"operatorName": "SOCAR Georgia Gas / Sakorggazi", "number": "114",
+               "source": "https://www.socargas.ge/en/in-case-of-emergency", "checked": "2026-12-29"}
+    }, "Check the operator and coverage of the gas service")
     for code, profile in profiles.items():
         if code == "world":
             continue

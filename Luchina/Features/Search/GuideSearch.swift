@@ -431,7 +431,7 @@ struct GuideSearch: Sendable {
         }
         // A complete safety question can lack a distinctive keyword. Keep ordinary word search for these guides.
         let safety = SafetySection.allCases.flatMap(\.ids).filter { !CoercionTopics.ids.contains($0) }
-        for id in Self.phraseSubjects.union(safety).union(DigitalSection.sections.keys).sorted() {
+        for id in Self.phraseSubjects.union(safety).union(Guide.heatingGuides).union(DigitalSection.sections.keys).sorted() {
             for language in languages {
                 for phrase in GuidePhrases.bundled[language.rawValue]?[id] ?? [] {
                     let target = phrase.danger && !GuideLibrary.urgentOrder.contains(id) ? SearchTerms.call : id
@@ -911,7 +911,7 @@ struct SubjectCheck: Sendable {
 
     /// A false mark shows the emergency call above the answer, and a missed emergency can cost a life. So the example phrases also count, although they mark some ordinary questions.
     func isUrgent(_ text: String) -> Bool {
-        parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
+        !isCalm(text: text) && parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
     }
 
     /// Only the words of the text, without the example phrases. A false mark stops a translation completely.

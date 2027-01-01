@@ -130,3 +130,29 @@ This was a model check of known defects, not a full or professional review.
 ## Exchange between iPhones
 
 On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the range, the choice of the user, the relay wording, the uncertain delivery and one search phrase. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
+
+## Gas, carbon monoxide and stove heating
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
+
+| Model vendor | Guide and field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `camping-carbon-monoxide/steps/3/text` | Scope narrowed: 'Keep fumes out of tents...' covers fumes from all the listed equipment (stoves, heaters, lamps, barbecues, generators). 'Gaz d’échappement' means engine exhaust, so the instruction reads as generator-only. | Updated the translation. |
+| OpenAI | `camping-carbon-monoxide/phrase/6` | The translation says the friend is not waking up but omits the failed attempt to wake them, an important sign of unresponsiveness. | Updated the translation. |
+| OpenAI | `carbon-monoxide/phrase/5` | Unusual drowsiness is translated as abnormal sleeping, which changes the symptom and excludes people or animals who are still awake. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The French prohibition refers to cooking inside a stove, leaving cooking on its surface unclear. It also broadens oil heaters and lamps to all liquid-fuel equipment. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/8` | The specific LPG search term is lost in the generic reference to gas. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/11` | The translation omits the gas tank as the suspected source of the smell, losing the cylinder-specific search intent. | Updated the translation. |
+| OpenAI | `generator-safety/phrase/8` | The translation omits petrol as the generator’s fuel, losing a specific search detail. | Updated the translation. |
+| OpenAI | `stove-season-preparation/terms` | The explicit chimney search term is missing. The French terms cover chimney sweeping but omit the chimney itself. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/11` | The term for a cylinder excluded a fixed tank. | Used the term for a gas tank and made the plan to cook imminent. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The displayed and spoken instructions now cover gasping without a frequency limit.
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check removed a repeated phrase about the removal of dry chemicals. The last wording corrections had no second check.

@@ -1,5 +1,5 @@
 {
-  "content": "66363af65ed246ef",
+  "content": "56f820892b9e2b57",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -19,6 +19,64 @@
         {
           "text": "The model requested psychological support after an extortion attempt.",
           "resolution": "This is the immediate response to a threat. The steps for medical and psychological care after release are in after-captivity. The medical flag is required on all safety guides by docs/GUIDES.md."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "56f820892b9e2b57",
+      "findings": [
+        {
+          "text": "Step 1: Both languages condition ending the call on identifying a remote isolation scam. KCL advises ending a suspicious call immediately, including when the caller’s identity is uncertain. The current wording can leave someone on the line while they try to establish whether the caller is genuine.",
+          "resolution": "Not changed. The step says that demands for secrecy and isolation are signs of fraud even from supposed officials, so the reader does not need to confirm the identity."
+        },
+        {
+          "text": "Step 1: Neither language includes KCL’s explicit instruction against installing software or applications at an unsolicited caller’s request. The later warning about links does not cover installation through an app store or other independent means.",
+          "resolution": "Not added. Step 3 already rejects the caller's links and payment instructions. A rule about apps is a separate addition for the owner to decide."
+        },
+        {
+          "text": "Step 1: The prohibition on sending specific items is narrower than KCL’s instruction against sharing personal information. It leaves out verbal disclosure of personal details and requests for audio recordings, which KCL explicitly identifies as part of the scam.",
+          "resolution": "Not changed. The step lists the items that the caller uses most. A wider rule is a separate addition for the owner to decide."
+        },
+        {
+          "text": "Step 1: Both languages omit a crime in progress as a separate trigger for immediate emergency contact. KCL specifies immediate danger or a crime in progress. The general police report in step 4 does not preserve that urgency.",
+          "resolution": "Not changed. The step sends the reader to emergency help for immediate danger and to the police when someone may be held."
+        },
+        {
+          "text": "Step 1: The physical-captivity branch advises avoiding noise without qualification. Stanford advises speaking normally, and the BKA advises answering neutrally when addressed. The wording could be interpreted as requiring silence even when captors ask questions.",
+          "resolution": "Kept. The advice on noise and on captors' weapons comes from the SSU page cited for this card. That page refused automated reading on 2027-01-01, so this check did not read it again."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "56f820892b9e2b57",
+      "findings": [
+        {
+          "text": "Step 1: No step tells the reader not to install apps at the caller's request.",
+          "resolution": "Not added. Step 3 already rejects the caller's links and payment instructions. A rule about apps is a separate addition for the owner to decide."
+        },
+        {
+          "text": "Step 1: The supplied passages do not mention noise.",
+          "resolution": "Kept. The advice on noise and on captors' weapons comes from the SSU page cited for this card. That page refused automated reading on 2027-01-01, so this check did not read it again."
+        },
+        {
+          "text": "Step 1: The Russian text did not say that another person may be held.",
+          "resolution": "Corrected. The Russian step now names another person."
+        },
+        {
+          "text": "Step 2: The Russian condition about threats applied to the request and not to the report to the police.",
+          "resolution": "Corrected. The Russian step now asks the contacts to call the police if someone threatens them."
+        },
+        {
+          "text": "Title: The Russian title does not say that the demand comes from a caller.",
+          "resolution": "Not changed. The scope line under the title names the telephone. The title is outside this correction."
         }
       ]
     }

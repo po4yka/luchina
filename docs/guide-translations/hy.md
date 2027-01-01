@@ -749,3 +749,42 @@ All these findings changed the text, some in other words. The number of findings
 - smoke-inhalation /steps/2/text: Changes the combined breathing signs into alternatives, broadening the CPR criterion.
 - smoke-inhalation /steps/3/text: Changes the combined breathing signs into alternatives, broadening the CPR criterion.
 - hypothermia /steps/1/text: "slow or laboured" became "slow and laboured"; slow breathing alone must also count as abnormal and lead to CPR.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `carbon-monoxide/phrase/18` | "ավտոտնակում" means "in the garage" (the same word is used for garage throughout this set), so the caravan search intent is lost. Use the term for caravan used elsewhere in the set. | Corrected the search query. |
+| OpenAI | `camping-carbon-monoxide/phrase/2` | The translation says near the tent entrance, losing the enclosed or covered porch setting. | Corrected the search query. |
+| OpenAI | `camping-carbon-monoxide/phrase/4` | The search phrase omits the gas burner and refers only to heating with gas. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/terms` | The standard CO abbreviation is missing from the search terms. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/11` | The translation omits that the unconscious person was found next to the running engine. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/18` | The Armenian word ավտոտնակում means in a garage, changing the location from a caravan. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/terms` | Ash and fire replace embers, losing the specific search term for residual burning coals. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/1/text` | Alarm placement is limited to bedrooms, excluding other areas where people sleep. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/0` | The generic gas detector query is narrowed to a carbon monoxide detector, conflating distinct detector types. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/2` | The query asks how many years apart inspections should be and substitutes a boiler for a heater. The source leaves the interval open. | Corrected the search query. |
+| OpenAI | `chimney-fire/steps/1/text` | The final sentence can be understood as an instruction not to hesitate to inspect the chimney or adjust the damper, reversing the evacuation priority. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/5/text` | The prohibition covers pouring water only, while the source prohibits any use of water. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The urgent medical advice requirement is restricted to possible carbon monoxide exposure. The source applies it to possible exposure generally. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/1/text` | The prohibition on returning to operate a valve is narrowed to turning it, excluding other valve mechanisms. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/3` | The search phrase omits butane, losing the specific fuel type. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/4` | The regulator hose becomes a generic cylinder pipe, losing the component being checked. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/8` | The search phrase omits LPG and refers to an unspecified burning cylinder. | Corrected the search query. |
+| OpenAI | `gas-smell/phrase/9` | The pilot light is replaced with a boiler flame, changing the specific failure and introducing an appliance absent from the source. | Corrected the search query. |
+| OpenAI | `generator-safety/steps/5/text` | Alarm placement is limited to bedrooms, excluding other areas where people sleep. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/phrase/8` | Exhaust is translated as smoke, which can imply a visible emission, and the petrol fuel type is omitted. | Corrected the search query. |
+| OpenAI | `light-and-heat-without-power/steps/6/text` | The instruction to check carbon monoxide alarms outside sleeping areas is narrowed to bedrooms. | Updated the translation to match the English source. |
+| OpenAI | `sudden-confusion/steps/0/text` | The instruction about switching off appliances can be read as urging immediate shutdown. The source explicitly prohibits stopping to do so. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/scope` | The chimney requirement grammatically applies only to the fireplace, leaving stoves without a chimney within the apparent scope. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/2/text` | The smoke alarm instruction limits outside placement to bedrooms, losing the separate requirement for all sleeping areas. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/1/text` | The wording specifies sound sensors, which can mean devices that detect sound, instead of carbon monoxide alarms that emit an audible warning. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/5/text` | The wording specifies sound sensors instead of carbon monoxide alarms that emit an audible warning. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+Fumes now include gas and vapor. Dry chemicals are brushed off. The sentence about shivering is complete. The last wording corrections had no second check.

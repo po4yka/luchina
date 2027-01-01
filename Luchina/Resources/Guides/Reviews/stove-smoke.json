@@ -1,0 +1,139 @@
+{
+  "content": "9b46c982d487bb42",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0b615238b5740da4",
+      "findings": [
+        {
+          "text": "Steps 1–3. Verify the response to indoor smoke and conditions for reuse. The short passages were incomplete.",
+          "resolution": "The scope is smoke entering the room. The guidance applies the fire escape procedure and requires a professional check before reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2bb185f5fac32c26",
+      "findings": [
+        {
+          "text": "Step 1. Distinguish a smoke smell from smoke in the room. Include the low exit.",
+          "resolution": "The scope identifies smoke flowing into the room. The revised step includes the low exit from Fire and Rescue NSW."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cfe65f9741d698dd",
+      "findings": [
+        {
+          "text": "Step 1: EPA guidance for indoor smoke smell includes shutdown, ventilation and checking the flue. The card uses an evacuation-first response for smoke entering the room. Clarify the distinction between suspected fire or dangerous smoke and routine smoke-odour troubleshooting. Step 3: If a carbon monoxide alarm also sounded, responder permission alone does not express Health Canada's requirement that a professional correct the problem before re-entry. The current repair condition applies only to relighting.",
+          "resolution": "The scope is smoke flowing into an occupied room, not routine maintenance for a lingering odour. The new text also addresses suspected carbon monoxide exposure and medical help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "96381f38573f5549",
+      "findings": [
+        {
+          "text": "Step 3 — For suspected CO exposure, permission to enter alone does not establish that the source has been corrected. Health Canada requires professional correction before re-entry. The card currently attaches that condition only to relighting.",
+          "resolution": "The condition for return after possible carbon monoxide exposure now requires correction of the source, as specified by Health Canada."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5988b7b5810c7f1e",
+      "findings": [
+        {
+          "text": "Step 1 — Source conflict. EPA recommends shutdown, ventilation and flue checks for indoor smoke odour. Distinguish suspected fire or dangerous smoke accumulation from routine smoke-odour troubleshooting while preserving immediate evacuation for emergencies. Step 3 — Urgent medical advice appears after instructions to await repairs. Move it alongside the emergency call so suspected carbon monoxide exposure is assessed without waiting for inspection.",
+          "resolution": "Smoke entering the room triggers escape. EPA guidance on odour alone is a different situation. The medical action now appears in step 1 before the conditions for return."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "43ad6fbab35657c4",
+      "findings": [
+        {
+          "text": "Step 1: For suspected carbon monoxide poisoning, both languages omit the NHS warning against driving yourself to hospital. Include it with the urgent medical-help instruction.",
+          "resolution": "The first step now tells readers to avoid driving themselves to hospital after suspected exposure, as advised by NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "037ce71b0f2ba80d",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "037ce71b0f2ba80d",
+      "findings": [
+        {
+          "text": "Distinguish EPA advice for a smell of smoke from active smoke entry.",
+          "resolution": "This guide covers smoke entering the room with possible fire or carbon monoxide. Exit first. Do not stay to inspect the flue. Step 2 now links to carbon monoxide and dispatcher guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "037ce71b0f2ba80d",
+      "findings": [
+        {
+          "text": "Explain why the EPA routine response is unsafe here and add a first aid referral.",
+          "resolution": "This guide covers smoke entering the room with possible fire or carbon monoxide. Exit first. Do not stay to inspect the flue. Step 2 now links to carbon monoxide and dispatcher guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b46c982d487bb42",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "9b46c982d487bb42",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the HSE passage 'Signs of incomplete combustion and unsafe appliances' cited in step 3 is only partly supplied; the list of signs is missing. The supplied HSE, EPA and Health Canada text supports not using the stove until it has been professionally checked and corrected.",
+          "resolution": "The HSE domestic gas FAQ lists combustion signs. The smoke step requires a professional check and correction before reuse."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

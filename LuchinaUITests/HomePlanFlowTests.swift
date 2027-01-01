@@ -48,14 +48,17 @@ final class HomePlanFlowTests: XCTestCase {
         for kind in ["Door", "Window"] {
             tap(app.buttons["room.addOpening"])
             tap(app.buttons[kind])
+            XCTAssertTrue(app.buttons[kind].disappears())
         }
+        app.dismissEditorKeyboard()
         let ways = app.switches.matching(identifier: "room.way")
-        XCTAssertTrue(app.reach(ways.element(boundBy: 0)))
+        XCTAssertTrue(app.reach(ways.element(boundBy: 0), shortDrags: true))
         ways.element(boundBy: 0).flip()
-        XCTAssertTrue(app.staticTexts["No second way out is marked."].appears())
+        let warning = app.staticTexts["No second way out is marked."]
+        XCTAssertTrue(app.reach(warning, shortDrags: true))
         XCTAssertTrue(app.reach(ways.element(boundBy: 1)))
         ways.element(boundBy: 1).flip()
-        XCTAssertTrue(app.staticTexts["No second way out is marked."].disappears())
+        XCTAssertTrue(warning.disappears())
         save()
         let room = app.buttons["home.room"].firstMatch
         XCTAssertTrue(app.reach(room))
