@@ -111,6 +111,17 @@ The 24 urgent texts without a mark in this set were then used to select 36 more 
 
 The new pairs did not find an urgent text of this set that the index did not find already. They help where only the words count, for example before a translation.
 
+A question about a film, a recipe, a lesson, a language or a price can have the name of a danger. `CALM` in [phrases.rs](../Core/src/phrases.rs) has the English and Russian words for such questions, and the app then shows no emergency call. A word of `SOMEONE`, which is a person, "now", "help" or a negation, keeps the call: "We were at the movies and my friend collapsed" is urgent. The app still writes no text of its own about the danger, and the rule does not change the check before a translation.
+
+The false marks of the second set were used to select these words. A third new set of 200 urgent and 200 ordinary texts, [independent-urgent-3.json](../LuchinaTests/Fixtures/independent-urgent-3.json), ran one time before and one time after the change. It was made in the same way.
+
+| Mark as urgent | Before | After |
+| --- | ---: | ---: |
+| Urgent texts, English | 94 of 100 | 94 of 100 |
+| Urgent texts, Russian | 87 of 100 | 87 of 100 |
+| Ordinary texts, English | 30 of 100 | 25 of 100 |
+| Ordinary texts, Russian | 23 of 100 | 20 of 100 |
+
 ## Example phrases
 
 [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) has phrases for each guide as people type them, in English and Russian. The [translation files](GUIDE_TRANSLATIONS.md) have them in the other languages, where only a complete phrase selects a guide. The phrases are not a part of the content of a guide, and the user does not see them. Programs wrote and reviewed them, so no person has approved them.

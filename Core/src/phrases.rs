@@ -21,13 +21,36 @@ const PRICE: [&str; 6] = [
     " бесплатно ",
 ];
 
-pub(crate) fn is_price(text: &str) -> bool {
-    let text = text.to_lowercase();
+/// The text is about a film, a recipe, a lesson, a language or a price, and not about an event.
+const CALM: &str = "film, films, movie, movies, tv series, documentary, lyrics, recipe, costume, halloween, themed party, school project, science fair, homework, crossword, joke, meme, how do you say, how to spell, spell, safety course, cpr course, first aid course, course dates, opening hours, what time does, how much is a, how much is the, how much does, how much are, price, for sale, where can i buy, where to buy, what is the difference, what year, who invented, history of, definition of, meaning of the word, board game, video game, cartoon, poem, essay, exam, quiz, \
+фильм, фильма, фильмы, фильме, сериал, сериала, песня, песни, рецепт, костюм, хэллоуин, по английски, на английском, как пишется, как правильно пишется, что значит слово, курсы, реферат, доклад, кроссворд, анекдот, мем, подарить, пдд, расписание, во сколько отходит, во сколько открывается, сколько стоит, цена, где купить, какой выбрать, какую выбрать, чем отличается, в каком году, кто придумал, кто изобрел, история создания, что означает слово, настольная игра, мультик, мультфильм, стих, сочинение, экзамен, викторина";
+/// With one of these words, the text can be about a real person. "I was at the movies and my friend collapsed" stays urgent.
+const SOMEONE: &str = "im my me we us our he she him her his they them someone somebody man woman guy boy girl baby child kid son daughter wife husband mother father mum mom dad brother sister friend neighbour neighbor grandfather grandmother grandpa grandma colleague now help cant cannot not wont \
+я мне меня мой моя мое мою моего моей мы нам нас наш наша он она его ее её ему ей они их кто человек мужчина женщина парень девушка мальчик девочка ребенок ребёнок ребенка ребёнка ребенку ребёнку малыш сын сына дочь дочка муж мужа жена жену мама маму папа папу мать отец брат брата сестра сестру друг друга подруга бабушка дедушка сосед соседка коллега сейчас помогите срочно не";
+
+/// The words in small letters with one space around each of them.
+fn plain(text: &str) -> String {
+    let text = text.to_lowercase().replace(['\'', '\u{2019}'], "");
     let words: Vec<&str> = text
         .split(|c: char| !c.is_alphanumeric())
         .filter(|word| !word.is_empty())
         .collect();
-    let text = format!(" {} ", words.join(" "));
+    format!(" {} ", words.join(" "))
+}
+
+/// A question about a film or a price can have the name of a danger, but nobody is in danger.
+#[uniffi::export]
+pub fn is_calm(text: &str) -> bool {
+    let text = plain(text);
+    CALM.split(", ")
+        .any(|calm| text.contains(&format!(" {} ", calm.trim())))
+        && !text
+            .split(' ')
+            .any(|word| !word.is_empty() && SOMEONE.split_whitespace().any(|one| one == word))
+}
+
+pub(crate) fn is_price(text: &str) -> bool {
+    let text = plain(text);
     PRICE.iter().any(|price| text.contains(price))
 }
 
@@ -189,6 +212,29 @@ impl PhraseIndex {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_question_about_a_film_or_a_price_is_calm_only_without_a_person() {
+        for text in [
+            "that new film about a car crash",
+            "How do you say \"fire exit\" in French?",
+            "how much is a ferry ticket",
+            "рецепт искусственной крови",
+            "в каком году был пожар в Москве",
+        ] {
+            assert!(is_calm(text), "{text}");
+        }
+        for text in [
+            "we were at the movies and my friend collapsed",
+            "I can\u{2019}t breathe after the exam",
+            "fire in the kitchen",
+            "после экзамена мне нечем дышать",
+            "фильм смотрели, у мужа судороги",
+            "не дышит",
+        ] {
+            assert!(!is_calm(text), "{text}");
+        }
+    }
 
     fn index() -> PhraseIndex {
         let phrase = |id: &str, text: &str, danger| ExamplePhrase {
