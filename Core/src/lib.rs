@@ -6,6 +6,7 @@ mod departure;
 mod energy;
 mod exchange;
 mod fridge;
+mod fuel;
 mod guides;
 mod languages;
 mod link;

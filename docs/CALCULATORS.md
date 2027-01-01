@@ -27,3 +27,14 @@ All sources were read on 1 January 2027.
 | 1 litre of water weighs 1 kg | [USGS](https://www.usgs.gov/water-science-school/science/water-density) | The container is a separate item |
 
 The user can enter a tested limit in place of these percentages. A change between the body weight and a tested limit clears the field, and so does a change between an item and water. A person without a weight has an unknown limit and receives nothing. The core moves one item at a time from the largest excess to the largest free capacity. It selects the lightest item that is sufficient, or else the heaviest item that fits. No move puts another person above the limit. An item that the user marks stays with its carrier. The result is one possible division and not always the best one. The screen shows the excess that remains. The core adds whole micrograms, so a load of whole pounds can be equal to the limit.
+
+## Cooking fuel
+
+[CookingFuelView](../Luchina/Features/Tools/CookingFuelView.swift), [fuel.rs](../Core/src/fuel.rs). Guide: `cook-without-power`.
+
+The input is the user's own measurement: the weight of the canister before and after a number of boils. There is no default consumption, because the stoves, pots and conditions differ. There is no default for the empty weight, because published weights of the same size differ.
+
+- Each weight can be wrong by one step of the scale. If the difference is less than ten steps, the tool gives no result and asks for a longer test.
+- The higher use includes the margin of one third.
+- For more wind, colder air or snow, the higher use is 4 times the measurement. [MSR](https://cascadedesigns.com/blogs/msr-gear-guides/stoves-101-how-much-fuel-should-i-carry), a stove manufacturer, gives 3 to 4 times.
+- The first line of the screen tells the user to use the stove only outdoors, at least 20 feet from windows. The source is [Ready.gov](https://www.ready.gov/power-outages).
