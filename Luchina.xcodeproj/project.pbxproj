@@ -42,6 +42,7 @@
 		0DA3821DB917C728F024B2A2 /* Maps.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDA58C09C4537A811BD2A3F /* Maps.swift */; };
 		0EBBB127755F2DAA476D067F /* search-queries.json in Resources */ = {isa = PBXBuildFile; fileRef = 24E69F682596ED76CA7F9B96 /* search-queries.json */; };
 		0F46B9ED759B125A9A6F360C /* OfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDD8F072D94117C7E845467 /* OfferView.swift */; };
+		101542A3209254D7EE5B0E01 /* RouteHazardStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988FE8E98C5685906107AEDA /* RouteHazardStudies.swift */; };
 		10C1BF76424947A35F5A5068 /* AstronomyEngine-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A5E4753475CD8D551C7D82ED /* AstronomyEngine-LICENSE.txt */; };
 		11458894B35F78879C4B3036 /* Rooms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2BBF3F9A0F071E5B6CA1A0 /* Rooms.swift */; };
 		11D3BC33C255DA7DD6C70110 /* MorseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73AF5E70D9280E7DD6C97D70 /* MorseView.swift */; };
@@ -326,6 +327,7 @@
 		99596CE8DCB70FB4BA0FE26B /* PhrasebookFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3FD1EAA443C0EF59ABCB184 /* PhrasebookFlowTests.swift */; };
 		9A0FAD5DAB9B134BBD58D283 /* andorra-places.json in Resources */ = {isa = PBXBuildFile; fileRef = 56B9E6B256145547B4D1E3AB /* andorra-places.json */; };
 		9B6DC5DCC2A75C35198A729C /* RegionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D6B7E9E3DCA7C6176E9E059 /* RegionalTests.swift */; };
+		9B727D604AE93D8D8DD9B8F8 /* HomeHazardStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB371D959B775D5D5B0CF630 /* HomeHazardStudies.swift */; };
 		9C339AD02981846EF47B408A /* GemmaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BE0D66CBAD6946D71A0820B /* GemmaModel.swift */; };
 		9C4723C39EADD05909E07DEB /* GuideTranslations in Resources */ = {isa = PBXBuildFile; fileRef = 6EDFD7572D30C1058AE07192 /* GuideTranslations */; };
 		9CA1FA2EF21F3953DF403904 /* CheckIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1778A4BAFC35F9EA559285E /* CheckIn.swift */; };
@@ -874,6 +876,7 @@
 		97959DCED8E2114AABD78089 /* SceneModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneModelTests.swift; sourceTree = "<group>"; };
 		9822B42BA7A6866BF8755C75 /* MapLibre-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "MapLibre-LICENSE.txt"; sourceTree = "<group>"; };
 		985A2E4E8B455944EC5233B6 /* SearchResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResults.swift; sourceTree = "<group>"; };
+		988FE8E98C5685906107AEDA /* RouteHazardStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteHazardStudies.swift; sourceTree = "<group>"; };
 		9AA3F4F47FB8F8DF4B8F0D84 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		9B3E0B0A0303EB92BCFFE550 /* BagScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BagScene.swift; sourceTree = "<group>"; };
 		9C753E718C7B6486046F9A5B /* ChildCPRStories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChildCPRStories.swift; sourceTree = "<group>"; };
@@ -987,6 +990,7 @@
 		CA72CA080AAF67A89EE0450E /* WaterSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterSearch.swift; sourceTree = "<group>"; };
 		CA9B72D3EC8B32D285BA5018 /* NoticeFacts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeFacts.swift; sourceTree = "<group>"; };
 		CB3662E9D17533010ACA3AEE /* MessageComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageComposer.swift; sourceTree = "<group>"; };
+		CB371D959B775D5D5B0CF630 /* HomeHazardStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeHazardStudies.swift; sourceTree = "<group>"; };
 		CC4818DBE23AB9D93FAE19B3 /* andorra-routes.tar.xz */ = {isa = PBXFileReference; path = "andorra-routes.tar.xz"; sourceTree = "<group>"; };
 		CC799072A8DA5050AFC4CBE3 /* CPRStoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPRStoryTests.swift; sourceTree = "<group>"; };
 		CCDBE228E18F27D200D65708 /* BookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookView.swift; sourceTree = "<group>"; };
@@ -1652,6 +1656,7 @@
 				1E72D2084B2C7365BEDD6C36 /* GroundBodyStudies.swift */,
 				71FB29DA089C1735352B6A18 /* HandStudies.swift */,
 				7543FDA2A8242CE490FE687F /* HeatSourceStudies.swift */,
+				CB371D959B775D5D5B0CF630 /* HomeHazardStudies.swift */,
 				75ED53EED1C1BEF84FEA6E2A /* HouseholdStudies.swift */,
 				657AAB43AA5C02E6930329C9 /* HumanJoints.swift */,
 				0628AE66E31AF55E079EA840 /* HumanScenes.swift */,
@@ -1680,6 +1685,7 @@
 				56AAAA04F26C9710FEE19669 /* RinseBodyStudies.swift */,
 				22707F686209E50167DE902A /* RiverRig.swift */,
 				A41B086C62B71621DC8918CC /* RoadsideStudies.swift */,
+				988FE8E98C5685906107AEDA /* RouteHazardStudies.swift */,
 				2BDDE96CF009681165AE0BA0 /* RoutePairStudies.swift */,
 				38B135D7341481F2C9337417 /* SceneDrawing.swift */,
 				C7B3706A71796431D1157A03 /* SceneMaterials.swift */,
@@ -2318,6 +2324,7 @@
 				3C276D2ED1789C331A6EA056 /* HeatSourceStudies.swift in Sources */,
 				70D01CD87ECE1AD343BDD708 /* HelplineSection.swift in Sources */,
 				2A864CA30346A3F9179D8C5C /* HomeDrawing.swift in Sources */,
+				9B727D604AE93D8D8DD9B8F8 /* HomeHazardStudies.swift in Sources */,
 				16800E4629BB58EF1C10A602 /* HomePaper.swift in Sources */,
 				F5D42F0E30B151FE72064FA5 /* HomePlan.swift in Sources */,
 				33690549BF904C08381B931D /* HomePlanView.swift in Sources */,
@@ -2425,6 +2432,7 @@
 				C7D4224D3660F81249C41975 /* RoomScanner.swift in Sources */,
 				69F2B0B439D6401B46311819 /* RoomSketch.swift in Sources */,
 				11458894B35F78879C4B3036 /* Rooms.swift in Sources */,
+				101542A3209254D7EE5B0E01 /* RouteHazardStudies.swift in Sources */,
 				D6D9BAAB254CA1B969C1247E /* RoutePairStudies.swift in Sources */,
 				41E3ACD32B148AB62AB04585 /* RouteView.swift in Sources */,
 				EFBE9D114287AFD1ECF593F0 /* Routes.swift in Sources */,
