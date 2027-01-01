@@ -134,6 +134,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case listeningPause, offerChoices, supportRemains
     case imageFingerprint, otherDevice
     case groundGradient, reverseSupply, wetPanel, exhaustPath, cableHeating, swollenCell, usableCharge, daylightArray, coolerSeal
+    case quakeHazards, wallFixing, shelfLatch, bedClear, sinkDrip, snowVent, sealedRoom, pramCover
+    case clearPath, emptyCot, snowTailpipe, closedBridge, hiddenWashout, behindBarrier, mudflowValley, threeRoutes
+    case canDamage, probeCenter, rawBelow, shallowBoxes, cupLevel, coolerPacks, wetInside, beltedCarrier
+    case upperWindow, openSky, toothCrown, sealedPart, coldCloth, dogTowels
 
     var id: String { rawValue }
 
@@ -402,6 +406,19 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ("Water and sanitation", [.waterCircuits, .separateWater, .washStation, .linedBucket, .cleanBoundary]),
         ("Power outage", [
             .groundGradient, .reverseSupply, .wetPanel, .exhaustPath, .cableHeating, .swollenCell, .usableCharge, .daylightArray, .coolerSeal,
+        ]),
+        ("Safety at home", [
+            .quakeHazards, .wallFixing, .shelfLatch, .bedClear, .sinkDrip, .snowVent, .sealedRoom, .pramCover,
+            .clearPath, .emptyCot,
+        ]),
+        ("Roads and routes", [
+            .snowTailpipe, .closedBridge, .hiddenWashout, .behindBarrier, .mudflowValley, .threeRoutes,
+        ]),
+        ("Food storage and feeding", [
+            .canDamage, .probeCenter, .rawBelow, .shallowBoxes, .cupLevel, .coolerPacks, .wetInside,
+        ]),
+        ("Care, transport and signal", [
+            .beltedCarrier, .upperWindow, .openSky, .toothCrown, .sealedPart, .coldCloth, .dogTowels,
         ]),
     ]
 
@@ -1230,6 +1247,36 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .usableCharge: "battery.50"
         case .daylightArray: "sun.max"
         case .coolerSeal: "snowflake"
+        case .quakeHazards: "house"
+        case .wallFixing: "cabinet"
+        case .shelfLatch: "lock"
+        case .bedClear: "bed.double"
+        case .sinkDrip: "spigot"
+        case .snowVent: "wind.snow"
+        case .sealedRoom: "door.left.hand.closed"
+        case .pramCover: "stroller"
+        case .clearPath: "figure.walk"
+        case .emptyCot: "bed.double.fill"
+        case .snowTailpipe: "car.rear"
+        case .closedBridge: "road.lanes"
+        case .hiddenWashout: "water.waves"
+        case .behindBarrier: "car.side"
+        case .mudflowValley: "mountain.2"
+        case .threeRoutes: "arrow.triangle.branch"
+        case .canDamage: "takeoutbag.and.cup.and.straw"
+        case .probeCenter: "thermometer.medium"
+        case .rawBelow: "refrigerator"
+        case .shallowBoxes: "square.split.2x1"
+        case .cupLevel: "cup.and.saucer"
+        case .coolerPacks: "snowflake"
+        case .wetInside: "drop"
+        case .beltedCarrier: "car"
+        case .upperWindow: "antenna.radiowaves.left.and.right"
+        case .openSky: "dot.radiowaves.up.forward"
+        case .toothCrown: "mouth"
+        case .sealedPart: "cross.case"
+        case .coldCloth: "bandage"
+        case .dogTowels: "pawprint"
         }
     }
 
@@ -1746,6 +1793,36 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .usableCharge: app.text("Battery reserve", table: "Visualizations")
         case .daylightArray: app.text("Solar panels", table: "Visualizations")
         case .coolerSeal: app.text("Fridge door", table: "Visualizations")
+        case .quakeHazards: app.text("Places to avoid indoors", table: "Visualizations")
+        case .wallFixing: app.text("Cupboard fixed to the wall", table: "Visualizations")
+        case .shelfLatch: app.text("Latch and low shelf", table: "Visualizations")
+        case .bedClear: app.text("Bed away from the window", table: "Visualizations")
+        case .sinkDrip: app.text("Tap and pipe in the cold", table: "Visualizations")
+        case .snowVent: app.text("Snow and the gas vent", table: "Visualizations")
+        case .sealedRoom: app.text("Sealed room", table: "Visualizations")
+        case .pramCover: app.text("Covered pram", table: "Visualizations")
+        case .clearPath: app.text("Clear path to the door", table: "Visualizations")
+        case .emptyCot: app.text("Empty cot", table: "Visualizations")
+        case .snowTailpipe: app.text("Snow on the tailpipe", table: "Visualizations")
+        case .closedBridge: app.text("Closed bridge", table: "Visualizations")
+        case .hiddenWashout: app.text("Hole under the water", table: "Visualizations")
+        case .behindBarrier: app.text("Waiting behind the barrier", table: "Visualizations")
+        case .mudflowValley: app.text("Mudflow in the valley", table: "Visualizations")
+        case .threeRoutes: app.text("Three routes", table: "Visualizations")
+        case .canDamage: app.text("Hidden can damage", table: "Visualizations")
+        case .probeCenter: app.text("Thermometer in meat", table: "Visualizations")
+        case .rawBelow: app.text("Raw food on the bottom shelf", table: "Visualizations")
+        case .shallowBoxes: app.text("Leftovers in shallow containers", table: "Visualizations")
+        case .cupLevel: app.text("Milk level in a small cup", table: "Visualizations")
+        case .coolerPacks: app.text("Milk in a cooler", table: "Visualizations")
+        case .wetInside: app.text("Wet inside surfaces", table: "Visualizations")
+        case .beltedCarrier: app.text("Pet carrier on a car seat", table: "Visualizations")
+        case .upperWindow: app.text("Radio at an upper window", table: "Visualizations")
+        case .openSky: app.text("Open sky for a satellite", table: "Visualizations")
+        case .toothCrown: app.text("Permanent tooth", table: "Visualizations")
+        case .sealedPart: app.text("Sealed container in ice", table: "Visualizations")
+        case .coldCloth: app.text("Cloth under a cold pack", table: "Visualizations")
+        case .dogTowels: app.text("Wet towels on a dog", table: "Visualizations")
         }
     }
 
@@ -2280,6 +2357,36 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .usableCharge: app.text("With a larger load the charge reaches the reserve sooner.", table: "Visualizations")
         case .daylightArray: app.text("Sunlight can energize panels during a power cut.", table: "Visualizations")
         case .coolerSeal: app.text("Keep the door closed to retain cold air.", table: "Visualizations")
+        case .quakeHazards: app.text("Stay away from the window, shelves and doorway.", table: "Visualizations")
+        case .wallFixing: app.text("The unfixed cupboard falls. Brackets hold the other one.", table: "Visualizations")
+        case .shelfLatch: app.text("Keep heavy things low. Fit a latch on the door.", table: "Visualizations")
+        case .bedClear: app.text("No heavy picture above the bed. No window beside it.", table: "Visualizations")
+        case .sinkDrip: app.text("Let the tap drip. Open the cupboard.", table: "Visualizations")
+        case .snowVent: app.text("If snow blocks the vent, turn the unit off.", table: "Visualizations")
+        case .sealedRoom: app.text("Cover the door, vent and window. Tape every edge.", table: "Visualizations")
+        case .pramCover: app.text("Dry fabric traps heat. Do not cover the pram with it.", table: "Visualizations")
+        case .clearPath: app.text("Remove rugs and cables from the path.", table: "Visualizations")
+        case .emptyCot: app.text("Take out the pillow, blanket, toy and bumper.", table: "Visualizations")
+        case .snowTailpipe: app.text("Clear the snow before each engine start.", table: "Visualizations")
+        case .closedBridge: app.text("Do not drive around the barrier or onto the bridge.", table: "Visualizations")
+        case .hiddenWashout: app.text("Water can hide a missing part of the road.", table: "Visualizations")
+        case .behindBarrier: app.text("Wait well away. Do not stand between the car and traffic.", table: "Visualizations")
+        case .mudflowValley: app.text("Keep away from the valley floor and low places.", table: "Visualizations")
+        case .threeRoutes: app.text("Plan a main route, another road and a walking route.", table: "Visualizations")
+        case .canDamage: app.text("Turn each can. Reject a swollen, dented, rusty or leaking one.", table: "Visualizations")
+        case .probeCenter: app.text("Put the tip in the thickest part, away from bone.", table: "Visualizations")
+        case .rawBelow: app.text("Keep sealed raw meat below ready-to-eat food.", table: "Visualizations")
+        case .shallowBoxes: app.text("Divide the food soon. A thin layer cools faster.", table: "Visualizations")
+        case .cupLevel: app.text("Fill the cup no more than two-thirds full.", table: "Visualizations")
+        case .coolerPacks: app.text("Put frozen packs around the milk. Close the lid.", table: "Visualizations")
+        case .wetInside: app.text("Close the container. Shake until the solution wets every inside surface.", table: "Visualizations")
+        case .beltedCarrier: app.text("Secure the carrier. A loose one moves when the car stops.", table: "Visualizations")
+        case .upperWindow: app.text("Walls, hills and distance weaken the link. Test it.", table: "Visualizations")
+        case .openSky: app.text("Trees, slopes and buildings can block the signal.", table: "Visualizations")
+        case .toothCrown: app.text("Hold only the crown. Do not touch the root.", table: "Visualizations")
+        case .sealedPart: app.text("The part must not touch the ice or freeze.", table: "Visualizations")
+        case .coldCloth: app.text("Keep cloth between the cold pack and the skin.", table: "Visualizations")
+        case .dogTowels: app.text("Put them around the neck, under the front legs and in the groin.", table: "Visualizations")
         }
     }
 
@@ -2765,6 +2872,36 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .usableCharge: drawing.usableCharge(t)
         case .daylightArray: drawing.daylightArray(t)
         case .coolerSeal: drawing.coolerSeal(t)
+        case .quakeHazards: drawing.quakeHazards(t)
+        case .wallFixing: drawing.wallFixing(t)
+        case .shelfLatch: drawing.shelfLatch(t)
+        case .bedClear: drawing.bedClear(t)
+        case .sinkDrip: drawing.sinkDrip(t)
+        case .snowVent: drawing.snowVent(t)
+        case .sealedRoom: drawing.sealedRoom(t)
+        case .pramCover: drawing.pramCover(t)
+        case .clearPath: drawing.clearPath(t)
+        case .emptyCot: drawing.emptyCot(t)
+        case .snowTailpipe: drawing.snowTailpipe(t)
+        case .closedBridge: drawing.closedBridge(t)
+        case .hiddenWashout: drawing.hiddenWashout(t)
+        case .behindBarrier: drawing.behindBarrier(t)
+        case .mudflowValley: drawing.mudflowValley(t)
+        case .threeRoutes: drawing.threeRoutes(t)
+        case .canDamage: drawing.canDamage(t)
+        case .probeCenter: drawing.probeCenter(t)
+        case .rawBelow: drawing.rawBelow(t)
+        case .shallowBoxes: drawing.shallowBoxes(t)
+        case .cupLevel: drawing.cupLevel(t)
+        case .coolerPacks: drawing.coolerPacks(t)
+        case .wetInside: drawing.wetInside(t)
+        case .beltedCarrier: drawing.beltedCarrier(t)
+        case .upperWindow: drawing.upperWindow(t)
+        case .openSky: drawing.openSky(t)
+        case .toothCrown: drawing.toothCrown(t)
+        case .sealedPart: drawing.sealedPart(t)
+        case .coldCloth: drawing.coldCloth(t)
+        case .dogTowels: drawing.dogTowels(t)
         }
         return drawing
     }

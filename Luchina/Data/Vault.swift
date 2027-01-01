@@ -259,6 +259,7 @@ final class Session {
             next.updateExpectations(from: household)
             next.updateRevision(from: household)
             next.removePeers(after: household)
+            next.stopSharedLocations()
             guard next.files.subtracting(household.files).isSubset(of: files.keys), next.files.isSuperset(of: files.keys) else { throw VaultError.corrupted }
             try vault.write(next, files: files, removing: household.files.subtracting(next.files), reserve: reserve)
             self.household = next

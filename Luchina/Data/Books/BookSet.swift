@@ -55,4 +55,7 @@ enum BookSet {
 extension InstalledPackage {
     /// The file of the book, or nil if the package has none.
     var book: URL? { manifest.files.first { $0.path.hasSuffix(".zim") }.flatMap { url($0.path) } }
+
+    /// The license and the notice that the license of a book requires beside its copy. The limit keeps a wrong package from filling the memory.
+    var bookTexts: [PackageManifest.File] { manifest.files.filter { $0.path.hasSuffix(".txt") && $0.size <= 1_000_000 } }
 }

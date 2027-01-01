@@ -19,7 +19,7 @@ final class BookFlowTests: XCTestCase {
     }
 
     private func publish(_ server: PackageServer, _ id: String, _ data: Data, language: String = "ru", version: Int = 1) {
-        server.publish(TestPackage(id: id, version: version, type: "book", files: ["book.zim": data], changes: [
+        server.publish(TestPackage(id: id, version: version, type: "book", files: ["book.zim": data, "LICENSE.txt": Data("Synthetic license text".utf8)], changes: [
             "name": ["en": "Synthetic \(id)", "ru": "Учебная книга"], "languages": [language], "license": "CC-BY-SA-4.0", "attribution": "Test authors",
         ]))
     }
@@ -89,6 +89,13 @@ final class BookFlowTests: XCTestCase {
         capture("search")
         hit.tap()
         XCTAssertTrue(app.webViews.staticTexts["Старый маяк"].waitForExistence(timeout: 8))
+        // The text of the license is in the package, so it is readable without a connection.
+        tap(app.buttons["book.info"])
+        tap(app.buttons["book.text.LICENSE.txt"])
+        XCTAssertTrue(text("Synthetic license text").waitForExistence(timeout: 8))
+        capture("license")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.navigationBars.buttons["Закрыть"])
         // Books are not a part of Urgent.
         tap(app.buttons["public.urgent"].firstMatch)
         XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
@@ -180,6 +187,26 @@ final class BookFlowTests: XCTestCase {
         capture("damaged")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.descendants(matching: .any)["books.notice"].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    func testRemovesABookAfterAConfirmation() throws {
+        let server = try PackageServer()
+        try publish(server, "book.wikivoyage.en", book(), language: "en")
+        open(server)
+        tap(app.buttons["books.choose"])
+        tap(app.buttons["books.check"])
+        XCTAssertTrue(app.switches["offer.book.wikivoyage.en"].waitForExistence(timeout: 10))
+        tap(app.buttons["books.download"])
+        let row = app.buttons["book.book.wikivoyage.en"]
+        for _ in 0 ..< 12 where !row.waitForExistence(timeout: 5) { app.swipeDown() }
+        row.swipeLeft()
+        tap(app.buttons["Remove"].firstMatch)
+        let confirm = app.buttons["books.remove.confirm"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 8))
+        XCTAssertTrue(row.exists)
+        capture("remove")
+        confirm.tap()
+        XCTAssertTrue(row.waitForNonExistence(timeout: 8))
     }
 
     func testDownloadsAreClosedWithoutKeyInGeorgian() {

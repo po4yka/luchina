@@ -262,9 +262,28 @@ private struct StatusBody: Codable {
     /// The person who uses the sending iPhone is the author.
     let mine: Bool
     let source: ReportSource
-    let location: GeoPoint?
+    var location: GeoPoint?
     /// The position of my own status among all reports of this iPhone. The last one describes the state now, also if an older one is sent later.
     let sequence: UInt64?
+}
+
+extension Exchange {
+    /// Writes each waiting status again without its location. The ID and the counter stay, so the other iPhone accepts only one of the two.
+    fileprivate mutating func removeLocations(at date: Date) {
+        var changed: Set<UUID> = []
+        for index in outgoing.indices where outgoing[index].kind == .status && outgoing[index].withdrawn != true {
+            guard let bytes = outgoing[index].bytes, var event = SignedData(bytes).flatMap({ decodeEvent(bytes: $0.content) }),
+                  var body = try? JSONDecoder().decode(StatusBody.self, from: event.body), body.location != nil else { continue }
+            body.location = nil
+            // Without new bytes, the event must not go out.
+            outgoing[index].bytes = (try? JSONEncoder().encode(body)).flatMap { data in
+                event.body = data
+                return encodeEvent(event: event)
+            }.flatMap { try? keys.sign($0) }
+            changed.insert(outgoing[index].id)
+        }
+        replaceEnvelopes(with: changed, at: date)
+    }
 }
 
 private struct MessageBody: Codable {
@@ -286,10 +305,25 @@ extension Household {
         return result
     }
 
-    mutating func sendReport(_ id: UUID, to peer: UUID, at date: Date = .now) throws {
+    /// The choice in the record of the person who uses this iPhone.
+    var sharesMyLocation: Bool { members.first { $0.id == me }?.sharesLocation == true }
+
+    /// Only my own status can have a location, and only while I agree to share it.
+    func canSendLocation(of report: CheckIn) -> Bool {
+        report.location != nil && sharesMyLocation && report.source == .device && (report.member == nil || report.member == me)
+    }
+
+    /// Without my consent, no event without a receipt keeps a location. An iPhone that has the event already ignores the new content.
+    mutating func stopSharedLocations(at date: Date = .now) {
+        guard !sharesMyLocation else { return }
+        exchange?.removeLocations(at: date)
+    }
+
+    mutating func sendReport(_ id: UUID, to peer: UUID, withLocation: Bool = true, at date: Date = .now) throws {
         guard let index = history.firstIndex(where: { $0.id == id }), let me else { throw ExchangeError.ownerMissing }
         let report = history[index]
         let sequence = self.sequence(at: index)
+        let canSend = canSendLocation(of: report)
         // Each person sends their own status. Another iPhone can carry it only in a sealed envelope, and nobody gets a report about themselves.
         guard report.source != .exchange, exchange?.peer(peer).map({ $0.member != report.member }) != false else { throw ExchangeError.damaged }
         try withExchange { exchange in
@@ -303,7 +337,7 @@ extension Household {
             let source = report.source == .device && (author != me || member != me) ? .other : report.source
             let body = StatusBody(id: id, kind: report.kind, place: place, created: report.created.milliseconds,
                                   member: member == me ? nil : member, author: author == me ? nil : author, mine: author == me,
-                                  source: source, location: report.location, sequence: source == .device ? sequence : nil)
+                                  source: source, location: withLocation && canSend ? report.location : nil, sequence: source == .device ? sequence : nil)
             _ = try exchange.queue(.status, item: id, body: body, to: peer, at: date)
         }
     }

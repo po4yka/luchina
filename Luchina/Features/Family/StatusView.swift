@@ -23,7 +23,7 @@ struct ReportLabel: View {
             let current = plan.isCurrent(report, at: tick.date)
             let title = report.title(in: plan, app)
             DetailLabel(title: current ? title : app.text("Earlier report — \(title)", table: "Family"),
-                        detail: report.textDetails(app, at: tick.date),
+                        detail: report.textDetails(app, at: tick.date) + (report.location == nil ? "" : " · " + app.text("Location", table: "Exchange")),
                         symbol: current ? report.kind.symbol : "clock", color: current ? report.kind.color : .gray)
         }
     }
@@ -132,9 +132,9 @@ struct ReportView: View {
                     if let peer = report.device.flatMap({ plan.exchange?.peer($0) }) {
                         LabeledContent(app.text("Sent by the iPhone of", table: "Exchange"), value: peer.person)
                     }
-                    if let location = report.location {
-                        LabeledContent(app.text("Location", table: "Exchange"), value: location.text + " ±" + String(Int(location.accuracy)) + " " + app.text("m", table: "Exchange"))
-                    }
+                }
+                if let location = report.location {
+                    ReportLocation(location: location, time: report.locationTime ?? location.date, name: plan.name(of: report.member ?? plan.me, app))
                 }
                 Section {
                     ForEach(plan.exchange?.deliveries(of: id) ?? []) { item in
@@ -252,7 +252,8 @@ struct CheckInEditor: View {
             let saved = session.update { plan in
                 if plan.me == nil, let owner { plan.setOwner(owner) }
                 var entry = CheckIn(kind: kind, place: place, created: .now, member: plan.me, author: plan.me, device: plan.thisDevice)
-                entry.location = location
+                // The consent can change while this screen is open.
+                if plan.sharesMyLocation { entry.location = location }
                 plan.history.append(entry)
                 report = entry.id
             }
@@ -275,7 +276,7 @@ struct CheckInEditor: View {
             } footer: {
                 Text(app.text("Saving does not notify anyone. After that, you can send the status to a trusted iPhone or prepare an SMS.", table: "Exchange"))
             }
-            if let plan = session.household, plan.members.first(where: { $0.id == plan.me })?.sharesLocation == true {
+            if session.household?.sharesMyLocation == true {
                 LocationField(location: $location)
             }
             if let points = session.household?.points, !points.isEmpty {
