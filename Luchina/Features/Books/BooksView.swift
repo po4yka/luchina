@@ -19,6 +19,7 @@ private extension PackageManifest {
 struct BooksView: View {
     @Environment(\.appLocale) private var app
     var store = PackageStore.shared
+    @State private var removal: PackageManifest?
 
     var body: some View {
         let installed = store.installed.values.filter(\.manifest.isBook)
@@ -42,6 +43,12 @@ struct BooksView: View {
                 NavigationLink(app.text("Share nearby", table: "Sharing")) { SharingView() }.accessibilityIdentifier("books.sharing")
             }
         }
+        .confirmationDialog(removal.map { app.text("Remove \($0.title(app))?", table: "Packages") } ?? "", isPresented: Binding(get: { removal != nil }, set: { if !$0 { removal = nil } }),
+                            titleVisibility: .visible, presenting: removal) { book in
+            Button(app.text("Remove"), role: .destructive) { store.remove(book.id) }.accessibilityIdentifier("books.remove.confirm")
+        } message: { _ in
+            Text(app.text("The files are deleted. You need a connection to download them again.", table: "Packages"))
+        }
         .navigationTitle(app.text("Books", table: "Books"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -55,7 +62,10 @@ struct BooksView: View {
                         DetailLabel(title: package.manifest.title(app),
                                     detail: (package.manifest.languages ?? []).map(app.bookLanguage).joined(separator: ", ") + " · " + package.manifest.published,
                                     symbol: symbol)
-                    }.accessibilityIdentifier("book.\(package.id)")
+                    }
+                    .accessibilityIdentifier("book.\(package.id)")
+                    // Not the destructive role: the list would hide the row before the user confirms.
+                    .swipeActions { Button(app.text("Remove"), systemImage: "trash") { removal = package.manifest }.tint(.red) }
                 }
             }
         }

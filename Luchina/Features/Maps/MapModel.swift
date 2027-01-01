@@ -33,21 +33,25 @@ final class MapModel {
     }
 
     struct Command: Equatable {
-        enum Action { case show(CLLocationCoordinate2D), zoom(Double), fit([CLLocationCoordinate2D]), area }
+        enum Action { case show(CLLocationCoordinate2D), follow(CLLocationCoordinate2D), zoom(Double), fit([CLLocationCoordinate2D]), area }
         let id = UUID()
         let action: Action
         static func == (a: Self, b: Self) -> Bool { a.id == b.id }
     }
 
     /// A screen that another tab asks the map to open.
-    enum Opening: Equatable { case places(PlaceKind), route(Destination) }
+    enum Opening: Equatable { case places(PlaceKind), route(Destination), point(Destination) }
 
     private(set) var state = State.loading
     var opening: Opening? { didSet { if opening != nil { openings += 1 } } }
     /// A new value removes the screens above the map, because the map finds a route only while it is visible.
     private(set) var openings = 0
     var origin = Origin.center { didSet { locationFailed = false } }
-    var selected: Place?
+    var selected: Place? { didSet { if selected != nil { address = nil } } }
+    /// An address that the user wants to see.
+    private(set) var address: CLLocationCoordinate2D?
+    /// The map moves with the live position until the user moves the map.
+    var follows = false
     /// The middle of the visible map.
     var center: CLLocationCoordinate2D?
     @ObservationIgnored var zoom: Double?
@@ -56,12 +60,16 @@ final class MapModel {
     var drawingFailed = false
     private(set) var command: Command?
     private(set) var destination: Destination?
+    /// One position from a family status. It stays when the user selects another map.
+    private(set) var marked: Destination?
     var mode = RouteMode.walking
     private(set) var route = RouteState.none
     private(set) var isLocating = false
     private(set) var locationFailed = false
     /// The map showed the meeting points or a private route, so its position can tell where they are. This stays after the user removes the route.
     @ObservationIgnored private var showedPrivate = false
+    /// The map showed a family position. A start from the middle of the map can be exactly this position, also after the mark is removed.
+    @ObservationIgnored private var showedMark = false
     /// After a lock, the start stays only for the public route.
     @ObservationIgnored private var keepsStart = false
     @ObservationIgnored private var request = 0
@@ -154,13 +162,48 @@ final class MapModel {
         removeRoute()
         // The engine keeps the file of the old map open.
         Task { await RouteEngine.shared.close() }
-        (origin, selected, center, zoom, command) = (.center, nil, nil, nil, nil)
+        (origin, selected, address, center, zoom, command) = (.center, nil, nil, nil, nil, nil)
         (isDrawn, drawingFailed, locationFailed, showedPrivate) = (false, false, false, false)
+        showedMark = false
+        if let marked { mark(marked) }
+    }
+
+    func mark(_ destination: Destination) {
+        // The live position must not move the map away from the mark.
+        (marked, follows) = (destination, false)
+        if destination.isPrivate { (showedPrivate, showedMark) = (true, true) }
+        guard area?.header.contains(destination.coordinate) == true else { return }
+        // A new map view starts at this position. A visible one needs the command.
+        (center, zoom, command) = (destination.coordinate, 15.5, Command(action: .show(destination.coordinate)))
+    }
+
+    func removeMark() { marked = nil }
+
+    var isMarkOutside: Bool {
+        guard let area, let marked else { return false }
+        return !area.header.contains(marked.coordinate)
     }
 
     func show(_ place: Place) {
         selected = place
+        follows = false
         command = Command(action: .show(place.coordinate))
+    }
+
+    func show(_ point: CLLocationCoordinate2D) {
+        (selected, address, follows) = (nil, point, false)
+        command = Command(action: .show(point))
+    }
+
+    /// Shows a line of the plan. After a lock, the map goes back to the complete area.
+    func showPrivate(_ line: [CLLocationCoordinate2D]) {
+        (showedPrivate, follows) = (true, false)
+        command = Command(action: .fit(line))
+    }
+
+    func follow(_ point: CLLocationCoordinate2D) {
+        guard follows, area?.header.contains(point) == true else { return }
+        command = Command(action: .follow(point))
     }
 
     /// The start stays at the same point when the user moves the map later.
@@ -171,19 +214,38 @@ final class MapModel {
         self.destination = destination
     }
 
-    /// The user can move the map to a meeting point without a route.
+    /// The user can move the map to a meeting point or a track without a route.
     func showPrivatePins() { showedPrivate = true }
 
     /// A lock can occur while the map is not visible.
     func forgetPrivateRoute() {
-        if case let .route(destination) = opening, destination.isPrivate { opening = nil }
+        switch opening {
+        case let .route(destination), let .point(destination): if destination.isPrivate { opening = nil }
+        case .places, nil: break
+        }
+        if marked?.isPrivate == true { marked = nil }
+        if showedMark, case .point = origin {
+            removeRoute()
+            origin = .center
+        }
+        showedMark = false
         if destination?.isPrivate == true { removeRoute() }
         guard showedPrivate else { return }
-        showedPrivate = false
+        (showedPrivate, follows) = (false, false)
         // The position of the map, and a start from its middle, tell where the meeting point is. A public route keeps its start.
         if destination == nil, case .point = origin { origin = .center }
         keepsStart = destination != nil
         (center, zoom, command) = (nil, nil, Command(action: .area))
+    }
+
+    /// The quick close leaves no place, address or route on the map, also no public one. Each open panel of the map closes.
+    func forgetAll() {
+        keepsStart = false
+        removeRoute()
+        (opening, selected, address, marked, center, zoom) = (nil, nil, nil, nil, nil, nil)
+        (origin, showedPrivate, showedMark, follows, locationFailed) = (.center, false, false, false, false)
+        command = Command(action: .area)
+        openings += 1
     }
 
     func removeRoute() {
@@ -236,7 +298,7 @@ final class MapModel {
 
     private static func position() async -> GeoPoint? {
         switch SensorSimulation.mode {
-        case nil: await LocationField.read()
+        case nil: if case let .found(point) = await LocationReader.read() { point } else { nil }
         case "denied": nil
         default: GeoPoint(latitude: 42.5063, longitude: 1.5218, accuracy: 12, date: .now)
         }

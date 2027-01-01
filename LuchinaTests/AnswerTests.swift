@@ -35,7 +35,7 @@ private let everyGuide = GuideLibrary(files: GuideLibrary.bundledFiles, withdraw
 private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { GuideLibrary.appGuides.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
 
 @MainActor private func ask(_ question: String, _ app: AppLocale = english, books: [InstalledPackage], library: GuideLibrary = everyGuide,
-                            meaning: (@Sendable (String) async -> [GuideMeaning])? = nil) async throws -> AnswerFinder.Result {
+                            meaning: MeaningSource? = nil) async throws -> AnswerFinder.Result {
     let finder = AnswerFinder()
     await finder.ask(question, app: app, library: library, packages: books, meaning: meaning)
     return try #require(finder.result)
@@ -43,11 +43,11 @@ private let appGuides = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
 private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_, hit, _) = passage.target { hit.path } else { nil } }
 
-/// The values that a model gives when one guide is near and all others are far.
-private func near(_ id: String, danger: Bool = false) -> @Sendable (String) async -> [GuideMeaning] {
-    // MeaningModel loads the corpus at initialization. Only the query runs on the one-second clock.
-    let ids = Set(GuideMeaningText.bundled.map(\.id))
-    return { _ in ids.map { GuideMeaning(id: $0, score: $0 == id ? 0.95 : 0.55, danger: $0 == id && danger) } }
+/// The values that a model gives when one guide is near and all others are far. Without a guide, the question is ordinary.
+private func near(_ id: String?, danger: Bool = false, passages: @escaping @Sendable (String, [String]) async -> [Float] = { _, _ in [] }) -> MeaningSource {
+    let texts = Set(GuideMeaningText.bundled.map(\.id)).map { TextMeaning(id: $0, score: $0 == id ? 0.95 : 0.55, danger: $0 == id && danger) }
+    let values = questionMeaning(texts: texts)
+    return MeaningSource(question: { _ in values }, passages: passages)
 }
 
 /// Set TEST_RUNNER_SEARCH_MODEL to a folder with `model.litertlm` and `vectors.bin` for the checks with the real model. On an iPhone, the path starts in the documents of the app.
@@ -81,7 +81,7 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
     }
 
     @Test func aModelOfMeaningMarksDanger() async throws {
-        let id = try #require(GuideMeaningText.bundled.first { $0.danger && $0.id != SearchTerms.call }).id
+        let id = try #require(GuideMeaningText.bundled.first { $0.danger && $0.id != SearchTerms.call }?.id)
         let found = try await ask("zzzz qqqq", books: [], meaning: near(id, danger: true))
         #expect(found.isUrgent && found.evidence.isEmpty)
     }
@@ -97,7 +97,7 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(hidden.isUrgent && hidden.needsReview && hidden.urgent?.id != "choking-infant")
         #expect(hidden.evidence.isEmpty)
 
-        let id = try #require(GuideMeaningText.bundled.first { $0.danger && $0.id != SearchTerms.call }).id
+        let id = try #require(GuideMeaningText.bundled.first { $0.danger && $0.id != SearchTerms.call }?.id)
         await finder.ask("zzzz qqqq", app: english, library: everyGuide, packages: [], meaning: near(id, danger: true))
         #expect(finder.result?.isUrgent == true)
         await finder.ask("zzzz qqqq", app: english, library: everyGuide, packages: [])
@@ -112,6 +112,36 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         }
     }
 
+    @Test func ordinaryQuestionsAreInEachGuideLanguageOneTime() {
+        #expect(Set(OrdinaryQuestions.bundled.keys) == Set(GuidePhrases.bundled.keys))
+        for (language, questions) in OrdinaryQuestions.bundled {
+            #expect(questions.count > 100 && Set(questions).count == questions.count, "\(language)")
+            let phrases = Set(GuidePhrases.bundled[language]?.values.joined().map(\.text) ?? [])
+            #expect(phrases.isDisjoint(with: questions), "\(language)")
+        }
+        #expect(GuideMeaningText.bundled.filter { $0.id == nil }.count == OrdinaryQuestions.bundled.values.joined().count)
+    }
+
+    @Test func anOrdinaryQuestionIsNoEmergencyAndNoAnswer() async throws {
+        for (question, app) in [("How do I hang a heavy picture straight?", english), ("What does a used van cost?", english), ("Сколько стоит новая стиральная машина?", russian)] {
+            let found = try await ask(question, app, books: [], meaning: near(nil))
+            #expect(!found.isEnough && !found.isUrgent, "\(question)")
+        }
+    }
+
+    @Test func aModelOfMeaningConfirmsAPassageOnlyForReading() async throws {
+        let books = try [book("en")], question = "What does a boat ticket cost?"
+        #expect(try await !ask(question, books: books).isEnough)
+        let isTicket: @Sendable (String, [String]) async -> [Float] = { _, passages in passages.map { $0.contains("4 coins") ? 0.9 : 0.5 } }
+        let found = try await ask(question, books: books, meaning: near(nil, passages: isTicket))
+        let first = try #require(found.passages.first)
+        #expect(found.isEnough && first.isEnough && first.text.contains("4 coins"))
+        // No rule checked the words of the question, so the app writes no text about it.
+        #expect(!first.isForModel && found.evidence.isEmpty)
+        // A wrong number is never evidence.
+        #expect(try await !ask("What does boat ticket 77 cost?", books: books, meaning: near(nil, passages: isTicket)).isEnough)
+    }
+
     @Test func aModelOfMeaningDoesNotReplaceAWithdrawnGuide() async throws {
         let found = try await ask("zzzz qqqq", books: [], library: appGuides, meaning: near("water-supply"))
         #expect(!GuideLibrary.appGuides.contains("water-supply") && !found.isEnough && found.passages.isEmpty)
@@ -122,9 +152,9 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
             let words = try await ask(question, books: [])
             for isSlow in [false, true] {
                 let clock = ContinuousClock(), start = clock.now
-                let found = try await ask(question, books: [], meaning: { _ in
+                let found = try await ask(question, books: [], meaning: MeaningSource { _ in
                     if isSlow { try? await Task.sleep(for: .seconds(60)) }
-                    return []
+                    return nil
                 })
                 #expect(clock.now - start < .seconds(10))
                 #expect(found.isUrgent == words.isUrgent && found.urgent?.id == words.urgent?.id && found.isEnough == words.isEnough)
@@ -634,7 +664,8 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
             if kind == "useful" {
                 // The measured rate is in `docs/ANSWERS.md`. This test fails when the rate reaches the target, so that nobody forgets the note.
                 // A little below the measured rate, so that a change cannot make the answers worse without a sign.
-                #expect(rate >= 0.55, "\(rate): \(errors)")
+                // 32 of 59 in English. One question about a camp was "answered" only because a guide about another subject was an answer. The ordinary questions corrected that.
+                #expect(rate >= 0.54, "\(rate): \(errors)")
                 withKnownIssue("LUC-076 is partial: the rate of useful answers is below the target") { #expect(rate >= target, "\(rate): \(errors)") }
             } else {
                 #expect(rate >= target, "\(kind) \(rate): \(errors)")
@@ -662,8 +693,8 @@ func independentQuestions(_ language: String) async throws {
         var counts: [String: Int] = [:]
         for item in items {
             // All values come before the search, so the time limit of the app does not change the numbers.
-            let values = try await model?.near(item.q) ?? []
-            let result = try await ask(item.q, app, books: books, library: library, meaning: { _ in values })
+            let values = try await model?.near(item.q)
+            let result = try await ask(item.q, app, books: books, library: library, meaning: MeaningSource(question: { _ in values }, passages: { (try? await model?.near($0, passages: $1)) ?? [] }))
             var found = result.passages.map { passage in
                 if case let .step(guide, _) = passage.target { "guide:" + guide.id } else { page(passage) ?? "" }
             }
@@ -749,10 +780,11 @@ private func openSearchModel(_ folder: URL) async throws -> MeaningModel {
         var model: MeaningModel?
         print("SEARCH \(start) start", try await clock.measure { model = try await openSearchModel(folder) })
         for question in ["He fell and does not answer", "Сколько воды нужно на неделю?", "Who wrote this song?"] {
-            var found: [GuideMeaning] = []
+            var found: QuestionMeaning?
             let time = try await clock.measure { found = try await model!.near(question) }
-            #expect(found.count > 100 && found.allSatisfy { $0.score.isFinite })
-            print("SEARCH \(question) \(time)", found.max { $0.score < $1.score }?.id ?? "")
+            let guides = try #require(found).guides
+            #expect(guides.count > 100 && guides.allSatisfy { $0.score.isFinite })
+            print("SEARCH \(question) \(time)", guides.max { $0.score < $1.score }?.id ?? "")
         }
         await model?.close()
     }

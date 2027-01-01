@@ -28,7 +28,7 @@ struct PlacesView: View {
                 if !pins.isEmpty {
                     Section(app.text("Meeting points")) {
                         ForEach(pins.indices, id: \.self) { index in
-                            RouteLink(model: model, area: area, destination: Destination(name: pins[index].name, coordinate: pins[index].coordinate, isPrivate: true),
+                            RouteLink(model: model, area: area, destination: Destination(name: pins[index].name, coordinate: pins[index].coordinate, isPrivate: true, isMeetingPoint: true),
                                       title: pins[index].name, close: close)
                         }
                     }
@@ -37,8 +37,9 @@ struct PlacesView: View {
             } else {
                 HitRows(model: model, area: area, kind: nil, search: search, close: close)
             }
+            if !search.allSatisfy(\.isWhitespace) { AddressRows(model: model, area: area, search: search, close: close) }
         }
-        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: app.text("Name, street or type", table: "Maps"))
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: area.addresses == nil ? app.text("Name, street or type", table: "Maps") : app.text("Address, name or type", table: "Navigation"))
         .navigationTitle(app.text("Places", table: "Maps"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }

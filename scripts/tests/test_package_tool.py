@@ -54,6 +54,13 @@ class PackageToolTests(unittest.TestCase):
         self.sign()
         self.assertEqual([file.name for file in (self.output / "map.test" / "1").rglob("*") if file.is_file()], ["a.bin"])
         self.assertIn("map.test version 1 is correct", self.run_tool("verify", public, self.output))
+        # A folder with new packages and the full catalog does not have the files of the other packages.
+        self.sign(id="map.other")
+        (self.output / "map.test" / "1").rename(self.base / "elsewhere")
+        self.assertEqual(self.run_tool("verify", public, self.output, "map.other"), "map.other version 1 is correct")
+        self.run_tool("verify", public, self.output, ok=False)
+        self.assertIn("map.missing", self.run_tool("verify", public, self.output, "map.other", "map.missing", ok=False))
+        (self.base / "elsewhere").rename(self.output / "map.test" / "1")
         catalog = (self.output / "catalog.json").read_bytes()
         self.sign(ok=False)
         self.sign(ok=False, id="../other", version=2)

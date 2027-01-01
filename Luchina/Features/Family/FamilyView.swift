@@ -85,9 +85,9 @@ struct FamilyView: View {
                 ForEach(plan.myUpdates.reversed()) { event in
                     NavigationLink { ReportView(id: event.id) } label: {
                         ReportLabel(plan: plan, report: event)
-                    }
+                    }.accessibilityIdentifier("family.update")
                     Button(app.text("Send the status", table: "Exchange"), systemImage: "paperplane") { sending = event }
-                        .accessibilityHint(event.text(app)).accessibilityIdentifier("family.send")
+                        .accessibilityHint(event.text(app, withLocation: false)).accessibilityIdentifier("family.send")
                 }
             } header: {
                 Text(app.text("My updates"))

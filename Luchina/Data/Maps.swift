@@ -183,6 +183,8 @@ struct PlaceIndex: Sendable {
 struct SavedArea: Identifiable, Sendable {
     static let placesPath = "places.json"
     static let routesPath = "routes.tar"
+    static let roadsPath = "roads.json"
+    static let addressesPath = "addresses.sqlite"
 
     let manifest: PackageManifest
     let tiles: URL
@@ -194,6 +196,9 @@ struct SavedArea: Identifiable, Sendable {
     let routes: RouteTiles?
     /// The map has road tiles, but the side of the traffic is wrong or not known.
     let routesRefused: Bool
+    /// The streets and house numbers. Earlier maps have none.
+    let addresses: AddressIndex?
+    let addressesFailed: Bool
 
     var id: String { "\(manifest.id)/\(manifest.version)" }
 
@@ -203,9 +208,13 @@ struct SavedArea: Identifiable, Sendable {
         manifest = package.manifest
         self.tiles = tiles
         let road = package.manifest.files.first { $0.path == Self.routesPath }
-        let isRightSide = RouteTiles.isRightSide(package.manifest.regions)
-        routes = if isRightSide, let road, let url = package.url(Self.routesPath) { RouteTiles(url: url, size: road.size, sha256: road.sha256) } else { nil }
-        routesRefused = road != nil && !isRightSide
+        let facts = package.url(Self.roadsPath).map { (try? Data(contentsOf: $0)) ?? Data() }
+        let side = RouteTiles.side(of: package.manifest.regions, facts: facts)
+        routes = if let side, let road, let url = package.url(Self.routesPath) { RouteTiles(url: url, size: road.size, sha256: road.sha256, side: side) } else { nil }
+        routesRefused = road != nil && side == nil
+        let file = package.url(Self.addressesPath)
+        addresses = file.flatMap { try? AddressIndex($0) }
+        addressesFailed = file != nil && addresses == nil
         if let url = package.url(Self.placesPath) {
             let entry = package.manifest.files.first { $0.path == Self.placesPath }
             let index = (entry?.size ?? 0) <= PlaceIndex.sizeLimit ? try? PlaceIndex(Data(contentsOf: url)) : nil

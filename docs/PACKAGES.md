@@ -146,6 +146,8 @@ Only the owner of the project does this. The tool uses the same rules as the app
     ./scripts/package.sh verify "public key" output/
     ```
 
+    If the folder has the full catalog but only the files of some packages, add the IDs of these packages to the command.
+
 Keep two copies of the private key in different places. The file is not encrypted. Never put it in the repository, in a CI secret or on the server.
 
 ### Change the key
