@@ -25,6 +25,7 @@ mod speech;
 mod storm;
 mod units;
 mod water;
+mod weather;
 
 uniffi::setup_scaffolding!();
 

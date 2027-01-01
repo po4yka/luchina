@@ -27,6 +27,7 @@ import SwiftUI
         .measure,
         .container,
         .storm,
+        .feltTemperature,
         .fridge,
         .cookingFuel,
         .heating,

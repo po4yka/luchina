@@ -60,6 +60,7 @@
 		1708D69FE97A6E22AD61142D /* Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20B18F65A1364D037AC5EEB /* Shortcuts.swift */; };
 		17DE1CF712483FD137EB4748 /* QuakeRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E7C95B096DD0D672F20D96 /* QuakeRules.swift */; };
 		1BC2C32BBA415AAE2C3A1FFA /* Texts.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA06E94D387BB9F09F96F16C /* Texts.swift */; };
+		1BC8B6FC90518C217D8AFFEB /* FeltTemperatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57B294659B5F7F784D6EE57A /* FeltTemperatureView.swift */; };
 		1BDE3C0774E26C78CE6A612D /* Documents.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C71CA818E14DCB1374AF8C99 /* Documents.xcstrings */; };
 		1C67ECF3CDA3706331C2EF60 /* book.zim in Resources */ = {isa = PBXBuildFile; fileRef = 00C1C3C93B9A31A61592D5AC /* book.zim */; };
 		1C8FBC6D54994270DD39513B /* Guides.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 52F1B9603EBD68BB1E2EF45E /* Guides.xcstrings */; };
@@ -206,6 +207,7 @@
 		57E2F2A3D1F257BC6289EAE0 /* LabelRecognition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 199980D954F3400A078BE1D5 /* LabelRecognition.swift */; };
 		59C4450E89870EBABEA8AAF9 /* NoticeFacts.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA9B72D3EC8B32D285BA5018 /* NoticeFacts.swift */; };
 		5A52D5E76A031EC1714DD8CA /* second.usdz in Resources */ = {isa = PBXBuildFile; fileRef = AAEA5571D9F4883B80A01EC6 /* second.usdz */; };
+		5A9D422C22363D2181EF7044 /* FeltTemperature.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 917F9B990BF945636864C489 /* FeltTemperature.xcstrings */; };
 		5A9E55A4C7FB6D75750F37C8 /* FridgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E27B5495390E1197F414AD /* FridgeView.swift */; };
 		5B5D7A34EFE78935F045ADC3 /* andorra-places.json in Resources */ = {isa = PBXBuildFile; fileRef = 56B9E6B256145547B4D1E3AB /* andorra-places.json */; };
 		5C7AC595DBE249DDA0E19F01 /* RouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42716A41ACB6CECE9D86995 /* RouteTests.swift */; };
@@ -396,6 +398,7 @@
 		B32F6387050B3CEDC347DE68 /* WildCampStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34153883E6C076455F09903D /* WildCampStudies.swift */; };
 		B4DB5F9C94B20D51021B9DFE /* Translation.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3D8C9B513DE39DA85A4BD3BF /* Translation.xcstrings */; };
 		B585C1C1B104FA5D91A26BED /* NetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263852B89FA51BE77AEA7E41 /* NetworkView.swift */; };
+		B672CDC81D521DCA0CE73584 /* FeltTemperatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8BEAB323C383A964217E1A /* FeltTemperatureTests.swift */; };
 		B689E93ACDEF14C011CB9B56 /* ToolSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBD14861825D4EE6229E81A /* ToolSupport.swift */; };
 		B696ED1353594B1EF3113055 /* LuchinaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA9B26CD5260548F8C5A95D1 /* LuchinaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B6C09462AAB5942ECCA7E37A /* ProtectionHandStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E19E6F07352B8ECEBB26990 /* ProtectionHandStudies.swift */; };
@@ -772,6 +775,7 @@
 		56B9E6B256145547B4D1E3AB /* andorra-places.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "andorra-places.json"; sourceTree = "<group>"; };
 		56D1E09B511E43B1CDF4BADC /* CareBodyStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareBodyStudyTests.swift; sourceTree = "<group>"; };
 		571E5993F5C0BAD3AE926BC8 /* SupportPairStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportPairStudies.swift; sourceTree = "<group>"; };
+		57B294659B5F7F784D6EE57A /* FeltTemperatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeltTemperatureView.swift; sourceTree = "<group>"; };
 		58756BA3F978692867BE90F2 /* Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
 		58AAD054DD15EAA783BC60CB /* VisualizationFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualizationFlowTests.swift; sourceTree = "<group>"; };
 		58E536D17EEED6DDB75583B2 /* SimpleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleView.swift; sourceTree = "<group>"; };
@@ -876,12 +880,14 @@
 		8AB419B13A99F159E8681954 /* PackageServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageServer.swift; sourceTree = "<group>"; };
 		8AC7B6535660166D7B5ECC8B /* Recovery.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Recovery.xcstrings; sourceTree = "<group>"; };
 		8C6A9DF07D7A07F47D00BE53 /* PackagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackagesView.swift; sourceTree = "<group>"; };
+		8C8BEAB323C383A964217E1A /* FeltTemperatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeltTemperatureTests.swift; sourceTree = "<group>"; };
 		8D4F91BD2F45C648130B542C /* NetworkCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkCheck.swift; sourceTree = "<group>"; };
 		8EF4257B0F1053E02A37AB61 /* ContactPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactPlanView.swift; sourceTree = "<group>"; };
 		8F79626CFC31932916AF6AF3 /* NowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowView.swift; sourceTree = "<group>"; };
 		8FA0B840A6F961265FB06722 /* BookReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookReader.swift; sourceTree = "<group>"; };
 		8FB9978A7550C10C37CC6AAB /* AdultAidStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdultAidStudyTests.swift; sourceTree = "<group>"; };
 		91337DD6B986BCBA66527861 /* WoundHandStudies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WoundHandStudies.swift; sourceTree = "<group>"; };
+		917F9B990BF945636864C489 /* FeltTemperature.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = FeltTemperature.xcstrings; sourceTree = "<group>"; };
 		9240ED4700AF0BF41CF17EEB /* SignalLight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalLight.swift; sourceTree = "<group>"; };
 		92934DA30842F347D6C10A11 /* Phrasebook.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Phrasebook.xcstrings; sourceTree = "<group>"; };
 		92E1FFD63BF7760D84EB253E /* ChecklistReview.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ChecklistReview.json; sourceTree = "<group>"; };
@@ -1159,6 +1165,7 @@
 				FF0A26F8001886823F40510E /* Exchange.xcstrings */,
 				895D399B1DB53CEA7127D1DD /* Experience.xcstrings */,
 				D67901E801D3EBE78068686A /* Family.xcstrings */,
+				917F9B990BF945636864C489 /* FeltTemperature.xcstrings */,
 				EF0CB07A3015793404F4763B /* Fridge.xcstrings */,
 				23DCDC8FA1E14D2293F9A280 /* GuideBrowser.xcstrings */,
 				3C5202CA7AB73E7F923947B9 /* GuidePhrases.json */,
@@ -1521,6 +1528,7 @@
 				702E245082F1B645BF1F4A6A /* ContainerView.swift */,
 				27CA05B42D69AEFB88F00F15 /* CookingFuelView.swift */,
 				EAD9ED9720B611F17E3EAE85 /* DepartureView.swift */,
+				57B294659B5F7F784D6EE57A /* FeltTemperatureView.swift */,
 				10E27B5495390E1197F414AD /* FridgeView.swift */,
 				3907097D68DC3781527FADE1 /* HeatingView.swift */,
 				A5C1861911BD1D5D95102F56 /* LightView.swift */,
@@ -1799,6 +1807,7 @@
 				D555011913B5E03C15A1D567 /* ExchangeTests.swift */,
 				93507F60E9D4F809640C81B0 /* ExperienceTests.swift */,
 				E010BCF69B4BC835F8954637 /* FamilyTests.swift */,
+				8C8BEAB323C383A964217E1A /* FeltTemperatureTests.swift */,
 				65414E73CB6A407627DCEAB3 /* FireStudyTests.swift */,
 				F18AC838B8D2A7900B79A828 /* FridgeTests.swift */,
 				004E881788AE4CA6B3E65E55 /* GroundBodyStudyTests.swift */,
@@ -2179,6 +2188,7 @@
 				A206A7410D8008ADDE93D165 /* Exchange.xcstrings in Resources */,
 				94C51EEC4E0F9120B27FF827 /* Experience.xcstrings in Resources */,
 				E0820FE375C448D46066CDE9 /* Family.xcstrings in Resources */,
+				5A9D422C22363D2181EF7044 /* FeltTemperature.xcstrings in Resources */,
 				52B1B1BFD81CC8032DDABEB1 /* Fridge.xcstrings in Resources */,
 				C818E1E060134FD3B09D0A97 /* GuideBrowser.xcstrings in Resources */,
 				BF02158748EC7AF1597ABFA4 /* GuidePhrases.json in Resources */,
@@ -2352,6 +2362,7 @@
 				4714EDAD59C908F144B8ADFE /* FamilyRecovery.swift in Sources */,
 				698F184A9B4F27954EAECE5C /* FamilyRecoveryView.swift in Sources */,
 				34829A353B24B15946CEC472 /* FamilyView.swift in Sources */,
+				1BC8B6FC90518C217D8AFFEB /* FeltTemperatureView.swift in Sources */,
 				656C4FD72F19E9BDAA9B8484 /* FileTransfer.swift in Sources */,
 				7CD51F07402BCFC0368DE3CD /* FilesView.swift in Sources */,
 				FC1AFB1A805C8FEED61001F0 /* FireStudies.swift in Sources */,
@@ -2584,6 +2595,7 @@
 				16E2A7BEAC705F7A3DDD73A1 /* ExchangeTests.swift in Sources */,
 				683070FD0DC8087300A26A6E /* ExperienceTests.swift in Sources */,
 				D26D800D1920F07A4A507CD6 /* FamilyTests.swift in Sources */,
+				B672CDC81D521DCA0CE73584 /* FeltTemperatureTests.swift in Sources */,
 				149AB5E3DBEAC7DD15BE7EA2 /* FireStudyTests.swift in Sources */,
 				70B82AA520B2AACF260BDD66 /* FridgeTests.swift in Sources */,
 				B1F78D13C740CE40D2E4B9D5 /* GroundBodyStudyTests.swift in Sources */,
