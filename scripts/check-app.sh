@@ -42,7 +42,7 @@ if [[ "$phase" != build ]]; then
     tools=(SupplyFlowTests NoticeFlowTests QuakeFlowTests DepartureFlowTests
         CalculatorFlowTests)
     water=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests)
-    experience=(ExperienceFlowTests)
+    experience=(ExperienceFlowTests LeavingFlowTests)
     gallery=(VisualizationFlowTests/testGalleryControlsAndAllTenModels
         VisualizationFlowTests/testJointViewsKeepTheSelectedPose
         VisualizationFlowTests/testFoodCanExamples
