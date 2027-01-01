@@ -230,6 +230,9 @@ final class Session {
         error = nil
     }
 
+    /// Opens the recorded tracks. There is no key while the plan is locked.
+    var trackKey: Curve25519.KeyAgreement.PrivateKey? { vault?.trackKey }
+
     /// The sealed bytes of a document, a photo or a family copy.
     func file(_ id: UUID) throws -> Data {
         guard let vault else { throw VaultError.keyUnavailable }
