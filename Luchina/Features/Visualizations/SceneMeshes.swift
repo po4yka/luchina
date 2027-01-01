@@ -99,6 +99,10 @@ struct ProfileSurface {
         return result
     }
 
+    var bounds: BoundingBox {
+        positions.reduce(into: BoundingBox()) { $0.formUnion($1) }
+    }
+
     init(faceDetail detail: Int) {
         let size = SceneProfile.faceSize, sides = 3 * detail, rings = 2 * detail
         let outline = Self.rounded([[0, 0]] + SceneProfile.face.points + [[1, 0]], bend: 0.05)
@@ -210,7 +214,13 @@ struct ProfileSurface {
 
     private var resources: [Key: MeshResource] = [:]
 
-    private static func segments(radius: Float, atLeast least: Int) -> Int {
+    nonisolated static let face: ProfileSurface = {
+        let size = SceneProfile.faceSize
+        return ProfileSurface(faceDetail: segments(radius: max(size.x, size.z) / 2, atLeast: 16))
+    }()
+    nonisolated static let faceBounds = face.bounds
+
+    private nonisolated static func segments(radius: Float, atLeast least: Int) -> Int {
         let exact = Float.pi * (radius / 0.002).squareRoot()
         return min(64, max(least, 8 * Int((exact / 8).rounded(.up))))
     }
@@ -220,11 +230,11 @@ struct ProfileSurface {
         let detail: Int
         switch part.shape {
         case .ball: detail = Self.segments(radius: reach.max() / 2, atLeast: 16)
-        case .turned, .face: detail = Self.segments(radius: max(reach.x, reach.z) / 2, atLeast: 16)
+        case .turned: detail = Self.segments(radius: max(reach.x, reach.z) / 2, atLeast: 16)
         case .box(let radius) where radius > 0:
             size = part.size
             detail = Self.segments(radius: radius, atLeast: 8) / 8
-        case .box, .cylinder: detail = 0
+        case .box, .cylinder, .face: detail = 0
         }
         let key = Key(shape: part.shape, size: size, detail: detail)
         if let mesh = resources[key] { return (mesh, size) }
@@ -236,7 +246,7 @@ struct ProfileSurface {
         case .box(let radius):
             mesh = radius > 0 ? try ProfileSurface(box: size, radius: radius, steps: detail).mesh() : .generateBox(size: size)
         case .turned(let profile): mesh = try ProfileSurface(profile, sides: detail).mesh()
-        case .face: mesh = try ProfileSurface(faceDetail: detail).mesh()
+        case .face: mesh = try Self.face.mesh()
         }
         resources[key] = mesh
         return (mesh, size)

@@ -185,6 +185,26 @@ import Testing
         }
     }
 
+    @Test(arguments: Array(stride(from: 16, through: 64, by: 8)))
+    func tightFaceBoundsIncludeEveryVertex(_ detail: Int) throws {
+        let face = ProfileSurface(faceDetail: detail)
+        let center: V3 = [0.5, -0.3, 0.1]
+        for angle: Float in [0, .pi / 2, -0.74] {
+            var drawing = SceneDrawing()
+            let rotation = simd_quatf(angle: angle, axis: simd_normalize([0.2, 1, -0.4]))
+            drawing.wholeFace(center, rotation: rotation)
+            let part = try #require(drawing.parts.first)
+            #expect(part.size == SceneProfile.faceSize)
+            let bounds = part.layoutBounds(face: face.bounds)
+            let points = face.positions.map { center + rotation.act($0 * SceneProfile.faceSize) }
+            #expect(points.allSatisfy { (abs($0 - bounds.center) - bounds.extents * 0.5).max() < 0.000001 })
+            if angle == 0 {
+                #expect(bounds.max.z > center.z + part.size.z / 2 + 0.03)
+                #expect(abs(bounds.max.z - (points.map(\.z).max() ?? 0)) < 0.000001)
+            }
+        }
+    }
+
     @Test func theFaceIsOneClosedSurfaceWithASymmetricNose() throws {
         let face = ProfileSurface(faceDetail: 32)
         let points = face.positions.map { $0 * SceneProfile.faceSize }

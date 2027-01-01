@@ -552,6 +552,21 @@ struct SceneViewpoint: Equatable {
     }
 }
 
+extension SceneDrawing.Part {
+    func layoutBounds(face: @autoclosure () -> BoundingBox = SceneMeshes.faceBounds) -> BoundingBox {
+        let m = simd_float3x3(rotation)
+        var origin = center
+        var extent = size
+        if shape == .face {
+            let box = face()
+            origin += rotation.act(box.center * size)
+            extent *= box.extents
+        }
+        let half = (abs(m.columns.0) * extent.x + abs(m.columns.1) * extent.y + abs(m.columns.2) * extent.z) * 0.5
+        return BoundingBox(min: origin - half, max: origin + half)
+    }
+}
+
 struct SceneLayout {
     private(set) var bounds = BoundingBox()
     private(set) var moving = Set<Int>()
@@ -589,10 +604,7 @@ struct SceneLayout {
                     }
                     guard part.visible else { continue }
                     largest[index] = simd_max(largest[index], part.size)
-                    let m = simd_float3x3(part.rotation)
-                    let half = (abs(m.columns.0) * part.size.x + abs(m.columns.1) * part.size.y + abs(m.columns.2) * part.size.z) * 0.5
-                    boxes[index].formUnion(part.center - half)
-                    boxes[index].formUnion(part.center + half)
+                    boxes[index].formUnion(part.layoutBounds())
                 }
                 for (person, figure) in drawing.people.enumerated() {
                     let far = zip(first.people[person].joints.positions, figure.joints.positions).map { simd_distance($0, $1) }.max() ?? 0
