@@ -99,6 +99,7 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     fit.textContent = `
         body { overflow-wrap: break-word }
         :is(a, code, kbd, samp, dt):not(table *, pre *) { overflow-wrap: anywhere }
+        li:not(table *, pre *) { white-space: normal !important }
         .luchina-wide { overflow-x: auto; max-width: 100% }`
     document.head?.append(fit)
     for (const table of document.querySelectorAll('table')) {

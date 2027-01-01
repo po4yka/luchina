@@ -22,13 +22,13 @@ The ID of a book is `book.<topic>.<language>` with an optional edition, for exam
 
 ### Prepare a book
 
-[build-books.py](../scripts/build-books.py) makes the packages. It needs `zimcheck` and `zimdump` from [zim-tools](https://download.openzim.org/release/zim-tools/) 3.8.0. The folders must be outside the repository. The tool signs and publishes nothing.
+[build-books.py](../scripts/build-books.py) makes the packages. It needs Python 3.11 or later, and `zimcheck` and `zimdump` from [zim-tools](https://download.openzim.org/release/zim-tools/) 3.8.0. The folders must be outside the repository. The tool signs and publishes nothing.
 
 ```sh
 python3 scripts/build-books.py <packages> --downloads <downloads> --tools <zim-tools>
 ```
 
-For each book, the tool does these steps. It stops at the first fault, and the folder of a package appears only when it is complete.
+For each book, the tool does these steps. It stops at the first fault, and the folder of a package appears only when it is complete. Start the same command again to continue. The tool keeps the complete packages.
 
 1. Download the ZIM file from Kiwix and compare its SHA-256 hash with the hash in the tool. A second start continues an interrupted download.
 2. Run all checks of `zimcheck`. Only links to pages or pictures that the book does not contain can be wrong, and their number must be the number in the tool. The app shows a message for such a page.
@@ -49,7 +49,7 @@ Kiwix deletes earlier editions. Keep the folder with the downloads, because a la
 
 Only the owner does this. `<key>` is the file of the production key, and `<output>` is a new empty folder.
 
-1. Get the current catalog, so that the other packages stay in it.
+1. Get the current catalog, so that the other packages stay in it. Stop if this command fails: without this file, the new catalog would remove all other packages from the app.
 
     ```sh
     curl -fL -o <output>/catalog.json https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main/catalog.json
@@ -73,14 +73,20 @@ Only the owner does this. `<key>` is the file of the production key, and `<outpu
     hf upload po4yka/luchina-packages <packages>/sources sources --repo-type dataset
     ```
 
-5. Upload the books, and the catalog last. An app that reads the new catalog then finds all files.
+5. Count the packages. The number must be the number on the server and the new books, 82 for the first set on 1 January 2027.
+
+    ```sh
+    python3 -c 'import json, sys; print(len(json.load(open(sys.argv[1]))["packages"]))' <output>/catalog.json
+    ```
+
+6. Upload the books, and the catalog last. An app that reads the new catalog then finds all files.
 
     ```sh
     hf upload po4yka/luchina-packages <output> . --repo-type dataset --exclude catalog.json
     hf upload po4yka/luchina-packages <output>/catalog.json catalog.json --repo-type dataset
     ```
 
-6. Add the [section about the books](../scripts/hugging-face/books.md) to the `README.md` of the dataset. Download one book in the app. Then correct the statements about the books in this file, the [README](../README.md), [Packages](PACKAGES.md) and the [roadmap](ROADMAP.md).
+7. Add the [section about the books](../scripts/hugging-face/books.md) to the `README.md` of the dataset. Download one book in the app. Then correct the statements about the books in this file, the [README](../README.md), [Packages](PACKAGES.md) and the [roadmap](ROADMAP.md).
 
 If another package was published after step 1, start again from step 1.
 
@@ -216,7 +222,7 @@ A signature proves the origin of a book and not that its content is safe.
 | Risk | Protection |
 | --- | --- |
 | A page asks for content from the network | The web view gets each page through the scheme `book:` with a content policy that permits only the same book. The navigation check cancels each other address. WebKit connects to a site for `preconnect` and for a tap on a link before these checks, and it does not use the proxy. A rule list blocks the first, and a script of the app stops the second. As one more barrier, the proxy of the web view is a closed port of the iPhone. |
-| A script in a page | Scripts of a page are off for all books. Only two short scripts of the app run, for the text size and for links. A book that needs scripts is not suitable for the catalog. |
+| A script in a page | Scripts of a page are off for all books. Only short scripts of the app run, for the text size, the layout, the dark appearance, links and a found passage. A book that needs scripts is not suitable for the catalog. |
 | A link to a site | The app shows the address as text. The user can copy it. A long press does not drag the address. If the user selects text, the menu of iOS offers Look Up, Translate and Share. These functions belong to iOS and can use the network. |
 | Another file format | The reader shows only HTML, plain text, images and PDF. It refuses the other formats that the web view can open, for example web archives and Office files. |
 | A damaged file | The library reports an error, and the app shows it. A page that is damaged or larger than 64 MB is not shown. |
@@ -225,6 +231,7 @@ A signature proves the origin of a book and not that its content is safe.
 
 ## Limits
 
+- The first pages of some Wikivoyage editions are wider than an iPhone, because the site gives them a fixed width: 824 points in Ukrainian, 474 in Polish and 399 in Spanish on a screen of 390 points. The user scrolls these pages to the side. The article pages in the check had the width of the screen.
 - The app does not show a page larger than 64 MB. The library can still unpack a larger block of a damaged book in memory, and iOS can then end the app.
 - The keyboard of iOS can learn words from the search. The app has no control of this.
 
@@ -247,7 +254,7 @@ The fourth test installs the finished packages with all checks of the app, opens
 for book in <packages>/book.*; do ./scripts/package.sh sign <folder>/test.key "$book/manifest.json" "$book/files" <test output> || break; done
 TEST_RUNNER_BOOK_PACKAGES=<test output> TEST_RUNNER_BOOK_KEY=<public key> \
   xcodebuild -project Luchina.xcodeproj -scheme Luchina -destination 'platform=iOS Simulator,name=iPhone 17e,OS=27.3' \
-  -derivedDataPath .build/DerivedData '-only-testing:LuchinaTests/BookReaderTests/readsTheFinishedPackages()' test
+  -derivedDataPath .build/DerivedData '-only-testing:LuchinaTests/BookBrowserTests/readsTheFinishedPackages()' test
 ```
 
 [test_book_tool.py](../scripts/tests/test_book_tool.py) checks the builder without a download.
@@ -269,4 +276,6 @@ The tests of software manuals use the synthetic manual. They check code that scr
 
 On 27 December 2026 the real files of Git, Python and ArchWiki were read in the iPhone 17e simulator. The test opened ten pages, also in the dark appearance and with a text size of 235%. The search found `git rebase --onto`, `os.path` and `systemd`. The Git and Python pages did not become wider than the screen. Some ArchWiki pages scroll to the side as a whole, because a long link or a table is wider than the screen. The text stays in the width of the screen.
 
-Not checked: a physical iPhone, a book larger than 122 MB, the real file of the Bash manual, and VoiceOver by hand.
+On 1 January 2027 the eight packages of the [first set](#first-set), signed with a temporary key, were installed and read in the iPhone 17e simulator with iOS 27.3. Each book has an index for the text, and a search in its language found pages. Five pages of each book opened. The pages of the four manuals were not wider than the screen.
+
+Not checked: a physical iPhone, a download of the first set from the real server, a book larger than 122 MB, and VoiceOver by hand.

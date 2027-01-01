@@ -366,7 +366,7 @@ private func use(_ url: URL) async -> Bool {
     @Test(arguments: [100, 235]) func aManualPageIsNotWiderThanTheScreen(size: Int) async throws {
         let cells = (1 ... 12).map { "<td>Column_\($0)_with_a_long_name</td>" }.joined()
         let address = "https://example.com/" + String(repeating: "a", count: 200)
-        let page = "<!doctype html><body><h1>Wide</h1><p>See <a href='\(address)'>\(address)</a> and <code>\(address)</code>.</p><table id=outer><tr>\(cells)<td><table id=inner><tr><td>x</td></tr></table></td></tr></table></body>"
+        let page = "<!doctype html><body><h1>Wide</h1><p>See <a href='\(address)'>\(address)</a> and <code>\(address)</code>.</p><ul><li style='white-space: nowrap'>A list entry of ArchWiki that does not permit a new line in its long title</li></ul><table id=outer><tr>\(cells)<td><table id=inner><tr><td>x</td></tr></table></td></tr></table></body>"
         let browser = BookBrowser(isManual: true, resolve: { $0 }, load: { BookPage(path: $0, type: "text/html", data: Data(page.utf8)) })
         browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
         browser.setTextSize(size)
@@ -421,7 +421,8 @@ private func use(_ url: URL) async -> Bool {
         #expect(!books.isEmpty && books.count == catalog.packages.keys.count { $0.hasPrefix("book.") })
         for book in books {
             #expect(book.bookTexts.map(\.path).sorted() == ["LICENSE.txt", "NOTICE.txt"])
-            let reader = try #require(await BookReader.open(#require(book.book)))
+            let file = try #require(book.book)
+            let reader = try #require(await BookReader.open(file))
             #expect(reader.searchesText, "\(book.id)")
             let hits = try #require(await reader.search(queries[book.id] ?? "a"))
             #expect(!hits.failed && !(hits.titles + hits.text).isEmpty, "\(book.id)")

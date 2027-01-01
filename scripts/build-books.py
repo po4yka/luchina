@@ -159,7 +159,12 @@ def get(address, sha256, target):
     if target.exists() and has_hash(target, sha256):
         return
     part = target.with_name(target.name + ".part")
-    subprocess.run(["curl", "-fL", "--no-progress-meter", "--proto", "=https", "--proto-redir", "=https", "--connect-timeout", "20", "--retry", "3", "-C", "-", "-o", part, address], check=True)
+    command = ["curl", "-fL", "--no-progress-meter", "--proto", "=https", "--proto-redir", "=https", "--connect-timeout", "20", "--retry", "3", "-C", "-", "-o", part, address]
+    # 33: the server cannot continue a file, for example an archive that GitHub makes on request. Start from the first byte.
+    if part.exists() and subprocess.run(command).returncode == 33:
+        part.unlink()
+    if not part.exists() or not has_hash(part, sha256):
+        subprocess.run(command, check=True)
     if not has_hash(part, sha256):
         part.unlink()
         raise ValueError(f"{address} does not have the expected hash")
@@ -189,9 +194,11 @@ def check(name, path, tools):
 def build(output, downloads, tools, name, version):
     """The folder of a package appears only when it is complete."""
     book, target, sources = BOOKS[name], output / name, output / sources_folder(name, version)
-    for folder in (target, sources):
-        if folder.exists():
-            raise FileExistsError(f"{folder} exists")
+    if target.exists():
+        if json.loads((target / "manifest.json").read_text()) != manifest(name, version):
+            raise FileExistsError(f"{target} exists with another manifest")
+        print(name, "is complete")
+        return
     zim = downloads / Path(book["path"]).name
     get(KIWIX + book["path"], book["sha256"], zim)
     check(name, zim, tools)
@@ -209,11 +216,17 @@ def build(output, downloads, tools, name, version):
     (part / "files/NOTICE.txt").write_text(notice)
     (part / "manifest.json").write_text(json.dumps(manifest(name, version), ensure_ascii=False, indent=2) + "\n")
     if "sources" in book:
-        sources.mkdir(parents=True)
+        copy = output / f".{name}.sources.part"
+        # Without the package, this folder is the rest of an interrupted run.
+        for folder in (copy, sources):
+            shutil.rmtree(folder, ignore_errors=True)
+        copy.mkdir()
         for file in book["sources"]:
-            shutil.copyfile(downloads / file, sources / file)
-        shutil.copyfile(license_file, sources / "COPYING")
-        (sources / "NOTICE.txt").write_text(notice)
+            shutil.copyfile(downloads / file, copy / file)
+        shutil.copyfile(license_file, copy / "COPYING")
+        (copy / "NOTICE.txt").write_text(notice)
+        sources.parent.mkdir(parents=True, exist_ok=True)
+        copy.rename(sources)
     part.rename(target)
     print(name, sum(file.stat().st_size for file in (target / "files").iterdir()), "bytes")
 

@@ -53,6 +53,7 @@ class BookToolTests(unittest.TestCase):
     def test_refuses_a_changed_download(self):
         def curl(command, **_):
             Path(command[command.index("-o") + 1]).write_bytes(b"changed")
+            return mock.Mock(returncode=0)
 
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(tool.subprocess, "run", curl):
             target = Path(folder) / "book.zim"
@@ -61,6 +62,23 @@ class BookToolTests(unittest.TestCase):
             self.assertEqual(list(Path(folder).iterdir()), [])
             tool.get("https://example.com/book.zim", hashlib.sha256(b"changed").hexdigest(), target)
             self.assertEqual(target.read_bytes(), b"changed")
+
+    def test_starts_again_if_the_server_cannot_continue_a_file(self):
+        calls = []
+
+        def curl(command, **_):
+            part = Path(command[command.index("-o") + 1])
+            calls.append(part.exists())
+            if part.exists():
+                return mock.Mock(returncode=33)
+            part.write_bytes(b"complete")
+            return mock.Mock(returncode=0)
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(tool.subprocess, "run", curl):
+            target = Path(folder) / "archive.tar.gz"
+            target.with_name("archive.tar.gz.part").write_bytes(b"comp")
+            tool.get("https://example.com/archive", hashlib.sha256(b"complete").hexdigest(), target)
+            self.assertEqual((target.read_bytes(), calls), (b"complete", [True, False]))
 
     def test_a_package_has_the_texts_of_its_license_and_appears_only_when_complete(self):
         def get(address, sha256, target):
@@ -73,9 +91,14 @@ class BookToolTests(unittest.TestCase):
                 tool.build(*arguments)
             self.assertFalse((output / "book.manual-git.en").exists() or (output / "sources").exists())
             with mock.patch.object(tool, "check"):
+                # The rest of an interrupted run.
+                (output / "sources/book.manual-git.en/1").mkdir(parents=True)
+                (output / "sources/book.manual-git.en/1/rest").touch()
+                tool.build(*arguments)
+                # A second start keeps the complete package. Another version needs another folder.
                 tool.build(*arguments)
                 with self.assertRaises(FileExistsError):
-                    tool.build(*arguments)
+                    tool.build(*arguments[:-1], 2)
             files = output / "book.manual-git.en/files"
             self.assertEqual({file.name for file in files.iterdir()}, {"book.zim", "LICENSE.txt", "NOTICE.txt"})
             self.assertIn("Git 2.98.0", (files / "NOTICE.txt").read_text())
