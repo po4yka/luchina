@@ -16,7 +16,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case childUntil, childGasps
     case infantSupport, infantBack, infantTurn, infantHold
     case bleedContact, clothContact, clearWrist, legSupport
-    case coughExchange, backSupport, abdominalGrip, chestGrip
+    case coughExchange, backSupport, childBlows, abdominalGrip, childThrusts, chestGrip, chokingCycle
     case alignedRoll, clearHazards
     case freeSpace, wakingCheck, coolPack, coverAtRest
     case uprightSeat, responseWatch, conversationCheck, introduction
@@ -469,7 +469,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
 
     var interactionStudy: Bool {
         switch self {
-        case .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
+        case .coughExchange, .backSupport, .childBlows, .abdominalGrip, .childThrusts, .chestGrip, .chokingCycle,
              .alignedRoll, .clearHazards,
              .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
              .uprightSeat, .responseWatch, .conversationCheck, .introduction,
@@ -669,7 +669,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .childUntil, .childGasps,
              .infantSupport, .infantBack, .infantTurn, .infantHold,
              .bleedContact, .clothContact, .clearWrist, .legSupport,
-             .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
+             .coughExchange, .backSupport, .childBlows, .abdominalGrip, .childThrusts, .chestGrip, .chokingCycle,
              .alignedRoll, .clearHazards,
              .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
              .uprightSeat, .responseWatch, .conversationCheck, .introduction,
@@ -812,7 +812,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: "bandage"
         case .clearWrist: "watch.analog"
         case .legSupport: "figure.stand"
-        case .coughExchange, .backSupport, .abdominalGrip, .chestGrip: "person.2"
+        case .coughExchange: "bubble.left"
+        case .backSupport, .childBlows: "hand.raised"
+        case .abdominalGrip, .childThrusts, .chestGrip: "person.2"
+        case .chokingCycle: "repeat"
         case .alignedRoll, .clearHazards: "hands.sparkles"
         case .freeSpace, .wakingCheck, .coolPack, .coverAtRest: "hand.raised"
         case .uprightSeat, .responseWatch, .conversationCheck, .introduction: "bubble.left"
@@ -1304,10 +1307,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: app.text("Dressing", table: "Visualizations")
         case .clearWrist: app.text("Watch and ring", table: "Visualizations")
         case .legSupport: app.text("Leg support", table: "Visualizations")
-        case .coughExchange: app.text("Interrupted speech", table: "Visualizations")
-        case .backSupport: app.text("Support during a lean", table: "Visualizations")
-        case .abdominalGrip: app.text("Abdominal hold", table: "Visualizations")
-        case .chestGrip: app.text("Chest hold", table: "Visualizations")
+        case .coughExchange: app.text("Cough and choking signs", table: "Visualizations")
+        case .backSupport: app.text("Back blows for an adult", table: "Visualizations")
+        case .childBlows: app.text("Back blows for a child", table: "Visualizations")
+        case .abdominalGrip: app.text("Abdominal thrusts for an adult", table: "Visualizations")
+        case .childThrusts: app.text("Abdominal thrusts for a child", table: "Visualizations")
+        case .chestGrip: app.text("Chest thrusts", table: "Visualizations")
+        case .chokingCycle: app.text("Blows and thrusts in turn", table: "Visualizations")
         case .alignedRoll: app.text("Supported turn after injury", table: "Visualizations")
         case .clearHazards: app.text("Space around the head", table: "Visualizations")
         case .freeSpace: app.text("Freedom of movement", table: "Visualizations")
@@ -1835,10 +1841,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: app.text("A clean dressing covers the wound. The hand presses beside the wound, not on the bone.", table: "Visualizations")
         case .clearWrist: app.text("The strap opens and the ring slides clear. The wrist stays on the support.", table: "Visualizations")
         case .legSupport: app.text("Rolled blankets move in from both sides. The knee and ankle stay still.", table: "Visualizations")
-        case .coughExchange: app.text("The helper turns to the coughing adult and keeps both hands free.", table: "Visualizations")
-        case .backSupport: app.text("Ineffective cough. The chest is supported. One contact, no blow.", table: "Visualizations")
-        case .abdominalGrip: app.text("Back blows failed. Adult without pregnancy or obesity. The fist moves in and up.", table: "Visualizations")
-        case .chestGrip: app.text("Back blows failed. Pregnancy or obesity. The fist moves back at chest level.", table: "Visualizations")
+        case .coughExchange: app.text("The person holds the throat. The helper asks, lets a strong cough continue and stays near.", table: "Visualizations")
+        case .backSupport: app.text("The helper supports the chest, leans the person far forward and strikes between the shoulder blades.", table: "Visualizations")
+        case .childBlows: app.text("The helper kneels, supports the chest of the child, leans the child far forward and strikes between the shoulder blades.", table: "Visualizations")
+        case .abdominalGrip: app.text("The helper stands behind, holds the fist above the navel and pulls in and up.", table: "Visualizations")
+        case .childThrusts: app.text("The helper kneels behind the child, holds the fist above the navel and pulls in and up.", table: "Visualizations")
+        case .chestGrip: app.text("For a pregnant or obese person. The fist is on the middle of the breastbone and moves straight back. The model does not show pregnancy or obesity.", table: "Visualizations")
+        case .chokingCycle: app.text("The helper gives up to 5 back blows, goes behind the person and gives up to 5 abdominal thrusts.", table: "Visualizations")
         case .alignedRoll: app.text("Serious injury. The model turns only if the airway cannot stay open. The head and back move together.", table: "Visualizations")
         case .clearHazards: app.text("A hazard moves away. Soft support goes under the head. The collar opens.", table: "Visualizations")
         case .freeSpace: app.text("The helper’s hands stay clear of the mouth and moving limbs.", table: "Visualizations")
@@ -2324,10 +2333,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: drawing.clothContact(t)
         case .clearWrist: drawing.clearWrist(t)
         case .legSupport: drawing.legSupport(t)
-        case .coughExchange: drawing.coughExchange(t)
-        case .backSupport: drawing.backSupport(t)
-        case .abdominalGrip: drawing.abdominalGrip(t)
-        case .chestGrip: drawing.chestGrip(t)
+        case .coughExchange, .backSupport, .childBlows, .abdominalGrip, .childThrusts, .chestGrip, .chokingCycle: break
         case .clearHazards: drawing.clearHazards(t)
         case .freeSpace: drawing.freeSpace(t)
         case .wakingCheck: drawing.wakingCheck(t)

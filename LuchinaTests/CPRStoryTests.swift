@@ -4,25 +4,26 @@ import simd
 @testable import Luchina
 import Testing
 
-/// The steps of the CPR guides and of the recovery position on the skinned bodies. Lengths are in metres.
+/// The steps of the guides for CPR, the recovery position and choking on the skinned bodies. Lengths are in metres.
 @Suite struct CPRStoryTests {
     static let scenes = VisualScene.allCases.filter { $0.story != nil }
     static let child = scenes.filter { $0.childStory != nil }
     static let recovery = scenes.filter { $0.recoveryStory != nil }
-    static let adult = scenes.filter { $0.childStory == nil && $0.recoveryStory == nil }
+    static let choking = scenes.filter { $0.chokingStory != nil }
+    static let adult = scenes.filter { $0.childStory == nil && $0.recoveryStory == nil && $0.chokingStory == nil }
     private static let sides = BodyPose.Side.allCases
 
     private func people(_ scene: VisualScene, _ t: Float) -> [SceneDrawing.Figure] { scene.drawing(at: t).people }
 
     /// The middle of the heel of a hand on the skin of the palm.
-    private func heel(_ figure: SceneDrawing.Figure, _ side: BodyPose.Side) -> V3 {
-        let palm = BodyRig.adult.palm(side), turn = figure.joints.turn("wrist" + side.suffix)
+    static func heel(_ joints: BodyJoints, _ side: BodyPose.Side) -> V3 {
+        let palm = BodyRig.adult.palm(side), turn = joints.turn("wrist" + side.suffix)
         let fingers = turn.act(palm.fingers), normal = turn.act(palm.normal)
-        return figure.joints.position("wrist" + side.suffix) + fingers * 0.03 + normal * 0.027
+        return joints.position("wrist" + side.suffix) + fingers * 0.03 + normal * 0.027
     }
 
     @Test func everyStepOfTheGuideHasAStory() {
-        #expect(Self.adult.count == 12 && Self.child.count == 18 && Self.recovery.count == 8)
+        #expect(Self.adult.count == 12 && Self.child.count == 18 && Self.recovery.count == 8 && Self.choking.count == 7)
         // One skeleton for all ages, with its own lengths for each.
         #expect(BodyRig.adult.names.count == 104 && BodyRig.child.names == BodyRig.adult.names && BodyRig.infant.names == BodyRig.adult.names)
     }
@@ -71,7 +72,7 @@ import Testing
             let patient = figures[0], helper = figures[1]
             let breastbone = patient.joints.point("spine02", CPRPoses.breastbone) - [0, CPRPoses.depth * patient.person.press, 0]
             // The story shows the mirror image, so the right hand is the lower one.
-            #expect(simd_distance(heel(helper, .right), breastbone) < 0.012, "\(frame)")
+            #expect(simd_distance(Self.heel(helper.joints, .right), breastbone) < 0.012, "\(frame)")
             for side in Self.sides {
                 let shoulder = helper.joints.position("upperarm01" + side.suffix), wrist = helper.joints.position("wrist" + side.suffix)
                 let elbow = helper.joints.position("lowerarm01" + side.suffix)
@@ -128,7 +129,7 @@ import Testing
                 let breastbone = patient.joints.point("spine02", chest) - [0, depth * patient.person.press, 0]
                 deepest = max(deepest, patient.person.press)
                 if scene == .childDepth {
-                    #expect(simd_distance(heel(helper, .right), breastbone) < 0.012, "\(frame)")
+                    #expect(simd_distance(Self.heel(helper.joints, .right), breastbone) < 0.012, "\(frame)")
                     continue
                 }
                 let tips = Self.sides.map { CPRPoses.tip(helper.joints, "finger1", $0) }
@@ -192,7 +193,11 @@ import Testing
         let rises = patient(.adultBreaths).map { $0.breath > 0.9 }
         #expect(zip(rises, rises.dropFirst()).count { !$0 && $1 } == 2)
         for scene in [VisualScene.adultCall, .adultBlocked, .adultClear] { #expect(patient(scene).allSatisfy { $0.breath == 0 }, "\(scene)") }
-        for scene in Self.scenes where scene != .adultUntil && scene != .childUntil { #expect(patient(scene).allSatisfy { $0.eyesClosed == 1 }, "\(scene)") }
+        for scene in Self.scenes where scene != .adultUntil && scene != .childUntil {
+            // A choking person is conscious.
+            let closed: Float = Self.choking.contains(scene) ? 0 : 1
+            #expect(patient(scene).allSatisfy { $0.eyesClosed == closed }, "\(scene)")
+        }
         #expect(patient(.adultUntil).last?.eyesClosed == 0)
         // The child shows signs of life. The last step is for a child who breathes but does not respond.
         let child = patient(.childUntil).map(\.eyesClosed)
@@ -214,7 +219,7 @@ import Testing
                     let face = person.expression, own = person.look.isPatient ? face["Relaxed"] : 1 - face["Relaxed"]!
                     #expect(own! == (person.look.isPatient ? person.eyesClosed : 1), "\(scene) \(step)")
                     #expect(face.weights.min() >= 0 && face.weights.sum() <= 1.001, "\(scene) \(step) \(index)")
-                    if index == 0 { #expect(face["Speech"] == 0 && face["RescueBreath"] == 0 && face["Effort"] == 0 && face["Attention"] == 0) }
+                    if index == 0, !Self.choking.contains(scene) { #expect(face["Speech"] == 0 && face["RescueBreath"] == 0 && face["Effort"] == 0 && face["Attention"] == 0) }
                 }
                 // Nobody is calm in the middle of the compressions.
                 if all[0].press > 0.9 { #expect(all[1].expression["Effort"]! > 0.5, "\(scene) \(step)") }
@@ -230,23 +235,23 @@ import Testing
 
     /// The renderer finds the clothes and the shapes by name, so a new model file must keep all names.
     @Test @MainActor func theModelKeepsItsSkeletonClothesAndShapesWithAndWithoutTheShirt() async throws {
-        for (look, bare) in [(ScenePerson.Look.patient, false), (.patient, true), (.child, false), (.infant, false), (.helper, false), (.second, false)] {
+        for (look, bare) in [(ScenePerson.Look.patient, false), (.patient, true), (.child, false), (.infant, false), (.helper, false), (.second, false), (.choking, false)] {
             let source = try await SceneBody.load(look), mesh = try SceneBody.mesh(source, bareChest: bare), body = try SceneBody(source, mesh: mesh)
             #expect(body.partNames.isSuperset(of: ["Skin", "SkinUnderShirt", "Eyes", "Hair", "Shirt", "Trousers"]))
             // The trousers of the infant cover the feet.
             #expect(body.partNames.isSuperset(of: ["Shoes", "Soles"]) == (look != .infant))
             #expect(body.shapeNames.isSuperset(of: ["ChestPress", "ChestRise", "EyesClosed"]))
             #expect(body.shapeNames.isSuperset(of: BodyRig.adult.shapes.keys))
-            #expect(body.shapeNames.intersection(SceneExpression.shapes) == (look.isPatient ? ["Relaxed"] : ["Attention", "Effort", "Speech", "RescueBreath"]))
+            #expect(body.shapeNames.intersection(SceneExpression.shapes) == (look.isPatient && look != .choking ? ["Relaxed"] : ["Attention", "Effort", "Speech", "RescueBreath"]))
             #expect(mesh.contents.skeletons.contains { $0.joints.count == BodyRig.adult.names.count })
         }
     }
 
-    /// Two people in the same color hide the contact between the hands and the skin. Only in the last step the patient moves without help.
+    /// Two people in the same color hide the contact between the hands and the skin. A patient moves without help only in the last step, in gasps and in a cough.
     @Test(arguments: scenes) func theHighlightKeepsTheHelperApartFromThePatient(_ scene: VisualScene) {
         let acting = SceneLayout(scene).actingPeople, looks = Set(people(scene, 0).enumerated().filter { acting.contains($0.offset) }.map(\.element.person.look))
         #expect(looks.contains(.helper))
-        #expect(looks.contains(where: \.isPatient) == [.adultUntil, .childUntil, .childGasps].contains(scene), "\(scene)")
+        #expect(looks.contains(where: \.isPatient) == [.adultUntil, .childUntil, .childGasps, .coughExchange].contains(scene), "\(scene)")
     }
 
     /// The people share the skeleton, so each movement fits each of them. The models are different, so each person has another face.
@@ -317,7 +322,7 @@ import Testing
 
     /// A caption can only repeat a number that the guide has with its source. A translation cannot change it.
     @Test(arguments: scenes) func theNumbersInTheCaptionsComeFromTheGuide(_ scene: VisualScene) throws {
-        let id = scene.childStory != nil ? "cpr-child" : scene.recoveryStory != nil ? "recovery-position" : "cpr-adult"
+        let id = scene.childStory != nil ? "cpr-child" : scene.recoveryStory != nil ? "recovery-position" : scene.chokingStory != nil ? "choking" : "cpr-adult"
         let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
         let sourced = Set(guide.values.values.map { Int($0.amount) })
         for caption in try #require(scene.keyPoses()).map(\.caption) {

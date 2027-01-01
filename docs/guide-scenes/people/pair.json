@@ -16,36 +16,50 @@
     "scene": "uprightSeat"
   },
   "choking/1": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Face height, with separate adult meal and child play examples.",
-    "start": "Show the speaker opposite the helper. Use a separate child model for the play example.",
-    "motion": "Interrupt the speech cue and turn the helper towards the speaker. Show the question, then compare a continuing cough with one that weakens.",
-    "check": "The helper stays in both views. An effective cough keeps both hands clear and the cough check available.",
+    "content": "582fa55b867c0338",
+    "view": "Side view of both people, then a nearer view of the faces and hands.",
+    "start": "The person holds the throat with both hands. The helper stands opposite, out of reach.",
+    "motion": "The helper puts out an open hand and asks the question. The person coughs three times with full force. The next three coughs get weaker while the helper watches the face.",
+    "check": "The helper does not touch the person in any frame. The weaker coughs are visible without the caption.",
     "scene": "coughExchange"
   },
   "choking/3": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Side view of chest support, then a back view of the shoulder blades.",
-    "start": "Select absent or ineffective cough. Show the support arm at the chest before the forward lean. The child view allows the helper to kneel.",
-    "motion": "Follow the heel of the free hand towards the space between the shoulder blades. Keep the support arm in place and take the limit from the guide.",
-    "check": "Interrupt the movement for an effective cough, loud breathing or crying. Check that no further contact occurs.",
-    "scene": "backSupport"
+    "content": "582fa55b867c0338",
+    "view": "View from the side of the helper, then a near view of the back. The second scene has the same views of a child.",
+    "start": "The person holds the throat. The helper comes from behind and from the side. For a child, the helper kneels.",
+    "motion": "One hand supports the chest before the trunk leans far forward. The heel of the other hand strikes between the shoulder blades one time and then four times. The helper looks at the face after each blow.",
+    "check": "The support hand stays on the chest through all blows. The heel touches the back between the shoulder blades and not the neck.",
+    "scene": "backSupport",
+    "details": [
+      "childBlows"
+    ]
   },
   "choking/4": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Front cutaway at the navel and lower breastbone, with a side view of the path.",
-    "start": "After unsuccessful back blows, show the helper behind the forward-leaning person. Exclude the pregnancy and obesity branches.",
-    "motion": "Trace the arms around the upper abdomen and the second hand around the fist. Follow the inward and upward path between the landmarks, clear of the ribs.",
-    "check": "Check the fist against both landmarks. Stop on clearance or the guide limit. The excluded branches bypass abdominal contact.",
-    "scene": "abdominalGrip"
+    "content": "582fa55b867c0338",
+    "view": "Three-quarter view from the front, then a near view of the fist and a wider view of the pull. The second scene has the same views of a child.",
+    "start": "The blows did not help. The helper stands behind the person, or kneels behind a child.",
+    "motion": "The person leans forward by about 30 degrees and the helper bends with them. The thumb side of the fist goes to the abdomen above the navel and the other hand holds the fist. Both hands pull in and up one time and then four times. The last caption asks for a medical examination.",
+    "check": "The fist is below the breastbone and above the navel, and not on the ribs. Both hands stay together through all thrusts.",
+    "scene": "abdominalGrip",
+    "details": [
+      "childThrusts"
+    ]
   },
   "choking/5": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Side profile with an inset at the middle of the breastbone.",
-    "start": "Show only the pregnancy or obesity branch after unsuccessful back blows. The helper stands behind the person.",
-    "motion": "The arms encircle the chest. The second hand holds the fist as it moves backwards from the middle of the breastbone.",
-    "check": "Trace the backward path without an upward abdominal movement. End on clearance or at the guide limit.",
+    "content": "582fa55b867c0338",
+    "view": "Three-quarter view from the front, then a near view of the fist and a wider view of the pull.",
+    "start": "A separate example for a pregnant or obese person after the back blows did not help. The model does not show pregnancy or obesity, and the description tells this.",
+    "motion": "The arms go around the chest below the armpits. The fist goes to the middle of the breastbone, the other hand holds it, and both hands pull straight back one time and then four times.",
+    "check": "The fist does not move up. Compare its height with the abdominal thrust.",
     "scene": "chestGrip"
+  },
+  "choking/6": {
+    "content": "582fa55b867c0338",
+    "view": "View of both people from the side of the helper.",
+    "start": "The person leans far forward with the first hand of the helper on the chest.",
+    "motion": "Five back blows, then the person straightens a little and the helper goes behind for five abdominal thrusts. Then the helper goes back to the side for the blows. The last caption sends the reader to the CPR step if the person does not respond.",
+    "check": "Count the blows and the thrusts. The hands leave the person before the helper walks. The caption of the change to thrusts names chest thrusts for a pregnant or obese person.",
+    "scene": "chokingCycle"
   },
   "choking-infant/2": {
     "content": "49ef1cfca62402af",

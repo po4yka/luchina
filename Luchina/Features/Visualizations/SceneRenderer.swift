@@ -76,10 +76,10 @@ struct SceneViewpoint: Equatable {
         case .clothContact: (0.25, 0.51)
         case .clearWrist: (-0.27, 0.7)
         case .legSupport: (0.39, 0.78)
-        case .coughExchange: (0.12, 0.22)
-        case .backSupport: (2.17, 0.56)
-        case .abdominalGrip: (0.73, 0.25)
-        case .chestGrip: (0.78, 0.26)
+        case .coughExchange: (1.05, 0.18)
+        case .backSupport, .childBlows: (-1.3, 0.25)
+        case .abdominalGrip, .childThrusts, .chestGrip: (-0.65, 0.20)
+        case .chokingCycle: (-1.15, 0.25)
         case .alignedRoll: (0.20, 0.70)
         case .clearHazards: (-0.27, 1.07)
         case .freeSpace: (-0.12, 1.09)
@@ -747,7 +747,7 @@ extension VisualScene {
                 }
                 return skin
             case "Hair":
-                let hair: SceneTint = look == .patient ? .grayHair : look == .second ? .darkHair : .chestnut
+                let hair: SceneTint = look == .patient ? .grayHair : look.file == "second" ? .darkHair : .chestnut
                 return surface(mark == nil ? hair : .graphite, roughness: 0.55)
             case "Shirt": return cloth(look.isPatient ? .sage : look == .helper ? .blue : .teal)
             case "Trousers": return cloth(look == .infant ? .sage : look.isPatient ? .slate : .graphite)

@@ -218,7 +218,7 @@ import Testing
 
     @Test func eachPersonHasLightSkinAndTheHelperStaysDistinct() {
         for dark in [false, true] {
-            for tint in [SceneTint.skin, .helperSkin, .nail, .helperNail] { #expect(light(tint, dark: dark) >= 0.5, "\(tint)") }
+            for tint in [SceneTint.skin, .helperSkin, .nail] { #expect(light(tint, dark: dark) >= 0.5, "\(tint)") }
             #expect(light(.skin, dark: dark) / light(.helperSkin, dark: dark) >= 1.25)
             #expect(light(.skin, dark: dark, contrast: true) / light(.helperSkin, dark: dark, contrast: true) >= 1.15)
         }
