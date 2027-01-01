@@ -1,5 +1,5 @@
 {
-  "content": "f474bbbd2418efc0",
+  "content": "945a4cccad5fcd6a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -557,6 +557,89 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "f474bbbd2418efc0",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c0a7247315efbd8d",
+      "findings": [
+        {
+          "text": "Step 6 (EN/RU): Earlier steps 3 and 5 advise calling or texting without a gas-leak exception. The gas warning comes too late for someone following those instructions where leaking gas may be present. Make the phone restriction explicit before those actions.",
+          "resolution": "Added the phone restriction before the calls, including the Georgia variant. CDC explicitly addresses switches and appliances after earthquakes. The text now covers all indoor charcoal use. FEMA uses feet for the opening distance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c0a7247315efbd8d",
+      "findings": [
+        {
+          "text": "Step 6, EN and RU: 'Never burn charcoal on an enclosed balcony' / 'Не жгите уголь на застеклённом балконе' narrows the source prohibition. CDC says never burn charcoal indoors, and CPSC says never inside a home, garage, vehicle or tent. The previous sentence restricts grills and camp stoves to outdoors, but does not cover charcoal burned indoors in another container for heat. Use the wording of carbon-monoxide-prevention step 4: 'indoors or on an enclosed balcony'.",
+          "resolution": "Added the phone restriction before the calls, including the Georgia variant. CDC explicitly addresses switches and appliances after earthquakes. The text now covers all indoor charcoal use. FEMA uses feet for the opening distance."
+        },
+        {
+          "text": "Step 6, EN and RU, low severity: the distance for charcoal grills and camp stoves is given only in feet, which Russian readers do not normally use. Add a metric equivalent (20 feet is about 6.1 m).",
+          "resolution": "Added the phone restriction before the calls, including the Georgia variant. CDC explicitly addresses switches and appliances after earthquakes. The text now covers all indoor charcoal use. FEMA uses feet for the opening distance."
+        },
+        {
+          "text": "EVIDENCE GAP, step 6: the cited Con Edison passage applies when someone smells gas. No supplied passage supports avoiding flames, switches and appliances after an earthquake until a leak is ruled out. This is a more conservative instruction, not a contradiction.",
+          "resolution": "Added the phone restriction before the calls, including the Georgia variant. CDC explicitly addresses switches and appliances after earthquakes. The text now covers all indoor charcoal use. FEMA uses feet for the opening distance."
+        },
+        {
+          "text": "EVIDENCE GAP, step 6: no supplied passage names an enclosed or glazed balcony. The warning is an inference from the listed enclosed spaces.",
+          "resolution": "Added the phone restriction before the calls, including the Georgia variant. CDC explicitly addresses switches and appliances after earthquakes. The text now covers all indoor charcoal use. FEMA uses feet for the opening distance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "76018e80d8d6c8ba",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "76018e80d8d6c8ba",
+      "findings": [
+        {
+          "text": "Missing restriction (step 6, EN and RU): the charcoal ban names only 'indoors, including on an enclosed balcony' / 'в помещении, в том числе на застеклённом балконе', and grills and camp stoves are limited only to 'outdoors' / 'на улице'. A tent or car away from buildings can seem to meet both rules, and people often shelter in them after an earthquake. The cited Health Canada passage bans fuel, charcoal or wood equipment inside a home, vehicle, garage or shed, camper or tent. NHS and CPSC also name tents. Add tents and vehicles.",
+          "resolution": "Step 6 includes tents and vehicles. Added Con Edison to the Georgia step and the phone precaution to the shortcut to step 8."
+        },
+        {
+          "text": "Missing support (step 3, GE variant): the revised sentence 'Do not use a phone near a suspected gas leak' has no matching citation. The main step 3 cites coned for it, but the GE support list has only gedis, eqready and cdceqafter. The supplied CDC text covers matches, lighters, appliances and light switches, not phones. Add the coned passage to the GE variant.",
+          "resolution": "Step 6 includes tents and vehicles. Added Con Edison to the Georgia step and the phone precaution to the shortcut to step 8."
+        },
+        {
+          "text": "Interaction with the phone warning (step 8, EN and RU): the warning was added to steps 3 and 5, but step 8 also tells the reader to call the emergency number, beside a collapsed building, with no gas warning. The 'People under rubble' shortcut goes from step 1 straight to step 8, so the reader can miss the warning. Add the same sentence to step 8.",
+          "resolution": "Step 6 includes tents and vehicles. Added Con Edison to the Georgia step and the phone precaution to the shortcut to step 8."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "945a4cccad5fcd6a",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "945a4cccad5fcd6a",
       "findings": []
     }
   ],

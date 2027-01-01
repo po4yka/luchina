@@ -40,6 +40,8 @@ struct MapPin: Equatable {
         session.hidden ? [] : session.household?.points.compactMap(MapPin.init) ?? []
     }
 
+    init(name: String, coordinate: CLLocationCoordinate2D) { (self.name, self.coordinate) = (name, coordinate) }
+
     init?(_ point: MeetingPoint) {
         guard let latitude = point.latitude, let longitude = point.longitude,
               (-90 ... 90).contains(latitude), (-180 ... 180).contains(longitude) else { return nil }
@@ -76,6 +78,10 @@ struct MapCanvas: UIViewRepresentable {
     let pins: [MapPin]
     let destination: Destination?
     let line: [CLLocationCoordinate2D]
+    /// The live position during a guidance or a recording.
+    var live: Fix?
+    /// The parts of a track.
+    var track: [[CLLocationCoordinate2D]] = []
     let onSelect: (Place) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -121,7 +127,8 @@ struct MapCanvas: UIViewRepresentable {
         private var command: MapModel.Command?
         /// The source of the library has only a weak reference.
         private var placeTiles: PlaceTiles?
-        private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?, destination: Destination?, line: [CLLocationCoordinate2D])?
+        private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?, destination: Destination?, line: [CLLocationCoordinate2D],
+                            marked: CLLocationCoordinate2D?, live: Fix?, track: [[CLLocationCoordinate2D]])?
 
         init(_ view: MapCanvas) {
             self.view = view
@@ -157,6 +164,7 @@ struct MapCanvas: UIViewRepresentable {
                 self.command = command
                 switch command.action {
                 case let .show(point): map.setCenter(point, zoomLevel: max(map.zoomLevel, 15.5), animated: !UIAccessibility.isReduceMotionEnabled)
+                case let .follow(point): map.setCenter(point, zoomLevel: max(map.zoomLevel, 14), animated: !UIAccessibility.isReduceMotionEnabled)
                 case let .fit(line):
                     map.setVisibleCoordinates(line, count: UInt(line.count), edgePadding: .init(top: 60, left: 40, bottom: 60, right: 80), animated: !UIAccessibility.isReduceMotionEnabled)
                 case .area:
@@ -173,6 +181,7 @@ struct MapCanvas: UIViewRepresentable {
         func mapView(_ map: MLNMapView, didFinishLoading style: MLNStyle) {
             for kind in PlaceKind.allCases { style.setImage(Self.icon(kind.symbol, kind.color), forName: kind.rawValue) }
             style.setImage(Self.icon("flag.fill", .systemBlue), forName: "meeting-point")
+            style.setImage(Self.icon("house.fill", .systemBlue), forName: "address")
             style.setImage(Self.icon("flag.checkered", .black), forName: "route-end")
             // This function can run twice for one style, and the library stops the app if a source is there already.
             if style.source(withIdentifier: "places") == nil {
@@ -198,8 +207,18 @@ struct MapCanvas: UIViewRepresentable {
                 })
             }
             if shown == nil || shown?.origin != model.origin { set("origin", Self.shapes(model.origin)) }
-            if shown == nil || shown?.selected != model.selected { set("selected", model.selected.map { [PlaceTiles.feature($0, view.app.language)] } ?? []) }
-            if shown == nil || shown?.destination != view.destination || !same(view.line) {
+            if shown == nil || shown?.selected != model.selected || !Self.same(shown?.marked, model.address) {
+                let address = model.address.map { marked in
+                    let point = MLNPointFeature()
+                    point.coordinate = marked
+                    point.attributes = ["kind": "address"]
+                    return point
+                }
+                set("selected", model.selected.map { [PlaceTiles.feature($0, view.app.language)] } ?? address.map { [$0] } ?? [])
+            }
+            if shown == nil || shown?.live != view.live { set("live", view.live.map { Self.shapes(.device($0.point)) } ?? []) }
+            if shown == nil || !Self.same(shown?.track ?? [], view.track) { set("track", Self.shapes(view.track)) }
+            if shown == nil || shown?.destination != view.destination || !Self.same(shown?.line ?? [], view.line) {
                 var line = view.line
                 let end = view.destination.map { destination in
                     let point = MLNPointFeature()
@@ -208,11 +227,25 @@ struct MapCanvas: UIViewRepresentable {
                 }
                 set("route", (line.count > 1 ? [MLNPolylineFeature(coordinates: &line, count: UInt(line.count))] : []) + (end.map { [$0] } ?? []))
             }
-            shown = (view.pins, model.origin, model.selected, view.destination, view.line)
+            shown = (view.pins, model.origin, model.selected, view.destination, view.line, model.address, view.live, view.track)
         }
 
-        private func same(_ line: [CLLocationCoordinate2D]) -> Bool {
-            shown?.line.elementsEqual(line) { $0.latitude == $1.latitude && $0.longitude == $1.longitude } ?? false
+        private static func same(_ a: CLLocationCoordinate2D?, _ b: CLLocationCoordinate2D?) -> Bool { a?.latitude == b?.latitude && a?.longitude == b?.longitude }
+
+        private static func same(_ a: [CLLocationCoordinate2D], _ b: [CLLocationCoordinate2D]) -> Bool { a.elementsEqual(b) { same($0, $1) } }
+
+        private static func same(_ a: [[CLLocationCoordinate2D]], _ b: [[CLLocationCoordinate2D]]) -> Bool { a.elementsEqual(b) { same($0, $1) } }
+
+        /// The recorded parts are solid lines. A straight dashed line connects them.
+        private static func shapes(_ track: [[CLLocationCoordinate2D]]) -> [MLNShape] {
+            let parts = track.filter { !$0.isEmpty }
+            let gaps = zip(parts, parts.dropFirst()).map { [$0[$0.count - 1], $1[0]] }
+            return (parts.filter { $0.count > 1 }.map { ($0, false) } + gaps.map { ($0, true) }).map { line, isGap in
+                var line = line
+                let shape = MLNPolylineFeature(coordinates: &line, count: UInt(line.count))
+                shape.attributes = ["gap": isGap]
+                return shape
+            }
         }
 
         private static func shapes(_ origin: MapModel.Origin) -> [MLNShape] {
@@ -257,6 +290,11 @@ struct MapCanvas: UIViewRepresentable {
         private var isCurrent: Bool { view.area.id == view.model.area?.id }
 
         // MARK: Actions
+
+        /// The user moved the map, so the live position does not pull it back.
+        func mapView(_ map: MLNMapView, regionWillChangeWith reason: MLNCameraChangeReason, animated: Bool) {
+            if isCurrent, reason.contains(.gesturePan) { view.model.follows = false }
+        }
 
         func mapView(_ map: MLNMapView, regionDidChangeAnimated animated: Bool) {
             guard isCurrent else { return }

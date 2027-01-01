@@ -19,8 +19,9 @@ if [[ "$phase" != build ]]; then
     # Both matrices run the same unit tests. Move the longest suites to separate
     # jobs. Select the rest by target so new suites and standalone tests still run.
     guideSearch=(GuideSearchTests)
+    guideWithdrawals=(GuideWithdrawalTests)
     guideContent=(AnswerFinderTests GuideTranslationTests)
-    separate=("${guideSearch[@]}" "${guideContent[@]}")
+    separate=("${guideSearch[@]}" "${guideWithdrawals[@]}" "${guideContent[@]}")
     remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
     # The full run separates long language loops from their suites. The rest of each suite
     # stays in one part. New interface test classes run in "flows" by default.
@@ -33,33 +34,58 @@ if [[ "$phase" != build ]]; then
         SearchFlowTests/testWaterTopicInAllInterfaceLanguages)
     safety=(SearchFlowTests/testDigitalBrowserWithLargeText SearchFlowTests/testFirstAidInAllLanguages
         SearchFlowTests/testPersonalSafetyRoutes)
+    communication=(SearchFlowTests/testCommunicationLogFromUrgentAccess)
     maps=(MapFlowTests ConnectivityFlowTests DiscreetFlowTests)
     plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
-    home=(FamilyFlowTests HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
-    tools=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests SupplyFlowTests
-        NoticeFlowTests QuakeFlowTests DepartureFlowTests)
-    scenes=(VisualizationFlowTests ExperienceFlowTests)
+    home=(HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
+    family=(FamilyFlowTests)
+    tools=(SupplyFlowTests NoticeFlowTests QuakeFlowTests DepartureFlowTests
+        CalculatorFlowTests)
+    water=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests)
+    experience=(ExperienceFlowTests)
+    gallery=(VisualizationFlowTests/testGalleryControlsAndAllTenModels
+        VisualizationFlowTests/testJointViewsKeepTheSelectedPose
+        VisualizationFlowTests/testFoodCanExamples
+        VisualizationFlowTests/testHandGripKeepsTheSelectedPose
+        VisualizationFlowTests/testInteractionComparisonKeepsTheCurrentPose
+        VisualizationFlowTests/testFirstAidReviewKeepsTheWarningAndAllowsSeeking
+        VisualizationFlowTests/testBodyGalleryLetsTheViewerSeekAndChangeTheView
+        VisualizationFlowTests/testProtectionGalleryKeepsTheSelectedPoseAndShowsTheSource
+        VisualizationFlowTests/testOutdoorGalleryKeepsTheSelectedPoseAndShowsTheSource
+        VisualizationFlowTests/testWaterGalleryShowsTheDrowningSignsAndSource
+        VisualizationFlowTests/testHomeGalleryKeepsTheSelectedPoseAndShowsTheSource
+        VisualizationFlowTests/testSafetyGalleryKeepsTheSelectedWaterLevel)
+    scenes=(VisualizationFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
         fast) tests=("${remaining[@]}" "${smoke[@]/#/-only-testing:LuchinaUITests/}") ;;
         unit) tests=("${remaining[@]}") ;;
         guide-search) tests=("${guideSearch[@]/#/-only-testing:LuchinaTests/}") ;;
+        guide-withdrawals) tests=("${guideWithdrawals[@]/#/-only-testing:LuchinaTests/}") ;;
         guide-content) tests=("${guideContent[@]/#/-only-testing:LuchinaTests/}") ;;
         urgent) tests=("${urgent[@]/#/-only-testing:LuchinaUITests/}") ;;
         access) tests=(-only-testing:LuchinaUITests/AccessTests "${urgent[@]/#/-skip-testing:LuchinaUITests/}") ;;
         topics) tests=("${topics[@]/#/-only-testing:LuchinaUITests/}") ;;
         safety) tests=("${safety[@]/#/-only-testing:LuchinaUITests/}") ;;
         search) tests=(-only-testing:LuchinaUITests/SearchFlowTests
-            "${topics[@]/#/-skip-testing:LuchinaUITests/}" "${safety[@]/#/-skip-testing:LuchinaUITests/}") ;;
+            "${topics[@]/#/-skip-testing:LuchinaUITests/}" "${safety[@]/#/-skip-testing:LuchinaUITests/}"
+            "${communication[@]/#/-skip-testing:LuchinaUITests/}") ;;
+        communication) tests=("${communication[@]/#/-only-testing:LuchinaUITests/}") ;;
         maps) tests=("${maps[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
         home) tests=("${home[@]/#/-only-testing:LuchinaUITests/}") ;;
         tools) tests=("${tools[@]/#/-only-testing:LuchinaUITests/}") ;;
-        scenes) tests=("${scenes[@]/#/-only-testing:LuchinaUITests/}") ;;
+        family) tests=("${family[@]/#/-only-testing:LuchinaUITests/}") ;;
+        water) tests=("${water[@]/#/-only-testing:LuchinaUITests/}") ;;
+        experience) tests=("${experience[@]/#/-only-testing:LuchinaUITests/}") ;;
+        gallery) tests=("${gallery[@]/#/-only-testing:LuchinaUITests/}") ;;
+        scenes) tests=("${scenes[@]/#/-only-testing:LuchinaUITests/}" "${gallery[@]/#/-skip-testing:LuchinaUITests/}") ;;
         flows) tests=(-only-testing:LuchinaUITests
             -skip-testing:LuchinaUITests/AccessTests -skip-testing:LuchinaUITests/SearchFlowTests
             "${maps[@]/#/-skip-testing:LuchinaUITests/}"
             "${home[@]/#/-skip-testing:LuchinaUITests/}" "${tools[@]/#/-skip-testing:LuchinaUITests/}"
+            "${family[@]/#/-skip-testing:LuchinaUITests/}" "${water[@]/#/-skip-testing:LuchinaUITests/}"
+            "${experience[@]/#/-skip-testing:LuchinaUITests/}"
             "${plan[@]/#/-skip-testing:LuchinaUITests/}" "${scenes[@]/#/-skip-testing:LuchinaUITests/}") ;;
         *) echo "Unknown TEST_PART: $TEST_PART" >&2; exit 64 ;;
     esac

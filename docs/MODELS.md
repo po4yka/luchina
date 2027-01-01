@@ -17,7 +17,7 @@ The search model ran on 31 December 2026 on an iPhone 17 Pro Max with iOS 27.3.1
 
 ## Models in the MLX format
 
-[MLXModel](../Packages/MLXLibrary/Sources/MLXLibrary/MLXModel.swift) runs the Bonsai and LFM3 models on the graphics chip. The packages of these three models are not published.
+[MLXModel](../Packages/MLXLibrary/Sources/MLXLibrary/MLXModel.swift) runs the Bonsai and LFM3 models on the graphics chip. The packages of these three models are on [the server](#server) since 1 January 2027.
 
 The table shows a test of 29 December 2026 on an iPhone 17 Pro Max with 12 GB and iOS 27.2.1. A small test app with the same package ran the models. The speed includes the time to read the question.
 
@@ -38,8 +38,21 @@ On 30 December 2026, the four models ran in a debug build of Luchina on the same
 
 - LFM3-Omni changed the words of both English sentences. The app shows only sentences that are word for word in the passage, so it showed no text.
 - iOS sent memory warnings while Bonsai 27B wrote. The app had at least 1.2 GB free, see [the rule](ANSWERS.md#model-package).
-- Gemma came from the server in the app. The download continued while the app was in the background. The three other packages came from the Mac with a temporary key, because they are not published.
+- Gemma came from the server in the app. The download continued while the app was in the background. The three other packages came from the Mac with a temporary key, because they were not published then.
 - Heat and battery use in a long session are not measured.
+
+On 1 January 2027, a debug build of Luchina on the same iPhone with iOS 27.3.1 downloaded the published packages of the three models and of the search model over Wi-Fi. All four installed. The download of Bonsai 27B continued after a restart of the app. Each model then got one question in English and two in Russian about the synthetic book.
+
+| Model | First start | Text | Highest memory of the app | Correct texts on the screen |
+| --- | --- | --- | --- | --- |
+| Bonsai 8B | 2.2 s | 1.3 to 3.2 s | 2.9 GB | 3 of 3 |
+| Bonsai 27B | 1.7 s | 3.6 to 8.5 s | 5.2 GB | 3 of 3 |
+| LFM3-Omni-2B | 0.9 s | 0.6 to 2.4 s | 3.0 GB | 2 of 3 |
+
+- LFM3-Omni again changed the words of the English sentence, so the app showed no text.
+- The search model needed 0.04 to 0.11 s for a question.
+- For a second question in English, "When is the forest camp open?", the app showed the correct passage of the book but no button for a generated text. This is the safety rule: the words "forest" and "camp" are certainly about a guide, and the app writes no text about the subject of a medical guide. All guides except two have this mark, so the rule also stops some harmless questions about a book. The user still sees the passage.
+- A restart of the iPhone during a download was not tested.
 
 - Without the permission `com.apple.developer.kernel.increased-memory-limit`, iOS gave the test app 3.4 GB on this iPhone. With it, the app got 6.1 GB. Bonsai 27B needs the permission, so [Luchina.entitlements](../Luchina/Luchina.entitlements) has it. The App ID in the developer account must have the same capability.
 - The value `memory` is 12 GB for Bonsai 27B. The value 8 GB for the other two models is an estimate, because no iPhone with 8 GB ran them.
@@ -108,7 +121,7 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     ./scripts/build-models.py .build/models search.embeddinggemma-2 --vectors <vectors.bin>
     ```
 
-    Make a new version of the package when many guides or phrases change. An older package still works, because the iPhone calculates the missing values.
+    Make a new version of the package when many guides or phrases change. An older package still works, because the iPhone calculates the missing values. The published package does not have the values of the ordinary questions, about 670 texts, so it needs a new version.
 
 2. Check that `minimumApp` in the script is the first released version that can use the package. An earlier app does not know the types `speech` and `search` and shows the package as not valid.
 3. Use the output folder that has the published packages. Its `catalog.json` must be the same as the one on the server. Without the old entries, the upload removes the maps from the app. Sign with the production key that signed them. Do not create a new key.
@@ -118,7 +131,7 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     ```
 
 4. [Verify the output](PACKAGES.md#create-a-key-and-sign) with the public key.
-5. Add the [section about the models](../scripts/hugging-face/models.md) to the end of the `README.md` in the repository. Do not replace the file. If you do not publish all packages, remove the others from the table. Copy the license texts:
+5. Replace the section "Models" at the end of the `README.md` in the repository with the [section about the models](../scripts/hugging-face/models.md). Do not replace the other sections. If you do not publish all packages, remove the others from the table. Copy the license texts:
 
     ```sh
     mkdir -p <output>/licenses

@@ -292,7 +292,7 @@ struct ModeSection: View {
             } else {
                 // The map finds and draws the route, so it also shows the screen of the route.
                 Button {
-                    map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true))
+                    map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true, isMeetingPoint: true))
                     tab = .map
                 } label: { otherTab(DetailLabel(title: item.title(app), detail: point.name, symbol: "arrow.triangle.turn.up.right.diamond.fill")) }
                     .buttonStyle(.plain).accessibilityIdentifier("now.route")

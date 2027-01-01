@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 211 movement storyboards in 85 guides. The original 145 models and the additional groups below describe the design history. All 217 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 211 movement storyboards in 85 guides. The original 145 models and the additional groups below describe the design history. All 220 linked models match their bundled sources. See the [revised checks](../revisions.json). See the [step comparisons](../step-comparisons.md) and the [guide coverage report](../../ROADMAP.md#phase-4-guide-coverage). Open a study in the gallery or select **Show in 3D** in its guide step.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,8 +15,8 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 211 mo
 | --- | ---: | ---: | ---: | ---: |
 | Hands and objects | 6 | 42 | 42 | 42 |
 | Body position and movement | 24 | 85 | 89 | 89 |
-| People together | 36 | 84 | 86 | 86 |
-| Total | 66 | 211 | 217 | 217 |
+| People together | 37 | 85 | 89 | 89 |
+| Total | 67 | 212 | 220 | 220 |
 
 One storyboard has no model link. The step on consent in `after-sexual-assault/9` keeps the text first. For `fell-through-ice/2`, check the position of the caller on land and compare both paths in the water. In [Fire and smoke](../README.md#fire-and-smoke), the complete clothing fire sequence and three detail views refer to the same step.
 
@@ -224,16 +224,47 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 
 Known limits: there is no picture for steps 2 and 3, for the turn from the face onto the back in step 8, for a person who is alone in step 9, and for the change of side after 30 minutes and the unstable position of a child in step 10. The text covers them. The movement does not show the real force or time. The approval of the owner for this card is open.
 
+#### Choking, 7 scenes
+
+Comparison on 2027-01-01 of the scenes with the text of the [card](../../../Luchina/Resources/Guides/choking.json) and with the sources below. The region is the UK. The [review record](../../../Luchina/Resources/Guides/Reviews/choking.json) has the checks of the card with its sources. The text of the card did not change. This is a check by two models. It is not a medical review.
+
+The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each read all captions, the key poses and three views of each contact, and opened the sources. Neither saw the answer of the other. They did three rounds.
+
+Sources: the RCUK guidelines 2025 for [first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines) and [children](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines), the [NHS page for children](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/), MedlinePlus for [choking](https://medlineplus.gov/ency/article/000049.htm) and [abdominal thrusts](https://medlineplus.gov/ency/article/000047.htm), and the ERC guidelines 2025.
+
+| Step | Finding | Result |
+| --- | --- | --- |
+| 3 | The striking hand was at the collar, and the fingers of the hand on the child reached the neck. | Corrected. The heel of the hand is lower, between the shoulder blades, and the fingers point to the side. |
+| 3 | The caption said "behind", but the helper stands a little to the side. | Corrected in the caption. |
+| 3, 4 | The child scenes had no age limit. | Corrected. The first caption names 1 year. An infant has a separate card. |
+| 4 | The person was almost upright during the abdominal thrusts. | Corrected. The lean is about 30 degrees, and the helper bends with the person. |
+| 4, 5 | The captions did not ask for a check after each thrust. | Corrected. |
+| 4, 5 | The captions did not ask for a medical examination after thrusts. | Corrected. It is the last caption. |
+| 4, 5 | The fist was not closed, and the fingers of the two hands seemed interlaced. | Corrected. The fingers close, the thumb lies on them, and the other hand covers the knuckles. |
+| 5 | The scene could start chest thrusts before the back blows. | Corrected. The first caption says that the blows did not help. |
+| 5 | The FAQ of RCUK names the lower part of the breastbone. MedlinePlus and the card name the middle. | Not changed. The scene shows the place in the card. |
+| 6 | The scene shows only abdominal thrusts. | Corrected in the caption. It names abdominal thrusts, and chest thrusts for a pregnant or obese person. |
+| 6 | The caption about CPR was shown over a person who stands, and it stopped only the blows. | Corrected. The caption tells the reader to stop the blows and the thrusts and sends the reader to the CPR step. The pose did not change. |
+| 3, 6 | After a blow, the head of the helper turned to the face of the person, but the eyes stayed on the back. | Corrected. The eyes go to the face too, and a test checks this. |
+| 3, 4 | Noisy breathing can also be a danger sign, so "breathes loudly" is not clear. | Corrected in the captions of the child scenes: "breathes normally". The card still has both, and ERC and RCUK name loud breathing as a sign of relief. |
+| 3, 4 | For a tall child, the helper can stand. | Not changed. The card tells the helper to kneel, and the scene shows a child of about 7 years. |
+| 1 | "Let the person cough" is weaker than "encourage". | Not changed. These are the words of the card. |
+
+The model of the other vendor compared 49 captions, titles and descriptions in 27 languages with the English text, and then the corrected lines once more. It found a wrong age limit ("older than 1") in seven languages and nine smaller errors. They are corrected. This is not a check by a native speaker.
+
+Known limits: there is no picture for a small child on the lap, for the change to CPR, for the call and for pregnancy or obesity. The text covers them. The child model cannot show effort in the face. The movement does not show the real force. The approval of the owner for this card is open.
+
 ### Working together
 
-Each of the 31 models below shows one part of the step. Together with the 15 earlier studies, these cover the original 46 entries in [pair.json](pair.json). Select **Working together** in the gallery. For eight models, a switch changes the situation and pauses the current pose. Drag the slider back to compare what came before. With Reduce Motion, select a still position before changing the switch. A turn or a hand movement shows a change of support. The models do not calculate forces, detect symptoms or show that a person has recovered.
+Each of the 33 models below shows one part of the step. Together with the earlier studies, these cover the entries of two people in [pair.json](pair.json). Select **Working together** in the gallery. For eight models, a switch changes the situation and pauses the current pose. Drag the slider back to compare what came before. With Reduce Motion, select a still position before changing the switch. A turn or a hand movement shows a change of support. The models do not calculate forces, detect symptoms or show that a person has recovered.
 
 | Guide and step | Support and movement to inspect | Scope or comparison |
 | --- | --- | --- |
-| choking/1 | Both adults keep their feet in place. The helper turns as the speaker bends. | The adult can cough. The helper does not touch them. |
-| choking/3 | The front hand reaches the chest before the torso tilts. The second hand approaches the back and leaves. | Ineffective cough. One contact on a trainer. No impact. |
-| choking/4 | Follow the grip from the sides to the abdomen, then inward and up. The hands stay together. | Back blows did not help. Excludes pregnancy and obesity. |
-| choking/5 | The fist moves back from a higher point. Check the height against the chest. | Separate pregnancy or obesity example after unsuccessful back blows. |
+| choking/1 | The person holds the throat, and then coughs six times. Compare the strength of the first and the last cough. | The helper asks and watches, but does not touch the person. |
+| choking/3 | One hand supports the chest before the trunk leans. The heel of the other hand strikes between the shoulder blades. | Separate scenes for an adult and for a child. The helper kneels for the child. Five blows. |
+| choking/4 | Follow the hands from the sides to the abdomen, then inward and up. The hands stay together. | Separate scenes for an adult and for a child. Excludes pregnancy and obesity. Five thrusts. |
+| choking/5 | The fist is on the middle of the breastbone and moves straight back. Check the height against the abdominal thrust. | For a pregnant or obese person. The model does not show pregnancy or obesity. |
+| choking/6 | The helper gives the blows at the side and the thrusts from behind. Check the place of the helper after each change. | One adult. Up to five blows and up to five thrusts. |
 | recovery-position/9 | One helper holds the head and neck. The other one prepares the arms and the far leg and turns the body. Check the line of the head, neck and body through the turn. | Injury, only if the airway does not stay open. |
 | seizure/1 | The helper moves the hazard before the pad reaches the head. Check the fingers along the near seam and the collar opening. | Floor support, no transfer to a different location. |
 | seizure/3 | The helper stays on the knee pads. Check the clearance from the moving arms and mouth. | Limited movement for a clearance check only. |
@@ -261,7 +292,7 @@ Each of the 31 models below shows one part of the step. Together with the 15 ear
 | cook-without-power/5 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to smoke. Check that the knob turns and the flame goes out. |
 | pets/3 | The helper turns towards the dog. Check the lead at the hand and the collar. | Compare care in place and departure. |
 
-The [airway](../../../Luchina/Features/Visualizations/AirwayPairStudies.swift), [floor and infant](../../../Luchina/Features/Visualizations/SupportPairStudies.swift), [observer](../../../Luchina/Features/Visualizations/ObserverPairStudies.swift), [supervision](../../../Luchina/Features/Visualizations/SupervisionStudies.swift) and [route](../../../Luchina/Features/Visualizations/RoutePairStudies.swift) models use the conditions in the matching bundled steps. For each step, see the source and passage in its `support` entries. The review compares geometry with those conditions. It does not add a new instruction or change any approval.
+The [choking](../../../Luchina/Features/Visualizations/ChokingStories.swift), [floor and infant](../../../Luchina/Features/Visualizations/SupportPairStudies.swift), [observer](../../../Luchina/Features/Visualizations/ObserverPairStudies.swift), [supervision](../../../Luchina/Features/Visualizations/SupervisionStudies.swift) and [route](../../../Luchina/Features/Visualizations/RoutePairStudies.swift) models use the conditions in the matching bundled steps. For each step, see the source and passage in its `support` entries. The review compares geometry with those conditions. It does not add a new instruction or change any approval.
 
 For the UK, compare the trunk position with [NHS guidance on asthma](https://www.nhs.uk/conditions/asthma/). Check the pauses in the two conversations against the separate conditions for [poisoning](https://www.nhs.uk/conditions/poisoning/) and [sudden confusion](https://www.nhs.uk/symptoms/confusion/). Check the fan motion against the [heatstroke guidance](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/). For the US, compare the position of the adult and the child with the [CDC guidance on hand sanitizer](https://www.cdc.gov/clean-hands/about/hand-sanitizer.html). These checks do not apply to all regions.
 
@@ -440,7 +471,7 @@ Check the complete step, its sources and the applicable region before the merge.
 
 The geometry tests cover [adult and limb contacts](../../../LuchinaTests/AdultAidStudyTests.swift), [pose continuity during the turn](../../../LuchinaTests/RecoveryStudyTests.swift), [child supports](../../../LuchinaTests/ChildStudyTests.swift) and [infant supports and finger motion](../../../LuchinaTests/InfantStudyTests.swift). They check model geometry only.
 
-For two people, check [hand contact before the tilt](../../../LuchinaTests/AirwayPairStudyTests.swift), [the support under the head and the release of the cover](../../../LuchinaTests/SupportPairStudyTests.swift), [the seats, breathing and hand positions](../../../LuchinaTests/ObserverPairStudyTests.swift) and [foot contact during each step](../../../LuchinaTests/RoutePairStudyTests.swift). The [player test](../../../LuchinaUITests/VisualizationFlowTests.swift) checks that the comparison keeps the same position on the timeline.
+For two people, check [the blows, the thrusts and the gaze of the helper](../../../LuchinaTests/ChokingStoryTests.swift), [the support under the head and the release of the cover](../../../LuchinaTests/SupportPairStudyTests.swift), [the seats, breathing and hand positions](../../../LuchinaTests/ObserverPairStudyTests.swift) and [foot contact during each step](../../../LuchinaTests/RoutePairStudyTests.swift). The [player test](../../../LuchinaUITests/VisualizationFlowTests.swift) checks that the comparison keeps the same position on the timeline.
 
 For the 55 body studies, use these checks with the corresponding models.
 

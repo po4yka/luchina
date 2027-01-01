@@ -55,15 +55,25 @@ actor MeaningModel {
 
     func close() async { await engine.close() }
 
-    /// The nearest text of each guide.
-    func near(_ question: String) async throws -> [GuideMeaning] {
+    /// What the texts near the question tell about its guide and about danger.
+    func near(_ question: String) async throws -> QuestionMeaning? {
         try Task.checkCancellation()
         let asked = try await vector(Self.question(question))
         var values = [Float](repeating: 0, count: texts.count)
         vDSP_mmul(vectors, 1, asked, 1, &values, 1, vDSP_Length(texts.count), 1, vDSP_Length(Self.size))
-        var best: [String: (Float, Bool)] = [:]
-        for (text, value) in zip(texts, values) where value > best[text.id]?.0 ?? -.infinity { best[text.id] = (value, text.danger) }
-        return best.map { GuideMeaning(id: $0.key, score: $0.value.0, danger: $0.value.1) }
+        return questionMeaning(texts: zip(texts, values).map { TextMeaning(id: $0.id, score: $1, danger: $0.danger) })
+    }
+
+    /// How near each passage is to the question, from -1 to 1.
+    func near(_ question: String, passages: [String]) async throws -> [Float] {
+        try Task.checkCancellation()
+        let asked = try await vector(Self.question(question))
+        var values: [Float] = []
+        for passage in passages {
+            try Task.checkCancellation()
+            values.append(vDSP.dot(asked, try await vector(Self.document(passage))))
+        }
+        return values
     }
 
     private func vector(_ text: String) async throws -> [Float] {
@@ -128,12 +138,17 @@ final class MeaningHost {
     }
 
     /// Nothing without the package or after an error.
-    func values(_ question: String) async -> [GuideMeaning] {
-        guard let current = model else { return [] }
-        do { return try await current.value.value.near(question) } catch {
+    func values(_ question: String) async -> QuestionMeaning? { await use { try await $0.near(question) } ?? nil }
+
+    /// Empty without the package or after an error.
+    func values(_ question: String, passages: [String]) async -> [Float] { await use { try await $0.near(question, passages: passages) } ?? [] }
+
+    private func use<Value: Sendable>(_ work: @Sendable (MeaningModel) async throws -> Value) async -> Value? {
+        guard let current = model else { return nil }
+        do { return try await work(current.value.value) } catch {
             // The next question can try again.
             if !Task.isCancelled, model?.value == current.value { release() }
-            return []
+            return nil
         }
     }
 

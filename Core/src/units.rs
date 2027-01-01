@@ -18,6 +18,21 @@ pub enum MeasureUnit {
     Fahrenheit,
 }
 
+/// Two ends of an estimate in the unit that the function names.
+#[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
+pub struct ValueRange {
+    pub low: f64,
+    pub high: f64,
+}
+
+/// The factor of a worst case without a sourced value. This margin is our decision.
+pub(crate) const MARGIN: f64 = 4. / 3.;
+
+/// Whole units, rounded down. Binary fractions can put a whole number slightly below it.
+pub(crate) fn whole(value: f64) -> u32 {
+    (value + 1e-9).floor() as u32
+}
+
 #[derive(PartialEq)]
 enum Quantity {
     Volume,

@@ -230,6 +230,9 @@ final class Session {
         error = nil
     }
 
+    /// Opens the recorded tracks. There is no key while the plan is locked.
+    var trackKey: Curve25519.KeyAgreement.PrivateKey? { vault?.trackKey }
+
     /// The sealed bytes of a document, a photo or a family copy.
     func file(_ id: UUID) throws -> Data {
         guard let vault else { throw VaultError.keyUnavailable }
@@ -259,6 +262,7 @@ final class Session {
             next.updateExpectations(from: household)
             next.updateRevision(from: household)
             next.removePeers(after: household)
+            next.stopSharedLocations()
             guard next.files.subtracting(household.files).isSubset(of: files.keys), next.files.isSuperset(of: files.keys) else { throw VaultError.corrupted }
             try vault.write(next, files: files, removing: household.files.subtracting(next.files), reserve: reserve)
             self.household = next

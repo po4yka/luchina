@@ -91,6 +91,7 @@ struct AnswersView: View {
         .onChange(of: scenePhase) { prepare() }
         .task {
             isVisible = true
+            finder.prepareSubjects(for: app)
             prepare()
             if finder.result == nil, !question.trimmed.isEmpty { ask() } }
         // The books can need some seconds, so the urgent part has its own announcement for each question.
@@ -146,7 +147,7 @@ struct AnswersView: View {
         prepare()
         let meaning = meaning
         asking = Task {
-            await finder.ask(question, app: app, packages: packages, meaning: { await meaning.values($0) })
+            await finder.ask(question, app: app, packages: packages, meaning: MeaningSource(question: { await meaning.values($0) }, passages: { await meaning.values($0, passages: $1) }))
             guard let result = finder.result, !Task.isCancelled else { return }
             if !result.isUrgent { announce(headline(result)) }
         }

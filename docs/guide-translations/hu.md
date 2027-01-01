@@ -426,3 +426,20 @@ English text after the change and reported no error.
 - The second vendor did not compare the test sentences again.
 - No one ran the app, the Rust tests or the Swift tests with the Hungarian text.
 - No one examined the length of the texts on a screen or the speech of the Hungarian voice.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `gas-cylinder/steps/2/text` | "gázszolgáltatóját" normally means the piped-gas utility, so the user may notify the wrong company. The source means the cylinder's supplier, which the other cylinder strings call "forgalmazó". | Updated the translation to match the English source. |
+| Anthropic | `generator-safety/steps/0/text` | "tüzelőberendezés" means heating or combustion equipment such as stoves and boilers, and does not naturally include a generator. In the generator guide this narrows the trigger "anyone feels ill near a fuel appliance" so that it seems to exclude the generator itself. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/steps/1/text` | The recovery-position instruction refers only to someone who responds weakly, excluding someone who does not respond at all but breathes normally. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/14` | The translation substitutes generic gas for combustion fumes, which can redirect the search toward a fuel gas leak. | Corrected the search query. |
+| OpenAI | `chimney-fire/steps/1/text` | The final sentence can be understood as an instruction to inspect the chimney or adjust the damper without delay, reversing the warning against delaying evacuation. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The translation restricts urgent medical advice after possible exposure to carbon monoxide alone, although the source covers possible exposure in this multi-hazard alarm guide. | Updated the translation to match the English source. |
+| OpenAI | `gas-appliance-fault/steps/1/text` | The exception for flueless appliances is broadened to all appliances without a chimney, including appliances with another means of exhausting combustion gases. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/1/text` | The prohibition on returning to operate a valve is narrowed to returning to close it. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/steps/5/text` | The translation limits feeling sick to nausea, potentially excluding other forms of illness that warrant assistance and an immediate ambulance call. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/9/text` | The translation names the main switch instead of the main circuit breaker. These can be separate electrical devices. | Updated the translation to match the English source. |

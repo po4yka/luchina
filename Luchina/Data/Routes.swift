@@ -27,6 +27,9 @@ struct Route: Sendable {
         let turn: Turn
         let streets: [String]
         let meters: Double
+        var seconds = 0.0
+        /// The number of the point of `line` where the step starts.
+        var point = 0
     }
 
     let meters: Double
@@ -36,26 +39,48 @@ struct Route: Sendable {
     /// The distances in a straight line from the start to the road, and from the road to the end.
     let startGap: Double
     let endGap: Double
+    /// Cars go around a roundabout clockwise only if the traffic is on the left side.
+    var side = TrafficSide.right
 }
+
+enum TrafficSide: String, Decodable, Sendable { case left, right }
 
 /// The road tiles of an installed map. The engine trusts the offsets in this file, so the file must have the size and the hash of the signed manifest.
 struct RouteTiles: Equatable, Sendable {
+    /// `roads.json` of the package. `scripts/build-routes.py` writes it after it checks the side at each crossing.
+    private struct Facts: Decodable {
+        let format: Int
+        let side: TrafficSide
+    }
+
     let url: URL
     let size: Int64
     let sha256: String
+    var side = TrafficSide.right
 
-    /// Countries and territories with traffic on the left side. The road tiles have no data about the side and assume the right side.
+    /// Countries and territories with traffic on the left side. `scripts/build-routes.py` has the same list.
     private static let leftSide = Set("""
     GB IE MT CY IM JE GG ZA NA BW ZW ZM MZ MW TZ KE UG LS SZ MU SC SH JP TH MY SG ID BN TL IN PK BD LK NP BT MV HK MO \
     AU NZ PG SB FJ TO WS KI TV NR CK NU TK NF PN CX CC GY SR JM BS BB TT LC VC GD DM AG KN AI MS KY TC VG VI BM FK IO GS
     """.split(separator: " ").map(String.init))
 
-    /// Unknown countries give no routes, because a wrong side can lead a person into the opposite traffic.
-    static func isRightSide(_ regions: [String]?) -> Bool {
-        guard let regions, !regions.isEmpty else { return false }
-        // A group such as EU also has countries with traffic on the left side.
+    /// The side of an area, or `nil` if a country is unknown or if the countries have different sides.
+    /// Then the map gives no routes, because a wrong side can lead a person into the opposite traffic.
+    static func side(of regions: [String]?) -> TrafficSide? {
+        guard let regions, !regions.isEmpty else { return nil }
+        // A group such as EU has countries with both sides.
         let known = Set(Locale.Region.isoRegions.filter(\.subRegions.isEmpty).map(\.identifier))
-        return regions.allSatisfy { known.contains($0) && !leftSide.contains($0) }
+        guard regions.allSatisfy(known.contains) else { return nil }
+        let left = regions.filter(leftSide.contains).count
+        return left == 0 ? .right : left == regions.count ? .left : nil
+    }
+
+    /// The side of the area if the road tiles have the same side. Earlier packages have no facts, and their tiles always have the right side.
+    static func side(of regions: [String]?, facts: Data?) -> TrafficSide? {
+        guard let side = side(of: regions) else { return nil }
+        guard let facts else { return side == .right ? .right : nil }
+        guard let facts = try? JSONDecoder().decode(Facts.self, from: facts), facts.format == 1, facts.side == side else { return nil }
+        return side
     }
 }
 
@@ -79,7 +104,7 @@ actor RouteEngine {
             defer { free(text) }
             let answer = Data(bytes: text, count: strlen(text))
             if let failure = try? JSONDecoder().decode(Failure.self, from: answer) { throw failure.error }
-            return try Self.route(answer, start, end)
+            return try Self.route(answer, start, end, side: tiles.side)
         } catch let error as RouteError {
             throw error
         } catch {
@@ -156,7 +181,7 @@ actor RouteEngine {
     private struct Answer: Decodable {
         struct Trip: Decodable {
             struct Summary: Decodable { let length: Double, time: Double }
-            struct Maneuver: Decodable { let type: Int, length: Double, street_names: [String]?, roundabout_exit_count: Int? }
+            struct Maneuver: Decodable { let type: Int, length: Double, time: Double?, begin_shape_index: Int?, street_names: [String]?, roundabout_exit_count: Int? }
             struct Leg: Decodable { let shape: String, maneuvers: [Maneuver] }
             let summary: Summary
             let legs: [Leg]
@@ -165,24 +190,30 @@ actor RouteEngine {
         let trip: Trip
     }
 
-    static func route(_ data: Data, _ start: CLLocationCoordinate2D, _ end: CLLocationCoordinate2D) throws -> Route {
+    static func route(_ data: Data, _ start: CLLocationCoordinate2D, _ end: CLLocationCoordinate2D, side: TrafficSide = .right) throws -> Route {
         let trip = try JSONDecoder().decode(Answer.self, from: data).trip
-        let line = trip.legs.flatMap { points($0.shape) }
+        var line: [CLLocationCoordinate2D] = []
+        var steps: [Route.Step] = []
+        for leg in trip.legs {
+            let first = line.count
+            line += points(leg.shape)
+            for step in leg.maneuvers {
+                var (turn, meters, seconds) = (turn(step.type), step.length * 1000, step.time ?? 0)
+                // The place of a turn must be in the line.
+                var point = min(max(first + (step.begin_shape_index ?? 0), steps.last?.point ?? 0), max(0, line.count - 1))
+                if step.type == 26 { turn = .roundabout(exit: step.roundabout_exit_count) }
+                // The way into a roundabout and the way out of it are one step for a person.
+                if step.type == 27, let entry = steps.last, case .roundabout = entry.turn {
+                    (turn, meters, seconds, point) = (entry.turn, meters + entry.meters, seconds + entry.seconds, entry.point)
+                    steps.removeLast()
+                }
+                steps.append(.init(id: steps.count, turn: turn, streets: step.street_names ?? [], meters: meters, seconds: seconds, point: point))
+            }
+        }
         // The map stops the app if a coordinate is not valid.
         guard let first = line.first, let last = line.last, line.allSatisfy(CLLocationCoordinate2DIsValid) else { throw RouteError.failed }
-        var steps: [Route.Step] = []
-        for step in trip.legs.flatMap(\.maneuvers) {
-            var (turn, meters) = (turn(step.type), step.length * 1000)
-            if step.type == 26 { turn = .roundabout(exit: step.roundabout_exit_count) }
-            // The way into a roundabout and the way out of it are one step for a person.
-            if step.type == 27, let entry = steps.last, case .roundabout = entry.turn {
-                (turn, meters) = (entry.turn, meters + entry.meters)
-                steps.removeLast()
-            }
-            steps.append(.init(id: steps.count, turn: turn, streets: step.street_names ?? [], meters: meters))
-        }
         return Route(meters: trip.summary.length * 1000, seconds: trip.summary.time, line: line, steps: steps,
-                     startGap: start.meters(to: first), endGap: last.meters(to: end))
+                     startGap: start.meters(to: first), endGap: last.meters(to: end), side: side)
     }
 
     /// The types of https://valhalla.github.io/valhalla/api/turn-by-turn/api-reference/#trip-legs-and-maneuvers

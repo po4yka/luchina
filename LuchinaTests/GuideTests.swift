@@ -74,8 +74,10 @@ private func recordedContent(_ data: Data) throws -> String {
         #expect(kitchen.steps[5].text.contains(ru ? "3,8" : "3.8"))
         #expect(try card("unsafe-cans").steps.allSatisfy { $0.timer == nil })
         #expect(try card("unsafe-cans").steps.first?.links?.names == ["botulism"])
-        #expect(try card("cook-without-power").steps.first?.links?.names == ["carbon-monoxide", "gas-smell"])
         let cooking = try card("cook-without-power")
+        #expect(cooking.steps.first?.links?.names == ["carbon-monoxide", "gas-smell", "trapped-by-fire"])
+        #expect(cooking.steps[0].choices?.map(\.step) == [10, 9, 11, 2])
+        #expect(cooking.steps[5].choices?.map(\.step) == [11, 7])
         #expect(cooking.steps[6].links?.names.contains("unsafe-cans") == true)
         #expect(cooking.steps[7].links?.names.contains("cooking-temperatures") == true)
         let supply = Guide(try card("food-supply"), language)
@@ -359,7 +361,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("shelter-hygiene", ["wash": 20, "alcohol": 60]),
     ("earthquake-prepare", ["days": 3]),
     ("after-flood", ["air": 30, "low": 24, "high": 48, "distance": 20, "mask": 95]),
-    ("after-earthquake", ["away": 6, "away-feet": 20, "first": 2, "last": 3]),
+    ("after-earthquake", ["away": 6, "away-feet": 20, "cooking-feet": 20, "first": 2, "last": 3]),
     ("tsunami", ["offshore": 180]),
     ("volcanic-ash", ["mask": 95]),
     ("heat-exhaustion", ["rest": 30, "prolonged": 1, "cool": 15]),
@@ -375,11 +377,11 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("chemical-indoors", ["eye": 20, "mist": 10, "mist-end": 15, "rinse": 1, "wash": 2, "wash-end": 3]),
     ("chemical-exposure", ["eye": 20, "mist": 10, "mist-end": 15, "cleanup": 10, "rinse": 1, "wash": 2, "wash-end": 3]),
     ("evacuation-with-infant", ["fresh": 24, "alcohol": 60, "age": 2, "thawed": 24]),
-    ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
-    ("light-and-heat-without-power", ["candle-gap": 1, "clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
-    ("medical-devices-without-power", ["away": 6]),
+    ("carbon-monoxide-prevention", ["cooking-feet": 20, "away": 6, "away-feet": 20]),
+    ("light-and-heat-without-power", ["cooking-feet": 20, "candle-gap": 1, "clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
+    ("medical-devices-without-power", ["away": 6, "away-feet": 20]),
     ("insulin-outage", ["hot": 37, "hot-f": 98.6, "set": 48, "weeks": 2]),
-    ("power-cut", ["away-feet": 20, "away": 6, "line": 10, "fridge": 4]),
+    ("power-cut", ["cooking-feet": 20, "away-feet": 20, "away": 6, "line": 10, "fridge": 4]),
     ("sudden-confusion", ["window": 24]),
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
     ("avalanche", ["slope": 30, "distance": 10, "strip": 40, "edge": 20, "depth": 1, "shallow": 1, "deep": 2]),
@@ -387,7 +389,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("camp-hygiene", ["cook": 74, "cook-f": 165, "cold": 4, "cold-f": 40]),
     ("camp-site", ["food": 100, "hang": 4, "bear-separation": 200]),
     ("campfire", ["flames": 3, "trees": 5, "size": 0.5]),
-    ("camping-carbon-monoxide", ["tents": 6, "generator": 6]),
+    ("camping-carbon-monoxide", ["tents": 6, "generator": 6, "away-feet": 20]),
     ("distress-signals", ["signals": 6, "minute": 1, "letters": 3, "uk-sms": 999, "flashes": 3]),
     ("lightning", ["wait": 30, "first-breaths": 5, "shore": 100]),
     ("lightning-strike", ["first-breaths": 5, "weight": 25, "check": 10, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
@@ -424,6 +426,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("cooking-fire", ["cooling": 20]),
     ("electrical-fire", ["cooling": 20]),
     ("wood-stove", ["clear": 1]),
+    ("stove-season-preparation", ["clear": 1]),
     ("after-strangulation", ["drive": 24]),
     ("after-sexual-assault", ["early": 24, "hiv": 72, "contraception": 120, "course": 28, "trace": 12, "drive": 24, "vomit": 2]),
     ("spiked-drink", ["watch": 24, "trace": 12, "hiv": 72]),
@@ -643,6 +646,22 @@ private final class ClickRecorder: @unchecked Sendable {
     #expect(condition())
 }
 
+@Test(.timeLimit(.minutes(1))) @MainActor func `a guide without a voice stays silent and clears the message on stop`() async {
+    let reader = GuideReader()
+    // The language code zxx identifies content without a spoken language.
+    await reader.read("Test", language: "zxx").value
+    #expect(!reader.active)
+    #expect(reader.voiceUnavailable)
+    reader.stop()
+    #expect(!reader.voiceUnavailable)
+    let pending = reader.read("Test", language: "zxx")
+    reader.stop()
+    #expect(!reader.active && !reader.voiceUnavailable)
+    await pending.value
+    #expect(pending.isCancelled)
+    #expect(!reader.active && !reader.voiceUnavailable)
+}
+
 @Test(.timeLimit(.minutes(1))) @MainActor func `a slow audio start never holds the visible beat`() async throws {
     let speaker = RhythmSpeaker()
     let rhythm = Rhythm(play: speaker.playSlowly, silence: speaker.stop)
@@ -774,7 +793,12 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
         let guide = Guide(document, language)
         #expect(guide.callWarning == nil)
         let warning = try #require(guide.actionWarning)
-        #expect(guide.steps.allSatisfy { $0.spoken.hasPrefix(warning) && $0.spoken.contains($0.text) })
+        for (index, step) in guide.steps.enumerated() {
+            let source = document.steps[index]
+            let action = document.render(source.speech ?? source.text, language)
+            let scope = index == 0 ? guide.scope.map { " " + $0 } ?? "" : ""
+            #expect(step.spoken == warning + " " + action + scope)
+        }
     }
 }
 
@@ -930,6 +954,40 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
                 let reader = OpenGuide(guide: Guide(document, language), step: step)
                 let links = reader.destinations(in: library, language: language)
                 #expect(links.contains { $0.guide.id == target && $0.index == index && !$0.label.isEmpty })
+                if source == "smoke-inhalation" && target == "carbon-monoxide" {
+                    let link = try #require(links.first { $0.guide.id == target })
+                    let condition: String = switch language {
+                    case .english: "Only when safely outside"
+                    case .russian: "Только если вы уже в безопасности снаружи"
+                    case .german: "Nur wenn du sicher draußen bist"
+                    case .french: "Seulement une fois en sécurité dehors"
+                    case .spanish: "Solo cuando estés a salvo fuera"
+                    case .italian: "Solo quando sei al sicuro all’esterno"
+                    case .polish: "Tylko gdy jesteś już bezpiecznie na zewnątrz"
+                    case .ukrainian: "Лише коли ви в безпеці надворі"
+                    case .georgian: "მხოლოდ მაშინ, როცა უკვე გარეთ, უსაფრთხოდ ხართ"
+                    case .romanian: "Numai dacă sunteți deja în siguranță afară"
+                    case .portuguese: "Só quando estiver em segurança no exterior"
+                    case .greek: "Μόνο όταν είστε έξω και ασφαλείς"
+                    case .hungarian: "Csak ha már kint, biztonságban van"
+                    case .czech: "Jen když už jste v bezpečí venku"
+                    case .uzbek: "Faqat tashqarida, xavfsiz joyda bo‘lsangiz"
+                    case .kazakh: "Сыртта, қауіпсіз жерде болсаңыз ғана"
+                    case .lithuanian: "Tik kai jau saugiai esate lauke"
+                    case .latvian: "Tikai tad, kad esat drošībā ārā"
+                    case .estonian: "Ainult siis, kui oled ohutult õues"
+                    case .swedish: "Endast när du är i säkerhet utomhus"
+                    case .danish: "Kun når du er i sikkerhed udenfor"
+                    case .finnish: "Vain, kun olet turvassa ulkona"
+                    case .slovenian: "Samo ko ste varno zunaj"
+                    case .armenian: "Միայն երբ արդեն անվտանգ դրսում եք"
+                    case .azerbaijani: "Yalnız artıq çöldə, təhlükəsiz yerdəsinizsə"
+                    case .kyrgyz: "Сыртта, коопсуз жерде болгондо гана"
+                    case .tajik: "Танҳо вақте ки дар берун ва дар бехатарӣ ҳастед"
+                    case .turkmen: "Diňe daşarda, howpsuz ýerde bolsaňyz"
+                    }
+                    #expect(link.label.hasPrefix(condition))
+                }
             }
         }
     }

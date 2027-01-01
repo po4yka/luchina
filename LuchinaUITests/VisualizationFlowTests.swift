@@ -260,6 +260,25 @@ import XCTest
         XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))
     }
 
+    func testChimneyFireShowsExitAndCurrentSource() {
+        launch("ru-GE")
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.homeStudies")
+        tap("scene.chimneySparks")
+        let slider = app.sliders["scene.progress"].firstMatch
+        XCTAssertTrue(app.reach(slider))
+        slider.adjust(toNormalizedSliderPosition: 0.45)
+        capture("chimney-exit")
+        slider.adjust(toNormalizedSliderPosition: 1)
+        capture("chimney-call")
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.contains("Горит сажа в дымоходе"))
+        XCTAssertTrue(source.label.contains("1/3"))
+        XCTAssertTrue(source.label.contains("Сразу"))
+    }
+
     func testFireSequenceKeepsTheFullStep() {
         launch("en-001")
         tap("now.tools")

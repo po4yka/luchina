@@ -1,5 +1,5 @@
 {
-  "content": "e751393702387e15",
+  "content": "822af04a9700ab35",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -889,6 +889,43 @@
     {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ebe6b7854c2068b6",
+      "findings": [
+        {
+          "text": "In both languages, the destination directs users to leave immediately and call from outside. For someone trapped by fire or smoke, this could prompt an unsafe escape attempt or delay the emergency call.",
+          "resolution": "The link now says to use it only when safely outside. Step 1 still tells trapped readers to shut the door and call now. The no-exit button opens step 4."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "ebe6b7854c2068b6",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7a90042b3e1c2fbb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-30",
+      "content": "7a90042b3e1c2fbb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-31",
       "content": "9482b04c9f35b70b",
@@ -941,6 +978,22 @@
           "resolution": "No change. The link opens the correct step. The earlier checks cover the text of this card."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "822af04a9700ab35",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 2,
+      "date": "2026-12-31",
+      "content": "822af04a9700ab35",
+      "findings": []
     }
   ],
   "decision": null

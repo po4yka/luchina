@@ -326,3 +326,32 @@ This check did not include these items:
 - The app did not run with the Estonian text. Long labels were not examined on a screen.
 - No Estonian spelling dictionary was available.
 - The advice was not compared with the official pages of Estonia.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `carbon-monoxide-prevention/phrase/8` | The source asks about heating the flat with a kitchen oven. "Ahjuga kütta" normally means heating with a wood or masonry stove, which is the sense of "ahi" in the stove guides, so the unsafe-oven search intent is lost and the phrase can match the wood-stove guide. | Corrected the search query. |
+| Anthropic | `generator-safety/steps/7/text` | In the fuel storage sentence, "mis pole klaasist, süüteallikatest ja hoone avadest eemal" is ambiguous. The negation "pole" can be read as also covering "away from ignition sources and building openings", which makes the safety instruction unclear. | Updated the translation to match the English source. |
+| OpenAI | `after-earthquake/steps/2/text` | The instruction to communicate your location applies explicitly only to texting, leaving out what to report by phone. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/7` | The translation specifies a gas water heater, narrowing the original search to one fuel type. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/13` | The timing attaches to not drinking instead of the onset of feeling intoxicated. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The wording refers to cooking inside a stove and does not clearly prohibit cooking on an unvented stovetop. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/0` | A generic gas detector is changed to a carbon monoxide detector, conflating distinct detector types. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/8` | The word “ahi” can mean a heating stove, changing the search intent from unsafe heating with a cooking oven to ordinary stove heating. | Corrected the search query. |
+| OpenAI | `chimney-fire/steps/1/text` | The final sentence reverses the safety instruction. It tells readers not to delay inspecting the chimney or adjusting the damper, which can encourage them to perform those actions before escaping. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/10/text` | “Aurud” means vapours and does not clearly cover combustion gases, which are an important exposure in this context. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/10/speech` | “Aurud” means vapours and does not clearly cover combustion gases in the spoken instruction. | Updated the translation to match the English source. |
+| OpenAI | `gas-appliance-fault/steps/2/text` | “Jäta see välja” can mean to leave something outside or omit it. The instruction to keep the appliance switched off is unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/4` | The search phrase loses the specific reference to the regulator hose. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/8` | The specific LPG cylinder search is broadened to any gas cylinder. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/11` | The translation changes a van into a camper and loses the imminent timing of cooking. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/14` | The translation omits propane, losing the fuel-specific search intent. | Corrected the search query. |
+| OpenAI | `generator-safety/steps/6/text` | The water-flow restriction refers to water flowing under the ground instead of under the generator. The final condition requires only an electrician’s inspection and omits explicit safety clearance. | Updated the translation to match the English source. |
+| OpenAI | `medical-devices-without-power/steps/2/text` | The opening question asks whether the reader personally uses oxygen, narrowing the flame restriction that applies whenever oxygen is in use. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/0/text` | The final restriction only prohibits connecting another appliance. It does not prohibit using an existing shared flue. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/1/text` | The translation asks readers to check duration of use instead of explicitly checking expiry dates. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/phrase/6` | The translation changes the first fire of winter to the first fire in autumn. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The indoor burning prohibition is narrowed from all charcoal to barbecue charcoal. | Updated the translation to match the English source. |

@@ -141,9 +141,18 @@ struct GuidePhrases: Decodable {
     }
 }
 
-/// The texts of the guides for people that a model of meaning compares with a question: the title with the scope, and each phrase.
+/// Examples of questions that no guide answers, by language. Without them, each question is near some guide. `docs/ANSWERS.md` describes them.
+enum OrdinaryQuestions {
+    static let bundled: [String: [String]] = {
+        guard let url = Bundle.main.url(forResource: "OrdinaryQuestions", withExtension: "json"), let data = try? Data(contentsOf: url) else { return [:] }
+        return (try? JSONDecoder().decode([String: [String]].self, from: data)) ?? [:]
+    }()
+}
+
+/// The texts that a model of meaning compares with a question: the title with the scope and each phrase of the guides for people, and the ordinary questions.
 struct GuideMeaningText: Sendable {
-    let id: String
+    /// Nothing for an ordinary question.
+    let id: String?
     let danger: Bool
     let text: String
 
@@ -155,7 +164,7 @@ struct GuideMeaningText: Sendable {
                 guide.title[language].map { Self(id: guide.id, danger: urgent.contains(guide.id), text: MeaningModel.document($0 + ". " + (guide.scope?[language] ?? ""))) }
             } + guides.filter { !$0.key.hasPrefix("pet-") }.sorted { $0.key < $1.key }.flatMap { id, phrases in
                 phrases.map { Self(id: id.hasPrefix("call.") ? SearchTerms.call : id, danger: $0.danger || id.hasPrefix("call.") || urgent.contains(id), text: MeaningModel.question($0.text)) }
-            }
+            } + (OrdinaryQuestions.bundled[language] ?? []).map { Self(id: nil, danger: false, text: MeaningModel.question($0)) }
         }
     }()
 }
@@ -172,7 +181,7 @@ private let guideIndexes: [String: GuideIndex] = {
             let terms = SearchTerms.bundled[guide.id]?[language]
             return GuideWords(id: guide.id, text: [guide.title[language], guide.scope?[language], guide.terms[language], terms?.names, terms?.terms].compactMap(\.self).joined(separator: " "))
         }
-        return (language, GuideIndex(phrases: phrases, words: words, language: language))
+        return (language, GuideIndex(phrases: phrases, words: words, ordinary: OrdinaryQuestions.bundled[language] ?? [], language: language))
     })
 }()
 
@@ -284,8 +293,8 @@ struct GuideSearch: Sendable {
     /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
-    /// The values of a model of meaning for one question. Empty without the package.
-    private let meaning: [GuideMeaning]
+    /// The values of a model of meaning for one question. Nothing without the package.
+    private let meaning: QuestionMeaning?
     private let direct: [String: String]
 
     private static func normalize(_ text: String, language: String) -> String {
@@ -398,7 +407,7 @@ struct GuideSearch: Sendable {
         SearchTerms.bundled[id]?["en"]?.phrase != nil && id != "kidnapped"
     }
 
-    init(_ app: AppLocale, library: GuideLibrary = .bundled, meaning: [GuideMeaning] = []) {
+    init(_ app: AppLocale, library: GuideLibrary = .bundled, meaning: QuestionMeaning? = nil) {
         self.meaning = meaning
         let guides = Guide.catalog(app, library: library)
         hasMedical = guides.contains(where: \.medical)
@@ -422,7 +431,7 @@ struct GuideSearch: Sendable {
         }
         // A complete safety question can lack a distinctive keyword. Keep ordinary word search for these guides.
         let safety = SafetySection.allCases.flatMap(\.ids).filter { !CoercionTopics.ids.contains($0) }
-        for id in Self.phraseSubjects.union(safety).union(DigitalSection.sections.keys).sorted() {
+        for id in Self.phraseSubjects.union(safety).union(Guide.heatingGuides).union(DigitalSection.sections.keys).sorted() {
             for language in languages {
                 for phrase in GuidePhrases.bundled[language.rawValue]?[id] ?? [] {
                     let target = phrase.danger && !GuideLibrary.urgentOrder.contains(id) ? SearchTerms.call : id
@@ -709,7 +718,7 @@ struct GuideSearch: Sendable {
         // Do not build the indexes for a language without phrases.
         guard GuidePhrases.bundled[language] != nil, let own = guideIndexes[language] else { return nil }
         guard language == AppLanguage.russian.rawValue, text.contains(where: { $0.isASCII && $0.isLetter }), let english = guideIndexes[AppLanguage.english.rawValue] else { return own }
-        return (english.find(text: text, meaning: []).first?.score ?? 0) > (own.find(text: text, meaning: []).first?.score ?? 0) ? english : own
+        return (english.find(text: text, meaning: nil).first?.score ?? 0) > (own.find(text: text, meaning: nil).first?.score ?? 0) ? english : own
     }
 
     private func isUrgentID(_ id: String) -> Bool { id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate }
@@ -731,10 +740,13 @@ struct GuideSearch: Sendable {
     func isDanger(_ text: String, isNamed: Bool) -> Bool {
         let hasSign = isNamed || isNearDanger(text)
         guard !hasRule(text), !Self.animalQuery(text, language: language), let index = index(for: text) else { return hasSign }
+        func marks(_ meaning: QuestionMeaning?) -> Bool {
+            // The name of a place or of a means of transport is near the guides about coercion.
+            index.isDanger(text: text, hasSign: hasSign, meaning: meaning)
+                && (hasSign || index.find(text: text, meaning: meaning).first.map { !CoercionTopics.ids.contains($0.id) } == true)
+        }
         // The model can add a danger that the words do not show. It never removes one, because a missed emergency is worse than a false one.
-        guard index.isDanger(text: text, hasSign: hasSign, meaning: []) || !meaning.isEmpty && index.isDanger(text: text, hasSign: hasSign, meaning: meaning) else { return false }
-        // The name of a place or of a means of transport is near the guides about coercion.
-        return hasSign || index.find(text: text, meaning: meaning).first.map { !CoercionTopics.ids.contains($0.id) } == true
+        return marks(nil) || meaning.map(marks) == true
     }
 
     /// The nearest phrase describes danger to life. Only English and Russian have phrases.
@@ -885,7 +897,7 @@ struct SubjectCheck: Sendable {
     private let search: GuideSearch
     private let language: String
 
-    init(_ app: AppLocale, meaning: [GuideMeaning] = []) {
+    init(_ app: AppLocale, meaning: QuestionMeaning? = nil) {
         search = GuideSearch(app, library: Self.guides, meaning: meaning)
         language = app.language.rawValue
     }
@@ -899,7 +911,7 @@ struct SubjectCheck: Sendable {
 
     /// A false mark shows the emergency call above the answer, and a missed emergency can cost a life. So the example phrases also count, although they mark some ordinary questions.
     func isUrgent(_ text: String) -> Bool {
-        parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
+        !isCalm(text: text) && parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
     }
 
     /// Only the words of the text, without the example phrases. A false mark stops a translation completely.

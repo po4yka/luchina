@@ -4,6 +4,7 @@ import Foundation
 import Network
 import Synchronization
 import Testing
+import WiFiAware
 
 private func bytes(_ count: Int, _ seed: UInt8 = 1) -> Data { Data((0 ..< count).map { UInt8(truncatingIfNeeded: $0 &* 31 &+ $0 >> 8) &+ seed }) }
 private let testKeys = [Data(base64Encoded: TestPackage.publicKey) ?? Data()]
@@ -55,14 +56,27 @@ private func serve(_ source: ShareSource, _ access: ShareAccess = .everyone, idl
     throw ShareError.noNetwork
 }
 
+@MainActor private func wait(_ done: @MainActor () -> Bool) async throws {
+    let end = ContinuousClock.now + .seconds(10)
+    while !done() {
+        guard ContinuousClock.now < end else { throw ShareError.interrupted }
+        try await Task.sleep(for: .milliseconds(10))
+    }
+}
+
 private func connection(_ port: NWEndpoint.Port) -> NWConnection { NWConnection(host: "127.0.0.1", port: port, using: .tcp) }
 private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) async throws -> ShareClient { try await .connect(connection(port), access, patience: .seconds(5)) }
 
 @Suite struct ShareRuleTests {
-    /// Change this test together with the entitlement and the service in Info.plist.
-    @Test func `Wi-Fi Aware is off without its entitlement`() {
-        #expect(!ShareRoute.supportsAware && ShareRoute.forFiles == [.files])
-        #expect(Bundle.main.object(forInfoDictionaryKey: "WiFiAwareServices") == nil)
+    /// It stays correct after `LUCHINA_WIFI_AWARE` changes. A simulator never supports Wi-Fi Aware.
+    @Test func `Wi-Fi Aware is off without its services or its hardware`() {
+        let declared = Bundle.main.object(forInfoDictionaryKey: "WiFiAwareServices") != nil
+        let hardware = WACapabilities.supportedFeatures.contains(.wifiAware)
+        #expect(ShareRoute.supportsAware == (declared && hardware))
+        #expect(ShareRoute.forFiles == (declared && hardware ? [.files, .aware] : [.files]))
+        #if targetEnvironment(simulator)
+        #expect(!hardware)
+        #endif
     }
 
     @Test func `the source gives only its own files and complete ranges`() throws {
@@ -382,6 +396,84 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         try files.remove("../..")
         reader.close()
         await server.stop()
+    }
+
+    /// iOS ends a Wi-Fi Aware listener after a time. A local listener takes its place here.
+    @Test func `an ended Wi-Fi Aware listener starts again and accepts a transfer`() async throws {
+        let blocker = try NWListener(using: .tcp)
+        blocker.newConnectionHandler = { $0.cancel() }
+        blocker.start(queue: .global())
+        defer { blocker.cancel() }
+        try await wait { blocker.port?.rawValue ?? 0 != 0 }
+        let used = try #require(blocker.port)
+        let starts = Mutex(0)
+        let events = Mutex<[ShareServer.Event]>([])
+        let (own, peer) = (DeviceKeys(), DeviceKeys())
+        let server = try ShareServer(source: ShareSource(list: ["a"], files: [:]), access: .trusted(own: own.link, peer: peer.open.link), restart: .milliseconds(50), make: { _, _ in
+            switch starts.withLock({ $0 += 1; return $0 }) {
+            case 1: throw ShareError.noNetwork
+            // The port is not free, so this listener fails after its start.
+            case 2: try NWListener(using: .tcp, on: used)
+            default: try NWListener(using: .tcp)
+            }
+        }, report: { event in events.withLock { $0.append(event) } })
+        await server.start([.aware], name: "test")
+        try await wait { events.withLock { $0.contains { if case .ready = $0 { true } else { false } } } }
+        #expect(starts.withLock { $0 } == 3)
+        #expect(events.withLock { $0.count { if case .failed(refused: false) = $0 { true } else { false } } } == 2)
+        let port = try #require(await server.port)
+        let reader = try await client(port, .trusted(own: peer.link, peer: own.open.link))
+        #expect(try await reader.list([String].self) == ["a"])
+        reader.close()
+        await server.stop()
+    }
+
+    @Test func `a Wi-Fi Aware problem does not hide the local network`() async throws {
+        let starts = Mutex(0)
+        let failures = Mutex(0)
+        let server = try ShareServer(source: ShareSource(list: ["a"], files: [:]), access: .everyone, restart: .milliseconds(20), make: { route, _ in
+            guard route == .aware else { return try NWListener(using: .tcp) }
+            starts.withLock { $0 += 1 }
+            throw ShareError.noNetwork
+        }, report: { if case .failed = $0 { failures.withLock { $0 += 1 } } })
+        await server.start([.files, .aware], name: "test")
+        try await wait { starts.withLock { $0 } >= 4 }
+        #expect(failures.withLock { $0 } == 0)
+        await server.stop()
+        let count = starts.withLock { $0 }
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(starts.withLock { $0 } == count)
+    }
+
+    @Test func `the search starts only Wi-Fi Aware again and stops`() async throws {
+        var starts: [ShareRoute: Int] = [:]
+        var problem: Bool?
+        let search = ShareSearch(restart: .milliseconds(20)) { route in
+            starts[route, default: 0] += 1
+            throw ShareError.noNetwork
+        }
+        search.start([.files, .aware]) { _ in } onProblem: { problem = $0 }
+        #expect(problem == false)
+        try await wait { starts[.aware] ?? 0 >= 4 }
+        #expect(starts[.files] == 1)
+        search.stop()
+        let count = starts[.aware]
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(starts[.aware] == count)
+    }
+
+    @Test func `a Wi-Fi Aware search that fails after its start begins again`() async throws {
+        var starts = 0
+        var problems: [Bool?] = []
+        let search = ShareSearch(restart: .milliseconds(20)) { _ in
+            starts += 1
+            // Bonjour refuses the first name.
+            return NWBrowser(for: .bonjour(type: starts == 1 ? "wrong" : "_luchina-file._tcp", domain: "local."), using: .tcp)
+        }
+        search.start([.aware]) { _ in } onProblem: { problems.append($0) }
+        try await wait { starts == 2 && problems.last == .some(nil) }
+        #expect(problems.first == .some(false))
+        search.stop()
     }
 
     @Test func `a part from another file is deleted`() throws {

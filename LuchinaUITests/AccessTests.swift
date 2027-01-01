@@ -71,7 +71,7 @@ final class AccessTests: XCTestCase {
             let urgent = app.buttons["public.urgent"].firstMatch
             XCTAssertTrue(urgent.appears(timeout: 12))
             urgent.tap()
-            open(app.buttons["guide.earthquake"], in: app)
+            app.findUrgentGuide("earthquake", query: locale == "ru-KG" ? "Землетрясение" : "Earthquake")
             let instruction = app.staticTexts["guide.instruction"].firstMatch
             XCTAssertTrue(instruction.appears(timeout: 8))
             XCTAssertTrue(instruction.label.contains(word))
@@ -126,8 +126,9 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(rhythm.wait(for: \.label, toEqual: running, timeout: 4))
             attach(app, "Rhythm-\(locale)")
             let disclaimer = app.staticTexts["guide.disclaimer"]
-            for _ in 0 ..< 6 where !(disclaimer.exists && disclaimer.isHittable) { app.swipeUp(velocity: .slow) }
-            XCTAssertTrue(disclaimer.isHittable)
+            // Translated CPR instructions take more space at accessibility sizes.
+            XCTAssertTrue(app.reach(disclaimer, shortDrags: true), locale)
+            XCTAssertTrue(disclaimer.isHittable, locale)
             attach(app, "Source-\(locale)")
             app.terminate()
         }
@@ -980,7 +981,9 @@ final class InventoryFlowTests: XCTestCase {
             enter("1", in: "rate.person.0")
             save()
             tap(water)
-            XCTAssertTrue(app.descendants(matching: .any)["batch.quantity"].firstMatch.appears())
+            // The camera and recognition notes fill the first screen in some languages.
+            let quantity = app.descendants(matching: .any)["batch.quantity"].firstMatch
+            XCTAssertTrue(app.reach(quantity, shortDrags: true), locale)
             XCTAssertFalse(app.buttons["editor.save"].isEnabled)
             attach("Batch-\(locale)")
             enter("1", in: "batch.quantity")
@@ -1029,15 +1032,19 @@ extension XCUIElement {
 extension XCUIApplication {
     /// The position of Burns changes when the catalog gets more urgent guides.
     func openBurnsFromUrgent(file: StaticString = #filePath, line: UInt = #line) {
+        findUrgentGuide("burns", query: "burns", file: file, line: line)
+        XCTAssertTrue(buttons["guide.next"].appears(), file: file, line: line)
+    }
+
+    func findUrgentGuide(_ id: String, query: String, file: StaticString = #filePath, line: UInt = #line) {
         let field = searchFields.firstMatch
         XCTAssertTrue(field.becomesHittable(timeout: 8), file: file, line: line)
         field.tap()
         XCTAssertTrue(keyboards.firstMatch.appears(), file: file, line: line)
-        field.typeText("burns\n")
-        let card = buttons["guide.burns"].firstMatch
+        field.typeText(query + "\n")
+        let card = buttons["guide.\(id)"].firstMatch
         XCTAssertTrue(card.becomesHittable(timeout: 8), file: file, line: line)
         card.tap()
-        XCTAssertTrue(buttons["guide.next"].appears(), file: file, line: line)
         XCTAssertTrue(card.disappears(), file: file, line: line)
     }
 
@@ -1061,6 +1068,28 @@ extension XCUIApplication {
             if element.exists, element.isHittable, !isCovered(element) { return true }
         }
         return false
+    }
+
+    /// A large row can extend past both bars. Tap the middle of the part between them.
+    func tapVisibleRow(_ row: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(reach(row, shortDrags: true), file: file, line: line)
+        let top = navigationBars.firstMatch.frame.maxY
+        let bottom = tabBars.firstMatch.frame.minY
+        let bounds = row.frame
+        let visible = bounds.intersection(CGRect(x: frame.minX, y: top, width: frame.width, height: bottom - top))
+        guard !visible.isEmpty else { return XCTFail("The row is outside the list", file: file, line: line) }
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: (visible.midY - bounds.minY) / bounds.height)).tap()
+    }
+
+    func dismissEditorKeyboard(file: StaticString = #filePath, line: UInt = #line) {
+        // Drag the keyboard down from the form, above the fixed Urgent button.
+        let keyboard = keyboards.firstMatch
+        if keyboard.exists {
+            let top = coordinate(withNormalizedOffset: .zero)
+            top.withOffset(CGVector(dx: frame.midX, dy: keyboard.frame.minY * 0.65)).press(
+                forDuration: 0.05, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+            XCTAssertTrue(keyboard.disappears(), file: file, line: line)
+        }
     }
 
     /// The tabs are in the bar, so `reach` reports them as covered.

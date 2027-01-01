@@ -152,3 +152,26 @@ The expression «{phone} метрден жакын» (nearer than) stays for "wi
 - `doxing` and `doxxing` are almost the same card.
 - `child-dehydration` names the same card two times.
 - `power-line-down` 8 is different in English and in Russian.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `camping-carbon-monoxide/steps/3/text` | The source says to close windows and doors nearest to OR downwind of the generator. The Kyrgyz joins both conditions with "жана" in one modifier, so it can be read as only openings that are both nearest and downwind. That narrows the instruction and could leave a nearby window open. | Updated the translation to match the English source. |
+| OpenAI | `after-earthquake/steps/5/text` | The prohibition on lighting a fire is narrower than avoiding flames altogether until a gas leak is ruled out. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/steps/3/text` | The conjunction can restrict closure to windows and doors that are both nearest to the generator and downwind. Either condition requires closure. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/terms` | The chemical abbreviation CO is missing, which loses the explicit search term used on detectors. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/14` | The translation substitutes a specific diagnosis of carbon monoxide exposure for unspecified fumes and omits the simultaneous onset of illness. | Corrected the search query. |
+| OpenAI | `cook-without-power/steps/4/text` | The prohibition refers only to control knobs, which can leave buttons and other appliance controls outside its scope. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/5/text` | The translation prohibits pouring water, while the source prohibits using water in any way. | Updated the translation to match the English source. |
+| OpenAI | `gas-appliance-fault/steps/2/text` | The source specifically requires a registered gas professional. The translation substitutes a professional with official permission, which does not explicitly require registration. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/terms` | The LPG search term is missing. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/0/text` | Sockets replace plugs in the prohibition, leaving the instruction against handling electrical plugs unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/8` | The translation drops the specific LPG cylinder search intent. | Corrected the search query. |
+| OpenAI | `gas-cylinder-fire/steps/1/text` | Sockets replace plugs in the prohibition near the heated cylinder. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/terms` | The specific natural gas search term is missing. | Updated the translation to match the English source. |
+| OpenAI | `medical-devices-without-power/steps/2/text` | The oxygen warning only prohibits lighting a flame. The source excludes existing flames as well. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/0/text` | The translation only prohibits connecting another appliance to the flue. It does not prohibit using a flue that is already shared. | Updated the translation to match the English source. |
+| Anthropic | `gas-cylinder/steps/0/text` | The opening sentence "Баарын дароо алыс алып кетиңиз" does not say that people are meant. In a gas cylinder guide it can be read as "take everything/all of them away immediately", i.e. carry the cylinders off, instead of "Get everyone away immediately". It must name people explicitly. | Updated the translation to match the English source. |

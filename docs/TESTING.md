@@ -11,6 +11,7 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
 | `guide-search` | All of `GuideSearchTests` | Each app run |
+| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages | Each app run |
 | `guide-content` | All of `AnswerFinderTests` and `GuideTranslationTests` | Each app run |
 | `fast` | All other unit tests and five interface tests for urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
 | `unit` | All other unit tests | A push to `main`, or a pull request with the label `full-ui` |
@@ -18,15 +19,20 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `access` | All other `AccessTests` | The same |
 | `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
 | `safety` | Digital safety, first aid and personal safety in each interface language | The same |
+| `communication` | The paper communication log in all 28 interface languages and a second region for Russian | The same |
 | `search` | All other `SearchFlowTests` | The same |
 | `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
 | `plan` | Inventory, exchange and recovery | The same |
-| `home` | Family, home plan, checklists and belongings | The same |
-| `tools` | Water, water collection, containers, supply tools, notices, earthquakes and departure | The same |
-| `scenes` | `VisualizationFlowTests` and `ExperienceFlowTests` | The same |
+| `home` | Home plan, checklists and belongings | The same |
+| `family` | Family screens and communication tools | The same |
+| `tools` | Supply tools, notices, earthquakes and departure | The same |
+| `water` | Water, water collection and containers | The same |
+| `experience` | `ExperienceFlowTests` | The same |
+| `gallery` | Gallery controls, pose comparisons and model sources | The same |
+| `scenes` | All other `VisualizationFlowTests` | The same |
 | `flows` | All other interface test classes, including `PackageFlowTests` | The same |
 
-Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the three parts `unit`, `guide-search` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
+Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the four parts `unit`, `guide-search`, `guide-withdrawals` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
 
 Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because the default pull request jobs run only five interface tests. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
@@ -74,6 +80,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Contact alarm tests](../LuchinaTests/ContactAlarmTests.swift) | Exact moments across a clock change, contacts of other groups, generic text, renewal, refused permission and the limit of iOS |
 | [Exchange rules](../Core/src/exchange.rs) | Property tests with random loss, copies and order of events, receipts in any order, plan versions, and random bytes. The files `link.rs` and `codes.rs` test the encrypted connection and missed frames. |
 | [Exchange tests](../LuchinaTests/ExchangeTests.swift) | Invitations, removal, delivery states, repeated and late events, damaged data, conflicts, a backup without keys, an exchange in 20-byte radio pieces with a broken connection, and an exchange over the local network |
+| [Location tests](../LuchinaTests/LocationTests.swift) | The consent and its withdrawal, a status without its location, the time and accuracy in the SMS text, old and poor positions, the distance, the encrypted plan and the map after a lock. All positions are synthetic. |
 | [Exchange UI tests](../LuchinaUITests/ExchangeFlowTests.swift) | A status from Now to a selected iPhone, a message, removal, invitation and codes, and large text |
 | [Privacy UI tests](../LuchinaUITests/PrivacyFlowTests.swift) | The app switcher with an open dialog, an open menu and typed text. The tests read the picture, because the cover does not change the elements below it |
 | [Guide tests](../LuchinaTests/GuideTests.swift) | Withdrawal in lists and search, the content code, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
@@ -87,6 +94,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Route tests](../LuchinaTests/RouteTests.swift) | Routes in Andorra against known roads, one reason for each failure, and a damaged file. |
 | [Connectivity](../LuchinaTests/ConnectivityTests.swift), [energy](../LuchinaTests/EnergyTests.swift) and [UI tests](../LuchinaUITests/ConnectivityFlowTests.swift) | The [network check and energy](CONNECTIVITY.md) with a local server and a locked plan |
 | [Map tests](../LuchinaTests/MapTests.swift) and [map UI tests](../LuchinaUITests/MapFlowTests.swift) | The [map](MAPS.md) without network requests, damaged files, the search in several scripts, the letters, and a hospital, a water point and a meeting point with a locked plan. |
+| [Navigation tests](../LuchinaTests/NavigationTests.swift), [route tests](../LuchinaTests/RouteTests.swift) and the map UI tests | The address search with a real sample of Andorra la Vella and damaged files. The guidance and the way back with synthetic positions: turns, a wrong position, a deviation, a new route, a gap and the end. A track file with another key, an incomplete record and a changed byte. A recording during a lock and after a restart. Routes in Alderney with traffic on the left side. |
 | [Experience tests](../LuchinaTests/ExperienceTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The [modes, tour, readiness check and simple view](EXPERIENCE.md), and the public lines with a locked plan |
 | [Checklist tests](../LuchinaTests/ChecklistTests.swift) and [checklist UI tests](../LuchinaUITests/ChecklistFlowTests.swift) | The [checklists](CHECKLISTS.md), withdrawn guides, the marks with a locked plan, the next check, the shopping list, the version of the plan and a damaged file |
 | [Earthquake check tests](../LuchinaTests/QuakeTests.swift) | The geometry and rules with synthetic rooms, the list without a scan, marks after a new scan, own items and plans from earlier versions |
@@ -196,7 +204,8 @@ The simulator has no camera, and it cannot create the barcode detector of Vision
 7. Turn Bluetooth off and Wi-Fi on without a router. Repeat step 3 and allow the local network.
 8. Refuse Bluetooth and the local network. Check the explanation. Transfer a status and the plan with Show codes. Move the camera away during the series and continue. Then scan the code of the other iPhone and check Received.
 9. Leave both iPhones locked and apart for one day after a change of each plan. Then connect them. Both must show the conflict, and no part of a plan may change before the decision.
-10. Remove iPhone B on iPhone A. Send from both. Nothing may arrive. Repeat step 3 with a third iPhone nearby that runs Luchina without trust.
+10. Turn on the location choice in your own record on iPhone A. Add the location to a status indoors and outdoors, with precise location on and off. Refuse the access once and check the message. Send the status. On iPhone B, compare the coordinates, accuracy and time, open the position on a saved map and measure the distance. Turn the choice off while a second status waits. It must arrive without a location.
+11. Remove iPhone B on iPhone A. Send from both. Nothing may arrive. Repeat step 3 with a third iPhone nearby that runs Luchina without trust.
 
 Record the iPhone models, times and battery use. Check VoiceOver on the code, state and conflict screens.
 
@@ -204,7 +213,7 @@ Record the iPhone models, times and battery use. Check VoiceOver on the code, st
 
 [Tool tests](../LuchinaTests/ToolTests.swift) replace the light and the waits, so they check the SOS timing without hardware. A simulator has no light. The Tools screen hides the flashlight there. Use the debug launch argument `-simulateLight` to show its controls. This argument does nothing on a device or in a release build.
 
-[Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. [Container tests](../LuchinaTests/ContainerTests.swift) check the form, the points, the camera states and the use of the saved water. The [container flow test](../LuchinaUITests/ContainerFlowTests.swift) measures by hand and saves both kinds of water. A simulator cannot track the world, so no test checks an AR measurement. The core tests check the calculations with known values. [Collected water tests](../LuchinaTests/WaterCollectionTests.swift) check missing and invalid input, the units and the linked guide steps. Use the debug launch argument `-simulateSensors on` to show the compass, pressure, height and container tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. Use `-simulateSound YES` to start a signal without sound. These arguments do nothing on a device or in a release build.
+[Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. [Container tests](../LuchinaTests/ContainerTests.swift) check the form, the points, the camera states and the use of the saved water. The [container flow test](../LuchinaUITests/ContainerFlowTests.swift) measures by hand and saves both kinds of water. A simulator cannot track the world, so no test checks an AR measurement. The core tests check the calculations with known values. [Collected water tests](../LuchinaTests/WaterCollectionTests.swift) check missing and invalid input, the units and the linked guide steps. Each [household calculator](CALCULATORS.md) has a test file for the same subjects, and [calculator tests](../LuchinaTests/CalculatorTests.swift) check the rounding, the unit symbols and the search in the list of tools. The [calculator flow tests](../LuchinaUITests/CalculatorFlowTests.swift) enter values with a locked plan, and two of them use large text. Use the debug launch argument `-simulateSensors on` to show the compass, pressure, height and container tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. Use `-simulateSound YES` to start a signal without sound. These arguments do nothing on a device or in a release build.
 
 [Water tool tests](../LuchinaTests/WaterToolTests.swift) compare the calculator with the guide and check missing, invalid and unsupported input. The [water flow tests](../LuchinaUITests/WaterFlowTests.swift) use the locked app with large text.
 
@@ -241,6 +250,16 @@ Other core tests check invalid coordinates and dates, the poles, ±180° and cal
 - In the same tool, set the fridge door to closed and show the timer on the lock screen. Lock the iPhone. Compare the time with the tool and tap the timer. Set the start to 3 hours and 58 minutes ago, close the app and wait. After the limit, the lock screen must show that the limit passed. Change the clock of the iPhone, then open the tool. Its timer must go away. Repeat the first steps with the departure tool, the largest text and VoiceOver.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
+- [Map](MAPS.md) outdoors, in a safe place and with public roads. For the checks by car, a passenger must hold the iPhone.
+  - Record a walk of 1 km or more, and go back along it. Compare the line with the real way, between high buildings and in a forest.
+  - During the recording, lock the iPhone for 20 minutes, open another app, and turn on Low Power Mode. The track must have no gap. Then close the app fully, check the gap, and continue the track.
+  - Lock the iPhone during a guidance and a way back. Check the spoken directions with music, with a podcast and during a call. The other sound must come back after each direction. The lock screen must show no address, street or meeting point.
+  - After Stop and End the guidance, check that the sign of iOS for the position goes away.
+  - Follow a route on foot and by car, with the voice, with VoiceOver and without sound. Check the time of each announcement, the side of the arrow, and a new route after a wrong turn.
+  - Repeat a route by car in a country with traffic on the left side, with a roundabout.
+  - Go through a tunnel or into a building, and check the message about the lost position.
+  - Measure the battery during one hour of recording with a locked iPhone, one hour in Low Power Mode, and one hour of guidance with the screen on.
+  - Search for ten known addresses in a new version of a map, and compare their positions.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.
 - On an iPhone with LiDAR, do the [room scan checks](HOME_PLAN.md#verification).
 - Use controlled network responses to check timeouts, redirects, cancellation, repeated checks and unknown results. Measure battery use on hardware.

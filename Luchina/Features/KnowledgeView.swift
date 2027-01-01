@@ -91,6 +91,20 @@ struct Guide: Identifiable {
     var version = 0
     var bundledContent: String?
 
+    // These guides must lead with the exit or the safety condition, also after a direct search hit.
+    static let heatingGuides: Set<String> = [
+        "gas-smell", "gas-cylinder", "carbon-monoxide", "carbon-monoxide-prevention", "wood-stove",
+        "generator-safety", "camping-carbon-monoxide", "chimney-fire", "stove-smoke", "gas-cylinder-fire",
+        "gas-leak-outside", "gas-alarm", "gas-appliance-fault", "gas-cylinder-safety", "stove-season-preparation",
+    ]
+
+    var actionBeforeScope: Bool { isInjury || Self.heatingGuides.contains(id) }
+
+    var gasWarning: Bool {
+        actionWarning == nil && ["gas-smell", "gas-cylinder", "gas-cylinder-fire", "gas-leak-outside", "gas-alarm",
+         "gas-appliance-fault", "gas-cylinder-safety"].contains(id)
+    }
+
     /// Do not jump over a warning or a required action between two sets of choices.
     func categories(at step: Int) -> Range<Int> {
         guard steps.indices.contains(step), steps[step].category != nil else { return 0 ..< 0 }
@@ -264,11 +278,16 @@ struct Guide: Identifiable {
 }
 
 extension Guide {
+    func needsOutageScope(at index: Int) -> Bool {
+        !actionFirst && (index == 0 || !steps[index].links.isEmpty) && Mode.blackout.guides.contains(id)
+    }
+
     func instruction(at index: Int) -> String {
         let action = steps[index].spoken
+        if needsOutageScope(at: index), let scope { return action + " " + scope }
         if discreet, !(actionFirst && index == 0), let scope { return action + " " + scope }
         guard !actionFirst, index == 0, let scope else { return action }
-        return isInjury ? action + " " + scope : scope + " " + action
+        return actionBeforeScope ? action + " " + scope : scope + " " + action
     }
 
     /// Finds an exact card title in the quotation marks of the guide languages.
@@ -672,6 +691,8 @@ struct OpenGuide: Identifiable, Equatable {
     var guide: Guide
     var step = 0
     var timers: [String: Countdown] = [:]
+    /// A restored guide can open in a new sheet after the lock cleared the urgent session.
+    var fromUrgentGuides = false
     /// A reviewed continuation must not lead back into an action already completed.
     var entryStep = 0
     private(set) var history: [(Guide, Int, [Int: Int], Int)] = []
@@ -767,15 +788,13 @@ struct OpenGuide: Identifiable, Equatable {
         let current = guide.steps[step]
         let text = current.spoken
         if guide.isFamily && !guide.hasChoices { return guide.spokenStep(step) }
-        if !guide.actionFirst, Mode.blackout.guides.contains(id), step == 0 || !current.links.isEmpty {
-            return [text, guide.scope].compactMap { $0 }.joined(separator: " ")
-        }
-        guard guide.readScopeAtEachStep else { return guide.instruction(at: step) }
+        guard guide.readScopeAtEachStep, !guide.needsOutageScope(at: step) else { return guide.instruction(at: step) }
         return [guide.scope, guide.steps[path.lowerBound].choice, text].compactMap { $0 }.joined(separator: " ")
     }
 
     static func == (one: Self, other: Self) -> Bool {
         one.id == other.id && one.step == other.step && one.timers == other.timers && one.jumps == other.jumps && one.entryStep == other.entryStep
+            && one.fromUrgentGuides == other.fromUrgentGuides
     }
 }
 
@@ -802,29 +821,39 @@ extension Notification.Name {
 
 /// Keep the guide in silent mode. A late voice lookup must not read a previous instruction.
 @MainActor @Observable
-private final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
+final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
     @ObservationIgnored private let speaker = AVSpeechSynthesizer()
     private var lookup: Task<Void, Never>?
     private var current: ObjectIdentifier?
     var active: Bool { lookup != nil || current != nil }
+    private(set) var voiceUnavailable = false
 
-    func read(_ text: String, language: String) {
+    /// The task ends when voice selection finishes, before any speech has to finish.
+    @discardableResult
+    func read(_ text: String, language: String) -> Task<Void, Never> {
         stop()
-        lookup = Task { [weak self] in
-            let voice = await Task.detached { AVSpeechSynthesisVoice(language: language) }.value
+        let selection = Task { [weak self] in
+            let voice = await Task.detached { PhraseSpeaker.voice(for: language) }.value
             guard let self, !Task.isCancelled else { return }
             lookup = nil
+            guard let voice else {
+                voiceUnavailable = true
+                return
+            }
             let speech = AVSpeechUtterance(string: text)
             speech.voice = voice
             current = ObjectIdentifier(speech)
             speaker.delegate = self
             speaker.speak(speech)
         }
+        lookup = selection
+        return selection
     }
 
     func stop() {
         lookup?.cancel()
         lookup = nil
+        voiceUnavailable = false
         current = nil
         speaker.stopSpeaking(at: .immediate)
     }
@@ -892,6 +921,11 @@ struct GuideView: View {
     var body: some View {
         VStack(spacing: 0) {
             // The call button in the bar above is on the screen in each step, so the note is there too.
+            if guide.gasWarning && !isWithdrawn {
+                Text(app.guides.text("Call only away from gas", table: "GuideBrowser"))
+                    .font(.subheadline.bold()).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("guide.safeCall")
+            }
             if sensitive {
                 callNote.font(.footnote).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .padding(.horizontal).padding(.vertical, 4)
@@ -903,6 +937,12 @@ struct GuideView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal).padding(.vertical, 4)
                     .accessibilityIdentifier("guide.callWarning")
+            }
+            if reader.voiceUnavailable && !isWithdrawn {
+                Label(app.text("This iPhone has no voice for this language, so the app cannot read the text aloud.", table: "Notice"), systemImage: "speaker.slash")
+                    .font(.footnote).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .padding(.horizontal).padding(.vertical, 4)
+                    .accessibilityIdentifier("guide.voiceUnavailable")
             }
             if isWithdrawn {
                 List {
@@ -965,8 +1005,11 @@ struct GuideView: View {
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification).receive(on: RunLoop.main)) { _ in
             rhythm.renewSound()
         }
-        .onAppear { session?.guide = sensitive ? nil : place }
-        .onChange(of: place) { session?.guide = sensitive ? nil : place }
+        .onChange(of: place, initial: true) { _, current in
+            var resume = current
+            resume.fromUrgentGuides = inUrgentGuides || current.fromUrgentGuides
+            session?.guide = sensitive ? nil : resume
+        }
         .onDisappear {
             reader.stop()
             rhythm.stop()
@@ -1016,7 +1059,7 @@ struct GuideView: View {
 
     private func readAloud() {
         let text = [place.spoken, step == 0 ? guide.localHelp : nil].compactMap { $0 }.joined(separator: " ")
-        reader.read(text, language: guide.language.voice)
+        reader.read(text, language: guide.language.rawValue)
     }
 
     private func open(_ next: OpenGuide) {
@@ -1077,7 +1120,7 @@ struct GuideView: View {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
                     if guide.discreet { heading }
-                    if !scopeFirst { scope.accessibilityHidden(guide.isFamily || (guide.actionFirst || guide.isInjury || weather || !guide.discreet) && step == 0) }
+                    if !scopeFirst { scope.accessibilityHidden(guide.isFamily || (guide.actionFirst || guide.actionBeforeScope || weather || !guide.discreet) && step == 0) }
                 }
                 .padding(.vertical, 8)
                 shortcuts
@@ -1221,6 +1264,20 @@ struct GuideView: View {
             }
             if digital { digitalLinks }
             if guide.showsEmergencyCall(at: step) { EmergencyCall() }
+            if ["gas-smell", "gas-leak-outside", "gas-appliance-fault", "carbon-monoxide"].contains(guide.id) {
+                Section {
+                    if let line = app.resources.gasService {
+                        let service = app.guides.text("Gas emergency service", table: "GuideBrowser")
+                        Text(app.guides.text("Only for \(line.operatorName) customers in its service area. For danger to people, call emergency services first.", table: "GuideBrowser"))
+                        Text(verbatim: "\(service) · \(line.number)")
+                            .accessibilityLabel(Text(service + " " + line.number.map(String.init).joined(separator: " ")))
+                        Link(app.text("Source · \(app.regionName(app.region)) (online)"), destination: line.source)
+                        Text(app.text("\(app.regionName(app.region)) · Checked on \(line.checked)", table: "Guides"))
+                    } else {
+                        Text(app.guides.text("From safety, check your gas bill for the supplier’s emergency number. For danger to people call emergency services immediately.", table: "GuideBrowser"))
+                    }
+                }
+            }
             let suppliers = WaterSupplier.directory(region: app.region, guide: guide.id)
             if step == 0, !suppliers.isEmpty {
                 Section(app.text("Check your water supplier on your bill", table: "GuideBrowser")) {
@@ -1242,7 +1299,7 @@ struct GuideView: View {
 
     /// A landscape screen is too short for the scope and two lines of the action. The title still names the subject.
     private var scopeFirst: Bool {
-        step == 0 && verticalSize != .compact && !guide.discreet && !guide.actionFirst && !guide.familyActionFirst && !guide.isInjury && !weather
+        step == 0 && verticalSize != .compact && !guide.discreet && !guide.actionFirst && !guide.familyActionFirst && !guide.actionBeforeScope && !weather
     }
 
     @ViewBuilder private var heading: some View {

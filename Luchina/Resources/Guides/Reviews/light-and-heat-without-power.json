@@ -1,5 +1,5 @@
 {
-  "content": "2c6d17497c16f67e",
+  "content": "04b67c1e24214032",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -814,6 +814,144 @@
         {
           "text": "Шаг 7 (cuts, Heating your home). Неясно, что переносной обогреватель необходимо выключать даже при выходе из комнаты.",
           "resolution": "The Scottish Fire guidance separates fuel lamps and heaters from electric appliances. Keep them stable, ventilated and clear of fabrics. The electricity route prefers direct wall connection after safe restoration. One metre and three feet are separate lower bounds."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "53c1e45a7a02fd1f",
+      "findings": [
+        {
+          "text": "Step 8 (RU): «Не запускайте двигатель в гараже» prohibits starting an engine but does not prohibit leaving it running. Match the English and NHS guidance by prohibiting engine operation in a garage.",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "53c1e45a7a02fd1f",
+      "findings": [
+        {
+          "text": "Step 8, EN and RU: 'Never burn charcoal on an enclosed balcony' / 'Не жгите уголь на застеклённом балконе' narrows the source prohibition. CDC says never burn charcoal indoors, and CPSC says never inside a home, garage, vehicle or tent. The outdoor-only rule in this step names grills and camp stoves, not charcoal burned in another container. The gap matters most in this guide because its readers are looking for ways to heat a home. Use 'indoors or on an enclosed balcony' in both languages.",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        },
+        {
+          "text": "Step 8, EN and RU, low severity: the distance for charcoal grills and camp stoves is given only in feet, which Russian readers do not normally use. Add a metric equivalent (20 feet is about 6.1 m).",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        },
+        {
+          "text": "EVIDENCE GAP, step 8: no supplied passage names an enclosed or glazed balcony. The warning is an inference from the listed enclosed spaces.",
+          "resolution": "Both languages now prohibit any indoor charcoal use and running a vehicle in the garage. A glazed balcony is an example of an enclosed space. The original FEMA unit preserves the minimum distance from openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0395592ea4df796a",
+      "findings": [
+        {
+          "text": "Шаг 8, EN и RU. Запрет на работу двигателей, кроме отдельно описанного генератора, ограничен гаражом. Health Canada также запрещает запуск топливной техники в сарае, а NHS, строка 95, запрещает оставлять двигатели работающими в любых закрытых пространствах. Расширьте запрет на другие закрытые помещения.",
+          "resolution": "Both languages cover garages, sheds and all other enclosed spaces as in Health Canada and NHS guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0395592ea4df796a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7b5c169665a46df3",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7b5c169665a46df3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "baf01090f445f392",
+      "findings": [
+        {
+          "text": "Step 7: Russian «у входа в спальни» does not specify which side of the bedroom entrance. English explicitly requires placement outside sleeping areas, consistent with CPSC and Health Canada. The other two revised alarm-placement passages retain «снаружи».",
+          "resolution": "Specified outside sleeping areas in Russian and the ban on grills and camp stoves in vehicles and tents in both languages. Follow the stricter Scottish fire service restriction on barbecues during outages. FEMA p. 23 explicitly names camp stoves before the distance from building openings."
+        },
+        {
+          "text": "Step 10: Russian «мангал» narrows the English prohibition on grills and does not clearly cover gas grills. The later reference to charcoal grills does not cover this omission.",
+          "resolution": "Specified outside sleeping areas in Russian and the ban on grills and camp stoves in vehicles and tents in both languages. Follow the stricter Scottish fire service restriction on barbecues during outages. FEMA p. 23 explicitly names camp stoves before the distance from building openings."
+        },
+        {
+          "text": "Evidence gap, step 10: The supplied FEMA excerpt confirms the minimum distance of 20 feet from building openings but omits the equipment list. Its application to both charcoal grills and camping stoves cannot be independently verified.",
+          "resolution": "Specified outside sleeping areas in Russian and the ban on grills and camp stoves in vehicles and tents in both languages. Follow the stricter Scottish fire service restriction on barbecues during outages. FEMA p. 23 explicitly names camp stoves before the distance from building openings."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "baf01090f445f392",
+      "findings": [
+        {
+          "text": "Step 10 (EN and RU) conflicts with the linked cook-without-power card. Step 10 allows charcoal grills outdoors at least 20 feet from building openings, in a card about being without power. Step 4 of the linked card says 'Do not use a barbecue in a power cut' / 'При отключении света не используйте мангал или гриль'. The reader gets opposite instructions for the same situation.",
+          "resolution": "Specified outside sleeping areas in Russian and the ban on grills and camp stoves in vehicles and tents in both languages. Follow the stricter Scottish fire service restriction on barbecues during outages. FEMA p. 23 explicitly names camp stoves before the distance from building openings."
+        },
+        {
+          "text": "Step 10 (EN and RU): the ban on camping stoves omits tents and vehicles, which the step names only for charcoal. CPSC prohibits portable fuel-burning camping equipment inside a home, garage, vehicle or tent unless it is specifically designed for enclosed use. NHS and Health Canada also prohibit use inside a tent.",
+          "resolution": "Specified outside sleeping areas in Russian and the ban on grills and camp stoves in vehicles and tents in both languages. Follow the stricter Scottish fire service restriction on barbecues during outages. FEMA p. 23 explicitly names camp stoves before the distance from building openings."
+        },
+        {
+          "text": "Step 10 translation: EN bans 'grills' inside, in a garage or on a balcony, but RU bans only 'мангал', a charcoal or wood brazier. RU therefore does not state the indoor ban for gas grills.",
+          "resolution": "Specified outside sleeping areas in Russian and the ban on grills and camp stoves in vehicles and tents in both languages. Follow the stricter Scottish fire service restriction on barbecues during outages. FEMA p. 23 explicitly names camp stoves before the distance from building openings."
+        },
+        {
+          "text": "MISSING EVIDENCE, step 10: the supplied FEMA excerpt starts mid-sentence, and the attempt to open the PDF failed. The 20-foot figure is visible, but the excerpt does not show that it applies to charcoal grills and camp stoves.",
+          "resolution": "Specified outside sleeping areas in Russian and the ban on grills and camp stoves in vehicles and tents in both languages. Follow the stricter Scottish fire service restriction on barbecues during outages. FEMA p. 23 explicitly names camp stoves before the distance from building openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "04b67c1e24214032",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "04b67c1e24214032",
+      "findings": [
+        {
+          "text": "carbon-monoxide-prevention 5, light-and-heat-without-power 10, power-cut 3: no supplied excerpt names balconies, and the cited Ready.gov power outage passage was not supplied. The balcony ban is stricter than the supplied text and does not conflict with it.",
+          "resolution": "Checked Public Safety Canada, Protect yourself from carbon monoxide, which explicitly requires outdoor cooking away from air intakes. Keep the stricter balcony restriction. London Fire Brigade, Be Ready, bans barbecues on balconies. The FEMA clearance from any building opening also applies to camp stoves."
         }
       ]
     }

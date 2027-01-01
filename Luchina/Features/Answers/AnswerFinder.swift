@@ -13,7 +13,7 @@ struct AnswerPassage: Identifiable, Equatable {
     /// The language of the text, if the source has only one.
     var language: String? = nil
     /// A model can use this text. Reviewed instructions and medical books are only for reading.
-    let isForModel: Bool
+    var isForModel: Bool
     var isEnough = false
     var id: String { target.id + " " + text }
 
@@ -46,6 +46,13 @@ struct AnswerPassage: Identifiable, Equatable {
     }
 
     static func == (a: Self, b: Self) -> Bool { a.id == b.id && a.isEnough == b.isEnough }
+}
+
+/// A model of meaning, if the user has the package.
+struct MeaningSource: Sendable {
+    let question: @Sendable (String) async -> QuestionMeaning?
+    /// How near each passage is to the question. Empty without a value.
+    var passages: @Sendable (String, [String]) async -> [Float] = { _, _ in [] }
 }
 
 /// Finds the passages for a question in the visible guides and the installed books. It keeps nothing on the disk and does not read the plan.
@@ -102,26 +109,44 @@ final class AnswerFinder {
     /// For one book. It limits the work for a hostile page, because nothing can stop the ranking.
     private nonisolated static let passageLimit = 2000
     private nonisolated static let meaningTime: Duration = .seconds(1)
+    /// A passage of a book with this similarity to the question is evidence without all its words: "boat" and "ferry". Most questions without an answer in the test book stay below it.
+    private nonisolated static let meaningEvidence: Float = 0.84
+    /// A guide that is much nearer than the passage is a better source.
+    private nonisolated static let meaningGuide: Float = 0.05
+    /// The model reads only the best passages of the words, because each one needs time.
+    private nonisolated static let meaningPassages = 6
 
     private(set) var result: Result?
     private(set) var isSearching = false
     private let timeout: Duration
     @ObservationIgnored private var number = 0
 
+    @ObservationIgnored private var prepared: (app: AppLocale, subjects: Task<SubjectCheck, Never>)?
+
     init(timeout: Duration = .seconds(10)) { self.timeout = timeout }
 
+    /// Build the safety index while the user types. It includes withdrawn subjects.
+    /// Only the separate search for visible guides depends on installed updates.
+    func prepareSubjects(for app: AppLocale) {
+        guard prepared?.app != app else { return }
+        prepared = (app, Task.detached(priority: .userInitiated) { SubjectCheck(app) })
+    }
+
     /// A new question replaces an earlier one.
-    func ask(_ text: String, app: AppLocale, library: GuideLibrary = .bundled, packages: [InstalledPackage], meaning: (@Sendable (String) async -> [GuideMeaning])? = nil) async {
+    func ask(_ text: String, app: AppLocale, library: GuideLibrary = .bundled, packages: [InstalledPackage], meaning: MeaningSource? = nil) async {
         let question = String(text.trimmed.prefix(BookReader.queryLimit))
         number += 1
         let number = number
         (result, isSearching) = (nil, !question.isEmpty)
         guard !question.isEmpty else { return }
         // The model is an addition. A slow start of the model must not delay the call and the urgent guides.
-        let values = if let meaning { await Self.limited(Self.meaningTime) { await meaning(question) }.value ?? [] } else { [GuideMeaning]() }
+        let values = if let meaning { await Self.limited(Self.meaningTime) { await meaning.question(question) }.value ?? nil } else { QuestionMeaning?.none }
         guard number == self.number else { return }
+        // A model can add a sign of danger for this question only.
+        let preparedSubjects = values == nil && prepared?.app == app ? prepared?.subjects : nil
         let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, GuideSearch.Near?, [String]?) in
-            let search = GuideSearch(app, library: library, meaning: values), subjects = SubjectCheck(app, meaning: values)
+            let search = GuideSearch(app, library: library, meaning: values)
+            let subjects = await preparedSubjects?.value ?? SubjectCheck(app, meaning: values)
             let certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
             // A pet name alone does not indicate an emergency. A question about camp rules
             // can match the text of a veterinary guide before it matches the book.
@@ -138,7 +163,7 @@ final class AnswerFinder {
             // Shared words such as “phone number” can select a digital subject without a matching situation.
             // Keep emergency results above independent of this check.
             let candidates = near.filter { $0.guide.digitalSection == nil || $0.score >= GuideSearch.digitalSimilarity }
-            let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
+            let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: isUrgent || subjects.needsReview(question),
                                 guides: Array(candidates.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
             let best = candidates.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0 : nil }
             // A place and a means of transport can match several steps without indicating coercion.
@@ -178,7 +203,14 @@ final class AnswerFinder {
             guard number == self.number else { return }
         }
         let all = found.1 + fromBooks
-        next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all, language: app.language.rawValue) }.value
+        var confirmed = Set<String>()
+        if let meaning, let values, !fromBooks.isEmpty {
+            let work = Self.limited(Self.meaningTime) { [fromBooks] in await Self.confirmed(question, fromBooks, values, meaning, language: app.language.rawValue) }
+            // An old question must not use the time of the model that the next one needs.
+            confirmed = await withTaskCancellationHandler { await work.value ?? [] } onCancel: { work.cancel() }
+        }
+        guard number == self.number else { return }
+        next.passages = await Task.detached(priority: .userInitiated) { [confirmed] in Self.rank(question, all, confirmed: confirmed, language: app.language.rawValue) }.value
         guard number == self.number else { return }
         if found.4 == nil, let first = next.passages.first, case let .step(guide, _) = first.target {
             // If the user sees a different step, the nearest example must also confirm the guide.
@@ -217,15 +249,26 @@ final class AnswerFinder {
     }
 
     /// Reviewed guides are before books, and passages with enough evidence are before all others.
-    nonisolated static func rank(_ question: String, _ all: [AnswerPassage], language: String) -> [AnswerPassage] {
+    /// `confirmed` has the passages that a model of meaning found sufficient. They are only for reading, because no rule checked that the words of the question are in them.
+    nonisolated static func rank(_ question: String, _ all: [AnswerPassage], confirmed: Set<String> = [], language: String) -> [AnswerPassage] {
         let ranked = rankPassages(question: question, passages: all.map(\.input), language: language).map { item in
             var passage = all[Int(item.index)]
             passage.isEnough = item.isEnough
+            if !item.isEnough, confirmed.contains(passage.id) { (passage.isEnough, passage.isForModel) = (true, false) }
             return passage
         }
         var known = Set<String>()
         let ordered = ranked.filter { $0.isEnough && $0.isGuide } + ranked.filter { $0.isEnough && !$0.isGuide } + ranked.filter { !$0.isEnough }
         return Array(ordered.filter { known.insert($0.text).inserted }.prefix(limit))
+    }
+
+    /// The best passages of the books that are about the same as the question, without a wrong name or number.
+    private nonisolated static func confirmed(_ question: String, _ books: [AnswerPassage], _ values: QuestionMeaning, _ meaning: MeaningSource, language: String) async -> Set<String> {
+        let best = rankPassages(question: question, passages: books.map(\.input), language: language).filter(\.hasDetails).prefix(meaningPassages).map { books[Int($0.index)] }
+        guard !best.isEmpty else { return [] }
+        let found = await meaning.passages(question, best.map { [$0.title, $0.section, $0.text].filter { !$0.isEmpty }.joined(separator: ". ") })
+        let least = max(meaningEvidence, (values.guides.map(\.score).max() ?? 0) - meaningGuide)
+        return Set(zip(best, found).filter { $1 >= least }.map(\.0.id))
     }
 
     nonisolated static func steps(_ guides: [Guide], _ app: AppLocale) -> [AnswerPassage] {

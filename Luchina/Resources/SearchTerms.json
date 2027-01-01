@@ -4413,7 +4413,8 @@
     "faire un feu de camp",
     "allumer un feu de camp",
     "comment faire un feu de camp",
-    "sécurité feu de camp"
+    "sécurité feu de camp",
+    "allumer un feu de camp"
    ],
    "terms": "feu de camp allumer bois allumettes foyer"
   },
@@ -4650,37 +4651,37 @@
  },
  "camping-carbon-monoxide": {
   "de": {
-   "names": "Kocher im Zelt Grill im Zelt",
+   "names": "Zelt Grill",
    "terms": "Kocher Grill Zelt Kohlenmonoxid Wohnwagen Gaskocher"
   },
   "en": {
-   "names": "stove in tent barbecue in tent"
+   "names": "tent barbecue"
   },
   "es": {
-   "names": "hornillo en la tienda",
+   "names": "tienda barbacoa",
    "terms": "hornillo barbacoa tienda de campaña monóxido caravana"
   },
   "fr": {
-   "names": "réchaud dans la tente",
+   "names": "tente barbecue",
    "terms": "réchaud barbecue tente monoxyde caravane"
   },
   "it": {
-   "names": "fornello in tenda",
+   "names": "tenda barbecue",
    "terms": "fornello barbecue tenda monossido roulotte"
   },
   "ka": {
-   "names": "ქურა კარავში",
+   "names": "კარავი მაყალი",
    "terms": "ქურა მაყალი კარავი მხუთავი აირი გაზქურა"
   },
   "pl": {
-   "names": "kuchenka w namiocie",
+   "names": "namiot grill",
    "terms": "kuchenka grill namiot czad przyczepa"
   },
   "ru": {
-   "names": "горелка в палатке мангал в палатке"
+   "names": "палатка мангал"
   },
   "uk": {
-   "names": "пальник у наметі",
+   "names": "намет мангал",
    "terms": "пальник мангал намет газ автодім кемпер"
   },
   "az": {
@@ -5216,33 +5217,56 @@
  "carbon-monoxide": {
   "de": {
    "names": "Kohlenmonoxid Kohlenmonoxidvergiftung",
-   "terms": "Kohlenmonoxid Kohlenmonoxidvergiftung CO-Melder Vergiftung Kopfschmerzen Ofen Heizkessel Generator Abgase"
+   "terms": "Kohlenmonoxid Kohlenmonoxidvergiftung CO-Melder Vergiftung Kopfschmerzen Ofen Heizkessel Generator Abgase",
+   "exact": [
+    "Kohlenmonoxid"
+   ]
   },
   "en": {
-   "names": "carbon monoxide"
+   "names": "carbon monoxide",
+   "exact": [
+    "carbon monoxide"
+   ]
   },
   "es": {
    "names": "monóxido carbono",
    "terms": "monóxido de carbono intoxicación alarma dolor de cabeza estufa caldera generador gases",
    "exact": [
-    "monoxido de carvono"
+    "monoxido de carvono",
+    "monóxido de carbono",
+    "monoxido de carbono"
    ]
   },
   "fr": {
    "names": "monoxyde carbone",
-   "terms": "monoxyde de carbone intoxication alarme mal de tête poêle chaudière groupe électrogène fumées"
+   "terms": "monoxyde de carbone intoxication alarme mal de tête poêle chaudière groupe électrogène fumées",
+   "exact": [
+    "monoxyde de carbone"
+   ]
   },
   "it": {
    "names": "monossido carbonio",
-   "terms": "monossido di carbonio intossicazione avvelenamento allarme mal di testa stufa caldaia generatore fumi"
+   "terms": "monossido di carbonio intossicazione avvelenamento allarme mal di testa stufa caldaia generatore fumi",
+   "exact": [
+    "monossido di carbonio"
+   ]
   },
   "ka": {
    "names": "მხუთავი ნახშირბადის მონოქსიდი",
-   "terms": "ნახშირბადის მონოქსიდი მხუთავი აირი მოწამვლა გაიგუდა თავის ტკივილი ღუმელი ქვაბი გენერატორი"
+   "terms": "ნახშირბადის მონოქსიდი მხუთავი აირი მოწამვლა გაიგუდა თავის ტკივილი ღუმელი ქვაბი გენერატორი",
+   "exact": [
+    "მხუთავი აირი",
+    "ნახშირბადის მონოქსიდი"
+   ]
   },
   "pl": {
    "names": "czad tlenek węgla zaczadzenie",
-   "terms": "tlenek węgla czad zaczadzenie zatrucie czujnik ból głowy piec kocioł agregat spaliny"
+   "terms": "tlenek węgla czad zaczadzenie zatrucie czujnik ból głowy piec kocioł agregat spaliny",
+   "exact": [
+    "czad",
+    "tlenek węgla",
+    "tlenek wegla"
+   ]
   },
   "ru": {
    "names": "угарный угорел",
@@ -5262,23 +5286,38 @@
   },
   "az": {
    "names": "dəm qazı dəmqazı karbonmonoksid dem qazi demqazi",
-   "terms": "dəm qazı zəhərlənmə detektor baş ağrısı soba kombi peç generator is dem qazi zeherlenme bas agrisi"
+   "terms": "dəm qazı zəhərlənmə detektor baş ağrısı soba kombi peç generator is dem qazi zeherlenme bas agrisi",
+   "exact": [
+    "dəm qazı"
+   ]
   },
   "cs": {
    "names": "oxid uhelnatý otrava uhelnatým",
-   "terms": "oxid uhelnatý CO detektor otrava bolest hlavy kotel kamna karma generátor elektrocentrála spaliny"
+   "terms": "oxid uhelnatý CO detektor otrava bolest hlavy kotel kamna karma generátor elektrocentrála spaliny",
+   "exact": [
+    "oxid uhelnatý"
+   ]
   },
   "da": {
    "names": "kulilte kulilteforgiftning kulmonoxid kuliltealarm kuliltealarmen",
-   "terms": "kulilte kulilteforgiftning kulmonoxid CO-alarm kuliltealarm forgiftning hovedpine brændeovn gasfyr generator udstødning"
+   "terms": "kulilte kulilteforgiftning kulmonoxid CO-alarm kuliltealarm forgiftning hovedpine brændeovn gasfyr generator udstødning",
+   "exact": [
+    "kulilte"
+   ]
   },
   "el": {
    "names": "μονοξείδιο άνθρακα",
-   "terms": "μονοξείδιο του άνθρακα δηλητηρίαση ανιχνευτής πονοκέφαλος σόμπα μαγκάλι λέβητας γεννήτρια καυσαέρια"
+   "terms": "μονοξείδιο του άνθρακα δηλητηρίαση ανιχνευτής πονοκέφαλος σόμπα μαγκάλι λέβητας γεννήτρια καυσαέρια",
+   "exact": [
+    "μονοξείδιο του άνθρακα"
+   ]
   },
   "et": {
    "names": "vingugaas vingugaasimürgitus vingumürgitus vingu",
-   "terms": "vingugaas ving vingugaasiandur mürgitus peavalu ahi siiber katel generaator heitgaas süsinikmonooksiid"
+   "terms": "vingugaas ving vingugaasiandur mürgitus peavalu ahi siiber katel generaator heitgaas süsinikmonooksiid",
+   "exact": [
+    "vingugaas"
+   ]
   },
   "fi": {
    "names": "häkä häkämyrkytys hiilimonoksidi",
@@ -5295,7 +5334,8 @@
    "exact": [
     "CO-mérgezés",
     "megszólalt a CO-riasztó",
-    "szén-monoxid-riasztó"
+    "szén-monoxid-riasztó",
+    "szén-monoxid"
    ]
   },
   "hy": {
@@ -5313,7 +5353,10 @@
   },
   "kk": {
    "names": "иісгазы иисгазы угарный угар көміртек тотығы иіс",
-   "terms": "пеш иіс тиді басым ауырып тұр датчик"
+   "terms": "пеш иіс тиді басым ауырып тұр датчик",
+   "exact": [
+    "иіс газы"
+   ]
   },
   "ky": {
    "names": "исгазы исгаз угарный угар истийди истийип истийген исурду истийүү истийуу",
@@ -5336,30 +5379,46 @@
   },
   "lt": {
    "names": "smalkės smalkes smalkių smalkiu anglies monoksidas",
-   "terms": "smalkės smalkes anglies monoksidas detektorius apsinuodijimas galvos skausmas krosnis katilas generatorius"
+   "terms": "smalkės smalkes anglies monoksidas detektorius apsinuodijimas galvos skausmas krosnis katilas generatorius",
+   "exact": [
+    "smalkės"
+   ]
   },
   "lv": {
    "names": "tvana gāze oglekļa monoksīds tvans",
-   "terms": "saindēšanās galvassāpes detektors krāsns boileris dūmvads reibst galva"
+   "terms": "saindēšanās galvassāpes detektors krāsns boileris dūmvads reibst galva",
+   "exact": [
+    "tvana gāze"
+   ]
   },
   "pt": {
    "names": "monóxido carbono",
    "terms": "monóxido de carbono intoxicação alarme dor de cabeça braseira lareira esquentador caldeira gerador gases",
    "exact": [
-    "monoxido de carvono"
+    "monoxido de carvono",
+    "monóxido de carbono"
    ]
   },
   "ro": {
    "names": "monoxid de carbon",
-   "terms": "monoxid de carbon detector intoxicație dureri de cap sobă centrală generator gaze de eșapament"
+   "terms": "monoxid de carbon detector intoxicație dureri de cap sobă centrală generator gaze de eșapament",
+   "exact": [
+    "monoxid de carbon"
+   ]
   },
   "sl": {
    "names": "ogljikov monoksid ogljikovmonoksid",
-   "terms": "ogljikov monoksid co javljalnik zastrupitev glavobol peč bojler kotel agregat izpušni plini"
+   "terms": "ogljikov monoksid co javljalnik zastrupitev glavobol peč bojler kotel agregat izpušni plini",
+   "exact": [
+    "ogljikov monoksid"
+   ]
   },
   "sv": {
    "names": "kolmonoxid koloxid kolos kolmonoxidförgiftning koloxidförgiftning",
-   "terms": "kolmonoxid koloxid kolos kolmonoxidlarm förgiftning huvudvärk kamin panna elverk avgaser"
+   "terms": "kolmonoxid koloxid kolos kolmonoxidlarm förgiftning huvudvärk kamin panna elverk avgaser",
+   "exact": [
+    "kolmonoxid"
+   ]
   },
   "tg": {
    "names": "газиис ис угарный угорел ғубор",
@@ -5394,6 +5453,9 @@
   "de": {
    "terms": "Kohlenmonoxid CO-Melder Vorbeugung Ofen Schornstein Heizkessel Kamin Wartung Schornsteinfeger"
   },
+  "en": {
+   "terms": "CO detector placement inspection ventilation maintenance sensor battery"
+  },
   "es": {
    "terms": "monóxido de carbono detector prevención estufa chimenea caldera mantenimiento deshollinador"
   },
@@ -5408,6 +5470,9 @@
   },
   "pl": {
    "terms": "tlenek węgla czad czujnik zapobieganie piec komin kocioł kominek przegląd kominiarz"
+  },
+  "ru": {
+   "terms": "профилактика угара датчики извещатель размещение вентиляция обслуживание батарейка"
   },
   "uk": {
    "terms": "чадний газ датчик запобігання піч димохід котел камін колонка перевірка сажотрус"
@@ -6237,6 +6302,92 @@
   "uz": {
    "names": "isitma harorat temperatura",
    "terms": "isitma temperatura bola chaqaloq isitmasi toshma meningit paratsetamol ibuprofen issig'i baland istma"
+  }
+ },
+ "chimney-fire": {
+  "de": {
+   "names": "Schornsteinbrand Funken"
+  },
+  "en": {
+   "names": "chimney fire sparks"
+  },
+  "es": {
+   "names": "incendio chimenea chispas"
+  },
+  "fr": {
+   "names": "feu cheminée étincelles"
+  },
+  "it": {
+   "names": "incendio camino scintille"
+  },
+  "ka": {
+   "names": "საკვამური ხანძარი ნაპერწკლები"
+  },
+  "pl": {
+   "names": "pożar sadzy komin iskry"
+  },
+  "ru": {
+   "names": "горит сажа дымоход искры"
+  },
+  "uk": {
+   "names": "горить сажа димар іскри"
+  },
+  "ro": {
+   "names": "incendiu coș horn scântei"
+  },
+  "pt": {
+   "names": "incêndio chaminé faíscas"
+  },
+  "el": {
+   "names": "καμινάδα φωτιά σπίθες"
+  },
+  "hu": {
+   "names": "kéménytűz szikrák"
+  },
+  "cs": {
+   "names": "požár komína jiskry"
+  },
+  "uz": {
+   "names": "mo‘ri yong‘in uchqun"
+  },
+  "kk": {
+   "names": "мұржа өрт ұшқын"
+  },
+  "lt": {
+   "names": "kaminas dega žiežirbos"
+  },
+  "lv": {
+   "names": "skurstenis deg dzirksteles"
+  },
+  "et": {
+   "names": "korstnapõleng tahmapõleng sädemed"
+  },
+  "sv": {
+   "names": "soteld skorstensbrand gnistor"
+  },
+  "da": {
+   "names": "skorstensbrand gnister"
+  },
+  "fi": {
+   "names": "nokipalo savupiippu kipinät"
+  },
+  "sl": {
+   "names": "dimnik gori iskre"
+  },
+  "hy": {
+   "names": "ծխնելույզ հրդեհ կայծեր"
+  },
+  "az": {
+   "names": "baca yanğın qığılcım"
+  },
+  "ky": {
+   "names": "мор өрт учкун"
+  },
+  "tg": {
+   "names": "сӯхтор дудкаш шарора"
+  },
+  "tk": {
+   "names": "turba ýangyn uçgun"
   }
  },
  "choking": {
@@ -7344,7 +7495,13 @@
   },
   "en": {
    "names": "cpr resuscitation",
-   "terms": "not breathing no pulse collapsed lifeless heart stopped consciousness fell fainted passed"
+   "terms": "not breathing no pulse collapsed lifeless heart stopped consciousness fell fainted passed",
+   "exact": [
+    "he is not breathing",
+    "she is not breathing",
+    "my father is not breathing",
+    "my mother is not breathing"
+   ]
   },
   "es": {
    "names": "reanimación RCP",
@@ -7368,7 +7525,13 @@
   },
   "ru": {
    "names": "слр реанимация",
-   "terms": "не дышит нет пульса упал рухнул сердце остановилось умирает потерял сознание"
+   "terms": "не дышит нет пульса упал рухнул сердце остановилось умирает потерял сознание",
+   "exact": [
+    "он не дышит",
+    "она не дышит",
+    "папа упал и не дышит",
+    "мама упала и не дышит"
+   ]
   },
   "uk": {
    "names": "СЛР реанімація",
@@ -14213,6 +14376,178 @@
    "terms": "barmoq oyoq burun uvishib qoldi oq sovuq"
   }
  },
+ "gas-alarm": {
+  "de": {
+   "names": "Gasmelder piept"
+  },
+  "en": {
+   "names": "gas alarm beeping"
+  },
+  "es": {
+   "names": "alarma detector gas"
+  },
+  "fr": {
+   "names": "détecteur gaz sonne"
+  },
+  "it": {
+   "names": "allarme rilevatore gas"
+  },
+  "ka": {
+   "names": "გაზის დეტექტორი სიგნალი"
+  },
+  "pl": {
+   "names": "czujnik gazu piszczy"
+  },
+  "ru": {
+   "names": "пищит извещатель"
+  },
+  "uk": {
+   "names": "сигналізатор газу пищить"
+  },
+  "ro": {
+   "names": "alarmă gaz piuie"
+  },
+  "pt": {
+   "names": "alarme gás apitar"
+  },
+  "el": {
+   "names": "αέριο συναγερμός χτυπάει"
+  },
+  "hu": {
+   "names": "gázriasztó sípol"
+  },
+  "cs": {
+   "names": "alarm plynu pípá"
+  },
+  "uz": {
+   "names": "gaz datchik signal chiyillash"
+  },
+  "kk": {
+   "names": "газ датчик дабыл шиқылдайды"
+  },
+  "lt": {
+   "names": "dujų signalizatorius pypsi"
+  },
+  "lv": {
+   "names": "gāzes detektors pīkst"
+  },
+  "et": {
+   "names": "gaasiandur häire piiksub"
+  },
+  "sv": {
+   "names": "gaslarm gasvarnare piper"
+  },
+  "da": {
+   "names": "gasalarm bipper"
+  },
+  "fi": {
+   "names": "kaasuvaroitin hälytys piippaa"
+  },
+  "sl": {
+   "names": "plin alarm piska"
+  },
+  "hy": {
+   "names": "գազ տվիչ ազդանշան"
+  },
+  "az": {
+   "names": "qaz detektor siqnal"
+  },
+  "ky": {
+   "names": "газ датчик чыйылдап"
+  },
+  "tg": {
+   "names": "ҳушдордиҳанда газ садо"
+  },
+  "tk": {
+   "names": "gaz duýduryjy signal"
+  }
+ },
+ "gas-appliance-fault": {
+  "de": {
+   "terms": "Gastherme Ruß Flamme"
+  },
+  "en": {
+   "terms": "soot boiler"
+  },
+  "es": {
+   "terms": "caldera hollín llama"
+  },
+  "fr": {
+   "terms": "chaudière suie flamme"
+  },
+  "it": {
+   "terms": "caldaia fuliggine fiamma"
+  },
+  "ka": {
+   "terms": "ქვაბი ჭვარტლი ალი"
+  },
+  "pl": {
+   "terms": "kocioł sadza płomień"
+  },
+  "ru": {
+   "terms": "копоть колонка"
+  },
+  "uk": {
+   "terms": "котел кіптява полум’я"
+  },
+  "ro": {
+   "terms": "funingine centrală"
+  },
+  "pt": {
+   "terms": "fuligem caldeira"
+  },
+  "el": {
+   "terms": "αιθάλη λέβητας"
+  },
+  "hu": {
+   "terms": "korom kazán"
+  },
+  "cs": {
+   "terms": "saze kotel"
+  },
+  "uz": {
+   "terms": "qurum qozon kotyol"
+  },
+  "kk": {
+   "terms": "күйе қазандық"
+  },
+  "lt": {
+   "terms": "suodžiai katilas"
+  },
+  "lv": {
+   "terms": "sodrēji katls"
+  },
+  "et": {
+   "terms": "tahm katel boiler"
+  },
+  "sv": {
+   "terms": "sot gaspanna"
+  },
+  "da": {
+   "terms": "sod gasfyr"
+  },
+  "fi": {
+   "terms": "noki kaasukattila"
+  },
+  "sl": {
+   "terms": "saje kotel"
+  },
+  "hy": {
+   "terms": "մուր կաթսա"
+  },
+  "az": {
+   "terms": "his qazan kombi"
+  },
+  "ky": {
+   "terms": "көө казан"
+  },
+  "tg": {
+   "terms": "дуда дег"
+  },
+  "tk": {
+   "terms": "gurum kotýol"
+  }
+ },
  "gas-cylinder": {
   "de": {
    "names": "Gasflasche",
@@ -14336,64 +14671,471 @@
    "terms": "gaz ballon propan butan sizyapti vishillayapti gril lager"
   }
  },
+ "gas-cylinder-fire": {
+  "de": {
+   "names": "Gasflasche brennt"
+  },
+  "en": {
+   "names": "cylinder flames"
+  },
+  "es": {
+   "names": "bombona gas arde"
+  },
+  "fr": {
+   "names": "bouteille gaz brûle"
+  },
+  "it": {
+   "names": "bombola gas brucia"
+  },
+  "ka": {
+   "names": "ბალონი იწვის"
+  },
+  "pl": {
+   "names": "butla gazowa płonie"
+  },
+  "ru": {
+   "names": "горит баллон"
+  },
+  "uk": {
+   "names": "горить балон"
+  },
+  "ro": {
+   "names": "butelie flăcări"
+  },
+  "pt": {
+   "names": "botija chamas"
+  },
+  "el": {
+   "names": "φιάλη φλόγες"
+  },
+  "hu": {
+   "names": "gázpalack lángok"
+  },
+  "cs": {
+   "names": "lahev plameny"
+  },
+  "uz": {
+   "names": "ballon alanga"
+  },
+  "kk": {
+   "names": "баллон жалын"
+  },
+  "lt": {
+   "names": "balionas liepsna"
+  },
+  "lv": {
+   "names": "balons liesmas"
+  },
+  "et": {
+   "names": "gaasiballoon põleb leegid"
+  },
+  "sv": {
+   "names": "gasflaska lågor"
+  },
+  "da": {
+   "names": "gasflaske flammer"
+  },
+  "fi": {
+   "names": "kaasupullo liekit"
+  },
+  "sl": {
+   "names": "jeklenka plameni"
+  },
+  "hy": {
+   "names": "բալոն բոց"
+  },
+  "az": {
+   "names": "balon alov yanır"
+  },
+  "ky": {
+   "names": "баллон жалын"
+  },
+  "tg": {
+   "names": "баллон аланга"
+  },
+  "tk": {
+   "names": "ballon ýalyn"
+  }
+ },
+ "gas-cylinder-safety": {
+  "de": {
+   "terms": "Gasflasche Lagerung Wechsel"
+  },
+  "en": {
+   "terms": "propane storage"
+  },
+  "es": {
+   "terms": "bombona guardar cambiar"
+  },
+  "fr": {
+   "terms": "bouteille gaz stockage changer"
+  },
+  "it": {
+   "terms": "bombola conservare cambiare"
+  },
+  "ka": {
+   "terms": "ბალონი შენახვა შეცვლა"
+  },
+  "pl": {
+   "terms": "butla przechowywanie wymiana"
+  },
+  "ru": {
+   "terms": "хранение баллона"
+  },
+  "uk": {
+   "terms": "балон зберігання заміна"
+  },
+  "ro": {
+   "terms": "propan depozitare"
+  },
+  "pt": {
+   "terms": "propano guardar"
+  },
+  "el": {
+   "terms": "προπάνιο αποθήκευση"
+  },
+  "hu": {
+   "terms": "propán tárolás"
+  },
+  "cs": {
+   "terms": "skladování propanu"
+  },
+  "uz": {
+   "terms": "propan saqlash"
+  },
+  "kk": {
+   "terms": "пропан сақтау"
+  },
+  "lt": {
+   "terms": "propanas laikymas"
+  },
+  "lv": {
+   "terms": "propāns glabāšana"
+  },
+  "et": {
+   "terms": "propaan hoidmine ladustamine"
+  },
+  "sv": {
+   "terms": "gasol förvaring"
+  },
+  "da": {
+   "terms": "propan opbevaring"
+  },
+  "fi": {
+   "terms": "propaani säilytys"
+  },
+  "sl": {
+   "terms": "propan shranjevanje"
+  },
+  "hy": {
+   "terms": "պրոպան պահել"
+  },
+  "az": {
+   "terms": "propan saxlama"
+  },
+  "ky": {
+   "terms": "пропан сактоо"
+  },
+  "tg": {
+   "terms": "пропан нигоҳдорӣ"
+  },
+  "tk": {
+   "terms": "propan saklamak"
+  }
+ },
+ "gas-leak-outside": {
+  "de": {
+   "names": "TreppenhausGas GasimTreppenhaus",
+   "exact": [
+    "Gasgeruch Treppenhaus Straße"
+   ],
+   "terms": "Gasgeruch Treppenhaus Straße"
+  },
+  "en": {
+   "names": "gasinstairwell gasinstreet",
+   "exact": [
+    "gas stairwell street"
+   ]
+  },
+  "es": {
+   "names": "gasenescalera",
+   "exact": [
+    "gas escalera calle"
+   ],
+   "terms": "gas escalera calle"
+  },
+  "fr": {
+   "names": "ruegaz",
+   "exact": [
+    "gaz escalier rue"
+   ],
+   "terms": "gaz escalier rue"
+  },
+  "it": {
+   "names": "gasnellescale",
+   "exact": [
+    "gas scale strada"
+   ],
+   "terms": "gas scale strada"
+  },
+  "ka": {
+   "names": "გაზისადარბაზოქუჩა",
+   "exact": [
+    "გაზი სადარბაზო ქუჩა"
+   ],
+   "terms": "გაზი სადარბაზო ქუჩა"
+  },
+  "pl": {
+   "names": "klatceschodowejgaz",
+   "exact": [
+    "gaz klatka ulica"
+   ],
+   "terms": "gaz klatka ulica"
+  },
+  "ru": {
+   "names": "подъездегаз наулицегаз",
+   "exact": [
+    "газ подъезд улица"
+   ]
+  },
+  "uk": {
+   "names": "навулицігаз",
+   "exact": [
+    "газ під’їзд вулиця"
+   ],
+   "terms": "газ під’їзд вулиця"
+  },
+  "ro": {
+   "names": "gazpescară gazpestradă",
+   "exact": [
+    "gaz scară stradă"
+   ]
+  },
+  "pt": {
+   "names": "gásnasescadas gásnarua",
+   "exact": [
+    "gás escadas rua"
+   ]
+  },
+  "el": {
+   "names": "αέριοστοκλιμακοστάσιο αέριοστονδρόμο",
+   "exact": [
+    "αέριο κλιμακοστάσιο δρόμος"
+   ]
+  },
+  "hu": {
+   "names": "gázalépcsőházban gázazutcán",
+   "exact": [
+    "gáz lépcsőház utca"
+   ]
+  },
+  "cs": {
+   "names": "plynnaschodišti plynnaulici",
+   "exact": [
+    "plyn schodiště ulice"
+   ]
+  },
+  "uz": {
+   "names": "gazpodyezdda gazko‘chada",
+   "exact": [
+    "gaz podyezd ko‘cha"
+   ]
+  },
+  "kk": {
+   "names": "кіреберістегігаз көшедегігаз",
+   "exact": [
+    "газ кіреберіс көше"
+   ]
+  },
+  "lt": {
+   "names": "dujoslaiptinėje dujosgatvėje",
+   "exact": [
+    "dujos laiptinė gatvė"
+   ]
+  },
+  "lv": {
+   "names": "gāzekāpņutelpā gāzeuzielas",
+   "exact": [
+    "gāze kāpņutelpa iela"
+   ]
+  },
+  "et": {
+   "names": "gaastrepikojas gaastänaval",
+   "exact": [
+    "gaas trepikoda tänav"
+   ]
+  },
+  "sv": {
+   "names": "gasitrapphuset gaspågatan",
+   "exact": [
+    "gas trapphus gata"
+   ]
+  },
+  "da": {
+   "names": "gasiopgangen gaspågaden",
+   "exact": [
+    "gas opgang gade"
+   ]
+  },
+  "fi": {
+   "names": "kaasurappukäytävässä kaasukadulla",
+   "exact": [
+    "kaasu rappukäytävä katu"
+   ]
+  },
+  "sl": {
+   "names": "plinnastopnišču plinnaulici",
+   "exact": [
+    "plin stopnišče ulica"
+   ]
+  },
+  "hy": {
+   "names": "գազմուտքում գազփողոցում",
+   "exact": [
+    "գազ մուտք փողոց"
+   ]
+  },
+  "az": {
+   "names": "blokdaqaz küçədəqaz",
+   "exact": [
+    "qaz blok küçə"
+   ]
+  },
+  "ky": {
+   "names": "подъезддегаз көчөдөгаз",
+   "exact": [
+    "газ подъезд көчө"
+   ]
+  },
+  "tg": {
+   "names": "газдарподъезд газдаркӯча",
+   "exact": [
+    "газ подъезд кӯча"
+   ]
+  },
+  "tk": {
+   "names": "basgançakdagaz köçedegaz",
+   "exact": [
+    "gaz basgançak köçe"
+   ]
+  }
+ },
  "gas-smell": {
   "de": {
    "names": "Gasgeruch riecht Gas Gasleck",
-   "terms": "Gasgeruch riecht nach Gas Gasleck Erdgas Gasaustritt Explosion faule Eier Herd"
+   "terms": "Gasgeruch riecht nach Gas Gasleck Erdgas Gasaustritt Explosion faule Eier Herd",
+   "exact": [
+    "Gasleck",
+    "Gasaustritt",
+    "Gasgeruch"
+   ]
   },
   "en": {
-   "names": "gas smell leak"
+   "names": "gas smell leak",
+   "exact": [
+    "gas leak",
+    "gas smell",
+    "smell of gas"
+   ]
   },
   "es": {
    "names": "gas olor huele fuga",
-   "terms": "olor a gas fuga de gas escape huele gas natural explosión huevos podridos caldera"
+   "terms": "olor a gas fuga de gas escape huele gas natural explosión huevos podridos caldera",
+   "exact": [
+    "fuga de gas",
+    "escape de gas",
+    "olor a gas"
+   ]
   },
   "fr": {
    "names": "gaz odeur fuite",
-   "terms": "odeur de gaz fuite de gaz sent le gaz gaz naturel explosion œufs pourris chaudière"
+   "terms": "odeur de gaz fuite de gaz sent le gaz gaz naturel explosion œufs pourris chaudière",
+   "exact": [
+    "fuite de gaz",
+    "odeur de gaz"
+   ]
   },
   "it": {
    "names": "gas odore puzza fuga",
-   "terms": "odore di gas fuga di gas perdita puzza gas metano esplosione uova marce caldaia"
+   "terms": "odore di gas fuga di gas perdita puzza gas metano esplosione uova marce caldaia",
+   "exact": [
+    "fuga di gas",
+    "perdita di gas",
+    "odore di gas"
+   ]
   },
   "ka": {
    "names": "გაზი სუნი გაჟონვა",
-   "terms": "გაზის სუნი გაზის გაჟონვა გაზი ჟონავს აფეთქება ლაყე კვერცხი ქურა"
+   "terms": "გაზის სუნი გაზის გაჟონვა გაზი ჟონავს აფეთქება ლაყე კვერცხი ქურა",
+   "exact": [
+    "გაზის გაჟონვა",
+    "გაზის სუნი"
+   ]
   },
   "pl": {
    "names": "gaz zapach ulatnia",
-   "terms": "zapach gazu ulatnia się gaz wyciek gazu śmierdzi gazem ziemny wybuch zgniłe jaja"
+   "terms": "zapach gazu ulatnia się gaz wyciek gazu śmierdzi gazem ziemny wybuch zgniłe jaja",
+   "exact": [
+    "wyciek gazu",
+    "zapach gazu"
+   ]
   },
   "ru": {
-   "names": "газ запах пахнет утечка"
+   "names": "газ запах пахнет утечка утечкагаза",
+   "exact": [
+    "утечка газа",
+    "запах газа",
+    "пахнет газом"
+   ]
   },
   "uk": {
-   "names": "газ запах пахне витік",
-   "terms": "запах газу витік газу пахне газом шипить плита котел труба вибух"
+   "names": "газ запах пахне витік витікгазу",
+   "terms": "запах газу витік газу пахне газом шипить плита котел труба вибух",
+   "exact": [
+    "витік газу",
+    "запах газу"
+   ]
   },
   "az": {
    "names": "qaz iyi iyisi qoxusu sızması sizmasi",
-   "terms": "qaz iyi gəlir sızır təbii partlayış çürük yumurta plitə gelir sizir tebii partlayis plite"
+   "terms": "qaz iyi gəlir sızır təbii partlayış çürük yumurta plitə gelir sizir tebii partlayis plite",
+   "exact": [
+    "qaz iyi",
+    "qaz sızması"
+   ]
   },
   "cs": {
    "names": "zápach plynu únik unikáplyn",
    "terms": "cítit plyn smrdí plyn únik zemní plyn výbuch zkažená vejce sporák",
    "exact": [
     "únik plynu",
-    "uniká plyn"
+    "uniká plyn",
+    "zápach plynu"
    ]
   },
   "da": {
    "names": "gaslugt lugter af gas gaslæk gasudslip",
-   "terms": "gaslugt lugt af gas gaslæk naturgas udslip eksplosion rådne æg komfur"
+   "terms": "gaslugt lugt af gas gaslæk naturgas udslip eksplosion rådne æg komfur",
+   "exact": [
+    "gaslugt",
+    "gasudslip"
+   ]
   },
   "el": {
    "names": "μυρωδιάαερίου μυρίζειγκάζι διαρροήαερίου γκάζι",
-   "terms": "μυρίζει γκάζι αέριο μυρωδιά διαρροή φυσικό αέριο υγραέριο έκρηξη κλούβια αυγά κουζίνα"
+   "terms": "μυρίζει γκάζι αέριο μυρωδιά διαρροή φυσικό αέριο υγραέριο έκρηξη κλούβια αυγά κουζίνα",
+   "exact": [
+    "μυρωδιά αερίου",
+    "διαρροή αερίου"
+   ]
   },
   "et": {
    "names": "gaasilõhn gaasi gaasileke gaasihais",
-   "terms": "gaasilõhn lõhnab gaasi järele gaasileke maagaas gaas plahvatus mädamuna pliit haiseb"
+   "terms": "gaasilõhn lõhnab gaasi järele gaasileke maagaas gaas plahvatus mädamuna pliit haiseb",
+   "exact": [
+    "gaasilõhn",
+    "gaasileke"
+   ]
   },
   "fi": {
    "names": "kaasuvuoto kaasunhaju kaasu",
@@ -14401,7 +15143,8 @@
    "exact": [
     "haisee kaasulta",
     "kaasun haju",
-    "täällä haisee kaasulta"
+    "täällä haisee kaasulta",
+    "kaasuvuoto"
    ]
   },
   "hu": {
@@ -14411,7 +15154,9 @@
     "gázszag van",
     "szivárog a gáz",
     "ömlik a gáz",
-    "gázszagot érzek"
+    "gázszagot érzek",
+    "gázszag",
+    "gázszivárgás"
    ]
   },
   "hy": {
@@ -14422,12 +15167,17 @@
     "գազի հոտ ա գալիս",
     "գազ է դուրս գալիս",
     "գազը բաց է մնացել",
-    "gazi hot a galis"
+    "gazi hot a galis",
+    "գազի արտահոսք"
    ]
   },
   "kk": {
    "names": "газиісі газииси газшығып газкетіп газ утечка",
-   "terms": "газ иісі шығып тұр кран плита ысылдап жатыр"
+   "terms": "газ иісі шығып тұр кран плита ысылдап жатыр",
+   "exact": [
+    "газ иісі",
+    "газдың шығуы"
+   ]
   },
   "ky": {
    "names": "газжыты газжыттанып газчыгып газкетип утечка утечкагаза запахгаза газдынжыты газийиси",
@@ -14448,28 +15198,49 @@
     "газдын жыты",
     "газ ийиси",
     "газдын ийиси",
-    "газ ийис чыгып жатат"
+    "газ ийис чыгып жатат",
+    "газдын агып чыгышы"
    ]
   },
   "lt": {
    "names": "dujų duju kvapas dujomis dujos nuotėkis nuotekis",
-   "terms": "dujų duju kvapas kvepia dujomis smirdi nuotėkis nuotekis gamtinės gamtines dujos sprogimas supuvę kiaušiniai viryklė virykle"
+   "terms": "dujų duju kvapas kvepia dujomis smirdi nuotėkis nuotekis gamtinės gamtines dujos sprogimas supuvę kiaušiniai viryklė virykle",
+   "exact": [
+    "dujų kvapas",
+    "dujų nuotėkis"
+   ]
   },
   "lv": {
    "names": "gāzes smaka noplūde ožpēcgāzes smakopēcgāzes",
-   "terms": "gāze dzīvoklis plīts šņāc sprādziens"
+   "terms": "gāze dzīvoklis plīts šņāc sprādziens",
+   "exact": [
+    "gāzes smaka",
+    "gāzes noplūde"
+   ]
   },
   "pt": {
    "names": "gás cheiro cheira fuga",
-   "terms": "cheiro a gás fuga de gás cheira a gás natural explosão ovos podres caldeira esquentador"
+   "terms": "cheiro a gás fuga de gás cheira a gás natural explosão ovos podres caldeira esquentador",
+   "exact": [
+    "cheiro a gás",
+    "fuga de gás"
+   ]
   },
   "ro": {
    "names": "miros de gaz miroase a gaz scurgere de gaz",
-   "terms": "miros de gaz miroase a gaz scurgere metan gaze naturale explozie ouă stricate aragaz"
+   "terms": "miros de gaz miroase a gaz scurgere metan gaze naturale explozie ouă stricate aragaz",
+   "exact": [
+    "miros de gaz",
+    "scurgere de gaz"
+   ]
   },
   "sl": {
    "names": "plin plinu vonjpoplinu uhajanje",
-   "terms": "vonj po plinu smrdi po plinu uhajanje plina zemeljski plin eksplozija gnila jajca štedilnik"
+   "terms": "vonj po plinu smrdi po plinu uhajanje plina zemeljski plin eksplozija gnila jajca štedilnik",
+   "exact": [
+    "vonj po plinu",
+    "uhajanje plina"
+   ]
   },
   "sv": {
    "names": "gaslukt gas gasläcka luktargas luktargasol",
@@ -14477,7 +15248,9 @@
    "exact": [
     "det luktar gas",
     "det luktar gas hemma",
-    "luktar gas"
+    "luktar gas",
+    "gaslukt",
+    "gasläcka"
    ]
   },
   "tg": {
@@ -14492,16 +15265,27 @@
   },
   "tk": {
    "names": "gaz ysy syzýar syzyar",
-   "terms": "gazyň ysy plita aşhana 04 запах газа утечка"
+   "terms": "gazyň ysy plita aşhana 04 запах газа утечка",
+   "exact": [
+    "gaz ysy",
+    "gaz syzmasy"
+   ]
   },
   "uz": {
    "names": "gaz hidi gaz chiqyapti gaz sizishi",
-   "terms": "gaz hidi kelyapti gaz sizyapti tabiiy gaz portlash palag'da tuxum plita газ ҳиди"
+   "terms": "gaz hidi kelyapti gaz sizyapti tabiiy gaz portlash palag'da tuxum plita газ ҳиди",
+   "exact": [
+    "gaz hidi",
+    "gaz sizishi"
+   ]
   }
  },
  "generator-safety": {
   "de": {
    "terms": "Generator Stromerzeuger Notstromaggregat Benzin Diesel Kraftstoff Abgase"
+  },
+  "en": {
+   "terms": "genset portable electricity extension cord refuel backfeed exhaust fumes"
   },
   "es": {
    "terms": "generador grupo electrógeno gasolina diésel combustible escape"
@@ -14517,6 +15301,9 @@
   },
   "pl": {
    "terms": "agregat prądotwórczy generator benzyna diesel paliwo spaliny"
+  },
+  "ru": {
+   "terms": "бензогенератор электрогенератор удлинитель заправка выхлоп обратная подача"
   },
   "uk": {
    "terms": "генератор бензин дизель паливо резервне живлення вихлоп"
@@ -21427,7 +22214,10 @@
   },
   "fi": {
    "names": "kaatui kaatunut kaaduin kaatuminen putosi pudonnut portaissa tikkailta",
-   "terms": "kaatuminen ikääntynyt vanhus mummo ukki nousta ylös lonkka lattia ei pääse putosin"
+   "terms": "kaatuminen ikääntynyt vanhus mummo ukki nousta ylös lonkka lattia ei pääse putosin",
+   "exact": [
+    "lapsi kaatui"
+   ]
   },
   "hu": {
    "names": "elesett elestem leesett felkelni lépcső létra",
@@ -25721,7 +26511,7 @@
    "terms": "woda pitna pić gotować przegotować chlor dezynfekcja filtr tabletki zarazki"
   },
   "ru": {
-   "names": "вода кипятить"
+   "names": "вода кипятить хлорка"
   },
   "uk": {
    "names": "вода кип'ятити",
@@ -27909,6 +28699,178 @@
    "exact": [
     "bo'ron haydagan suv toshqini"
    ]
+  }
+ },
+ "stove-season-preparation": {
+  "de": {
+   "terms": "Ofen Winter Schornsteinfeger"
+  },
+  "en": {
+   "terms": "chimney inspection"
+  },
+  "es": {
+   "terms": "estufa invierno deshollinar"
+  },
+  "fr": {
+   "terms": "poêle hiver ramonage"
+  },
+  "it": {
+   "terms": "stufa inverno spazzacamino"
+  },
+  "ka": {
+   "terms": "ღუმელი ზამთარი გაწმენდა"
+  },
+  "pl": {
+   "terms": "piec zima kominiarz"
+  },
+  "ru": {
+   "terms": "проверка дымохода"
+  },
+  "uk": {
+   "terms": "піч зима сажотрус"
+  },
+  "ro": {
+   "terms": "verificare coș"
+  },
+  "pt": {
+   "terms": "inspeção chaminé"
+  },
+  "el": {
+   "terms": "καμινάδα έλεγχος"
+  },
+  "hu": {
+   "terms": "kémény ellenőrzés"
+  },
+  "cs": {
+   "terms": "kontrola komína"
+  },
+  "uz": {
+   "terms": "mo‘ri tekshirish"
+  },
+  "kk": {
+   "terms": "мұржа тексеру"
+  },
+  "lt": {
+   "terms": "kamino patikra"
+  },
+  "lv": {
+   "terms": "skursteņa pārbaude"
+  },
+  "et": {
+   "terms": "korsten ülevaatus"
+  },
+  "sv": {
+   "terms": "skorstenskontroll sotning"
+  },
+  "da": {
+   "terms": "skorsten eftersyn"
+  },
+  "fi": {
+   "terms": "savupiippu tarkastus"
+  },
+  "sl": {
+   "terms": "dimnik pregled"
+  },
+  "hy": {
+   "terms": "ծխնելույզ ստուգում"
+  },
+  "az": {
+   "terms": "baca yoxlama"
+  },
+  "ky": {
+   "terms": "мор текшерүү"
+  },
+  "tg": {
+   "terms": "дудкаш санҷиш"
+  },
+  "tk": {
+   "terms": "turba barlag"
+  }
+ },
+ "stove-smoke": {
+  "de": {
+   "names": "Ofen Qualm Rückzug"
+  },
+  "en": {
+   "names": "stove backdraft"
+  },
+  "es": {
+   "names": "estufa humo revoco"
+  },
+  "fr": {
+   "names": "poêle refoulement fumée"
+  },
+  "it": {
+   "names": "stufa fumo tiraggio"
+  },
+  "ka": {
+   "names": "ღუმელი კვამლი უკუდინება"
+  },
+  "pl": {
+   "names": "piec dymi cofanie"
+  },
+  "ru": {
+   "names": "печь дымит тяга"
+  },
+  "uk": {
+   "names": "піч димить тяга"
+  },
+  "ro": {
+   "names": "sobă tiraj invers"
+  },
+  "pt": {
+   "names": "salamandra retorno fumo"
+  },
+  "el": {
+   "names": "σόμπα αντίστροφο τράβηγμα"
+  },
+  "hu": {
+   "names": "kályha visszaáramlás"
+  },
+  "cs": {
+   "names": "kamna zpětný tah"
+  },
+  "uz": {
+   "names": "pechka teskari tortish"
+  },
+  "kk": {
+   "names": "пеш кері тартылыс"
+  },
+  "lt": {
+   "names": "krosnelė atgalinė trauka"
+  },
+  "lv": {
+   "names": "krāsns atpakaļvilkme"
+  },
+  "et": {
+   "names": "ahi tagasitõmme"
+  },
+  "sv": {
+   "names": "kamin bakdrag"
+  },
+  "da": {
+   "names": "brændeovn tilbageslag"
+  },
+  "fi": {
+   "names": "uuni takaveto"
+  },
+  "sl": {
+   "names": "peč povratni vlek"
+  },
+  "hy": {
+   "names": "վառարան հակադարձ քարշ"
+  },
+  "az": {
+   "names": "soba əks dartı"
+  },
+  "ky": {
+   "names": "меш тескери тартуу"
+  },
+  "tg": {
+   "names": "бухорӣ кашиши баръакс"
+  },
+  "tk": {
+   "names": "peç ters çekiş"
   }
  },
  "stroke": {
@@ -60322,47 +61284,69 @@
  },
  "offline-communication": {
   "de": {
-   "exact": ["Kommunikation ohne Internet"],
+   "exact": [
+    "Kommunikation ohne Internet"
+   ],
    "names": "Offlinekommunikation",
    "terms": "Kommunikation ohne Internet"
   },
   "en": {
-   "exact": ["communicate offline", "communicate without the internet", "communication without internet", "offline communication"],
+   "exact": [
+    "communicate offline",
+    "communicate without the internet",
+    "communication without internet",
+    "offline communication"
+   ],
    "names": "offline",
    "terms": "communicate offline"
   },
   "es": {
-   "exact": ["comunicación sin internet"],
+   "exact": [
+    "comunicación sin internet"
+   ],
    "names": "comunicación",
    "terms": "comunicación sin internet"
   },
   "fr": {
-   "exact": ["communiquer sans internet"],
+   "exact": [
+    "communiquer sans internet"
+   ],
    "names": "communiquer",
    "terms": "communiquer sans internet"
   },
   "it": {
-   "exact": ["comunicare senza internet"],
+   "exact": [
+    "comunicare senza internet"
+   ],
    "names": "comunicare",
    "terms": "comunicare senza internet"
   },
   "ka": {
-   "exact": ["კომუნიკაცია ინტერნეტის გარეშე"],
+   "exact": [
+    "კომუნიკაცია ინტერნეტის გარეშე"
+   ],
    "names": "კომუნიკაცია",
    "terms": "კომუნიკაცია ინტერნეტის გარეშე"
   },
   "pl": {
-   "exact": ["komunikacja bez internetu"],
+   "exact": [
+    "komunikacja bez internetu"
+   ],
    "names": "komunikacja",
    "terms": "komunikacja bez internetu"
   },
   "ru": {
-   "exact": ["связь без интернета", "связь без интернета: что выбрать"],
+   "exact": [
+    "связь без интернета",
+    "связь без интернета: что выбрать"
+   ],
    "names": "офлайн",
    "terms": "связь без интернета"
   },
   "uk": {
-   "exact": ["зв’язок без інтернету"],
+   "exact": [
+    "зв’язок без інтернету"
+   ],
    "names": "офлайн",
    "terms": "зв’язок без інтернету"
   },
@@ -60613,7 +61597,10 @@
    "names": "Funkgerät Walkie-Talkie PMR"
   },
   "en": {
-   "exact": ["two-way radio", "two-way radios"],
+   "exact": [
+    "two-way radio",
+    "two-way radios"
+   ],
    "names": "walkie-talkie PMR"
   },
   "es": {
@@ -60910,7 +61897,9 @@
    "names": "Satellitentelefon Starlink inReach"
   },
   "en": {
-   "exact": ["satellite phone"],
+   "exact": [
+    "satellite phone"
+   ],
    "names": "satellite Starlink inReach"
   },
   "es": {
@@ -61105,7 +62094,11 @@
    "names": "Batterieradio Kurbelradio UKW"
   },
   "en": {
-   "exact": ["battery radio", "wind-up radio", "hand crank radio"],
+   "exact": [
+    "battery radio",
+    "wind-up radio",
+    "hand crank radio"
+   ],
    "names": "radio FM"
   },
   "es": {
@@ -61124,7 +62117,9 @@
    "names": "radio na baterie FM"
   },
   "ru": {
-   "exact": ["радиоприёмник на батарейках"],
+   "exact": [
+    "радиоприёмник на батарейках"
+   ],
    "names": "радиоприёмник FM"
   },
   "uk": {
@@ -61217,7 +62212,10 @@
    "names": "Amateurfunk Rufzeichen"
   },
   "en": {
-   "exact": ["amateur radio", "ham radio"],
+   "exact": [
+    "amateur radio",
+    "ham radio"
+   ],
    "names": "radioamateur ham"
   },
   "es": {
@@ -61411,7 +62409,9 @@
    "names": "Abhören Funkortung Verschlüsselung"
   },
   "en": {
-   "exact": ["radio privacy"],
+   "exact": [
+    "radio privacy"
+   ],
    "names": "eavesdropping privacy encryption"
   },
   "es": {
@@ -61512,7 +62512,10 @@
    "names": "Kommunikationsübung Funkprobe"
   },
   "en": {
-   "exact": ["communication drill", "radio check"],
+   "exact": [
+    "communication drill",
+    "radio check"
+   ],
    "names": "communicationdrill",
    "terms": "communication drill radio check"
   },
@@ -61532,7 +62535,10 @@
    "names": "ćwiczenie łączności"
   },
   "ru": {
-   "exact": ["проверка связи", "тренировка связи"],
+   "exact": [
+    "проверка связи",
+    "тренировка связи"
+   ],
    "names": "радиопроверка",
    "terms": "проверка связи тренировка"
   },
@@ -61622,39 +62628,60 @@
  },
  "short-message": {
   "de": {
-   "exact": ["Kurze Nachricht senden"],
+   "exact": [
+    "Kurze Nachricht senden"
+   ],
    "terms": "Kurze Nachricht senden"
   },
   "en": {
-   "exact": ["short message", "Send a short update"],
+   "exact": [
+    "short message",
+    "Send a short update"
+   ],
    "terms": "short message"
   },
   "es": {
-   "exact": ["enviar un mensaje breve"],
+   "exact": [
+    "enviar un mensaje breve"
+   ],
    "terms": "enviar un mensaje breve"
   },
   "fr": {
-   "exact": ["envoyer un message court"],
+   "exact": [
+    "envoyer un message court"
+   ],
    "terms": "envoyer un message court"
   },
   "it": {
-   "exact": ["inviare un messaggio breve"],
+   "exact": [
+    "inviare un messaggio breve"
+   ],
    "terms": "inviare un messaggio breve"
   },
   "ka": {
-   "exact": ["მოკლე შეტყობინების გაგზავნა"],
+   "exact": [
+    "მოკლე შეტყობინების გაგზავნა"
+   ],
    "terms": "მოკლე შეტყობინების გაგზავნა"
   },
   "pl": {
-   "exact": ["wyślij krótką wiadomość"],
+   "exact": [
+    "wyślij krótką wiadomość"
+   ],
    "terms": "wyślij krótką wiadomość"
   },
   "ru": {
-   "exact": ["короткое сообщение", "короткая весть", "Как передать короткую весть"],
+   "exact": [
+    "короткое сообщение",
+    "короткая весть",
+    "Как передать короткую весть"
+   ],
    "terms": "короткое сообщение"
   },
   "uk": {
-   "exact": ["коротке повідомлення"],
+   "exact": [
+    "коротке повідомлення"
+   ],
    "terms": "коротке повідомлення"
   },
   "az": {
@@ -61789,39 +62816,61 @@
  },
  "communication-schedule": {
   "de": {
-   "exact": ["Kontaktzeiten vereinbaren"],
+   "exact": [
+    "Kontaktzeiten vereinbaren"
+   ],
    "terms": "Kontaktzeiten vereinbaren"
   },
   "en": {
-   "exact": ["check-in schedule", "contact schedule", "Agree on check-in times"],
+   "exact": [
+    "check-in schedule",
+    "contact schedule",
+    "Agree on check-in times"
+   ],
    "terms": "check-in schedule"
   },
   "es": {
-   "exact": ["horario de contacto"],
+   "exact": [
+    "horario de contacto"
+   ],
    "terms": "horario de contacto"
   },
   "fr": {
-   "exact": ["horaires de contact"],
+   "exact": [
+    "horaires de contact"
+   ],
    "terms": "horaires de contact"
   },
   "it": {
-   "exact": ["orari di contatto"],
+   "exact": [
+    "orari di contatto"
+   ],
    "terms": "orari di contatto"
   },
   "ka": {
-   "exact": ["კავშირის განრიგი"],
+   "exact": [
+    "კავშირის განრიგი"
+   ],
    "terms": "კავშირის განრიგი"
   },
   "pl": {
-   "exact": ["harmonogram kontaktów"],
+   "exact": [
+    "harmonogram kontaktów"
+   ],
    "terms": "harmonogram kontaktów"
   },
   "ru": {
-   "exact": ["расписание связи", "график связи", "Расписание сеансов связи"],
+   "exact": [
+    "расписание связи",
+    "график связи",
+    "Расписание сеансов связи"
+   ],
    "terms": "расписание связи"
   },
   "uk": {
-   "exact": ["розклад зв’язку"],
+   "exact": [
+    "розклад зв’язку"
+   ],
    "terms": "розклад зв’язку"
   },
   "az": {
@@ -61956,39 +63005,60 @@
  },
  "message-relay": {
   "de": {
-   "exact": ["Nachricht übermitteln lassen"],
+   "exact": [
+    "Nachricht übermitteln lassen"
+   ],
    "terms": "Nachricht übermitteln lassen"
   },
   "en": {
-   "exact": ["relay a message", "Pass a message through someone you trust"],
+   "exact": [
+    "relay a message",
+    "Pass a message through someone you trust"
+   ],
    "terms": "relay a message"
   },
   "es": {
-   "exact": ["transmitir un mensaje por otra persona"],
+   "exact": [
+    "transmitir un mensaje por otra persona"
+   ],
    "terms": "transmitir un mensaje por otra persona"
   },
   "fr": {
-   "exact": ["faire passer un message"],
+   "exact": [
+    "faire passer un message"
+   ],
    "terms": "faire passer un message"
   },
   "it": {
-   "exact": ["far recapitare un messaggio"],
+   "exact": [
+    "far recapitare un messaggio"
+   ],
    "terms": "far recapitare un messaggio"
   },
   "ka": {
-   "exact": ["შეტყობინების გადაცემა შუამავლით"],
+   "exact": [
+    "შეტყობინების გადაცემა შუამავლით"
+   ],
    "terms": "შეტყობინების გადაცემა შუამავლით"
   },
   "pl": {
-   "exact": ["przekaż wiadomość przez kogoś"],
+   "exact": [
+    "przekaż wiadomość przez kogoś"
+   ],
    "terms": "przekaż wiadomość przez kogoś"
   },
   "ru": {
-   "exact": ["передать через посредника", "передать сообщение", "Как передать весть через посредника"],
+   "exact": [
+    "передать через посредника",
+    "передать сообщение",
+    "Как передать весть через посредника"
+   ],
    "terms": "передать через посредника"
   },
   "uk": {
-   "exact": ["передати через посередника"],
+   "exact": [
+    "передати через посередника"
+   ],
    "terms": "передати через посередника"
   },
   "az": {
@@ -62119,39 +63189,59 @@
  },
  "communication-log": {
   "de": {
-   "exact": ["Funkprotokoll"],
+   "exact": [
+    "Funkprotokoll"
+   ],
    "terms": "Funkprotokoll"
   },
   "en": {
-   "exact": ["communication log", "Keep a paper communication log"],
+   "exact": [
+    "communication log",
+    "Keep a paper communication log"
+   ],
    "terms": "communication log"
   },
   "es": {
-   "exact": ["registro de comunicaciones"],
+   "exact": [
+    "registro de comunicaciones"
+   ],
    "terms": "registro de comunicaciones"
   },
   "fr": {
-   "exact": ["journal des communications"],
+   "exact": [
+    "journal des communications"
+   ],
    "terms": "journal des communications"
   },
   "it": {
-   "exact": ["registro delle comunicazioni"],
+   "exact": [
+    "registro delle comunicazioni"
+   ],
    "terms": "registro delle comunicazioni"
   },
   "ka": {
-   "exact": ["კავშირის ჟურნალი"],
+   "exact": [
+    "კავშირის ჟურნალი"
+   ],
    "terms": "კავშირის ჟურნალი"
   },
   "pl": {
-   "exact": ["dziennik łączności"],
+   "exact": [
+    "dziennik łączności"
+   ],
    "terms": "dziennik łączności"
   },
   "ru": {
-   "exact": ["журнал связи", "бумажный журнал связи"],
+   "exact": [
+    "журнал связи",
+    "бумажный журнал связи"
+   ],
    "terms": "журнал связи"
   },
   "uk": {
-   "exact": ["журнал зв’язку"],
+   "exact": [
+    "журнал зв’язку"
+   ],
    "terms": "журнал зв’язку"
   },
   "az": {
@@ -62280,39 +63370,60 @@
  },
  "radio-procedure": {
   "de": {
-   "exact": ["Sprechfunkregeln"],
+   "exact": [
+    "Sprechfunkregeln"
+   ],
    "terms": "Sprechfunkregeln"
   },
   "en": {
-   "exact": ["radio procedure", "radio alphabet", "Speak clearly on a walkie-talkie"],
+   "exact": [
+    "radio procedure",
+    "radio alphabet",
+    "Speak clearly on a walkie-talkie"
+   ],
    "terms": "radio procedure"
   },
   "es": {
-   "exact": ["cómo hablar por radio"],
+   "exact": [
+    "cómo hablar por radio"
+   ],
    "terms": "cómo hablar por radio"
   },
   "fr": {
-   "exact": ["parler au talkie-walkie"],
+   "exact": [
+    "parler au talkie-walkie"
+   ],
    "terms": "parler au talkie-walkie"
   },
   "it": {
-   "exact": ["come parlare alla radio"],
+   "exact": [
+    "come parlare alla radio"
+   ],
    "terms": "come parlare alla radio"
   },
   "ka": {
-   "exact": ["რაციით საუბარი"],
+   "exact": [
+    "რაციით საუბარი"
+   ],
    "terms": "რაციით საუბარი"
   },
   "pl": {
-   "exact": ["jak mówić przez radiotelefon"],
+   "exact": [
+    "jak mówić przez radiotelefon"
+   ],
    "terms": "jak mówić przez radiotelefon"
   },
   "ru": {
-   "exact": ["как говорить по рации", "радиообмен"],
+   "exact": [
+    "как говорить по рации",
+    "радиообмен"
+   ],
    "terms": "как говорить по рации"
   },
   "uk": {
-   "exact": ["як говорити по рації"],
+   "exact": [
+    "як говорити по рації"
+   ],
    "terms": "як говорити по рації"
   },
   "az": {
@@ -62450,39 +63561,60 @@
  },
  "neighbourhood-communication": {
   "de": {
-   "exact": ["Kontakt mit Nachbarn"],
+   "exact": [
+    "Kontakt mit Nachbarn"
+   ],
    "terms": "Kontakt mit Nachbarn"
   },
   "en": {
-   "exact": ["neighbourhood communication", "neighborhood communication", "Organise contact with neighbours"],
+   "exact": [
+    "neighbourhood communication",
+    "neighborhood communication",
+    "Organise contact with neighbours"
+   ],
    "terms": "neighbourhood communication"
   },
   "es": {
-   "exact": ["comunicación con vecinos"],
+   "exact": [
+    "comunicación con vecinos"
+   ],
    "terms": "comunicación con vecinos"
   },
   "fr": {
-   "exact": ["contacter les voisins"],
+   "exact": [
+    "contacter les voisins"
+   ],
    "terms": "contacter les voisins"
   },
   "it": {
-   "exact": ["contattare i vicini"],
+   "exact": [
+    "contattare i vicini"
+   ],
    "terms": "contattare i vicini"
   },
   "ka": {
-   "exact": ["კავშირი მეზობლებთან"],
+   "exact": [
+    "კავშირი მეზობლებთან"
+   ],
    "terms": "კავშირი მეზობლებთან"
   },
   "pl": {
-   "exact": ["kontakt z sąsiadami"],
+   "exact": [
+    "kontakt z sąsiadami"
+   ],
    "terms": "kontakt z sąsiadami"
   },
   "ru": {
-   "exact": ["связь с соседями", "Связь между соседями"],
+   "exact": [
+    "связь с соседями",
+    "Связь между соседями"
+   ],
    "terms": "связь с соседями"
   },
   "uk": {
-   "exact": ["зв’язок із сусідами"],
+   "exact": [
+    "зв’язок із сусідами"
+   ],
    "terms": "зв’язок із сусідами"
   },
   "az": {
@@ -62607,19 +63739,29 @@
  },
  "paper-message": {
   "de": {
-   "exact": ["Zettel hinterlassen"],
+   "exact": [
+    "Zettel hinterlassen"
+   ],
    "terms": "Zettel hinterlassen"
   },
   "en": {
-   "exact": ["leave a note", "paper note", "Leave a written message"],
+   "exact": [
+    "leave a note",
+    "paper note",
+    "Leave a written message"
+   ],
    "terms": "leave a note"
   },
   "es": {
-   "exact": ["dejar una nota"],
+   "exact": [
+    "dejar una nota"
+   ],
    "terms": "dejar una nota"
   },
   "fr": {
-   "exact": ["laisser un mot"],
+   "exact": [
+    "laisser un mot"
+   ],
    "terms": "laisser un mot"
   },
   "it": {
@@ -62629,19 +63771,28 @@
    "terms": "lasciare messaggio scritto"
   },
   "ka": {
-   "exact": ["წერილის დატოვება"],
+   "exact": [
+    "წერილის დატოვება"
+   ],
    "terms": "წერილის დატოვება"
   },
   "pl": {
-   "exact": ["zostaw kartkę"],
+   "exact": [
+    "zostaw kartkę"
+   ],
    "terms": "zostaw kartkę"
   },
   "ru": {
-   "exact": ["оставить записку", "Как оставить записку"],
+   "exact": [
+    "оставить записку",
+    "Как оставить записку"
+   ],
    "terms": "оставить записку"
   },
   "uk": {
-   "exact": ["залишити записку"],
+   "exact": [
+    "залишити записку"
+   ],
    "terms": "залишити записку"
   },
   "az": {
@@ -62774,39 +63925,60 @@
  },
  "verify-alert": {
   "de": {
-   "exact": ["Warnmeldung prüfen"],
+   "exact": [
+    "Warnmeldung prüfen"
+   ],
    "terms": "Warnmeldung prüfen"
   },
   "en": {
-   "exact": ["verify an alert", "check an emergency alert"],
+   "exact": [
+    "verify an alert",
+    "check an emergency alert"
+   ],
    "terms": "verify an alert"
   },
   "es": {
-   "exact": ["verificar una alerta"],
+   "exact": [
+    "verificar una alerta"
+   ],
    "terms": "verificar una alerta"
   },
   "fr": {
-   "exact": ["vérifier une alerte"],
+   "exact": [
+    "vérifier une alerte"
+   ],
    "terms": "vérifier une alerte"
   },
   "it": {
-   "exact": ["verificare un avviso"],
+   "exact": [
+    "verificare un avviso"
+   ],
    "terms": "verificare un avviso"
   },
   "ka": {
-   "exact": ["გაფრთხილების გადამოწმება"],
+   "exact": [
+    "გაფრთხილების გადამოწმება"
+   ],
    "terms": "გაფრთხილების გადამოწმება"
   },
   "pl": {
-   "exact": ["sprawdź ostrzeżenie"],
+   "exact": [
+    "sprawdź ostrzeżenie"
+   ],
    "terms": "sprawdź ostrzeżenie"
   },
   "ru": {
-   "exact": ["проверить оповещение", "проверить предупреждение", "Как проверить экстренное оповещение"],
+   "exact": [
+    "проверить оповещение",
+    "проверить предупреждение",
+    "Как проверить экстренное оповещение"
+   ],
    "terms": "проверить оповещение"
   },
   "uk": {
-   "exact": ["перевірити сповіщення"],
+   "exact": [
+    "перевірити сповіщення"
+   ],
    "terms": "перевірити сповіщення"
   },
   "az": {
@@ -62939,39 +64111,60 @@
  },
  "conflicting-reports": {
   "de": {
-   "exact": ["Widersprüchliche Meldungen"],
+   "exact": [
+    "Widersprüchliche Meldungen"
+   ],
    "terms": "Widersprüchliche Meldungen"
   },
   "en": {
-   "exact": ["conflicting reports", "When reports disagree"],
+   "exact": [
+    "conflicting reports",
+    "When reports disagree"
+   ],
    "terms": "conflicting reports"
   },
   "es": {
-   "exact": ["informes contradictorios"],
+   "exact": [
+    "informes contradictorios"
+   ],
    "terms": "informes contradictorios"
   },
   "fr": {
-   "exact": ["informations contradictoires"],
+   "exact": [
+    "informations contradictoires"
+   ],
    "terms": "informations contradictoires"
   },
   "it": {
-   "exact": ["notizie contrastanti"],
+   "exact": [
+    "notizie contrastanti"
+   ],
    "terms": "notizie contrastanti"
   },
   "ka": {
-   "exact": ["ურთიერთგამომრიცხავი ცნობები"],
+   "exact": [
+    "ურთიერთგამომრიცხავი ცნობები"
+   ],
    "terms": "ურთიერთგამომრიცხავი ცნობები"
   },
   "pl": {
-   "exact": ["sprzeczne informacje"],
+   "exact": [
+    "sprzeczne informacje"
+   ],
    "terms": "sprzeczne informacje"
   },
   "ru": {
-   "exact": ["противоречивые сообщения", "проверить слухи", "Если сообщения противоречат друг другу"],
+   "exact": [
+    "противоречивые сообщения",
+    "проверить слухи",
+    "Если сообщения противоречат друг другу"
+   ],
    "terms": "противоречивые сообщения"
   },
   "uk": {
-   "exact": ["суперечливі повідомлення"],
+   "exact": [
+    "суперечливі повідомлення"
+   ],
    "terms": "суперечливі повідомлення"
   },
   "az": {
@@ -63100,39 +64293,61 @@
  },
  "verify-contact": {
   "de": {
-   "exact": ["Stimme gefälscht"],
+   "exact": [
+    "Stimme gefälscht"
+   ],
    "terms": "Stimme gefälscht"
   },
   "en": {
-   "exact": ["cloned voice", "voice cloning", "Is it really your relative?"],
+   "exact": [
+    "cloned voice",
+    "voice cloning",
+    "Is it really your relative?"
+   ],
    "terms": "cloned voice"
   },
   "es": {
-   "exact": ["voz clonada"],
+   "exact": [
+    "voz clonada"
+   ],
    "terms": "voz clonada"
   },
   "fr": {
-   "exact": ["voix clonée"],
+   "exact": [
+    "voix clonée"
+   ],
    "terms": "voix clonée"
   },
   "it": {
-   "exact": ["voce clonata"],
+   "exact": [
+    "voce clonata"
+   ],
    "terms": "voce clonata"
   },
   "ka": {
-   "exact": ["გაყალბებული ხმა"],
+   "exact": [
+    "გაყალბებული ხმა"
+   ],
    "terms": "გაყალბებული ხმა"
   },
   "pl": {
-   "exact": ["sklonowany głos"],
+   "exact": [
+    "sklonowany głos"
+   ],
    "terms": "sklonowany głos"
   },
   "ru": {
-   "exact": ["подделка голоса", "проверить личность собеседника", "Как проверить, что на связи близкий"],
+   "exact": [
+    "подделка голоса",
+    "проверить личность собеседника",
+    "Как проверить, что на связи близкий"
+   ],
    "terms": "подделка голоса"
   },
   "uk": {
-   "exact": ["підробка голосу"],
+   "exact": [
+    "підробка голосу"
+   ],
    "terms": "підробка голосу"
   },
   "az": {
@@ -63271,39 +64486,60 @@
  },
  "disaster-scams": {
   "de": {
-   "exact": ["Spendenbetrug"],
+   "exact": [
+    "Spendenbetrug"
+   ],
    "terms": "Spendenbetrug"
   },
   "en": {
-   "exact": ["disaster scams", "donation scam", "Spot disaster relief scams"],
+   "exact": [
+    "disaster scams",
+    "donation scam",
+    "Spot disaster relief scams"
+   ],
    "terms": "disaster scams"
   },
   "es": {
-   "exact": ["estafas con donaciones"],
+   "exact": [
+    "estafas con donaciones"
+   ],
    "terms": "estafas con donaciones"
   },
   "fr": {
-   "exact": ["arnaques aux dons"],
+   "exact": [
+    "arnaques aux dons"
+   ],
    "terms": "arnaques aux dons"
   },
   "it": {
-   "exact": ["truffe sulle donazioni"],
+   "exact": [
+    "truffe sulle donazioni"
+   ],
    "terms": "truffe sulle donazioni"
   },
   "ka": {
-   "exact": ["თაღლითობა შემოწირულობებით"],
+   "exact": [
+    "თაღლითობა შემოწირულობებით"
+   ],
    "terms": "თაღლითობა შემოწირულობებით"
   },
   "pl": {
-   "exact": ["oszustwa przy zbiórkach"],
+   "exact": [
+    "oszustwa przy zbiórkach"
+   ],
    "terms": "oszustwa przy zbiórkach"
   },
   "ru": {
-   "exact": ["мошенничество при бедствии", "Мошенничество во время бедствия"],
+   "exact": [
+    "мошенничество при бедствии",
+    "Мошенничество во время бедствия"
+   ],
    "terms": "мошенничество при бедствии"
   },
   "uk": {
-   "exact": ["шахрайство під час лиха"],
+   "exact": [
+    "шахрайство під час лиха"
+   ],
    "terms": "шахрайство під час лиха"
   },
   "az": {
@@ -63434,39 +64670,59 @@
  },
  "public-posts": {
   "de": {
-   "exact": ["Fotos sicher teilen"],
+   "exact": [
+    "Fotos sicher teilen"
+   ],
    "terms": "Fotos sicher teilen"
   },
   "en": {
-   "exact": ["posting during an emergency", "Check before posting about an emergency"],
+   "exact": [
+    "posting during an emergency",
+    "Check before posting about an emergency"
+   ],
    "terms": "posting during an emergency"
   },
   "es": {
-   "exact": ["publicar durante una emergencia"],
+   "exact": [
+    "publicar durante una emergencia"
+   ],
    "terms": "publicar durante una emergencia"
   },
   "fr": {
-   "exact": ["publier en cas d’urgence"],
+   "exact": [
+    "publier en cas d’urgence"
+   ],
    "terms": "publier en cas d’urgence"
   },
   "it": {
-   "exact": ["pubblicare durante un’emergenza"],
+   "exact": [
+    "pubblicare durante un’emergenza"
+   ],
    "terms": "pubblicare durante un’emergenza"
   },
   "ka": {
-   "exact": ["ფოტოების უსაფრთხოდ გაზიარება"],
+   "exact": [
+    "ფოტოების უსაფრთხოდ გაზიარება"
+   ],
    "terms": "ფოტოების უსაფრთხოდ გაზიარება"
   },
   "pl": {
-   "exact": ["publikowanie w sytuacji kryzysowej"],
+   "exact": [
+    "publikowanie w sytuacji kryzysowej"
+   ],
    "terms": "publikowanie w sytuacji kryzysowej"
   },
   "ru": {
-   "exact": ["что нельзя публиковать", "Что проверить перед публикацией о ЧС"],
+   "exact": [
+    "что нельзя публиковать",
+    "Что проверить перед публикацией о ЧС"
+   ],
    "terms": "что нельзя публиковать"
   },
   "uk": {
-   "exact": ["що не можна публікувати"],
+   "exact": [
+    "що не можна публікувати"
+   ],
    "terms": "що не можна публікувати"
   },
   "az": {
@@ -63592,39 +64848,61 @@
  },
  "alert-updates": {
   "de": {
-   "exact": ["Entwarnung prüfen"],
+   "exact": [
+    "Entwarnung prüfen"
+   ],
    "terms": "Entwarnung prüfen"
   },
   "en": {
-   "exact": ["warning cancelled", "warning canceled", "Check for a change or cancellation"],
+   "exact": [
+    "warning cancelled",
+    "warning canceled",
+    "Check for a change or cancellation"
+   ],
    "terms": "warning cancelled"
   },
   "es": {
-   "exact": ["alerta cancelada"],
+   "exact": [
+    "alerta cancelada"
+   ],
    "terms": "alerta cancelada"
   },
   "fr": {
-   "exact": ["fin de l’alerte"],
+   "exact": [
+    "fin de l’alerte"
+   ],
    "terms": "fin de l’alerte"
   },
   "it": {
-   "exact": ["allarme revocato"],
+   "exact": [
+    "allarme revocato"
+   ],
    "terms": "allarme revocato"
   },
   "ka": {
-   "exact": ["გაფრთხილების გაუქმება"],
+   "exact": [
+    "გაფრთხილების გაუქმება"
+   ],
    "terms": "გაფრთხილების გაუქმება"
   },
   "pl": {
-   "exact": ["odwołanie ostrzeżenia"],
+   "exact": [
+    "odwołanie ostrzeżenia"
+   ],
    "terms": "odwołanie ostrzeżenia"
   },
   "ru": {
-   "exact": ["отмена предупреждения", "отбой тревоги", "Как узнать об изменении или отмене предупреждения"],
+   "exact": [
+    "отмена предупреждения",
+    "отбой тревоги",
+    "Как узнать об изменении или отмене предупреждения"
+   ],
    "terms": "отмена предупреждения"
   },
   "uk": {
-   "exact": ["скасування попередження"],
+   "exact": [
+    "скасування попередження"
+   ],
    "terms": "скасування попередження"
   },
   "az": {
@@ -63763,39 +65041,59 @@
  },
  "borrowed-phone": {
   "de": {
-   "exact": ["Fremdes Telefon benutzen"],
+   "exact": [
+    "Fremdes Telefon benutzen"
+   ],
    "terms": "Fremdes Telefon benutzen"
   },
   "en": {
-   "exact": ["borrowed phone", "Use a borrowed or shared phone"],
+   "exact": [
+    "borrowed phone",
+    "Use a borrowed or shared phone"
+   ],
    "terms": "borrowed phone"
   },
   "es": {
-   "exact": ["teléfono prestado"],
+   "exact": [
+    "teléfono prestado"
+   ],
    "terms": "teléfono prestado"
   },
   "fr": {
-   "exact": ["téléphone emprunté"],
+   "exact": [
+    "téléphone emprunté"
+   ],
    "terms": "téléphone emprunté"
   },
   "it": {
-   "exact": ["telefono in prestito"],
+   "exact": [
+    "telefono in prestito"
+   ],
    "terms": "telefono in prestito"
   },
   "ka": {
-   "exact": ["სხვისი ტელეფონი"],
+   "exact": [
+    "სხვისი ტელეფონი"
+   ],
    "terms": "სხვისი ტელეფონი"
   },
   "pl": {
-   "exact": ["pożyczony telefon"],
+   "exact": [
+    "pożyczony telefon"
+   ],
    "terms": "pożyczony telefon"
   },
   "ru": {
-   "exact": ["чужой телефон", "Как воспользоваться чужим телефоном"],
+   "exact": [
+    "чужой телефон",
+    "Как воспользоваться чужим телефоном"
+   ],
    "terms": "чужой телефон"
   },
   "uk": {
-   "exact": ["чужий телефон"],
+   "exact": [
+    "чужий телефон"
+   ],
    "terms": "чужий телефон"
   },
   "az": {
@@ -63929,39 +65227,59 @@
  },
  "offline-phone": {
   "de": {
-   "exact": ["Handy offline vorbereiten"],
+   "exact": [
+    "Handy offline vorbereiten"
+   ],
    "terms": "Handy offline vorbereiten"
   },
   "en": {
-   "exact": ["prepare phone for offline use", "Prepare your phone for an internet outage"],
+   "exact": [
+    "prepare phone for offline use",
+    "Prepare your phone for an internet outage"
+   ],
    "terms": "prepare phone for offline use"
   },
   "es": {
-   "exact": ["preparar el móvil sin internet"],
+   "exact": [
+    "preparar el móvil sin internet"
+   ],
    "terms": "preparar el móvil sin internet"
   },
   "fr": {
-   "exact": ["préparer son téléphone hors ligne"],
+   "exact": [
+    "préparer son téléphone hors ligne"
+   ],
    "terms": "préparer son téléphone hors ligne"
   },
   "it": {
-   "exact": ["preparare il telefono offline"],
+   "exact": [
+    "preparare il telefono offline"
+   ],
    "terms": "preparare il telefono offline"
   },
   "ka": {
-   "exact": ["ტელეფონის მომზადება ინტერნეტის გარეშე"],
+   "exact": [
+    "ტელეფონის მომზადება ინტერნეტის გარეშე"
+   ],
    "terms": "ტელეფონის მომზადება ინტერნეტის გარეშე"
   },
   "pl": {
-   "exact": ["przygotuj telefon do pracy offline"],
+   "exact": [
+    "przygotuj telefon do pracy offline"
+   ],
    "terms": "przygotuj telefon do pracy offline"
   },
   "ru": {
-   "exact": ["подготовить телефон без интернета", "Как подготовить телефон к отключению интернета"],
+   "exact": [
+    "подготовить телефон без интернета",
+    "Как подготовить телефон к отключению интернета"
+   ],
    "terms": "подготовить телефон без интернета"
   },
   "uk": {
-   "exact": ["підготувати телефон без інтернету"],
+   "exact": [
+    "підготувати телефон без інтернету"
+   ],
    "terms": "підготувати телефон без інтернету"
   },
   "az": {
@@ -64087,39 +65405,59 @@
  },
  "account-backup": {
   "de": {
-   "exact": ["Ersatzcodes"],
+   "exact": [
+    "Ersatzcodes"
+   ],
    "terms": "Ersatzcodes"
   },
   "en": {
-   "exact": ["backup codes", "Keep access to important accounts"],
+   "exact": [
+    "backup codes",
+    "Keep access to important accounts"
+   ],
    "terms": "backup codes"
   },
   "es": {
-   "exact": ["códigos de respaldo"],
+   "exact": [
+    "códigos de respaldo"
+   ],
    "terms": "códigos de respaldo"
   },
   "fr": {
-   "exact": ["codes de secours"],
+   "exact": [
+    "codes de secours"
+   ],
    "terms": "codes de secours"
   },
   "it": {
-   "exact": ["codici di backup"],
+   "exact": [
+    "codici di backup"
+   ],
    "terms": "codici di backup"
   },
   "ka": {
-   "exact": ["სარეზერვო კოდები"],
+   "exact": [
+    "სარეზერვო კოდები"
+   ],
    "terms": "სარეზერვო კოდები"
   },
   "pl": {
-   "exact": ["kody zapasowe"],
+   "exact": [
+    "kody zapasowe"
+   ],
    "terms": "kody zapasowe"
   },
   "ru": {
-   "exact": ["резервные коды", "Как сохранить доступ к важным аккаунтам"],
+   "exact": [
+    "резервные коды",
+    "Как сохранить доступ к важным аккаунтам"
+   ],
    "terms": "резервные коды"
   },
   "uk": {
-   "exact": ["резервні коди"],
+   "exact": [
+    "резервні коди"
+   ],
    "terms": "резервні коди"
   },
   "az": {
@@ -64245,39 +65583,59 @@
  },
  "spare-phone": {
   "de": {
-   "exact": ["Ersatzhandy"],
+   "exact": [
+    "Ersatzhandy"
+   ],
    "terms": "Ersatzhandy"
   },
   "en": {
-   "exact": ["spare phone", "Prepare a spare phone"],
+   "exact": [
+    "spare phone",
+    "Prepare a spare phone"
+   ],
    "terms": "spare phone"
   },
   "es": {
-   "exact": ["teléfono de repuesto"],
+   "exact": [
+    "teléfono de repuesto"
+   ],
    "terms": "teléfono de repuesto"
   },
   "fr": {
-   "exact": ["téléphone de secours"],
+   "exact": [
+    "téléphone de secours"
+   ],
    "terms": "téléphone de secours"
   },
   "it": {
-   "exact": ["telefono di riserva"],
+   "exact": [
+    "telefono di riserva"
+   ],
    "terms": "telefono di riserva"
   },
   "ka": {
-   "exact": ["სათადარიგო ტელეფონი"],
+   "exact": [
+    "სათადარიგო ტელეფონი"
+   ],
    "terms": "სათადარიგო ტელეფონი"
   },
   "pl": {
-   "exact": ["zapasowy telefon"],
+   "exact": [
+    "zapasowy telefon"
+   ],
    "terms": "zapasowy telefon"
   },
   "ru": {
-   "exact": ["запасной телефон", "Как подготовить запасной телефон"],
+   "exact": [
+    "запасной телефон",
+    "Как подготовить запасной телефон"
+   ],
    "terms": "запасной телефон"
   },
   "uk": {
-   "exact": ["запасний телефон"],
+   "exact": [
+    "запасний телефон"
+   ],
    "terms": "запасний телефон"
   },
   "az": {
@@ -64403,39 +65761,59 @@
  },
  "communication-kit": {
   "de": {
-   "exact": ["Kommunikationsausrüstung"],
+   "exact": [
+    "Kommunikationsausrüstung"
+   ],
    "terms": "Kommunikationsausrüstung"
   },
   "en": {
-   "exact": ["communication kit", "Pack a home communication kit"],
+   "exact": [
+    "communication kit",
+    "Pack a home communication kit"
+   ],
    "terms": "communication kit"
   },
   "es": {
-   "exact": ["equipo de comunicación"],
+   "exact": [
+    "equipo de comunicación"
+   ],
    "terms": "equipo de comunicación"
   },
   "fr": {
-   "exact": ["kit de communication"],
+   "exact": [
+    "kit de communication"
+   ],
    "terms": "kit de communication"
   },
   "it": {
-   "exact": ["kit di comunicazione"],
+   "exact": [
+    "kit di comunicazione"
+   ],
    "terms": "kit di comunicazione"
   },
   "ka": {
-   "exact": ["კავშირის აღჭურვილობა"],
+   "exact": [
+    "კავშირის აღჭურვილობა"
+   ],
    "terms": "კავშირის აღჭურვილობა"
   },
   "pl": {
-   "exact": ["zestaw łączności"],
+   "exact": [
+    "zestaw łączności"
+   ],
    "terms": "zestaw łączności"
   },
   "ru": {
-   "exact": ["комплект связи", "домашний комплект связи"],
+   "exact": [
+    "комплект связи",
+    "домашний комплект связи"
+   ],
    "terms": "комплект связи"
   },
   "uk": {
-   "exact": ["комплект зв’язку"],
+   "exact": [
+    "комплект зв’язку"
+   ],
    "terms": "комплект зв’язку"
   },
   "az": {
@@ -64563,39 +65941,62 @@
  },
  "offline-library": {
   "de": {
-   "exact": ["Offline-Bibliothek"],
+   "exact": [
+    "Offline-Bibliothek"
+   ],
    "terms": "Offline-Bibliothek"
   },
   "en": {
-   "exact": ["offline library", "Kiwix", "ZIM", "Build an offline reference library"],
+   "exact": [
+    "offline library",
+    "Kiwix",
+    "ZIM",
+    "Build an offline reference library"
+   ],
    "terms": "offline library"
   },
   "es": {
-   "exact": ["biblioteca sin conexión"],
+   "exact": [
+    "biblioteca sin conexión"
+   ],
    "terms": "biblioteca sin conexión"
   },
   "fr": {
-   "exact": ["bibliothèque hors ligne"],
+   "exact": [
+    "bibliothèque hors ligne"
+   ],
    "terms": "bibliothèque hors ligne"
   },
   "it": {
-   "exact": ["biblioteca offline"],
+   "exact": [
+    "biblioteca offline"
+   ],
    "terms": "biblioteca offline"
   },
   "ka": {
-   "exact": ["ოფლაინ ბიბლიოთეკა"],
+   "exact": [
+    "ოფლაინ ბიბლიოთეკა"
+   ],
    "terms": "ოფლაინ ბიბლიოთეკა"
   },
   "pl": {
-   "exact": ["biblioteka offline"],
+   "exact": [
+    "biblioteka offline"
+   ],
    "terms": "biblioteka offline"
   },
   "ru": {
-   "exact": ["офлайн библиотека", "офлайн архив знаний", "Как собрать офлайн-библиотеку"],
+   "exact": [
+    "офлайн библиотека",
+    "офлайн архив знаний",
+    "Как собрать офлайн-библиотеку"
+   ],
    "terms": "офлайн библиотека"
   },
   "uk": {
-   "exact": ["офлайн бібліотека"],
+   "exact": [
+    "офлайн бібліотека"
+   ],
    "terms": "офлайн бібліотека"
   },
   "az": {
@@ -64730,39 +66131,59 @@
  },
  "communication-power": {
   "de": {
-   "exact": ["Strom für Funkgeräte"],
+   "exact": [
+    "Strom für Funkgeräte"
+   ],
    "terms": "Strom für Funkgeräte"
   },
   "en": {
-   "exact": ["power for radios", "Plan power for communication equipment"],
+   "exact": [
+    "power for radios",
+    "Plan power for communication equipment"
+   ],
    "terms": "power for radios"
   },
   "es": {
-   "exact": ["energía para radios"],
+   "exact": [
+    "energía para radios"
+   ],
    "terms": "energía para radios"
   },
   "fr": {
-   "exact": ["alimentation des radios"],
+   "exact": [
+    "alimentation des radios"
+   ],
    "terms": "alimentation des radios"
   },
   "it": {
-   "exact": ["alimentazione delle radio"],
+   "exact": [
+    "alimentazione delle radio"
+   ],
    "terms": "alimentazione delle radio"
   },
   "ka": {
-   "exact": ["რაციების კვება"],
+   "exact": [
+    "რაციების კვება"
+   ],
    "terms": "რაციების კვება"
   },
   "pl": {
-   "exact": ["zasilanie radiotelefonów"],
+   "exact": [
+    "zasilanie radiotelefonów"
+   ],
    "terms": "zasilanie radiotelefonów"
   },
   "ru": {
-   "exact": ["питание средств связи", "Как обеспечить питание средств связи"],
+   "exact": [
+    "питание средств связи",
+    "Как обеспечить питание средств связи"
+   ],
    "terms": "питание средств связи"
   },
   "uk": {
-   "exact": ["живлення засобів зв’язку"],
+   "exact": [
+    "живлення засобів зв’язку"
+   ],
    "terms": "живлення засобів зв’язку"
   },
   "az": {
@@ -67086,39 +68507,61 @@
  },
  "shared-offline-library": {
   "de": {
-   "exact": ["gemeinsame Offline-Bibliothek"],
+   "exact": [
+    "gemeinsame Offline-Bibliothek"
+   ],
    "terms": "gemeinsame Offline-Bibliothek"
   },
   "en": {
-   "exact": ["shared offline library", "Kiwix Hotspot", "Share an offline library"],
+   "exact": [
+    "shared offline library",
+    "Kiwix Hotspot",
+    "Share an offline library"
+   ],
    "terms": "shared offline library"
   },
   "es": {
-   "exact": ["biblioteca compartida sin conexión"],
+   "exact": [
+    "biblioteca compartida sin conexión"
+   ],
    "terms": "biblioteca compartida sin conexión"
   },
   "fr": {
-   "exact": ["bibliothèque hors ligne partagée"],
+   "exact": [
+    "bibliothèque hors ligne partagée"
+   ],
    "terms": "bibliothèque hors ligne partagée"
   },
   "it": {
-   "exact": ["biblioteca offline condivisa"],
+   "exact": [
+    "biblioteca offline condivisa"
+   ],
    "terms": "biblioteca offline condivisa"
   },
   "ka": {
-   "exact": ["საერთო ოფლაინ ბიბლიოთეკა"],
+   "exact": [
+    "საერთო ოფლაინ ბიბლიოთეკა"
+   ],
    "terms": "საერთო ოფლაინ ბიბლიოთეკა"
   },
   "pl": {
-   "exact": ["wspólna biblioteka offline"],
+   "exact": [
+    "wspólna biblioteka offline"
+   ],
    "terms": "wspólna biblioteka offline"
   },
   "ru": {
-   "exact": ["общая офлайн-библиотека", "Как организовать общую офлайн-библиотеку", "локальная библиотека"],
+   "exact": [
+    "общая офлайн-библиотека",
+    "Как организовать общую офлайн-библиотеку",
+    "локальная библиотека"
+   ],
    "terms": "общая офлайн-библиотека"
   },
   "uk": {
-   "exact": ["спільна офлайн-бібліотека"],
+   "exact": [
+    "спільна офлайн-бібліотека"
+   ],
    "terms": "спільна офлайн-бібліотека"
   },
   "az": {

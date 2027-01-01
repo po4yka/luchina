@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sources": {
     "nwstsnow": {
       "title": "During a Tsunami",
@@ -62,15 +62,6 @@
       "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "outageko": {
-      "title": "정전 (Power Outages, Korean edition)",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/ko/power-outages",
-      "region": "US",
-      "published": "2025-10-28",
-      "checked": "2026-12-29",
-      "license": "US public domain"
-    },
     "gedis": {
       "title": "Natural Disasters",
       "publisher": "Emergency Response Center 112",
@@ -88,20 +79,56 @@
       "published": "2024-01-24",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "coned": {
+      "title": "Gas Leak: Frequently Asked Questions",
+      "publisher": "Con Edison",
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety/gas-leak-faq",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "femaco": {
+      "title": "Be Prepared for a Power Outage",
+      "publisher": "US FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2025-02/fema_full-suite-hazard-info-sheets.pdf#page=23",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
     "away": {
       "amount": 6,
       "unit": "metre",
-      "source": "outageko",
-      "quote": "창문에서 최소 20피트(6미터)"
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
     },
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "cdceqafter",
-      "quote": "at least 20 feet from any window, door, or vent"
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     },
     "first": {
       "amount": 2,
@@ -114,6 +141,12 @@
       "unit": "hour",
       "source": "gedis",
       "quote": "2-3 hours after the earthquake"
+    },
+    "cooking-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "femaco",
+      "quote": "outdoors, at least 20 feet away from any building openings"
     }
   },
   "title": {
@@ -266,8 +299,8 @@
     },
     {
       "text": {
-        "en": "Leave damaged buildings by a safe exit. Avoid damaged stairs. If trapped, call or text your location, tap on a pipe or use a whistle. Do not return without official clearance.",
-        "ru": "Покиньте повреждённое здание безопасным путём. Не пользуйтесь повреждённой лестницей. Если выход отрезан, сообщите своё место звонком или сообщением, стучите по трубе или свистите в свисток. Не возвращайтесь без разрешения властей."
+        "en": "Do not use a phone near a suspected gas leak. Leave damaged buildings by a safe exit. Avoid damaged stairs. If trapped, call or text your location, tap on a pipe or use a whistle. Do not return without official clearance.",
+        "ru": "При подозрении на утечку газа не пользуйтесь телефоном рядом с ней. Покиньте повреждённое здание безопасным путём. Не пользуйтесь повреждённой лестницей. Если выход отрезан, сообщите своё место звонком или сообщением, стучите по трубе или свистите в свисток. Не возвращайтесь без разрешения властей."
       },
       "support": [
         {
@@ -289,6 +322,10 @@
         {
           "source": "cdceqafter",
           "passage": "If trapped, send a text or bang on a pipe"
+        },
+        {
+          "source": "coned",
+          "passage": "Do not use a phone in the area of a suspected gas leak"
         }
       ],
       "links": [
@@ -297,8 +334,8 @@
       "regional": {
         "GE": {
           "text": {
-            "en": "Leave damaged buildings via safe exits. Avoid damaged stairs. If trapped, call, text or tap on a pipe. In Georgia avoid re-entry for {first}–{last} hours unless absolutely necessary. Never enter a damaged building without clearance.",
-            "ru": "Выйдите из повреждённого здания безопасным путём. Избегайте повреждённых лестниц. Если выход отрезан, звоните, пишите или стучите по трубе. В Грузии без крайней необходимости не возвращайтесь внутрь {first}–{last} часа. В повреждённое здание не входите без разрешения."
+            "en": "Do not use a phone near a suspected gas leak. Leave damaged buildings via safe exits. Avoid damaged stairs. If trapped, call, text or tap on a pipe. In Georgia avoid re-entry for {first}–{last} hours unless absolutely necessary. Never enter a damaged building without clearance.",
+            "ru": "При подозрении на утечку газа не пользуйтесь телефоном рядом с ней. Выйдите из повреждённого здания безопасным путём. Избегайте повреждённых лестниц. Если выход отрезан, звоните, пишите или стучите по трубе. В Грузии без крайней необходимости не возвращайтесь внутрь {first}–{last} часа. В повреждённое здание не входите без разрешения."
           },
           "support": [
             {
@@ -320,6 +357,10 @@
             {
               "source": "cdceqafter",
               "passage": "Trapped under rubble"
+            },
+            {
+              "source": "coned",
+              "passage": "Do not use a phone in the area of a suspected gas leak"
             }
           ]
         }
@@ -376,8 +417,8 @@
     },
     {
       "text": {
-        "en": "Check if you are hurt. Then help the people near you if you can. If someone is badly hurt or very ill, call the emergency number.",
-        "ru": "Проверьте, не пострадали ли вы. Потом, если можете, помогите тем, кто рядом. Если кто-то тяжело пострадал или ему очень плохо, звоните в экстренную службу."
+        "en": "Do not use a phone near a suspected gas leak. Check if you are hurt. Then help the people near you if you can. If someone is badly hurt or very ill, call the emergency number.",
+        "ru": "При подозрении на утечку газа не пользуйтесь телефоном рядом с ней. Проверьте, не пострадали ли вы. Потом, если можете, помогите тем, кто рядом. Если кто-то тяжело пострадал или ему очень плохо, звоните в экстренную службу."
       },
       "support": [
         {
@@ -387,30 +428,47 @@
         {
           "source": "cdceqafter",
           "passage": "Immediately after an earthquake"
+        },
+        {
+          "source": "coned",
+          "passage": "Do not use a phone in the area of a suspected gas leak"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not light a flame and do not touch switches or appliances until you are sure that there is no gas leak. If you smell gas, use the card “Smell of gas”. Never use a generator, a barbecue or a camp stove in the home, the basement or the garage. Use them only outdoors, at least {away} metres ({away-feet} feet) from windows, doors and vents.",
-        "ru": "Не зажигайте огонь и не трогайте выключатели и приборы, пока не убедитесь, что нет утечки газа. Если пахнет газом, действуйте по карточке «Пахнет газом». Никогда не пользуйтесь генератором, мангалом или походной плиткой в доме, подвале или гараже. Ставьте их только на улице, не ближе {away} метров ({away-feet} футов) от окон, дверей и вентиляционных отверстий."
+        "en": "Avoid flames, switches and appliances until a gas leak is ruled out. If you smell gas, leave and call from safety. Run a generator only outdoors, at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings. Use grills and camp stoves only outdoors. Keep charcoal grills and camp stoves at least {cooking-feet} feet from any building opening. Never burn charcoal indoors, on an enclosed balcony, in a tent or in a vehicle. See the card “Use a generator safely”.",
+        "ru": "Не пользуйтесь огнём, выключателями и приборами, пока не исключена утечка газа. При запахе газа уходите и звоните из безопасного места. Генератор должен работать только на улице, не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и отдушин. Направьте выхлоп от проёмов. Гриль, мангал и походную горелку используйте только на улице. Ставьте угольный гриль, мангал и походную горелку не ближе {cooking-feet} футов от любых проёмов зданий. Не жгите уголь в помещении, на застеклённом балконе, в палатке или машине. См. карточку «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
-          "source": "cdceqafter",
-          "passage": "Inside the home"
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, portable fuel-burning generators"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Portable generators"
+        },
+        {
+          "source": "coned",
+          "passage": "What should I do if I smell gas?"
+        },
+        {
+          "source": "femaco",
+          "passage": "Power outage, page 23, generators, camp stoves and charcoal grills"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, enclosed spaces"
         },
         {
           "source": "cdceqafter",
-          "passage": "Prevent carbon monoxide poisoning."
-        },
-        {
-          "source": "outageko",
-          "passage": "정전 시 가전제품 사용"
+          "passage": "Avoid matches, lighters, appliances and switches until gas leaks are ruled out"
         }
       ],
       "links": [
-        "gas-smell"
+        "gas-smell",
+        "generator-safety"
       ]
     },
     {
@@ -431,8 +489,8 @@
     },
     {
       "text": {
-        "en": "If people are trapped under rubble, call the emergency number and say where they are. Do not dig them out yourself: rubble can shift and hurt them and you. If you are trapped, use the card “Trapped under rubble”.",
-        "ru": "Если люди под завалом, звоните в экстренную службу и скажите, где они. Не разбирайте завал сами: обломки могут сместиться и ранить пострадавших и вас. Если под завалом вы сами, действуйте по карточке «Под завалом»."
+        "en": "Do not use a phone near a suspected gas leak. If people are trapped under rubble, call the emergency number from safety and say where they are. Do not dig them out yourself: rubble can shift and hurt them and you. If you are trapped, use the card “Trapped under rubble”.",
+        "ru": "При подозрении на утечку газа не пользуйтесь телефоном рядом с ней. Если люди под завалом, из безопасного места позвоните в экстренную службу и скажите, где они. Не разбирайте завал сами: обломки могут сместиться и ранить пострадавших и вас. Если под завалом вы сами, действуйте по карточке «Под завалом»."
       },
       "support": [
         {
@@ -442,6 +500,10 @@
         {
           "source": "eqready",
           "passage": "After an Earthquake"
+        },
+        {
+          "source": "coned",
+          "passage": "Do not use a phone in the area of a suspected gas leak"
         }
       ],
       "links": [

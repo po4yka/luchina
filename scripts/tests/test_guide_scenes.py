@@ -67,7 +67,7 @@ class GuideSceneTests(unittest.TestCase):
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
         total, linked, hidden = verifier["check_people"](self.groups, boards, studies)
-        self.assertEqual((total, linked), (211, 217))
+        self.assertEqual((total, linked), (211, 219))
         self.assertEqual(boards["pair"]["fell-through-ice/2"]["scene"], "iceVoice")
         self.assertNotIn("iceVoice", hidden)
         self.assertEqual(boards["body"]["home-fire/3"]["scene"], "smokeCrawl")
@@ -79,7 +79,7 @@ class GuideSceneTests(unittest.TestCase):
                               "renew its code in StudySources.json, or delete the study")
         for group, count in (("pair", 83), ("body", 85), ("hand", 42)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 493)
+        self.assertEqual(len(studies), 538)
         # Two object studies now share one step. Count and verify both studies.
         self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
         self.assertNotIn("tick-bite/2", boards["objects"])
@@ -87,7 +87,7 @@ class GuideSceneTests(unittest.TestCase):
         revisions = verifier["load"](verifier["DESIGNS"] / "revisions.json")
         companions = {scene for scene, row in revisions.items() if row.get("companion") == "tickLift"}
         self.assertEqual(companions, {"tickTips"})
-        self.assertEqual(len(set(boards["objects"].values()) | companions), 275)
+        self.assertEqual(len(set(boards["objects"].values()) | companions), 317)
 
     def test_fire_studies_match_current_guides_and_steps(self):
         guides = {"after-fire", "battery-fire", "battery-warning", "clothes-on-fire", "vehicle-fire",
@@ -227,7 +227,7 @@ class GuideSceneTests(unittest.TestCase):
     def test_revised_studies_need_both_the_original_and_current_step(self):
         boards, studies = verifier["read_people"]()
         rows = verifier["load"](verifier["DESIGNS"] / "revisions.json")
-        self.assertEqual(len(rows), 114)
+        self.assertEqual(len(rows), 110)
         for scene, field, value, error in [
             ("cabinBreath", "designStep", 4, "original design"),
             ("cabinBreath", "step", 5, "wrong step"),

@@ -1,14 +1,14 @@
 {
   "after-earthquake/5": {
-    "content": "0e1c5d479ba691b2",
+    "content": "945a4cccad5fcd6a",
     "view": "Three-quarter view of two neighbours and the space between them.",
     "start": "Start on the nearer person. Both feet stay planted and the other person remains in view.",
     "motion": "Follow the first person looking over their own body. Only the able branch turns the shoulders and reaches towards the neighbour.",
-    "check": "Stop before the reach. Switch to a serious injury and find the call option without showing a lift.",
+    "check": "Stop before the reach. Check the order of the self-check and help. Keep the phone warning in the text. Do not show a lift.",
     "scene": "selfCheck"
   },
   "asthma-attack/1": {
-    "content": "4cbf40e385c72f44",
+    "content": "56eb1ace57536ce4",
     "view": "Side view through the seat, hips and shoulders.",
     "start": "The seated person has a fixed base of support. The helper faces them at the side.",
     "motion": "The trunk turns over the hips until the shoulders are above the seat. The helper stays close and uses a calm voice cue.",
@@ -16,47 +16,53 @@
     "scene": "uprightSeat"
   },
   "choking/1": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Face height, with separate adult meal and child play examples.",
-    "start": "Show the speaker opposite the helper. Use a separate child model for the play example.",
-    "motion": "Interrupt the speech cue and turn the helper towards the speaker. Show the question, then compare a continuing cough with one that weakens.",
-    "check": "The helper stays in both views. An effective cough keeps both hands clear and the cough check available.",
+    "content": "582fa55b867c0338",
+    "view": "Side view of both people, then a nearer view of the faces and hands.",
+    "start": "The person holds the throat with both hands. The helper stands opposite, out of reach.",
+    "motion": "The helper puts out an open hand and asks the question. The person coughs three times with full force. The next three coughs get weaker while the helper watches the face.",
+    "check": "The helper does not touch the person in any frame. The weaker coughs are visible without the caption.",
     "scene": "coughExchange"
   },
   "choking/3": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Side view of chest support, then a back view of the shoulder blades.",
-    "start": "Select absent or ineffective cough. Show the support arm at the chest before the forward lean. The child view allows the helper to kneel.",
-    "motion": "Follow the heel of the free hand towards the space between the shoulder blades. Keep the support arm in place and take the limit from the guide.",
-    "check": "Interrupt the movement for an effective cough, loud breathing or crying. Check that no further contact occurs.",
-    "scene": "backSupport"
+    "content": "582fa55b867c0338",
+    "view": "View from the side of the helper, then a near view of the back. The second scene has the same views of a child.",
+    "start": "The person holds the throat. The helper comes from behind and from the side. For a child, the helper kneels.",
+    "motion": "One hand supports the chest before the trunk leans far forward. The heel of the other hand strikes between the shoulder blades one time and then four times. The helper looks at the face after each blow.",
+    "check": "The support hand stays on the chest through all blows. The heel touches the back between the shoulder blades and not the neck.",
+    "scene": "backSupport",
+    "details": [
+      "childBlows"
+    ]
   },
   "choking/4": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Front cutaway at the navel and lower breastbone, with a side view of the path.",
-    "start": "After unsuccessful back blows, show the helper behind the forward-leaning person. Exclude the pregnancy and obesity branches.",
-    "motion": "Trace the arms around the upper abdomen and the second hand around the fist. Follow the inward and upward path between the landmarks, clear of the ribs.",
-    "check": "Check the fist against both landmarks. Stop on clearance or the guide limit. The excluded branches bypass abdominal contact.",
-    "scene": "abdominalGrip"
+    "content": "582fa55b867c0338",
+    "view": "Three-quarter view from the front, then a near view of the fist and a wider view of the pull. The second scene has the same views of a child.",
+    "start": "The blows did not help. The helper stands behind the person, or kneels behind a child.",
+    "motion": "The person leans forward by about 30 degrees and the helper bends with them. The thumb side of the fist goes to the abdomen above the navel and the other hand holds the fist. Both hands pull in and up one time and then four times. The last caption asks for a medical examination.",
+    "check": "The fist is below the breastbone and above the navel, and not on the ribs. Both hands stay together through all thrusts.",
+    "scene": "abdominalGrip",
+    "details": [
+      "childThrusts"
+    ]
   },
   "choking/5": {
-    "content": "f278f2ade1b0f2f5",
-    "view": "Side profile with an inset at the middle of the breastbone.",
-    "start": "Show only the pregnancy or obesity branch after unsuccessful back blows. The helper stands behind the person.",
-    "motion": "The arms encircle the chest. The second hand holds the fist as it moves backwards from the middle of the breastbone.",
-    "check": "Trace the backward path without an upward abdominal movement. End on clearance or at the guide limit.",
+    "content": "582fa55b867c0338",
+    "view": "Three-quarter view from the front, then a near view of the fist and a wider view of the pull.",
+    "start": "A separate example for a pregnant or obese person after the back blows did not help. The model does not show pregnancy or obesity, and the description tells this.",
+    "motion": "The arms go around the chest below the armpits. The fist goes to the middle of the breastbone, the other hand holds it, and both hands pull straight back one time and then four times.",
+    "check": "The fist does not move up. Compare its height with the abdominal thrust.",
     "scene": "chestGrip"
   },
-  "choking-infant/2": {
-    "content": "49ef1cfca62402af",
-    "view": "Level side view of the infant, supporting forearm and thigh.",
-    "start": "Keep the infant on a separate age-specific model. The effective cough branch has no back blows.",
-    "motion": "Only when the cough is absent or ineffective, follow the face-down support from thigh to forearm to hand at the head.",
-    "check": "Compare head and chest height. Check that the head is supported below the chest and that the forearm rests on the leg.",
-    "scene": "infantSupport"
+  "choking/6": {
+    "content": "582fa55b867c0338",
+    "view": "View of both people from the side of the helper.",
+    "start": "The person leans far forward with the first hand of the helper on the chest.",
+    "motion": "Five back blows, then the person straightens a little and the helper goes behind for five abdominal thrusts. Then the helper goes back to the side for the blows. The last caption sends the reader to the CPR step if the person does not respond.",
+    "check": "Count the blows and the thrusts. The hands leave the person before the helper walks. The caption of the change to thrusts names chest thrusts for a pregnant or obese person.",
+    "scene": "chokingCycle"
   },
   "choking-infant/4": {
-    "content": "49ef1cfca62402af",
+    "content": "652fd8791e0ee99b",
     "view": "Overhead lap view with a close view of the thumbs and breastbone.",
     "start": "Start with the supported infant face down after the back blows have failed.",
     "motion": "Follow the turn to face up on the knees. Show both hands around the chest and both thumbs on the lower half of the breastbone.",
@@ -273,11 +279,11 @@
     "scene": "childGasps"
   },
   "gas-smell/6": {
-    "content": "7a3c319d3a60b7cc",
+    "content": "cb487a4cf98758df",
     "view": "Cutaway across the doorway with a separate exterior view of the pair.",
     "start": "Show the affected person and helper in relation to the indoor gas area. Keep the outside reference fixed.",
-    "motion": "Trace both people to fresh air away from the gas. Show the report and the response and breathing checks outside.",
-    "check": "Check that no aid begins inside. Outside, compare no response with normal breathing against abnormal breathing and the age-specific guide choices.",
+    "motion": "Trace both people to fresh air away from the gas. Show the call only after both people leave.",
+    "check": "Check that no aid begins inside. The helper does not search other rooms.",
     "scene": "freshAir"
   },
   "head-injury/10": {
@@ -289,7 +295,7 @@
     "scene": "coolPack"
   },
   "heart-attack/3": {
-    "content": "219cbe26e1ddb47f",
+    "content": "b8d8856ee51fe7d1",
     "view": "Side view with the helper’s eyes, the person’s face and chest in frame.",
     "start": "Keep both people at the same location. Start with the current response and breathing states visible separately.",
     "motion": "Follow the helper’s gaze from the face to the chest and back. Compare the visible response with the still model.",
@@ -297,11 +303,11 @@
     "scene": "responseWatch"
   },
   "heatstroke/8": {
-    "content": "943da2c6167879c9",
+    "content": "217ddf871b6d6593",
     "view": "Wide view of the cooling place and the observer, with an independent time marker.",
     "start": "The person rests while cooling continues. The helper remains beside them.",
-    "motion": "Move the observer’s attention to the person. Compare vomiting or deterioration during rest with persistent illness at the guide interval.",
-    "check": "The first two changes reveal the call and heatstroke path immediately. The persistent illness branch uses the guide interval, not the animation clock.",
+    "motion": "Keep the attention of the helper on the person during cooling. The time limit and the return of clear thinking stay in the text.",
+    "check": "The helper stays in the same view throughout. The playback sets no time for the end of cooling.",
     "scene": "coolingWatch"
   },
   "hypothermia/6": {
@@ -329,7 +335,7 @@
     "scene": "warmConversation"
   },
   "poisoning/2": {
-    "content": "70f5105d6fc17f73",
+    "content": "66736c6da25b7e90",
     "view": "Side view of the face and chest with the helper in profile.",
     "start": "Begin on the awake branch. Show the conversation and breathing observations as separate events.",
     "motion": "Alternate the helper’s attention between face and breathing. Interrupt the exchange to compare loss of response with normal breathing and abnormal breathing.",
@@ -401,7 +407,7 @@
     "scene": "recoveryWatch"
   },
   "seizure/1": {
-    "content": "daa52b8e817f3aeb",
+    "content": "34142c1ab8af3880",
     "view": "Overhead floor view with a close view of head and collar.",
     "start": "Place a removable hazard near the person. The helper stays within view and the original floor position is marked.",
     "motion": "Move the hazard away, place soft support under the head and loosen the collar. Compare a separate case with immediate danger.",
@@ -409,20 +415,12 @@
     "scene": "clearHazards"
   },
   "seizure/3": {
-    "content": "daa52b8e817f3aeb",
+    "content": "34142c1ab8af3880",
     "view": "Overhead view with an inset of the mouth and the helper’s hands.",
     "start": "Show the person with space around the limbs. Keep the helper beside the person.",
     "motion": "Show limited schematic limb motion. Trace the space between the helper’s hands, the moving limbs and the mouth.",
     "check": "Inspect the entire path. No restraint, object, finger or rescue breath reaches the person during the seizure.",
     "scene": "freeSpace"
-  },
-  "seizure/6": {
-    "content": "daa52b8e817f3aeb",
-    "view": "Face-level view of the helper with the drink and food outside reach.",
-    "start": "Begin after the seizure with recovery of alertness still uncertain. The helper remains beside the person.",
-    "motion": "Show calm speech. Compare partial waking, difficulty breathing and full alertness without having the helper move the food or drink.",
-    "check": "Either incomplete waking or difficulty breathing reveals the call. Food and drink stay unavailable until full alertness.",
-    "scene": "wakingCheck"
   },
   "car-in-snow/8": {
     "content": "e23fc68f5f73b10c",
@@ -441,7 +439,7 @@
     "scene": "neighbourOffer"
   },
   "extreme-cold/4": {
-    "content": "8ae6a6ef9a2a00ee",
+    "content": "be85a26211f81149",
     "view": "Side section through the awake caregiver’s torso, arms and supported infant.",
     "start": "Use the emergency branch and a separate infant model. Start with the adult awake and the infant supported.",
     "motion": "Bring the supported infant close to the adult’s body. Mark the potential roll space on a separate schematic of a sleeping position.",
@@ -521,7 +519,7 @@
     "scene": "petCarer"
   },
   "after-sexual-assault/9": {
-    "content": "103a4eac63033ea6",
+    "content": "996ddc95d52dc267",
     "view": "Use a wide side view of two anonymous seated figures. Leave the space between their hands clear.",
     "start": "Both pairs of feet rest on the floor. Each person has a separate seat and hands on their own thighs.",
     "motion": "The helper turns slightly to listen and pauses before any reach. Let the other person remain still or turn away.",
@@ -561,7 +559,7 @@
     "scene": "iceCast"
   },
   "help-someone-abused/3": {
-    "content": "f286776ce318772f",
+    "content": "0a963dd2aade274f",
     "view": "Frame two chairs at an angle and keep both faces and the gap between chairs in view.",
     "start": "The listener sits back over the seat with forearms supported and feet flat. The other person can look away.",
     "motion": "Let the helper give one slight nod with the shoulders still. Hold the pause if the other person does not reply.",
@@ -617,7 +615,7 @@
     "scene": "crashCover"
   },
   "spiked-drink/4": {
-    "content": "30707716dd76cb4a",
+    "content": "ff654cf679827050",
     "view": "Use a three-quarter view that keeps the seated person and the helper’s phone visible together.",
     "start": "The person rests against the chair. The seated helper holds an unmarked phone low in one hand with feet on the floor.",
     "motion": "Flex the elbow and rotate the forearm to bring the phone to the ear. Keep the helper seated beside the person.",
@@ -625,7 +623,7 @@
     "scene": "callBeside"
   },
   "cook-without-power/5": {
-    "content": "da99eb6b96b9ad8c",
+    "content": "1d229833c683a2fd",
     "view": "Side view of the pan, nearby lid, adult and boundary of the cooking area.",
     "start": "The adult stands beside the flame. The lid is near the pan and the children are outside the cooking area.",
     "motion": "Keep the adult’s attention on the pan. Smoke appears. The adult turns off the burner before a fire starts.",
@@ -649,7 +647,7 @@
     "scene": "coverAtRest"
   },
   "sudden-confusion/6": {
-    "content": "85f6a5d15c8a5318",
+    "content": "74b8d7300b9a5646",
     "view": "Two-person close view with a wider location reference.",
     "start": "Keep the helper near the person with both faces visible. Use fictional identity and place cues.",
     "motion": "Show a short introduction and a location cue with pauses. If response stops, interrupt the conversation and select the breathing state.",
@@ -679,5 +677,13 @@
     "motion": "The wearer raises and lowers both arms. The helper then lifts the jacket gently at the shoulders.",
     "check": "Inspect the buckle and the gap below the chin. Read what to do if the jacket rides up.",
     "scene": "jacketFit"
+  },
+  "seizure/10": {
+    "content": "34142c1ab8af3880",
+    "view": "Face-level view of the helper with the drink and food outside reach.",
+    "start": "Begin after the seizure with recovery of alertness still uncertain. The helper remains beside the person.",
+    "motion": "Show calm speech. Compare partial waking, difficulty breathing and full alertness without having the helper move the food or drink.",
+    "check": "Partial waking or difficulty breathing leads to the call in the text. Food and drink stay away until full recovery.",
+    "scene": "wakingCheck"
   }
 }

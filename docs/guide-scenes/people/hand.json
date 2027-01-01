@@ -8,15 +8,15 @@
     "scene": "stingClear"
   },
   "choking-infant/3": {
-    "content": "49ef1cfca62402af",
+    "content": "652fd8791e0ee99b",
     "view": "Rear view across both shoulder blades with a side view of head support.",
-    "start": "Retain the supported infant pose from the preceding step. Use a separately reviewed infant model.",
+    "start": "Lay the infant face down on the forearm, which rests on the leg. The hand supports the head below the chest.",
     "motion": "Show a single contact and release between the shoulder blades. Check each stop condition before the next contact. Take the limit from the guide.",
     "check": "Select effective coughing, crying or loud breathing. Each stops the hand. Keep fingers away from the mouth. Do not infer force from speed.",
     "scene": "infantBack"
   },
   "flood-at-home/9": {
-    "content": "edf76575fafb1818",
+    "content": "0d4eceed658c2c05",
     "view": "Wide view of the flood boundary, then a close view of the exposed skin and fingers.",
     "start": "Keep children and pets on the dry side. Mark a separate source of clean water.",
     "motion": "Only after reported contact, follow the exposed area and both hands to the clean wash point. Show soap and the turn of each hand.",
@@ -30,14 +30,6 @@
     "motion": "Show both contacts before a grip. Compare smoke around the closed door with smoke that appears only after the door starts to open.",
     "check": "In the first case the door stays closed. In the second, the hand closes it again as soon as smoke appears.",
     "scene": "doorBackCheck"
-  },
-  "poisoning/6": {
-    "content": "70f5105d6fc17f73",
-    "view": "Side view of the exposed forearm. Separate dry particles from the garment and water stream.",
-    "start": "Mark the affected skin and the hand that removes the clothing. Show the glove option if available.",
-    "motion": "Track clothing away from the skin, then the dry material off the surface. Follow the flow of cool or lukewarm water over the exposed area.",
-    "check": "Seek back from the rinse to check the dry stage. Keep the guide interval independent of playback and show no cream.",
-    "scene": "powderAway"
   },
   "severe-bleeding/1": {
     "content": "9792dc33a3e442f8",
@@ -56,10 +48,10 @@
     "scene": "pipeTap"
   },
   "after-flood/12": {
-    "content": "b0ab48b3ae673911",
+    "content": "3da267f3b7d9221f",
     "view": "Top view of the cleanup station, then a fixed close view of a wound marker.",
     "start": "Separate the used tools from the soap and hands. Keep the wound inset closed during cleanup.",
-    "motion": "After work, turn both hands through the soap wash. Open a separate comparison for redness, swelling or fluid at the wound.",
+    "motion": "After work, turn both hands through the soap wash. Open a separate comparison for swelling or redness at the wound.",
     "check": "Each reported sign reveals the urgent help path. The wash must not make a warning disappear.",
     "scene": "cleanupHands"
   },
@@ -134,14 +126,6 @@
     "motion": "Stop the hand before contact and withdraw it. Bring the emergency call and hospital options into view immediately.",
     "check": "Rotate around the eye. A gap remains at all times and the object never moves. Show no attempt to grasp or rub.",
     "scene": "protectEye"
-  },
-  "food-after-flood/4": {
-    "content": "561bcb3c16753c70",
-    "view": "Overhead bench with a rotating view of the intact can, label and separate record.",
-    "start": "Use an undamaged factory can made entirely of metal. Show two corresponding fields on the label and the record.",
-    "motion": "Write the contents and expiry date before a finger lifts the label edge. Follow the brush, soap wash and rinse with safe water.",
-    "check": "Pause before peeling. Both details are on the record. Storage remains unavailable until the next two steps are complete.",
-    "scene": "floodTin"
   },
   "frostbite/5": {
     "content": "6674cef2489387c9",
@@ -240,7 +224,7 @@
     "scene": "keyPass"
   },
   "food-supply/3": {
-    "content": "a34f46e077760712",
+    "content": "dfc1c47f83049e3e",
     "view": "High three-quarter view of the crank, fixed axle and food shelf.",
     "start": "Keep the manual opener on a tray near the cans. Show the gap between the hand and the offset crank knob.",
     "motion": "The thumb and index finger grasp the knob and carry it around the axle. The hand releases it before the tray slides back beside the cans.",
@@ -328,11 +312,27 @@
     "scene": "tapDecision"
   },
   "cook-without-power/7": {
-    "content": "da99eb6b96b9ad8c",
+    "content": "1d229833c683a2fd",
     "view": "Bench view of the pull tab, lid and separate heat control.",
     "start": "Keep the can upright, the lid attached and the heat control inactive.",
     "motion": "Rinse the lid with safe water. The flow stops before the hand lifts the tab.",
     "check": "The control stays off. Check that the lid stays closed until the rinse ends. No disinfectant bath is shown.",
     "scene": "tinBeforeHeat"
+  },
+  "poisoning/7": {
+    "content": "66736c6da25b7e90",
+    "view": "Side view of the exposed forearm. Separate dry particles from the garment and water stream.",
+    "start": "Mark the affected skin and the hand that removes the clothing. Show the glove option if available.",
+    "motion": "Track clothing away from the skin, then the dry material off the surface. Follow the flow of cool or lukewarm water over the exposed area.",
+    "check": "Seek back from the rinse to check the dry stage. Keep the guide interval independent of playback and show no cream.",
+    "scene": "powderAway"
+  },
+  "food-after-flood/7": {
+    "content": "6692fefcb4d6d6be",
+    "view": "Overhead bench with a rotating view of the intact can, label and separate record.",
+    "start": "Use an undamaged factory can made entirely of metal. Show two corresponding fields on the label and the record.",
+    "motion": "Write the contents and expiry date before a finger lifts the label edge. Follow the brush, soap wash and rinse with safe water.",
+    "check": "Pause before peeling. Both details are on the record. Storage remains unavailable until the next two steps are complete.",
+    "scene": "floodTin"
   }
 }

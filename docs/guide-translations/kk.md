@@ -340,3 +340,22 @@ The translation does not correct these problems.
 - `food-supply` 3 gives a planning figure of the United Kingdom in the general text. `unsafe-cans` 5 names foods of Alaska Native people.
 - `botulism` 1, `wild-food` 1 and `food-poisoning` 2 say "put on their side" without the exception for an injury that `heat-exhaustion` has.
 - `kitchen-cleaning` 1 names "the flood food guide" without its exact title. The Kazakh text gives the exact title.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `camping-carbon-monoxide/terms` | The search term «бу» means steam or vapour and does not adequately represent combustion fumes. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/steps/3/text` | The indoor-use warning refers only to lighting equipment, and the window instruction uses «and» instead of «or», potentially restricting which windows and doors must be closed. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/terms` | The explicit CO abbreviation and combustion-fumes search terms are missing. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/12` | The translation omits the carbon monoxide identifier, making the search phrase applicable to any detector. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The final prohibition covers starting an unvented appliance but does not clearly prohibit keeping one running while someone sleeps. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/7/text` | «Қоспаңыз» prohibits starting the engine but does not clearly prohibit leaving it running in an enclosed space. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The urgent medical advice requirement is narrowed to possible carbon monoxide inhalation, although the source covers possible exposure across the alarm types. | Updated the translation to match the English source. |
+| OpenAI | `gas-appliance-fault/steps/2/text` | «Желдеткіш» refers to a fan or ventilator, narrowing the required inspection of ventilation as a whole. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/terms` | The LPG search term and its localized equivalent are missing. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder-fire/title` | «Отқа шалынған» suggests the cylinder itself has caught fire, narrowing the guide's scope, which also includes exposure to a nearby fire. | Updated the translation to match the English source. |
+| OpenAI | `gas-leak-outside/steps/2/text` | The translation restricts collapse to falling unconscious, potentially excluding a collapse without loss of consciousness. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/5/text` | The shutdown condition is described as rising carbon monoxide levels rather than high levels, which can create an incorrect expectation about when shutdown occurs. | Updated the translation to match the English source. |
