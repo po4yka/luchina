@@ -175,3 +175,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `gas-leak-outside/steps/2/text` | Collapse is narrowed to falling after losing consciousness. A person can collapse without losing consciousness. | Updated the translation to match the English source. |
 | OpenAI | `gas-smell/phrase/9` | The pilot light is unclear and the translation unnecessarily restricts the search to a boiler. | Corrected the search query. |
 | OpenAI | `wood-stove/steps/6/text` | Checking that the visible flame has gone out is weaker than checking that the fire is out. Smouldering combustion can continue without a flame. Leaving is also narrowed to leaving the home. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+Two corrections came from the check: taking cover does not depend on furniture, and the condition about another person now means that this person may already be held. The translation keeps “places with weapons”, because the cited hotlines tell the reader to avoid such rooms. The last wording corrections had no second check.

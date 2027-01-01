@@ -359,3 +359,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `gas-cylinder-fire/title` | «Отқа шалынған» suggests the cylinder itself has caught fire, narrowing the guide's scope, which also includes exposure to a nearby fire. | Updated the translation to match the English source. |
 | OpenAI | `gas-leak-outside/steps/2/text` | The translation restricts collapse to falling unconscious, potentially excluding a collapse without loss of consciousness. | Updated the translation to match the English source. |
 | OpenAI | `generator-safety/steps/5/text` | The shutdown condition is described as rising carbon monoxide levels rather than high levels, which can create an incorrect expectation about when shutdown occurs. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover gas in addition to vapor, irritation in place of stinging, all types of eye drops, and the instruction to take cover without furniture. The last wording corrections had no second check.

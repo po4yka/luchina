@@ -1,5 +1,5 @@
 {
-  "content": "4b0730bfff3e600d",
+  "content": "7617580425aa1fb8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -54,6 +54,44 @@
       "date": "2026-12-30",
       "content": "4b0730bfff3e600d",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "7617580425aa1fb8",
+      "findings": [
+        {
+          "text": "Step 2: Both languages narrow the NHS emergency criterion of a child not responding as they normally do to a poor or weak response. A change in responsiveness need not be a weak response.",
+          "resolution": "Not changed. Poor response is the same sign in fewer words, and the step also lists difficulty waking and increased sleepiness."
+        },
+        {
+          "text": "Step 2: The English 'high' cry is ambiguous about pitch versus volume. The NHS specifies a high-pitched cry, which the Russian 'пронзительном' conveys more clearly.",
+          "resolution": "Not changed. In a list of types of crying, high describes the pitch. The Russian text says it directly."
+        },
+        {
+          "text": "Step 3: The NHS explicitly includes not making sense among the emergency signs for people aged 5 and over. Step 1 covers confusion and slurred speech, but neither language explicitly covers speech that makes no sense despite clear articulation.",
+          "resolution": "Not changed. Step 1 lists confusion and slurred speech for every age."
+        },
+        {
+          "text": "Step 3: The card confines increased sleepiness and difficulty waking to children under 5 and omits seizures entirely. The NHS lists all three as possible sepsis symptoms in babies and children without that age restriction.",
+          "resolution": "Not added here. NHS lists these as symptoms, but not among its criteria for an emergency call at this age. Step 1 already sends any suspected sepsis to emergency services."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "7617580425aa1fb8",
+      "findings": [
+        {
+          "text": "Step 2: NHS lists a seizure as a symptom in babies and children and repeated vomiting under 5 years. Neither sign is in the card.",
+          "resolution": "Not added here. NHS lists these as symptoms, but not among its criteria for an emergency call at this age. Step 1 already sends any suspected sepsis to emergency services."
+        }
+      ]
     }
   ],
   "decision": null

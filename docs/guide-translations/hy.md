@@ -782,3 +782,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `wood-stove/steps/2/text` | The smoke alarm instruction limits outside placement to bedrooms, losing the separate requirement for all sleeping areas. | Updated the translation to match the English source. |
 | OpenAI | `carbon-monoxide-prevention/steps/1/text` | The wording specifies sound sensors, which can mean devices that detect sound, instead of carbon monoxide alarms that emit an audible warning. | Updated the translation to match the English source. |
 | OpenAI | `generator-safety/steps/5/text` | The wording specifies sound sensors instead of carbon monoxide alarms that emit an audible warning. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+Fumes now include gas and vapor. Dry chemicals are brushed off. The sentence about shivering is complete. The last wording corrections had no second check.
