@@ -35,10 +35,12 @@ The index compares groups of three, four and five letters. The value of a guide 
 
 | Use | Rule |
 | --- | --- |
-| An answer | The value is at least 0.35, the guide has at least 60 % of the words of the question by weight, and the nearest guide of all is also an answer. An urgent guide is never an answer to an ordinary question. It stays in the part "In danger now?". |
+| An answer | The value is at least 0.35, the guide has at least 50 % of the words of the question by weight, and the nearest guide of all is also an answer. An urgent guide is never an answer to an ordinary question. It stays in the part "In danger now?". |
 | A sign of danger | A weak sign, which is a search name or a near phrase, needs a nearest guide with a value of at least 0.15, and guides for danger need 30 % of the values of the first five. A word for a state such as "unconscious" needs no confirmation. |
 | Danger without a sign | The nearest guide is an answer about danger, and guides for danger have 60 % of the values. The guides about coercion do not count, because a station or an airport is near them. |
 | The first urgent guide | The nearest urgent guide with a value of at least 0.3 and at least 70 % of the value of the nearest guide. A guide that the text names is before it if its value is at least 70 % of it: "a person is choking" is not about a baby. |
+
+The index also has about 335 ordinary questions for each language in [OrdinaryQuestions.json](../Luchina/Resources/OrdinaryQuestions.json), for example about prices, repairs, cooking and software. No guide answers them. If one of them is nearer than each phrase of a guide, the question has no answer in a guide. They do not change the value of a guide, and they never remove a sign of danger that the words give. Do not add a question here to correct one result. Add examples of a subject that the list does not have.
 
 A library is a building and also a collection of saved files. The two guides about an offline library are an answer only if the question also has a word about files, such as "offline", "download" or "internet": "When was the library built?" does not find them.
 
@@ -50,11 +52,15 @@ An optional package has EmbeddingGemma 2, a model that compares the meaning of t
 
 [MeaningModel](../Luchina/Features/Search/MeaningModel.swift) runs the model on the processor with [LiteRT-LM](DEPENDENCIES.md). It works for English and Russian, the languages with an index:
 
-- It compares the question with the title and the scope of each guide and with each example phrase, in both languages. The nearest text of a guide gives its value.
-- The index adds five times this value to its own value. A constant start and scale then keep the limits of the index. In addition, a guide with a common value of at least 0.5 is an answer without common words. The two used sets of questions gave these numbers.
+- It compares the question with the title and the scope of each guide, with each example phrase and with the ordinary questions, in both languages. Near texts of one guide count together. A text that is 0.03 farther has about a third of the weight, so some near texts are better than one.
+- The index adds five times this value to its own value. A constant start and scale then keep the limits of the index.
+- A guide is an answer if it is near the question and nearer than the ordinary questions. Two times its value, without the value of the ordinary questions and with 17 % of the value of the letters, must be at least 0.97.
+- The 30 nearest texts of all guides and ordinary questions decide together about danger, with the same weights. The model marks the question as urgent if texts about danger have more than 65 % of the weight. One wrong neighbour does not decide.
 - The model can add the mark for an urgent question, but it never removes a mark that the words give.
+- The model compares the question with the six best passages of the books. A value of at least 0.84 is sufficient evidence, for example for "boat" and "ferry". The value must not be more than 0.05 below the nearest guide, and the passage must have the names and the numbers of the question. Such a passage is only for reading: the app writes no text from it, because no rule compared the words. The app knows a name only by its capital letter, so a name in small letters does not stop such a passage.
+- The four used sets of questions gave these numbers.
 - `vectors.bin` in the package has the first 256 numbers of the value of each text, with 8 bits for each number, and the start of the SHA-256 of the text. A text that the package does not know gets its value on the iPhone one time. Thus, a changed text in the app never uses an old value. A guide that a package of guides updated uses its text in the app, as in the index. The iPhone does not calculate values in low power mode or when it is hot.
-- The model opens with the screen and closes with it, in the background and after a memory warning. A question waits at most one second for the model. After this time, the app uses the words only.
+- The model opens with the screen and closes with it, in the background and after a memory warning. A question waits at most one second for the model, and the passages of the books at most one second more. The urgent guide and the call do not wait for the books. After this time, the app uses the words only.
 - The question stays on the iPhone. The log of the library is off.
 
 ## Urgent and medical subjects
