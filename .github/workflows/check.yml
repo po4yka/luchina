@@ -108,10 +108,15 @@ jobs:
             # CoreSimulator can lose the status of the disk image during registration.
             grep -Fq 'Error Domain=DVTDownloadableErrorDomain Code=32 ' "$log" || exit 1
             echo "::warning::CoreSimulator lost the image status. Try the installation once more."
-            install_runtime
+            # This fails with code 70 if the image is already there. The check below decides.
+            install_runtime || true
           fi
-          xcrun simctl list runtimes --json | jq -e '
-            any(.runtimes[]; .identifier == "com.apple.CoreSimulator.SimRuntime.iOS-27-3" and .isAvailable == true)'
+          is_available() {
+            xcrun simctl list runtimes --json | jq -e '
+              any(.runtimes[]; .identifier == "com.apple.CoreSimulator.SimRuntime.iOS-27-3" and .isAvailable == true)'
+          }
+          for _ in {1..12}; do is_available && break; sleep 5; done
+          is_available
       - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj
       # Linux skips this test. The tool uses files of the app, so a change of the app can break its build.
       - run: python3 -B -m unittest discover -s scripts/tests -p test_package_tool.py
