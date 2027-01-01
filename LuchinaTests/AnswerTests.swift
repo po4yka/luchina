@@ -604,6 +604,25 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(!subjects.namesDanger(ordinary) && subjects.namesDanger(danger))
     }
 
+    @Test func partialTitlesComeAfterFullQueries() {
+        let queries = AnswerFinder.queries(["university", "timetable", "12"])
+        #expect(queries.first == "university timetable 12")
+        #expect(queries.suffix(2) == ["univ", "time"])
+        #expect(!AnswerFinder.queries(["987654321"]).contains("9876"))
+    }
+
+    @Test func aBookParaphraseIsOnlyForReading() async throws {
+        for (app, query, pageID) in [(english, "Where can I purchase bread?", "market"), (russian, "Где купить хлеб?", "market")] {
+            let result = try await ask(query, app, books: [book(app.language.rawValue)])
+            let first = try #require(result.passages.first)
+            let sources = result.passages.map { "\($0.title) \($0.isEnough)" }
+            #expect(first.isEnough, "\(query) \(sources) guide: \(result.hasGuide)")
+            #expect(page(first) == pageID, "\(query), \(first.title)")
+            #expect(!first.isForModel, "\(query)")
+            #expect(result.evidence.isEmpty, "\(query)")
+        }
+    }
+
     @Test(arguments: ["en", "ru"]) func controlQuestions(_ language: String) async throws {
         let sets = try #require(JSONDecoder().decode([String: [String: [[String]]]].self, from: resource("answer-questions", "json"))[language])
         let app = language == "en" ? english : russian
@@ -634,12 +653,7 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         errors.forEach { print("ANSWERS   ", $0) }
         for (kind, target) in targets + [("review", 1)] {
             let rate = Double(good[kind, default: 0]) / Double(total[kind, default: 1])
-            if kind == "useful" {
-                #expect(rate >= 0.54, "\(rate): \(errors)")
-                withKnownIssue("LUC-076 is partial: the rate of useful answers is below the target") { #expect(rate >= target, "\(rate): \(errors)") }
-            } else {
-                #expect(rate >= target, "\(kind) \(rate): \(errors)")
-            }
+            #expect(rate >= target, "\(kind) \(rate): \(errors)")
         }
     }
 }

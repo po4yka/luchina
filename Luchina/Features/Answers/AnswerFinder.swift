@@ -160,7 +160,11 @@ final class AnswerFinder {
             confirmed = await withTaskCancellationHandler { await work.value ?? [] } onCancel: { work.cancel() }
         }
         guard number == self.number else { return }
-        next.passages = await Task.detached(priority: .userInitiated) { [confirmed] in Self.rank(question, all, confirmed: confirmed, language: app.language.rawValue) }.value
+        next.passages = await Task.detached(priority: .userInitiated) { [confirmed, fromBooks] in
+            let matches = bookMatches(question: question, passages: fromBooks.map(\.input), language: app.language.rawValue)
+            let sources = confirmed.union(matches.map { fromBooks[Int($0)].id })
+            return Self.rank(question, all, confirmed: sources, answers: found.4, language: app.language.rawValue)
+        }.value
         guard number == self.number else { return }
         if found.4 == nil, let first = next.passages.first, case let .step(guide, _) = first.target {
             next.hasGuide = first == first.safeEntry ? found.2.contains(guide.id) : found.3?.guide.id == guide.id
@@ -178,10 +182,13 @@ final class AnswerFinder {
             return Self.rank(question, steps, language: app.language.rawValue).first ?? steps.first
         }
         if let answers = found.4 {
-            for index in next.passages.indices {
-                if case let .step(guide, _) = next.passages[index].target, !answers.contains(guide.id), GuideSearch.bundled.contains(guide.id) { next.passages[index].isEnough = false }
+            let direct = !found.2.isDisjoint(with: answers) || steps.contains(where: \.isEnough)
+            if !next.isUrgent, !direct, let first = next.passages.first, !first.isGuide, first.isEnough,
+               !isAboutHealth(text: question, language: app.language.rawValue) {
+                next.passages.insert(contentsOf: steps, at: 1)
+            } else {
+                next.passages = steps + next.passages
             }
-            next.passages = steps + next.passages
             next.hasGuide = !steps.isEmpty
         }
         var seen = Set<String>()
@@ -194,11 +201,17 @@ final class AnswerFinder {
         (result, isSearching) = (nil, false)
     }
 
-    nonisolated static func rank(_ question: String, _ all: [AnswerPassage], confirmed: Set<String> = [], language: String) -> [AnswerPassage] {
+    nonisolated static func rank(_ question: String, _ all: [AnswerPassage], confirmed: Set<String> = [],
+                                 answers: [String]? = nil, language: String) -> [AnswerPassage] {
         let ranked = rankPassages(question: question, passages: all.map(\.input), language: language).map { item in
             var passage = all[Int(item.index)]
             passage.isEnough = item.isEnough
-            if !item.isEnough, confirmed.contains(passage.id) { (passage.isEnough, passage.isForModel) = (true, false) }
+            if let answers, case let .step(guide, _) = passage.target, GuideSearch.bundled.contains(guide.id), !answers.contains(guide.id) {
+                passage.isEnough = false
+            }
+            if !item.isEnough, !passage.isGuide, confirmed.contains(passage.id) {
+                (passage.isEnough, passage.isForModel) = (true, false)
+            }
             return passage
         }
         var known = Set<String>()
@@ -281,7 +294,10 @@ final class AnswerFinder {
         var all = [words.joined(separator: " ")]
         if words.count > 2 { all += words.indices.map { skip in words.indices.filter { $0 != skip }.map { words[$0] }.joined(separator: " ") } }
         if words.count > 1 { all += words.sorted { $0.count > $1.count }.prefix(4) }
-        return all.filter { !$0.isEmpty }
+        let prefixes = words.filter { $0.count >= 7 && $0.allSatisfy(\.isLetter) }.prefix(2)
+        all += prefixes.map { String($0.prefix(4)) }
+        var seen = Set<String>()
+        return all.filter { !$0.isEmpty && seen.insert($0).inserted }
     }
 
     private nonisolated static func start(_ text: String) -> String {
