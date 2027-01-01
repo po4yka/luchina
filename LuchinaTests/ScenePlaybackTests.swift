@@ -448,13 +448,13 @@ import UIKit
         // Count the promised gallery entries before filtering by content. Otherwise a stale
         // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
-        #expect(additional.count == 324)
+        #expect(additional.count == 340)
         for scene in all {
             let source = try #require(sources[scene.id])
             #expect(studies.contains(scene) == !review.withdrawals.contains(source.guide, source.version),
                     "Check the current step for \(scene.id)")
         }
-        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 105)
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 118)
         for scene in current {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

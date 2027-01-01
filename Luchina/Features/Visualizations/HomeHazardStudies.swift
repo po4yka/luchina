@@ -197,6 +197,7 @@ extension SceneDrawing {
     }
 
     mutating func snowVent(_ t: Float) {
+        contact([0, -0.105, 0.25], width: 3.51, depth: 2.92)
         box([0, -0.05, 0.25], [2.9, 0.1, 2.3], .sage)
         for i in 0 ..< 9 { box([0, 0.11 + 0.22 * Float(i), -0.6], [2.7, 0.2, 0.3], .clay) }
         glassPane([-0.72, 1.42, -0.43], width: 0.62, height: 0.6)
