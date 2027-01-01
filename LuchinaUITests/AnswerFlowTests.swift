@@ -100,6 +100,7 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(any("answers.urgent").appears())
         XCTAssertFalse(any("answers.write").exists)
         XCTAssertTrue(any("answers.urgent.guide").appears())
+        XCTAssertTrue(any("answers.urgent.guide").label.contains("CPR for an adult"))
         let notice = any("answers.review")
         XCTAssertTrue(notice.appears())
         XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.urgent.guide").frame.minY)

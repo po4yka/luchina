@@ -164,6 +164,18 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
     }
 
     /// The rule for the first guide must not select the method for a baby.
+    @Test(arguments: [(AppLanguage.english, "he is not breathing", "cpr-adult"), (.english, "she is not breathing", "cpr-adult"),
+                      (.english, "my father is not breathing", "cpr-adult"), (.english, "my mother is not breathing", "cpr-adult"),
+                      (.russian, "Он не дышит!", "cpr-adult"), (.russian, "Она не дышит", "cpr-adult"),
+                      (.russian, "Папа упал и не дышит", "cpr-adult"), (.russian, "Мама упала и не дышит", "cpr-adult"),
+                      (.english, "baby is not breathing", "cpr-child"), (.english, "child pulled from pool not breathing", "after-drowning"),
+                      (.english, "electric shock not breathing", "electric-shock")])
+    func absentBreathingKeepsTheReportedContext(_ language: AppLanguage, _ question: String, _ id: String) async throws {
+        let result = try await ask(question, AppLocale(language: language, region: "001"), books: [])
+        #expect(result.isUrgent && result.needsReview && result.urgent?.id == id)
+        #expect(result.evidence.isEmpty)
+    }
+
     @Test func aGuideForABabyIsNotFirstForAnotherPerson() async throws {
         let person = try await ask("a person is choking", books: [], library: everyGuide)
         #expect(person.urgent?.id == "choking")
@@ -478,8 +490,9 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(!foreign.isEnough && foreign.guides.isEmpty, "\(foreign.guides.map(\.id))")
         // A guide that the user cannot open is not a link.
         let visible = Set(Guide.catalog(english, library: everyGuide).map(\.id))
+        let search = GuideSearch(english, library: everyGuide)
         for phrases in try #require(GuidePhrases.bundled["en"]).values {
-            #expect(GuideSearch(english, library: everyGuide).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
+            #expect(search.near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
         }
     }
     @Test(arguments: [("en", "the lake looks like green paint", "algae-water"), ("ru", "озеро стало похоже на зелёную краску", "algae-water"),
@@ -592,8 +605,11 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         let app = language == "en" ? english : russian
         let books = try [book(language)]
         var good: [String: Int] = [:], total: [String: Int] = [:], visible = 0, errors: [String] = []
+        let finder = AnswerFinder()
+        finder.prepareSubjects(for: app)
         for item in sets.sorted(by: { $0.key < $1.key }).flatMap(\.value) {
-            let result = try await ask(item[0], app, books: books, library: everyGuide)
+            await finder.ask(item[0], app: app, library: everyGuide, packages: books)
+            let result = try #require(finder.result)
             let expected = item[1], first = String(expected.prefix { $0 != ":" }), kind = ["urgent", "review", "none"].contains(first) ? first : "useful"
             // No generated text for a dangerous subject, also if the app has no guide for it.
             if ["urgent", "review"].contains(kind) { #expect(result.evidence.isEmpty, "\(item[0])") }
