@@ -277,6 +277,26 @@ The required query `asthma-attack|choking` does not accept `difficulty-breathing
 - No subagent could check the names of functions in iOS and other apps.
 - The second model did not read the catalogs that the scope does not name, or `Luchina/Resources/Phrasebook/pt.json`. This phrasebook did not change.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The restriction on cooking or burning anything without a chimney or vent is narrowed to a heating stove or fireplace, omitting cooking stoves. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/2` | The search phrase changes a heater into a water heater, narrowing the intended equipment category. | Corrected the search query. |
+| OpenAI | `chimney-fire/steps/1/text` | The wording can be understood as allowing a quick inspection or damper adjustment. The source prohibits delaying evacuation for either action. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/0/choices/2/label` | Smoke exposure is narrowed to smoke inhalation, potentially excluding people who were exposed but are unsure whether they inhaled smoke. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/0/choices/3/label` | The condition for proceeding to the food check excludes only smoke inhalation instead of all smoke exposure. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/5/choices/0/label` | Smoke exposure is narrowed to smoke inhalation, potentially excluding people who were exposed but are unsure whether they inhaled smoke. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/8` | The search phrase loses the explicit LPG reference and changes moving a burning cylinder into the less specific act of handling it. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/12` | The translation loses the fact that gas continues to escape without stopping after the cylinder was knocked over. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/14` | The search phrase omits propane, which identifies the specific fuel involved in the fire exposure. | Corrected the search query. |
+| OpenAI | `gas-leak-outside/phrase/2` | The Portuguese sentence can attribute the loud noise to the excavator instead of the damaged gas pipe. | Corrected the search query. |
+| OpenAI | `generator-safety/phrase/0` | The translation asks about keeping a generator in a garage, losing the critical distinction between storing it and running it. | Corrected the search query. |
+| OpenAI | `generator-safety/phrase/8` | The search phrase omits the petrol fuel type specified in the source. | Corrected the search query. |
+| OpenAI | `generator-safety/phrase/8` | The translation identifies the exhaust pipe near the window rather than the exhaust fumes from our generator. | Corrected the search query. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

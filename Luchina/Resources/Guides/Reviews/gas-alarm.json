@@ -1,0 +1,226 @@
+{
+  "content": "3ddd07b7dcd5b83f",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c307db3d2fa2e71a",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check how to identify an alarm, maintenance intervals and accessible alerts. Some detector passages were missing.",
+          "resolution": "Use the device manual only after clearance. A single sound pattern cannot cover all models. The DuPont and USFA sources distinguish alarms from service warnings. The later guide prohibits silencing a smoke alarm by removing the battery."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5785668935cf51ff",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check uncertain signals, battery removal, test intervals and accessible alerts. Several passages were incomplete.",
+          "resolution": "The card treats an unknown possible emergency as a reason to leave. Added the USFA battery warning. DuPont and USFA cover maintenance and accessible alerts. Follow the model instructions after danger is ruled out."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18851304d7921229",
+      "findings": [
+        {
+          "text": "Step 1: For a possible combustible-gas alarm, explicitly prohibit smoking, vaping, operating appliances and using flashlights. The current list does not cover all ignition sources identified by natural and odor. Steps 1–2: Add the instruction not to approach the sounding propane detector or investigate the carbon monoxide source. State that return after a carbon monoxide alarm requires professional correction of the problem. Step 3: The supplied tones excerpt does not establish that a short chirp indicates end of service life, and the supplied smoke passage does not establish the visual or vibrating alert recommendation. Supply the missing passages.",
+          "resolution": "Added electrical equipment, smoking, vaping, no investigation and permission for return. The DuPont alarm page describes chirping after a battery change. USFA describes accessible alerts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "445f64e7bd44193c",
+      "findings": [
+        {
+          "text": "Step 1 — The natural-gas detector instructions explicitly prohibit starting a car near the leak. The card limits ignition precautions to indoor activities and omits this outdoor hazard. Step 3 — Missing evidence. The supplied excerpts do not establish that a short chirp indicates end of service life. The Con Edison manual describes LED patterns for that condition. Verify the audible indication separately. Step 3 — Missing evidence for the specific recommendation to use visual or vibrating alerts. The supplied smoke-alarm passage establishes the hearing-accessibility problem but does not specify those solutions.",
+          "resolution": "Added the vehicle warning from Connecticut PURA. The full USFA and DuPont pages describe accessible devices and end of service life. Device instructions take precedence for individual signal patterns."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f2c429d2a387f525",
+      "findings": [
+        {
+          "text": "Step 1 — For carbon monoxide alarms, responder permission alone omits Health Canada's requirement that a professional correct the problem before return. Distinguish carbon monoxide clearance from other alarm types. Step 1 — The vehicle restriction covers starting a car only. Connecticut guidance also prohibits operating or positioning vehicles and powered equipment wherever leaking gas may be present. Step 3 — Missing evidence. The supplied excerpts do not establish that a short chirp indicates end of service life or substantiate the visual and vibrating alert recommendations. Verify both claims.",
+          "resolution": "The first step now covers powered equipment and parking. Step 2 requires correction of a carbon monoxide source. USFA describes accessible warning devices. DuPont describes the replacement indication."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7040b70e8c3ee16b",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly cover a gas smell without an alarm. Con Edison and the propane guidance warn against waiting for a detector or relying on automatic notification. Step 3: Missing evidence. The supplied excerpts establish low-battery warnings and model-specific end-of-life indicators, but do not establish that a short audible chirp can indicate end of service life. Step 3: Clarify that users must not disconnect or replace batteries in supplier-maintained gas detectors. The supplied Con Edison manual requires supplier replacement for its model.",
+          "resolution": "The first step now includes gas smell. The last step excludes supplier-maintained units from battery replacement. DuPont distinguishes continued chirping after a battery replacement. The user must confirm the pattern in the device manual."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c04e60175224e756",
+      "findings": [
+        {
+          "text": "Steps 1–2: For natural gas alarms, the detector manual requires the leak source to be found and corrected before re-entry. The card explicitly requires correction only for carbon monoxide. Step 3: Missing evidence. The excerpts associate end of service life with specific indicator patterns but do not establish that a short chirp alone can indicate expiry. Supply a supporting alarm manual. Step 3: Missing evidence. The supplied passages do not establish the recommendation for visual or vibrating alerts. Supply the relevant accessibility guidance.",
+          "resolution": "Added correction of the source before return. The alarm guide defers to the device manual. DuPont explains low battery and chirping after replacement. USFA describes strobe lights and vibrating devices."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4b4b57120b079e29",
+      "findings": [
+        {
+          "text": "Step 1: Both languages restrict the phone and ignition-source prohibition to indoors. Con Edison also requires leaving an outdoor leak area before using a phone or anything that could spark. Step 3: The general battery-replacement instruction precedes the exception for supplier-maintained detectors. Put that exception first to prevent users from disconnecting a sealed or utility-maintained detector. Step 3: The supplied excerpts do not establish visual or vibrating alerts for hearing loss. Obtain the relevant accessibility passage.",
+          "resolution": "The warning now covers outdoor leaks and the supplier exception precedes battery changes. USFA smoke alarms guidance covers accessible alerts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8a7ca32ac32ba53d",
+      "findings": [
+        {
+          "text": "Step 1 (Russian): «Не включайте технику» prohibits starting equipment but omits operating equipment already running. Match the broader English prohibition and explicitly include starting vehicles. Step 2: The carbon monoxide branch omits urgent medical advice after suspected exposure and before re-entry. Professional correction of the source alone does not satisfy both NHS and Health Canada guidance. Step 3 (missing evidence): The supplied excerpts do not establish the specific recommendation for visual or vibrating alerts. Provide the relevant accessibility guidance.",
+          "resolution": "The Russian warning now covers using equipment as well as starting it. Added urgent medical advice. USFA describes strobe and vibrating alerts."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "85b767d3bdf6cfec",
+      "findings": [
+        {
+          "text": "Step 1 — Both versions direct everyone outside but omit the outdoor-leak case. Con Edison explicitly requires leaving the affected area even when already outside. Clarify that reaching the doorway is insufficient. Step 2 — Both versions mention urgent medical advice separately from CO re-entry clearance. NHS requires obtaining that advice before returning after suspected poisoning, even if the source has been corrected. Step 2 — Both versions omit the distinction between permission to return and permission to reuse gas equipment. The supplied propane guidance requires professional inspection before reuse, and Connecticut prohibits restoring shut-off gas yourself.",
+          "resolution": "Added outdoor withdrawal, professional clearance, the medical condition for return and a separate check before appliance reuse."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "275d8c87b07ec4f7",
+      "findings": [
+        {
+          "text": "Stay low in smoke, include exposure without symptoms and check the battery rule.",
+          "resolution": "Added both instructions and clarified exposure. Only supplier-maintained alarms go to the supplier for service. For other alarms follow the model instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "275d8c87b07ec4f7",
+      "findings": [
+        {
+          "text": "Add the gas emergency service and smoke exit guidance.",
+          "resolution": "Added both instructions and clarified exposure. Only supplier-maintained alarms go to the supplier for service. For other alarms follow the model instructions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "030112350c0ac9c9",
+      "findings": [
+        {
+          "text": "Step 1, both languages: explicitly prohibit using a lift when a gas leak is possible. Connecticut's gas-leak instructions prohibit elevators, and the general electrical-equipment warning may not adequately communicate this evacuation hazard.",
+          "resolution": "Added the lift restriction and the full propane system check from PERC, step 6. USFA describes strobes and pillow shakers."
+        },
+        {
+          "text": "Step 2, both languages: for a suspected propane leak, require a professional check of the entire propane system before reuse. PERC's instruction extends beyond the apparently affected appliances.",
+          "resolution": "Added the lift restriction and the full propane system check from PERC, step 6. USFA describes strobes and pillow shakers."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "030112350c0ac9c9",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied US Fire Administration excerpt does not contain the cited text on accessible alarms, so the advice on visual or vibrating alerts in step 3 could not be checked.",
+          "resolution": "Added the lift restriction and the full propane system check from PERC, step 6. USFA describes strobes and pillow shakers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ddd07b7dcd5b83f",
+      "findings": [
+        {
+          "text": "Evidence gap in step 2: The supplied NHS excerpt does not establish the requirement for urgent medical advice before returning after asymptomatic CO exposure.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
+        },
+        {
+          "text": "Evidence gap in step 3: The supplied Con Edison manual specifies detector replacement for a low battery but does not establish the supplier-only maintenance rule.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "3ddd07b7dcd5b83f",
+      "findings": [
+        {
+          "text": "Evidence gap, not a finding: step 2 (EN and RU) says to get urgent medical advice before returning, even without symptoms. The supplied NHS excerpt shows only 'you think you might have symptoms', and its exposure list is cut off after 'exposed to carbon monoxide and:'. No supplied passage shows 'before returning' or 'even without symptoms'. The advice is conservative and contradicts nothing supplied.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
+        },
+        {
+          "text": "Evidence gap, not a finding: step 3 (EN and RU) says to contact the supplier about a supplier-maintained detector, and not to disconnect it or change its battery. The supplied Con Edison manual excerpt says only to replace the detector when its battery is low. The passage for the supplier instruction is not in the supplied text.",
+          "resolution": "NHS advises medical help as soon as possible and before return for suspected poisoning. Treat possible exposure cautiously, even before symptoms. The Con Edison detector manual prohibits tampering with the battery. The supplier instruction applies only to supplier-maintained units."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

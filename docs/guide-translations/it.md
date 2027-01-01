@@ -148,6 +148,22 @@ This was a model check of known defects, not a full or professional review.
 
 On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the waiting message, the end of the scan, the uncertain delivery and the name of the team. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
 
+## Gas, carbon monoxide and stove heating
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
+
+| Model vendor | Guide and field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `after-earthquake/steps/5/text` | “Elettrodomestici” narrows the restriction to household appliances and may exclude other equipment that could ignite leaking gas. | Updated the translation. |
+| OpenAI | `carbon-monoxide/steps/1/text` | “Risponde poco” implies some response and can exclude an unresponsive person who is breathing normally from the positioning instruction. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/phrase/4` | The search phrase loses both the heating-season context and the specific risk of gas poisoning. | Updated the translation. |
+| OpenAI | `chimney-fire/steps/2/text` | The inspection and repair requirement is tied only to reusing the stove, leaving reuse of the flue itself unclear. | Updated the translation. |
+| OpenAI | `gas-leak-outside/steps/2/text` | “Svenimenti” limits collapse to fainting, which can exclude collapse without loss of consciousness. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The text now says to leave the area immediately without touching the controls.
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

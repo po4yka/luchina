@@ -323,6 +323,32 @@ A person who speaks Romanian must decide these items:
   `answers.ORDINARY`, use the words of the second vendor. They did not get another check.
 - The phrasebook was not compared again.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `after-earthquake/steps/5/text` | The generator restriction applies only to starting it, while the source requires outdoor operation at the specified distances throughout use. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/steps/3/text` | The specified generator clearances are expressed as requirements for starting the generators rather than operating them. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/phrase/2` | The tent porch is reduced to the entrance, losing the enclosed vestibule cooking scenario. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/steps/1/text` | The recovery-position instruction describes only a weak response and can exclude an unresponsive person who is breathing normally. | Updated the translation to match the English source. |
+| OpenAI | `chimney-fire/phrase/4` | The translation adds the chimney as the confirmed source of the flames. The search phrase only reports flames above the roof. | Corrected the search query. |
+| OpenAI | `cook-without-power/steps/4/text` | The prohibition on touching controls is narrowed to buttons or knobs, potentially excluding other controls. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/3` | The search phrase omits the specified fuel, butane. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/7` | The portable stove associated with the cylinder is omitted from the search scenario. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/8` | The LPG qualifier is missing, losing a specific fuel search term. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/11` | The translation changes an imminent intention to cook into a past intention, losing the immediate timing of the hazard. | Corrected the search query. |
+| OpenAI | `gas-cylinder-safety/steps/1/text` | The pressure relief valve instruction narrows combustible items to flammable items, potentially excluding materials that burn less readily. | Updated the translation to match the English source. |
+| OpenAI | `gas-leak-outside/scope` | The scope is narrowed from anywhere outside a flat to its doorway. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/steps/5/text` | Feeling sick is narrowed to nausea, potentially excluding other symptoms of illness during a gas leak. | Updated the translation to match the English source. |
+| OpenAI | `light-and-heat-without-power/steps/6/text` | The heater clearance applies to all combustible materials. The translation narrows it to flammable materials. | Updated the translation to match the English source. |
+| OpenAI | `medical-devices-without-power/steps/2/text` | The prohibition covers starting a generator indoors but does not explicitly prohibit operating an already running generator there. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/0/text` | The translation prohibits connecting another appliance but does not cover using an existing shared flue. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/1/text` | The clearance requirement is narrowed from all combustible materials to flammable materials. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/4/text` | The prohibition on any liquid that burns is narrowed to flammable liquids, potentially excluding less readily ignitable combustible liquids. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/7/text` | A nonflammable surface is not necessarily noncombustible. The source requires a surface that cannot burn. | Updated the translation to match the English source. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

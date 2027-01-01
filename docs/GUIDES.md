@@ -221,6 +221,7 @@ The following sources use technical dates in `published`. Use the source keys in
 | 2026-12-26 | Date checked | `dohtoilet` in [no-running-water](../Luchina/Resources/Guides/no-running-water.json) (Washington State Department of Health) |
 | 2026-12-29 | Date checked | `dohtoilet` in the other guides (Washington), `kctoilet` (King County), `seattle`, `portland`, `sewer` (Sunnyvale), `livonia`, `sanj` (San Joaquin County) |
 | 2026-12-29 | Date checked | `phila` (Philadelphia Water Department), `frost` (Henrico County), `station` (Alaska), `ge` (United Water Supply Company of Georgia) |
+| 2026-12-30 | Date checked | `firecall` ([North Yorkshire Fire and Rescue Service](https://www.northyorksfire.gov.uk/contact/making-a-999-call/)) in [gas-cylinder](../Luchina/Resources/Guides/gas-cylinder.json) and [gas-cylinder-fire](../Luchina/Resources/Guides/gas-cylinder-fire.json) |
 
 ## Discreet guides
 

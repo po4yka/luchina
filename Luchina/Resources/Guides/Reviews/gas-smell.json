@@ -1,5 +1,5 @@
 {
-  "content": "93bb752060dcf4ec",
+  "content": "cb487a4cf98758df",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -352,6 +352,69 @@
       "version": 2,
       "date": "2026-12-29",
       "content": "93bb752060dcf4ec",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "63233df22797e41e",
+      "findings": [
+        {
+          "text": "Align the call triggers and include dispatcher instructions and the trauma exception.",
+          "resolution": "Steps 1 and 4 now give the same emergency triggers. Step 7 uses RCUK recovery and dispatcher guidance. The date stays with the named source. The separate medical disclaimer remains."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 3,
+      "content": "63233df22797e41e",
+      "findings": [
+        {
+          "text": "Clarify the strong smell and hissing branch, trauma and the meaning of the check date.",
+          "resolution": "Steps 1 and 4 now give the same emergency triggers. Step 7 uses RCUK recovery and dispatcher guidance. The date stays with the named source. The separate medical disclaimer remains."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "76e2b08c05f22d3a",
+      "findings": [
+        {
+          "text": "Steps 1 and 6, both languages: explicitly call emergency medical services immediately from safety if anyone develops symptoms. With a faint smell and a responsive but dizzy person, the current call sequence can leave the gas service as the only service contacted. SOCAR directs an immediate ambulance call for symptoms.",
+          "resolution": "SOCAR requires urgent medical help for symptoms. Steps 1 and 6 now say to call an ambulance immediately from safety."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "76e2b08c05f22d3a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cb487a4cf98758df",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "cb487a4cf98758df",
       "findings": []
     }
   ],

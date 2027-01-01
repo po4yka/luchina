@@ -128,6 +128,59 @@ The translation does not correct these problems.
 - `food-dates` and `food-supply` use rules of the United Kingdom. `kitchen-cleaning` and `infant-feeding` use rules of the United States.
 - `doxing` and `doxxing` are two almost equal guides.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `carbon-monoxide-prevention/steps/10/text` | "Outlets" (exhaust outlets) is translated as "çykalgalary", which means exits and is used for building exits elsewhere in this set. The instruction to keep exhaust outlets clear of dirt, snow and ice is lost. "Duýduryjy jaň etse" can also be read as the alarm phoning. the rest of the set uses "signal berse". | Updated the translation to match the English source. |
+| Anthropic | `carbon-monoxide-prevention/phrase/4` | The translation omits "so no one gets gassed". Only a generic query about preparing a flat for the heating season remains, so the poisoning-prevention search intent is lost. | Corrected the search query. |
+| OpenAI | `camping-carbon-monoxide/terms` | The search terms omit the gas burner, grill and camper, which are distinct equipment and shelter searches. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/steps/3/text` | The wording for downwind windows and doors is unclear and can be understood as referring to windows below the generator. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/steps/1/text` | Gasping is described as infrequent convulsive breathing. This can make recognition of gasping depend on seizure-like movements. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/14` | The search substitutes confirmed carbon monoxide terminology for unspecified fumes and omits the shared home setting. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/0/text` | Suspected exposure is narrowed to the reader personally inhaling gas. Exposure of another person must also trigger evacuation. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/1/text` | A general check of alarms and batteries does not clearly require a functional alarm test. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/4/text` | The prohibition on using a cooker or oven for heating is narrowed to warming oneself. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The prohibition on using a gas cooker or oven for heating is narrowed to warming oneself. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/0` | A generic gas detector search is narrowed to a carbon monoxide detector, which detects a different hazard from a combustible gas detector. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/2` | The search substitutes a boiler for a heater. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/4` | The search loses the poisoning-prevention intent and becomes a general heating-season preparation query. | Corrected the search query. |
+| OpenAI | `chimney-fire/steps/1/text` | The damper is described as a small lid or cap, which can be mistaken for the chimney cap. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/4/text` | The instruction to avoid touching controls is narrowed to stove knobs, excluding other controls. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/5/text` | The absolute prohibition on using water is narrowed to pouring water. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/9/speech` | The spoken warning describes infrequent convulsive breathing instead of gasping, which can delay recognition of cardiac arrest. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/10/text` | Gasping is described as infrequent convulsive breathing, and the CPR instruction uses only the broader term for resuscitation. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/10/speech` | The spoken warning describes infrequent convulsive breathing instead of gasping. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | Urgent medical advice after possible exposure is restricted to carbon monoxide, although the source covers possible exposure without that restriction. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/0/text` | The prohibition names electrical sockets instead of plugs, leaving the instruction about handling plugs unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/4` | The search omits the regulator and becomes a generic hose test query. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/8` | The search loses the LPG-specific fuel type. | Corrected the search query. |
+| OpenAI | `gas-cylinder-fire/steps/1/text` | The prohibition names electrical sockets instead of plugs. | Updated the translation to match the English source. |
+| OpenAI | `gas-leak-outside/steps/2/text` | Collapse is narrowed to falling with loss of consciousness, potentially excluding collapse without confirmed unconsciousness. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/steps/6/text` | Gasping is described as infrequent convulsive breathing, which can delay recognition of cardiac arrest. The CPR instruction also uses the broader term for resuscitation. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/steps/6/speech` | The spoken warning describes infrequent convulsive breathing instead of gasping. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/phrase/9` | The search changes a pilot light going out to a boiler flame going out, losing the specific fault and introducing an appliance. | Corrected the search query. |
+| OpenAI | `gas-smell/phrase/11` | The distinctive cabbage-like smell is lost from the search. | Corrected the search query. |
+| OpenAI | `generator-safety/steps/0/text` | Suspected exposure is narrowed to the reader personally inhaling gas. Exposure of another person must also trigger evacuation. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/5/text` | The translation does not clearly require functional alarm tests and describes automatic shutdown when carbon monoxide rises rather than when it reaches a high level. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/7/text` | Fuel storage is restricted only in relation to sources of fire, which does not clearly cover all ignition sources. Building openings are also described ambiguously as open areas. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/phrase/8` | The search substitutes smoke for engine exhaust, which can be present without visible smoke. | Corrected the search query. |
+| OpenAI | `light-and-heat-without-power/steps/0/text` | Suspected exposure is narrowed to the reader personally inhaling gas. Exposure of another person must also trigger evacuation. | Updated the translation to match the English source. |
+| OpenAI | `light-and-heat-without-power/steps/9/text` | The prohibition on using a cooker or oven for heating is narrowed to warming oneself. | Updated the translation to match the English source. |
+| OpenAI | `medical-devices-without-power/steps/2/text` | The oxygen precaution prohibits lighting a fire but does not clearly prohibit existing flames. | Updated the translation to match the English source. |
+| OpenAI | `power-cut/steps/2/text` | The prohibition on using a cooker or oven for heating is narrowed to warming oneself. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/3/text` | The flue damper is described as a small cap or lid, which can be mistaken for the chimney cap. | Updated the translation to match the English source. |
+| OpenAI | `sudden-confusion/steps/1/speech` | The spoken warning describes infrequent convulsive breathing instead of gasping, which can delay recognition of cardiac arrest. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/1/text` | The instruction does not identify the damper clearly. The word for a small lid can refer to another stove component. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/2/text` | The monthly instruction only says to check both alarm types and does not clearly require testing that they work. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/4/text` | The chimney damper is described as a small cap or lid. Confusing these components makes the opening and closing instructions unsafe. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/6/text` | The final instruction refers to an unspecified small lid immediately after discussing stove doors. This obscures which component must remain open. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/phrase/1` | The search refers to a pipe cap rather than the adjustable flue damper. | Corrected the search query. |
+| OpenAI | `gas-cylinder/steps/0/text` | The word “şyşlama” does not clearly convey the hissing sound that must be reported to responders. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/phrase/8` | The translation drops the power-generation function and refers to any petrol-powered device. | Corrected the search query. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

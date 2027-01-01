@@ -303,6 +303,32 @@ These points were not changed. The source text is not in the scope of a translat
 - The official pages in the section about sources were not read, because they did not open.
 - The Rust code did not run with the Greek words. A script outside the repository copied a part of its comparison and tried the test sentences.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `camping-carbon-monoxide/phrase/2` | The front part of a tent does not specifically identify the tent porch or vestibule. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/7` | The translation adds a gas-only restriction to the water heater search. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/20` | The translation omits using the lantern and leaves the timing unclear. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/1/text` | The masculine pronoun limits replacement to detectors and excludes batteries from the manufacturer's replacement instructions. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/4/text` | The prohibition on indoor use is narrowed to use inside the home. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/10/text` | The translation restricts outlets to those of the chimneys, potentially excluding other exhaust outlets. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/4` | The search loses both the heating-season context and the specific concern about poisoning by gas. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/7` | A gas appliance becomes a boiler of unspecified fuel type, changing the search scope. | Corrected the search query. |
+| OpenAI | `gas-cylinder/steps/0/text` | The prohibition on going back for someone is narrowed to re-entering a building to bring them out. A cylinder leak can also occur outdoors. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/3` | The search omits butane, the specific gas identified in the source. | Corrected the search query. |
+| OpenAI | `gas-leak-outside/steps/2/text` | Collapse is narrowed to fainting, which can exclude a person who collapses without losing consciousness. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/steps/5/text` | Feeling sick is narrowed to nausea. The instructions also restrict the prohibition on returning and the location report to people left indoors, although the guide covers outdoor leaks. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/5/text` | The masculine pronoun limits replacement to detectors and excludes batteries from the manufacturer's replacement instructions. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/phrase/0` | The Greek search can mean placing the generator in the garage without operating it, losing the specific running hazard. | Corrected the search query. |
+| OpenAI | `generator-safety/phrase/8` | The translation describes a generic petrol engine and loses the power-generation context. | Corrected the search query. |
+| OpenAI | `light-and-heat-without-power/steps/9/text` | The prohibition on indoor use is narrowed to use inside the home. | Updated the translation to match the English source. |
+| OpenAI | `power-cut/steps/2/text` | The prohibition on indoor use is narrowed to use inside the home. | Updated the translation to match the English source. |
+| OpenAI | `stove-smoke/phrase/4` | The Greek says fumes descend behind the chimney, changing the location and losing the reverse-flow hazard. | Corrected the search query. |
+| OpenAI | `interface/stove-smoke.names` | The search terms describe a smoking stove but omit the specific backdraft concept. | Updated the translation to match the English source. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

@@ -311,6 +311,32 @@ These defects were not changed.
 - `carbon-monoxide-prevention`, `distress-signals`, `frostbite` and `flood-at-home` repeat a step.
 - `local-outage` has a sentence only for Georgia in the text for all regions.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `after-earthquake/steps/4/text` | The translation can narrow serious illness to feeling very nauseated or unwell, potentially excluding other serious illnesses. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/13` | The search phrase omits the absence of alcohol consumption, a distinguishing clue for possible poisoning. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/14` | The translation substitutes generic gas for combustion fumes, which can shift search intent toward a fuel gas leak. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/20` | The translation asserts that the lantern caused the symptoms, whereas the source only establishes that symptoms followed its use. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/1/text` | The wording for every level can exclude the ground floor and basement. The replacement instruction also refers only to alarms, omitting batteries. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/8` | The search phrase changes the oven to a cooker, losing the specific appliance in the source. | Corrected the search query. |
+| OpenAI | `cook-without-power/steps/4/text` | The instruction to turn off the heat can be understood as switching off space heating rather than the cooking heat source. The prohibition on touching controls is also narrowed to buttons or knobs. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/2/text` | The feminine pronoun can refer to the replacement battery rather than the alarm, leaving it unclear which device must be tested. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/terms` | The search terms omit LPG and its Slovenian equivalent UNP, losing a specific fuel identifier. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/0/text` | The translation names electrical sockets instead of plugs, obscuring the prohibition on handling plugs near the leak. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/3` | The search phrase omits butane, the specific fuel identified in the source. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/4` | The source asks about testing the regulator hose. The translation expands the test to the regulator itself. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/8` | The search phrase loses the explicit LPG identifier. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/14` | The translation replaces propane with generic gas, losing the fuel-specific search intent. | Corrected the search query. |
+| OpenAI | `gas-cylinder-fire/steps/1/text` | The translation substitutes sockets for plugs, obscuring the restriction on handling electrical plugs near the cylinder. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/steps/2/text` | The extraneous reflexive particle makes the prohibition on adjusting appliance and thermostat settings grammatically unclear. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/5/text` | The wording for every level can exclude the ground floor and basement. The replacement instruction also refers only to alarms, omitting batteries. | Updated the translation to match the English source. |
+| OpenAI | `light-and-heat-without-power/steps/6/text` | The wording for every level can exclude the ground floor and basement from the required carbon monoxide alarm checks. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/2/text` | The wording for every level can exclude the ground floor and basement from the required smoke alarm coverage. | Updated the translation to match the English source. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

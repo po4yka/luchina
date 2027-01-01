@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 
 /// One field finds a guide, a place, a page of a book and a record of the plan. All data is synthetic, except the map of Andorra.
@@ -622,6 +623,35 @@ final class SearchFlowTests: XCTestCase {
             app.navigationBars.buttons.element(boundBy: 0).tap()
             XCTAssertTrue(card.appears())
             XCTAssertEqual(field.value as? String, query)
+        }
+    }
+
+    func testGasLeakShowsOneWarningAndTheExitWithLargeText() {
+        for (locale, query) in [("ru-GE", "утечка газа"), ("en-001", "gas leak"), ("en-GE", "gas leak"),
+                                ("de-DE", "Gasleck"), ("fr-FR", "fuite de gaz"), ("es-ES", "fuga de gas"),
+                                ("it-IT", "fuga di gas"), ("pl-PL", "wyciek gazu"), ("uk-UA", "витік газу"),
+                                ("ka-GE", "გაზის გაჟონვა")] {
+            launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            tap(any("public.urgent"))
+            search(query)
+            tap(any("guide.gas-smell"))
+            let warning = app.staticTexts["guide.callWarning"].firstMatch
+            let instruction = app.staticTexts["guide.instruction"].firstMatch
+            let next = app.buttons["guide.next"]
+            XCTAssertTrue(warning.appears() && instruction.appears() && next.appears(), locale)
+            XCTAssertFalse(any("guide.safeCall").exists, locale)
+            XCTAssertLessThan(instruction.frame.minY + 60, next.frame.minY, locale)
+            XCTAssertTrue(instruction.label.contains(warning.label), locale)
+            capture("Gas-leak-\(locale)")
+            if locale == "ka-GE", !AVSpeechSynthesisVoice.speechVoices().contains(where: {
+                $0.language.hasPrefix("ka-") && !$0.voiceTraits.contains(.isNoveltyVoice)
+            }) {
+                tap(any("guide.read"))
+                XCTAssertTrue(any("guide.voiceUnavailable").appears(), locale)
+                XCTAssertFalse(any("guide.stopReading").exists, locale)
+                capture("Gas-missing-voice-\(locale)")
+            }
+            app.terminate()
         }
     }
 

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "power-cut",
-  "version": 2,
+  "version": 3,
   "urgency": "soon",
   "medical": true,
   "symbol": "flashlight.on.fill",
@@ -205,6 +205,24 @@
       "published": "2026-12-29",
       "checked": "2026-12-29",
       "license": "Facts only, in our own words."
+    },
+    "femaco": {
+      "title": "Be Prepared for a Power Outage",
+      "publisher": "US FEMA",
+      "url": "https://www.ready.gov/sites/default/files/2025-02/fema_full-suite-hazard-info-sheets.pdf#page=23",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "cuts": {
+      "title": "Power cuts",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -231,6 +249,12 @@
       "unit": "hour",
       "source": "foodpower",
       "quote": "keep food cold for about 4 hours if it is unopened"
+    },
+    "cooking-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "femaco",
+      "quote": "outdoors, at least 20 feet away from any building openings"
     }
   },
   "title": {
@@ -313,8 +337,8 @@
     },
     {
       "text": {
-        "en": "No fuel generators, grills or camping stoves inside, in a garage or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, even with open doors. Keep outdoor cooking at least {away-feet} feet from windows and well away from doors and air intakes.",
-        "ru": "Не используйте топливный генератор, мангал или походную горелку в помещении, гараже или на балконе. Не грейтесь плитой или духовкой. Не запускайте и не оставляйте работающим двигатель в гараже даже с открытыми воротами. Готовьте на улице не ближе {away-feet} футов от окон, вдали от дверей и вентиляции."
+        "en": "No fuel generators, grills or camping stoves inside, in a garage, tent or vehicle, or on a balcony. Do not heat with a cooker or oven. Never run an engine in a garage, shed or other enclosed space, even with open doors. Use camp stoves only where permitted outdoors. Do not use a barbecue during a power cut. Keep camp stoves at least {cooking-feet} feet from any building opening. Never burn charcoal indoors, in a tent or in a vehicle. Keep outdoor cooking well away from air intakes.",
+        "ru": "Не используйте топливный генератор, гриль, мангал или походную горелку в помещении, гараже, палатке, машине или на балконе. Не грейтесь плитой или духовкой. Не запускайте и не оставляйте работающим двигатель в гараже, сарае или другом закрытом помещении даже с открытыми дверями. Походные горелки используйте только на улице, где это разрешено. При отключении электричества не используйте гриль или мангал. Ставьте походные горелки не ближе {cooking-feet} футов от любых проёмов зданий. Не жгите уголь в помещении, палатке или машине. Готовьте на улице вдали от воздухозаборников."
       },
       "support": [
         {
@@ -328,6 +352,22 @@
         {
           "source": "canada",
           "passage": "During a power outage, wet hands, damp floors and generators"
+        },
+        {
+          "source": "cohome",
+          "passage": "Fuel-burning engines in enclosed spaces"
+        },
+        {
+          "source": "femaco",
+          "passage": "Page 23, power outage, distance from building openings for charcoal grills and camp stoves"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out, charcoal and enclosed spaces"
+        },
+        {
+          "source": "cuts",
+          "passage": "Do not use a barbecue during a power cut"
         }
       ],
       "links": [

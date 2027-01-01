@@ -46,6 +46,14 @@ final class BelongingsFlowTests: XCTestCase {
     private func type(_ text: String, in id: String) {
         tap(any(id))
         any(id).typeText(text)
+        app.dismissEditorKeyboard()
+    }
+
+    private func addPhoto() {
+        let photo = any("record.before.synthetic")
+        XCTAssertTrue(app.reach(photo, shortDrags: true))
+        photo.tap()
+        XCTAssertTrue(app.reach(any("record.photo.before"), shortDrags: true))
     }
 
     /// One room and one thing in it, each with a synthetic photo.
@@ -53,8 +61,7 @@ final class BelongingsFlowTests: XCTestCase {
         capture("empty-\(locale)")
         tap(any("record.addRoom"))
         type("Synthetic kitchen", in: "room.name")
-        tap(any("record.before.synthetic"))
-        XCTAssertTrue(app.reach(any("record.photo.before")))
+        addPhoto()
         capture("room-form-\(locale)")
         tap(any("editor.save"))
         XCTAssertTrue(any("record.advice").appears())
@@ -69,8 +76,7 @@ final class BelongingsFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(add, shortDrags: true), locale)
         add.tap()
         type("Synthetic lamp", in: "thing.name")
-        tap(any("record.before.synthetic"))
-        XCTAssertTrue(app.reach(any("record.photo.before")))
+        addPhoto()
         capture("thing-form-\(locale)")
     }
 

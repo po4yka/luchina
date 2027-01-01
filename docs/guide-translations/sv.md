@@ -380,6 +380,22 @@ These points were not changed:
 
 The numbers of the steps start at 0, as in the files.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `interface/scene12` | "går bort" used alone is the common Swedish euphemism for "pass away/die", so the caption can read as "Both people die before they call" instead of saying that they move away from the gas before calling. | Updated the translation to match the English source. |
+| OpenAI | `after-earthquake/steps/5/text` | The translation restricts the appliance warning to electrical appliances and the enclosed-balcony prohibition to glazed balconies. Both restrictions are broader in the source. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/10/text` | “Ångor” means vapours and does not clearly cover combustion gases, including carbon monoxide, in the instruction to seek medical care. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/10/speech` | “Ångor” means vapours and does not clearly cover combustion gases, including carbon monoxide, in the spoken instruction to seek medical care. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/4` | The search phrase loses the specific reference to the regulator hose. | Corrected the search query. |
+| OpenAI | `stove-season-preparation/steps/0/text` | The Swedish instruction only prohibits connecting another appliance. It does not prohibit using an existing shared flue. | Updated the translation to match the English source. |
+| OpenAI | `sudden-confusion/steps/0/text` | “Kör inte bil” limits the driving prohibition to cars, while the source prohibits driving generally. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/6/text` | “Går hemifrån” limits the requirement to extinguish the fire to leaving home. The source also covers leaving the fire unattended without leaving home. | Updated the translation to match the English source. |
+| OpenAI | `interface/scene12` | “Går bort” is also a common Swedish expression for dying, making the safety-critical movement before the call ambiguous. | Updated the translation to match the English source. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

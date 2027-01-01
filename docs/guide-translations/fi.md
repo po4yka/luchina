@@ -299,6 +299,43 @@ Known risks:
 - `cup-feeding`, step 1: "This is the safest formula option" does not say which option.
 - `known-passcode`, step 2, and other digital guides: "the person" has no earlier mention.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `camping-carbon-monoxide/steps/3/text` | Scope narrowed: "Keep fumes out of tents, awnings, caravans and cabins" covers fumes from stoves, heaters, lamps and barbecues as well as generators, but "pakokaasujen" means engine exhaust only. Use "palamiskaasujen" (combustion gases), as in step 5 and the "Häkä" card. | Updated the translation to match the English source. |
+| OpenAI | `after-earthquake/steps/5/text` | The charcoal restriction covers only glazed balconies, whereas the source covers all enclosed balconies. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/terms` | The search term for combustion fumes is replaced with generic gas, losing the distinction between fumes and fuel gas. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/steps/2/text` | The source compares symptoms to influenza. Finnish flunssa normally means the common cold. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/steps/3/text` | Pakokaasut narrows the instruction to exhaust gases, although the source also covers fumes from other fuel-burning equipment. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/terms` | The explicit CO search abbreviation is missing. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/2` | The translation loses the important clue that everyone experiences the same change in symptoms. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/4` | The Finnish wording can mean that the stove itself burned rather than that a fire was burning in it overnight. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/13` | The translation adds that the fireplace was lit just now and loses the link between lighting it and the onset of symptoms. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/14` | The search query substitutes a common cold for influenza and specifically identifies carbon monoxide where the source refers more broadly to fumes. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/17` | The translation loses the shared headache affecting multiple people. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/5/text` | The Finnish conjunction can limit closure to openings that are both nearby and downwind. The source requires closing both groups. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The restriction on cooking or burning anything on an unvented stove is translated as applying to an oven or fireplace, leaving a cooking stove outside the explicit restriction. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/0` | The search query changes a gas detector into a carbon monoxide alarm. These detect different hazards. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/1` | The translation narrows an unspecified combustion-fume poisoning query to carbon monoxide poisoning. | Corrected the search query. |
+| OpenAI | `chimney-fire/scope` | Humina alone can describe an ordinary low humming sound and loses the intensity of the roaring warning sign. | Updated the translation to match the English source. |
+| OpenAI | `chimney-fire/phrase/0` | The search phrase loses the intensity of the roaring sound associated with a chimney fire. | Corrected the search query. |
+| OpenAI | `chimney-fire/phrase/3` | The search phrase reduces a roar in the flue to an unspecified humming sound. | Corrected the search query. |
+| OpenAI | `gas-appliance-fault/steps/2/text` | The source explicitly requires a registered gas professional. The translation substitutes an authorized installer without preserving the registration requirement. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/0` | The specific propane search term is broadened to LPG, which can also mean butane. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/8` | The explicit LPG search term is lost in the generic gas-cylinder wording. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/14` | Vararikaasupulloja is malformed and the translation also loses the explicit reference to propane. | Corrected the search query. |
+| OpenAI | `gas-leak-outside/steps/2/text` | Collapse is narrowed to loss of consciousness. A person can collapse while remaining conscious. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/2/text` | The Finnish conjunction can limit closure to openings that are both nearby and downwind. The source requires closing both groups. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/4/text` | The final pronoun can refer to the electrical grid instead of the building, making the required direction of backup power ambiguous. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/0/text` | The translation prohibits connecting another appliance but does not prohibit using an already shared flue. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/2/text` | An unspecified chimney hum replaces the roaring sound that triggers immediate evacuation in the source. | Updated the translation to match the English source. |
+| OpenAI | `stove-smoke/steps/1/text` | The translation loses the intensity of the roaring sound that should be reported to responders. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/1/text` | An unspecified chimney hum replaces the roaring sound that triggers immediate evacuation in the source. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/steps/2/text` | The final instruction restricts medical advice to symptoms in the reader, excluding another affected person. | Updated the translation to match the English source. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.

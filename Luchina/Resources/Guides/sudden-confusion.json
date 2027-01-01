@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "sudden-confusion",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "person.fill.questionmark",
@@ -61,6 +61,24 @@
       "published": "2024-09-12",
       "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "clinical": {
+      "title": "Clinical Guidance for Carbon Monoxide Poisoning Following Disasters and Severe Weather",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-29",
+      "license": "Facts only. No text reproduced."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -86,8 +104,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you suspect carbon monoxide, get everyone outside immediately and call from there, even if only one person is ill. Otherwise call the emergency number now for any sudden confusion. Do not drive. Do not go back inside until advised it is safe.",
-        "ru": "Если подозреваете угарный газ, сразу выведите всех наружу и звоните оттуда, даже если плохо только одному. При любой внезапной спутанности сознания сразу вызывайте скорую. Не садитесь за руль. Не возвращайтесь внутрь без разрешения специалистов."
+        "en": "Check your safety. If you suspect carbon monoxide, even with only one person ill, get outside now. Help others out only if safe. Do not stop to switch appliances off. Call emergency services from outside and stay out. Carbon monoxide has no smell. Otherwise call emergency services now for any sudden confusion. Do not drive.",
+        "ru": "Убедитесь, что вам ничто не угрожает. При подозрении на угарный газ, даже если плохо только одному человеку, сразу выйдите на свежий воздух. Помогайте другим выйти, только если безопасно. Не задерживайтесь ради выключения приборов. Снаружи вызовите экстренную службу и не возвращайтесь. Угарный газ не пахнет. В остальных случаях при внезапной спутанности сознания сразу вызовите экстренную службу. Не садитесь за руль."
       },
       "support": [
         {
@@ -113,12 +131,20 @@
         {
           "source": "confusion",
           "passage": "Immediate action required"
+        },
+        {
+          "source": "clinical",
+          "passage": "Clinical features and populations at risk"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
         }
       ],
       "links": [
         {
           "guide": "carbon-monoxide",
-          "version": 2,
+          "version": 3,
           "step": 1,
           "label": {
             "en": "Carbon monoxide",
@@ -172,7 +198,11 @@
           "source": "rcuk",
           "passage": "Hypoglycaemia"
         }
-      ]
+      ],
+      "speech": {
+        "en": "Unresponsive and not breathing normally? Gasping is not normal. Call and start cardiopulmonary resuscitation. See the resuscitation guide for an adult or the one for a child or an infant. Poor or no response but normal breathing? Call, keep the airway clear, do not turn after trauma unless needed for the airway. Nothing by mouth if response is poor or absent or swallowing is unsafe. Without trauma, turn a person with poor or no response who breathes normally onto their side.",
+        "ru": "Нет реакции и нормального дыхания? Редкие судорожные вдохи не норма. Вызовите скорую и начните сердечно-лёгочную реанимацию. Откройте карточку по реанимации для взрослого или для ребёнка и младенца. Нет реакции или она слабая при нормальном дыхании? Вызовите скорую, обеспечьте проходимость дыхательных путей. После травмы поворачивайте только для обеспечения дыхания. Если реакция слабая, её нет или глотать небезопасно, ничего не давайте через рот. Если травмы нет, при слабой реакции или её отсутствии и нормальном дыхании поверните человека на бок."
+      }
     },
     {
       "text": {

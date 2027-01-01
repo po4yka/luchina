@@ -196,6 +196,45 @@ The source did not change. These lines can be read in two ways or are not consis
 - `asthma-attack`, step 1, identifies the inhaler by its blue colour. The colour can be different in other countries.
 - `sewer-backup`, step 4, is only for Seattle.
 
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `exact/2` | The exact search term for carbon monoxide is translated as "гази ғубор" (literally "dust/haze gas"), which is not a Tajik term for carbon monoxide. It does not match the glossary term "Гази ис" used in every guide, so the exact search intent for the carbon monoxide emergency route is lost. | Corrected the search query. |
+| OpenAI | `camping-carbon-monoxide/phrase/0` | The translation asks about placing a gas stove in the tent rather than using it. | Corrected the search query. |
+| OpenAI | `camping-carbon-monoxide/phrase/3` | The final words can be read as an instruction to light the stove instead of stating that it is already on. | Corrected the search query. |
+| OpenAI | `camping-carbon-monoxide/phrase/4` | The search phrase omits that the burner uses gas. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/terms` | The search terms omit the alarm and confusion, both important indicators of carbon monoxide exposure. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/1` | The search phrase omits feeling sick alongside the headache. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/9` | Placing a grill indoors replaces the important fact that the neighbour lit it. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/12` | The translation loses the identification of the alarm as a carbon monoxide alarm. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/13` | The search phrase omits that the person has not consumed alcohol, a distinguishing feature of the symptom. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/16` | The translation changes the fireplace to a stove. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/2` | The translation narrows a heater to a boiler. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/7` | The translation narrows the gas appliance to a cooker and changes the question about what to check into a general question about what to do. | Corrected the search query. |
+| OpenAI | `chimney-fire/steps/1/text` | The word for a cover or lid does not clearly identify the adjustable flue damper. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/4/text` | The prohibition on touching controls is narrowed to screws or knobs, potentially excluding switches and other controls. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/5/text` | The prohibition on using water is narrowed to splashing or spraying water, leaving other ways of applying water unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-appliance-fault/steps/2/text` | Air purification replaces ventilation in the required professional inspection. The translation also substitutes licensing for registration. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/terms` | The search terms omit both LPG and the explicit term for a leak. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/8` | The search phrase omits that the burning cylinder contains LPG. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/14` | The translation says the fire has come close to the spare cylinders but omits that it is heating them. | Corrected the search query. |
+| OpenAI | `gas-cylinder-fire/scope` | The translation describes fire near the cylinder, hose or valve in both clauses and loses the distinction between equipment on fire and a nearby fire. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/phrase/9` | The pilot light is replaced by the boiler flame, losing the specific fault in the search query. | Corrected the search query. |
+| OpenAI | `gas-smell/phrase/11` | The search phrase omits the distinctive cabbage-like smell. | Corrected the search query. |
+| OpenAI | `generator-safety/steps/2/text` | The downwind window and door restriction is expressed in terms of smoke travelling toward them. Generator exhaust can be invisible, so the instruction must depend on wind direction. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/phrase/2` | The translation describes pouring petrol into a hot engine rather than refuelling while the engine is still hot. | Corrected the search query. |
+| OpenAI | `generator-safety/phrase/7` | The search phrase omits the power outage and asks about placing the generator instead of using it. | Corrected the search query. |
+| OpenAI | `generator-safety/phrase/8` | Exhaust near a window becomes smoke entering through the window, changing the exposure scenario and losing the petrol generator reference. | Corrected the search query. |
+| OpenAI | `light-and-heat-without-power/steps/6/text` | The instruction to ventilate becomes an instruction to clean the air, which could be understood as using an air purifier without exchanging air. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/3/text` | The word for a chimney cover can be mistaken for a cap rather than the adjustable flue damper that must remain open. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/1/text` | The prohibition refers to an unspecified cover or lid rather than the flue damper. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/4/text` | The chimney cover can be mistaken for a cap rather than the flue damper whose premature closure can cause carbon monoxide exposure. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/6/text` | The final instruction refers to an unspecified lid or cover, making it unclear which part must remain open while the embers cool. | Updated the translation to match the English source. |
+| OpenAI | `exact/2` | The exact search term incorrectly refers to dust instead of carbon monoxide. | Corrected the search query. |
+
 ## Corrected emergency steps
 
 On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
