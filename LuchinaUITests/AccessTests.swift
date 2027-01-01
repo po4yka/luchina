@@ -1086,12 +1086,14 @@ extension XCUIApplication {
     func dismissEditorKeyboard(file: StaticString = #filePath, line: UInt = #line) {
         // Drag the keyboard down from the form, above the fixed Urgent button.
         let keyboard = keyboards.firstMatch
-        if keyboard.exists {
+        // On some computers the keyboard hides while XCTest types. The first touch only shows it again.
+        for _ in 0 ..< 3 where keyboard.exists {
             let top = coordinate(withNormalizedOffset: .zero)
             top.withOffset(CGVector(dx: frame.midX, dy: keyboard.frame.minY * 0.65)).press(
                 forDuration: 0.05, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
-            XCTAssertTrue(keyboard.disappears(), file: file, line: line)
+            if keyboard.disappears(timeout: 3) { return }
         }
+        XCTAssertFalse(keyboard.exists, file: file, line: line)
     }
 
     /// The tabs are in the bar, so `reach` reports them as covered.
