@@ -154,8 +154,21 @@ struct Guide: Identifiable {
         return ids
     }
 
+    private static let prepared = PreparedGuides<[Guide]>()
+
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
+        return prepared.value(app, library.revision) { make(app, library) }
+    }
+
+    /// The catalog of the shared library, or nothing while it is not ready. A screen with the emergency numbers must not wait for the guides.
+    static func ready(_ app: AppLocale) -> [Guide]? {
+        GuideLibrary.loaded?.revision.flatMap { prepared.ready(app.guides, $0) }
+    }
+
+    @concurrent static func prepare(_ app: AppLocale) async { _ = catalog(app) }
+
+    private static func make(_ app: AppLocale, _ library: GuideLibrary) -> [Guide] {
         let guides = library.guides.map { document in
             var guide = Guide(document, app.language, region: app.region)
             if document.id == "silent-help", let help = app.resources.silentHelp,
@@ -273,7 +286,7 @@ struct Guide: Identifiable {
 
     /// The best guide first. Without a text, the complete catalog.
     static func matching(_ text: String, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
-        text.trimmed.isEmpty ? catalog(app, library: library) : GuideSearch(app, library: library).find(text)
+        text.trimmed.isEmpty ? catalog(app, library: library) : GuideSearch.shared(app, library: library).find(text)
     }
 }
 
@@ -360,7 +373,7 @@ struct KnowledgeView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     var store = PackageStore.shared
     @State private var query = ""
-    @State private var cache = GuideSearchCache()
+    @State private var prepared: GuideSelection?
     @State private var sources = SearchSources()
     @State private var opened: SearchTarget?
     @State private var speech = SpeechInput()
@@ -394,7 +407,9 @@ struct KnowledgeView: View {
         // A signed update can withdraw a guide while this list is open.
         let revision = PackageStore.shared.guideRevision
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
-        let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
+        let selection = GuideSelection(app: app, revision: revision)
+        let catalog = words.isEmpty ? prepared == selection ? Guide.catalog(app) : Guide.ready(app) : nil
+        let cards = words.isEmpty ? catalog ?? [] : GuideSearch.shared(app).find(words)
         List {
             EmergencyCall(compact: textSize.isAccessibilitySize && !words.isEmpty).id(Self.start)
             if words.isEmpty, session?.urgent != false, cards.contains(where: { GuideTopics.fireIDs.contains($0.id) }) {
@@ -461,17 +476,19 @@ struct KnowledgeView: View {
                     WeatherLink()
                 }
                 if words.isEmpty, session?.urgent != false { outdoorLink(in: cards) }
-                if !words.isEmpty, cache.search(app, revision: revision).isUnavailable(words) {
+                if words.isEmpty, catalog == nil {
+                    GuidesLoading { prepared = selection }.id(selection)
+                } else if !words.isEmpty, GuideSearch.shared(app).isUnavailable(words) {
                     Label(app.text("This guide is unavailable", table: "GuideBrowser"), systemImage: "info.circle")
                         .accessibilityIdentifier("guide.unavailable")
                 } else if cards.isEmpty {
                     // One row, because the next sections can have results.
-                    if cache.search(app, revision: revision).isUnavailableEmergency(words) {
+                    if GuideSearch.shared(app).isUnavailableEmergency(words) {
                         Label(app.text("No matching guide available", table: "GuideBrowser"), systemImage: "exclamationmark.triangle")
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
                         DetailLabel(title: app.text("No results"),
-                                    detail: cache.search(app, revision: revision).hasMedical
+                                    detail: GuideSearch.shared(app).hasMedical
                                         ? app.text("Try another word.", table: "Guides")
                                         : app.text("Try another word. This set has no medical instructions."),
                                     symbol: "magnifyingglass", color: .secondary)
@@ -498,14 +515,34 @@ struct KnowledgeView: View {
             await sources.search(.init(words: words, packages: packages, app: app))
         }
         // The first letter must not wait for the index. If Return arrives during that wait, iOS leaves the keyboard open above the guide.
-        .onChange(of: revision, initial: true) { _ = cache.search(app, revision: revision) }
-        .onChange(of: app) { _ = cache.search(app, revision: revision) }
+        .task(id: selection) { await GuideSearch.prepare(app) }
         // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
         .navigationDestination(for: WeatherLink.Route.self) { _ in WeatherGuideList() }
         .navigationDestination(for: CoercionLink.Route.self) { _ in CoercionGuides() }
         .navigationDestination(for: GuideBrowser.Page.self) { GuideBrowser(page: $0) }
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
         .fullScreenCover(item: $opened) { SearchCover(target: $0) }
+    }
+}
+
+/// The guides on a screen depend on these settings and on the installed updates.
+struct GuideSelection: Hashable {
+    let app: AppLocale
+    let revision: Int
+}
+
+/// A row for the short time before the guides are ready. The other rows of the screen stay usable.
+struct GuidesLoading: View {
+    @Environment(\.appLocale) private var app
+    let done: () -> Void
+
+    var body: some View {
+        ProgressView().frame(maxWidth: .infinity, minHeight: 44)
+            .accessibilityIdentifier("guides.loading")
+            .task {
+                await Guide.prepare(app)
+                done()
+            }
     }
 }
 

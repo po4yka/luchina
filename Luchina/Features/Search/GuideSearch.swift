@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// The search words for the guides and the kinds of places in all interface languages. The guide files have them only in English and Russian.
 /// `docs/SEARCH.md` describes the file.
@@ -28,7 +29,7 @@ struct SearchTerms {
                     "family-tracing", "lost-child", "missed-check-in", "missing-vulnerable-adult", "school-reunification", "hot-car"])
 
     /// Include urgent subjects even if a version is withdrawn.
-    static let urgent = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key, bundled: true) }.filter { $0.urgency == .immediate }
+    static let urgent = GuideLibrary.bundledDocuments.values.filter { $0.urgency == .immediate }
 
     static func join(_ id: String, _ languages: [AppLanguage], _ words: KeyPath<Words, String?>) -> String {
         languages.compactMap { bundled[id]?[$0.rawValue]?[keyPath: words] }.joined(separator: " ")
@@ -157,7 +158,7 @@ struct GuideMeaningText: Sendable {
     let text: String
 
     static let bundled: [Self] = {
-        let documents = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
+        let documents = GuideLibrary.bundledDocuments.values.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
         let urgent = Set(SearchTerms.urgent.map(\.id))
         return GuidePhrases.bundled.sorted { $0.key < $1.key }.flatMap { language, guides in
             documents.compactMap { guide in
@@ -171,7 +172,7 @@ struct GuideMeaningText: Sendable {
 
 /// All guides for people in one index, for the answers. `docs/ANSWERS.md` describes it. It also has withdrawn guides, so that a similar guide does not take their place.
 private let guideIndexes: [String: GuideIndex] = {
-    let documents = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
+    let documents = GuideLibrary.bundledDocuments.values.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
     let urgent = Set(SearchTerms.urgent.map(\.id))
     return Dictionary(uniqueKeysWithValues: GuidePhrases.bundled.map { language, guides in
         let phrases = guides.filter { !$0.key.hasPrefix("pet-") }.sorted { $0.key < $1.key }.flatMap { id, phrases in
@@ -187,8 +188,8 @@ private let guideIndexes: [String: GuideIndex] = {
 
 /// Searches the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index.
 struct GuideSearch: Sendable {
-    /// The guides of the app. `bundledFiles` reads all files at each use.
-    static let bundled = Set(GuideLibrary.bundledFiles.keys)
+    /// The guides of the app.
+    static let bundled = GuideLibrary.names("Guides")
     private static let hiddenFire = "call.fire"
     /// A lower value of `best` does not select the first guide for an urgent text.
     private static let nearUrgent: Float = 0.3
@@ -262,7 +263,7 @@ struct GuideSearch: Sendable {
                 }
                 // Keep the injury and its danger flag together, as for the source phrase.
                 // Ordinary search can show the guide. Urgent search still selects the call.
-                if let texts = GuideTranslation.all(code)[id]?.phrases,
+                if let texts = GuideTranslation.file(id, code)?.phrases,
                    let source = GuidePhrases.bundled["en"]?[id], texts.count == source.count {
                     for (text, phrase) in zip(texts, source) where phrase.danger {
                         add(text, id, danger: true)
@@ -406,6 +407,16 @@ struct GuideSearch: Sendable {
     private static func hasRolePhrase(_ id: String) -> Bool {
         SearchTerms.bundled[id]?["en"]?.phrase != nil && id != "kidnapped"
     }
+
+    private static let prepared = PreparedGuides<GuideSearch>()
+
+    /// The index for the shared library. All screens use the same one.
+    static func shared(_ app: AppLocale, library: GuideLibrary = .bundled) -> GuideSearch {
+        prepared.value(app, library.revision) { GuideSearch(app, library: library) }
+    }
+
+    /// Makes the guides and the index before a screen needs them.
+    @concurrent static func prepare(_ app: AppLocale) async { _ = shared(app) }
 
     init(_ app: AppLocale, library: GuideLibrary = .bundled, meaning: QuestionMeaning? = nil) {
         self.meaning = meaning
@@ -893,7 +904,7 @@ struct GuideSearch: Sendable {
 /// Tells which subject a text has, also if its guide is withdrawn. Use the result only to decide what the app must not write. Never show it.
 struct SubjectCheck: Sendable {
     /// A withdrawn guide is still a dangerous subject.
-    private static let guides = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: Data(#"{"format":1,"withdrawn":[]}"#.utf8))
+    private static let guides = GuideLibrary(documents: GuideLibrary.bundledDocuments, withdrawals: Data(#"{"format":1,"withdrawn":[]}"#.utf8))
     private let search: GuideSearch
     private let language: String
 
@@ -946,15 +957,26 @@ struct PlaceKindSearch: Sendable {
     func find(_ text: String) -> [PlaceKind] { index.search(query: text).compactMap(PlaceKind.init) }
 }
 
-/// Keeps the index for one language and one state of the installed guides.
-@MainActor
-final class GuideSearchCache {
-    private var saved: (app: AppLocale, revision: Int, search: GuideSearch)?
+/// Keeps what the app made from the shared library, for one selection of language and region and one revision of the library.
+/// A screen waits at the lock for work that already runs, so the app does not do the same work two times.
+final class PreparedGuides<Value: Sendable>: Sendable {
+    /// The system can ask for the guides of the saved selection while a screen still has the earlier one.
+    private static var limit: Int { 2 }
+    private let saved = Mutex<[(app: AppLocale, revision: Int, value: Value)]>([])
 
-    func search(_ app: AppLocale, revision: Int) -> GuideSearch {
-        if let saved, saved.app == app, saved.revision == revision { return saved.search }
-        let search = GuideSearch(app)
-        saved = (app, revision, search)
-        return search
+    /// Without a revision, the library is not the shared one and the result is not kept.
+    func value(_ app: AppLocale, _ revision: Int?, make: () -> Value) -> Value {
+        guard let revision else { return make() }
+        return saved.withLock { saved in
+            if let found = saved.first(where: { $0.app == app && $0.revision == revision }) { return found.value }
+            let value = make()
+            saved = Array(([(app, revision, value)] + saved.filter { $0.revision == revision }).prefix(Self.limit))
+            return value
+        }
+    }
+
+    /// Nothing while the value is not ready. It does not wait.
+    func ready(_ app: AppLocale, _ revision: Int) -> Value? {
+        saved.withLockIfAvailable { $0.first { $0.app == app && $0.revision == revision }?.value } ?? nil
     }
 }

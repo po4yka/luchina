@@ -253,6 +253,7 @@ struct GuideDocument: Decodable {
     private func readable(_ text: GuideText) -> Bool {
         AppLanguage.sourceLanguages.allSatisfy { language in
             guard let value = text[language.rawValue], !value.isEmpty else { return false }
+            guard value.utf8.contains(UInt8(ascii: "{")) else { return value.allSatisfy { !$0.isNumber && $0 != "}" } }
             return value.replacing(/\{([a-z-]+)\}/) { values[String($0.output.1)] == nil ? "{" : "" }
                 .allSatisfy { !$0.isNumber && $0 != "{" && $0 != "}" }
         }
@@ -264,8 +265,11 @@ struct GuideDocument: Decodable {
     }
 
     func render(_ text: GuideText, _ language: AppLanguage) -> String {
+        let source = text[language.rawValue] ?? ""
+        // Most texts have no value, and each use of the pattern takes much longer than this check.
+        guard source.utf8.contains(UInt8(ascii: "{")) else { return source }
         let style = FloatingPointFormatStyle<Double>.number.grouping(.never).locale(Locale(identifier: language.rawValue))
-        return (text[language.rawValue] ?? "").replacing(/\{([a-z-]+)\}/) {
+        return source.replacing(/\{([a-z-]+)\}/) {
             guard let value = values[String($0.output.1)] else { return "" }
             // A system version uses a dot even when decimal quantities use a comma.
             return value.amount.formatted(value.unit == "version" ? style.locale(Locale(identifier: "en_US_POSIX")) : style)
@@ -372,30 +376,44 @@ struct GuideLibrary {
         "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]
 
-    var guides: [GuideDocument]
+    var guides: [GuideDocument] { didSet { revision = nil } }
     let withdrawals: GuideWithdrawals
+    /// Identifies one state of the shared library, so that its prepared guides can stay in memory. A changed copy and a separate library have no revision.
+    private(set) var revision: Int?
 
-    private static let current = Mutex<GuideLibrary?>(nil)
+    private static let current = Mutex<(library: GuideLibrary?, revision: Int)>((nil, 0))
 
     /// The bundled guides with the installed guide updates and withdrawals.
     static var bundled: GuideLibrary {
-        current.withLock { library in
-            if let library { return library }
-            #if DEBUG && targetEnvironment(simulator)
-            let files = filesForTests
-            #else
-            let files = bundledFiles
-            #endif
-            let loaded = GuideLibrary(files: files, withdrawals: bundledWithdrawals, packages: .main)
-            library = loaded
+        current.withLock { state in
+            if let library = state.library { return library }
+            var loaded = GuideLibrary(documents: bundledDocuments, withdrawals: bundledWithdrawals, packages: .main)
+            loaded.revision = state.revision
+            state.library = loaded
             return loaded
         }
     }
 
+    /// Nothing while the library is not ready. It does not wait.
+    static var loaded: GuideLibrary? { current.withLockIfAvailable { $0.library } ?? nil }
+
     /// Call this after a change of the installed guide updates.
-    static func reload() { current.withLock { $0 = nil } }
+    static func reload() { current.withLock { $0 = (nil, $0.revision + 1) } }
 
     static var bundledFiles: [String: Data] { read("Guides") }
+
+    /// All guides of the app, also the withdrawn ones. The library and the search use them, so the app reads the files one time.
+    static let bundledDocuments: [String: GuideDocument] = {
+        #if DEBUG && targetEnvironment(simulator)
+        documents(filesForTests)
+        #else
+        documents(bundledFiles)
+        #endif
+    }()
+
+    private static func documents(_ files: [String: Data]) -> [String: GuideDocument] {
+        files.reduce(into: [:]) { $0[$1.key] = try? GuideDocument.load($1.value, id: $1.key, bundled: true) }
+    }
 
     #if DEBUG && targetEnvironment(simulator)
     /// The tests need a discreet guide that does not ship. `-discreetGuide burns` marks one bundled guide.
@@ -410,6 +428,10 @@ struct GuideLibrary {
     }
     #endif
 
+    static func names(_ folder: String) -> Set<String> {
+        Set((Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: folder) ?? []).map { $0.deletingPathExtension().lastPathComponent })
+    }
+
     static func read(_ folder: String) -> [String: Data] {
         let urls = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: folder) ?? []
         return urls.reduce(into: [:]) { $0[$1.deletingPathExtension().lastPathComponent] = try? Data(contentsOf: $1) }
@@ -421,6 +443,10 @@ struct GuideLibrary {
 
     /// An invalid guide is left out. Without a valid withdrawal list, no guide from a file is shown.
     init(files: [String: Data], withdrawals: Data, packages: PackageFolder? = nil) {
+        self.init(documents: Self.documents(files), withdrawals: withdrawals, packages: packages)
+    }
+
+    init(documents: [String: GuideDocument], withdrawals: Data, packages: PackageFolder? = nil) {
         let list: GuideWithdrawals
         do {
             let bundled = try GuideWithdrawals.read(withdrawals)
@@ -431,16 +457,13 @@ struct GuideLibrary {
             return
         }
 
-        func visible(_ id: String, _ data: Data, bundled: Bool) -> GuideDocument? {
-            guard var guide = try? GuideDocument.load(data, id: id, bundled: bundled), let code = guide.navigationContent,
-                  !list.contains(id, guide.version) else { return nil }
-            if bundled { guide.bundledContent = code }
+        var found = documents.filter { !list.contains($0.key, $0.value.version) }.mapValues { document in
+            var guide = document
+            guide.bundledContent = document.navigationContent
             return guide
         }
-
-        var found = files.reduce(into: [String: GuideDocument]()) { $0[$1.key] = visible($1.key, $1.value, bundled: true) }
         for (id, data) in packages.map(Self.updates) ?? [] {
-            guard let guide = visible(id, data, bundled: false), guide.version > found[id]?.version ?? 0,
+            guard let guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version), guide.version > found[id]?.version ?? 0,
                   guide.steps.allSatisfy({ $0.illustration.map { UIImage(named: $0.name) != nil } ?? true }) else { continue }
             found[id] = guide
         }

@@ -212,6 +212,7 @@ struct ModeSection: View {
     private var store: PackageStore { .shared }
 
     private var hidden: [Priority] { session.household == nil ? mode.priorities.filter(\.isPrivate) : [] }
+    @State private var prepared: GuideSelection?
 
     var body: some View {
         Section {
@@ -244,18 +245,19 @@ struct ModeSection: View {
         case .channels:
             link(item, network.detail(app), "antenna.radiowaves.left.and.right") { NetworkView() }
         case .guides:
-            let _ = store.guideRevision
-            let catalog = Guide.catalog(app)
+            let selection = GuideSelection(app: app, revision: store.guideRevision)
+            let catalog = prepared == selection ? Guide.catalog(app) : Guide.ready(app)
+            if catalog == nil { GuidesLoading { prepared = selection }.id(selection) }
             if mode == .blackout {
                 ForEach(OutageGroup.allCases, id: \.self) { group in
-                    let cards = group.visible(in: catalog)
+                    let cards = group.visible(in: catalog ?? [])
                     if !cards.isEmpty {
                         Text(group.title(app)).font(.headline).accessibilityAddTraits(.isHeader)
                         ForEach(cards) { card in guideRow(card) }
                     }
                 }
             } else {
-                ForEach(mode.availableGuides(in: catalog)) { card in guideRow(card) }
+                ForEach(mode.availableGuides(in: catalog ?? [])) { card in guideRow(card) }
             }
         case .things: ChecklistLink(id: ChecklistCatalog.leavingHome, identifier: "now.things")
         case .threats: ForEach(ChecklistCatalog.threats, id: \.self) { ChecklistLink(id: $0, identifier: "now.checklist.\($0)") }
