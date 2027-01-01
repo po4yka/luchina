@@ -1,24 +1,19 @@
+import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 
 
-def interface_tests():
-    for path in (root / "LuchinaUITests").glob("*.swift"):
-        swift = path.read_text()
-        types = r"(?:class|extension) (\w+)(?:: XCTestCase)? \{(.*?)^\}"
-        found = []
-        for name, body in re.findall(types, swift, re.S | re.M):
-            for test in re.findall(r"func (test\w+)\(", body):
-                found.append(test)
-                yield f"LuchinaUITests/{name}/{test}"
-        if found != re.findall(r"func (test\w+)\(", swift):
-            raise ValueError(f"Cannot assign all test methods in {path}")
+spec = importlib.util.spec_from_file_location("lost_tests", root / "scripts/lost-tests.py")
+lost_tests = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lost_tests)
 
 
 class CheckAppTests(unittest.TestCase):
@@ -35,7 +30,7 @@ class CheckAppTests(unittest.TestCase):
             source = (root / "LuchinaTests" / file).read_text()
             self.assertRegex(source, rf"@Suite struct {name}\b")
         self.units = {"LuchinaTests", *(f"LuchinaTests/{name}" for name in suites)}
-        self.tests = self.units | set(interface_tests())
+        self.tests = self.units | set(lost_tests.interface_tests())
 
     def selected(self, part):
         """Xcode ignores unknown names. Check the filters that the script sends to Xcode."""
@@ -79,6 +74,95 @@ class CheckAppTests(unittest.TestCase):
         self.assertCountEqual(
             [test for part in json.loads(full) for test in self.selected(part)], self.tests
         )
+
+
+# Xcode writes one result bundle for each run. RUNS has the exit code and the tests without a pass for each run.
+XCODEBUILD = """#!/usr/bin/env python3
+import json, os, sys, time
+from pathlib import Path
+home = Path(os.environ["HOME"])
+calls = home / "calls.jsonl"
+number = len(calls.read_text().splitlines()) if calls.exists() else 0
+with calls.open("a") as file: file.write(json.dumps(sys.argv[1:]) + "\\n")
+code, bad = json.loads(os.environ["RUNS"])[number]
+later = time.time() + 5
+bundle = Path(f".build/DerivedData/Logs/Test/{number}.xcresult")
+bundle.mkdir(parents=True)
+tests = json.loads(os.environ["TESTS"]) if number == 0 else [a.split(":", 1)[1] for a in sys.argv if a.startswith("-only-testing:")]
+cases = [{"nodeType": "Test Case", "result": "Passed", "nodeIdentifierURL": "test://com.apple.xcode/Luchina/" + test}
+         for test in tests if test not in bad]
+# A crash of the test runner leaves no result for its test.
+cases += [{"nodeType": "Test Case", "result": "Failed", "nodeIdentifierURL": "test://com.apple.xcode/Luchina/" + test} for test in bad[1:]]
+(bundle / "tests.json").write_text(json.dumps({"testNodes": [{"nodeType": "UI test bundle", "children": cases}]}))
+os.utime(bundle, (later, later))
+if os.environ.get("CRASH"):
+    report = home / "Library/Logs/DiagnosticReports/SimMetalHost-1.ips"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.touch()
+    os.utime(report, (later, later))
+sys.exit(code)
+"""
+XCRUN = """#!/bin/bash
+if [[ "$1" == xcresulttool ]]; then cat "${@: -1}/tests.json"; else echo "$*" >> "$HOME/simulator.log"; fi
+"""
+
+
+class LostGPUTests(unittest.TestCase):
+    """The repeat can hide a failure of the app, so check when it runs and which tests it has."""
+
+    first = "LuchinaUITests/VisualizationFlowTests/testEachStepOpensItsOwnPausedModel"
+    second = "LuchinaUITests/VisualizationFlowTests/testFirstAidModelBeforeSetup"
+
+    def run_scenes(self, runs, part="scenes", **env):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        home = Path(folder.name)
+        (home / "scripts").mkdir()
+        for name in ("check-app.sh", "lost-tests.py"):
+            shutil.copy(root / "scripts" / name, home / "scripts" / name)
+        shutil.copytree(root / "LuchinaUITests", home / "LuchinaUITests")
+        for name, text in (("xcodebuild", XCODEBUILD), ("xcrun", XCRUN)):
+            tool = home / "bin" / name
+            tool.parent.mkdir(exist_ok=True)
+            tool.write_text(text)
+            tool.chmod(0o755)
+        filters = subprocess.check_output([root / "scripts/check-app.sh", "list"], env={**os.environ, "TEST_PART": part}, text=True)
+        system = {key: value for key, value in os.environ.items() if key not in ("CI", "CRASH")}
+        result = subprocess.run([home / "scripts/check-app.sh", "test"], capture_output=True, text=True, env={
+            **system, "PATH": f"{home / 'bin'}:{os.environ['PATH']}", "HOME": str(home), "TEST_PART": part, "RUNS": json.dumps(runs),
+            "TESTS": json.dumps(lost_tests.lost_tests(filters.splitlines(), [])), "DESTINATION": "platform=iOS Simulator,id=TEST-ID", **env,
+        })
+        calls = [[a for a in json.loads(line) if a.startswith(("-only", "-skip"))] for line in (home / "calls.jsonl").read_text().splitlines()]
+        log = home / "simulator.log"
+        return result, calls, log.read_text().splitlines() if log.exists() else []
+
+    def test_lost_tests_run_again_in_a_restarted_simulator(self):
+        result, calls, simulator = self.run_scenes([[65, [self.first, self.second]], [0, []]], CI="true", CRASH="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(calls[1:], [[f"-only-testing:{self.first}", f"-only-testing:{self.second}"]])
+        self.assertEqual(simulator, ["simctl shutdown TEST-ID", "simctl bootstatus TEST-ID -b"])
+        self.assertIn(f"::warning::The simulator lost its GPU process. These tests run again: {self.first}, {self.second}", result.stdout)
+
+    def test_a_second_failure_fails_the_job(self):
+        for second in ([65, [self.first, self.second]], [0, [self.first]]):
+            with self.subTest(second=second):
+                result, calls, _ = self.run_scenes([[65, [self.first, self.second]], second], CI="true", CRASH="1")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(len(calls), 2)
+
+    def test_other_failures_do_not_run_again(self):
+        for name, part, env in (
+            ("no crash report", "scenes", {"CI": "true"}),
+            ("not in CI", "scenes", {"CRASH": "1"}),
+            ("unit tests", "fast", {"CI": "true", "CRASH": "1"}),
+        ):
+            with self.subTest(name):
+                result, calls, simulator = self.run_scenes([[65, [self.first]]], part, **env)
+                self.assertEqual((result.returncode, len(calls), simulator), (65, 1, []))
+
+    def test_a_pass_needs_no_second_run(self):
+        result, calls, _ = self.run_scenes([[0, []]], CI="true", CRASH="1")
+        self.assertEqual((result.returncode, len(calls)), (0, 1), result.stderr)
 
 
 if __name__ == "__main__":
