@@ -87,25 +87,28 @@ if [[ "$phase" != build ]]; then
         exit 0
     fi
     destination="${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}"
-    start=$(mktemp)
+    if [[ -z "${CI:-}" || "${tests[*]}" != *-only-testing:LuchinaUITests* ]]; then
+        run "$destination" -parallel-testing-enabled NO "${tests[@]}" test-without-building
+        exit 0
+    fi
+    logs=.build/DerivedData/Logs/Test
+    mkdir -p "$logs"
+    start=$(mktemp "$logs/run.XXXXXXXX")
+    bundle="$start.xcresult"
     code=0
-    run "$destination" -parallel-testing-enabled NO "${tests[@]}" test-without-building || code=$?
-    crashes=$(find "$HOME/Library/Logs/DiagnosticReports" -name 'SimMetalHost-*.ips' -newer "$start" 2>/dev/null || true)
-    [[ $code != 0 && -n "${CI:-}" && -n "$crashes" && "${tests[*]}" != *:LuchinaTests* ]] || exit "$code"
-    lost() {
-        find .build/DerivedData/Logs/Test -maxdepth 1 -name '*.xcresult' -newer "$start" -print0 |
-            xargs -0 -n 1 xcrun xcresulttool get test-results tests --path |
-            jq -r '.. | objects | select(.nodeType == "Test Case" and (.result | IN("Passed", "Skipped", "Expected Failure")))
-                | .nodeIdentifierURL' | ./scripts/lost-tests.py "${tests[@]}"
-    }
-    missing=$(lost)
-    [[ -n "$missing" ]] || exit "$code"
-    echo "::warning::The simulator lost its GPU process. These tests run again: ${missing//$'\n'/, }"
-    xcrun simctl shutdown "${destination##*id=}" || true
-    xcrun simctl bootstatus "${destination##*id=}" -b
-    again=()
-    while IFS= read -r test; do again+=("-only-testing:$test"); done <<< "$missing"
-    run "$destination" -parallel-testing-enabled NO "${again[@]}" test-without-building
-    missing=$(lost)
-    [[ -z "$missing" ]] || { echo "These tests have no result: $missing" >&2; exit 1; }
+    run "$destination" -resultBundlePath "$bundle" -parallel-testing-enabled NO "${tests[@]}" test-without-building || code=$?
+    if (( code != 0 )); then
+        device="${destination##*id=}"
+        if [[ "$device" != "$destination" && -d "$HOME/Library/Logs/DiagnosticReports" ]]; then
+            find "$HOME/Library/Logs/DiagnosticReports" -name 'SimMetalHost-*.ips' -newer "$start" \
+                -exec grep -Fl -- "$device" {} + | while read -r report; do
+                    echo "::warning::SimMetalHost stopped on $device during ${TEST_PART:-all}. See ${report##*/}"
+                done || true
+        fi
+        exit "$code"
+    fi
+    missing=$(xcrun xcresulttool get test-results tests --path "$bundle" |
+        jq -r '.. | objects | select(.nodeType == "Test Case" and .result == "Passed") | .nodeIdentifierURL' |
+        ./scripts/lost-tests.py "${tests[@]}")
+    [[ -z "$missing" ]] || { echo "These tests have no passing result: $missing" >&2; exit 1; }
 fi
