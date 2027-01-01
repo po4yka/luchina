@@ -383,9 +383,10 @@ extension SceneDrawing {
 
     mutating func dogTowels(_ t: Float) {
         floorSlab(width: 2.1, depth: 1.5)
+        contact([-0.22, 0.005, -0.05], width: 1.05, depth: 0.5)
         // The dog lies on its side. The belly and the inner side of each leg face the reader.
         placed(turn(-.pi / 2, axisX), at: [-0.25, 0.18, 0.42]) { d in
-            _ = d.dog(at: [0, 0, 0], gait: FootTravel(0, distance: 0))
+            _ = d.dog(at: [0, 0, 0], gait: FootTravel(0, distance: 0), stands: false)
             let neck = V3(0.32, 0.66, 0), tilt = turn(-0.53, axisZ)
             // The towel goes round the neck and leaves the nose free.
             for i in 0 ..< 14 {
