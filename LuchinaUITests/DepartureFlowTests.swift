@@ -17,7 +17,7 @@ final class DepartureFlowTests: XCTestCase {
     }
 
     private func find(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element, shortDrags: !app.keyboards.firstMatch.exists), "\(element)", file: file, line: line)
     }
 
     private func text(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
@@ -40,13 +40,14 @@ final class DepartureFlowTests: XCTestCase {
         find(text(id))
         text(id).tap()
         XCTAssertTrue(text(id).waitForNonExistence(timeout: 5))
-        app.cells.element(boundBy: index).tap()
+        let option = app.cells.element(boundBy: index)
+        XCTAssertTrue(option.appears())
+        option.tap()
         XCTAssertTrue(text(id).waitForExistence(timeout: 5))
     }
 
     private func enterWalk() {
         type("6", in: "departure.distance")
-        app.swipeUp()
         select(2, in: "departure.pace")
     }
 

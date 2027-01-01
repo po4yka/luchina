@@ -1,5 +1,5 @@
 {
-  "content": "da99eb6b96b9ad8c",
+  "content": "1d229833c683a2fd",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -2013,6 +2013,150 @@
       "version": 4,
       "date": "2026-12-31",
       "content": "da99eb6b96b9ad8c",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f8bb113a7ca71cfb",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "f8bb113a7ca71cfb",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "eeaa08f06cacff39",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "eeaa08f06cacff39",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6da84efd5273959b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 4,
+      "date": "2026-12-30",
+      "content": "6da84efd5273959b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-31",
+      "content": "fab94fe236226522",
+      "findings": [
+        {
+          "text": "Шаги 1–2. При пожаре или задымлении без сигнала CO, подозрения на отравление или утечку единственная подходящая ветка ведёт к проверке еды. Добавьте приоритетный переход к действиям при пожаре или задымлении до любых действий с плитой и продуктами.",
+          "resolution": "The first choice screen now tells readers to leave and call from safety before checking food."
+        },
+        {
+          "text": "Шаги 5–7. При появлении дыма предписано выключить горелку без оговорки о безопасности. Если открытого огня нет, маршрут ведёт к консервам даже при продолжающемся задымлении или вдыхании дыма. Ограничьте выключение безопасными условиями и направьте при опасном задымлении к эвакуации, а после вдыхания дыма — к медицинской помощи на шаге 11.",
+          "resolution": "Limit shutoff to safe conditions. Route smoke exposure to step 11."
+        },
+        {
+          "text": "Шаги 1 и 11. После предполагаемой утечки шаг 1 разрешает возвращение только с разрешения спасателей, а шаг 11 допускает также разрешение поставщика газа или специалиста. Согласуйте условия возвращения, исключив возможность обойти действующий запрет спасателей.",
+          "resolution": "Require permission from emergency responders in both steps and in speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-31",
+      "content": "56fa84248ac0dd19",
+      "findings": [
+        {
+          "text": "Шаг 5 (EN/RU): безусловное указание выключить горелку перед уходом может задержать эвакуацию при пожаре или утечке газа. Ограничьте его обычным завершением готовки и явно укажите, что при опасности нужно немедленно уходить без попытки выключения.",
+          "resolution": "Separate routine shutoff from immediate escape."
+        },
+        {
+          "text": "Шаги 1 и 6 (EN/RU): при опасном задымлении без видимого огня и подтверждённого вдыхания дыма нет однозначного перехода к шагу 11. В шаге 6 возможен переход к приготовлению еды. Добавьте опасное задымление в аварийные варианты и исключите его из безопасных.",
+          "resolution": "Name dangerous smoke in both decisions."
+        },
+        {
+          "text": "Шаг 6 (EN/RU): указание вывести всех при пожаре не ограничено безопасностью самого спасателя. Уточните, что помогать другим можно только без риска и задержки собственной эвакуации.",
+          "resolution": "Limit help to safe actions that do not delay escape."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-31",
+      "content": "95379a95f75fcf37",
+      "findings": [
+        {
+          "text": "EN/RU, steps 1 and 6: Explicitly warn against entering a smoke-filled escape route. Use a safe alternative exit or follow the trapped-by-fire instructions if none is available.",
+          "resolution": "Use a safe alternative exit or the instructions for a blocked exit."
+        },
+        {
+          "text": "EN/RU, step 1: The food choice excludes current smoke but not previous smoke exposure. Require that nobody inhaled smoke to prevent bypassing medical advice in step 11.",
+          "resolution": "Exclude prior smoke exposure from the food route."
+        },
+        {
+          "text": "EN/RU, steps 5–6: A newly suspected gas leak triggers evacuation in step 5, but step 6 permits continuing to food preparation when there is no fire or smoke. Route suspected leaks to step 11 and exclude them from the food choice.",
+          "resolution": "Route a suspected gas leak to step 11."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 5,
+      "date": "2026-12-31",
+      "content": "95379a95f75fcf37",
+      "findings": [
+        {
+          "text": "Step 5 to 6 route gap (EN and RU): step 5 tells the reader to leave for a suspected gas leak, but it has no choices, and step 6 offers only fire/smoke/smoke exposure (to 11) or no fire/no smoke (to 7). A reader with a suspected leak and no fire fits the second choice and is sent on to food preparation. Add suspected gas leak to the step 11 choice, and add no suspected leak to the step 7 choice.",
+          "resolution": "Include a suspected leak on the route to step 11 and exclude it on the route to step 7."
+        },
+        {
+          "text": "Steps 1 and 6 (EN and RU): readers are told to escape dangerous smoke, but never to keep low where the air is clearer if they must pass through it. Add a short keep-low instruction in both languages.",
+          "resolution": "Tell readers to avoid a smoke-filled route, use a safe exit or shelter and call if trapped."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 5,
+      "date": "2026-12-31",
+      "content": "1d229833c683a2fd",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 5,
+      "date": "2026-12-31",
+      "content": "1d229833c683a2fd",
       "findings": []
     }
   ],

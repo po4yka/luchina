@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "medical-devices-without-power",
-  "version": 2,
+  "version": 3,
   "urgency": "immediate",
   "medical": true,
   "symbol": "powerplug.fill",
@@ -52,6 +52,15 @@
       "published": "2024-11-12",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -60,6 +69,12 @@
       "unit": "metre",
       "source": "cohome",
       "quote": "at least 6 metres (20 feet) from buildings"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     }
   },
   "title": {
@@ -112,8 +127,8 @@
     },
     {
       "text": {
-        "en": "Oxygen in use? No flames. Use battery lights. Never run a portable fuel generator indoors or in a garage. Keep it outside, at least {away} metres from buildings with exhaust away from openings.",
-        "ru": "Используете кислород? Исключите открытый огонь. Нужны фонари на батарейках. Никогда не запускайте топливный генератор в помещении или гараже. Ставьте его на улице минимум в {away} метрах от зданий, выхлопом от окон, дверей и вентиляции."
+        "en": "Oxygen in use? No flames. Use battery lights. Never run a fuel generator indoors, in a garage or in a partly enclosed space. Keep it outdoors at least {away} metres from any building and more than {away-feet} feet from windows, doors and vents. Point exhaust away from openings.",
+        "ru": "Используете кислород? Исключите открытый огонь. Нужны фонари на батарейках. Не запускайте топливный генератор в помещении, гараже или полузакрытом пространстве. Ставьте его на улице не ближе {away} метров от любых зданий и дальше чем в {away-feet} футах от окон, дверей и вентиляционных отверстий. Направьте выхлоп от проёмов."
       },
       "support": [
         {
@@ -123,6 +138,10 @@
         {
           "source": "cohome",
           "passage": "Portable generators and exhaust vents"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Portable generator clearance from windows, doors and vents"
         }
       ]
     },

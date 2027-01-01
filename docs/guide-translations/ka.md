@@ -427,3 +427,30 @@ the Russian meaning. Someone uses threats to make the reader show their chats.
 ## Exchange between iPhones
 
 On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the scope, the waiting message, the limit for the plan and the sentence about closing the app. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
+
+## Gas, carbon monoxide and stove heating
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
+
+| Model vendor | Guide and field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `generator-safety/steps/9/text` | "კედლის როზეტიდან" means "from a wall outlet", so the first sentence reads as a ban on taking power from an outlet. The source bans backfeeding the home through an outlet. | Updated the translation. |
+| Anthropic | `camping-carbon-monoxide/steps/3/text` | "Caravans" is translated twice as "ავტოსახლი" (motorhome, used for "camper" in this card's scope), while steps 5 and 7 use "საცხოვრებელი მისაბმელი". This shifts the scope of the fume and fixed-appliance rules away from towed caravans. | Updated the translation. |
+| OpenAI | `camping-carbon-monoxide/steps/3/text` | The translation substitutes a motorhome for a caravan in both safety instructions, leaving towed caravans outside their explicit scope. | Updated the translation. |
+| OpenAI | `carbon-monoxide/steps/2/text` | The wording can restrict urgent medical advice to people already affected by the gas, whereas everyone exposed needs it, including people without apparent effects. | Updated the translation. |
+| OpenAI | `carbon-monoxide/phrase/18` | The Georgian word ქარავანი means a travelling convoy, not a residential caravan. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The final prohibition covers switching on an unvented appliance but does not clearly prohibit keeping one running while someone sleeps. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/steps/8/text` | The prohibition on using appliances during a suspected gas leak is narrowed to electrical appliances. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/phrase/0` | The search query changes a generic gas detector into a carbon monoxide detector. These detectors are not interchangeable. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/phrase/8` | The generic Georgian word for stove or oven makes the query ambiguous about using a cooking oven for space heating. | Updated the translation. |
+| OpenAI | `cook-without-power/steps/9/speech` | The final instruction refers specifically to laying the person down, whereas the operator must guide the person's positioning generally. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/7` | The query omits the cylinder and locates the smell near the portable stove instead, losing the distinction between a cylinder leak and an appliance fault. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/8` | The specific LPG search term is lost in the generic reference to a gas cylinder. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/15` | The placement of ოდნავ can describe a slightly rotten egg rather than the faint intensity of the warning smell. | Updated the translation. |
+| OpenAI | `gas-smell/phrase/9` | The search query changes an extinguished pilot light into an extinguished boiler burner and introduces a boiler that the source does not specify. | Updated the translation. |
+| OpenAI | `generator-safety/steps/8/text` | The translation compares one combined power figure against both generator ratings without distinguishing the combined running demand from the demand during startup. This can obscure startup overloads. | Updated the translation. |
+| OpenAI | `wood-stove/steps/6/text` | The verb ბჟუტავდეს describes a dim or flickering flame and does not clearly convey hazardous smouldering without a flame. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The prohibition on smoking now includes all forms of smoking and vaping.

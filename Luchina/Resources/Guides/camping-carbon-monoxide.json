@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "camping-carbon-monoxide",
-  "version": 1,
+  "version": 2,
   "urgency": "immediate",
   "medical": true,
   "symbol": "tent.fill",
@@ -43,6 +43,24 @@
       "published": "2024-11-12",
       "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -57,6 +75,12 @@
       "unit": "metre",
       "source": "cohome",
       "quote": "Operate it at least 6 metres (20 feet) from buildings"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cobasics",
+      "quote": "more than 20 feet away from any windows, doors, and vents"
     }
   },
   "title": {
@@ -64,8 +88,8 @@
     "ru": "Угарный газ в палатке или каюте"
   },
   "scope": {
-    "en": "For an alarm or possible carbon monoxide poisoning in a tent, awning, caravan or boat cabin.",
-    "ru": "Если в палатке, под тентом, в доме на колёсах или каюте сработал датчик угарного газа или есть подозрение на отравление."
+    "en": "Tent, awning, camper or boat cabin.",
+    "ru": "Палатка, тент, автодом или каюта."
   },
   "terms": {
     "en": "tent stove burner barbecue grill heater gas lamp caravan camper carbon monoxide fumes camping",
@@ -74,40 +98,32 @@
   "steps": [
     {
       "text": {
-        "en": "If the alarm sounds or you suspect carbon monoxide poisoning, get everyone into fresh air at once. Do not look for the source. Do not go back inside, even to turn a device off.",
-        "ru": "Если сработал датчик или вы подозреваете отравление угарным газом, сразу выведите всех на свежий воздух. Не ищите источник газа. Не возвращайтесь внутрь, даже чтобы выключить прибор."
+        "en": "If the alarm sounds or you suspect carbon monoxide, get everyone into fresh air now. Help only if safe. Do not look for the source. Call emergency services from outside. Do not go back, even to turn equipment off.",
+        "ru": "При тревоге датчика или подозрении на угарный газ всем нужно сразу выйти на свежий воздух. Помогайте, только если это безопасно. Не ищите источник. Снаружи вызовите экстренную службу. Не возвращайтесь даже ради выключения прибора."
       },
       "support": [
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
         {
           "source": "nhsco",
           "passage": "What to do if you think you have carbon monoxide poisoning"
         },
         {
-          "source": "nico",
-          "passage": "If affected, you should:"
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
         },
         {
-          "source": "cohome",
-          "passage": "Follow these steps if your carbon monoxide alarm sounds"
-        },
-        {
-          "source": "nico",
-          "passage": "Faulty gas cookers, appliances, or petrol-powered generators have led to carbon monoxide poisoning"
-        },
-        {
-          "source": "nhsco",
-          "passage": "do not go back into the affected building until you have got advice"
-        },
-        {
-          "source": "cohome",
-          "passage": "Alarm response, do not search for the source before leaving"
+          "source": "chescamp",
+          "passage": "Carbon Monoxide awareness"
         }
       ]
     },
     {
       "text": {
-        "en": "Once outside, call the emergency number immediately after an alarm or if anyone has trouble breathing, sudden confusion, weakness, chest or muscle pain or has passed out. For any suspected poisoning get urgent medical advice, even if symptoms improve. See “Carbon monoxide”. Without a signal, use “Signal for help”.",
-        "ru": "На улице сразу звоните в экстренную службу, если сработал датчик или есть одышка, внезапная спутанность сознания, слабость, боль в груди или мышцах либо потеря сознания. При любом подозрении на отравление срочно обратитесь к медикам, даже если стало лучше. Откройте карточку «Угарный газ». Если нет связи, используйте карточку «Как подать сигнал бедствия»."
+        "en": "If the call did not connect, try again from safety. After possible exposure get urgent medical advice, even if you feel better. Stay out until a professional corrects the cause. Use “Carbon monoxide” even without a signal. If you cannot call, see “Signal for help”.",
+        "ru": "Если не удалось дозвониться, повторите попытку из безопасного места. При возможном воздействии угарного газа срочно обратитесь за медицинской помощью, даже если стало лучше. Не возвращайтесь, пока специалист не устранит причину. Действуйте по карточке «Угарный газ», даже если связи нет. Если позвонить не получается, откройте карточку «Как подать сигнал бедствия»."
       },
       "support": [
         {
@@ -122,16 +138,12 @@
           "source": "nhsco",
           "passage": "Urgent advice for possible symptoms and immediate action for severe symptoms"
         }
-      ],
-      "links": [
-        "carbon-monoxide",
-        "distress-signals"
       ]
     },
     {
       "text": {
-        "en": "You cannot see or smell carbon monoxide. Headache, dizziness, nausea, vomiting, tiredness, drowsiness or loss of vision can be signs of poisoning. Symptoms may come and go or improve outside. Do not drive yourself to get medical care.",
-        "ru": "Угарный газ невидим и не имеет запаха. Головная боль, головокружение, тошнота, рвота, усталость, сонливость или потеря зрения могут указывать на отравление. Симптомы могут то появляться, то исчезать или ослабевать на свежем воздухе. Не садитесь за руль, чтобы добраться до врача."
+        "en": "You cannot see or smell this gas. The signs are like flu or food poisoning: headache, dizziness, nausea or vomiting, tiredness, sleepiness, loss of vision. They can come and go, and get better outside. If someone finds it hard to breathe, is suddenly confused, feels weak, has chest or muscle pain or has passed out, call the emergency number at once. With any of these signs, get medical advice as soon as possible and do not drive yourself.",
+        "ru": "Этот газ нельзя увидеть или почувствовать по запаху. Признаки похожи на грипп или пищевое отравление: головная боль, головокружение, тошнота или рвота, усталость, сонливость, потеря зрения. Они могут появляться, проходить и ослабевать на воздухе. Если есть одышка, внезапная спутанность сознания, слабость, боль в груди или мышцах или потеря сознания, сразу звоните в экстренную службу. При любом признаке как можно скорее обратитесь к медикам, за руль не садитесь."
       },
       "support": [
         {
@@ -170,8 +182,8 @@
     },
     {
       "text": {
-        "en": "Use portable fuel-burning stoves, heaters, lamps, generators and barbecues only outside. Open doors or windows do not make indoor use safe. Run generators at least {generator} metres from homes and buildings. Direct exhaust away from all openings. Keep fumes out of tents, awnings, caravans and cabins. Close windows and doors nearest to or downwind of the generator. Check gas appliances and hoses for damage and secure connections before use. If in doubt, do not use them. In caravans and boats use fixed appliances only as instructed, correctly installed and maintained.",
-        "ru": "Переносные горелки, обогреватели, лампы и генераторы на топливе, а также мангалы используйте только на открытом воздухе. Открытые двери и окна не делают их безопасными внутри. Ставьте генератор не ближе {generator} метров от жилья и зданий. Направьте выхлоп в сторону от всех проёмов. Не допускайте попадания выхлопных газов в палатку, под тент, в дом на колёсах или каюту. Закройте окна и двери рядом с генератором и там, куда ветер несёт выхлоп. Проверьте исправность газовых приборов и шлангов и надёжность соединений. При сомнениях не пользуйтесь ими. В доме на колёсах и на лодке встроенные приборы используйте по инструкции и только при правильной установке и обслуживании."
+        "en": "Use portable fuel-burning stoves, heaters, lamps, generators and barbecues only outside. Open doors or windows do not make indoor use safe. Run generators at least {generator} metres from homes and buildings and more than {away-feet} feet from all windows, doors and vents. Direct exhaust away from all openings. Keep fumes out of tents, awnings, caravans and cabins. Close windows and doors nearest to or downwind of the generator. Check gas appliances and hoses for damage and secure connections before use. If in doubt, do not use them. In caravans and boats use fixed appliances only as instructed, correctly installed and maintained.",
+        "ru": "Переносные горелки, обогреватели, лампы и генераторы на топливе, а также мангалы используйте только на открытом воздухе. Открытые двери и окна не делают их безопасными внутри. Ставьте генератор не ближе {generator} метров от жилья и зданий и дальше чем в {away-feet} футах от любых окон, дверей и вентиляционных отверстий. Направьте выхлоп в сторону от всех проёмов. Не допускайте попадания выхлопных газов в палатку, под тент, в дом на колёсах или каюту. Закройте окна и двери рядом с генератором и там, куда ветер несёт выхлоп. Проверьте исправность газовых приборов и шлангов и надёжность соединений. При сомнениях не пользуйтесь ими. В доме на колёсах и на лодке встроенные приборы используйте по инструкции и только при правильной установке и обслуживании."
       },
       "support": [
         {
@@ -213,6 +225,10 @@
         {
           "source": "chescamp",
           "passage": "Exhaust from fuel-burning equipment outdoors must not enter enclosed shelters"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Only use generators outside, more than 20 feet away from any windows, doors, and vents."
         }
       ]
     },

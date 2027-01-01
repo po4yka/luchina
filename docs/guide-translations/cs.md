@@ -333,3 +333,24 @@ forms that show the gender of the reader.
   texts that changed later.
 - No second-vendor check of the search terms after the first translation.
 - The phrasebook was not part of this check.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `carbon-monoxide/terms` | Search terms omit the source words for alarm, vomiting, confusion and weakness (only 'malátnost' loosely covers weakness), so searches for these carbon monoxide symptoms may miss this emergency guide. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/phrase/3` | The Czech phrase can mean that the stove itself is on fire rather than operating. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/terms` | The search terms omit vomiting and confusion and lack explicit equivalents for alarm and weakness. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/13` | The translation omits the absence of alcohol consumption, a distinguishing clue for possible poisoning. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/19` | The translation narrows feeling sick to actual vomiting. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/20` | The translation omits that the symptoms appeared after using the lamp. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/7` | The translation drops the question about what the user should check and changes servicing to inspection. | Corrected the search query. |
+| OpenAI | `chimney-fire/steps/2/text` | The Czech term „kouřovod“ refers to the connecting smoke pipe and can exclude the chimney flue from the required inspection after a chimney fire. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/4/text` | The instruction to stay with the pan becomes an instruction to stay with cooking food, which can exclude an unattended pan of heating oil before food is added. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The medical advice requirement is narrowed to gas exposure, although the source also covers possible smoke exposure. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/8` | The translation loses the specific LPG search term and narrows moving the cylinder to carrying it away. | Corrected the search query. |
+| OpenAI | `light-and-heat-without-power/steps/6/text` | The Czech prohibition covers carrying lit appliances but does not clearly prohibit moving them in other ways. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/0/text` | Prohibiting a shared connecting smoke pipe does not clearly prohibit two appliances with separate pipes from sharing the same chimney flue. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/13` | The time clause modifies not drinking rather than the onset of feeling intoxicated after lighting the fireplace. | Corrected the search query. |

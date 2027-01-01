@@ -1,0 +1,147 @@
+{
+  "content": "c643670da808d0b7",
+  "checks": [
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "089180e4036b38bc",
+      "findings": [
+        {
+          "text": "Steps 1–3. Check inspection frequency, clearance and the opening of the flue. Some sources were missing.",
+          "resolution": "The seasonal guide covers the first use after a break. The wood stove guide gives the annual service and clearance. Massachusetts describes the flue damper. The Russian text now specifies the same flue channel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d6a874e95160ae2f",
+      "findings": [
+        {
+          "text": "Steps 1–3. Distinguish a flue from the chimney structure. Check the clearance and damper.",
+          "resolution": "Clarified the Russian term for a single flue. The detailed wood stove guide supplies the distance. The seasonal guide says to remove combustibles and open the damper."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1c1fbe0190adeff6",
+      "findings": [
+        {
+          "text": "Step 1: The inspection requirement is limited to unfamiliar or long-unused stoves. Include the annual professional inspection and cleaning interval specified by EPA and damper. Step 2: Replace the unspecified combustible clearance with the supported minimum of three feet in every direction. Specify monthly smoke-alarm testing. Step 3: Add the damper closing condition. It must remain open until the fire is out and the embers are cold.",
+          "resolution": "Added the metre clearance for wood stoves from Lethbridge and the damper closing condition from Massachusetts. The guide covers checks before seasonal use. It does not prescribe a universal alarm schedule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0ea80d37353d4bfd",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "33212c81e2edcacf",
+      "findings": [
+        {
+          "text": "Step 2: Checking air inlets alone misses blocked exhaust outlets. Health Canada and Lethbridge explicitly identify snow, ice and debris obstructing exhaust vents as a carbon monoxide hazard. Step 3: The smoke-escape branch omits the cited instruction to stay low in smoke. Include it alongside immediate evacuation.",
+          "resolution": "Added a check of outlets before use and the low exit condition, from Health Canada and Fire and Rescue NSW."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "343beec373fc5008",
+      "findings": [
+        {
+          "text": "Step 3: Move the instruction to stay low in smoke into the evacuation sentence, before calling and staying outside. Its current position follows unrelated normal-operation instructions in both languages.",
+          "resolution": "Moved the low exit into the emergency action before the call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "43ed03275498694c",
+      "findings": [
+        {
+          "text": "Step 3 (Russian): «Или видно пламя» can include ordinary visible fire in the stove. Specify flames emerging from the chimney, matching the English trigger and Northamptonshire guidance.",
+          "resolution": "The Russian warning now identifies flames coming from the chimney."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d54962c1f7c0deb",
+      "findings": [
+        {
+          "text": "Step 1 — Russian only prohibits connecting another appliance to the same flue. English also prohibits existing shared use. Require checking for an existing shared flue before lighting in Russian. Step 3 — Both versions omit Lethbridge's explicit prohibition on lighting a heating appliance when gas is smelled. Place the evacuation instruction before ignition. Step 3 — The return warning gives no clearance condition after a CO alarm. Specify that a professional must correct the cause before re-entry, as Health Canada requires.",
+          "resolution": "The guide now explicitly excludes a shared flue in use and lighting during a suspected leak. The return conditions apply to carbon monoxide alarms."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "21bf3d6ef58f6f27",
+      "findings": [
+        {
+          "text": "Separate gas danger from lighting, add medical advice and check fuel preparation.",
+          "resolution": "Step 3 now covers exit, calls and medical advice. Step 4 is only for normal operation. Dry fuel is required. No universal storage time can confirm dryness."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "21bf3d6ef58f6f27",
+      "findings": [
+        {
+          "text": "Put illness and alarms before lighting instructions. Include urgent medical advice.",
+          "resolution": "Step 3 now covers exit, calls and medical advice. Step 4 is only for normal operation. Dry fuel is required. No universal storage time can confirm dryness."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c643670da808d0b7",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "c643670da808d0b7",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

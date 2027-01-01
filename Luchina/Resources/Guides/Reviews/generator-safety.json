@@ -1,5 +1,5 @@
 {
-  "content": "76c1a5990a9e3b0e",
+  "content": "1a2e0e4b8cba7ac2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -631,6 +631,331 @@
       "version": 2,
       "date": "2026-12-30",
       "content": "982f30da94a0bbc7",
+      "findings": []
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-hydrogen-high",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cc3bba999e580cd0",
+      "findings": [
+        {
+          "text": "Steps 2 and 4–7. Check the two distances, wet equipment, ignition sources, cord load and timing of the electrical consultation.",
+          "resolution": "The clearances have different reference points. CPSC covers shock, fire and backfeed. Revised the Russian ignition and connection instructions, and made cord capacity and distance explicit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "ad2bfdf2cf118e5b",
+      "findings": [
+        {
+          "text": "Steps 4–7. Check wet circuits, cord length and load, refuelling and backfeed against the full CPSC text.",
+          "resolution": "Added heavy-duty cords that maintain the clearance. CPSC covers refuelling and backfeed. The portable generator guide does not instruct the reader to operate a wet main panel."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "91c519570b0e5136",
+      "findings": [
+        {
+          "text": "Steps 1–2: Explicitly exclude partially enclosed locations and instruct users to move to fresh air immediately if they become dizzy, weak or ill during operation. CPSC identifies these hazards even without an alarm. Step 4: Add the CPSC requirement for a dry surface protected from runoff and pooling water, with an open canopy if rain protection is needed. Generic rain protection could be interpreted as enclosing the generator. Steps 6–7: Include the intact grounding contact check for applicable plugs. Make an approved automatic isolation device mandatory before connecting to house wiring. Consultation alone does not satisfy the CDC condition.",
+          "resolution": "Added partial enclosure, symptoms, runoff, open canopy and grounding contact checks from CPSC. Direct backfeed is prohibited. The guide requires consultation before a home connection and specifies an approved transfer system."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b26c8927313fa12e",
+      "findings": [
+        {
+          "text": "Step 4 — The wet-equipment procedure omits safe electrical isolation before drying. CDC requires disconnecting power without entering standing water and calling an electrician when the main switch cannot be reached safely. Step 6 — Checking the grounding pin only on grounded plugs can imply that an ungrounded extension cord is acceptable. The cited CPSC passage requires all three prongs for the plug configuration it describes. Specify the applicable grounding requirement. Step 7 — Consultation alone is insufficient. CDC explicitly prohibits connecting a generator to home circuits without approved automatic interruption equipment. State that installation is a prerequisite to connection.",
+          "resolution": "Revised the electrical precautions. They require isolation by an electrician, grounded cords and the approved automatic disconnect specified by CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "113799ad089f2955",
+      "findings": [
+        {
+          "text": "Step 2 — Health Canada explicitly requires keeping people and pets away from an operating generator. The placement instructions omit this exposure precaution. Step 5 — 'Outside living areas' can include storage elsewhere inside the home. CPSC expressly prohibits home storage and specifies labelled, non-glass safety containers. Clarify both requirements. Step 6 — FDA advises seeking emergency services immediately when life depends on powered equipment. Waiting until life support actually fails creates an unsafe delay. Correct both languages.",
+          "resolution": "The revised text includes people and pets, prohibits storage in the home, specifies labelled fuel containers and follows FDA on calling before life support fails."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2fbc15a59ec90e18",
+      "findings": [
+        {
+          "text": "Steps 2–3: Health Canada explicitly recommends automatic shutdown at high carbon monoxide levels. Include this safeguard and clarify that it does not replace household alarms or permit indoor operation. Step 5: The Russian translation omits the English requirement for approved fuel containers. Preserve the safety-container requirement in both languages. Step 6: Move the immediate emergency instruction for life-sustaining equipment ahead of extension-cord selection and compatibility checks. FDA also requires checking medical-device settings after power returns.",
+          "resolution": "The Russian requirement now includes approved containers. The immediate FDA instruction comes before cord selection. Health Canada recommends an automatic shutdown feature. The card applies to portable generators with or without the feature."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b94e1451268d86f4",
+      "findings": [
+        {
+          "text": "Step 1: The return warning lacks a clearance condition. Health Canada requires professional correction before re-entry. CPSC also warns that dangerous carbon monoxide concentrations can persist for hours after shutdown. Step 6: The urgent life-support instruction appears after generator setup and refuelling. Move it to the initial emergency branch so users do not delay emergency assistance while preparing power. Step 6: FDA warns that medical devices may reset after power interruption. Add the instruction to verify device settings when power returns.",
+          "resolution": "The first step now includes urgent help for people who depend on medical power. The revised card gives the condition for return and checks settings after power restoration. See Health Canada and FDA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "aae6671ed500d1cd",
+      "findings": [
+        {
+          "text": "Step 1: After suspected poisoning, both languages omit the NHS requirement for medical advice before returning, even after the technical cause has been corrected. Steps 2–3: Health Canada explicitly recommends automatic shutdown at high carbon monoxide levels and warns that it cannot replace household alarms. Neither language includes this equipment safeguard. Step 4: CDC explicitly prohibits entering standing water to reach the main switch. Prohibiting switch operation while standing in water does not fully communicate this access restriction.",
+          "resolution": "The guide now requires medical advice before return after suspected exposure, excludes wading to the switch and explains that automatic shutdown does not replace an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1e3282c184018f63",
+      "findings": [
+        {
+          "text": "Step 1: Both languages make medical advice a prerequisite for returning but omit the NHS instruction to seek it as soon as possible after suspected poisoning. Step 6: FDA specifically directs people dependent on powered medical devices to notify their electricity provider and fire department. The general emergency call leaves the electricity provider notification uncovered.",
+          "resolution": "The first step gives urgent medical advice and the FDA emergency service call. Advance notification to the provider concerns preparation before an outage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e42b45dd29c5002d",
+      "findings": [
+        {
+          "text": "Step 1 — Both versions say to leave and call from outside, although symptoms may begin outdoors beside the generator. Explicitly direct people away from exhaust into fresh air immediately, as CPSC specifies. Steps 2–3 — Generator operation precedes alarm installation and testing in both versions. Make working CO alarms a precondition for operation, consistent with CDC and CPSC guidance.",
+          "resolution": "The first action covers people near exhaust outdoors. The placement step now requires working alarms before use."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "42d95d8c6ed17f20",
+      "findings": [
+        {
+          "text": "Check emergency action for powered devices, utility notification, extension cords and canopy.",
+          "resolution": "FDA directs people who depend on a device to stay alive to seek emergency services immediately and notify the utility and fire service. Step 6 specifies each cord. CPSC portgen.pdf covers the open canopy and three prongs. The two different CDC and Canadian distances must both be met."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-30",
+      "version": 1,
+      "content": "42d95d8c6ed17f20",
+      "findings": [
+        {
+          "text": "Clarify the cord rating, distances and the source for the powered device emergency.",
+          "resolution": "FDA directs people who depend on a device to stay alive to seek emergency services immediately and notify the utility and fire service. Step 6 specifies each cord. CPSC portgen.pdf covers the open canopy and three prongs. The two different CDC and Canadian distances must both be met."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78a397b1cbf2b3da",
+      "findings": [
+        {
+          "text": "Evidence gap: the Ready.gov outage excerpt is empty. The supplied excerpts do not show the complete requirement for carbon monoxide alarms on every level.",
+          "resolution": "Replaced the unavailable outage excerpt with the CPSC fact sheet for alarm location. Health Canada supports automatic shutdown. The CPSC generator leaflet and the FDA cover rain protection and wet electrical equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "78a397b1cbf2b3da",
+      "findings": [
+        {
+          "text": "Evidence gap (not a finding): the supplied Ready.gov 'outage' excerpt is empty, so its 'Generator Safety' citations in steps 3 and 4 could not be checked. The supplied CPSC, CDC and Health Canada passages support the main instructions in those steps.",
+          "resolution": "Replaced the unavailable outage excerpt with the CPSC fact sheet for alarm location. Health Canada supports automatic shutdown. The CPSC generator leaflet and the FDA cover rain protection and wet electrical equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "173d1d14a038709a",
+      "findings": [
+        {
+          "text": "Step 3 in both languages requires CO alarms in every room with a fuel appliance. This follows NHS guidance but conflicts with the supplied CPSC recommendation against installation in kitchens. Qualify placement according to applicable guidance and manufacturer instructions.",
+          "resolution": "The CPSC fact sheet advises against a location above a fuel appliance. The step now requires local placement rules and the manufacturer instructions instead of applying a room rule worldwide. Health Canada explicitly tells people to keep people and pets away."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "173d1d14a038709a",
+      "findings": [
+        {
+          "text": "Source conflict, step 3 (EN and RU): the guide says to put a carbon monoxide alarm in each room with a fuel appliance. This matches the NHS passage. However, the supplied CPSC alarm text, which appears to be from the fact sheet also cited for this step, says CPSC does not recommend alarms in kitchens or above fuel-burning appliances, and says to follow the manufacturer's installation instructions. The guide gives no placement caveat, so a reader could mount an alarm directly above a cooker or heater. Suggested fix in both languages: position the alarm as its manufacturer directs, and not above a fuel-burning appliance.",
+          "resolution": "The CPSC fact sheet advises against a location above a fuel appliance. The step now requires local placement rules and the manufacturer instructions instead of applying a room rule worldwide. Health Canada explicitly tells people to keep people and pets away."
+        },
+        {
+          "text": "Evidence gap, not a finding: step 2 (EN and RU) says to keep people and pets away while the generator runs. This is not in the supplied CPSC generator leaflet or in the supplied CDC and Health Canada excerpts. The advice is conservative and contradicts nothing supplied.",
+          "resolution": "The CPSC fact sheet advises against a location above a fuel appliance. The step now requires local placement rules and the manufacturer instructions instead of applying a room rule worldwide. Health Canada explicitly tells people to keep people and pets away."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7e9bb70c2d0e3f00",
+      "findings": [
+        {
+          "text": "Step 1 (EN/RU): The illness trigger is limited to people near the generator. Exhaust can enter a building and poison occupants away from the generator even without an alarm. Include suspected exposure or symptoms while the generator is running.",
+          "resolution": "Step 1 now covers symptoms while the generator runs, suspected exposure regardless of distance and permission to return after correction, per CPSC."
+        },
+        {
+          "text": "Step 1 (EN/RU): Require emergency responders' clearance before re-entry after a CO alarm. CPSC warns that dangerous CO levels can persist for hours after shutdown, even when the cause has been corrected.",
+          "resolution": "Step 1 now covers symptoms while the generator runs, suspected exposure regardless of distance and permission to return after correction, per CPSC."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "7e9bb70c2d0e3f00",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ea73d920532057e5",
+      "findings": [
+        {
+          "text": "Шаг 1, EN и RU. После вызова экстренных служб пропущена проверка, все ли вышли. CPSC Carbon Monoxide Fact Sheet, строка 82, прямо предписывает пересчитать людей после звонка.",
+          "resolution": "After the call, account for people and tell responders about missing people. The Russian trigger now includes possible exposure even before illness. See the CPSC alarm response."
+        },
+        {
+          "text": "Шаг 1, RU. «Есть подозрение на отравление» сужает английское «you suspect exposure». Следует указать подозрение на воздействие угарного газа даже без симптомов. CPSC Portable Generator Hazards, строки 10–13, предупреждает о возможном воздействии без заметного запаха выхлопа.",
+          "resolution": "After the call, account for people and tell responders about missing people. The Russian trigger now includes possible exposure even before illness. See the CPSC alarm response."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "ea73d920532057e5",
+      "findings": [
+        {
+          "text": "Missing critical action (step 1, EN and RU): for an alarm, suspected exposure or illness, the text says only 'get outside' / 'сразу выйдите'. It does not say to get everyone out or check that nobody is left inside. The cited CPSC alarm section requires a head count after the emergency call. The matching steps in power-cut (step 4) and light-and-heat-without-power (step 9) do say to get everyone out.",
+          "resolution": "After the call, account for people and tell responders about missing people. The Russian trigger now includes possible exposure even before illness. See the CPSC alarm response."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0dd16eac087cc5b8",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-30",
+      "content": "0dd16eac087cc5b8",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1a2e0e4b8cba7ac2",
+      "findings": [
+        {
+          "text": "Evidence gap, step 1: The supplied FDA excerpt does not contain the cited instruction to call emergency services immediately during an outage when life depends on powered equipment. The excerpt does not establish the timing or scope of that instruction.",
+          "resolution": "The FDA page, General Safety, directs people who depend on the device to stay alive to seek emergency services immediately. Verified the complete passage in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1a2e0e4b8cba7ac2",
+      "findings": [
+        {
+          "text": "MISSING EVIDENCE, step 1: the supplied FDA excerpt does not contain the cited passage 'Life-sustaining devices during an outage'. The instruction to call emergency services immediately if life depends on powered equipment could not be checked against the source text.",
+          "resolution": "The FDA page, General Safety, directs people who depend on the device to stay alive to seek emergency services immediately. Verified the complete passage in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1a2e0e4b8cba7ac2",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 3,
+      "date": "2026-12-30",
+      "content": "1a2e0e4b8cba7ac2",
       "findings": []
     }
   ],

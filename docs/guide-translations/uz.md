@@ -216,3 +216,34 @@ The English text did not change. The Uzbek text follows it, unless the table giv
 - «Bilakuzuk bo‘g‘imi» (wrist), «chanoq-son bo‘g‘imi» (hip joint) and «inqillab nafas olish» (grunting) are clear to a doctor, but a reader can need more time.
 - «Pastroq darajadagi tsunami xabarnomasi» translates "tsunami advisory". This wording is not compared with an official Uzbek term.
 - «Aralashma» translates "infant formula". It is a general word, so the text adds «chaqaloq» where the meaning is not clear.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `camping-carbon-monoxide/phrase/5` | Search intent is distorted. Without punctuation, "kecha sovuq cho‘g‘ni" reads as "yesterday ... cold embers", not "cold night, can I bring the coals inside". "Kecha" usually means "yesterday", and "sovuq" attaches to "cho‘g‘", so the query seems to be about cold coals. | Corrected the search query. |
+| OpenAI | `after-earthquake/steps/5/text` | The restriction on appliances is narrowed to electrical appliances, excluding gas appliances. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/terms` | The explicit CO abbreviation is missing, which can prevent searches using the chemical abbreviation from matching. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/phrase/10` | The wording says that two things are visible without clearly expressing double vision. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/14` | The search phrase narrows unspecified fumes to carbon monoxide, losing the original uncertainty about the source. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/20` | The translation specifies a gas lamp although the source does not identify the lantern fuel, and the flu-like symptoms are unclear. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/steps/0/text` | The suspected exposure trigger uses generic gas wording that can be understood as a fuel gas leak instead of carbon monoxide exposure. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/4/text` | The prohibition on touching controls is narrowed to stove screws or knobs, leaving other controls unclear. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/5/text` | The absolute prohibition on using water is expressed only as a prohibition on splashing or spraying water. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The requirement for urgent medical advice after possible exposure is restricted to carbon monoxide, although the source covers possible exposure generally. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/terms` | The LPG abbreviation is missing from the search terms, and an explosion term has been introduced without a corresponding source term. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/0/text` | The source prohibits using plugs, but the translation names sockets only. The prohibition on connecting or disconnecting plugs is unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/8` | The search phrase loses the specific LPG cylinder reference. | Corrected the search query. |
+| OpenAI | `gas-cylinder-fire/steps/1/text` | The source prohibits using plugs, but the translation names sockets only. The prohibition on connecting or disconnecting plugs is unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder-safety/steps/1/text` | The requirement to keep cylinders away from drains is narrowed to wastewater wells, excluding other drain openings. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder-safety/steps/3/text` | The translation adds an absolute instruction to travel without stopping. The source requires going directly to the destination and does not prohibit necessary stops. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/phrase/9` | The translation describes a boiler wick going out instead of a pilot flame and introduces a specific appliance absent from the source. | Corrected the search query. |
+| OpenAI | `generator-safety/steps/0/text` | The suspected exposure trigger uses generic gas wording that can be understood as a fuel gas leak instead of carbon monoxide exposure. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/5/text` | Automatic shutdown is described as occurring when carbon monoxide levels increase, which implies any increase rather than a high concentration. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/phrase/8` | The search phrase changes exhaust gases to smoke and places the engine itself near the window. Exhaust can be present without visible smoke. | Corrected the search query. |
+| OpenAI | `light-and-heat-without-power/steps/0/text` | The suspected exposure trigger uses generic gas wording that can be understood as a fuel gas leak instead of carbon monoxide exposure. | Updated the translation to match the English source. |
+| OpenAI | `medical-devices-without-power/steps/2/text` | The blanket prohibition on flames when oxygen is in use is narrowed to lighting a fire, leaving existing flames unaddressed. | Updated the translation to match the English source. |
+| OpenAI | `wood-stove/steps/0/text` | The final medical advice instruction refers to generic gas exposure, which can obscure the carbon monoxide hazard from a wood stove. | Updated the translation to match the English source. |
+| Anthropic | `gas-cylinder-safety/steps/3/text` | "Go directly to your destination" is rendered as "To‘g‘ri manzilga boring", which reads most naturally as "go to the correct address", so the instruction to travel directly is lost. | Updated the translation to match the English source. |

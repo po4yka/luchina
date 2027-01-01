@@ -152,3 +152,26 @@ The subagents gave approximately 1,500 corrections for the guides, 114 for the i
 - `water-seizure` and the infant guides give different head positions.
 - `sewage-spill` step 14 and one sentence of `dehydration` are duplicates.
 - `intimate-images-shared` step 7 says "over" an age. The rule of the service can be "at least" this age. This was not checked with the service.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `after-earthquake/steps/2/text` | The translation limits being trapped to a blocked exit, excluding people who are pinned down or otherwise unable to escape. | Updated the translation to match the English source. |
+| OpenAI | `after-earthquake/steps/2/regional/GE/text` | The translation limits being trapped to a blocked exit, excluding other situations in which escape is impossible. | Updated the translation to match the English source. |
+| OpenAI | `camping-carbon-monoxide/phrase/1` | The safety question reads as an affirmative statement that bringing a barbecue into a tent is safe. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/13` | The time reference attaches to abstaining from alcohol instead of the onset of symptoms after lighting the fireplace. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/23` | The question about whether soot is a cause for concern becomes an assertion that it is dangerous. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/5` | Keeping a car operational does not clearly convey leaving its engine running at idle. | Corrected the search query. |
+| OpenAI | `gas-cylinder/steps/0/text` | The prohibition on using electrical plugs is translated as a prohibition on using sockets, leaving plug handling unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/1/text` | The restriction on starting or driving any vehicle is narrowed to cars. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/8` | The specific LPG search term is lost. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/13` | The safety question reads as an affirmative statement that using a rusty, leaking cylinder is safe. | Corrected the search query. |
+| OpenAI | `gas-cylinder-fire/title` | The title requires the cylinder to be burning or heating up, narrowing the source scope of exposure to fire. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder-fire/steps/1/text` | The prohibition on using electrical plugs is translated as a prohibition on using sockets, leaving plug handling unclear. | Updated the translation to match the English source. |
+| OpenAI | `gas-leak-outside/scope` | Outside a flat is narrowed to the area immediately in front of its door. | Updated the translation to match the English source. |
+| OpenAI | `gas-leak-outside/steps/2/text` | Collapse is narrowed to falling after losing consciousness. A person can collapse without losing consciousness. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/phrase/9` | The pilot light is unclear and the translation unnecessarily restricts the search to a boiler. | Corrected the search query. |
+| OpenAI | `wood-stove/steps/6/text` | Checking that the visible flame has gone out is weaker than checking that the fire is out. Smouldering combustion can continue without a flame. Leaving is also narrowed to leaving the home. | Updated the translation to match the English source. |

@@ -166,3 +166,37 @@ This was a model check of known defects, not a full or professional review.
 ## Exchange between iPhones
 
 On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the range, the subject of step 3, a sentence that could read as a ban on meeting, and one search phrase. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
+
+## Gas, carbon monoxide and stove heating
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
+
+| Model vendor | Guide and field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `after-earthquake/steps/5/text` | The generator restriction covers starting rather than all operation. The charcoal prohibition is narrowed to glazed balconies and cars instead of all enclosed balconies and vehicles. | Updated the translation. |
+| OpenAI | `camping-carbon-monoxide/terms` | The search terms omit fumes, which users may search for without knowing the gas involved. | Updated the translation. |
+| OpenAI | `carbon-monoxide/terms` | The chemical abbreviation CO is written with Cyrillic letters, which can prevent matching Latin CO queries. The fumes search term is also missing. | Updated the translation. |
+| OpenAI | `carbon-monoxide/phrase/20` | The translation specifies a gas lamp and body aches, narrowing the original search for flu-like illness after using a lantern. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/steps/1/text` | Alarm placement is limited to bedroom entrances, excluding other areas where people sleep. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/steps/4/text` | The engine prohibition covers starting but misses keeping an engine running. The vehicle restrictions are narrowed to cars. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The final prohibition only forbids switching on an unvented appliance while someone is sleeping. It also needs to prohibit continued operation during sleep. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/phrase/2` | The search query substitutes a boiler for a heater, excluding other types of heaters. | Updated the translation. |
+| OpenAI | `gas-alarm/steps/1/text` | The translation limits urgent medical advice after possible exposure to carbon monoxide alone. The source leaves exposure unrestricted in this multi-hazard guide. | Updated the translation. |
+| OpenAI | `gas-cylinder/steps/0/text` | The translation names electrical outlets instead of plugs, leaving the prohibition on handling plugs unclear. | Updated the translation. |
+| OpenAI | `gas-cylinder/steps/1/text` | The prohibition on starting a vehicle is narrowed to cars, excluding other vehicles that can ignite leaking gas. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/2` | The query omits gas, making the camping canister ambiguous. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/3` | The specific butane search term is lost. | Updated the translation. |
+| OpenAI | `gas-cylinder/phrase/8` | The query omits LPG, losing the specific fuel and leaving the type of burning cylinder unspecified. | Updated the translation. |
+| OpenAI | `gas-cylinder-fire/steps/1/text` | The translation names electrical outlets instead of plugs, leaving the prohibition on handling plugs unclear. | Updated the translation. |
+| OpenAI | `generator-safety/steps/1/text` | The explicit prohibition for enclosed locations covers starting the generator rather than all operation and narrows vehicles to cars. | Updated the translation. |
+| OpenAI | `generator-safety/steps/5/text` | Alarm placement is limited to bedroom entrances, excluding other areas where people sleep. | Updated the translation. |
+| OpenAI | `light-and-heat-without-power/steps/6/text` | The required alarm checks are limited to bedroom entrances, excluding other areas where people sleep. | Updated the translation. |
+| OpenAI | `light-and-heat-without-power/steps/9/text` | The engine prohibition covers starting but misses keeping an engine running. The vehicle restrictions are narrowed to cars. | Updated the translation. |
+| OpenAI | `medical-devices-without-power/steps/2/text` | The explicit prohibition on generator use in enclosed and partly enclosed spaces is translated as a prohibition on starting it there. | Updated the translation. |
+| OpenAI | `power-cut/steps/2/text` | The engine prohibition covers starting but misses keeping an engine running. The vehicle restrictions are narrowed to cars. | Updated the translation. |
+| OpenAI | `stove-season-preparation/steps/0/text` | The translation forbids connecting another appliance but does not prohibit using an existing shared flue. | Updated the translation. |
+| OpenAI | `wood-stove/steps/2/text` | The smoke alarm requirement outside sleeping areas is narrowed to locations outside bedrooms. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it.

@@ -781,3 +781,27 @@ written together, for example `trækkerikkevejret`. They are rejected, because t
 | power-station /steps/1/text | Repeat check 8 | high | Stopping charging does not necessarily disconnect the charging input as required. | Accepted with different words. |
 | child-blackmail /steps/4/text | Repeat check 8 | medium | Changes “stop responding” into an instruction to ensure that nobody responds. | Accepted with different words. |
 | altitude-sickness /steps/5/text | Repeat check 8 | low | The independent imperative sentence after the colon must begin with a capital letter. | Rejected. A small letter after a colon is correct in Danish. |
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `carbon-monoxide/phrase/14` | "Fumes" (combustion fumes, i.e. carbon monoxide) is translated as "gas". This blurs carbon monoxide with a gas leak and can steer the search to the gas-smell guide. | Corrected the search query. |
+| OpenAI | `carbon-monoxide/phrase/14` | The translation changes combustion fumes to gas, which can redirect the search toward a fuel gas leak. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/0` | The generic gas detector in the search query becomes a carbon monoxide alarm. These detectors serve different purposes. | Corrected the search query. |
+| OpenAI | `carbon-monoxide-prevention/phrase/1` | The translation omits fumes as the source of poisoning, losing a relevant search term. | Corrected the search query. |
+| OpenAI | `cook-without-power/steps/4/text` | Keeping children away from cooking does not clearly require keeping them out of the cooking area. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/0/text` | The final prohibition is narrowed from operating equipment to using machinery, which excludes some equipment near the leak. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The urgent medical advice requirement is restricted to possible carbon monoxide exposure. The source covers possible exposure without that restriction. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/0` | The translation loses the specific propane search term. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/3` | The translation loses the specific butane search term. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/4` | The translation omits the regulator and changes the query to a generic gas hose check. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/11` | The translation changes a van to a motorhome, narrowing the search scenario. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/14` | The translation loses the specific propane search term. | Corrected the search query. |
+| OpenAI | `gas-leak-outside/steps/1/text` | The restriction on starting or operating equipment is narrowed to machinery. | Updated the translation to match the English source. |
+| OpenAI | `gas-smell/steps/5/text` | The translation limits feeling sick to nausea, potentially excluding other signs of illness that require immediate help. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/9/text` | The generic Danish word “stik” can include both male and female connectors. The warning must clearly identify a cable with male plugs at both ends. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/4/text` | The prohibition on touching controls is narrowed to buttons and knobs, excluding other control mechanisms. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/11` | The translation changes a gas tank into a gas cylinder, excluding a fixed tank in the van. | Corrected the search query. |

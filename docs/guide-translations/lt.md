@@ -290,3 +290,30 @@ These groups of findings were rejected:
 - `unsafe-cans`: "slėginis konservavimo puodas" (pressure canner) is not a common product in Lithuania.
 - `tick-bite`: "eterio purškalas" is for the ether spray that pharmacies in Australia sell.
 - `after-flood`, `strong-wind`, `field-toilet`, `flood-mould`: distances are only in feet, as in the English text.
+
+## Gas, carbon monoxide and stove heating
+
+On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 317 pairs against English. They checked the 15 guides, changed text in related guides, search phrases, speech, service labels and scene descriptions. Both models also checked the first set of corrections. These were model checks.
+
+| Vendor | Field | Finding | Resolution |
+| --- | --- | --- | --- |
+| Anthropic | `cook-without-power/steps/5/text` | "Report missing people" is rendered as "Praneškite, ko trūksta", which most naturally reads as "report what is missing". Unlike the other cards, nothing here clarifies that people are meant, so the instruction to report missing people is unclear. | Updated the translation to match the English source. |
+| OpenAI | `after-earthquake/steps/5/text` | The charcoal prohibition is limited to glazed balconies, excluding balconies enclosed by other means. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/scope` | Suspected exposure is limited to the reader, excluding suspected exposure of another person. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/terms` | The chemical abbreviation CO is missing from the search terms. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide/steps/1/text` | The wording presents gasping as an alternative CPR trigger without clearly retaining the requirement that the person be unresponsive. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/0/text` | The evacuation trigger and medical advice are restricted to the reader's own suspected exposure. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/steps/6/text` | The prohibition on cooking is narrowed to boiling, leaving other cooking methods unclear. | Updated the translation to match the English source. |
+| OpenAI | `carbon-monoxide-prevention/phrase/7` | The search query substitutes a gas boiler for any gas appliance and inspection for servicing. | Corrected the search query. |
+| OpenAI | `cook-without-power/steps/4/text` | The instruction to avoid touching controls covers only knobs, excluding other controls such as buttons and switches. | Updated the translation to match the English source. |
+| OpenAI | `gas-alarm/steps/1/text` | The requirement for urgent medical advice after possible exposure is narrowed to carbon monoxide, although the guide also covers gas and smoke alarms. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/terms` | The LPG abbreviation is missing from the search terms. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/steps/1/text` | The prohibition on starting a vehicle is narrowed to a car. | Updated the translation to match the English source. |
+| OpenAI | `gas-cylinder/phrase/8` | The search query loses the specific reference to LPG. | Corrected the search query. |
+| OpenAI | `gas-cylinder/phrase/13` | The unfinished expression describing the leak does not identify what is escaping. | Corrected the search query. |
+| OpenAI | `gas-cylinder-safety/steps/2/text` | The valve being accessible is less restrictive than being within immediate reach during the routine test. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/steps/0/text` | The evacuation trigger and medical advice are restricted to the reader's own suspected exposure. | Updated the translation to match the English source. |
+| OpenAI | `generator-safety/phrase/8` | The search query omits the petrol fuel type. | Corrected the search query. |
+| OpenAI | `light-and-heat-without-power/steps/0/text` | The evacuation trigger and medical advice are restricted to the reader's own suspected exposure. | Updated the translation to match the English source. |
+| OpenAI | `stove-season-preparation/steps/0/text` | The shared-flue prohibition covers connecting another appliance but does not clearly prohibit using an existing shared flue. | Updated the translation to match the English source. |
+| OpenAI | `cook-without-power/steps/5/text` | The prohibition on using water is narrowed to pouring water. | Updated the translation to match the English source. |

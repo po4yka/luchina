@@ -133,3 +133,20 @@ This was a model check of known defects, not a full or professional review.
 ## Exchange between iPhones
 
 On 2026-12-31, Anthropic Claude Opus 5.6 translated `trusted-iphones` and OpenAI gpt-6.3-astra compared it with English and Russian. This was a model check. It found no urgent error. The corrections cover the choice of the user, the subject of the scan, the uncertain delivery and the name of the team. The button names come from the interface strings. OpenAI gpt-6.3-astra then checked the first changes in `nearby-messengers`, `offline-file-transfer`, `backup-communication` and `offline-communication`. The corrections after this check, and the new sentence about the screen of a photo, had no second check.
+
+## Gas, carbon monoxide and stove heating
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) compared 279 pairs with the English source. The check included all 15 guides, their search phrases, changed instructions in related guides and four interface strings. The models checked the corrections again. These are model checks only.
+
+| Model vendor | Guide and field | Finding | Resolution |
+| --- | --- | --- | --- |
+| OpenAI | `after-earthquake/steps/4/text` | «Heridas» can be understood as wounds only, narrowing the check for injuries after an earthquake. | Updated the translation. |
+| OpenAI | `carbon-monoxide/steps/1/text` | «Responde poco» can exclude someone who is completely unresponsive but breathing normally from the instruction to turn them onto their side. | Updated the translation. |
+| OpenAI | `carbon-monoxide-prevention/phrase/4` | The translation loses both the heating-season context and the specific risk of gas poisoning, making the search query too general. | Updated the translation. |
+| OpenAI | `gas-alarm/steps/0/text` | «Maquinaria» narrows the prohibition on operating equipment near the leak to machinery. | Updated the translation. |
+| OpenAI | `gas-cylinder-safety/steps/3/text` | The wording grammatically attaches «sujetas en vertical» to the valves, making it unclear that the cylinders themselves must be secured upright. | Updated the translation. |
+| OpenAI | `gas-leak-outside/steps/1/text` | «Maquinaria» narrows the prohibition on starting or operating equipment near gas to machinery. | Updated the translation. |
+
+## Cooking during an outage
+
+On 2026-12-31, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked the nine changed strings in `cook-without-power` against English. The check covered steps 1, 5, 6 and 11. Claude reported no issues. The following changes address the findings from GPT. Both emergency choices now include exposure to smoke. The food option excludes it. The text now says to leave the area immediately without touching the controls.
