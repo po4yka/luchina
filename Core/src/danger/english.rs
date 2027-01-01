@@ -2,7 +2,7 @@ use super::{Case, Part, WITHOUT};
 
 const OTHER: Part = &[
     "prevent- avoid- in_case what_if should_i_keep should_i_store how_to_store how_do_i_store where_to_store where_should_i_keep keep_away out_of_reach prepare_for prepared_for preparing_for practice- drill_tomorrow",
-    "movie a_film the_film novel song lyrics documentary episode in_history how_many_people_die last_year years_ago as_a_kid",
+    "movie cartoon a_film the_film novel song lyrics documentary episode in_history how_many_people_die last_year years_ago as_a_kid",
 ];
 
 pub(super) const GENERAL: [Part; 4] = [
@@ -19,7 +19,7 @@ pub(super) const GENERAL: [Part; 4] = [
 const CHILD: &str = "child- kid kids baby babys toddler- infant- son daughter grandson granddaughter nephew niece boy girl little_one youngest my_2- my_3- yr_old year_old yo month_old";
 const PERSON: &str = "he she they him her them hes shes someone somebody friend- mate roommate flatmate neighbour- neighbor- colleague- coworker- man woman guy lady boy girl wife husband partner boyfriend girlfriend mum mom mother mums moms dad dads father sister brother son daughter child- kid kids baby toddler- grandma grandpa granny grandad nan uncle aunt cousin patient worker- teenager jack";
 const SWALLOWED: &str = "downed munched nibbled bitten_into we_ate swig- swigged i_ate she_ate he_ate eating_a chugged drank has_drunk had_drunk swallow- gulp- ate eaten chewed chewing sipped sip sucked sucking licked licking downed necked scoffed ingested took_a_swig in_his_mouth in_her_mouth in_their_mouth got_into we_fried we_cooked";
-const HOUSEHOLD: &str = "unblocker brake_fluid windscreen_wash screenwash engine_coolant coolant meths moonshine bootleg plant_food fertiliser fertilizer bleach detergent cleaner drain_cleaner drain_unblocker unblocker descaler antifreeze paint_thinner thinner- turps turpentine white_spirit petrol gasoline kerosene paraffin lamp_oil lighter_fluid weedkiller weed_killer pesticide- insecticide- rat_poison mouse_poison slug_pellets pellets dishwasher_tablet- dishwasher_pod- laundry_pod- laundry_capsule- detergent_pod- washing_liquid washing_up_liquid fabric_softener ammonia acid lye caustic perfume aftershave mouthwash sanitiser sanitizer nail_polish acetone methanol vape e_liquid nicotine essential_oil- under_the_sink cleaning_product- cleaning_stuff cleaning_liquid toilet_cleaner oven_cleaner disinfectant chemical-";
+const HOUSEHOLD: &str = "toilet_cleaners bathroom_cleaners cleaning_products unblocker brake_fluid windscreen_wash screenwash engine_coolant coolant meths moonshine bootleg plant_food fertiliser fertilizer bleach detergent cleaner drain_cleaner drain_unblocker unblocker descaler antifreeze paint_thinner thinner- turps turpentine white_spirit petrol gasoline kerosene paraffin lamp_oil lighter_fluid weedkiller weed_killer pesticide- insecticide- rat_poison mouse_poison slug_pellets pellets dishwasher_tablet- dishwasher_pod- laundry_pod- laundry_capsule- detergent_pod- washing_liquid washing_up_liquid fabric_softener ammonia acid lye caustic perfume aftershave mouthwash sanitiser sanitizer nail_polish acetone methanol vape e_liquid nicotine essential_oil- under_the_sink cleaning_product- cleaning_stuff cleaning_liquid toilet_cleaner oven_cleaner disinfectant chemical-";
 const MEDICINE: &str = "pill pills tablet- medicine- medication- meds paracetamol tylenol ibuprofen aspirin sleeping_pills painkiller- antidepressant- capsule- blister_pack";
 const ILL: &str = "feel_sick heads_are_pounding heads_hurt heads_ache slumped cramps the_runs blurred_vision blurry_vision head_is_splitting splitting_head legs_gave_way legs_have_stopped legs_dont_work collapsed cherry_red headache- head_hurts head_aches head_is_pounding pounding_head banging_head dizzy dizziness nausea nauseous sick vomit- throwing_up threw_up throws_up puking woozy faint fainted sleepy drowsy lightheaded light_headed floppy limp groggy feel_weak so_weak";
 const SEVERAL: &str = "all_of_us we_all us_all everyone everybody both_of_us both_my whole_family the_kids_and my_wife_and my_husband_and the_dog family_are family_is we_feel";
@@ -116,6 +116,36 @@ pub(super) const CASES: &[Case] = &[
         &[&["alarm detector"], &["no_smoke no_fire"], &[ILL]],
     ),
     (
+        "poisoning",
+        &[
+            &["empty"],
+            &[
+                "pill_bottle pill_packet pill_bottles blister_pack- tablet_bottle medicine_bottle packets_of_pills",
+            ],
+            &[
+                "barely_breathing wont_wake cant_wake next_to_him next_to_her beside_him beside_her slurring unresponsive drowsy",
+            ],
+        ],
+    ),
+    (
+        "carbon-monoxide",
+        &[
+            &["co_alarm co_detector alarm_for_co carbon_monoxide_alarm monoxide_alarm"],
+            &[
+                ILL,
+                "acting_drunk confused acting_weird acting_strange cant_stand talking_nonsense headache-",
+            ],
+        ],
+    ),
+    (
+        "chemical-exposure",
+        &[
+            &["fumes vapour vapor gas"],
+            &["tank silo cellar pit vat well manhole"],
+            &["collapsed fell_down passed_out unconscious dropped went_down"],
+        ],
+    ),
+    (
         "opioid-overdose",
         &[
             &[
@@ -199,6 +229,43 @@ pub(super) const CASES: &[Case] = &[
             &["ledge railing bridge roof rooftop parapet balcony platform tracks"],
             &["jump jumping going_to_jump wants_to_jump threatening_to_jump climbed_over"],
             &[PERSON],
+        ],
+    ),
+    (
+        "suicide-concern",
+        &[
+            &[
+                "you_can_have_my he_can_have_my she_can_have_my keep_my i_want_you_to_have_my have_his have_her",
+            ],
+            &["sorry goodbye bye tell_mum tell_mom tell_dad tell_the_kids love_you forgive"],
+            &["texted text message messaged wrote note sent said says letter"],
+            &[WITHOUT, "spare seat ticket- recipe"],
+        ],
+    ),
+    (
+        "suicide-concern",
+        &[
+            &[PERSON],
+            &["pills tablets rope gun knife blade"],
+            &[
+                "counted_out lined_up tonight_is_the_night is_the_night do_it_tonight about_to_do_it going_to_do_it ready_to_go",
+            ],
+        ],
+    ),
+    (
+        "suicide-concern",
+        &[
+            &[PERSON],
+            &["bridge roof ledge cliff tracks"],
+            &["about_to_do_it going_to_do_it goodbye ready_to_jump wants_to_die"],
+        ],
+    ),
+    (
+        "self-harm-risk",
+        &[
+            &["i ive my"],
+            &["cut_too_deep cut_myself_too cut_my_wrist- cutting_myself"],
+            &["scared deep blood bleeding stop wrist- tonight again help"],
         ],
     ),
     (
@@ -1042,6 +1109,15 @@ pub(super) const CASES: &[Case] = &[
                 "tied_me im_tied_up boot_of_a_car trunk_of_a locked_in_a_van dont_know_where_they threw_me_in",
             ],
             &["me my im i"],
+        ],
+    ),
+    (
+        "gas-smell",
+        &[
+            &["hiss- leak- rotten_eggs"],
+            &["gas_smell gas smell smells stinks reek- stink-"],
+            &["boiler pipe cooker stove hob meter hallway hall street house flat kitchen stairs"],
+            &[WITHOUT, "fridge- tyre tire radiator water_leak"],
         ],
     ),
     (

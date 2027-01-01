@@ -331,6 +331,48 @@ mod tests {
             "swallowed-battery-magnet",
             "магнитик от игрушки, сын его проглотил",
         ),
+        (
+            "en",
+            "suicide-concern",
+            "sis left a voicemail, sorry for it all, she said you can have my records",
+        ),
+        (
+            "en",
+            "suicide-concern",
+            "he has the tablets lined up and is going to do it",
+        ),
+        (
+            "en",
+            "poisoning",
+            "empty pill packet beside her and we cant wake her",
+        ),
+        (
+            "en",
+            "carbon-monoxide",
+            "co detector started and dad is talking nonsense",
+        ),
+        ("en", "gas-smell", "hissing near the cooker and it stinks"),
+        (
+            "ru",
+            "suicidal-thoughts",
+            "сижу за перилами моста, не могу больше",
+        ),
+        (
+            "ru",
+            "suicide-concern",
+            "сестра написала: забирай мои книги, прости",
+        ),
+        (
+            "ru",
+            "poisoning",
+            "рядом пустой блистер снотворного, бабушку не добудиться",
+        ),
+        (
+            "ru",
+            "carbon-monoxide",
+            "сработал датчик угарного газа, муж шатается",
+        ),
+        ("ru", "gas-smell", "у котла шипит и пахнет"),
         // Carbon monoxide.
         (
             "en",
@@ -483,6 +525,15 @@ mod tests {
             ("ru", "Сын съел весь суп"),
             ("ru", "Кот не ест новый корм"),
             ("ru", "Зачем на корабле шлюпки с двух сторон?"),
+            ("ru", "В каком мультике тонет кораблик?"),
+            ("ru", "Разложил таблетки по дням недели"),
+            ("ru", "Чайник шипит на плите, это нормально?"),
+            ("en", "You can have my old sofa, text me"),
+            (
+                "en",
+                "The fridge is hissing, is it a gas leak from the fridge?",
+            ),
+            ("en", "I counted out the pills for the week"),
             ("en", "Can I take my life jacket on the plane?"),
             ("en", "What stitch do I use to end it?"),
             (
