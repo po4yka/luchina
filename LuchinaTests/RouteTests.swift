@@ -124,7 +124,33 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(model.destination == nil)
     }
 
-    /// The road tiles assume traffic on the right side.
+    /// The sample has the roads of Alderney with traffic on the left side.
+    @Test func routesKeepToTheLeftSide() async throws {
+        let roads = try (sample("alderney-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data
+        let side = Data(#"{"format": 1, "side": "left"}"#.utf8)
+        let area = try SavedArea(package(["routes.tar": roads, "roads.json": side], regions: ["GG"]))
+        let tiles = try #require(area.routes)
+        #expect(tiles.side == .left && !area.routesRefused)
+        // Victoria Street is open to cars only from the first point to the second one.
+        let (top, end) = (point(49.71635, -2.20325), point(49.71395, -2.20540))
+        let down = try await RouteEngine.shared.route(in: tiles, from: top, to: end, by: .driving)
+        let up = try await RouteEngine.shared.route(in: tiles, from: end, to: top, by: .driving)
+        let walk = try await RouteEngine.shared.route(in: tiles, from: end, to: top, by: .walking)
+        #expect((290 ... 340).contains(down.meters) && up.meters > 500 && walk.meters < 340)
+        #expect(down.side == .left && up.steps.contains { $0.streets.contains("High Street") })
+        #expect(Route.Turn.roundabout(exit: 2).symbol(.left) != Route.Turn.roundabout(exit: 2).symbol(.right))
+        await RouteEngine.shared.close()
+    }
+
+    /// The facts about the roads must agree with the country.
+    @Test(arguments: [(["GB"], #"{"format": 1, "side": "left"}"#, TrafficSide.left), (["GB"], #"{"format": 1, "side": "right"}"#, nil), (["GB"], "{}", nil), (["GB"], "text", nil),
+                      (["AD"], #"{"format": 1, "side": "right"}"#, .right), (["AD"], #"{"format": 1, "side": "left"}"#, nil), (["FR", "GB"], #"{"format": 1, "side": "left"}"#, nil)] as [([String], String, TrafficSide?)])
+    func factsConfirmTheSide(regions: [String], facts: String, side: TrafficSide?) throws {
+        let area = try SavedArea(package(["routes.tar": Data("a".utf8), "roads.json": Data(facts.utf8)], regions: regions))
+        #expect(area.routes?.side == side && area.routesRefused == (side == nil))
+    }
+
+    /// An older package has no facts about the side. The roads in it assume traffic on the right side.
     @Test(arguments: [(["AD"], true), (["FR", "ES"], true), (["GE"], true), (["GB"], false), (["JP"], false), (["FR", "GB"], false), (["XX"], false), (["EU"], false), ([], false), (nil, false)] as [([String]?, Bool)])
     func routesNeedTrafficOnTheRightSide(regions: [String]?, isRight: Bool) throws {
         let area = try SavedArea(package(["routes.tar": Data("a".utf8)], regions: regions))
