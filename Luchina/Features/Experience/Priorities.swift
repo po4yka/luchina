@@ -160,6 +160,46 @@ extension Household {
     var firstPoint: MeetingPoint? { points.first { $0.kind == .primary } ?? points.first }
 }
 
+/// A row that opens another tab.
+struct OtherTabLabel: View {
+    let label: DetailLabel
+
+    var body: some View {
+        HStack {
+            label
+            Image(systemName: "arrow.up.forward").font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
+        }.contentShape(.rect)
+    }
+}
+
+/// The way to the first meeting point. Without a map or coordinates, the row tells what is missing.
+struct MeetingRouteRow: View {
+    @Environment(\.appLocale) private var app
+    let plan: Household
+    let map: MapModel
+    @Binding var tab: SectionTab
+    let identifier: String
+
+    var body: some View {
+        let title = app.text("Route", table: "Experience")
+        let point = plan.firstPoint
+        if let point, let latitude = point.latitude, let longitude = point.longitude {
+            if PackageStore.shared.savedMaps.isEmpty {
+                DetailLabel(title: title, detail: app.text("No saved map", table: "Maps"), symbol: "map", color: .secondary)
+            } else {
+                // The map finds and draws the route, so it also shows the screen of the route.
+                Button {
+                    map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true, isMeetingPoint: true))
+                    tab = .map
+                } label: { OtherTabLabel(label: DetailLabel(title: title, detail: point.name, symbol: "arrow.triangle.turn.up.right.diamond.fill")) }
+                    .buttonStyle(.plain).accessibilityIdentifier(identifier)
+            }
+        } else {
+            DetailLabel(title: title, detail: point == nil ? app.text("Set a meeting point") : app.text("No coordinates"), symbol: "map", color: .secondary)
+        }
+    }
+}
+
 /// The lines of the selected mode.
 struct ModeSection: View {
     @Environment(\.appLocale) private var app
@@ -277,28 +317,10 @@ struct ModeSection: View {
             NavigationLink { PlanGate { _ in MedicineCabinet(outage: true) } } label: {
                 DetailLabel(title: item.title(app), detail: count == 0 ? app.text("No items") : String(count), symbol: "pills")
             }.accessibilityIdentifier("cabinet.outage")
-        case .route: route(item, plan)
+        case .route: MeetingRouteRow(plan: plan, map: map, tab: $tab, identifier: "now.route")
         case .documents:
             link(item, app.text("Saved — \((plan.documents ?? []).count)", table: "Experience"), "doc.on.doc") { PlanGate { _ in DocumentsView() } }
         case .readiness, .battery, .downloads, .channels, .guides, .things, .threats: EmptyView()
-        }
-    }
-
-    @ViewBuilder private func route(_ item: Priority, _ plan: Household) -> some View {
-        let point = plan.firstPoint
-        if let point, let latitude = point.latitude, let longitude = point.longitude {
-            if store.savedMaps.isEmpty {
-                DetailLabel(title: item.title(app), detail: app.text("No saved map", table: "Maps"), symbol: "map", color: .secondary)
-            } else {
-                // The map finds and draws the route, so it also shows the screen of the route.
-                Button {
-                    map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true, isMeetingPoint: true))
-                    tab = .map
-                } label: { otherTab(DetailLabel(title: item.title(app), detail: point.name, symbol: "arrow.triangle.turn.up.right.diamond.fill")) }
-                    .buttonStyle(.plain).accessibilityIdentifier("now.route")
-            }
-        } else {
-            DetailLabel(title: item.title(app), detail: point == nil ? app.text("Set a meeting point") : app.text("No coordinates"), symbol: "map", color: .secondary)
         }
     }
 
@@ -306,16 +328,9 @@ struct ModeSection: View {
         let value = plan.report(at: date).known.first { $0.resource == kind.resource }
         let entry = plan.stocks[kind]
         return Button { tab = .stocks } label: {
-            otherTab(DetailLabel(title: kind.title(app), detail: value.map { app.days(Int($0.days)) + (entry.map { " · " + app.text("Updated \($0.updated.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "") }
+            OtherTabLabel(label: DetailLabel(title: kind.title(app), detail: value.map { app.days(Int($0.days)) + (entry.map { " · " + app.text("Updated \($0.updated.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "") }
                 ?? plan.missingEstimate(kind, app), symbol: kind.icon, color: kind.color))
         }.buttonStyle(.plain).accessibilityIdentifier("now.supply.\(kind.rawValue)")
-    }
-
-    private func otherTab(_ label: DetailLabel) -> some View {
-        HStack {
-            label
-            Image(systemName: "arrow.up.forward").font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
-        }.contentShape(.rect)
     }
 
     private func link(_ item: Priority, _ detail: String, _ symbol: String, @ViewBuilder _ screen: () -> some View) -> some View {

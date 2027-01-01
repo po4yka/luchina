@@ -268,6 +268,7 @@ private struct MainTabs: View {
                 PackageStore.shared.refresh()
                 MedicalCardStore.shared.load()
                 ChecklistStore.shared.load()
+                LeavingStore.shared.load()
                 // Let closeForRequest keep this step until the requested guide closes. Two sheets cannot open together.
                 if let place = interrupted, !replacesGuide(FunctionRequests.shared.next) {
                     interrupted = nil
