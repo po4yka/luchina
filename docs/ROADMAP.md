@@ -312,7 +312,7 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | --- | --- |
 | 1.1 | Add ZIM, PDF, EPUB, bookmarks, language-specific full-text indexes and source labels. Use the readers in [Dependencies](DEPENDENCIES.md). |
 | 1.2 | Evaluate local speech, semantic search, reranking and grounded answers. Admit each language only after its own quality and hardware checks. |
-| 1.3 | Large files over local Wi-Fi with interruption and resume, book folders and files through the system dialogs, signed bulletins, temporary local sharing and a relay through trusted iPhones are in the app. Open: tests on physical iPhones, a USB-C drive, the production key for bulletins, and Wi-Fi Aware after the signing team gets the capability. See [Relay, local sharing and large files](SHARING.md). |
+| 1.3 | Large files over local Wi-Fi with interruption and resume, book folders and files through the system dialogs, signed bulletins, temporary local sharing and a relay through trusted iPhones are in the app. Open: tests on physical iPhones, a USB-C drive, the production key for bulletins, and Wi-Fi Aware. It is ready to turn on with one setting and stays off until the App IDs have the capability and two iPhones pass the test. See [Relay, local sharing and large files](SHARING.md). |
 | 1.4 | Evaluate Apple Watch, nearby finding with consent, NFC equipment tags, camera features and sensor features outside LUC-045 through LUC-055. |
 | 2.0 | Evaluate external radios, Meshtastic, sensors and advanced drills. Review local equipment limits for every supported country before enabling a radio feature. |
 
