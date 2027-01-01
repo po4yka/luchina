@@ -83,3 +83,15 @@ The tests compare the results with six values of each official chart and with th
 | Bucket flush: the user's own measurement. One to two gallons often work. | [US National Park Service](https://www.nps.gov/grca/getinvolved/upload/Grand-Canyon-Community-At-Home-Conservation-Guide-Bucket-Flush.pdf) |
 
 The budget never includes drinking water, and it does not change the supplies or the readiness estimate. The stock for washing and the stock for the toilet are separate, because only the toilet can use water that is not clean. An empty stock field gives no days.
+
+## Solar panel
+
+[SolarView](../Luchina/Features/Tools/SolarView.swift), [solar.rs](../Core/src/solar.rs). Guide: `solar-outage`.
+
+| Value | Source | Limits |
+| --- | --- | --- |
+| Radiation above the atmosphere, equations 21 to 25 | [FAO 56, chapter 3](https://www.fao.org/4/x0490e/x0490e07.htm) | Limited validity in winter above 55° of latitude. The screen shows a warning. |
+| 25% reaches the ground on an overcast day and 75% on a clear day | Same chapter, equation 35 | Recommended if there is no local calibration |
+| Losses of 14% | [PVWatts](https://pvwatts.nlr.gov/docs/help_system_sysloss.php) | Without the temperature of the panel and the losses of the power station. The screen says this. |
+
+The lower value also includes the margin. The panel lies flat. The user must select the hemisphere. There is no default, because the wrong one gives the opposite season. The user can enter the energy of one clear day in place of the rating. The overcast value is then one third of it, with the margin. The tests compare the radiation with two worked examples and five table values of the FAO. The time to charge rounds up to full days. The value is for the 15th day of the month. If the Sun does not rise on that day, the tool says that there is no energy.
