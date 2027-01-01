@@ -1,5 +1,6 @@
 import Foundation
 import Network
+import Synchronization
 
 /// Sends the files of one source. It reads no other data of the app.
 actor ShareServer {
@@ -22,56 +23,94 @@ actor ShareServer {
     private let source: ShareSource
     private let access: ShareAccess
     private let idle: Duration
+    private let restart: Duration
+    private let make: @Sendable (ShareRoute, String) throws -> NWListener
     private let report: @Sendable (Event) -> Void
-    private var listeners: [NWListener] = []
+    private var listeners: [ShareRoute: NWListener] = [:]
+    private var restarts: [ShareRoute: Task<Void, Never>] = [:]
     private var channels: [ObjectIdentifier: (channel: ShareChannel, task: Task<Void, Never>)] = [:]
     /// The connections without a readable request, oldest first. A copied first message of the encryption proves nothing.
     private var silent: [ObjectIdentifier] = []
     private var running = true
-    private var problems: [Bool] = []
+    /// Routes that do not work now, and whether the user refused the access. The handlers report while they hold it, so the order of the events stays.
+    private let problems = Mutex<[ShareRoute: Bool]>([:])
 
-    init(source: ShareSource, access: ShareAccess, idle: Duration = .seconds(60), report: @escaping @Sendable (Event) -> Void) {
+    /// A test gives its own listeners and a short pause.
+    init(source: ShareSource, access: ShareAccess, idle: Duration = .seconds(60), restart: Duration = .seconds(5),
+         make: @escaping @Sendable (ShareRoute, String) throws -> NWListener = { try $0.listener(name: $1) }, report: @escaping @Sendable (Event) -> Void) {
         self.source = source
         self.access = access
         self.idle = idle
+        self.restart = restart
+        self.make = make
         self.report = report
     }
 
     func start(_ routes: [ShareRoute], name: String) {
-        guard running else { return }
-        let opened = routes.compactMap { try? $0.listener(name: name) }
-        for _ in opened.count ..< routes.count { fail(false, of: routes.count) }
-        for listener in opened {
-            listener.newConnectionHandler = { [weak self] connection in
-                guard let self else { return connection.cancel() }
-                Task { await self.accept(connection) }
-            }
-            listener.serviceRegistrationUpdateHandler = { [report] change in if case .add = change { report(.ready) } }
-            listener.stateUpdateHandler = { [weak self] state in
-                switch state {
-                case let .waiting(error), let .failed(error): Task { await self?.fail(error.isRefusal, of: routes.count) }
-                default: break
-                }
-            }
-            listener.start(queue: DispatchQueue(label: "luchina.sharing.listener"))
-        }
-        listeners += opened
+        for route in routes { open(route, name, of: routes.count) }
     }
 
-    /// One route can fail while another one works.
-    private func fail(_ refused: Bool, of count: Int) {
+    private func open(_ route: ShareRoute, _ name: String, of count: Int) {
         guard running else { return }
-        problems.append(refused)
-        if problems.count >= count { report(.failed(refused: problems.contains(true))) }
+        guard let listener = try? make(route, name) else {
+            fail(route, false, of: count)
+            return reopen(route, name, of: count)
+        }
+        listener.newConnectionHandler = { [weak self] connection in
+            guard let self else { return connection.cancel() }
+            Task { await self.accept(connection, route) }
+        }
+        listener.serviceRegistrationUpdateHandler = { [weak self] change in if case .add = change { self?.work(route) } }
+        listener.stateUpdateHandler = { [weak self] state in
+            switch state {
+            // Only Bonjour reports a registration.
+            case .ready where route == .aware: self?.work(route)
+            case let .waiting(error): self?.fail(route, error.isRefusal, of: count)
+            case let .failed(error):
+                self?.fail(route, error.isRefusal, of: count)
+                Task { await self?.reopen(route, name, of: count) }
+            default: break
+            }
+        }
+        listeners[route] = listener
+        listener.start(queue: DispatchQueue(label: "luchina.sharing.listener"))
+    }
+
+    /// The open connections continue.
+    private func reopen(_ route: ShareRoute, _ name: String, of count: Int) {
+        guard running, route.restarts else { return }
+        listeners.removeValue(forKey: route)?.cancel()
+        restarts[route]?.cancel()
+        restarts[route] = Task { [weak self, restart] in
+            guard (try? await Task.sleep(for: restart)) != nil else { return }
+            await self?.open(route, name, of: count)
+        }
+    }
+
+    private nonisolated func work(_ route: ShareRoute) {
+        problems.withLock {
+            $0[route] = nil
+            report(.ready)
+        }
+    }
+
+    /// One route can fail while another one works. The same route can fail many times.
+    private nonisolated func fail(_ route: ShareRoute, _ refused: Bool, of count: Int) {
+        problems.withLock {
+            $0[route] = refused
+            if $0.count >= count { report(.failed(refused: $0.values.contains(true))) }
+        }
     }
 
     /// The port for a test without a search.
-    var port: NWEndpoint.Port? { listeners.first?.port }
+    var port: NWEndpoint.Port? { listeners.values.first?.port }
 
     func stop() {
         running = false
-        listeners.forEach { $0.cancel() }
-        listeners = []
+        listeners.values.forEach { $0.cancel() }
+        listeners = [:]
+        restarts.values.forEach { $0.cancel() }
+        restarts = [:]
         for item in channels.values {
             item.channel.close()
             item.task.cancel()
@@ -80,7 +119,7 @@ actor ShareServer {
         silent = []
     }
 
-    private func accept(_ connection: NWConnection) {
+    private func accept(_ connection: NWConnection, _ route: ShareRoute) {
         guard running else { return connection.cancel() }
         if silent.count >= Self.silentLimit, let oldest = channels.removeValue(forKey: silent.removeFirst()) {
             oldest.channel.close()
@@ -89,7 +128,7 @@ actor ShareServer {
         let channel = ShareChannel(connection)
         let id = ObjectIdentifier(channel)
         let task = Task { [source, access, idle, report] in
-            try? await Self.serve(channel, source, access, idle, report) { await self.admit(id) }
+            try? await Self.serve(channel, route, source, access, idle, report) { await self.admit(id) }
             channel.close()
             self.close(id)
         }
@@ -112,10 +151,10 @@ actor ShareServer {
         if let index = silent.firstIndex(of: id) { silent.remove(at: index) } else { report(.connections(readers)) }
     }
 
-    @concurrent private static func serve(_ channel: ShareChannel, _ source: ShareSource, _ access: ShareAccess, _ idle: Duration,
+    @concurrent private static func serve(_ channel: ShareChannel, _ route: ShareRoute, _ source: ShareSource, _ access: ShareAccess, _ idle: Duration,
                                           _ report: @Sendable (Event) -> Void, _ admit: @Sendable () async -> Bool) async throws {
         try await channel.open()
-        guard channel.isLocal else { return }
+        guard await channel.isNearby(route) else { return }
         let pipe = try await channel.limited(.seconds(15)) { try await SharePipe.answer(channel, access) }
         var open: (url: URL, handle: FileHandle)?
         defer { try? open?.handle.close() }
