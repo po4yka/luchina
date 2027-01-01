@@ -29,7 +29,7 @@ import Testing
     #expect(Guide.matching("семья связь", in: app).first?.id == "contact-plan")
     // The word alone can be about a medicine, and no guide gives the dose of a medicine. The only dose is that of the bleach for water.
     #expect(Guide.matching("дозировка", in: app).isEmpty)
-    #expect(Guide.matching("дозировка хлора для воды", in: app).prefix(2).map(\.id) == ["emergency-call", "safer-water"])
+    #expect(Guide.matching("дозировка хлора для воды", in: app).first?.id == "safer-water")
     #expect(Guide.matching("", in: app).count == Guide.catalog(app).count)
 }
 
@@ -145,7 +145,7 @@ private struct QuestionScreen: View {
 }
 
 /// The emergency call has the words of all urgent guides, so these words alone are not an emergency.
-@Test(arguments: [(AppLanguage.english, "chlorine for water"), (.english, "bleach for water"), (.russian, "хлор для воды"), (.russian, "отбеливатель для воды"), (.russian, "таблетки для воды")])
+@Test(arguments: [(AppLanguage.english, "chlorine for water"), (.english, "bleach for water"), (.russian, "хлор для воды"), (.russian, "хлорка для воды"), (.russian, "дозировка хлора для воды"), (.russian, "отбеливатель для воды"), (.russian, "таблетки для воды")])
 func aQuestionAboutSafeWaterIsNotAnEmergency(_ language: AppLanguage, _ query: String) {
     #expect(Guide.matching(query, in: AppLocale(language: language, region: "GE")).first?.id == "safer-water")
 }

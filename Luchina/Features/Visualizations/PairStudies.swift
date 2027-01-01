@@ -317,7 +317,7 @@ extension SceneDrawing {
     }
 
     /// Opposite paws share a gait phase. The elbow bends back and the hind knee bends forwards.
-    mutating func dog(at origin: V3, gait: FootTravel) -> V3 {
+    mutating func dog(at origin: V3, gait: FootTravel, stands: Bool = true) -> V3 {
         let body = origin + V3(gait.advance, 0.474, 0)
         ball(body, [0.843, 0.379, 0.332], .sand)
         let tail = body + [-0.349, 0.04, 0]
@@ -337,7 +337,7 @@ extension SceneDrawing {
                 ball(joint, V3(repeating: 0.096), .sand)
                 limb(joint, paw, width: 0.091, overlap: 0.042, profile: .shin, tint: .sand)
                 ball(paw + [0.022, 0, 0], [0.154, 0.094, 0.105], .clay)
-                contact([paw.x, 0.005, paw.z], width: 0.289, depth: 0.205, strength: 0.48 - travel.y * 3)
+                if stands { contact([paw.x, 0.005, paw.z], width: 0.289, depth: 0.205, strength: 0.48 - travel.y * 3) }
             }
         }
         let head = body + [0.396, 0.267, 0]

@@ -31,6 +31,8 @@ pub struct RankedPassage {
     pub index: u32,
     /// The passage has enough words of the question to contain an answer.
     pub is_enough: bool,
+    /// The passage has all the names and numbers of the question. Without them it is about another place, person or amount.
+    pub has_details: bool,
 }
 
 const PAGE_LIMIT: usize = 4 << 20;
@@ -920,6 +922,7 @@ pub fn rank_passages(question: &str, passages: Vec<Passage>, language: &str) -> 
             let ranked = RankedPassage {
                 index: index as u32,
                 is_enough: is_complete && coverage >= ENOUGH && numbers && has_names,
+                has_details: numbers && has_names,
             };
             (score, ranked)
         })

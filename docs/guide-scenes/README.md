@@ -17,7 +17,7 @@ The 10 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 115 entries, including 12 heating studies and five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. The four earlier studies above stay in **Safety examples**. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road).
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same way. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the models of people. The group has 145 entries, including 12 heating studies and five [water and sanitation studies](../../Luchina/Features/Visualizations/WaterStudies.swift). Only studies that match the loaded guide and step are visible. The four earlier studies above stay in **Safety examples**. Step 1 of `road-crash` shows approaching traffic in `crashPerimeter`. In `crashWarningLights`, the switch is in the driver's own stopped car and within safe reach. Compare the front and rear views. Check that the cap returns and the left and right lights flash together. Other drivers might not stop. Read the full step about calling from safety. See [The Highway Code, Annex 7, section 1](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road).
 
 Use the same camera position and time when you change a condition. The comparison switches show states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. Use the references below to check what each study shows and what it omits.
 
@@ -219,6 +219,58 @@ The [register](../../Luchina/Resources/StudySources.json) uses the new content c
 3. Check the pose at the start, middle and end, then seek in reverse. Test contact, clearance and the order of events. Compare alternate conditions without a change of time or camera. With Reduce Motion, each still must show a meaningful state.
 4. Complete the [medical review](../SPECIFICATION.md#medical-content-review) before the merge. The study is visible to users as soon as it merges.
 
+
+## Home hazards and routes
+
+These studies compare two objects at the same time or show one change in a room, on a road or on terrain. They have no scale for distance, force or time. A fixed cupboard, a latch or a barrier in a model is not a promise of a safe result. Read the full step for the conditions.
+
+| Step | Scene | Viewer check |
+| --- | --- | --- |
+| `earthquake/7` | `quakeHazards` | Look from above and from the side. Find each place that falling glass or furniture can reach. |
+| `earthquake-prepare/4` | `wallFixing` | Look behind the cupboard. Compare the fixed cupboard with the free one during the same movement. |
+| `earthquake-prepare/5` | `shelfLatch` | Compare the two cupboards during the same movement. Find the latch at the edge of the door. |
+| `earthquake-prepare/6` | `bedClear` | Look from above. Compare the fall path of the frame and the glass with the place of the bed. |
+| `extreme-cold/11` | `sinkDrip` | Look into the cupboard. Trace the pipe from the wall to the tap and check that no flame is near it. |
+| `extreme-cold/14` | `snowVent` | Raise the snow. Find the moment when it covers the vent and read when to turn the unit off. |
+| `chemical-release/10` | `sealedRoom` | Inspect each edge from inside. Find the gap under the door and the cover on the vent. |
+| `hot-weather/10` | `pramCover` | Compare the covered and the open pram at the same time. Read the rule for a thin damp cloth in the text. |
+| `fall-prevention/2` | `clearPath` | Follow the full path from above. Then lower the view and look for an edge above the floor. |
+| `infant-sleep/3` | `emptyCot` | Look at all four sides. Find any soft object that stays in the cot. |
+| `car-in-snow/3` | `snowTailpipe` | Look at the back of the car. Compare the covered pipe with the clear pipe before any start. |
+| `flood-warning/7` | `closedBridge` | Look along the road and from above. Check that no path goes round the barrier or onto the bridge. |
+| `flash-flood/2` | `hiddenWashout` | Lower the water. Find the hole that the surface hid and read the other hidden danger in the text. |
+| `road-breakdown/2` | `behindBarrier` | Find the side away from traffic, the barrier and the space between the car and approaching vehicles. |
+| `volcanic-eruption/2` | `mudflowValley` | Rotate the terrain to compare the valley floor in the mudflow path with higher ground. |
+| `evacuation-plan/3` | `threeRoutes` | Block the main route. Follow the two other routes from the start to the destination. |
+
+## Food, care and communication
+
+These studies show a contact, a barrier, a level or a view that the text cannot show. They do not identify safe food, and they do not show a diagnosis or a result. The screen does not judge a radio or satellite link. Read the full step for the conditions, the times and the temperatures.
+
+| Step | Scene | Viewer check |
+| --- | --- | --- |
+| `unsafe-cans/3` | `canDamage` | Turn each can. Find the damage on the side that the front view hides. |
+| `cooking-temperatures/1` | `probeCenter` | Look at the cut face. Compare the tip at the bone with the tip in the thickest part. |
+| `food-hygiene/2` | `rawBelow` | Compare the two shelf orders. Follow a drop from the raw meat to the food below it. |
+| `leftovers/1` | `shallowBoxes` | Compare the depth of the food in the pot with its depth in each container. |
+| `cup-feeding/2` | `cupLevel` | Turn the cup to the side. Compare the level of the milk with the free space above it. |
+| `expressed-milk/3` | `coolerPacks` | Look through the open side. Find the packs around the containers and the closed lid. |
+| `water-containers/7` | `wetInside` | Follow the liquid along the walls, the shoulder and the cap. Find the last dry part. |
+| `pet-evacuate/3` | `beltedCarrier` | Follow the belt round the carrier to the buckle. Compare the carrier with and without the belt. |
+| `radio-mesh/5` | `upperWindow` | Rotate the scene and find the walls and hills between the radios, without judging the link. |
+| `satellite-communication/5` | `openSky` | Rotate the scene and find which objects block the sky view down to the horizon. |
+| `tooth-injury/2` | `toothCrown` | Rotate the tooth. Check that no pad touches the root from any side. |
+| `amputation/4` | `sealedPart` | Look through the bag. Find the wall between the wrapped part and the ice. |
+| `sprain/4` | `coldCloth` | Look at the edge from the side. Check that the pack does not touch the skin. |
+| `pet-heat/2` | `dogTowels` | Look from the side and from below. Find all three places and check that the nose is free. |
+
+On 1 January 2027, Claude Opus 5.6 and OpenAI gpt-6.3-astra compared the six care scenes with the steps and with the NHS, MedlinePlus, CDC and AVMA pages. The check found two defects. The milk stream started below the bottle. The towels looked like hard blocks across the legs of the dog. The stream now starts at the bottle, and the towels lie on the neck, in the armpits and in the groin. The second check of the two scenes found no defects. This is a model check, not a professional review.
+
+## Open model plans
+
+Each step in the register has a model or a recorded **Text first** decision. No plans remain. A step gets a plan only if the reader must see a contact, a barrier, a flow or two physical states. Lists, calls, menus, symptoms and local decisions use the text. If a check fails during construction, change the record to **Text first** and give the reason.
+
+The gas and heating update aligns `after-earthquake`, `gas-cylinder` and `gas-smell` with their guide steps. The two movements in `after-earthquake` remain on steps 4 and 5. The instructions about a possible leak stay in the text.
 
 ## Power outage
 

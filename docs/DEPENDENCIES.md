@@ -45,7 +45,7 @@ Use the system before a library for this work.
 | Light, sound, compass and pressure | AVFoundation, Core Location and Core Motion |
 | Package downloads | Background `URLSession`. Check each hash and signature with CryptoKit. |
 | Short messages nearby | Core Bluetooth and the Network framework over local Wi-Fi. Keep the exchange in the foreground. |
-| Large files nearby | The Network framework over local Wi-Fi, with a resume after an interruption. Wi-Fi Aware is off, because the signing team does not have the capability. The code stays for a later version. See [Wi-Fi Aware](SHARING.md#wi-fi-aware). |
+| Large files nearby | The Network framework over local Wi-Fi, with a resume after an interruption. Wi-Fi Aware is off until the App IDs have the capability. One setting in `project.yml` turns it on. See [Wi-Fi Aware](SHARING.md#wi-fi-aware). |
 | Messages for an absent device | Sign with Ed25519 and encrypt for each device with HPKE (RFC 9180). CryptoKit provides both. |
 | Translation | Translation framework |
 | PDF and printing | PDFKit and UIKit |
@@ -72,7 +72,7 @@ Use the checked phrasebook instead of machine translation for Georgian.
 | [zim](https://github.com/dignifiedquire/zim) for Rust | Reads ZIM files under MIT or Apache-2.0, but does not search the index inside them. It uses an old `memmap` library. Keep it as the replacement if the app must remove GPL code. |
 | [bitchat](https://github.com/permissionlesstech/bitchat) | Use its public domain Bluetooth code as a reference. Its fixed device ID lets a nearby radio recognize a phone. Do not copy that part. |
 | [OpenMLS](https://github.com/openmls/openmls) | Encrypts large groups. A family needs only a separate key for each device. |
-| [Ferrostar](https://github.com/stadiamaps/ferrostar) | Adds turn-by-turn navigation, which is not in the roadmap. |
+| [Ferrostar](https://github.com/stadiamaps/ferrostar) | Adds turn-by-turn navigation. The app has its own small [guidance](MAPS.md#guidance) with the position of iOS, so it does not need this library. |
 | MapLibre SwiftUI DSL | A small wrapper around the map view is enough. |
 | Meshtastic | GPL-3.0 code for external radios. Decide in 2.0. |
 

@@ -107,6 +107,17 @@ extension Exchange {
         self.relay = relay
     }
 
+    /// Seals the envelopes with changed events again. A carrier deletes the earlier envelope when it meets this iPhone and takes the new one.
+    mutating func replaceEnvelopes(with changed: Set<UUID>, at date: Date) {
+        for item in relay?.given ?? [] where !item.events.isDisjoint(with: changed) {
+            // An expired or dropped envelope has nothing to send. Its record tells the user what happened.
+            guard item.expires > date, item.accepted != nil || item.envelope != nil else { continue }
+            // An envelope that did not leave this iPhone must not go out with the earlier content.
+            if item.accepted == nil { relay?.given.removeAll { $0.id == item.id } }
+            try? seal(to: item.recipient, through: item.carrier, events: pending(for: item.recipient).filter { item.events.contains($0.id) }, at: date)
+        }
+    }
+
     /// Opens an envelope for this iPhone. The signature proves the sender, and the carrier cannot change anything.
     fileprivate func open(_ envelope: Envelope, at date: Date) throws -> (letter: Letter, sender: UUID) {
         guard envelopeIsCurrent(expiresMs: envelope.expiresMs, nowMs: date.milliseconds) else { throw ExchangeError.expired }
