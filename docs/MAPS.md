@@ -1,6 +1,6 @@
 # Maps
 
-The Map tab shows a saved area with streets and paths, and lists the places in it. It works without internet and with a locked plan. Only the meeting points and a position from a family status need an unlocked plan.
+The Map tab shows a saved area with streets and paths, and lists the places in it. It works without internet and with a locked plan. Only the meeting points, the [tracks](#tracks) and a position from a family status need an unlocked plan.
 
 ## Files of a map package
 
@@ -11,6 +11,10 @@ A map is a [package](PACKAGES.md) of the type `map`. The date in `published` is 
 | `map.pmtiles` | Required. A PMTiles 3 archive with vector tiles in the [Protomaps schema](https://docs.protomaps.com/basemaps/layers) 4, compressed with gzip. |
 | `places.json` | Optional. Hospitals, clinics, pharmacies, water points, police, fire stations, fuel, food shops and transport from OpenStreetMap. |
 | `routes.tar` | Optional. The road tiles of [Valhalla](https://github.com/valhalla/valhalla) 3. Without this file, the map has no routes and tells the user the reason. |
+| `roads.json` | The side of the traffic in `routes.tar`, for example `{"format": 1, "side": "left"}`. Required for an area with traffic on the left side. |
+| `addresses.sqlite` | Optional. Streets and house numbers for the [address search](#addresses). Without this file, the search finds only the listed places and tells the user the reason. |
+
+All optional files can be missing, so an earlier package still opens. An earlier version of the app ignores the files that it does not know.
 
 ```json
 {
@@ -85,22 +89,74 @@ The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it kee
 `build-map.py` does not make `routes.tar`. Use [build-routes.py](../scripts/build-routes.py) with the same OpenStreetMap file, so that the dates agree:
 
 ```bash
-./scripts/build-routes.py --osm andorra-latest.osm.pbf --tool pyvalhalla-3.9.3-cp312-abi3-macosx_15_0_arm64.whl routes.tar
+./scripts/build-routes.py --osm andorra-latest.osm.pbf --regions AD --tool pyvalhalla-3.9.3-cp312-abi3-macosx_15_0_arm64.whl files/routes.tar
 ```
+
+`--regions` has the same country codes as `regions` in the manifest. Name each country in the area, for example `--regions TH,LA`. The script also writes `roads.json` next to `routes.tar`. Put both files in the package.
 
 The tool is the builder in [pyvalhalla 3.9.3](https://pypi.org/project/pyvalhalla/3.9.3/) (MIT, 26 MB). The script checks its SHA-256 `6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f` and downloads nothing. The tool is not in the app and not in the repository. It works without a network. Andorra takes about 16 seconds and gives 3.1 MB. The same input gives the same file.
 
 The app uses the released binary of valhalla-mobile 0.6.6 (22.4 MB) through the local package [RouteLibrary](../Packages/RouteLibrary/Package.swift). Swift Package Manager checks its SHA-256. The package of that project needs the complete Git history of Valhalla (1.2 GB), so the app does not use it. The binary contains Valhalla 3.9.2. The five changes between 3.9.2 and 3.9.3 do not touch the tile format, and the library compares only the first number of the version.
 
-The script uses no file for country borders, time zones and heights, because each of them needs a separate download. The effects on the routes are:
+The script uses no file for time zones and heights, because each of them needs a separate download. It makes its own [border](#side-of-the-traffic). The effects on the routes are:
 
-- The builder assumes traffic on the right side. The app gives routes only if the manifest names each country of the area in `regions`, and all of them have traffic on the right side. Without `regions`, the map opens and tells that it has no routes. Name also each neighbor country in the box, for example `["TH", "LA"]`.
 - The rules that a country has for unmarked roads are not applied, for example the default access on foot. Only the marks in the data count.
 - A border crossing adds no time.
 - A restriction for some hours of the day is not applied.
 - Slopes do not change the time or the choice of the route.
 
 The road tiles have a fixed grid, so they can cover more than the map. The app refuses a start or an end outside the map.
+
+### Side of the traffic
+
+Valhalla reads the side from a file with the borders of the countries. Each crossing in the tiles then has a mark for it. Without that file, all crossings have the mark for the right side. The side changes the penalties of the turns, the numbers of the exits at a roundabout and the choice between similar roads. One-way streets come from the marks in OpenStreetMap and not from the side.
+
+The borders in a Geofabrik extract are not reliable for this. In the extract of the Channel Islands, Jersey has no complete border, and in the extract of Cyprus, one area has the wrong side. The script thus makes one border around the complete area and gives it the side of `--regions`. It stops if the countries have different sides or if a code is not known. After the build, it reads the mark of each crossing and stops if one of them has the wrong side. An area with both sides, for example a box at the border of Thailand and Laos, needs two packages.
+
+The app gives routes only in these cases:
+
+| `regions` in the manifest | `roads.json` | Routes |
+| --- | --- | --- |
+| Only countries with traffic on the right side | Missing, or `right` | Yes. Earlier road tiles always have the right side. |
+| Only countries with traffic on the left side | `left` | Yes |
+| Only countries with traffic on the left side | Missing, damaged, or `right` | No. The app tells the user the reason. |
+| Missing, not known, or countries with different sides | Any | No. The app tells the user the reason. |
+
+The list of countries with traffic on the left side is in [Routes.swift](../Luchina/Data/Routes.swift) and in the script. A test compares the two lists.
+
+| Area | Side | Crossings, all with the correct side | `routes.tar` |
+| --- | --- | --- | --- |
+| Malta | Left | 67,696 | 13.2 MB |
+| Cyprus | Left | 346,322 | 71.5 MB |
+| Jersey and Guernsey | Left | 34,020 | 6.3 MB |
+| Andorra | Right | 13,810 | 3.1 MB, the same file as before this change |
+
+Sample routes in Malta and on the Isle of Man were calculated with both sides. Their roads and lengths are the same. With the wrong side, almost each roundabout had the exit number 2. With the left side, the numbers were 1, 2 and 3. Cars followed the one-way streets with both sides, and walks did not change. A test in the app uses the roads of Alderney: a car can use Victoria Street in one direction only.
+
+### Address data
+
+Use [build-addresses.py](../scripts/build-addresses.py) with the same OpenStreetMap file and the same box or outline as the map:
+
+```bash
+./scripts/build-addresses.py --osm andorra-latest.osm.pbf files/addresses.sqlite
+```
+
+The script needs only Python 3. It collects house numbers from points, buildings and relations, and the names of streets and settlements. A house number without a street and without a settlement is not in the file, and the script prints how many there are. It does not use `addr:interpolation`. If an address has no town, the script uses the nearest settlement.
+
+| Area | Streets | House numbers | `addresses.sqlite` | Time |
+| --- | --- | --- | --- | --- |
+| Andorra | 1,048 | 343 | 0.1 MB | 2 s |
+| Malta | 8,397 | 5,351 | 0.6 MB | 2 s |
+| Isle of Man | 2,232 | 6,720 | 0.2 MB | 2 s |
+| Bremen | 6,307 | 148,215 | 1.3 MB | 4 s |
+| Cyprus | 25,456 | 28,479 | 1.8 MB | 5 s |
+| Synthetic data of the size of Germany | 1,440,000 | 20,160,000 | 167 MB | – |
+
+The last row is not real data. It repeats the structure of Bremen to measure the limits before the format was fixed. The file adds about 3 % to the map of Germany. On a Mac, the file opened in 5 ms. A search for one frequent street name with 12,190 results took 5 ms, and a search for one letter with 499,361 results took 0.18 s. An iPhone can need several times as long. The real file of Germany was not built.
+
+### Packages that need a new version
+
+No published map has `routes.tar`, `roads.json` or `addresses.sqlite`. Tracks work with all published maps and without a map. Routes, guidance and the address search need a new version of all 32 published maps. For each map, run the commands for the [road tiles](#road-tiles) and the [address data](#address-data) with the OpenStreetMap file of the map, add the three files to its package, increase the version and [sign it](PACKAGES.md#create-a-key-and-sign). Cyprus and Malta need `--regions CY` and `--regions MT`. They are the published countries with traffic on the left side. A new version downloads the complete map again.
 
 ## Satellite images
 
@@ -204,6 +260,14 @@ The meeting points are on the map only while the plan is unlocked. After a lock,
 
 A report with a location can [put this position on the map](ARCHITECTURE.md#location-in-a-status). The mark has the name of the person and the time of the position. A lock removes the mark. It also removes a route that starts at a selected point, because this point can be the position of the person.
 
+## Addresses
+
+[AddressIndex](../Luchina/Data/Addresses.swift) reads `addresses.sqlite` from the disk with the SQLite library of iOS. The search finds streets, settlements and house numbers, without internet and with a locked plan. Each word of the search must start a word of the street, its other names, its town or its postal code. Case and accents do not count. The nearest results are first, and the list has 50 results at most.
+
+If the street is in the data and the number is not, the app shows the street and tells that the number is missing. It does not estimate a position. Each list shows the data date and the text that an address can be missing or in a wrong position. The position of a building is its middle and not the entrance.
+
+The file has the table `streets`, a table of towns, and a full-text index of the words. `positions` has the coordinates of all streets, so that the app can sort the results before it reads them. The houses of a street are in one field. The app opens the file as read-only, accepts only the application ID and the format of the script, and treats an error in the file as a damaged file. The map then still opens.
+
 ## Routes
 
 [RouteEngine](../Luchina/Data/Routes.swift) finds a route on foot or by car on the iPhone. The end is a listed place, a selected point on the map, or a meeting point of the unlocked plan. The start is the same point that the distances use, and it does not move when the user moves the map. After a lock, the app removes a route to a meeting point.
@@ -215,7 +279,7 @@ A report with a location can [put this position on the map](ARCHITECTURE.md#loca
 | The roads do not connect the points | A way can exist outside the saved area. |
 | More than 250 km on foot or 5000 km by car | The distance is too long. |
 | `routes.tar` does not have the hash of the manifest | Remove the map and download it again. |
-| The area has a country with traffic on the left side, or `regions` is missing | The app gives no routes on this map. |
+| The road data does not confirm the [side of the traffic](#side-of-the-traffic) | The app gives no routes on this map. |
 
 If the nearest road is 50 m or more from the start or the end, the app shows this distance. The time has no stops and no traffic. Each route has a warning that the app does not know about closed roads, damage or danger.
 
@@ -224,6 +288,48 @@ The tests compare routes with known roads: about 1.7 km on foot from the capital
 The setup of the engine has no address of a server. The app also gives the engine no network client, so the engine cannot load a tile from a server. The engine trusts the offsets in `routes.tar`, so the app compares the file with the signed manifest before it opens the file. [routes.json](../Luchina/Resources/routes.json) has the settings of the library with 64 MB for tiles. `TimeZones` has the time zone files 2025b from valhalla-mobile. The engine cannot find a road without them.
 
 A comparison of about 1,160 requests in Andorra with the marks in OpenStreetMap found no car against a one-way street, on stairs or on a footpath, and no person on a motorway. A route uses a private road only if the start or the end is near it. One walk of 21 m used a driveway that is closed to walkers. Walks often follow a main road without a sidewalk, and the app tells this.
+
+## Guidance
+
+[Navigator](../Luchina/Features/Maps/Navigator.swift) leads the user along a route that is open. It starts only after a tap on Start the guidance. The panel on the map shows the next turn, its distance and street, the remaining distance and the time. The list of steps marks the next one. The warning that the app does not know about closed roads or danger stays in the route and in the list. For a car, the app also tells the user not to operate the iPhone during the drive.
+
+- The app speaks a turn two times: early, and at the turn. It uses a voice that is on the iPhone. Without a voice for the language, the panel tells that the directions are only text. If VoiceOver is on, VoiceOver reads each turn, also if the spoken directions are off.
+- The user is off the route after three positions in at least 4 seconds that are more than 30 m (on foot) or 40 m (by car) from the line. An inaccurate position increases this limit. The app then finds a new route from the position. While the user is off the route, it tries again each 15 seconds.
+- A position with an error of more than 50 m is not used for the guidance or for a track.
+- If there is no good position for 15 seconds, the panel and the voice tell it. The guidance continues with the next good position.
+- The [quick close](DIGITAL_SAFETY.md) ends each guidance and its voice at once. It also removes each route, place, address and family position from the map, and closes the panels of the map. A recording continues.
+- The guidance and the voice continue while the iPhone is locked or another app is open. They end with the button End the guidance. During a direction, music becomes quiet and a podcast stops. Then the app releases the sound.
+- The app puts no text on the lock screen. iOS shows only its own sign for the use of the position. After the iPhone locks, the panel for a way back or a meeting point shows only that the guidance continues. The user must open the plan to see the way.
+- A guidance to the position of a person always ends with the lock. If the user selected the start on the map, the app finds a route from the position of the iPhone first. Until then, the lock ends the guidance, because this start can be the position of a person.
+- If the user locks the plan with the button, the guidance to a meeting point and the way back end.
+
+## Tracks
+
+A track records the way of the user, and leads back to its start. It needs no map and no internet, but it needs an unlocked plan, because it tells where a person was.
+
+The way back shows the remaining distance along the track, the direction to the next point and the distance to the track. If the iPhone has a compass, the arrow points to the track. If not, north is at the top. The app tells when the user leaves the track, returns to it, comes to a part without a recorded position, and is at the start. It also tells that the way can be closed or unsafe now. In a part without a recorded position, the way is not known. There, the app shows the direction to the next recorded point and reports no deviation.
+
+| Case | Behavior |
+| --- | --- |
+| The plan is locked, and the app is open | The recording continues, and the app can write but not read the track. The line, the list of tracks and the way back are not visible. |
+| The iPhone is locked, or another app is open | The recording continues until the user taps Stop. The app writes to a file that is already open and has only the public key. |
+| Low Power Mode | The app asks for an accuracy of 10 m and keeps one point for each 20 m. Without Low Power Mode, it keeps one point for each 5 m. |
+| The user closes the app fully, or iOS ends it | The recording stops. The saved part stays. At most 15 seconds of the way are missing. The recording does not start by itself. The list offers to continue the track. |
+| No good position for more than 60 seconds | A new part starts with the next good position. The map shows a dashed straight line, and the distance does not contain the gap. |
+| The track cannot be saved | The recording stops, and the app tells the reason. |
+
+The app asks for the location permission only when a recording or a guidance starts. It uses only the permission While Using the App and never asks for Always. The screen stays on during a guidance, but not during a recording. Before the start, the app tells that it uses much battery power.
+
+### Background modes
+
+`Luchina/Info.plist` and `Luchina/WiFiAware/Info.plist` have the same two background modes. The owner approved them on 1 January 2027. Use these reasons for App Review:
+
+| Mode | Reason | Start and end |
+| --- | --- | --- |
+| `location` | The user records a track or follows a route, and puts the locked iPhone into a pocket. Without the mode, the track has a gap and the next turn is missing. | It starts only after a tap on Record, Go back or Start the guidance. After the end, the app stops the position updates. |
+| `audio` | The app speaks the next turn while the iPhone is locked. | The sound is active only during a direction. The app plays no silence to stay active. |
+
+[SECURITY.md](SECURITY.md) describes the protection of the files.
 
 ## Size and memory
 
@@ -244,10 +350,13 @@ The route engine added at most 20 MB of memory during 700 requests in Andorra, m
 
 ## Limits
 
-- The search looks at the name, the street and the type of the listed places. It does not find each street or address.
-- The search reads all places. The app refuses a list with more than 250,000 places and tells the user that the list cannot be opened.
+- The address search finds only what OpenStreetMap contains. In many countries, most house numbers are missing.
+- The search for the listed places looks at the name, the street and the type.
+- The search for places reads all places. The app refuses a list with more than 250,000 places and tells the user that the list cannot be opened.
 - The map gets its places by tile. Below zoom 14, a square of 8 points shows only its most important place, such as a hospital before a shop.
-- A route has no live position, no spoken directions and no traffic. The app finds one route and no alternatives.
+- A route has no data about traffic. The app finds one route and no alternatives.
+- No check outdoors on a physical iPhone exists yet. This includes a recording with a locked iPhone and the use of the battery.
+- The tests use synthetic positions. They do not show how accurate the position is between high buildings, in a forest or in a car.
 - A search of the 225,306 places of Germany took less than 0.2 seconds and the read of the list took 1.3 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
 - Two saved maps do not show at the same time.
 - VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.

@@ -227,16 +227,20 @@ private struct MainTabs: View {
             }
         }
         // A tool can lock the plan without `lock()`.
-        .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles(); map.forgetPrivateRoute(); function = nil } }
+        .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles(); map.forgetPrivateRoute(); Navigator.shared.lock(); function = nil } }
         // The user did not open the plan, so the request ends.
         .onChange(of: tab) { _, next in if next != .family, session.household == nil { function = nil } }
-        .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop(); map.forgetPrivateRoute() } }
+        .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop(); map.forgetPrivateRoute(); Navigator.shared.lock() } }
         .sheet(item: $resumed) { place in resumedGuide(place) }
         .modifier(SystemRequests(prepare: closeForRequest, guidesClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
         .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
             // No other guide opens instead of the closed one.
             (showSettings, tour, interrupted, resumed, replaced) = (false, false, nil, nil, nil)
+            // The voice and the map must not tell another person the way.
+            Navigator.shared.stopDrive()
+            Navigator.shared.stopBack()
             lock()
+            map.forgetAll()
         }
         .onChange(of: app) {
             network = NetworkCheck()
@@ -252,12 +256,14 @@ private struct MainTabs: View {
         .modifier(SharingNotice())
         .onChange(of: phase) { _, next in
             if next == .background {
+                Navigator.shared.enterBackground()
                 // A guide can tell the user to call, so show the same step after the call.
                 interrupted = session.guide ?? replaced
                 replaced = nil
                 resumed = nil
-                lock()
+                lock(keepsMap: true)
             } else if next == .active {
+                Navigator.shared.enterForeground()
                 // A start before the first unlock of the iPhone cannot read the packages.
                 PackageStore.shared.refresh()
                 MedicalCardStore.shared.load()
@@ -335,16 +341,18 @@ private struct MainTabs: View {
         tab = .family
     }
 
-    private func lock() {
+    private func lock(keepsMap: Bool = false) {
         // Settings and the tour contain no data of the plan. Settings keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
         if !showSettings, !tour { closePaperPanels() }
         removeSharedFiles()
         nearby.stop(forLock: true)
         session.lock()
+        Navigator.shared.lock()
         generation += 1
         now.destination = nil
         function = nil
-        tab = .now
+        // A person who follows a route needs the map again after a call.
+        tab = keepsMap && Navigator.shared.isGuiding ? .map : .now
     }
 }
 

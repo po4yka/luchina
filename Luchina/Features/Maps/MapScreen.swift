@@ -3,12 +3,14 @@ import SwiftUI
 /// The map and the places are public data, so they work with a locked plan. Only the meeting points need an unlocked plan.
 struct MapScreen: View {
     private enum Panel: Identifiable {
-        case places, kind(PlaceKind), place(Place), route(Destination)
+        case places, kind(PlaceKind), place(Place), route(Destination), steps, tracks
         var id: String {
             switch self {
             case .places, .kind: ""
             case let .place(place): place.id
             case .route: "route"
+            case .steps: "steps"
+            case .tracks: "tracks"
             }
         }
     }
@@ -19,6 +21,7 @@ struct MapScreen: View {
     @Environment(Session.self) private var session
     let model: MapModel
     var store = PackageStore.shared
+    var navigator = Navigator.shared
     @State private var panel: Panel?
 
     private var packages: [InstalledPackage] {
@@ -51,12 +54,15 @@ struct MapScreen: View {
 
     private func empty(title: String, detail: String, symbol: String) -> some View {
         List {
+            if navigator.isActive { Section { GuidancePanel(navigator: navigator) } }
             Section {
                 DetailLabel(title: title, detail: detail, symbol: symbol, color: symbol == "map" ? .blue : .orange).accessibilityIdentifier("map.empty")
                 NavigationLink(app.text("Offline packages", table: "Packages")) { PackagesView() }.accessibilityIdentifier("map.packages")
                 if packages.count > 1 {
                     NavigationLink(app.text("Saved maps", table: "Maps")) { MapOptions(model: model, packages: packages) }
                 }
+                // A track needs no map.
+                NavigationLink(app.text("Tracks", table: "Navigation")) { TracksView(navigator: navigator) }.accessibilityIdentifier("map.tracks")
             }
             if let plan = session.household {
                 PointSections(plan: plan)
@@ -71,7 +77,7 @@ struct MapScreen: View {
 
     private func map(_ area: SavedArea, _ glyphs: String?) -> some View {
         MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session) + (marked.map { [MapPin(name: $0.name ?? "", coordinate: $0.coordinate)] } ?? []),
-                  destination: destination, line: line) { panel = .place($0) }
+                  destination: destination, line: line, live: navigator.fix, track: track) { panel = .place($0) }
             // A new version of the package has another file.
             .id(area.id)
             .accessibilityElement(children: .ignore)
@@ -87,8 +93,13 @@ struct MapScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .task(id: model.routeQuery) { await model.findRoute() }
             .onChange(of: isOpen, initial: true) {
-                if !isOpen { model.forgetPrivateRoute() }
+                if !isOpen {
+                    model.forgetPrivateRoute()
+                }
             }
+            .onChange(of: navigator.fix) { _, fix in if let fix { model.follow(fix.coordinate) } }
+            .onChange(of: navigator.back != nil) { _, runs in if runs { model.follows = true } }
+            .onChange(of: track.isEmpty, initial: true) { _, isEmpty in if !isEmpty { model.showPrivatePins() } }
             .onChange(of: MapPin.visible(in: session).isEmpty, initial: true) { _, isEmpty in
                 if !isEmpty { model.showPrivatePins() }
             }
@@ -111,6 +122,12 @@ struct MapScreen: View {
                             if area.placesFailed { PlacesView(model: model, area: area) { panel = nil } }
                             else { PlaceList(model: model, area: area, kind: kind) { panel = nil } }
                         case let .place(place): PlaceView(model: model, area: area, place: place) { panel = nil }
+                        case .tracks:
+                            TracksView(navigator: navigator, show: { track in
+                                model.showPrivate(track.points.map(\.coordinate))
+                                (navigator.shown, panel) = (track, nil)
+                            }, close: { panel = nil })
+                        case .steps: StepsView(navigator: navigator, area: area)
                         case let .route(destination):
                             if area.routes != nil {
                                 RouteView(model: model, area: area, destination: destination) { panel = nil }
@@ -136,14 +153,25 @@ struct MapScreen: View {
 
     /// A route to a meeting point is visible only with an unlocked plan.
     private var destination: Destination? {
-        guard let destination = model.destination, isOpen || !destination.isPrivate else { return nil }
+        guard let destination = navigator.drive?.destination ?? model.destination, isOpen || !destination.isPrivate else { return nil }
         return destination
     }
 
     private var marked: Destination? { model.marked.flatMap { isOpen || !$0.isPrivate ? $0 : nil } }
 
+    /// The way back, the line that is recorded, or a saved track. All of them need an unlocked plan.
+    private var track: [[CLLocationCoordinate2D]] {
+        guard isOpen else { return [] }
+        if let back = navigator.back { return back.parts }
+        let track = navigator.recorded.map { Track(id: UUID(), points: $0) } ?? navigator.shown
+        guard let track else { return [] }
+        return track.parts.map { $0.map(\.coordinate) }
+    }
+
     private var line: [CLLocationCoordinate2D] {
-        if destination != nil, case let .found(route) = model.route { route.line } else { [] }
+        if let drive = navigator.drive { return isOpen || !drive.destination.isPrivate ? drive.guide.route.line : [] }
+        if destination != nil, case let .found(route) = model.route { return route.line }
+        return []
     }
 
     private var zoomButtons: some View {
@@ -162,6 +190,16 @@ struct MapScreen: View {
         .labelStyle(.iconOnly)
         .buttonStyle(MapButton())
         .padding(.trailing, 12)
+    }
+
+    /// During a guidance or a recording, the live position is there already.
+    private func locate() {
+        guard let fix = navigator.fix else {
+            Task { await model.locate() }
+            return
+        }
+        model.follows = true
+        model.follow(fix.coordinate)
     }
 
     private func noticeText(_ area: SavedArea, _ glyphs: String?) -> String? {
@@ -194,7 +232,13 @@ struct MapScreen: View {
     private func bar(_ area: SavedArea) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if let marked, marked != destination { markBar(marked) }
-            if let destination { routeBar(destination) }
+            if navigator.hasPanel {
+                GuidancePanel(navigator: navigator, openSteps: { panel = .steps }, openTracks: { panel = .tracks })
+            }
+            if let destination, navigator.drive == nil { routeBar(destination) }
+            if isOpen, navigator.shown != nil, navigator.back == nil, navigator.recorded == nil {
+                Button(app.text("Hide the track", table: "Navigation"), systemImage: "eye.slash") { navigator.shown = nil }.accessibilityIdentifier("track.hide")
+            }
             HStack(spacing: 12) {
                 Button { panel = .places } label: {
                     // On a small iPhone with large text, the word has space only without the symbol. A long word gets smaller.
@@ -209,10 +253,13 @@ struct MapScreen: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("map.places")
-                Button(app.text("My position", table: "Maps"), systemImage: "location.fill") { Task { await model.locate() } }
+                Button(app.text("My position", table: "Maps"), systemImage: "location.fill") { locate() }
                     .labelStyle(.iconOnly).buttonStyle(MapButton()).disabled(model.isLocating)
                     .overlay { if model.isLocating { ProgressView() } }
                     .accessibilityIdentifier("map.locate")
+                Button(app.text("Tracks", table: "Navigation"), systemImage: "point.bottomleft.forward.to.point.topright.scurvepath") { panel = .tracks }
+                    .labelStyle(.iconOnly).buttonStyle(MapButton())
+                    .accessibilityIdentifier("map.tracks")
                 NavigationLink { MapOptions(model: model, packages: packages) } label: {
                     Label(app.text("Map and meeting points", table: "Maps"), systemImage: "square.3.layers.3d")
                 }

@@ -124,7 +124,33 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(model.destination == nil)
     }
 
-    /// The road tiles assume traffic on the right side.
+    /// The sample has the roads of Alderney with traffic on the left side.
+    @Test func routesKeepToTheLeftSide() async throws {
+        let roads = try (sample("alderney-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data
+        let side = Data(#"{"format": 1, "side": "left"}"#.utf8)
+        let area = try SavedArea(package(["routes.tar": roads, "roads.json": side], regions: ["GG"]))
+        let tiles = try #require(area.routes)
+        #expect(tiles.side == .left && !area.routesRefused)
+        // Victoria Street is open to cars only from the first point to the second one.
+        let (top, end) = (point(49.71635, -2.20325), point(49.71395, -2.20540))
+        let down = try await RouteEngine.shared.route(in: tiles, from: top, to: end, by: .driving)
+        let up = try await RouteEngine.shared.route(in: tiles, from: end, to: top, by: .driving)
+        let walk = try await RouteEngine.shared.route(in: tiles, from: end, to: top, by: .walking)
+        #expect((290 ... 340).contains(down.meters) && up.meters > 500 && walk.meters < 340)
+        #expect(down.side == .left && up.steps.contains { $0.streets.contains("High Street") })
+        #expect(Route.Turn.roundabout(exit: 2).symbol(.left) != Route.Turn.roundabout(exit: 2).symbol(.right))
+        await RouteEngine.shared.close()
+    }
+
+    /// The facts about the roads must agree with the country.
+    @Test(arguments: [(["GB"], #"{"format": 1, "side": "left"}"#, TrafficSide.left), (["GB"], #"{"format": 1, "side": "right"}"#, nil), (["GB"], "{}", nil), (["GB"], "text", nil),
+                      (["AD"], #"{"format": 1, "side": "right"}"#, .right), (["AD"], #"{"format": 1, "side": "left"}"#, nil), (["FR", "GB"], #"{"format": 1, "side": "left"}"#, nil)] as [([String], String, TrafficSide?)])
+    func factsConfirmTheSide(regions: [String], facts: String, side: TrafficSide?) throws {
+        let area = try SavedArea(package(["routes.tar": Data("a".utf8), "roads.json": Data(facts.utf8)], regions: regions))
+        #expect(area.routes?.side == side && area.routesRefused == (side == nil))
+    }
+
+    /// An older package has no facts about the side. The roads in it assume traffic on the right side.
     @Test(arguments: [(["AD"], true), (["FR", "ES"], true), (["GE"], true), (["GB"], false), (["JP"], false), (["FR", "GB"], false), (["XX"], false), (["EU"], false), ([], false), (nil, false)] as [([String]?, Bool)])
     func routesNeedTrafficOnTheRightSide(regions: [String]?, isRight: Bool) throws {
         let area = try SavedArea(package(["routes.tar": Data("a".utf8)], regions: regions))
@@ -142,6 +168,23 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         model.go(to: Destination(name: "Home", coordinate: escaldes, isPrivate: true))
         model.forgetPrivateRoute()
         #expect(model.destination == nil)
+    }
+
+    /// Another person must not see where the user wanted to go, also if the place is public.
+    @Test @MainActor func theQuickCloseLeavesNothingOnTheMap() throws {
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        model.mark(Destination(name: "Person", coordinate: encamp, isPrivate: true))
+        model.show(escaldes)
+        model.origin = .point(encamp)
+        model.go(to: Destination(name: "Shelter", coordinate: escaldes))
+        let openings = model.openings
+        model.forgetAll()
+        #expect(model.marked == nil && model.destination == nil && model.address == nil && model.selected == nil && model.origin == .center && !model.follows)
+        #expect(model.openings > openings)
+        guard case .none = model.route, case .area = model.command?.action else { return #expect(Bool(false), "The map still shows the route.") }
     }
 
     /// The line of the route and the position of the map tell where the meeting point is, also after the user removes the route.

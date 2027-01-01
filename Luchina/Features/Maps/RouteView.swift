@@ -8,6 +8,8 @@ struct Destination: Equatable {
     let coordinate: CLLocationCoordinate2D
     /// A meeting point is a part of the plan, so the map must forget it after a lock.
     var isPrivate = false
+    /// A guidance to a meeting point continues on a locked iPhone. To each other private place, such as the position of a person, it ends with the lock.
+    var isMeetingPoint = false
 
     static func == (a: Self, b: Self) -> Bool {
         a.name == b.name && a.isPrivate == b.isPrivate && a.coordinate.latitude == b.coordinate.latitude && a.coordinate.longitude == b.coordinate.longitude
@@ -29,7 +31,7 @@ struct RouteLink: View {
                 Label(title, systemImage: "arrow.triangle.turn.up.right.diamond.fill")
             }
         } else {
-            Text(area.routesRefused ? app.text("The app gives no routes on this map. It supports only countries where traffic is on the right side.", table: "Maps")
+            Text(area.routesRefused ? app.text("The app gives no routes on this map. Its road data does not confirm the side of the traffic in this country. Look for a newer version of the map.", table: "Navigation")
                 : app.text("This map has no data for routes.", table: "Maps")).foregroundStyle(.secondary).accessibilityIdentifier("route.unavailable")
         }
     }
@@ -39,6 +41,7 @@ struct RouteView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @Bindable var model: MapModel
+    var navigator = Navigator.shared
     let area: SavedArea
     let destination: Destination
     let close: () -> Void
@@ -58,7 +61,7 @@ struct RouteView: View {
                 result
             }
             OriginSection(model: model, isRoute: true)
-            if case let .found(route) = model.route { steps(route) }
+            if case let .found(route) = model.route { StepsSection(route: route, area: area) }
         }
         .navigationTitle(isLocked ? "" : destination.name ?? app.text("The point that you selected", table: "Maps"))
         .navigationBarTitleDisplayMode(.inline)
@@ -97,6 +100,17 @@ struct RouteView: View {
                     }.accessibilityIdentifier("route.departure")
                 }
             }
+            if model.mode == .driving {
+                Label(app.text("Do not operate the iPhone while you drive.", table: "Navigation"), systemImage: "car.fill").accessibilityIdentifier("route.driving")
+            }
+            Label(app.text("The guidance and the voice continue while the iPhone is locked, until you end them. This uses much battery power.", table: "Navigation"), systemImage: "battery.50percent").font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("route.battery")
+            Button(app.text("Start the guidance", table: "Navigation"), systemImage: "location.north.line.fill") {
+                navigator.follow(route, from: model.origin, to: destination, by: model.mode, in: area, app)
+                model.showRoute()
+                model.follows = true
+                close()
+            }
+            .accessibilityIdentifier("route.start")
             Button(app.text("Show on the map", table: "Maps"), systemImage: "map") {
                 model.showRoute()
                 close()
@@ -120,21 +134,29 @@ struct RouteView: View {
         case .failed: app.text("The data for routes cannot be read. Remove this map and download it again.", table: "Maps")
         }
     }
+}
 
-    private func steps(_ route: Route) -> some View {
+struct StepsSection: View {
+    @Environment(\.appLocale) private var app
+    let route: Route
+    let area: SavedArea
+    var next: Int?
+
+    var body: some View {
         Section {
             ForEach(route.steps) { step in
                 Label {
                     VStack(alignment: .leading) {
-                        Text(title(step.turn))
+                        Text(app.title(step.turn)).fontWeight(step.id == next ? .bold : .regular)
                         if !step.streets.isEmpty { Text(verbatim: step.streets.joined(separator: ", ")).foregroundStyle(.secondary) }
                     }
                     if step.meters >= 1 {
                         Spacer()
                         Text(app.distance(step.meters)).monospacedDigit().foregroundStyle(.secondary)
                     }
-                } icon: { Image(systemName: step.turn.symbol) }
+                } icon: { Image(systemName: step.turn.symbol(route.side)) }
                     .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(step.id == next ? .isSelected : [])
             }
         } header: {
             Text(app.text("Steps", table: "Maps"))
@@ -142,32 +164,12 @@ struct RouteView: View {
             Text(area.manifest.attribution + " · " + app.text("Data of \(app.day(area.manifest.published))", table: "Maps"))
         }
     }
-
-    private func title(_ turn: Route.Turn) -> String {
-        switch turn {
-        case .start: app.text("Start", table: "Maps")
-        case .straight: app.text("Straight ahead", table: "Maps")
-        case .slightRight: app.text("Keep right", table: "Maps")
-        case .right: app.text("Turn right", table: "Maps")
-        case .sharpRight: app.text("Sharp turn to the right", table: "Maps")
-        case .uTurn: app.text("Turn around", table: "Maps")
-        case .sharpLeft: app.text("Sharp turn to the left", table: "Maps")
-        case .left: app.text("Turn left", table: "Maps")
-        case .slightLeft: app.text("Keep left", table: "Maps")
-        case let .roundabout(exit?): app.text("Roundabout, exit \(exit.formatted(.number.locale(app.locale)))", table: "Maps")
-        case .roundabout(nil): app.text("Roundabout", table: "Maps")
-        case .ferry: app.text("Ferry", table: "Maps")
-        case .stairs: app.text("Stairs", table: "Maps")
-        case .end: app.text("End of the route", table: "Maps")
-        }
-    }
-
 }
 
 extension Route.Turn {
     static let all: [Self] = [.start, .straight, .slightRight, .right, .sharpRight, .uTurn, .sharpLeft, .left, .slightLeft, .roundabout(exit: 2), .ferry, .stairs, .end]
 
-    var symbol: String {
+    func symbol(_ side: TrafficSide) -> String {
         switch self {
         case .start: "circle.fill"
         case .straight: "arrow.up"
@@ -178,7 +180,7 @@ extension Route.Turn {
         case .sharpLeft: "arrow.down.left"
         case .left: "arrow.turn.up.left"
         case .slightLeft: "arrow.up.left"
-        case .roundabout: "arrow.trianglehead.clockwise"
+        case .roundabout: side == .left ? "arrow.trianglehead.clockwise" : "arrow.trianglehead.counterclockwise"
         case .ferry: "ferry.fill"
         case .stairs: "figure.stairs"
         case .end: "flag.checkered"
