@@ -28,6 +28,11 @@ if [[ "$phase" != build ]]; then
     safety=(SearchFlowTests/testDigitalBrowserWithLargeText SearchFlowTests/testFirstAidInAllLanguages
         SearchFlowTests/testPersonalSafetyRoutes)
     communication=(SearchFlowTests/testCommunicationLogFromUrgentAccess)
+    emergency=(SearchFlowTests/testOfflineCommunicationFromUrgentAccess
+        SearchFlowTests/testEvacuationLinksWithLockedPlan SearchFlowTests/testGasLeakShowsOneWarningAndTheExitWithLargeText
+        SearchFlowTests/testFoodSearchAndRelatedEmergencyGuide SearchFlowTests/testInjuryStepsAndRelatedGuides
+        SearchFlowTests/testFirstAidBranches SearchFlowTests/testQuickCloseSurvivesAFirstAidLink)
+    library=(BookFlowTests PackageFlowTests)
     maps=(MapFlowTests ConnectivityFlowTests DiscreetFlowTests)
     plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
     home=(HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
@@ -60,9 +65,11 @@ if [[ "$phase" != build ]]; then
         access) tests=(-only-testing:LuchinaUITests/AccessTests "${urgent[@]/#/-skip-testing:LuchinaUITests/}") ;;
         topics) tests=("${topics[@]/#/-only-testing:LuchinaUITests/}") ;;
         safety) tests=("${safety[@]/#/-only-testing:LuchinaUITests/}") ;;
+        emergency) tests=("${emergency[@]/#/-only-testing:LuchinaUITests/}") ;;
+        library) tests=("${library[@]/#/-only-testing:LuchinaUITests/}") ;;
         search) tests=(-only-testing:LuchinaUITests/SearchFlowTests
             "${topics[@]/#/-skip-testing:LuchinaUITests/}" "${safety[@]/#/-skip-testing:LuchinaUITests/}"
-            "${communication[@]/#/-skip-testing:LuchinaUITests/}") ;;
+            "${communication[@]/#/-skip-testing:LuchinaUITests/}" "${emergency[@]/#/-skip-testing:LuchinaUITests/}") ;;
         communication) tests=("${communication[@]/#/-only-testing:LuchinaUITests/}") ;;
         maps) tests=("${maps[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
@@ -75,7 +82,7 @@ if [[ "$phase" != build ]]; then
         scenes) tests=("${scenes[@]/#/-only-testing:LuchinaUITests/}" "${gallery[@]/#/-skip-testing:LuchinaUITests/}") ;;
         flows) tests=(-only-testing:LuchinaUITests
             -skip-testing:LuchinaUITests/AccessTests -skip-testing:LuchinaUITests/SearchFlowTests
-            "${maps[@]/#/-skip-testing:LuchinaUITests/}"
+            "${library[@]/#/-skip-testing:LuchinaUITests/}" "${maps[@]/#/-skip-testing:LuchinaUITests/}"
             "${home[@]/#/-skip-testing:LuchinaUITests/}" "${tools[@]/#/-skip-testing:LuchinaUITests/}"
             "${family[@]/#/-skip-testing:LuchinaUITests/}" "${water[@]/#/-skip-testing:LuchinaUITests/}"
             "${experience[@]/#/-skip-testing:LuchinaUITests/}"

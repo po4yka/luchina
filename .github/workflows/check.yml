@@ -32,7 +32,7 @@ jobs:
             grep -qvE '\.md$|^(LICENSE|skills-lock\.json)$|^(docs|\.agents|\.claude)/' <<< "$files" || app=false
           fi
           parts='["fast", "guide-search", "guide-withdrawals", "guide-content"]'
-          [ "$FULL" = false ] || parts='["unit", "guide-search", "guide-withdrawals", "guide-content", "urgent", "access", "topics", "safety", "search", "communication", "maps", "plan", "home", "family", "tools", "water", "experience", "gallery", "scenes", "flows"]'
+          [ "$FULL" = false ] || parts='["unit", "guide-search", "guide-withdrawals", "guide-content", "urgent", "access", "topics", "safety", "emergency", "search", "communication", "maps", "plan", "home", "family", "tools", "water", "experience", "gallery", "scenes", "library", "flows"]'
           { echo "app=$app"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
       - name: Check 3D guide scene coverage
         shell: bash

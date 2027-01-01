@@ -20,6 +20,7 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
 | `safety` | Digital safety, first aid and personal safety in each interface language | The same |
 | `communication` | The paper communication log in all 28 interface languages and a second region for Russian | The same |
+| `emergency` | Communication, evacuation, gas leaks, food emergencies, injuries and first aid links in search | The same |
 | `search` | All other `SearchFlowTests` | The same |
 | `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
 | `plan` | Inventory, exchange and recovery | The same |
@@ -30,7 +31,8 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `experience` | `ExperienceFlowTests` and `LeavingFlowTests` | The same |
 | `gallery` | Gallery controls, pose comparisons and model sources | The same |
 | `scenes` | All other `VisualizationFlowTests` | The same |
-| `flows` | All other interface test classes, including `PackageFlowTests` | The same |
+| `library` | `BookFlowTests` and `PackageFlowTests` | The same |
+| `flows` | All other interface test classes | The same |
 
 Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the four parts `unit`, `guide-search`, `guide-withdrawals` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
 
