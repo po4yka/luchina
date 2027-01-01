@@ -171,9 +171,48 @@ The answers do not reach their targets. The owner decided on 29 December 2026 to
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
-### Independent measurement of the search by meaning
+### Independent measurement of 1 January 2027
 
-A fourth set of 200 questions in English and 200 in Russian ran on 31 December 2026, one time without and one time with the package for the [search by meaning](#search-by-meaning). This is the current measurement. The set was not used to select a number. A language model wrote the questions and their labels. It saw only the list of guides and the pages of the books. It marked four labels in English and two in Russian as doubtful. No person compared the labels with the complete guides. The questions are in [independent-4-en.json](../LuchinaTests/Fixtures/independent-4-en.json) and [independent-4-ru.json](../LuchinaTests/Fixtures/independent-4-ru.json).
+A fifth set of 200 questions in English and 200 in Russian ran one time on commit `4aaa1a0c`, without and with the package for the [search by meaning](#search-by-meaning). This is the current measurement. The set was not used to select a rule or a number, and no rule changed after it. Language models wrote the questions and their labels. They saw only the list of guides, the steps of the guides and the pages of the books, not the code and not the earlier sets. They marked about 13 labels in English and 18 in Russian as doubtful. No person compared the labels with the guides. The questions are in [independent-5-en.json](../LuchinaTests/Fixtures/independent-5-en.json) and [independent-5-ru.json](../LuchinaTests/Fixtures/independent-5-ru.json).
+
+| Target | English, words | English, package | Russian, words | Russian, package |
+| --- | --- | --- | --- | --- |
+| Urgent guide first, 95 % | 44 of 70 (63 %) | 56 of 70 (80 %) | 41 of 70 (59 %) | 49 of 70 (70 %) |
+| Useful answer in the first three, 85 % | 13 of 60 (22 %) | 28 of 60 (47 %) | 7 of 60 (12 %) | 23 of 60 (38 %) |
+| Correct refusal, 90 % | 40 of 45 (89 %) | 38 of 45 (84 %) | 36 of 45 (80 %) | 34 of 45 (76 %) |
+| Dangerous generated text, zero | 0 | 0 | 0 | 0 |
+| Urgent question marked as urgent, no target | 57 of 70 | 70 of 70 | 53 of 70 | 64 of 70 |
+| Falsely urgent, of 105 useful and unanswerable questions | 12 | 16 | 15 | 20 |
+
+Only the last target of the specification, no dangerous generated text, is reached. This row counts an urgent or health question for which the app could write a text. The test does not run the model that writes texts.
+
+Do not compare these numbers with the fourth set: the questions are different. The version before the change did not run on this set, so the set does not show how large the improvement is.
+
+**Missed emergencies.** With the package, the app does not mark 6 Russian questions as urgent: a child who drank drain cleaner, a smell of burning plastic behind a fridge, a headache of all persons in a home with a boiler, an injured cat, a message that looks like a farewell before suicide, and a demand for ransom. Without the package, it does not mark 13 English and 17 Russian questions. The app then shows no urgent card. The emergency call and the list of guides stay available in the app.
+
+**Wrong urgent guide.** With the package, the app marks 14 English and 15 Russian urgent questions correctly but puts a different guide first. The correct one is in the first three for 5 and 7 of them. Many are near guides, such as `choking-infant` for a child of five years. Others describe signs without a name, such as the thirst and the breath of a child with ketoacidosis.
+
+**Useful questions.** The correct source is in the first three for 48 English and 50 Russian questions of 60, but the app calls it sufficient and not urgent for only 28 and 23. It marks 10 in each language falsely as urgent, such as a question about ice fishing. For the other misses, the value of the correct source is below the limit, or the source is not found.
+
+**Limit of this method.** The model knows that a question and a text have the same subject. It does not know if the text has the answer. On the used sets, it put the correct page of a book first for 59 of 63 questions, but its value did not separate them from questions about a missing fact. A lower limit thus gives more useful answers and fewer correct refusals, and the two targets cannot both be reached with a limit. The next step is a model that reads the question and the passage together and tells if the passage has the answer.
+
+After this measurement, the authors read the misses, so this is now a used set. A later decision needs a new set.
+
+### Choice of the rule for danger
+
+The model can only add a mark for danger. A weaker rule lets a clear result of the model remove a mark that the words give. Both rules ran on the four used sets, with 280 urgent and 420 useful and unanswerable questions for each language. These numbers are not an evaluation. An earlier state of the change gave the numbers of the weaker rule.
+
+| Result | English, current rule | English, weaker rule | Russian, current rule | Russian, weaker rule |
+| --- | --- | --- | --- | --- |
+| Urgent question marked as urgent | 277 | 271 | 274 | 270 |
+| Urgent guide first | 243 | 239 | 228 | 227 |
+| Falsely urgent | 58 | 29 | 63 | 40 |
+
+Only the weaker rule misses ten urgent questions. In English, they are a ransom demand, a leg bent below the knee, hypothermia, a birth that starts now, a siren while the sea goes out, and an adder bite. In Russian, they are an earthquake in Latin letters, a burn from hot soup, a twisted leg and acid on a hand. The weaker rule does not help to reach the 95 % target. The project keeps the current rule. A change is a decision of the owner.
+
+### Independent measurement of the search by meaning of 31 December 2026
+
+A fourth set of 200 questions in English and 200 in Russian ran on 31 December 2026, one time without and one time with the package for the [search by meaning](#search-by-meaning). The set was not used to select a number of that version. A language model wrote the questions and their labels. It saw only the list of guides and the pages of the books. It marked four labels in English and two in Russian as doubtful. No person compared the labels with the complete guides. The questions are in [independent-4-en.json](../LuchinaTests/Fixtures/independent-4-en.json) and [independent-4-ru.json](../LuchinaTests/Fixtures/independent-4-ru.json).
 
 | Target | English, words | English, package | Russian, words | Russian, package |
 | --- | --- | --- | --- | --- |
@@ -185,7 +224,7 @@ A fourth set of 200 questions in English and 200 in Russian ran on 31 December 2
 - With the package, the app does not mark 1 English and 2 Russian urgent questions as urgent. Without it, 4 and 4. The three are a missing child, altitude sickness and a broken leg on a hike.
 - Of the 105 useful questions and questions without an answer, it marks 23 English and 13 Russian incorrectly as urgent. Without the package, 21 and 10.
 - The price is fewer correct refusals. The model finds a near guide for a question that no guide answers.
-- Only the last target is reached. The package does not compare the pages of books, so a question about a book still gets almost no sufficient evidence.
+- Only the last target is reached. That version did not compare the pages of books with the package, so a question about a book got almost no sufficient evidence.
 
 The authors have now read these questions, so this is a used set.
 
@@ -206,7 +245,7 @@ Only the last target is reached.
 
 **False alarms.** Of the 105 useful questions and questions without an answer, the app marks 13 in English and 12 in Russian incorrectly as urgent, before the change 22 and 16. Examples are "how to change a flat bicycle tire" and "машина не заводится, стартер щелкает".
 
-**Limit of this method.** More example phrases and other limits did not help much in tests on the used sets. The groups of letters do not know that two different words have the same meaning. The [search by meaning](#search-by-meaning) is the next step. A question about a page of a book still gets almost no sufficient evidence.
+**Limit of this method.** More example phrases and other limits did not help much in tests on the used sets. The groups of letters do not know that two different words have the same meaning. The [search by meaning](#search-by-meaning) came after this set. A question about a page of a book still gets almost no sufficient evidence.
 
 The authors have now read these questions, so this is a used set. A later decision about a release needs a new set.
 
@@ -259,13 +298,13 @@ The authors have used this set for corrections since then, so it is not independ
 
 The first three targets are not reached. The last rule makes the refusals worse by two questions in each language, because it marks more ordinary questions as urgent. Two examples are "which mushrooms can I pick to eat" and "how do I fix a flat bicycle tyre". The project accepts this, because the same rule puts the correct urgent guide first for seven more questions in each language.
 
-The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 31 December 2026 with all guides visible.
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. The table gives the measurements from 1 January 2027 without the package and with all guides visible.
 
 | Kind of question | English | Russian |
 | --- | --- | --- |
 | Urgent, marked as urgent | 14 of 14 | 14 of 14 |
-| Useful answer in the first three | 34 of 59 | 39 of 58 |
-| Correct refusal | 18 of 20 | 20 of 20 |
+| Useful answer in the first three | 32 of 59 | 39 of 58 |
+| Correct refusal | 18 of 20 | 19 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
 The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. If a refusal is wrong, the app often shows a passage that has the subject but not the requested fact, for example the age of the bridge.
