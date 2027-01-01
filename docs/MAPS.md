@@ -70,6 +70,13 @@ The script leaves out places with the access `private` or `no` and places that a
 | Poland, zoom 0–15, outline | 2.9 GB | 12 MB | 112,751 |
 | Spain, zoom 0–15, outline | 2.2 GB | 15 MB | 144,138 |
 | Ukraine, zoom 0–15, outline | 2.0 GB | 11 MB | 96,097 |
+| Belarus, zoom 0–15, outline | 822 MB | 3.9 MB | 30,416 |
+| Denmark, zoom 0–15, outline | 601 MB | 1.1 MB | 11,872 |
+| Kyrgyzstan, zoom 0–15, outline | 194 MB | 0.8 MB | 8,373 |
+| Romania, zoom 0–15, outline | 739 MB | 3.5 MB | 35,816 |
+| Tajikistan, zoom 0–15, outline | 125 MB | 0.5 MB | 5,083 |
+| Turkmenistan, zoom 0–15, outline | 83 MB | 0.3 MB | 2,375 |
+| Uzbekistan, zoom 0–15, outline | 280 MB | 2.2 MB | 20,175 |
 
 The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it keeps the list in memory: the 225,306 places of Germany need about 200 MB. `build-map.py` stops if an area has more places. Without zoom 15, the tiles of France need 2.5 GB.
 
@@ -147,16 +154,19 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Armenia | 11 | 5.5 GB | 2,422 | 58 MB |
 | Austria | 21 | 11 GB | 8,237 | 253 MB |
 | Azerbaijan | 36 | 17 GB | 10,636 | 213 MB |
+| Belarus | 42 | 19 GB | 25,537 | 383 MB |
 | Belgium | 14 | 6.8 GB | 3,663 | 102 MB |
 | Bulgaria | 24 | 11 GB | 10,226 | 213 MB |
 | Croatia | 27 | 12 GB | 9,132 | 149 MB |
 | Cyprus | 8 | 3.1 GB | 2,356 | 34 MB |
 | Czechia | 22 | 11 GB | 8,417 | 201 MB |
+| Denmark | 22 | 8.7 GB | 13,911 | 145 MB |
 | Estonia | 20 | 8.0 GB | 12,667 | 118 MB |
 | France | 116 | 53 GB | 70,307 | 1.6 GB |
 | Germany | 70 | 36 GB | 42,621 | 957 MB |
 | Hungary | 22 | 11 GB | 8,874 | 218 MB |
 | Italy | 117 | 51 GB | 54,814 | 924 MB |
+| Kyrgyzstan | 46 | 25 GB | 16,278 | 560 MB |
 | Latvia | 19 | 7.9 GB | 12,907 | 166 MB |
 | Lithuania | 18 | 8.1 GB | 9,131 | 156 MB |
 | Luxembourg | 5 | 2.5 GB | 320 | 9.0 MB |
@@ -164,12 +174,16 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Moldova | 11 | 5.3 GB | 3,432 | 63 MB |
 | Netherlands | 17 | 7.7 GB | 6,710 | 113 MB |
 | Poland | 57 | 29 GB | 38,543 | 776 MB |
+| Romania | 41 | 19 GB | 22,034 | 455 MB |
 | Slovakia | 15 | 7.3 GB | 5,039 | 111 MB |
 | Slovenia | 7 | 3.4 GB | 2,022 | 56 MB |
 | Spain | 112 | 56 GB | 54,763 | 1.5 GB |
+| Tajikistan | 33 | 18 GB | 10,924 | 427 MB |
+| Turkmenistan | 94 | 46 GB | 40,820 | 682 MB |
 | Ukraine | 111 | 53 GB | 67,382 | 989 MB |
+| Uzbekistan | 87 | 45 GB | 36,833 | 974 MB |
 
-These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France, Italy or Ukraine. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia, Georgia, Italy, Spain and Ukraine.
+These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France, Italy or Ukraine. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia, Denmark, Georgia, Italy, Romania, Spain, Turkmenistan and Ukraine.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
