@@ -93,6 +93,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Route tests](../LuchinaTests/RouteTests.swift) | Routes in Andorra against known roads, one reason for each failure, and a damaged file. |
 | [Connectivity](../LuchinaTests/ConnectivityTests.swift), [energy](../LuchinaTests/EnergyTests.swift) and [UI tests](../LuchinaUITests/ConnectivityFlowTests.swift) | The [network check and energy](CONNECTIVITY.md) with a local server and a locked plan |
 | [Map tests](../LuchinaTests/MapTests.swift) and [map UI tests](../LuchinaUITests/MapFlowTests.swift) | The [map](MAPS.md) without network requests, damaged files, the search in several scripts, the letters, and a hospital, a water point and a meeting point with a locked plan. |
+| [Navigation tests](../LuchinaTests/NavigationTests.swift), [route tests](../LuchinaTests/RouteTests.swift) and the map UI tests | The address search with a real sample of Andorra la Vella and damaged files. The guidance and the way back with synthetic positions: turns, a wrong position, a deviation, a new route, a gap and the end. A track file with another key, an incomplete record and a changed byte. A recording during a lock and after a restart. Routes in Alderney with traffic on the left side. |
 | [Experience tests](../LuchinaTests/ExperienceTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The [modes, tour, readiness check and simple view](EXPERIENCE.md), and the public lines with a locked plan |
 | [Checklist tests](../LuchinaTests/ChecklistTests.swift) and [checklist UI tests](../LuchinaUITests/ChecklistFlowTests.swift) | The [checklists](CHECKLISTS.md), withdrawn guides, the marks with a locked plan, the next check, the shopping list, the version of the plan and a damaged file |
 | [Earthquake check tests](../LuchinaTests/QuakeTests.swift) | The geometry and rules with synthetic rooms, the list without a scan, marks after a new scan, own items and plans from earlier versions |
@@ -247,6 +248,16 @@ Other core tests check invalid coordinates and dates, the poles, ±180° and cal
 - In the same tool, set the fridge door to closed and show the timer on the lock screen. Lock the iPhone. Compare the time with the tool and tap the timer. Set the start to 3 hours and 58 minutes ago, close the app and wait. After the limit, the lock screen must show that the limit passed. Change the clock of the iPhone, then open the tool. Its timer must go away. Repeat the first steps with the departure tool, the largest text and VoiceOver.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
+- [Map](MAPS.md) outdoors, in a safe place and with public roads. For the checks by car, a passenger must hold the iPhone.
+  - Record a walk of 1 km or more, and go back along it. Compare the line with the real way, between high buildings and in a forest.
+  - During the recording, lock the iPhone for 20 minutes, open another app, and turn on Low Power Mode. The track must have no gap. Then close the app fully, check the gap, and continue the track.
+  - Lock the iPhone during a guidance and a way back. Check the spoken directions with music, with a podcast and during a call. The other sound must come back after each direction. The lock screen must show no address, street or meeting point.
+  - After Stop and End the guidance, check that the sign of iOS for the position goes away.
+  - Follow a route on foot and by car, with the voice, with VoiceOver and without sound. Check the time of each announcement, the side of the arrow, and a new route after a wrong turn.
+  - Repeat a route by car in a country with traffic on the left side, with a roundabout.
+  - Go through a tunnel or into a building, and check the message about the lost position.
+  - Measure the battery during one hour of recording with a locked iPhone, one hour in Low Power Mode, and one hour of guidance with the screen on.
+  - Search for ten known addresses in a new version of a map, and compare their positions.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.
 - On an iPhone with LiDAR, do the [room scan checks](HOME_PLAN.md#verification).
 - Use controlled network responses to check timeouts, redirects, cancellation, repeated checks and unknown results. Measure battery use on hardware.
