@@ -362,6 +362,22 @@ private func use(_ url: URL) async -> Bool {
         #expect(browser.canGoBack && browser.external == nil && !browser.pageFailed)
     }
 
+    /// The pages of ArchWiki have long addresses in the text and tables without their own block.
+    @Test(arguments: [100, 235]) func aManualPageIsNotWiderThanTheScreen(size: Int) async throws {
+        let cells = (1 ... 12).map { "<td>Column_\($0)_with_a_long_name</td>" }.joined()
+        let address = "https://example.com/" + String(repeating: "a", count: 200)
+        let page = "<!doctype html><body><h1>Wide</h1><p>See <a href='\(address)'>\(address)</a> and <code>\(address)</code>.</p><table id=outer><tr>\(cells)<td><table id=inner><tr><td>x</td></tr></table></td></tr></table></body>"
+        let browser = BookBrowser(isManual: true, resolve: { $0 }, load: { BookPage(path: $0, type: "text/html", data: Data(page.utf8)) })
+        browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+        browser.setTextSize(size)
+        browser.open("wide")
+        try await wait { await value(browser.view, "document.readyState + document.querySelector('h1')?.innerText + innerWidth") == "completeWide390" }
+        try await wait { await value(browser.view, "String(document.scrollingElement.scrollWidth <= innerWidth)") == "true" }
+        // The table is still a table and scrolls in its block. A table in a table has no block.
+        #expect(await value(browser.view, "String((box => box.scrollWidth > box.clientWidth)(document.getElementById('outer').parentElement))") == "true")
+        #expect(await value(browser.view, "getComputedStyle(document.getElementById('outer')).display + document.getElementById('inner').parentElement.localName") == "tabletd")
+    }
+
     /// `docs/BOOKS.md` tells where to get a manual. The test prints the results of the search and the layout.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["ZIM_MANUAL"] != nil))
     func readsARealManual() async throws {
@@ -378,6 +394,51 @@ private func use(_ url: URL) async -> Bool {
         browser.open(reader.home)
         try await wait { await value(browser.view, "document.readyState + (document.querySelector('h1, p') != null)") == "completetrue" }
         #expect(await value(browser.view, "String(document.querySelector('h1, p').getBoundingClientRect().width > 250)") == "true")
+    }
+
+    /// `docs/BOOKS.md` tells how to make the packages. The test installs them with the key of `BOOK_KEY` and reads each book.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["BOOK_PACKAGES"] != nil))
+    func readsTheFinishedPackages() async throws {
+        let environment = ProcessInfo.processInfo.environment
+        let output = URL(filePath: try #require(environment["BOOK_PACKAGES"]))
+        let root = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folder = PackageFolder(root: root, trust: PackageTrust(keys: [try #require(environment["BOOK_KEY"])], server: nil))
+        try folder.prepare()
+        let catalog = try JSONDecoder().decode(PackageCatalog.self, from: Data(contentsOf: output.appending(path: "catalog.json")))
+        for (id, package) in catalog.packages where id.hasPrefix("book.") {
+            let manifest = try folder.stage(package, for: id)
+            for file in manifest.files {
+                let copy = URL.temporaryDirectory.appending(path: UUID().uuidString)
+                try FileManager.default.copyItem(at: output.appending(path: "\(id)/\(manifest.version)/\(file.path)"), to: copy)
+                try folder.receive(copy, id: id, version: manifest.version, path: file.path)
+            }
+            try folder.install(id)
+        }
+        let queries = ["book.manual-git.en": "git rebase --onto", "book.manual-python.en": "os.path", "book.manual-bash.en": "redirect output", "book.manual-linux.en": "systemd",
+                       "book.wikivoyage.es": "aeropuertos de Madrid", "book.wikivoyage.pl": "lotnisko Warszawa", "book.wikivoyage.ro": "București", "book.wikivoyage.uk": "Київ метро"]
+        let books = folder.installed().packages.values.filter { $0.manifest.type == .book }
+        #expect(!books.isEmpty && books.count == catalog.packages.keys.count { $0.hasPrefix("book.") })
+        for book in books {
+            #expect(book.bookTexts.map(\.path).sorted() == ["LICENSE.txt", "NOTICE.txt"])
+            let reader = try #require(await BookReader.open(#require(book.book)))
+            #expect(reader.searchesText, "\(book.id)")
+            let hits = try #require(await reader.search(queries[book.id] ?? "a"))
+            #expect(!hits.failed && !(hits.titles + hits.text).isEmpty, "\(book.id)")
+            print("PACKAGE \(book.id) | titles \(hits.titles.prefix(3).map(\.title)) | text \(hits.text.prefix(3).map(\.title))")
+            let browser = BookBrowser(isManual: BookSet.isManual(book.id), resolve: reader.resolve, load: reader.page)
+            browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+            for path in [reader.home] + (hits.titles + hits.text).prefix(4).map(\.path) {
+                let target = try #require(await reader.resolve(path))
+                browser.open(path)
+                try await wait { browser.page == target && browser.view.estimatedProgress == 1 && !browser.view.isLoading }
+                let width = await value(browser.view, "document.scrollingElement.scrollWidth + ' ' + innerWidth")
+                print("PACKAGE \(book.id) | \(target) | width \(width ?? "-")")
+                #expect(await value(browser.view, "String(document.body.innerText.trim().length > 50)") == "true", "\(book.id) \(target)")
+                if BookSet.isManual(book.id) { #expect(await value(browser.view, "String(document.scrollingElement.scrollWidth <= innerWidth)") == "true", "\(book.id) \(target)") }
+            }
+            #expect(!browser.pageFailed)
+        }
     }
 
     @Test(arguments: ["application/x-webarchive", "text/rtf", "text/xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"])
@@ -409,6 +470,15 @@ private func use(_ url: URL) async -> Bool {
 }
 
 @Suite struct BookSetTests {
+    @Test func showsOnlyShortTextsBesideTheBook() throws {
+        let hash = String(repeating: "a", count: 64)
+        let files = [("book.zim", 5_000_000), ("LICENSE.txt", 1000), ("huge.txt", 1_000_001)].map { #"{"path":"\#($0.0)","size":\#($0.1),"sha256":"\#(hash)"}"# }.joined(separator: ",")
+        let json = #"{"format":1,"id":"book.manual-git.en","type":"book","version":1,"languages":["en"],"minimumApp":"0.1.0","name":{"en":"x"},"published":"2026-12-26","license":"x","attribution":"x","source":"https://example.com","size":6001001,"files":[\#(files)]}"#
+        let package = InstalledPackage(manifest: try JSONDecoder().decode(PackageManifest.self, from: Data(json.utf8)), folder: URL(filePath: "/x"))
+        #expect(package.bookTexts.map(\.path) == ["LICENSE.txt"])
+        #expect(package.book?.lastPathComponent == "book.zim")
+    }
+
     private func book(_ id: String, _ size: Int64) throws -> PackageManifest {
         let hash = String(repeating: "a", count: 64)
         let json = #"{"format":1,"id":"\#(id)","type":"book","version":1,"languages":["ru"],"minimumApp":"0.1.0","name":{"en":"x"},"published":"2026-12-26","license":"x","attribution":"x","source":"https://example.com","size":\#(size),"files":[{"path":"book.zim","size":\#(size),"sha256":"\#(hash)"}]}"#

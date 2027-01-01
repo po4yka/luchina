@@ -93,6 +93,23 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     document.head?.append(style)
     """
 
+    /// A long address or a wide table of a manual would make the full page wider than the iPhone. An address wraps, and a table scrolls in its own block and stays a table for VoiceOver.
+    private static let wide = """
+    const fit = document.createElement('style')
+    fit.textContent = `
+        body { overflow-wrap: break-word }
+        :is(a, code, kbd, samp, dt):not(table *, pre *) { overflow-wrap: anywhere }
+        .luchina-wide { overflow-x: auto; max-width: 100% }`
+    document.head?.append(fit)
+    for (const table of document.querySelectorAll('table')) {
+        if (table.parentElement.closest('table')) continue
+        const box = document.createElement('div')
+        box.className = 'luchina-wide'
+        table.replaceWith(box)
+        box.append(table)
+    }
+    """
+
     /// Most manuals have only light colors. In the dark appearance such a page gets inverted colors, and its pictures keep their own colors on a white background, because black lines on a transparent background would be invisible. A page with its own dark colors does not change.
     /// Other books stay light: a label that lies on a picture, as on the maps of Wikipedia, would become white on a light picture.
     private static let dark = """
@@ -193,7 +210,9 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         content.removeAllUserScripts()
         content.addUserScript(WKUserScript(source: Self.links, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: .defaultClient))
         content.addUserScript(WKUserScript(source: Self.layout, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
-        if isManual { content.addUserScript(WKUserScript(source: Self.dark, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient)) }
+        for script in isManual ? [Self.wide, Self.dark] : [] {
+            content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
+        }
         content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
         view.evaluateJavaScript(script, in: nil, in: .defaultClient)
     }

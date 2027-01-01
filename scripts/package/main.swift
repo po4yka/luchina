@@ -9,7 +9,7 @@ Usage:
   package.sh create-key <new key file>
   package.sh public-key <key file>
   package.sh sign <key file> <manifest> <folder with files> <output folder>
-  package.sh verify <public key> <output folder>
+  package.sh verify <public key> <output folder> [package ID ...]
   package.sh sign-bulletin <key file> <bulletin> <new signed file>
   package.sh verify-bulletin <public key> <signed file>
 """
@@ -92,11 +92,13 @@ func sign(_ keyFile: String, _ manifestFile: String, _ folder: URL, _ output: UR
     print("Signed \(checked.id) version \(checked.version): \(checked.files.count) files, \(checked.size) bytes")
 }
 
-func verify(_ publicKey: String, _ output: URL) throws {
+/// Without IDs, it checks each package of the catalog. With IDs, the folder needs only the files of these packages.
+func verify(_ publicKey: String, _ output: URL, _ ids: [String]) throws {
     guard let key = Data(base64Encoded: publicKey) else { throw Failure(text: "The public key is not valid") }
     let catalog = try readCatalog(output)
     guard catalog.format == 1, !catalog.packages.isEmpty else { throw Failure(text: "No packages in the catalog") }
-    for (id, package) in catalog.packages.sorted(by: { $0.key < $1.key }) {
+    if let missing = ids.first(where: { catalog.packages[$0] == nil }) { throw Failure(text: "The catalog has no package \(missing)") }
+    for (id, package) in catalog.packages.sorted(by: { $0.key < $1.key }) where ids.isEmpty || ids.contains(id) {
         let manifest = try package.open(keys: [key], app: "9999.0.0")
         guard manifest.id == id else { throw Failure(text: "\(id) contains the package \(manifest.id)") }
         for file in manifest.files {
@@ -131,7 +133,7 @@ do {
     case ("create-key", 2): try createKey(arguments[1])
     case ("public-key", 2): print(try readKey(arguments[1]).publicKey.rawRepresentation.base64EncodedString())
     case ("sign", 5): try sign(arguments[1], arguments[2], URL(filePath: arguments[3]), URL(filePath: arguments[4]))
-    case ("verify", 3): try verify(arguments[1], URL(filePath: arguments[2]))
+    case ("verify", 3...): try verify(arguments[1], URL(filePath: arguments[2]), Array(arguments.dropFirst(3)))
     case ("sign-bulletin", 4): try signBulletin(arguments[1], URL(filePath: arguments[2]), URL(filePath: arguments[3]))
     case ("verify-bulletin", 3): try verifyBulletin(arguments[1], URL(filePath: arguments[2]))
     default: throw Failure(text: usage)

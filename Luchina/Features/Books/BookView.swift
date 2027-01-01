@@ -99,7 +99,17 @@ struct BookView: View {
             }
             .sheet(isPresented: $showInfo) {
                 NavigationStack {
-                    Form { BookFacts(book: package.manifest) }
+                    Form {
+                        BookFacts(book: package.manifest)
+                        if !package.bookTexts.isEmpty {
+                            Section(app.text("License", table: "Packages")) {
+                                ForEach(package.bookTexts, id: \.path) { file in
+                                    NavigationLink { BookTextView(name: file.path, url: package.url(file.path)) } label: { Text(verbatim: file.path) }
+                                        .accessibilityIdentifier("book.text.\(file.path)")
+                                }
+                            }
+                        }
+                    }
                         .navigationTitle(app.text("About this book", table: "Books"))
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
@@ -167,6 +177,35 @@ struct BookFacts: View {
         LabeledContent(app.text("License", table: "Packages"), value: book.license)
         // Plain text: the app opens no address of a book.
         LabeledContent(app.text("Source", table: "Packages")) { Text(verbatim: book.attribution + "\n" + book.source.absoluteString).textSelection(.enabled) }
+    }
+}
+
+/// A text that the license requires beside the book. It stays in its original language.
+private struct BookTextView: View {
+    @Environment(\.appLocale) private var app
+    let name: String
+    let url: URL?
+    @State private var text: String?
+    @State private var failed = false
+
+    var body: some View {
+        ScrollView {
+            if let text {
+                Text(verbatim: text).font(.footnote).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).padding()
+                    .accessibilityIdentifier("book.text")
+            } else if failed {
+                ContentUnavailableView(app.text("This page is not available", table: "Books"), systemImage: "exclamationmark.triangle")
+            } else {
+                ProgressView().padding()
+            }
+        }
+        .navigationTitle(name)
+        .navigationBarTitleDisplayMode(.inline)
+        .task {
+            let url = url
+            text = await Task.detached { url.flatMap { try? Data(contentsOf: $0) }.map { String(decoding: $0, as: UTF8.self) } }.value
+            failed = text == nil
+        }
     }
 }
 
