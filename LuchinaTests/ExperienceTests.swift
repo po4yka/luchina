@@ -76,12 +76,21 @@ private func manifest(files: [String]) throws -> PackageManifest {
     var plan = Household()
     plan.inventory.reviewDays = 30
     func state(_ backup: Date?) -> ReadinessLine.State { line(.backup, ReadinessFacts(plan: plan, backup: backup), at: now).state }
+    #expect(state(now) == .unknown)
+    plan.lastBackup = .init(date: now - 29 * day)
     #expect(state(now - 29 * day) == .good)
+    #expect(state(now) == .unknown)
+    plan.lastBackup = .init(date: now - 31 * day)
     #expect(state(now - 31 * day) == .attention)
+    plan.lastBackup = .init(date: now + day)
     #expect(state(now + day) == .unknown)
+    plan.lastBackup = .init(date: now - 2 * day)
     plan.revision.date = now - day
     #expect(state(now - 2 * day) == .attention)
+    plan.lastBackup = .init(date: now)
     #expect(state(now) == .good)
+    plan.lastBackup?.changed = true
+    #expect(state(now) == .attention)
     #expect(line(.backup, ReadinessFacts(backup: now), at: now).state == .unknown)
 }
 

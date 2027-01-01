@@ -178,6 +178,7 @@ final class Session {
     var urgent = false { didSet { leaveGuide() } }
     var guide: OpenGuide? { didSet { if guide?.guide.discreet == true { guide = nil } } }
     private var generation = 0
+    private(set) var backupRevision = UUID()
 
     func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {
         guard !opening, household == nil else { return }
@@ -210,6 +211,7 @@ final class Session {
 
     func lock() {
         generation += 1
+        backupRevision = UUID()
         hidden = false
         urgent = false
         household = nil
@@ -234,6 +236,19 @@ final class Session {
         return files
     }
 
+    func recordBackup(_ revision: UUID, at date: Date) -> Bool {
+        guard var plan = household, let vault else { return false }
+        plan.lastBackup = .init(date: date, changed: revision != backupRevision)
+        do {
+            try vault.write(plan)
+            household = plan
+            return true
+        } catch {
+            self.error = "Changes were not saved. Check available storage and try again."
+            return false
+        }
+    }
+
     @discardableResult
     func update(reserve: Int = 0, files: [UUID: Data] = [:], _ edit: (inout Household) throws -> Void) -> Bool {
         guard let household, let vault else { return false }
@@ -245,7 +260,11 @@ final class Session {
             next.removePeers(after: household)
             next.stopSharedLocations()
             guard next.files.subtracting(household.files).isSubset(of: files.keys), next.files.isSuperset(of: files.keys) else { throw VaultError.corrupted }
+            let changed = next.backupContents != household.backupContents || next.sealedRecords.contains { files[$0.id] != nil }
+            next.lastBackup = household.lastBackup
+            if changed { next.lastBackup?.changed = true }
             try vault.write(next, files: files, removing: household.files.subtracting(next.files), reserve: reserve)
+            if changed { backupRevision = UUID() }
             self.household = next
             return true
         } catch VaultError.tooLarge {

@@ -458,6 +458,40 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
 private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? value()) == nil }
 
 @Suite @MainActor struct DocumentTests {
+    @Test func backupTracksTheWholeSnapshot() async throws {
+        let session = try await open(Household())
+        func save() throws {
+            #expect(session.recordBackup(session.backupRevision, at: start))
+            let current = try #require(session.household)
+            let data = try JSONEncoder().encode(PlanSnapshot(plan: current))
+            #expect(try JSONDecoder().decode(PlanSnapshot.self, from: data).plan.lastBackup == .init(date: start))
+        }
+        try save()
+        let revision = session.backupRevision
+        let water = StockItem(name: "Spring", group: .water, unit: .litre)
+        #expect(session.update { $0.inventory.batches.append(Batch(item: water, place: "Shelf", expires: nil, amount: 5)) })
+        #expect(session.household?.lastBackup?.changed == true)
+        #expect(session.recordBackup(revision, at: start - 3600))
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        #expect(session.update { $0.medicines.append(Medicine(name: "Label A")) })
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        let item = try add("Policy", to: session)
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        let plan = try #require(session.household)
+        let backup = try PlanBackup(plan, files: await session.files(of: plan))
+        #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan.lastBackup == nil)
+        #expect(try session.update(files: [item.id: session.file(item.id)]) { _ in })
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        #expect(session.update { $0.documents?.removeAll() })
+        #expect(session.household?.lastBackup?.changed == true)
+        session.lock()
+        #expect(!session.recordBackup(revision, at: start))
+    }
+
     @Test func `each document has its own key and its own row`() async throws {
         let session = try await open(Household())
         let (first, second) = try (add("One", to: session), add("Two", to: session))

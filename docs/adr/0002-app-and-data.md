@@ -84,6 +84,11 @@ identifiers from another device can be wrong.
   the lock. Reserve space for local edits. Include the 12-byte nonce and 16-byte
   tag in size checks. Validate each attachment without duplicating the entire set.
   A version 1 backup has only a sealed plan after the header.
+  Keep the last export time and a change flag inside the local encrypted plan.
+  Compare the same fields that the backup includes. A file replacement also
+  invalidates the export. A revision token covers edits during the file picker.
+  The public timestamp alone cannot establish freshness after a lock, migration
+  or clock change. Never export the local comparison record.
 - Convert images one at a time to compressed pages. Keep print readable at
   2,400 pixels on the long side. Strip metadata. Retain a plausible photo date
   separately as unverified information. Store damage and prices only as entered.

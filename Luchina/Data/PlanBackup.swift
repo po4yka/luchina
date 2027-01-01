@@ -1,6 +1,17 @@
 import CryptoKit
 import Foundation
 
+extension Household {
+    var backupContents: Household {
+        var copy = self
+        copy.privateBook = nil
+        copy.exchange = nil
+        copy.recovery = nil
+        copy.lastBackup = nil
+        return copy
+    }
+}
+
 struct PlanBackup {
     private static let header = Data("Luchina.backup.2\n".utf8)
     private static let firstHeader = Data("Luchina.backup.1\n".utf8)
@@ -34,10 +45,7 @@ struct PlanBackup {
 
     private static func seal(_ plan: Household, files: [UUID: Data], key: SymmetricKey, at date: Date) throws -> Data {
         guard plan.valid else { throw VaultError.corrupted }
-        var plan = plan
-        plan.privateBook = nil
-        plan.exchange = nil
-        plan.recovery = nil
+        let plan = plan.backupContents
         let snapshot = try JSONEncoder().encode(PlanSnapshot(plan: plan, created: date))
         guard fits(snapshot) else { throw VaultError.corrupted }
         let start = header + withUnsafeBytes(of: UInt32(snapshot.count + 28).bigEndian) { Data($0) }

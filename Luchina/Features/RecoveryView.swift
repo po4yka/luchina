@@ -20,6 +20,7 @@ struct RecoveryView: View {
     @Environment(Session.self) private var session
     @Environment(\.scenePhase) private var phase
     @State private var backup: PlanBackup?
+    @State private var backupRevision: UUID?
     @State private var code = ""
     @State private var candidate: PlanBackup.Content?
     @State private var exporting = false
@@ -81,7 +82,12 @@ struct RecoveryView: View {
         { result in
             switch result {
             case .success:
-                PublicSettings.store.set(Date.now, forKey: PublicSettings.backupDate)
+                let date = Date.now
+                if let backupRevision, session.recordBackup(backupRevision, at: date) {
+                    PublicSettings.store.set(date, forKey: PublicSettings.backupDate)
+                } else {
+                    PublicSettings.store.removeObject(forKey: PublicSettings.backupDate)
+                }
                 clearExport()
             case .failure: failed = true
             }
@@ -106,12 +112,14 @@ struct RecoveryView: View {
 
     private func createBackup() {
         guard let plan = session.household else { return }
+        let revision = session.backupRevision
         creating = true
         Task {
             defer { creating = false }
             do {
                 let result = try await PlanBackup.make(plan, files: await session.files(of: plan))
                 guard session.household != nil else { return }
+                backupRevision = revision
                 backup = result
             } catch { failed = true }
         }
@@ -119,6 +127,7 @@ struct RecoveryView: View {
 
     private func clearExport() {
         backup = nil
+        backupRevision = nil
         savedCode = false
     }
 }

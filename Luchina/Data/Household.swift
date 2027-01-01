@@ -126,6 +126,12 @@ struct Household: Codable, Equatable {
 
     var devices: [Device]
     var thisDevice: UUID
+    struct Backup: Codable, Equatable {
+        let date: Date
+        var changed = false
+    }
+
+    var lastBackup: Backup?
     var restoredDate: Date?
     var revision = PlanRevision()
     var confirmations: [PlanConfirmation] = []

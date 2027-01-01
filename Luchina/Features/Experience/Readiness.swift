@@ -134,7 +134,10 @@ struct ReadinessLine: Identifiable, Equatable {
         }
         let detail = app.text("File saved \(app.timestamp(backup))", table: "Experience")
         guard let plan else { return (detail + "\n" + app.text("Unlock the plan to compare the file with it.", table: "Experience"), .unknown) }
-        if let changed = plan.revision.date, changed > backup {
+        guard let record = plan.lastBackup, record.date == backup else {
+            return (detail + "\n" + app.text("Save a new file after you change supplies, medicines or documents.", table: "Experience") + extra, .unknown)
+        }
+        if record.changed || (plan.revision.date.map { $0 > backup } ?? false) {
             return (detail + " · " + app.text("The plan changed later", table: "Experience") + extra, .attention)
         }
         return (detail + "\n" + app.text("Save a new file after you change supplies, medicines or documents.", table: "Experience") + extra, isOld(backup, date, plan) ? .attention : .good)
