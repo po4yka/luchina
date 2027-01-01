@@ -11,11 +11,15 @@ from urllib.parse import urlsplit
 
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
+# The content code of a guide covers the text around the steps in these languages. Each other language has its own review record,
+# so a new language does not change the codes. The same list is in GuideReview in GuideLibrary.swift.
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"version", "second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "millilitre", "drop", "percent", "count",
          "day", "week", "month", "degree", "celsius", "fahrenheit", "foot", "yard", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
+TRANSLATIONS = RESOURCES / "GuideTranslations"
+AROUND_REVIEWS = RESOURCES.parents[1] / "docs" / "guide-translations" / "reviews"
 GAPS = Path(__file__).with_name("guide-review-gaps.json")
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
@@ -47,6 +51,45 @@ def interface(resources=RESOURCES, table="Guides", keys=None):
         for key in sorted(strings if keys is None else keys):
             lines += [key, strings[key]["localizations"][language]["stringUnit"]["value"]]
     return "\n".join(lines).encode()
+
+
+def around(language, resources=RESOURCES):
+    """Return the English and the translated text around the steps in a language that the content codes do not cover."""
+    rows = []
+    for table, keys in (("DigitalSafety", None), ("DiscreetGuides", None), ("Guides", None), ("GuideBrowser", ["Elapsed time"])):
+        strings = load(resources / f"{table}.xcstrings")["strings"]
+        for key in sorted(strings if keys is None else keys):
+            texts = strings[key]["localizations"]
+            require(language in texts, f"{table}/{key} is missing in {language}")
+            rows.append([table, key] + [texts[code]["stringUnit"]["value"] for code in ("en", language)])
+    for path in sorted((resources / "Guides").glob("*.json")):
+        guide = load(path)
+        if "callWarning" in guide:
+            text = load(resources / "GuideTranslations" / language / path.name)["text"].get("/callWarning", "")
+            require(text.strip(), f"{path.stem} needs a call warning in {language}")
+            rows.append([path.stem, "callWarning", guide["callWarning"]["en"], text])
+    return rows
+
+
+def around_code(language, rows):
+    return hashlib.sha256(json.dumps([language, rows], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def check_around(language, record, code):
+    """Models from two vendors must check the current text around the steps in each added language."""
+    require(set(record) == {"content", "checks"} and record["content"] == code,
+            f"{language} has new text around the steps. Repeat the checks and set content to {code}")
+    vendors = set()
+    for check in record["checks"]:
+        require(set(check) == {"vendor", "model", "date", "content", "findings"} and check["vendor"] in VENDORS and check["model"].strip(),
+                f"{language} has an incomplete check")
+        date.fromisoformat(check["date"])
+        for finding in check["findings"]:
+            require(set(finding) == {"text", "resolution"} and all((value or "").strip() for value in finding.values()),
+                    f"{language} has an open finding")
+        if check["content"] == code:
+            vendors.add(check["vendor"])
+    require(len(vendors) > 1, f"{language} needs checks of the text around the steps by models from two vendors. It has {sorted(vendors)}")
 
 
 def digest(data, around):
@@ -413,6 +456,11 @@ def main():
             # The code of the file alone: a change of the interface text must not hide a change of the guide.
             check_vendors(name, review["checks"], code, gaps, hashlib.sha256((folder / f"{name}.json").read_bytes()).hexdigest())
         print(f"{name} version {guide['version']}, content {code}")
+    added = {path.name for path in TRANSLATIONS.iterdir() if path.is_dir()} - set(INTERFACE_LANGUAGES)
+    records = {path.stem for path in AROUND_REVIEWS.glob("*.json")}
+    require(records == added, f"Languages and records of the text around the steps differ: {sorted(records ^ added)}")
+    for language in sorted(added):
+        check_around(language, load(AROUND_REVIEWS / f"{language}.json"), around_code(language, around(language)))
     # ShelterTests.swift compares this code with the current text of the card.
     shelter = load(RESOURCES / "ShelterReview.json")
     check_vendors("shelter", shelter["reviews"], shelter["content"], gaps, shelter["content"])

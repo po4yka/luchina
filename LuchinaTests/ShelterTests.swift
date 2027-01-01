@@ -102,7 +102,7 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
 @Test func `each shelter instruction has a source and a guide language`() throws {
     let guides = ShelterGuide.steps + ShelterPeriod.allCases.map(ShelterGuide.period)
     let translated = AppLanguage.allCases.filter { !AppLanguage.sourceLanguages.contains($0) }
-    #expect(translated.count == 7)
+    #expect(translated.count == 26)
     let russian = AppLocale(language: .russian, region: "GE")
     for guide in guides {
         #expect(!guide.sources.isEmpty)

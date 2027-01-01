@@ -51,7 +51,7 @@ struct GeneratedAnswer: Equatable {
     var removed = 0
 
     /// Accepts only sentences with a reference to a passage that contains the statement.
-    init(_ output: String, question: String, evidence: [AnswerPassage]) {
+    init(_ output: String, question: String, evidence: [AnswerPassage], language: String) {
         guard output.trimmed != "NONE" else { return }
         // A faulty model can write without an end.
         for line in output.prefix(4000).split(whereSeparator: \.isNewline).prefix(10) {
@@ -59,7 +59,7 @@ struct GeneratedAnswer: Equatable {
             let text = line.replacing(/\s*\[[\d,\s]*\]/, with: "").trimmingCharacters(in: .whitespaces)
             guard !text.isEmpty, text != "NONE" else { continue }
             let sources = Set(numbers).sorted().filter { evidence.indices.contains($0 - 1) }.map { evidence[$0 - 1] }
-                .filter { supports(question: question, statement: text, passages: [$0.input]) }
+                .filter { supports(question: question, statement: text, passages: [$0.input], language: language) }
             if sources.isEmpty { removed += 1 } else { statements.append(.init(text: text, sources: sources)) }
         }
     }

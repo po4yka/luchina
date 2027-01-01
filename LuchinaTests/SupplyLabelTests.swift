@@ -27,6 +27,25 @@ struct SupplyLabelTests {
         "Mindestens haltbar bis 03. April 2027", "MHD 03.04.2027", "À consommer de préférence avant le 3 avril 2027", "DLC 03.04.2027",
         "Consumir preferentemente antes del 3 de abril de 2027", "Cad. 03-ABR-2027", "Da consumarsi preferibilmente entro il 3 aprile 2027", "Scad. 03.04.2027",
         "Najlepiej spożyć przed 3 kwietnia 2027", "Należy spożyć do: 03.04.2027", "ვარგისია 3 აპრილი 2027", "BBE 03.04.2027 14:35 L2345", "BBE 03APR27",
+        "A se consuma de preferință înainte de 3 aprilie 2027",
+        "Consumir de preferência antes de 3 de abril de 2027",
+        "Ανάλωση κατά προτίμηση πριν από 3 Απριλίου 2027",
+        "Minőségét megőrzi: 2027. április 3.",
+        "Minimální trvanlivost do 3. dubna 2027",
+        "Yaroqlilik muddati: 3 aprel 2027",
+        "Жарамдылық мерзімі 3 сәуір 2027",
+        "Geriausias iki 2027-04-03",
+        "Ieteicams līdz 3. aprīlim 2027",
+        "Parim enne 3. aprill 2027",
+        "Bäst före 3 april 2027",
+        "Bedst før 3. april 2027",
+        "Parasta ennen 3. huhtikuuta 2027",
+        "Uporabno najmanj do 3. aprila 2027",
+        "Պիտանի է մինչև 3 ապրիլի 2027",
+        "Son istifadə tarixi: 3 aprel 2027",
+        "Жарактуулук мөөнөтү 3 апрель 2027",
+        "Мӯҳлати истифода то 3 апрели 2027",
+        "Ýaramlylyk möhleti: 3 aprel 2027",
     ])
     func `a clear expiration date has one reading in each language`(_ line: String) throws {
         let found = label(line).dates
@@ -88,7 +107,26 @@ struct SupplyLabelTests {
         #expect(both.map(\.meaning) == [.production, .expiry])
         #expect(both.map(\.readings) == [[day(2026, 2, 1)], [day(2027, 2, 1)]])
         for line in ["MFG 01.02.2026", "Packed on 01.02.2026", "Дата изготовления: 01.02.2026", "Виготовлено 01.02.2026", "Hergestellt am 01.02.2026", "Fabriqué le 01.02.2026",
-                     "Fecha de envasado 01.02.2026", "Prodotto il 01.02.2026", "Data produkcji 01.02.2026", "დამზადებულია 01.02.2026"] {
+                     "Fecha de envasado 01.02.2026", "Prodotto il 01.02.2026", "Data produkcji 01.02.2026", "დამზადებულია 01.02.2026",
+                     "Ambalat la 01.02.2026",
+                     "Embalado em 01.02.2026",
+                     "Συσκευάστηκε στις 01.02.2026",
+                     "Csomagolva: 2026.02.01.",
+                     "Baleno 01.02.2026",
+                     "Qadoqlangan sana: 01.02.2026",
+                     "Қапталған күні 01.02.2026",
+                     "Supakuota 2026-02-01",
+                     "Iepakots 01.02.2026",
+                     "Pakendatud 01.02.2026",
+                     "Förpackad 01.02.2026",
+                     "Pakket den 01.02.2026",
+                     "Pakattu 01.02.2026",
+                     "Pakirano 01.02.2026",
+                     "Փաթեթավորված է 01.02.2026",
+                     "Qablaşdırma tarixi: 01.02.2026",
+                     "Таңгакталган күнү 01.02.2026",
+                     "Санаи бастабандӣ 01.02.2026",
+                     "Gaplanan senesi: 01.02.2026"] {
             #expect(date(line)?.meaning == .production, "\(line)")
         }
     }

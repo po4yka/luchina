@@ -13,11 +13,14 @@ spec.loader.exec_module(tool)
 
 
 class ModelToolTests(unittest.TestCase):
-    def test_packages_have_all_languages_of_the_interface(self):
+    def test_packages_have_a_name_in_all_languages_of_the_interface(self):
         manifests = [tool.manifest(model, 1) for model in tool.PACKAGES]
         languages = {language for item in manifests for language in item["languages"]}
-        self.assertLessEqual(set(manifests[0]["name"]), languages)
-        self.assertEqual(len(manifests[0]["name"]), 9)
+        names = set(manifests[0]["name"])
+        self.assertEqual(len(names), 28)
+        # TinyASR has no model for these languages. The app tells the user that there is no speech recognition.
+        without = {"az", "da", "el", "et", "fi", "hu", "kk", "ky", "lt", "lv", "ro", "sl", "sv", "tg", "tk", "uz"}
+        self.assertEqual(names - languages, without)
 
     def test_refuses_a_changed_file(self):
         data = gzip.compress(b"model")
@@ -51,7 +54,7 @@ class ModelToolTests(unittest.TestCase):
             self.assertTrue(any(file.startswith("LICENSE") for file in model["files"]))
 
     def test_the_search_package_needs_the_values_of_the_guides(self):
-        self.assertEqual(len(tool.search_manifest(1)["name"]), 9)
+        self.assertEqual(len(tool.search_manifest(1)["name"]), 28)
         with tempfile.TemporaryDirectory() as folder:
             vectors = Path(folder) / "vectors.bin"
             for data in (b"", b"0" * (tool.VECTOR_SIZE + 1)):

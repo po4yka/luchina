@@ -1,0 +1,24 @@
+{
+ "content": "c5639f2434ed9810",
+ "checks": [
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "c5639f2434ed9810",
+   "findings": []
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "c5639f2434ed9810",
+   "findings": [
+    {
+     "text": "suspicious-item callWarning (medium): the item is out of sight instead of the person.",
+     "resolution": "Not changed. The sentence tells the reader to hide behind solid cover, in a place from which the item cannot be seen. If the reader cannot see the item, the reader is out of its direct line, as the English text requires."
+    }
+   ]
+  }
+ ]
+}

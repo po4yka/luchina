@@ -2,7 +2,7 @@
 """Print the source of a guide translation or check the translations. See docs/GUIDE_TRANSLATIONS.md.
 
 guide-translations.py list                 List the IDs.
-guide-translations.py source ID...         Print the English and Russian text and the source code of each ID.
+guide-translations.py source [LANGUAGE] ID...  Print the English and Russian text and the source code of each ID.
 guide-translations.py check LANGUAGE [ID...]   Check the files of a language. Without an ID, check that all exist.
 """
 
@@ -16,8 +16,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "Luchina" / "Resources"
 FOLDER = RESOURCES / "GuideTranslations"
-LANGUAGES = ("de", "fr", "es", "it", "pl", "uk", "ka")
-QUOTES = {"de": "„“", "fr": "«»", "es": "«»", "it": "«»", "pl": "„”", "uk": "«»", "ka": "„“"}
+LANGUAGES = ("de", "fr", "es", "it", "pl", "uk", "ka", "ro", "pt", "el", "hu", "cs", "uz", "kk", "lt", "lv", "et",
+             "sv", "da", "fi", "sl", "hy", "az", "ky", "tg", "tk")
+QUOTES = {"de": "„“", "fr": "«»", "es": "«»", "it": "«»", "pl": "„”", "uk": "«»", "ka": "„“",
+          "ro": "„”", "pt": "«»", "el": "«»", "hu": "„”", "cs": "„“", "uz": "“”", "kk": "«»", "lt": "„“", "lv": "“”", "et": "„“",
+          "sv": "””", "da": "””", "fi": "””", "sl": "„“", "hy": "«»", "az": "«»", "ky": "«»", "tg": "«»", "tk": "“”"}
+CYRILLIC, GREEK, ARMENIAN, GEORGIAN = r"\u0400-\u04ff", r"\u0370-\u03ff\u1f00-\u1fff", r"\u0531-\u0587", "ა-ჰ"
+ALPHABETS = {"uk": "а-яіїєґ", "ka": GEORGIAN, "kk": CYRILLIC, "ky": CYRILLIC, "tg": CYRILLIC, "el": GREEK, "hy": ARMENIAN}
 # Text outside the guide files. The names cannot be guide IDs.
 REGIONS, SHELTER = "app.regions", "app.shelter"
 
@@ -25,11 +30,11 @@ verifier = runpy.run_path(str(ROOT / "scripts" / "verify-guides.py"))
 load, require = verifier["load"], verifier["require"]
 
 
-def pairs(value, path=""):
-    """Find each English and Russian text. A text in all interface languages is already complete."""
+def pairs(value, language, path=""):
+    """Find each English and Russian text that the file does not have in the language."""
     if isinstance(value, dict):
         if {"en", "ru"} <= set(value):
-            if set(value) == {"en", "ru"}:
+            if language not in value:
                 if isinstance(value["en"], list):
                     require(len(value["en"]) == len(value["ru"]), f"{path} has different lists")
                     for index, (english, russian) in enumerate(zip(value["en"], value["ru"])):
@@ -38,10 +43,10 @@ def pairs(value, path=""):
                     yield path, value["en"], value["ru"]
             return
         for key, item in value.items():
-            yield from pairs(item, f"{path}/{key}")
+            yield from pairs(item, language, f"{path}/{key}")
     elif isinstance(value, list):
         for index, item in enumerate(value):
-            yield from pairs(item, f"{path}/{index}")
+            yield from pairs(item, language, f"{path}/{index}")
 
 
 def shelter():
@@ -51,14 +56,14 @@ def shelter():
     return [(f"/{index}", json.loads(english), json.loads(russian)) for index, (english, russian) in enumerate(found)]
 
 
-def sources():
+def sources(language="de"):
     phrases = load(RESOURCES / "GuidePhrases.json")
     result = {}
     guides = {path.stem: load(path) for path in sorted((RESOURCES / "Guides").glob("*.json"))}
     for name in sorted(set(guides) | set(phrases["en"])):
-        result[name] = {"text": list(pairs(guides.get(name, {}))),
+        result[name] = {"text": list(pairs(guides.get(name, {}), language)),
                         "phrases": [item["text"] for item in phrases["en"].get(name, [])]}
-    result[REGIONS] = {"text": list(pairs(load(RESOURCES / "Regions.json"))), "phrases": []}
+    result[REGIONS] = {"text": list(pairs(load(RESOURCES / "Regions.json"), language)), "phrases": []}
     result[SHELTER] = {"text": shelter(), "phrases": []}
     for item in result.values():
         data = json.dumps([[(path, english) for path, english, _ in item["text"]], item["phrases"]], ensure_ascii=False)
@@ -105,16 +110,16 @@ def check(language, name, item, translation, titles):
 def script(language, value, place, english):
     if language == "uk":
         require(not re.search(r"[ыэёъЫЭЁЪ]", value), f"{place} has a Russian letter")
-    alphabet = {"uk": r"[а-яіїєґ]", "ka": r"[ა-ჰ]"}.get(language)
+    alphabet = ALPHABETS.get(language)
     if alphabet:
-        require(re.search(alphabet, value, re.I) or not re.search(r"[a-z]{4}", english), f"{place} is not translated")
+        require(re.search(f"[{alphabet}]", value, re.I) or not re.search(r"[a-z]{4}", english), f"{place} is not translated")
     else:
-        require(not re.search(r"[а-яა-ჰ]", value, re.I), f"{place} has a letter of another script")
+        require(not re.search(f"[{CYRILLIC}{GEORGIAN}{GREEK}{ARMENIAN}]", re.sub("[Ωμ]", "", value), re.I), f"{place} has a letter of another script")
         require(value != english or len(english.split()) < 4, f"{place} is not translated")
 
 
 def check_language(language, only=()):
-    items, folder = sources(), FOLDER / language
+    items, folder = sources(language), FOLDER / language
     require(set(only) <= set(items), f"Unknown ID {sorted(set(only) - set(items))}")
     found = {path.stem: path for path in folder.glob("*.json")}
     require(set(found) <= set(items), f"{language} has unknown files {sorted(set(found) - set(items))}")
@@ -140,7 +145,7 @@ def main(arguments):
         case ["list"]:
             print("\n".join(sources()))
         case ["source", *names] if names:
-            items = sources()
+            items = sources(names.pop(0)) if names[0] in LANGUAGES else sources()
             print(json.dumps({name: {"source": items[name]["source"], "phrases": items[name]["phrases"],
                                      "text": {path: {"en": english, "ru": russian} for path, english, russian in items[name]["text"]}}
                               for name in names}, ensure_ascii=False, indent=1))

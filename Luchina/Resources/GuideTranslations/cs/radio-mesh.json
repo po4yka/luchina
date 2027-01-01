@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "Vytvoření rádiové mesh sítě LoRa",
+    "/scope": "Malá rádia, která si předávají krátké texty bez internetu a mobilní sítě.",
+    "/terms": "Meshtastic LoRa uzel node textové rádio bez sítě převaděč kanál klíč dlouhý dosah",
+    "/steps/0/text": "Pro toto řešení potřebuje každý malé rádio LoRa, které funguje s Meshtastic a má Bluetooth. Telefon se k němu připojí přes Bluetooth. Rádia si navzájem předávají krátké texty bez mobilní sítě. Nepřenášejí hovory, fotky ani webové stránky. Jedno rádio samo o sobě vás nespojí s nikým.",
+    "/steps/1/text": "Než rádio koupíte nebo zapnete, ověřte si povolený kmitočet, výkon a dobu vysílání. Zařízení pro jinou oblast může používat pásmo, které je u vás nezákonné. Nic nevysílejte, dokud v aplikaci nenastavíte svou oblast. Pořadí uvádí další krok. Pro soukromou síť nepoužívejte radioamatérský režim: posílá zprávy bez šifrování a vyžaduje oprávnění.",
+    "/steps/1/regional/GE/text": "V Gruzii si před koupí nebo zapnutím rádia ověřte v národním kmitočtovém plánu povolené pásmo, výkon a dobu vysílání. Meshtastic má několik evropských nastavení. Tyto limity ověřte pro svůj model a přesné nastavení, které chcete použít. Pokud si nejste jisti, zeptejte se před vysíláním Komise pro komunikace. Při nastavení oblasti postupujte podle dalšího kroku. Pro soukromou síť nepoužívejte radioamatérský režim. Vyžaduje oprávnění a posílá zprávy bez šifrování.",
+    "/steps/2/text": "Než rádio zapnete, připojte anténu. Bez ní se může poškodit. Některá zařízení se prodávala s opakujícími se klíči. U nového zařízení nainstalujte aktuální firmware z oficiálních stránek, proveďte úplný reset (smaže nastavení a klíče), na každém kanálu vypněte sdílení polohy a teprve potom nastavte povolenou oblast a vytvořte nové klíče.",
+    "/steps/3/text": "Vytvořte si vlastní kanál s novým klíčem a předejte ho osobně. Výchozí kanál může číst kdokoli. Na každém zařízení použijte stejné přednastavení rádia a stejný frekvenční slot. Pokud se slot volí automaticky, použijte i stejný název hlavního kanálu. Na každém kanálu vypněte sdílení polohy, jinak mohou ostatní v dosahu vidět, kde jste. Neposílejte svůj kanál do internetu přes MQTT. Po výběru přednastavení znovu zkontrolujte oblast. Může se automaticky změnit.",
+    "/steps/4/text": "Ponechte běžnou roli zařízení, která se jmenuje CLIENT. Jedno rádio umístěte výš, například k oknu v horním patře, a vyzkoušejte spojení mezi svými adresami. Zdi, kopce a vzdálenost mají na spojení větší vliv, než se uvádí na krabici. Nepracujte na střeše ani v blízkosti elektrického vedení.",
+    "/steps/5/text": "Posílejte krátké zprávy. Předání zprávy dál znamená jen to, že ji zachytilo nějaké rádio poblízku. Ukazatel doručení může být zavádějící a nikdy neznamená, že si ji člověk přečetl. Na důležité zprávy si vyžádejte odpověď. Jméno u zprávy v kanálu nedokazuje, kdo ji poslal. Domluvte si časy spojení.",
+    "/steps/6/text": "I se soukromým klíčem mohou ostatní vidět, že vaše rádio vysílá a která rádia si vyměňují data. Pokud se rádio ztratí nebo ho někdo ukradne, změňte klíč kanálu na všech ostatních. Nepoužívejte mesh síť, pokud se skrýváte před někým, kdo může signál hledat."
+  },
+  "phrases": [
+    "jak nastavit meshtastic pro rodinu",
+    "jakou oblast lora mám vybrat",
+    "ukradli mi meshtastic uzel co změnit",
+    "jak udělat soukromý kanál v meshtastic",
+    "funguje lora mesh bez mobilní sítě",
+    "kam umístit lora uzel"
+  ]
+}

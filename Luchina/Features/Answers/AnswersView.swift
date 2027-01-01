@@ -70,7 +70,7 @@ struct AnswersView: View {
                 Text(app.text("The app searches the visible guides and your books on this iPhone. It does not use your plan and does not save the question.", table: "Answers"))
             }
             if let result = finder.result {
-                if result.isUrgent, result.urgent != nil || !GuideSearch.animalQuery(result.question) { urgent(result.urgent) }
+                if result.isUrgent, result.urgent != nil || !GuideSearch.animalQuery(result.question, language: app.language.rawValue) { urgent(result.urgent) }
                 if result.isUrgent && result.needsReview { Section { reviewNotice } }
                 danger(result.danger, isUrgent: result.isUrgent)
             }
@@ -314,7 +314,7 @@ struct AnswersView: View {
             do {
                 let text = try await host.write(AnswerPrompt(question: result.question, passages: evidence.map(\.text)), with: model)
                 guard !Task.isCancelled else { return }
-                let answer = GeneratedAnswer(text, question: result.question, evidence: evidence)
+                let answer = GeneratedAnswer(text, question: result.question, evidence: evidence, language: app.language.rawValue)
                 writing = .done(answer)
                 announce(answer.statements.isEmpty ? app.text("The model found no answer that the passages support. Read the passages below.", table: "Answers")
                     : app.text("Generated text", table: "Answers"))

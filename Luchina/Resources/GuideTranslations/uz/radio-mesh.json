@@ -1,0 +1,24 @@
+{
+  "source": "cd0e1bf47ba2c8cc",
+  "text": {
+    "/title": "LoRa mesh-tarmog‘ini sozlash",
+    "/scope": "Internet va mobil aloqasiz qisqa matnlarni uzatadigan kichik radioqurilmalar.",
+    "/terms": "Meshtastic LoRa tugun internetsiz matn radio retranslyator kanal kalit uzoq masofa",
+    "/steps/0/text": "Bu usul uchun har bir odamga Meshtastic bilan ishlaydigan va Bluetooth’i bor kichik LoRa radioqurilmasi kerak. Telefon unga Bluetooth orqali ulanadi. Radioqurilmalar bir-birining qisqa matnlarini mobil aloqasiz uzatadi. Ular qo‘ng‘iroqlar, rasmlar va veb-sahifalarni uzatmaydi. Bitta radioqurilmaning o‘zi sizni hech kim bilan bog‘lamaydi.",
+    "/steps/1/text": "Radioqurilmani sotib olish yoki yoqishdan oldin ruxsat etilgan chastota, quvvat va efir vaqtini tekshiring. Boshqa mintaqa uchun chiqarilgan qurilma siz yashaydigan joyda taqiqlangan diapazondan foydalanishi mumkin. Ilovada mintaqangizni belgilamaguningizcha hech narsa uzatmang. Tartibi keyingi qadamda berilgan. Shaxsiy tarmoq uchun havaskor radioaloqa rejimidan foydalanmang: u xabarlarni shifrlamasdan yuboradi va litsenziya talab qiladi.",
+    "/steps/1/regional/GE/text": "Gruziyada radioqurilmani sotib olish yoki yoqishdan oldin milliy chastotalar rejasidan ruxsat etilgan diapazon, quvvat va efir vaqtini tekshiring. Meshtastic’da bir nechta Yevropa sozlamalari bor. Bu chegaralarni o‘z modelingiz va ishlatmoqchi bo‘lgan aniq sozlamalar uchun tekshiring. Ishonchingiz komil bo‘lmasa, uzatishdan oldin Kommunikatsiyalar komissiyasidan so‘rang. Mintaqani belgilash uchun keyingi qadamni bajaring. Shaxsiy tarmoq uchun havaskor radioaloqa rejimidan foydalanmang. U litsenziya talab qiladi va xabarlarni shifrlamasdan yuboradi.",
+    "/steps/2/text": "Radioqurilmani yoqishdan oldin antennani ulang. Antennasiz radioqurilma shikastlanishi mumkin. Ba’zi qurilmalar takrorlangan kalitlar bilan sotilgan. Yangi qurilmaga rasmiy saytdan joriy proshivkani o‘rnating, zavod sozlamalariga to‘liq qaytaring (bu sozlamalar va kalitlarni o‘chiradi), har bir kanalda joylashuvni ulashishni o‘chiring va shundan keyingina ruxsat etilgan mintaqani belgilab, yangi kalitlar yarating.",
+    "/steps/3/text": "Yangi kalitli o‘z kanalingizni yarating va uni shaxsan uchrashganda bering. Standart kanalni istalgan odam o‘qiy oladi. Har bir qurilmada bir xil radio sozlamasi (preset) va chastota slotini ishlating. Slot avtomatik bo‘lsa, asosiy kanal nomi ham bir xil bo‘lsin. Har bir kanalda joylashuvni ulashishni o‘chiring, aks holda signal yetadigan joydagi har kim qayerdaligingizni ko‘rishi mumkin. Kanalingizni MQTT orqali internetga uzatmang. Radio sozlamasini tanlagandan keyin mintaqani yana tekshiring. U avtomatik o‘zgarishi mumkin.",
+    "/steps/4/text": "Qurilmaning odatdagi CLIENT (mijoz) rolini saqlang. Bitta radioqurilmani balandroqqa, masalan, yuqori derazaga qo‘ying va o‘z manzillaringiz orasidagi aloqani sinang. Devorlar, tepaliklar va masofa qutida yozilganidan muhimroq. Tomda va elektr liniyalari yaqinida ishlamang.",
+    "/steps/5/text": "Qisqa xabarlar yuboring. Retranslyatsiya belgisi faqat yaqindagi radioqurilma xabarni qabul qilganini bildiradi. Yetkazilganlik belgisi chalg‘itishi mumkin va odam xabarni o‘qiganini hech qachon bildirmaydi. Muhim xabarlarga javob yozishni so‘rang. Kanal xabaridagi ism uni kim yuborganini isbotlamaydi. Bir-biringizdan xabar olish vaqtlarini kelishib oling.",
+    "/steps/6/text": "Kalit maxfiy bo‘lsa ham, boshqalar radioqurilmangiz signal uzatayotganini va qaysi radioqurilmalar paket almashayotganini ko‘rishi mumkin. Radioqurilma yo‘qolsa yoki o‘g‘irlansa, qolgan barcha qurilmalarda kanal kalitini o‘zgartiring. Signalni qidirishi mumkin bo‘lgan odamdan yashirinish uchun bunday tarmoqdan foydalanmang."
+  },
+  "phrases": [
+    "oila uchun meshtasticni qanday sozlash kerak",
+    "lora uchun qaysi mintaqani tanlay",
+    "meshtastic qurilmam o‘g‘irlandi, nimani o‘zgartiraman",
+    "meshtasticda yopiq kanal qanday yaratiladi",
+    "lora tarmog‘i mobil aloqasiz ishlaydimi",
+    "lora qurilmasini qayerga qo‘yish kerak"
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "content": "754660e9d8c175d8d78e251fe3923fc254ab5c94504fc79966999ad8a7571680",
-  "checked": "2026-12-29",
+  "content": "689c8df1c593e98cb09e41ef2bd1adfdfd9a736b2382a700e7dc438fd6544e22",
+  "checked": "2027-01-01",
   "reviews": [
     {
       "vendor": "Anthropic",
@@ -99,6 +99,34 @@
       "date": "2026-12-29",
       "findings": "Check of the current content: 10 high, 12 medium and 3 low. The text did not change: the remarks ask for details that the short card leaves out on purpose or that another step already has. The two differences between the sources are resolved. Injury: Ready.gov and ICRP name a serious injury as a reason to leave in the first 24 hours, and ICRP asks for a danger to life later. The card keeps the danger to life in all periods, because it lets fewer people go out into the fallout. Arrival of fallout: Ready.gov and ICRP give 10 minutes or more, and SSK gives a few minutes to hours. The card keeps a few minutes, because it is the shortest time.",
       "content": "754660e9d8c175d8d78e251fe3923fc254ab5c94504fc79966999ad8a7571680"
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-31",
+      "findings": "Comparison of the translations into 19 added languages with the English text: 2 low. A repeated check of the changed texts asked for a clearer Greek text for \"when you are inside a shelter\". It was adopted with the proposed wording. The English and Russian texts did not change. This is not a review of the complete content.",
+      "content": null
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "findings": "Comparison of the translations into 19 added languages with the English text: 1 high, 11 medium and 1 low. Together with the findings of the other vendor, 8 texts changed in Greek, Latvian, Estonian, Swedish, Kazakh, Kyrgyz and Turkmen. A repeated check asked for a clearer Greek text about the inside of a shelter and a clearer Turkmen text for \"without a network\". Both were adopted with the proposed wording. Not used: another word for fallout in Greek, Uzbek, Armenian, Kyrgyz and Tajik, because the card uses the word of the guides, and a change of the Latvian name of an iPhone menu. No native speaker read these texts. This is not a review of the complete content.",
+      "content": null
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "date": "2027-01-01",
+      "findings": "Check of the complete current content: the steps in English and Russian against the pages of the sources, and the interface text in 28 languages: 1 medium and 1 low. An earlier pass of the interface text had 1 medium and 3 low findings, and all four texts changed in Georgian, German and Ukrainian. The two remaining findings are conditions from FEMA that the short card leaves out: heating or cooling is more important in extreme cold or heat, and unpackaged food can be contaminated if the explosion damaged the building. The English and Russian steps did not change. The findings are for the owner to decide in a separate change.",
+      "content": "689c8df1c593e98cb09e41ef2bd1adfdfd9a736b2382a700e7dc438fd6544e22"
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2027-01-01",
+      "findings": "Check of the complete current content: 12 high, 4 medium and 1 low. The high and medium findings are eight remarks about the English and Russian steps, which are the same as in the check of 2026-12-29 and did not change. They ask for details that the short card leaves out, for example how to stop a car, the condition of a flue in a power cut, toilet tanks with cleaning products, spoiled food, and an emergency call for a serious injury in the first hours. They are for the owner to decide in a separate change. Low: the Latvian text has the English name of an iPhone menu. It stays, because iOS has no Latvian interface.",
+      "content": "689c8df1c593e98cb09e41ef2bd1adfdfd9a736b2382a700e7dc438fd6544e22"
     }
   ],
   "open": null

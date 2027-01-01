@@ -123,7 +123,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         #expect(italian.find("Chat violata!").first?.id == "messenger-access")
         #expect(italian.near("Chat violate").first?.guide.id == "messenger-access")
         #expect(GuideSearch(app(.italian), library: withdrawn).find("Chat violata").isEmpty)
-        #expect(GuideSearch.animalQuery("mon chat ne respire plus"))
+        #expect(GuideSearch.animalQuery("mon chat ne respire plus", language: "fr"))
     }
 
     @Test func digitalAliasesDoNotOverrideEmergencyQueries() {
@@ -174,7 +174,26 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
                       (.german, "Stromschlag, Kind atmet nicht"), (.french, "choc électrique, ne respire plus"),
                       (.spanish, "descarga eléctrica, no respira"), (.italian, "scossa elettrica non respira"),
                       (.polish, "porażenie prądem, nie oddycha"), (.ukrainian, "вдарило струмом не дихає"),
-                      (.georgian, "დენმა დაარტყა არ სუნთქავს")])
+                      (.georgian, "დენმა დაარტყა არ სუნთქავს"),
+                      (.romanian, "s-a electrocutat și nu respiră"),
+                      (.portuguese, "choque elétrico, não respira"),
+                      (.greek, "ηλεκτροπληξία, δεν αναπνέει"),
+                      (.hungarian, "áramütés, nem lélegzik"),
+                      (.czech, "úraz elektrickým proudem, nedýchá"),
+                      (.uzbek, "tok urdi nafas olmayapti"),
+                      (.kazakh, "ток соқты, тыныс алмайды"),
+                      (.lithuanian, "elektros smūgis, nekvėpuoja"),
+                      (.latvian, "strāvas trieciens, neelpo"),
+                      (.estonian, "elektrilöök, ei hinga"),
+                      (.swedish, "elchock, andas inte"),
+                      (.danish, "elektrisk stød, trækker ikke vejret"),
+                      (.finnish, "sähköisku, ei hengitä"),
+                      (.slovenian, "električni udar, ne diha"),
+                      (.armenian, "հոսանքը խփել է, չի շնչում"),
+                      (.azerbaijani, "tok vurub nəfəs almır"),
+                      (.kyrgyz, "ток урду, дем албай жатат"),
+                      (.tajik, "барқ зад, нафас намекашад"),
+                      (.turkmen, "tok urdy dem alanok")])
     func electricalSafetyPrecedesCPR(_ language: AppLanguage, _ query: String) {
         let search = GuideSearch(app(language), library: complete)
         #expect(search.find(query).first?.id == "electric-shock")
@@ -187,7 +206,26 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
                       (.german, "Kind aus dem Wasser gezogen, atmet nicht"), (.french, "bébé ne respire plus après une noyade"),
                       (.spanish, "niño no respira tras un ahogamiento"), (.italian, "bambino non respira dopo un annegamento"),
                       (.polish, "dziecko nie oddycha po podtopieniu"), (.ukrainian, "дитина не дихає після утоплення"),
-                      (.georgian, "ჩვილი წყლიდან ამოიყვანეს, არ სუნთქავს")])
+                      (.georgian, "ჩვილი წყლიდან ამოიყვანეს, არ სუნთქავს"),
+                      (.romanian, "copilul nu respiră după înec"),
+                      (.portuguese, "criança não respira depois de afogamento"),
+                      (.greek, "το παιδί δεν αναπνέει μετά από πνιγμό στο νερό"),
+                      (.hungarian, "a gyerek vízbe fulladás után nem lélegzik"),
+                      (.czech, "dítě po tonutí nedýchá"),
+                      (.uzbek, "bola cho'kkandan keyin nafas olmayapti"),
+                      (.kazakh, "суға батқаннан кейін бала тыныс алмайды"),
+                      (.lithuanian, "po skendimo vaikas nekvėpuoja"),
+                      (.latvian, "bērns pēc slīkšanas neelpo"),
+                      (.estonian, "laps ei hinga pärast uppumist"),
+                      (.swedish, "barnet andas inte efter drunkning"),
+                      (.danish, "barn trækker ikke vejret efter drukning"),
+                      (.finnish, "lapsi ei hengitä hukkumisen jälkeen"),
+                      (.slovenian, "otrok ne diha po utopitvi"),
+                      (.armenian, "խեղդվելուց հետո երեխան չի շնչում"),
+                      (.azerbaijani, "uşaq suda boğulmadan sonra nəfəs almır"),
+                      (.kyrgyz, "сууга чөккөндөн кийин бала дем албай жатат"),
+                      (.tajik, "кӯдак пас аз ғарқшавӣ нафас намекашад"),
+                      (.turkmen, "çaga gark bolandan soň dem alanok")])
     func drowningCarePrecedesGeneralChildCPR(_ language: AppLanguage, _ query: String) {
         let search = GuideSearch(app(language), library: complete)
         #expect(search.find(query).first?.id == "after-drowning")
@@ -222,10 +260,57 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 
+    /// "Cât" is "how much" in Romanian, "pet" is "five" in Slovenian and "qoyun" is "put" in Azerbaijani. They are not a cat, a pet and a sheep.
+    @Test(arguments: [(AppLanguage.romanian, "Soțul sângerează, cât strâng garoul?"), (.slovenian, "Mož krvavi že pet minut"),
+                      (.kyrgyz, "Тоо көчкү үйдү басты"), (.azerbaijani, "Qanaxma var, bura nə qoyum, nə qoyun"), (.turkmen, "Gan akýar, nirä goýuň")])
+    func anOrdinaryWordIsNoAnimal(_ language: AppLanguage, _ text: String) {
+        #expect(!GuideSearch.animalQuery(text, language: language.rawValue))
+        let search = GuideSearch(app(language, "GE"), library: complete)
+        #expect(search.urgent(text, certain: []).map { !$0.id.hasPrefix("pet") } == true)
+        #expect(search.find(text).first.map { !$0.id.hasPrefix("pet") } == true)
+    }
+
+    /// "Soň" is "after", "son" is "last" and "fața" is "the face". They are not a son and a girl.
+    @Test(arguments: [(AppLanguage.turkmen, "Adamym ýykylandan soň dem alanok"), (.azerbaijani, "Ərim son beş dəqiqə nəfəs almır"),
+                      (.romanian, "Soțul nu respiră, are fața albastră")])
+    func anOrdinaryWordIsNoChild(_ language: AppLanguage, _ text: String) {
+        let found = GuideSearch(app(language, "GE"), library: complete).find(text).map(\.id)
+        #expect(found.contains("cpr-adult") && found.first != "cpr-child", "\(found.prefix(4))")
+    }
+
+    @Test func aRomanianGirlIsAChild() {
+        #expect(GuideSearch(app(.romanian, "GE"), library: complete).find("Fata mea nu respiră").first?.id == "cpr-child")
+    }
+
+    @Test(arguments: ["'", "’", "‘", "ʻ"]) func eachUzbekApostropheKeepsThePriority(_ sign: String) {
+        let search = GuideSearch(app(.uzbek, "UZ"), library: complete)
+        #expect(search.find("Bola cho\(sign)kkandan keyin nafas olmayapti").first?.id == "after-drowning")
+        #expect(search.find("Bolada nafas to\(sign)xtadi").first?.id == "cpr-child")
+    }
+
     @Test(arguments: [(AppLanguage.english, "baby is not breathing"), (.russian, "Ребёнок НЕ дышит!"),
                       (.german, "Kind atmet nicht"), (.french, "bébé ne respire plus"), (.spanish, "niño no respira"),
                       (.italian, "neonato non respira"), (.polish, "dziecko nie oddycha"), (.ukrainian, "дитина не дихає"),
-                      (.georgian, "ჩვილი არ სუნთქავს")])
+                      (.georgian, "ჩვილი არ სუნთქავს"),
+                      (.romanian, "bebelușul nu respiră"),
+                      (.portuguese, "o bebé não respira"),
+                      (.greek, "το μωρό δεν αναπνέει"),
+                      (.hungarian, "a baba nem lélegzik"),
+                      (.czech, "miminko nedýchá"),
+                      (.uzbek, "chaqaloq nafas olmayapti"),
+                      (.kazakh, "сәби тыныс алмай жатыр"),
+                      (.lithuanian, "kūdikis nekvėpuoja"),
+                      (.latvian, "mazulis neelpo"),
+                      (.estonian, "beebi ei hinga"),
+                      (.swedish, "bebisen andas inte"),
+                      (.danish, "baby trækker ikke vejret"),
+                      (.finnish, "vauva ei hengitä"),
+                      (.slovenian, "dojenček ne diha"),
+                      (.armenian, "փոքրիկը չի շնչում"),
+                      (.azerbaijani, "körpə nəfəs almır"),
+                      (.kyrgyz, "ымыркай дем албай жатат"),
+                      (.tajik, "тифл нафас намекашад"),
+                      (.turkmen, "bäbek dem alanok")])
     func childCPRWithPartialCatalog(_ language: AppLanguage, _ query: String) throws {
         let files = GuideLibrary.bundledFiles
         let child = GuideLibrary(files: files.filter { $0.key == "cpr-child" }, withdrawals: GuideLibrary.bundledWithdrawals)
@@ -356,7 +441,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     @Test func humanEmergenciesDoNotOpenPetInstructions() {
         for query in ["dog scratched baby", "собака укусила ребёнка", "child not breathing near dog", "ugryzł pies"] {
-            #expect(!GuideSearch.animalQuery(query))
+            #expect(!GuideSearch.animalQuery(query, language: "en"))
         }
     }
 
@@ -546,7 +631,7 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
             ? "Кот остался внутри, а квартира полыхает. Бежать за ним?"
             : "We got out, is it OK to go back for the cat?"
         let search = GuideSearch(app(language), library: complete)
-        #expect(!GuideSearch.animalQuery(text))
+        #expect(!GuideSearch.animalQuery(text, language: language.rawValue))
         #expect(search.find(text).first?.id == "home-fire")
         #expect(search.near(text).first?.guide.id == "home-fire")
         #expect(search.urgent(text, certain: ["home-fire"])?.id == "home-fire")
@@ -566,6 +651,25 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         (.polish, "mikrofalówka", "spuchnięta bateria", "dym na klatce schodowej"),
         (.ukrainian, "мікрохвильовка", "здувся акумулятор", "дим на сходах"),
         (.georgian, "მიკროტალღური", "ბატარეა გაიბერა", "სადარბაზოში კვამლი"),
+        (.romanian, "cuptor cu microunde", "baterie umflată", "fum pe casa scării"),
+        (.portuguese, "micro-ondas", "bateria inchada", "fumo nas escadas"),
+        (.greek, "φούρνος μικροκυμάτων", "φουσκωμένη μπαταρία", "καπνός στο κλιμακοστάσιο"),
+        (.hungarian, "mikrohullámú sütő", "felpúposodott akkumulátor", "füst a lépcsőházban"),
+        (.czech, "mikrovlnka", "nafouklá baterie", "kouř na schodišti"),
+        (.uzbek, "mikroto'lqinli pech", "shishgan batareya", "podyezdda tutun"),
+        (.kazakh, "микротолқынды пеш", "ісінген батарея", "кіреберісте түтін"),
+        (.lithuanian, "mikrobangų krosnelė", "išsipūtusi baterija", "dūmai laiptinėje"),
+        (.latvian, "mikroviļņu krāsns", "uzpūties akumulators", "dūmi kāpņutelpā"),
+        (.estonian, "mikrolaineahi", "paisunud aku", "suits trepikojas"),
+        (.swedish, "mikrovågsugn", "uppsvällt batteri", "rök i trapphuset"),
+        (.danish, "mikroovn", "opsvulmet batteri", "røg i opgangen"),
+        (.finnish, "mikroaaltouuni", "turvonnut akku", "savua rappukäytävässä"),
+        (.slovenian, "mikrovalovka", "napihnjena baterija", "dim na stopnišču"),
+        (.armenian, "միկրոալիքային վառարան", "ուռած մարտկոց", "ծուխ աստիճանավանդակում"),
+        (.azerbaijani, "mikrodalğalı soba", "şişmiş batareya", "blokda tüstü"),
+        (.kyrgyz, "микротолкундуу меш", "көөп кеткен батарея", "подъездде түтүн"),
+        (.tajik, "печи микромавҷӣ", "батареяи варамкарда", "дуд дар зинапоя"),
+        (.turkmen, "mikrotolkunly peç", "çişen batareýa", "podýezdde tüsse"),
     ])
     func fireNamesWorkInEveryLanguage(_ language: AppLanguage, _ oven: String, _ battery: String, _ stairs: String) throws {
         let search = GuideSearch(app(language), library: complete)
@@ -677,12 +781,19 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     /// The app can withdraw a guide. A guide with a similar name must not replace a hidden one.
     @Test(arguments: AppLanguage.allCases)
-    func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) throws {
-        for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
-            let hidden = Set(answers.split(separator: "|").map(String.init))
-            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals)
-            let search = GuideSearch(app(language), library: library)
-            for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
+    func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) async throws {
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
+                group.addTask {
+                    // To read all files again for each group takes seconds.
+                    var library = complete
+                    let hidden = Set(answers.split(separator: "|").map(String.init))
+                    library.guides.removeAll { hidden.contains($0.id) }
+                    let search = GuideSearch(app(language), library: library)
+                    for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
+                }
+            }
+            try await group.waitForAll()
         }
     }
 
@@ -770,6 +881,25 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         case .polish: ("sinice", "zmiana pieluchy", "pleśń po powodzi")
         case .ukrainian: ("цвітіння води", "зміна підгузка", "пліснява після затоплення")
         case .georgian: ("წყლის ყვავილობა", "საფენის გამოცვლა", "ობი დატბორვის შემდეგ")
+        case .romanian: ("înflorire algală", "schimbarea scutecului", "mucegai după inundație")
+        case .portuguese: ("proliferação de algas", "mudar a fralda", "bolor após inundação")
+        case .greek: ("άνθιση φυκιών", "αλλαγή πάνας", "μούχλα μετά από πλημμύρα")
+        case .hungarian: ("algavirágzás", "pelenkázás", "penész árvíz után")
+        case .czech: ("sinice", "přebalování", "plíseň po povodni")
+        case .uzbek: ("suv gullashi", "taglik almashtirish", "toshqindan keyin mog'or")
+        case .kazakh: ("судың гүлденуі", "жаялық ауыстыру", "су басқаннан кейінгі зең")
+        case .lithuanian: ("vandens žydėjimas", "sauskelnių keitimas", "pelėsis po potvynio")
+        case .latvian: ("zilaļģes", "autiņbiksītes", "pelējums pēc plūdiem")
+        case .estonian: ("vetikate vohamine", "mähkme vahetamine", "hallitus pärast üleujutust")
+        case .swedish: ("algblomning", "blöjbyte", "mögel efter översvämning")
+        case .danish: ("algeopblomstring", "bleskift", "skimmelsvamp efter oversvømmelse")
+        case .finnish: ("sinileväkukinta", "vaipanvaihto", "homekasvusto tulvan jälkeen")
+        case .slovenian: ("cvetenje alg", "menjava plenice", "plesen po poplavi")
+        case .armenian: ("ջրիմուռների ծաղկում", "տակդիր փոխել", "բորբոս ջրհեղեղից հետո")
+        case .azerbaijani: ("yosunların çoxalması", "uşaq bezini dəyişmək", "daşqından sonra kif")
+        case .kyrgyz: ("суунун гүлдөшү", "жалаяк алмаштыруу", "суу каптагандан кийинки көк дат")
+        case .tajik: ("гулкунии об", "иваз кардани подгузник", "мағор пас аз обхезӣ")
+        case .turkmen: ("suwotularyň köpelmegi", "arlyk çalyşmak", "suw joşmasyndan soň heň")
         }
         let search = GuideSearch(app(language), library: complete)
         for (query, id) in [(queries.algae, "algae-water"), (queries.diaper, "diaper-change"), (queries.mould, "flood-mould")] {
@@ -852,7 +982,26 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
 
     /// The guide for an adult is never before the guide for a child or an infant.
     @Test(arguments: [(AppLanguage.english, "child", "baby"), (.russian, "ребёнок", "младенец"), (.german, "Kind", "Säugling"), (.french, "enfant", "bébé"), (.spanish, "niño", "bebé"),
-                      (.italian, "bambino", "neonato"), (.polish, "dziecko", "niemowlę"), (.ukrainian, "дитина", "немовля"), (.georgian, "ბავშვი", "ჩვილი")])
+                      (.italian, "bambino", "neonato"), (.polish, "dziecko", "niemowlę"), (.ukrainian, "дитина", "немовля"), (.georgian, "ბავშვი", "ჩვილი"),
+                      (.romanian, "copil", "bebeluș"),
+                      (.portuguese, "criança", "bebé"),
+                      (.greek, "παιδί", "μωρό"),
+                      (.hungarian, "gyerek", "baba"),
+                      (.czech, "dítě", "miminko"),
+                      (.uzbek, "bola", "chaqaloq"),
+                      (.kazakh, "бала", "сәби"),
+                      (.lithuanian, "vaikas", "kūdikis"),
+                      (.latvian, "bērns", "mazulis"),
+                      (.estonian, "laps", "beebi"),
+                      (.swedish, "barn", "bebis"),
+                      (.danish, "barn", "baby"),
+                      (.finnish, "lapsi", "vauva"),
+                      (.slovenian, "otrok", "dojenček"),
+                      (.armenian, "երեխա", "փոքրիկ"),
+                      (.azerbaijani, "uşaq", "körpə"),
+                      (.kyrgyz, "бала", "ымыркай"),
+                      (.tajik, "кӯдак", "тифл"),
+                      (.turkmen, "çaga", "bäbek")])
     func aChildNeverGetsTheGuideForAnAdult(_ language: AppLanguage, _ child: String, _ baby: String) throws {
         let search = GuideSearch(app(language), library: complete)
         for query in try Queries.load(language).urgent {
@@ -890,6 +1039,25 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         case .polish: "telefon alarmowy"
         case .ukrainian: "екстрений виклик"
         case .georgian: "გადაუდებელი ზარი"
+        case .romanian: "apel de urgență"
+        case .portuguese: "chamada de emergência"
+        case .greek: "κλήση έκτακτης ανάγκης"
+        case .hungarian: "segélyhívás"
+        case .czech: "tísňové volání"
+        case .uzbek: "favqulodda qo'ng'iroq"
+        case .kazakh: "шұғыл қоңырау"
+        case .lithuanian: "skubios pagalbos skambutis"
+        case .latvian: "ārkārtas izsaukums"
+        case .estonian: "hädaabikõne"
+        case .swedish: "nödsamtal"
+        case .danish: "nødopkald"
+        case .finnish: "hätäpuhelu"
+        case .slovenian: "klic v sili"
+        case .armenian: "արտակարգ կանչ"
+        case .azerbaijani: "təcili çağırış"
+        case .kyrgyz: "шашылыш чалуу"
+        case .tajik: "занги фаврӣ"
+        case .turkmen: "gyssagly jaň"
         }
         let fire = try #require(Queries.load(language).urgent.first { $0[1] == "home-fire" })[0]
         for region in ["RU", "GE", "001"] {
@@ -1010,7 +1178,27 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
     }
 
     /// The kind in another word form and in another writing system.
-    @Test(arguments: [("воду", AppLanguage.russian), ("apteka", .russian), ("бензин", .ukrainian), ("agua", .spanish), ("წყალი", .georgian), ("petrol", .english), ("Trinkwasser", .german), ("médicaments", .french), ("acqua", .italian), ("lekarz", .polish)])
+    @Test(arguments: [("воду", AppLanguage.russian), ("apteka", .russian), ("бензин", .ukrainian), ("agua", .spanish), ("წყალი", .georgian), ("petrol", .english),
+                      ("apă", .romanian),
+                      ("água", .portuguese),
+                      ("νερό", .greek),
+                      ("víz", .hungarian),
+                      ("voda", .czech),
+                      ("suv", .uzbek),
+                      ("су", .kazakh),
+                      ("vanduo", .lithuanian),
+                      ("ūdens", .latvian),
+                      ("vesi", .estonian),
+                      ("vatten", .swedish),
+                      ("vand", .danish),
+                      ("vesi", .finnish),
+                      ("voda", .slovenian),
+                      ("ջուր", .armenian),
+                      ("su", .azerbaijani),
+                      ("суу", .kyrgyz),
+                      ("об", .tajik),
+                      ("suw", .turkmen),
+                      ("Trinkwasser", .german), ("médicaments", .french), ("acqua", .italian), ("lekarz", .polish)])
     func findsPlacesByTheirKind(_ text: String, _ language: AppLanguage) throws {
         #expect(try !SearchSources.find(text, in: PlaceIndex(sample("andorra-places", "json")), app(language)).isEmpty)
     }

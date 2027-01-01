@@ -1,0 +1,189 @@
+{
+  "content": "51bb52e4a9b7e571",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "b05c2bf4286c8aa8",
+      "findings": [
+        {
+          "text": "LOW: DigitalSafety: the call history has more than one name in the rows and on the screen.",
+          "resolution": "Corrected. All rows use „kõneajalugu“."
+        },
+        {
+          "text": "LOW: safe-location-sharing: the call history has a different name than in the interface.",
+          "resolution": "Corrected. The guide uses „kõneajalugu“."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "b05c2bf4286c8aa8",
+      "findings": [
+        {
+          "text": "LOW: Read aloud: a microphone cannot \"hear\".",
+          "resolution": "Corrected. The microphone now picks up the sound („võib selle kinni püüda“ in the final text)."
+        },
+        {
+          "text": "HIGH: suspicious-item: „kust eset pole näha“ tells that the reader does not see the item, not that the reader is out of sight.",
+          "resolution": "Rejected at first, because step 1 of the guide has the same words. Accepted after the later checks: „nii, et sind pole eseme juurest näha“."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "0a155348c2638ec9",
+      "findings": [
+        {
+          "text": "LOW: gas-cylinder, gas-smell: „lähedal“ (near) does not tell near what.",
+          "resolution": "Corrected to „selle lähedal“, later to „võimaliku lekkekoha lähedal“."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "0a155348c2638ec9",
+      "findings": [
+        {
+          "text": "HIGH: suspicious-item: the visibility condition is reversed.",
+          "resolution": "Changed to „mine üleni varje taha“ (fully behind cover). The final correction came after the later checks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "ac38c24b7fb08d02",
+      "findings": [
+        {
+          "text": "LOW: gas-cylinder, gas-smell, poisoning, trapped-under-rubble: „selle“ refers to the gas and not to the place of the leak.",
+          "resolution": "Corrected to „võimaliku lekkekoha lähedal“."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "ac38c24b7fb08d02",
+      "findings": [
+        {
+          "text": "LOW: DigitalSafety, Quick close: „või“ between the two histories; „ega“ is clearer.",
+          "resolution": "Corrected to „ega“."
+        },
+        {
+          "text": "MEDIUM: gas-cylinder: „selle“ does not name the place of the danger.",
+          "resolution": "Corrected to „võimaliku lekkekoha lähedal“."
+        },
+        {
+          "text": "MEDIUM: gas-smell: „selle“ does not name the place of the danger.",
+          "resolution": "Corrected to „võimaliku lekkekoha lähedal“."
+        },
+        {
+          "text": "MEDIUM: poisoning: „selle“ does not name the place of the danger.",
+          "resolution": "Corrected to „võimaliku lekkekoha lähedal“."
+        },
+        {
+          "text": "MEDIUM: trapped-under-rubble: „selle“ does not name the place of the danger.",
+          "resolution": "Corrected to „võimaliku lekkekoha lähedal“."
+        },
+        {
+          "text": "MEDIUM: hazardous-spill: „ja“ can suggest that cargo and vapours must both be present.",
+          "resolution": "Corrected. The phone is permitted only where there is no flammable cargo and no vapour near."
+        },
+        {
+          "text": "HIGH: suspicious-item: the reader must be out of sight, not the item.",
+          "resolution": "Corrected. The text named both directions, then only that the reader is out of sight."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "62455d837895c8d4",
+      "findings": [
+        {
+          "text": "LOW: unexploded-device: „Ära liigu paigast, et helistada“ can mean \"stay here so that you can call\".",
+          "resolution": "Corrected to „Ära hakka helistamiseks paigast liikuma“, also in the step of the guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "62455d837895c8d4",
+      "findings": [
+        {
+          "text": "MEDIUM: rubble-witness: the condition is only the suspicion of the reader.",
+          "resolution": "Corrected to „Gaasilekke kahtluse korral“."
+        },
+        {
+          "text": "MEDIUM: suspicious-item: the text adds that the reader must not see the item.",
+          "resolution": "Corrected. Only „sind pole eseme juurest näha“ stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "dcb21f7995e54e25",
+      "findings": [
+        {
+          "text": "LOW: rubble-witness: „sealt“ (from there) names no place.",
+          "resolution": "Corrected to „võimalikust lekkekohast eemale“."
+        },
+        {
+          "text": "LOW: hazardous-spill: „süttiv“ can mean \"catching fire\".",
+          "resolution": "Corrected to „tuleohtlikku veost“."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "dcb21f7995e54e25",
+      "findings": [
+        {
+          "text": "MEDIUM: rubble-witness: „sealt“ (from there) names no place.",
+          "resolution": "Corrected to „võimalikust lekkekohast eemale“."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "51bb52e4a9b7e571",
+      "findings": [
+        {
+          "text": "LOW: building-explosion, gas-cylinder, gas-smell, poisoning, trapped-under-rubble: „võib lekkida“ can also mean that gas could leak at some time.",
+          "resolution": "Not changed. The instruction is safe with both meanings, and the English text has \"may be leaking\"."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "51bb52e4a9b7e571",
+      "findings": [
+        {
+          "text": "LOW: DiscreetGuides, Read aloud: „võivad seda kuulda“ makes it less certain than \"can hear it\".",
+          "resolution": "Not changed. „võivad kuulda“ is the usual translation of \"can hear\", and the warning stays."
+        }
+      ]
+    }
+  ]
+}

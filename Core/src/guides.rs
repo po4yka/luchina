@@ -141,12 +141,14 @@ pub struct GuideIndex {
     words: Vec<HashSet<String>>,
     frequency: HashMap<String, usize>,
     is_cyrillic: bool,
+    /// The language of the interface.
+    language: String,
 }
 
 #[uniffi::export]
 impl GuideIndex {
     #[uniffi::constructor]
-    pub fn new(phrases: Vec<ExamplePhrase>, words: Vec<GuideWords>) -> Self {
+    pub fn new(phrases: Vec<ExamplePhrase>, words: Vec<GuideWords>, language: String) -> Self {
         let mut ids: Vec<String> = Vec::new();
         let mut profiles: Vec<String> = Vec::new();
         let mut owners = Vec::new();
@@ -182,6 +184,7 @@ impl GuideIndex {
             profiles: Space::new(profiles.iter().map(String::as_str)),
             ids,
             owners,
+            language,
         }
     }
 
@@ -259,7 +262,10 @@ impl GuideIndex {
     fn coverage(&self, text: &str, guide: usize) -> f32 {
         let asked: BTreeSet<String> = split(text)
             .filter(|word| {
-                word.chars().nth(1).is_some() && !keys(word).iter().any(|key| is_question_word(key))
+                word.chars().nth(1).is_some()
+                    && !keys(word)
+                        .iter()
+                        .any(|key| is_question_word(key, &self.language))
             })
             .collect();
         let (mut found, mut all) = (0f32, 0f32);
@@ -415,6 +421,7 @@ mod tests {
                 words("water", "вода запас бутылки"),
                 words("tent", "палатка место для лагеря"),
             ],
+            "en".into(),
         )
     }
 
@@ -447,7 +454,11 @@ mod tests {
         for text in ["", " ?! ", "ჩვილი", "\u{0}\u{200B}"] {
             assert!(index().find(text, &[]).is_empty(), "{text}");
         }
-        assert!(GuideIndex::new(vec![], vec![]).find("вода", &[]).is_empty());
+        assert!(
+            GuideIndex::new(vec![], vec![], "en".into())
+                .find("вода", &[])
+                .is_empty()
+        );
     }
 
     #[test]

@@ -10,6 +10,25 @@ enum AppLanguage: String, CaseIterable, Codable {
     case polish = "pl"
     case ukrainian = "uk"
     case georgian = "ka"
+    case romanian = "ro"
+    case portuguese = "pt"
+    case greek = "el"
+    case hungarian = "hu"
+    case czech = "cs"
+    case uzbek = "uz"
+    case kazakh = "kk"
+    case lithuanian = "lt"
+    case latvian = "lv"
+    case estonian = "et"
+    case swedish = "sv"
+    case danish = "da"
+    case finnish = "fi"
+    case slovenian = "sl"
+    case armenian = "hy"
+    case azerbaijani = "az"
+    case kyrgyz = "ky"
+    case tajik = "tg"
+    case turkmen = "tk"
 
     /// The languages in the guide files. The other languages are in the translation files.
     static let sourceLanguages: [Self] = [.english, .russian]
@@ -22,6 +41,7 @@ enum AppLanguage: String, CaseIterable, Codable {
         switch self {
         case .english: "en-US"
         case .russian: "ru-RU"
+        case .portuguese: "pt-PT"
         default: rawValue
         }
     }

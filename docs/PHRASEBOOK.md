@@ -1,10 +1,10 @@
 # Phrasebook
 
-The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. Models from two vendors checked all languages, and the owner approved them on 2026-12-28, and the app shows all phrases.
+The phrasebook has 34 phrases for an emergency abroad in 31 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. Models from two vendors checked all languages, and the owner approved 22 languages on 2026-12-28 and nine languages on 2027-01-01, and the app shows all phrases.
 
 ## Languages
 
-These are the first 22 languages of the [language rollout](ROADMAP.md#language-rollout), in the same order: English, Russian, German, French, Spanish, Italian, Polish, Ukrainian, Georgian, Portuguese, Dutch, Romanian, Czech, Greek, Bulgarian, Hungarian, Kazakh, Armenian, Azerbaijani, Belarusian, Uzbek and Kyrgyz. Portuguese uses the European form. Uzbek uses the Latin script.
+The first 22 languages are those of the [language rollout](ROADMAP.md#language-rollout), in the same order: English, Russian, German, French, Spanish, Italian, Polish, Ukrainian, Georgian, Portuguese, Dutch, Romanian, Czech, Greek, Bulgarian, Hungarian, Kazakh, Armenian, Azerbaijani, Belarusian, Uzbek and Kyrgyz. After them come the other languages of the interface: Lithuanian, Latvian, Estonian, Swedish, Danish, Finnish, Slovenian, Tajik and Turkmen. Portuguese uses the European form. Uzbek and Turkmen use the Latin script. Tajik uses the Cyrillic script.
 
 The current country suggests a language. The user can select another one, and the app keeps this choice in its preferences.
 

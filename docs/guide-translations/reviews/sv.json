@@ -1,0 +1,47 @@
+{
+  "content": "703552a6b70a1dcf",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "1b1534a6bac55675",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "1b1534a6bac55675",
+      "findings": [
+        {
+          "text": "DiscreetGuides, \"Read aloud? People nearby can hear it.\": \"Vill du läsa upp texten?\" asks if the user wants to read the text aloud. The app reads it.",
+          "resolution": "Changed to \"Vill du få texten uppläst?\"."
+        },
+        {
+          "text": "road-crash callWarning: \"bränsleångor eller gas\" says fuel vapours or gas. The English text says fuel or gas vapours.",
+          "resolution": "Changed to \"bränsle- eller gasångor\"."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-31",
+      "content": "703552a6b70a1dcf",
+      "findings": [
+        {
+          "text": "Optional, for five callWarning rows: \"Om gas kan läcka\" can also mean that gas is able to leak. \"Om det kan finnas en gasläcka\" is a possible change.",
+          "resolution": "Not changed. The check says that the sense is clear and that the action is the same and safe in both readings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-31",
+      "content": "703552a6b70a1dcf",
+      "findings": []
+    }
+  ]
+}

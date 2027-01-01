@@ -36,8 +36,12 @@ func `regional coverage`(language: AppLanguage, country: String) throws {
     case "KZ": #expect(numbers == ["112", "101", "102", "103"])
     default: #expect(numbers == ["112"])
     }
-    for number in numbers {
-        #expect(Guide.matching(number, in: app).first?.sources.first?.url == profile.emergencySource)
+    // The countries of the European Union have one profile, so the search is the same.
+    if country == eu[0] || !eu.contains(country) {
+        let search = GuideSearch(app, library: .bundled)
+        for number in numbers {
+            #expect(search.find(number).first?.sources.first?.url == profile.emergencySource)
+        }
     }
 }
 

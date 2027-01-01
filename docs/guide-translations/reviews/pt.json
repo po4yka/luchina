@@ -1,0 +1,120 @@
+{
+ "content": "927ae18952f7e07c",
+ "checks": [
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "89036ecab4c94a29",
+   "findings": [
+    {
+     "text": "building-explosion: «Se puder haver uma fuga de gás, ligue longe da fuga» is not natural and is hard to understand.",
+     "resolution": "Changed to «Se houver suspeita de fuga de gás, faça a chamada longe da fuga.»"
+    },
+    {
+     "text": "gas-cylinder: «Se puder haver» is awkward, and «um telefone» can be read as a landline only.",
+     "resolution": "Changed to «Se houver suspeita de fuga de gás, não use o telemóvel nem outro telefone por perto.»"
+    },
+    {
+     "text": "gas-smell: «Se puder haver» is awkward, and «um telefone» can be read as a landline only.",
+     "resolution": "Changed to «Se houver suspeita de fuga de gás, não use o telemóvel nem outro telefone por perto.»"
+    },
+    {
+     "text": "poisoning: «Se puder haver» is awkward, and «um telefone» can be read as a landline only.",
+     "resolution": "Changed to «Se houver suspeita de fuga de gás, não use o telemóvel nem outro telefone por perto.»"
+    },
+    {
+     "text": "trapped-under-rubble: «Se puder haver» is awkward, and «um telefone» can be read as a landline only.",
+     "resolution": "Changed to «Se houver suspeita de fuga de gás, não use o telemóvel nem outro telefone por perto.»"
+    },
+    {
+     "text": "rail-crossing: «via» can be the road at a level crossing.",
+     "resolution": "The text now names the railway lines («linhas do comboio»)."
+    },
+    {
+     "text": "sinking-car: «fora do carro» does not say that the reader must be clear of the car.",
+     "resolution": "Changed to «Ligue só depois de se afastar dele.»"
+    },
+    {
+     "text": "suspicious-item: «onde não veja o objeto» does not clearly say that the reader must be behind cover and out of sight.",
+     "resolution": "Changed to cover without a direct line of sight to the item."
+    },
+    {
+     "text": "unexploded-device: «munições» alone can be read as cartridges.",
+     "resolution": "Changed to «munições ou engenhos explosivos», with the full prohibition «Não use telefone nem rádio»."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "89036ecab4c94a29",
+   "findings": [
+    {
+     "text": "rail-crossing: «via» can be the road at a level crossing.",
+     "resolution": "The text now names the railway lines («linhas do comboio»)."
+    },
+    {
+     "text": "sinking-car: «fora do carro» is already true while the person holds on to the car.",
+     "resolution": "Changed to «Ligue só depois de se afastar dele.»"
+    }
+   ]
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "9427315e28711a03",
+   "findings": [
+    {
+     "text": "Guides, Start the rhythm: the infinitive is not the formal imperative.",
+     "resolution": "No change. Buttons of the app use the infinitive."
+    },
+    {
+     "text": "Guides, Start the timer: the infinitive is not the formal imperative.",
+     "resolution": "No change. Buttons of the app use the infinitive."
+    },
+    {
+     "text": "Guides, Stop the rhythm: the infinitive is not the formal imperative.",
+     "resolution": "No change. Buttons of the app use the infinitive."
+    },
+    {
+     "text": "Guides, Stop the timer: the infinitive is not the formal imperative.",
+     "resolution": "No change. Buttons of the app use the infinitive."
+    },
+    {
+     "text": "Guides, Try the sound again: the infinitive is not the formal imperative.",
+     "resolution": "No change. Buttons of the app use the infinitive."
+    },
+    {
+     "text": "rail-crossing: the singular «linha» can suggest that it is sufficient to clear one track.",
+     "resolution": "Changed to «Saia das linhas do comboio e afaste-se delas antes de ligar.»"
+    },
+    {
+     "text": "suspicious-item: «linha de vista do objeto» is not natural.",
+     "resolution": "Changed to «sem linha de visão direta para o objeto»."
+    }
+   ]
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "content": "927ae18952f7e07c",
+   "findings": [
+    {
+     "text": "suspicious-item: the text speaks about the view of the item, and the source about the reader who is out of sight.",
+     "resolution": "No change. Without a direct line of sight, the reader is also out of sight, and the text says to take cover."
+    }
+   ]
+  },
+  {
+   "vendor": "Anthropic",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "content": "927ae18952f7e07c",
+   "findings": []
+  }
+ ]
+}

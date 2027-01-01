@@ -285,7 +285,10 @@ struct GuideDocument: Decodable {
 
 /// The review record of one guide. It is a separate file, so the content code can cover the whole guide file.
 enum GuideReview {
-    /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
+    /// The content code covers the text around the steps in these languages. Each other language has its own review record in `docs/guide-translations/reviews`. The same list is in `verify-guides.py`.
+    static let languages = ["de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk"]
+
+    /// Identifies the guide file and the interface text around the steps in these languages. Only a discreet guide shows the text of the second catalog.
     static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
         struct Mark: Decodable {
             struct Step: Decodable { let timerAction: [String: String]? }
@@ -309,7 +312,7 @@ enum GuideReview {
     static let timerInterface = catalog("GuideBrowser", key: "Elapsed time")
 
     private static func catalog(_ table: String, key: String? = nil) -> Data {
-        let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
+        let lines = languages.flatMap { language in
             let strings = Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language)
                 .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
             let included = strings.filter { key == nil || $0.key == key }
@@ -369,7 +372,7 @@ struct GuideLibrary {
         "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]
 
-    let guides: [GuideDocument]
+    var guides: [GuideDocument]
     let withdrawals: GuideWithdrawals
 
     private static let current = Mutex<GuideLibrary?>(nil)
