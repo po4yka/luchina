@@ -136,10 +136,8 @@ struct ChecklistPaperView: View {
         .navigationTitle(app.text("Print or share PDF", table: "Family"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .navigationDestination(item: $document) { PaperPreview(data: $0.data, title: $0.title) }
-        // A tool can lock the plan above this screen. The open document must not stay.
-        .onChange(of: session.household == nil) { _, locked in
-            if locked, document?.isPrivate == true { document = nil }
+        .navigationDestination(item: $document) { open in
+            if open.isPrivate { PrivatePaper { PaperPreview(data: open.data, title: open.title) } } else { PaperPreview(data: open.data, title: open.title) }
         }
     }
 
@@ -178,5 +176,18 @@ struct ChecklistPaperView: View {
                     .accessibilityIdentifier("paper.preview")
             }
         }
+    }
+}
+
+private struct PrivatePaper<Paper: View>: View {
+    @Environment(Session.self) private var session
+    @Environment(\.dismiss) private var dismiss
+    @ViewBuilder let paper: Paper
+
+    var body: some View {
+        Group {
+            if session.household == nil { PrivacyCover() } else { paper.overlay { if session.hidden { PrivacyCover() } } }
+        }
+        .onChange(of: session.household == nil, initial: true) { _, locked in if locked { dismiss() } }
     }
 }

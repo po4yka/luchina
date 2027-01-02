@@ -25,6 +25,8 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   results, form drafts, attachments and presented system panels on lock. A view hidden under an urgent
   sheet can still hold its data. A public shortcut during setup uses a locked session with no plan.
   Only the owner can edit a public medical card. Expose only the text the owner selected.
+- Make an open private preview check the lock itself. A screen below a pushed screen can miss the change,
+  so it must not be the only owner of the reset.
 - [System requests](../../Luchina/Features/Experience/SystemFunctions.swift) can arrive on either side
   of activation. Wait for an active scene and for the previous sheet to close. Protect current input,
   exchange and rhythm sessions before replacing them. Preserve the reader's position across a call.
