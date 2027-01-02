@@ -138,6 +138,19 @@ final class AddressIndex: Sendable {
         self.base = Mutex(base)
     }
 
+    func settlementNames() throws -> Set<String> {
+        try base.withLock { base in
+            var names = Set<String>()
+            try base.rows("SELECT DISTINCT name FROM streets WHERE place = 1 AND length(name) BETWEEN 3 AND 100 LIMIT 10000") { row in
+                if let name = Self.text(row, 0), name.unicodeScalars.contains(where: { (0x10D0 ... 0x10FF).contains($0.value) }) {
+                    names.insert(name.lowercased())
+                }
+                return true
+            }
+            return names
+        }
+    }
+
     func find(_ search: String, from origin: CLLocationCoordinate2D, limit: Int = hitLimit) throws -> [Hit] {
         let parts = search.prefix(200).split { $0.isWhitespace || $0 == "," || $0 == ";" }.map(String.init)
         var hits: [Hit] = []
@@ -185,7 +198,14 @@ final class AddressIndex: Sendable {
                 near.append((id, north * north + step * step))
                 return true
             }
-            near.sort { $0.order < $1.order }
+            var exact = Set<Int>()
+            if near.count > Self.readLimit, number == nil {
+                try base.rows("SELECT id FROM streets WHERE place = 1 AND name = ? COLLATE NOCASE", [words.joined(separator: " ")]) { row in
+                    exact.insert(Int(sqlite3_column_int64(row, 0)))
+                    return true
+                }
+            }
+            near.sort { (exact.contains($0.id) ? 0 : 1, $0.order) < (exact.contains($1.id) ? 0 : 1, $1.order) }
             var hits: [Hit] = []
             for (id, _) in near.prefix(Self.readLimit) {
                 guard let street = try Self.street(id, base, coordinate(id)) else { throw PackageError.invalid }

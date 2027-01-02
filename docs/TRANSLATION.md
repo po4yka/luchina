@@ -1,10 +1,10 @@
 # Translation
 
-The tool Translation changes a text of the user into another language on the iPhone. It uses the Translation framework of iOS. LUC-078 is partial: no iPhone translated a text yet, see [Tested pairs](#tested-pairs).
+The tool Translation changes a text of the user into another language on the iPhone. It uses Apple Translation and the [local language packages](TRAVEL.md). LUC-078 is partial: no iPhone translated a text yet, see [Tested pairs](#tested-pairs).
 
 ## Behavior
 
-The user selects two languages. The app then asks iOS for the state of this pair:
+The user selects two languages. Open **Translators** to set a primary and a second translator for this direction. The reverse pair has separate settings. Automatic selection uses the matching installed OPUS-MT package first, then asks iOS for the state of this pair. Select a large model only after installation. If a selected package is missing, the screen identifies the missing model and uses automatic selection. The [Georgia sets](TRAVEL.md#translator-sets) show which packages to install.
 
 | State | Screen |
 | --- | --- |
@@ -16,9 +16,17 @@ After the download, the translation works without internet. The result is in lar
 
 The user can also [speak](SPEECH.md) the text. The iPhone writes it into the field, and the user checks it before the translation.
 
+## Compare translations
+
+Open **Compare with the original** from a result, a document paragraph, a notice, a conversation or a time-coded caption. Read the source and the result together. Choose another installed translator or translate the first result back. The star marks the preferred available translator. A comparison starts only when you select the engine. For two stages, compare the English text with both the source and the final result. The two routes through Tbilisi AI Lab share the same first step. A repeated error can make the results agree.
+
+Live recognition continues while a translation runs. If the recognizer corrects a span, the app discards the outdated result. A long translation can delay the final save.
+
+The app stores the engine and intermediate English with a saved caption or a protected document translation. Old entries can lack these fields. The comparison results stay on screen only. The preference stores engine IDs and language codes. No text goes to a model server.
+
 ## Conversation
 
-"Talk with another person" is on the screen if iOS translates the pair in both directions and TinyASR knows both languages. It opens a screen for two people:
+"Talk with another person" is on the screen if the installed translators support the pair in both directions and TinyASR knows both languages. It opens a screen for two people:
 
 1. Each person has a button "Speak" for their language. The button of the other person is in their language, if the app has it. Without a [speech package](SPEECH.md#package), the button offers the download.
 2. The iPhone writes the speech, translates it and reads the translation aloud. If it has no voice for the language, or VoiceOver is on, the app does not read it. VoiceOver then reads it.
@@ -26,7 +34,7 @@ The user can also [speak](SPEECH.md) the text. The iPhone writes it into the fie
 
 The label about the machine translation is in both languages, if the app has them. It is visible before the first recording and above the sentences. With large text, the list moves to the newest translation, and the label is below it. VoiceOver reads one message with the label, the text and the translation. The microphone stops the voice, and only one person can record at a time. The conversation is only in memory, and the app deletes it when the user leaves the screen or selects another tab. Urgent and the background stop the recording and the voice.
 
-There is no conversation with Georgian, because iOS does not translate it. A real conversation on a physical iPhone is not tested.
+The Georgian pilot has no reverse translation package for conversation. A real conversation on a physical iPhone is not tested.
 
 ## Limits
 
@@ -36,7 +44,9 @@ The selected language pair must be available on the iPhone. The text field and e
 
 ## Georgian
 
-iOS does not support Georgian, and it supports all pairs of the other eight languages of the interface. Thus the app translates no text from Georgian or into Georgian. The screen offers the phrasebook, which has Georgian phrases.
+The [Georgia pilot](TRAVEL.md) adds direct Georgian to Russian and Georgian to English packages. The translation can change a name or an instruction. Keep the recording or photo and check the original.
+
+The app compares numeric sequences, time and date fields, some units, negations, directions and names. It shows possible differences next to the result. Changes in spelling or word order can give a warning. Missing warnings do not establish accuracy. The checks do not block any translation. Open the original in the text field to correct a recognition error and translate the corrected text.
 
 Gemma 4 E2B translated these pairs before 29 December 2026. The project removed it, because its errors look like a correct text:
 

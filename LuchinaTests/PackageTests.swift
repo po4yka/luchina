@@ -207,9 +207,8 @@ private let part = "tiles/a.bin"
         let files = [SpeechModels.model: bytes(10), SpeechModels.voiceDetector: bytes(10)]
         test.server.publish(TestPackage(id: "speech.ka-hy", type: "speech", files: files, changes: ["languages": ["ka", "hy"]]))
         test.server.publish(TestPackage(id: "speech.pl", type: "speech", files: files, changes: ["languages": ["pl"]]))
-        #expect(SpeechModels.hasRows(for: "ka", in: test.store) && !SpeechModels.hasRows(for: "ar", in: test.store))
-        #expect(AppLanguage.allCases.filter { SpeechModels.languages.contains($0.rawValue) }.map(\.rawValue)
-            == ["en", "ru", "de", "fr", "es", "it", "pl", "uk", "ka", "pt", "cs", "hy"])
+        #expect(SpeechModels.hasRows(for: "ka", in: test.store) && !SpeechModels.hasRows(for: "zz", in: test.store))
+        #expect(Set(AppLanguage.allCases.map(\.rawValue)).isSubset(of: SpeechModels.languages))
         #expect(SpeechModels.offer(for: "ka", in: test.store) == nil && test.server.requests.isEmpty)
         await test.store.checkForPackages()
         let offer = try #require(SpeechModels.offer(for: "ka", in: test.store))
@@ -435,6 +434,45 @@ private let part = "tiles/a.bin"
         test.store.start("guides")
         try await test.fails(.invalid, "guides")
         #expect(test.store.installed["guides"]?.manifest.version == 3)
+    }
+
+    @Test func `a withdrawal ends when the app no longer trusts its key`() async throws {
+        let test = try Fixture()
+        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [2])]))
+        let next = Curve25519.Signing.PrivateKey()
+        let package = TestPackage(id: "guides", version: 2, type: "guides", files: ["withdrawals.json": try list("share-status", [2])])
+        let signed = try JSONDecoder().decode(SignedPackage.self, from: JSONEncoder().encode(package.signed(next)))
+        func folder(_ keys: [Curve25519.Signing.PrivateKey]) -> PackageFolder {
+            PackageFolder(root: test.root, trust: PackageTrust(keys: keys.map { $0.publicKey.rawRepresentation.base64EncodedString() }, server: nil))
+        }
+        func withdrawn(_ keys: [Curve25519.Signing.PrivateKey]) throws -> [String] {
+            try folder(keys).savedWithdrawals()?.withdrawn.map(\.id) ?? []
+        }
+        #expect(try withdrawn([TestPackage.key]) == ["meeting-point"])
+        #expect(try withdrawn([next]).isEmpty)
+        let both = folder([TestPackage.key, next])
+        _ = try both.stage(signed, for: "guides")
+        let file = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try #require(package.files["withdrawals.json"]).write(to: file)
+        try both.receive(file, id: "guides", version: 2, path: "withdrawals.json")
+        try both.install("guides")
+        #expect(try withdrawn([TestPackage.key, next]) == ["meeting-point", "share-status"])
+        #expect(try withdrawn([next]) == ["share-status"])
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, packages: folder([next]))
+        #expect(library.guides.contains { $0.id == "meeting-point" } && !library.guides.contains { $0.id == "share-status" })
+    }
+
+    @Test func `a changed saved list is damaged and the second copy stays in effect`() async throws {
+        let test = try Fixture()
+        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [2])]))
+        let lists = test.folder.withdrawalLists
+        var saved = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: lists[0])) as? [[String: Any]])
+        saved[0]["list"] = try list("share-status", [2]).base64EncodedString()
+        let changed = try JSONSerialization.data(withJSONObject: saved)
+        try changed.write(to: lists[0])
+        #expect(guides(test)["meeting-point"] == nil && guides(test)["share-status"] == 2)
+        try changed.write(to: lists[1])
+        #expect(guides(test).isEmpty)
     }
 
     @Test func `a corrected guide replaces the withdrawn version`() async throws {

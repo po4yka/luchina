@@ -40,6 +40,7 @@ struct FamilyDocument: SealedRecord, Identifiable, Codable, Equatable {
     private(set) var id = UUID()
     var kind = Kind.identity
     var name = ""
+    var reading: NoticeReading?
     var person: UUID?
     var renewal: ExpirationDay?
     let pages: Int
@@ -55,7 +56,7 @@ struct FamilyDocument: SealedRecord, Identifiable, Codable, Equatable {
     }
 
     var valid: Bool {
-        (1 ... Self.sizeLimit).contains(size) && pages > 0 && key.count == 32 && !name.trimmed.isEmpty && name.count <= Self.nameLimit
+        (1 ... Self.sizeLimit).contains(size) && pages > 0 && key.count == 32 && !name.trimmed.isEmpty && name.count <= Self.nameLimit && reading?.valid(for: pages) != false
     }
 
     static let renewalDays = 60

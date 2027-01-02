@@ -35,10 +35,34 @@ final class NoticeFlowTests: XCTestCase {
         XCTAssertTrue(any("notice.compare").waitForExistence(timeout: 90))
     }
 
+    func testProtectsOnlyOnRequest() {
+        open("ru-GE", photo: "Tbilisi station|Platform 12 at 15:30|Do not enter")
+        see("notice.file")
+        see("notice.pages")
+        capture("sources-ru")
+        tap("notice.camera")
+        waitForText()
+        tap("notice.save")
+        XCTAssertTrue(any("document.preview").waitForExistence(timeout: 15))
+        capture("reader-ru")
+        tap("travel.unlock")
+        see("document.protect")
+        see("notice.source.1")
+        capture("reader-facts-ru")
+        tap("notice.source.1")
+        for _ in 0 ..< 12 where !any("document.protect").isHittable { app.swipeDown() }
+        tap("document.protect")
+        tap("document.name")
+        any("document.name").typeText("Timetable")
+        tap("editor.save")
+        XCTAssertTrue(any("editor.save").waitForNonExistence(timeout: 8))
+    }
+
     func testReadANotice() {
         open("en-US", photo: Self.notice)
         see("notice.privacy")
         capture("start")
+        for _ in 0 ..< 12 where !any("notice.camera").isHittable { app.swipeDown() }
         tap("notice.camera")
         waitForText()
         capture("result")

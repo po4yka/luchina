@@ -43,7 +43,7 @@ Open the examples from the guide or the gallery. The 15 guides have 29 studies i
 | --- | --- |
 | Gas smell, carbon monoxide, cylinder leak, hot cylinder, stairwell, unknown alarm | Both people leave before the phone appears. No one operates a switch or handles the cylinder. The [gas service](https://www.coned.com/en/safety/energy-safety/gas-safety/gas-leak-faq) gives the exit and call sequence. |
 | Chimney fire, smoke from the stove | Compare sparks above the flue with smoke in the room. Neither example shows a person who stops to adjust a damper. Check [the fire service guidance](https://www.northantsfire.gov.uk/winter-safety-chimneys/). |
-| Alarm test, portable generator, boiler, cylinder storage, seasonal inspection | The test button is for routine checks. The arrow gives the exhaust direction only. Read the [building clearance](https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html) and the [opening clearance](https://www.cdc.gov/carbon-monoxide/about/index.html) in the guide. The soot mark calls for inspection. Secure an intact cylinder upright. The brush represents professional service. |
+| Alarm test, portable generator, boiler, cylinder storage, seasonal inspection | The test button is for routine checks. The arrow gives the exhaust direction only. In both generator studies, the gap is at least two widths of the house, so that a place near the wall does not look permitted. Read the [building clearance](https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html) and the [opening clearance](https://www.cdc.gov/carbon-monoxide/about/index.html) in the guide. The soot mark calls for inspection. Secure an intact cylinder upright. The brush represents professional service. |
 | Wood stove and camping | Check the eight stove and seven camp studies in the table above. Smoke and an alarm both lead to exit. A barbecue can give off carbon monoxide as it cools. |
 
 ### Fire and smoke
@@ -69,7 +69,7 @@ Open **Home, camp and roadside → Fire and smoke** for the [new models](../../L
 
 The wildfire guide split moved six models to new guides. Run `python3 scripts/verify-guide-scenes.py --compare origin/main` to check that each model remains available. The report checks both guide IDs, both step numbers and the same model ID for each transfer.
 
-After a text change, compare the motion, description and conditions with the revised step in every language. Update the version and content code in the design, the movement storyboard if present and [StudySources.json](../../Luchina/Resources/StudySources.json) only after that comparison. Run `python3 -B -m unittest discover -s scripts/tests -p test_guide_scenes.py`. The fire tests reject a stale source, a missing design, duplicate use of a model and a detail assigned to a different step.
+After a text change, compare the motion, description and conditions with the revised step in every language. Update the version and content code in the design, the movement storyboard if present and [StudySources.json](../../Luchina/Resources/StudySources.json) only after that comparison. If only the [markup](../TEXT_FORMAT.md) changed, `python3 scripts/guide-format.py refresh` updates these codes. Run `python3 -B -m unittest discover -s scripts/tests -p test_guide_scenes.py`. The fire tests reject a stale source, a missing design, duplicate use of a model and a detail assigned to a different step.
 
 ## Outdoor survival studies
 
@@ -270,7 +270,7 @@ On 1 January 2027, Claude Opus 5.6 and OpenAI gpt-6.3-astra compared the six car
 
 Each step in the register has a model or a recorded **Text first** decision. No plans remain. A step gets a plan only if the reader must see a contact, a barrier, a flow or two physical states. Lists, calls, menus, symptoms and local decisions use the text. If a check fails during construction, change the record to **Text first** and give the reason.
 
-The gas and heating update aligns `after-earthquake`, `gas-cylinder` and `gas-smell` with their guide steps. The two movements in `after-earthquake` remain on steps 4 and 5. The instructions about a possible leak stay in the text.
+The gas and heating update aligns `after-earthquake`, `gas-cylinder` and `gas-smell` with their guide steps. The two movements in `after-earthquake` remain on steps 4 and 5. The instructions about a possible leak stay in the text. Of the 24 steps in the three guides, four have a model. The other 20 steps depend on conditions, calls, limits or official clearance, and a model adds nothing to that text. Do not draw a layer of gas for step 4 of `gas-cylinder`. A clear cellar in the same view can look safe.
 
 ## Power outage
 

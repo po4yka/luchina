@@ -28,6 +28,8 @@ NO_STREET = {"platform", "services", "rest_area", "construction", "proposed", "e
 CELL = 0.005
 MAX_TEXT = 200
 MAX_NUMBER = 24
+GEORGIAN = str.maketrans(dict(zip("აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ",
+                                 "a b g d e v z t i k l m n o p zh r s t u p k gh q sh ch ts dz ts ch kh j h".split(), strict=True)))
 APPLICATION = 0x4C554348
 FORMAT = 1
 
@@ -64,7 +66,8 @@ def names_of(tags):
     """The name in the interface languages, and the other names that the search finds."""
     name = clean(tags.get("name", ""))
     names = {code: clean(tags[f"name:{code}"]) for code in LANGUAGES if clean(tags.get(f"name:{code}", "")) not in ("", name)}
-    other = [clean(part) for key in ("alt_name", "old_name", "short_name") for part in tags.get(key, "").split(";") if part.strip()]
+    other = [clean(part) for key, value in tags.items() if key.split(":")[0] in {"alt_name", "old_name", "short_name", "loc_name"}
+             for part in value.split(";") if part.strip()]
     return name, names, other
 
 
@@ -284,6 +287,7 @@ def street_rows(raw, towns):
                         other += json.loads(point[7])
                 town_names, town_other = towns.other_names(town, lat, lon) if town else ({}, [])
                 texts = [name, *names.values(), *other, town, *town_names.values(), *town_other, *codes]
+                texts += [text.lower().translate(GEORGIAN) for text in texts if any("ა" <= ch.lower() <= "ჰ" for ch in text)]
                 words = dict.fromkeys(word for text in texts for word in fold(text))
                 if fold(town) == fold(name):
                     town, town_names = "", {}

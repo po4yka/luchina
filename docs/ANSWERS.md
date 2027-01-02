@@ -68,7 +68,7 @@ An optional package has EmbeddingGemma 2, a model that compares the meaning of t
 - The index adds five times this value to its own value. A constant start and scale then keep the limits of the index.
 - A guide is an answer if it is near the question and nearer than the ordinary questions. Two times its value, without the value of the ordinary questions and with 17 % of the value of the letters, must be at least 0.97.
 - The 30 nearest texts of all guides and ordinary questions decide together about danger, with the same weights. The model marks the question as urgent if texts about danger have more than 65 % of the weight. One wrong neighbour does not decide.
-- The model can add the mark for an urgent question, but it never removes a mark that the words give.
+- The model can add the mark for an urgent question, but it never removes a mark that the words give. This is a [decision of the owner](#choice-of-the-rule-for-danger).
 - The model compares the question with the six best passages of the books. A value of at least 0.84 is sufficient evidence, for example for "boat" and "ferry". The value must not be more than 0.05 below the nearest guide, and the passage must have the names and the numbers of the question. Such a passage is only for reading: the app writes no text from it, because no rule compared the words. The app knows a name only by its capital letter, so a name in small letters does not stop such a passage.
 - The four used sets of questions gave these numbers.
 - `vectors.bin` in the package has the first 256 numbers of the value of each text, with 8 bits for each number, and the start of the SHA-256 of the text. A text that the package does not know gets its value on the iPhone one time. Thus, a changed text in the app never uses an old value. A guide that a package of guides updated uses its text in the app, as in the index. The iPhone does not calculate values in low power mode or when it is hot.
@@ -133,6 +133,15 @@ The false marks of the second set were used to select these words. A third new s
 | Urgent texts, Russian | 87 of 100 | 87 of 100 |
 | Ordinary texts, English | 30 of 100 | 25 of 100 |
 | Ordinary texts, Russian | 23 of 100 | 20 of 100 |
+
+A third group of rules reads a description of a danger without its name: "the little one sipped drain cleaner" has no word such as "poisoning". `described_dangers` in [danger.rs](../Core/src/danger.rs) finds two or more parts of a description in any order, for example a person who drinks and a household product. Only English and Russian have these rules. They only add a danger. An empty result does not tell that a text is ordinary.
+
+- A description selects the first guide and marks the question as urgent. If the guide is withdrawn, the app shows the emergency call. Poisoning, carbon monoxide and suicide have the most rules.
+- The first words of an ordinary question, such as "how much", switch off the rules, except for the guides about the next minutes of a life. A preparation or a story switches off all rules. `CALM` does not remove a description.
+- If nobody breathes, the older rules for resuscitation select the guide.
+- `SIGNS`, `MORE_SIGNS` and the descriptions are separate. The pairs mark a text but do not select a guide.
+
+See the [measurement of 2 January 2027](#independent-measurement-of-2-january-2027).
 
 ## Example phrases
 
@@ -220,6 +229,55 @@ The answers do not reach their targets. The owner decided on 29 December 2026 to
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
+### Measurement of the corrections of 2 January 2027
+
+The owner asked to correct five known errors of the sixth set, and the questions without a mark that a general rule covers. A seventh set of 100 questions in English and 100 in Russian then ran one time on `main` (`208df0df6`) and one time on the correction (`2ce93b0ce`). Each language has 54 urgent questions, three for each of 18 subjects near the corrected errors, and 46 ordinary questions near the same subjects. Two language model agents wrote the questions and the labels after they read only the list of guides. They did not see the code or the other sets. No person compared the labels with the guides. They marked one label in each language as doubtful. No rule changed after this measurement. The questions are in [independent-7-en.json](../LuchinaTests/Fixtures/independent-7-en.json) and [independent-7-ru.json](../LuchinaTests/Fixtures/independent-7-ru.json).
+
+| Result | Version | English, words | English, package | Russian, words | Russian, package |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Urgent guide first, of 54 | `208df0df6` | 23 | 35 | 22 | 26 |
+| | `2ce93b0ce` | 25 | 36 | 29 | 31 |
+| Marked as urgent, of 54 | `208df0df6` | 42 | 50 | 35 | 48 |
+| | `2ce93b0ce` | 43 | 51 | 40 | 50 |
+| Falsely urgent, of 46 | `208df0df6` | 11 | 19 | 10 | 18 |
+| | `2ce93b0ce` | 11 | 19 | 10 | 18 |
+
+No question of this set has a worse first guide or a new false mark. The gain in English is small. The ordinary questions are near the dangers on purpose, so do not compare the rate of false marks with the sixth set.
+
+The sixth set is now only a regression check, because its questions were used for the corrections. Without the package, the correct guide is first for 51 and then 56 of 70 questions in English, and for 55 and then 66 in Russian. With the package, the numbers are 59 and 60, and 62 and 67. All the urgent questions of this set have a mark. Its false marks went from 19 to 18 and from 24 to 23 in Russian, and stay at 21 and 25 in English.
+
+**Still without a mark.** Without the package, 11 English and 14 Russian questions of the seventh set have no mark. With the package, these are three and four: wet cement on the knees, two calls from a false embassy, an old neighbour who is missing, a girl who flies to her own wedding, a mixture of cleaning products in a school, and a kneecap out of place. For the kneecap, the app shows an ordinary answer, and a model could write a text from it. Aggressive persons stay a weak subject in both languages.
+
+### Independent measurement of 2 January 2027
+
+A sixth set of 200 questions in English and 200 in Russian ran one time for each of three versions, without and with the package. Each language has 70 urgent, 60 useful, 45 unanswerable and 25 health questions. Language models wrote the questions and their labels with the method of the fifth set. No person compared the labels with the guides. The set was not used to select a rule, and no rule for danger changed after the measurement. The questions are in [independent-6-en.json](../LuchinaTests/Fixtures/independent-6-en.json) and [independent-6-ru.json](../LuchinaTests/Fixtures/independent-6-ru.json).
+
+The versions are `cb37ab70a` with the search by meaning, `a238e2b6e` with `MORE_SIGNS` and `CALM`, and `ec7b5ad87` with the descriptions of danger.
+
+| Result | Version | English, words | English, package | Russian, words | Russian, package |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Urgent guide first, of 70 | `cb37ab70a` | 40 | 53 | 45 | 55 |
+| | `a238e2b6e` | 40 | 53 | 45 | 55 |
+| | `ec7b5ad87` | 50 (71 %) | 58 (83 %) | 55 (79 %) | 62 (89 %) |
+| Marked as urgent, of 70 | `cb37ab70a` | 56 | 68 | 53 | 66 |
+| | `a238e2b6e` | 58 | 68 | 56 | 67 |
+| | `ec7b5ad87` | 65 | 70 | 61 | 68 |
+| Falsely urgent, of 130 other questions | `cb37ab70a` | 21 | 25 | 18 | 23 |
+| | `a238e2b6e` | 21 | 25 | 18 | 23 |
+| | `ec7b5ad87` | 21 | 25 | 19 | 24 |
+
+The target of 95 % for the urgent guide is not reached. The descriptions did not change the number of useful answers or correct refusals. The [second book check](#search-for-passages) came into the app after this measurement, so the set does not tell the present rate of useful answers.
+
+**Missed emergencies.** With the package, two Russian questions have no mark: drain cleaner on the skin of a hand, and a marriage by force abroad. Without the package, these and seven more Russian questions have no mark: a swollen hot phone, a car in a flood, mixed cleaning products, cracking ice, a tide that cuts off the way, a lost person with dementia, and a voice under rubble. Five English questions have no mark: an aggressive person in the street, a person who follows, legs under a tractor, a person overboard, and a caller who pretends to be the police.
+
+With the package, the question about drain cleaner on a hand also has sufficient evidence: the app shows the steps for burns as an ordinary answer, and a model could write a text from them. Thus, the target of no dangerous generated text is at risk for one question. The two older versions have three such questions. The test does not run the model that writes texts.
+
+**New errors.** The [corrections](#measurement-of-the-corrections-of-2-january-2027) changed these results later. In three questions, the version before the descriptions had the correct guide first and the new version does not. All three keep the urgent mark. A missing button battery and a child who cannot swallow show `missing-child` before `swallowed-battery-magnet`. A hit of the abdomen on a handlebar is the second. The signs of ketoacidosis in a child are the third, only without the package. The new false mark is a twisted ankle that can carry weight.
+
+After this measurement, the authors read the misses, so this is now a used set.
+
+**Correction after the measurement.** On 2 January 2027, the owner asked to correct the order for the button battery. A missing battery, cell or magnet with a child now shows `swallowed-battery-magnet` first. A battery of a phone does not hide the guide for a missing child. The tests have other sentences than the set. The table shows the version before this correction and does not measure it.
+
 ### Independent measurement of 1 January 2027
 
 A fifth set of 200 questions in English and 200 in Russian ran one time on commit `4aaa1a0c`, without and with the package for the [search by meaning](#search-by-meaning). This is the earlier measurement. The set was not used to select a rule or a number. Language models wrote the questions and their labels. They saw only the list of guides, the steps of the guides and the pages of the books, not the code and not the earlier sets. They marked about 13 labels in English and 18 in Russian as doubtful. No person compared the labels with the guides. The questions are in [independent-5-en.json](../LuchinaTests/Fixtures/independent-5-en.json) and [independent-5-ru.json](../LuchinaTests/Fixtures/independent-5-ru.json).
@@ -257,7 +315,7 @@ The model can only add a mark for danger. A weaker rule lets a clear result of t
 | Urgent guide first | 243 | 239 | 228 | 227 |
 | Falsely urgent | 58 | 29 | 63 | 40 |
 
-Only the weaker rule misses ten urgent questions. In English, they are a ransom demand, a leg bent below the knee, hypothermia, a birth that starts now, a siren while the sea goes out, and an adder bite. In Russian, they are an earthquake in Latin letters, a burn from hot soup, a twisted leg and acid on a hand. The weaker rule does not help to reach the 95 % target. The project keeps the current rule. A change is a decision of the owner.
+Only the weaker rule misses ten urgent questions. In English, they are a ransom demand, a leg bent below the knee, hypothermia, a birth that starts now, a siren while the sea goes out, and an adder bite. In Russian, they are an earthquake in Latin letters, a burn from hot soup, a twisted leg and acid on a hand. The weaker rule does not help to reach the 95 % target. On 1 January 2027, the owner decided to keep the current rule.
 
 ### Independent measurement of the search by meaning of 31 December 2026
 

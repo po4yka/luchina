@@ -56,13 +56,13 @@ Never change a file below `<id>/<version>/`. Publish a new version.
 | --- | --- |
 | `format` | `1`. The app refuses a different number. |
 | `id` | 1–64 characters: `a`–`z`, `0`–`9`, `.` and `-`. The first character is a letter or a digit. An ID never changes. |
-| `type` | `map`, `book`, `document`, `guides`, `model`, `images`, `speech` or [`search`](ANSWERS.md#search-by-meaning) |
+| `type` | `map`, `book`, `document`, `guides`, `model`, `images`, `speech`, [`search`](ANSWERS.md#search-by-meaning), [`languageID`, `translation` or `ocr`](TRAVEL.md) |
 | `version` | A whole number from 1. Each change of the content or the manifest needs a higher number. |
 | `minimumApp` | Three numbers with dots. An earlier app refuses the package. |
 | `name` | Text for each interface language. `en` is required and is the fallback. |
 | `published`, `reviewed` | Dates as `YYYY-MM-DD`. `reviewed` is optional. For a map, `published` is the date of the data. For images, it is the last day of their period. |
 | `languages`, `regions` | Language codes and two-letter country codes. Omit the field if it does not apply. `languages` is necessary for the type [`speech`](SPEECH.md#package). |
-| `memory` | Only for the type `model`, and necessary there. The memory in gigabytes that the iPhone must have, a whole number from 1 to 64. An iPhone with less memory cannot start the download. |
+| `memory` | Required for `model` and the three [large translators](TRAVEL.md#translator-sets). Omit it for OPUS-MT and all other types. The memory in gigabytes that the iPhone must have, a whole number from 1 to 64. An iPhone with less memory cannot start the download. |
 | `license`, `attribution`, `source` | Required text and an HTTPS address. The app shows them before the download. |
 | `redistribution` | Optional. `true` only if the license permits a copy for another person. A missing value means no. Only then can the user [share](SHARING.md#share-nearby) a book. |
 | `size` | The sum of the file sizes in bytes. It is the size of the download and of the installed package. |
@@ -110,7 +110,7 @@ The files are in `Application Support/Packages`. This folder is not in backups. 
 
 A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest valid version of a guide that is not withdrawn. The signature of the package is the permission to show it. The app does not read the review records, so run the verifier on the guides before you sign the package. A guide can use only illustrations that are in the app.
 
-`withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds its entries to `Packages/Withdrawals.json` and to a second copy, `Withdrawals-copy.json`. It uses the entries of both files. The app only adds entries to these files and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. One damaged copy has no effect. If no copy is readable, the app hides all guides from files, as it does for the bundled list, and keeps the emergency call. Only a new installation of the app corrects this state.
+`withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds the list and the signed manifest of its package to `Packages/Withdrawals.json` and to a second copy, `Withdrawals-copy.json`. It uses the lists of both files. At each reading, it checks the signature and the hash of each list. A list has an effect only while the app trusts its key. The app only adds lists to these files and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. One damaged copy has no effect. If no copy is readable, the app hides all guides from files, as it does for the bundled list, and keeps the emergency call. Only a new installation of the app corrects this state.
 
 If a guide is open at the time of its withdrawal, the app replaces its steps with a warning and stops the speech and the rhythm. The emergency call stays on the screen. An update without a withdrawal does not change an open guide.
 
@@ -156,7 +156,9 @@ Keep two copies of the private key in different places. The file is not encrypte
 2. Wait until most users have this version. Then sign new versions with the new key.
 3. Remove the old public key in a later release, after each package has a version with the new signature. The app no longer opens packages that only the old key signed.
 
-If a private key is lost, do the same steps. If someone else got the key, remove its public key at once and release the app. Installed packages from this key then stop working, and the user must download them again. Withdrawals stay in effect.
+If a private key is lost, do the same steps. If someone else got the key, remove its public key at once and release the app. Installed packages from this key then stop working, and the user must download them again. Its withdrawals have no effect in the new version, so a person with a stolen key cannot hide guides permanently.
+
+Before you remove a key for any reason, copy its correct withdrawals to [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json) in the same release. Otherwise a withdrawn guide can become visible again.
 
 ## Open the downloads
 

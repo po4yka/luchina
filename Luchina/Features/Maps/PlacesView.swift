@@ -7,7 +7,7 @@ struct PlacesView: View {
     let model: MapModel
     let area: SavedArea
     let close: () -> Void
-    @State private var search = ""
+    @State var search = ""
 
     var body: some View {
         List {
@@ -32,6 +32,7 @@ struct PlacesView: View {
                         }
                     }
                 }
+                FavoriteRows(model: model, area: area, close: close)
                 KindRows(model: model, area: area, close: close)
             } else {
                 HitRows(model: model, area: area, kind: nil, search: search, close: close)
@@ -244,6 +245,8 @@ struct PlaceView: View {
 
     var body: some View {
         List {
+            let local = [place.name ?? place.title(app), place.address].compactMap(\.self).joined(separator: ", ")
+            DestinationCard(area: area, local: local, translated: place.title(app), coordinate: place.coordinate)
             if place.kind == .hospital { HospitalNote() }
             if place.kind == .water {
                 if place.notForDrinking == true {

@@ -25,5 +25,9 @@ For network changes, read `Luchina/Features/NetworkView.swift` and
 4. Verify that leaving the screen cancels work and a late response cannot replace
    a newer result. Check that the local plan remains usable during a timeout.
 
+These steps cover the network check. For updates from public sources, apply the rules in
+`docs/SPECIFICATION.md#public-sources`. Verify that no request starts before consent or
+after the user turns updates off, and that saved data opens offline with its time.
+
 Report the paths exercised offline, how traffic was observed, and which results
 came from controlled responses. A passing diagnosis test alone cannot show zero traffic.

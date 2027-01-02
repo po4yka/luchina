@@ -60,6 +60,24 @@ final class AccessTests: XCTestCase {
         XCTAssertTrue(app.buttons["setup.continue"].appears(timeout: 8))
     }
 
+    func testCallWithoutNumberWhileLocked() {
+        for locale in ["en-001", "ru-JP", "de-US", "ka-001", "el-001"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)",
+                                   "-UIPreferredContentSizeCategoryName", locale == "en-001" ? "UICTContentSizeCategoryL" : "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 15))
+            urgent.tap()
+            let call = app.descendants(matching: .any)["call.sos"].firstMatch
+            XCTAssertTrue(call.appears(timeout: 8) && call.isHittable, locale)
+            attach(app, "Call-\(locale)")
+            app.dragUp()
+            attach(app, "Call-end-\(locale)")
+            app.terminate()
+        }
+    }
+
     func testDisasterShortcutsWhileLocked() {
         continueAfterFailure = false
         for (locale, word) in [("en-KG", "Kyrgyzstan"), ("ru-KG", "Кыргызстан")] {
@@ -691,6 +709,9 @@ final class InventoryFlowTests: XCTestCase {
         let verify = app.buttons["Choose and verify file"]
         XCTAssertTrue(verify.appears())
         XCTAssertFalse(verify.isEnabled)
+        let check = app.buttons["recovery.check"]
+        XCTAssertTrue(check.exists)
+        XCTAssertFalse(check.isEnabled)
         tap(app.buttons["Create backup"])
         let export = app.buttons["Save encrypted file"]
         XCTAssertTrue(export.appears())
@@ -993,6 +1014,10 @@ extension XCUIApplication {
         XCTAssertTrue(card.becomesHittable(timeout: 8), file: file, line: line)
         card.tap()
         XCTAssertTrue(card.disappears(), file: file, line: line)
+    }
+
+    func step(saying text: String) -> XCUIElement {
+        staticTexts.matching(NSPredicate(format: "identifier == 'guide.instruction' AND label CONTAINS %@", text)).firstMatch
     }
 
     var secondStep: XCUIElement {

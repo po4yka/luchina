@@ -19,6 +19,9 @@ struct MapScreen: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(Session.self) private var session
     let model: MapModel
+    var initialSearch: String?
+    @State private var firstSearch: String?
+    @State private var searched = false
     var store = PackageStore.shared
     var navigator = Navigator.shared
     @State private var panel: Panel?
@@ -47,7 +50,11 @@ struct MapScreen: View {
                 }
             }
         }
-        .task(id: packages.map(\.manifest.id) + packages.map { String($0.manifest.version) }) { await model.open(packages) }
+        .task(id: packages.map(\.manifest.id) + packages.map { String($0.manifest.version) }) {
+            let georgian = initialSearch?.contains { ("ა" ... "ჰ").contains($0) } == true
+            let pilot = georgian && model.area == nil ? packages.first { $0.manifest.regions?.contains("GE") == true }?.id : nil
+            await model.open(packages, preferred: pilot)
+        }
         .task(id: imagePackages.map { $0.manifest.id + "/\($0.manifest.version)" }.sorted()) { await model.openImages(imagePackages) }
     }
 
@@ -99,6 +106,13 @@ struct MapScreen: View {
             .onChange(of: MapPin.visible(in: session).isEmpty, initial: true) { _, isEmpty in
                 if !isEmpty { model.showPrivatePins() }
             }
+            .onAppear {
+                if let initialSearch, !searched {
+                    searched = true
+                    firstSearch = initialSearch
+                    panel = .places
+                }
+            }
             .onChange(of: model.opening, initial: true) { _, opening in
                 switch opening {
                 case nil: return
@@ -112,7 +126,7 @@ struct MapScreen: View {
                 NavigationStack {
                     Group {
                         switch item {
-                        case .places: PlacesView(model: model, area: area) { panel = nil }
+                        case .places: PlacesView(model: model, area: area, close: { panel = nil }, search: firstSearch ?? "")
                         case let .kind(kind):
                             if area.placesFailed { PlacesView(model: model, area: area) { panel = nil } }
                             else { PlaceList(model: model, area: area, kind: kind) { panel = nil } }
@@ -230,7 +244,7 @@ struct MapScreen: View {
                 Button(app.text("Hide the track", table: "Navigation"), systemImage: "eye.slash") { navigator.shown = nil }.accessibilityIdentifier("track.hide")
             }
             HStack(spacing: 12) {
-                Button { panel = .places } label: {
+                Button { firstSearch = nil; panel = .places } label: {
                     Group {
                         if textSize.isAccessibilitySize {
                             Text(app.text("Places", table: "Maps"))

@@ -6,7 +6,7 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
-Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs the app tests. `TEST_PART` selects them:
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. Run `python3 scripts/guide-format.py compare` to see which guides and languages have changed words or only changed [markup](GUIDES.md#format-a-guide). The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs the app tests. `TEST_PART` selects them:
 
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
@@ -62,7 +62,8 @@ The [fridge review](fridge-review.json) covers the full Rust file and its string
 catalog. Remove its remaining comments with the next review of those inputs.
 Use [delete-comment](../.agents/skills/delete-comment/SKILL.md) for each finding.
 See the [core and build](adr/0001-core-and-build.md), [app and data](adr/0002-app-and-data.md),
-[features](adr/0003-feature-decisions.md) and [tests](adr/0004-test-decisions.md) records.
+[features](adr/0003-feature-decisions.md), [tests](adr/0004-test-decisions.md)
+and [public sources](adr/0005-public-sources.md) records.
 
 ### 3D guide coverage
 
@@ -108,6 +109,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Contact alarm tests](../LuchinaTests/ContactAlarmTests.swift) | Exact moments across a clock change, contacts of other groups, generic text, renewal, refused permission and the limit of iOS |
 | [Exchange rules](../Core/src/exchange.rs) | Property tests with random loss, copies and order of events, receipts in any order, plan versions, and random bytes. The files `link.rs` and `codes.rs` test the encrypted connection and missed frames. |
 | [Exchange tests](../LuchinaTests/ExchangeTests.swift) | Invitations, removal, delivery states, repeated and late events, damaged data, conflicts, a backup without keys, an exchange in 20-byte radio pieces with a broken connection, and an exchange over the local network |
+| [Backup check tests](../LuchinaTests/BackupCheckTests.swift) | Stored bytes before and after a check, a cancellation, a lock, an incorrect key and damaged files, the record of the newest and of another file, the comparison for each category |
 | [Location tests](../LuchinaTests/LocationTests.swift) | The consent and its withdrawal, a status without its location, the time and accuracy in the SMS text, old and poor positions, the distance, the encrypted plan and the map after a lock. All positions are synthetic. |
 | [Exchange UI tests](../LuchinaUITests/ExchangeFlowTests.swift) | A status from Now to a selected iPhone, a message, removal, invitation and codes, and large text |
 | [Privacy UI tests](../LuchinaUITests/PrivacyFlowTests.swift) | The app switcher with an open dialog, an open menu and typed text. The tests read the picture, because the cover does not change the elements below it |

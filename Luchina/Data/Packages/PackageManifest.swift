@@ -7,7 +7,7 @@ enum PackageError: String, Error, Codable, CaseIterable {
 
 struct PackageManifest: Codable, Equatable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
-        case map, book, document, guides, model, images, speech, search
+        case map, book, document, guides, model, images, speech, search, languageID, translation, ocr
     }
 
     struct File: Codable, Equatable, Sendable {
@@ -66,14 +66,40 @@ struct PackageManifest: Codable, Equatable, Sendable {
             && parts.allSatisfy { $0.wholeMatch(of: /[A-Za-z0-9_\-][A-Za-z0-9._\-]*/) != nil }
     }
 
+    static let scripts = ["ka": "kat", "hy": "hye", "el": "ell", "he": "heb"]
+
+    private var validTravelFiles: Bool {
+        let paths = Set(files.map(\.path))
+        switch type {
+        case .languageID:
+            return id == "language-id.tinylid" && paths == ["tinylid.bin", "vad.onnx"]
+        case .ocr:
+            guard let languages, languages.count == 1, let code = Self.scripts[languages[0]] else { return false }
+            return id == "ocr." + languages[0] && paths == [code + ".traineddata"]
+        case .translation:
+            if let model = TravelModel.allCases.first(where: { $0.id == id }) {
+                let expected: Set<String> = ["index.json", "weights.bin", "LICENSE"]
+                return languages == model.languages && memory == model.memory && size == model.size
+                    && paths == (model == .madlad ? expected : expected.union(["Notice"]))
+                    && files.contains(File(path: "index.json", size: Int64(model.index.size), sha256: model.index.digest))
+                    && files.contains(File(path: "weights.bin", size: Int64(model.weights.size), sha256: model.weights.digest))
+                    && (model != .translategemma || redistribution == false)
+            }
+            guard memory == nil, let languages, [["ka", "ru"], ["ka", "en"]].contains(languages) else { return false }
+            return id == "opus." + languages.joined(separator: "-") && paths == ["weights.bin", "vocabulary.json"]
+        default: return true
+        }
+    }
+
     private var isValid: Bool {
         guard Self.isID(id), version >= 1, name["en"]?.isEmpty == false,
               Self.isDate(published), reviewed.map(Self.isDate) ?? true,
               (languages ?? []).allSatisfy({ $0.wholeMatch(of: /[a-z]{2,3}/) != nil }),
               (regions ?? []).allSatisfy({ $0.wholeMatch(of: /[A-Z]{2}/) != nil }),
               !license.isEmpty, !attribution.isEmpty, source.scheme == "https", source.host != nil,
-              type == .model ? (1 ... 64).contains(memory ?? 0) : memory == nil,
+              type == .model ? (1 ... 64).contains(memory ?? 0) : type == .translation || memory == nil,
               type != .speech || (languages?.isEmpty == false && Set(files.map(\.path)).isSuperset(of: ["model.tzf", "vad.onnx"])),
+              validTravelFiles,
               type != .search || Set(files.map(\.path)).isSuperset(of: ["model.litertlm", "vectors.bin"]),
               (1 ... 1000).contains(files.count) else { return false }
         let limit: Int64 = 1_000_000_000_000
@@ -98,12 +124,16 @@ struct SignedPackage: Codable, Equatable, Sendable {
 
     static func message(_ manifest: Data) -> Data { Data("Luchina package 1\n".utf8) + manifest }
 
+    func isTrusted(_ keys: [Data]) -> Bool {
+        let message = Self.message(manifest)
+        return keys.contains {
+            (try? Curve25519.Signing.PublicKey(rawRepresentation: $0))?.isValidSignature(signature, for: message) == true
+        }
+    }
+
     func open(keys: [Data], app: String) throws(PackageError) -> PackageManifest {
         guard manifest.count <= 1 << 20 else { throw .invalid }
-        let message = Self.message(manifest)
-        guard keys.contains(where: {
-            (try? Curve25519.Signing.PublicKey(rawRepresentation: $0))?.isValidSignature(signature, for: message) == true
-        }) else { throw .untrusted }
+        guard isTrusted(keys) else { throw .untrusted }
         return try PackageManifest.read(manifest, app: app)
     }
 }

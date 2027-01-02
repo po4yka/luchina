@@ -166,8 +166,11 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   interruption and rebuild audio objects after a service reset. Keep light pulses bounded and
   sound and light failures independent. Keep loud alerts off headphones and require a new start
   after interruption. Restore the silent-mode behavior of guide speech.
-- Keep [speech](../SPEECH.md), [notices](../NOTICES.md) and [conversation](../TRANSLATION.md)
-  in memory. Cancel work on a change of input, language or screen. Keep this state at screen level
+- Keep unsaved [notices](../NOTICES.md) and [conversation](../TRANSLATION.md) in memory.
+  Save a [recording](../SPEECH.md) outside the plan. Keep a saved reading with its protected PDF.
+  Use a separate App Group per configuration for the share extension. Give it no plan keys.
+  Match places against the source, because even a fluent translator can change the destination.
+  Require a choice of match and show the original line, page or sound interval. Cancel work on a change of input, language or screen. Keep this state at screen level
   because scrolling can remove a row. Show original and incomplete text clearly. Require an explicit
   download and verify the selected language pair again after it finishes. Avoid recording playback.
   Check the actual language of a voice and leave text usable during a slow lookup. Show the
@@ -180,6 +183,8 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   A model can isolate one movement. Use fictional objects, people, routes and clocks. Show no
   implicit call, delivery, diagnosis, safe boundary or permission. A schematic sequence conveys
   order. Its playback time and dimensions cannot supply real measurements.
+  When a step requires a clearance, keep a wide gap in the layout too. The generator studies keep
+  at least two widths of the house, because a place near the wall would look permitted.
 - Use one timeline for poses, captions and pauses. Give translations time to be read. Keep the same
   times, camera frame and mesh slots across comparisons. Fit the swept extents of each part across
   both variants. Reserve caption space, allow continuous seeking and provide accessible step and
@@ -201,6 +206,9 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   Remove hidden geometry that would still cast a shadow. Keep contact patches outside framing
   and selection. Use a fixed light environment, one shadow extent and softer fill so contact
   remains visible. Increase contrast without changing the order of the colors.
+- Give each material of an object a base color texture and a roughness texture. Use the white
+  texture where the surface has no pattern: it does not change the look. The first frame of a
+  scene prepares the materials, and a mix of filled and empty slots makes this frame longer.
 
 ## Consequences
 

@@ -52,7 +52,7 @@ struct PlanRecord: Identifiable, Equatable {
         }
         let documents = (plan.documents ?? []).map {
             PlanRecord(id: "document.\($0.id)", title: $0.name, group: app.text("Documents", table: "Documents"), symbol: $0.kind.symbol, target: .document($0.id),
-                       words: words($0.kind.title(app), $0.person.map { plan.name(of: $0, app) }))
+                       words: words($0.kind.title(app), $0.person.map { plan.name(of: $0, app) }, $0.reading?.searchText))
         }
         let record = plan.belongings ?? BelongingsRecord()
         let things = record.things.map { thing in

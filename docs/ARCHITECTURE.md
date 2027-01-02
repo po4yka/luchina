@@ -47,6 +47,8 @@ flowchart TD
 | --- | --- |
 | [App](../Luchina/App/LuchinaApp.swift) | Resolve setup, inject settings, own tab selection, session, mode and network state. Each tab has its own navigation stack. |
 | [AppLocale](../Luchina/App/AppLocale.swift) | Validate the saved selection. Resolve translations, formats, speech language, currency and regional resources. |
+| [RichText](../Luchina/App/RichText.swift) | Read the [text format](TEXT_FORMAT.md) of a guide step into blocks. Foundation finds the structure. The type writes the blocks back as markup and refuses a text that is different from the result. A text without markup is not parsed. |
+| [RichBlockView](../Luchina/Features/RichTextView.swift) | Draw one block and give its text for VoiceOver. [RichTableView](../Luchina/Features/RichTableView.swift) draws a table. |
 | [RegionalCatalog](../Luchina/App/RegionalCatalog.swift) | Decode the offline contact profiles. Reject incomplete or unsafe data. No network access. |
 | [RegionalValues](../Luchina/Data/RegionalValues.swift) | Read and write calendar days. Parse ungrouped input and explicit international numbers. |
 | [Features](../Luchina/Features/) | Present state, collect input, show validation errors and call platform services when requested. Editors hold drafts until save. |
@@ -236,10 +238,10 @@ A receipt comes from the iPhone, not from its user. It never makes an acknowledg
 
 Each plan version knows up to 64 earlier versions. The receiver compares the two versions.
 
-- **Same or older** — No change and no question. The missing record of an older plan cannot restore a deleted contact, so the app keeps no list of deleted records.
+- **Same or older** — No change and no question. If another plan has the same ID but different content, the app shows it as a conflict. The missing record of an older plan cannot restore a deleted contact, so the app keeps no list of deleted records.
 - **Newer** — The app offers the plan and shows the differences. The user saves it or keeps the current plan.
 - **Conflict** — Both plans changed separately. The user selects one side for each part: people and contact times, trusted contacts, meeting points, and rules. The result is a new version that replaces both. The other iPhone then gets it as a newer plan.
-- **Same content with different IDs** — Two people made the same change. Both iPhones select the smaller UUID without a question. Confirmations stay valid.
+- **Same content with different IDs** — Two people made the same change. There is no question. Each iPhone keeps its own version and does not take the version history of the other iPhone. Otherwise a trusted iPhone could send the same content with a false history and hide a newer plan from another person. The next change on one iPhone can then appear as a conflict on the other one.
 
 The app never replaces a part of the plan before the user saves the selection. A plan without the user of this iPhone cannot replace the people. A new installation with an empty plan gets the first plan as a newer one, and its user takes the member ID from the invitation.
 
@@ -276,7 +278,7 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 [Maps](MAPS.md) describes the files of a map package, the display and the list of places. The map tab holds no part of the plan except the meeting points of an unlocked session.
 
-`GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. The guide list reads the library again when `PackageStore.guideRevision` changes.
+`GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. `GuideDocument.render` always returns plain text, so search, answers, scenes and links do not see markup. Only the guide screen uses the blocks. The app checks the markup of an installed update when it loads the guide. The tests and the verifier check the markup of the bundled guides, because this check would make the start slower. The guide list reads the library again when `PackageStore.guideRevision` changes.
 
 [Books](BOOKS.md) describes the offline library, its reader and the protection against untrusted pages.
 
@@ -318,6 +320,7 @@ The calculations of the other tools are in Rust, one module for each tool. Each 
 | [Pressure](../Luchina/Features/Tools/PressureView.swift) | [pressure](../Core/src/pressure.rs) | Compares the first and last recorded readings if at least 10 minutes separate them. A difference below 1 hPa is not a clear change. The altitude uses the International Standard Atmosphere. |
 | [Height and slope](../Luchina/Features/Tools/MeasureView.swift) | [measure](../Core/src/measure.rs) | Uses the horizontal distance and two angles up to 80°. The range combines an error of 5% in the distance and 1° in each angle. |
 | [Water in a container](../Luchina/Features/Tools/ContainerView.swift) | [container](../Core/src/container.rs) | Uses sizes from 1 cm to 1000 cm and the height of the water. See [Water in a container](#water-in-a-container). |
+| [Official warnings](../Luchina/Features/Alerts/AlertsView.swift) | [alerts](../Core/src/alerts.rs) | Reads the feed and applies changes, cancellations and the period of validity. See [Public sources](PUBLIC_SOURCES.md). |
 | [Distance to a storm](../Luchina/Features/Tools/StormView.swift) | [storm](../Core/src/storm.rs) | Uses 343 m/s for a delay of up to 120 seconds. |
 | [Fridge without power](../Luchina/Features/Tools/FridgeView.swift) | [fridge](../Core/src/fridge.rs) | Uses 4 hours for a fridge, 48 hours for a full freezer and 24 hours for a half full freezer, with closed doors. An open door, an unknown answer or a doubtful start time gives no time left. |
 | [Collected water](../Luchina/Features/Tools/WaterCollectionView.swift) | [collection](../Core/src/collection.rs) | Gives a range for a roof, a rectangular container, an upright cylinder or a bath, and whole days for a number of people. See [Collected water](#collected-water). |

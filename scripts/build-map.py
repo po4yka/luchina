@@ -252,6 +252,10 @@ def entry(prefix, number, tags, point):
     names = {code: tags[f"name:{code}"].strip() for code in LANGUAGES if tags.get(f"name:{code}", "").strip() not in ("", name)}
     if names:
         result["names"] = names
+    aliases = sorted({part.strip()[:200] for key, value in tags.items() if key.split(":")[0] in {"alt_name", "old_name", "short_name", "loc_name"}
+                      for part in value.split(";") if part.strip() and part.strip() != name})
+    if aliases:
+        result["aliases"] = aliases[:32]
     if street := tags.get("addr:street", "").strip():
         result["address"] = " ".join(filter(None, [street, tags.get("addr:housenumber", "").strip()]))
     if result["kind"] == "water":

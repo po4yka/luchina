@@ -11,6 +11,7 @@ import SwiftUI
     let screen: () -> AnyView
 
     static let all: [Tool] = [
+        .alerts,
         .light,
         .whistle,
         .morse,
@@ -32,6 +33,7 @@ import SwiftUI
         .hygieneWater,
         .units,
         .water,
+        .travel,
         .phrasebook,
         .announcements,
         .translation,
@@ -39,6 +41,7 @@ import SwiftUI
         .shelter,
         .books,
         .sharing,
+        .backupCheck,
         .visualizations,
     ]
 }

@@ -47,6 +47,13 @@ class AddressToolTests(unittest.TestCase):
             self.output = output.getvalue()
             return [(*row[1:7], houses(row[7] or b"", positions[row[0] * 2 - 2], positions[row[0] * 2 - 1])) for row in rows]
 
+    def test_georgian_variants(self):
+        self.assertEqual("tbilisi", "თბილისი".translate(tool.GEORGIAN))
+        self.assertEqual("shota rustavelis gamziri", "შოთა რუსთაველის გამზირი".translate(tool.GEORGIAN))
+        self.assertIn("Тифлис", tool.names_of({"name": "თბილისი", "old_name:ru": "Тифлис"})[2])
+        station = tool.osm.entry("n", 8, {"railway": "station", "name": "თბილისი", "alt_name": "Tbilisi;Tiflis"}, (44, 42))
+        self.assertEqual(station["aliases"], ["Tbilisi", "Tiflis"])
+
     def test_collects_points_buildings_and_streets(self):
         file = File()
         street = {"addr:street": "Hauptstraße", "addr:city": "Altdorf", "addr:postcode": "12345"}

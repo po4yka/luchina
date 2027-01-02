@@ -83,6 +83,8 @@ The app saves the plan for each status, message and receipt, so data inside the 
 | All documents | 100 MiB and 200 records |
 | Plan without documents | 16 MiB |
 
+Version 13 of the snapshot adds optional [readings](NOTICES.md#documents-and-recordings) and saved map places. A plan without these fields keeps its earlier format. A reading is part of the encrypted document record. It counts towards the 16 MiB plan limit. The separate PDF has its own size limit. The private search reads the record only while the plan is open. Removing a document also removes its reading. Saved places are part of plan backups and sealed recovery copies.
+
 A document with a renewal date is in the review list from 60 days before this date. The optional reminder uses the same date, and its text names no document.
 
 ### Exposure
@@ -128,6 +130,19 @@ The screen shows the number of photos and the storage in use.
 Version 2 of the file has the text `Luchina.backup.2` and a line break, the length of the sealed plan as 4 bytes, the sealed plan the sealed documents and the sealed photos of belongings, in the order of the plan. The header and the length are authenticated with the plan. Each file has its own tag and its size is in the plan, so a shortened, extended or changed file is refused. The app still reads version 1, which has no documents.
 
 A file backup uses its own random 256-bit key. A family copy uses the key from the recovery code. The restore screen accepts both.
+
+### Check without a replacement
+
+The backup screen has two separate actions. **Choose a file to check** compares a file with the current plan and never changes the plan. **Choose and verify file** is the first step of a replacement. The check also opens from the tools.
+
+- The check reads the complete file, opens the plan with the key and authenticates each document and photo. It does not keep the opened files in memory.
+- The result shows the state date of the copy, the format of the file, the format of the plan and the number of records for each category: the same, only on this iPhone, only in the copy, older in the copy or different. "Older" appears only for records that have their own date: meeting points, supplies, batches and checklists. All fields without their own category are compared together as other data of the plan.
+- The comparison ignores the identity of the iPhones, the restore date and the revision number, because a restore always changes them. It also ignores the closed advice about a copy of the belongings.
+- After a successful check, the app keeps the date and the SHA-256 value of the encrypted file in the app preferences. An export keeps the SHA-256 value of the saved file in the same way. The readiness check shows the file as checked only if the two values are equal. A check of another file does not replace the record of a checked newest file.
+- A file from an earlier app version or from another iPhone has no saved value. The app then says that it cannot confirm that the file is the newest one.
+- The readiness check reads the saved dates again each time it opens, because a check changes no observed data.
+- A lock, a cancellation or an exit from the screen discards the result and records nothing. An incorrect key or a damaged file also records nothing.
+- The check proves that this file opens now with this key. It does not prove that the file stays available.
 
 ## QR code on paper
 

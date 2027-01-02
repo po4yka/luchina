@@ -17,6 +17,8 @@ enum AnnouncementAudio {
 
     @concurrent static func process(
         _ source: Source, language: String, package: InstalledPackage?, store: AnnouncementStore,
+        packages: [InstalledPackage] = [], target: String? = nil,
+        update: (@MainActor @Sendable (AnnouncementDecoder.Update) -> Void)? = nil,
         progress: @MainActor @Sendable (Double, String) -> Void
     ) async throws -> Result {
         try Task.checkCancellation()
@@ -59,12 +61,10 @@ enum AnnouncementAudio {
                 try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: audio.path(percentEncoded: false))
             } catch { throw Problem.storage }
         }
-        var decoder: LiveSpeech?
-        if let model = package?.url(SpeechModels.model), let detector = package?.url(SpeechModels.voiceDetector) {
-            decoder = try? LiveSpeech(model: model.path(percentEncoded: false), voiceDetector: detector.path(percentEncoded: false), language: language)
-        }
+        var decoder = AnnouncementDecoder(language: language, package: package, packages: packages, target: target)
+        let translations = await CaptionTranslations(publish: update)
+        defer { Task { await translations.cancel() } }
         var frames = 0
-        var text = ""
         let maximum = Int(rate * limit)
         while frames < maximum {
             try Task.checkCancellation()
@@ -91,24 +91,27 @@ enum AnnouncementAudio {
                 let count = Int(converted.frameLength)
                 do { try output?.write(from: converted) } catch { throw Problem.storage }
                 frames += count
-                if let current = decoder {
-                    do { text = try current.push(samples: Array(UnsafeBufferPointer(start: start, count: count))) }
-                    catch { decoder = nil; text = "" }
-                }
-                await progress(Double(frames) / rate, text)
+                let previous = decoder.update
+                decoder.consume(Array(UnsafeBufferPointer(start: start, count: count)))
+                if decoder.update != previous { await translations.submit(decoder.update) }
+                await progress(Double(frames) / rate, decoder.draft)
             }
             if buffer == nil { break }
         }
         output?.close()
         guard frames > 0 else { throw Problem.invalid }
         try Task.checkCancellation()
-        let final = try? decoder?.finish().trimmed
+        decoder.consume([], end: true)
         try Task.checkCancellation()
-        let problem: Problem? = if package == nil { nil } else if final == nil { .recognition } else if final?.isEmpty == true { .silent } else { nil }
-        let entry = Announcement(id: id, date: date, language: language, duration: Double(frames) / rate, text: final ?? "")
+        await translations.submit(decoder.update)
+        let result = await translations.finish()
+        try Task.checkCancellation()
+        let problem: Problem? = if decoder.failed { .recognition } else if decoder.text.isEmpty && (decoder.expected || language == "auto" && result.language == "auto") { .silent } else { nil }
+        let entry = Announcement(id: id, date: date, language: result.language, duration: Double(frames) / rate, text: decoder.text,
+                                 captions: result.captions, candidates: result.candidates, target: result.target)
         do {
             if let directory { try store.save(entry, from: directory) }
-            else if let previous, entry.text.isEmpty { return Result(entry: previous, problem: problem) }
+            else if let previous, entry.text.isEmpty || decoder.failed { return Result(entry: previous, problem: problem) }
             else { try store.item(id).write(entry) }
         } catch { throw Problem.storage }
         return Result(entry: entry, problem: problem)

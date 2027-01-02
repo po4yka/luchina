@@ -9,6 +9,7 @@ extension Tool {
         symbol: "text.viewfinder",
         title: { $0.text("Read a notice", table: "Notice") },
         detail: { $0.text("Photograph a notice, a sign or a letter. See its text large, listen to it, and find dates and phone numbers.", table: "Notice") },
+        terms: { $0.text("Documents", table: "Documents") + " PDF OCR " + $0.text("Import file", table: "NoticeImport") },
         screen: { AnyView(NoticeView()) }
     )
 }
@@ -36,7 +37,7 @@ final class NoticeReader {
         (state, photo) = (.badPhoto, nil)
     }
 
-    func read(_ load: () async throws -> Data) async {
+    func read(_ load: () async throws -> Data, package: InstalledPackage? = nil) async {
         number += 1
         let number = number
         (state, photo) = (.reading, nil)
@@ -44,7 +45,20 @@ final class NoticeReader {
             let image = try await NoticeRecognition.prepare(await load())
             guard number == self.number, !Task.isCancelled else { return }
             photo = image
-            let result = try await recognize(image)
+            await scan(image, package: package)
+        } catch {
+            if number == self.number, !Task.isCancelled { state = .badPhoto }
+        }
+    }
+
+    func scan(_ image: CGImage, package: InstalledPackage?) async {
+        number += 1
+        let number = number
+        state = .reading
+        do {
+            let result: NoticeResult
+            if let package { result = try await ScriptRecognition.read(image, package: package) }
+            else { result = try await recognize(image) }
             guard number == self.number, !Task.isCancelled else { return }
             state = .done(result)
         } catch {
@@ -59,6 +73,7 @@ final class NoticeDetails {
     var language: String
     private(set) var voice: AVSpeechSynthesisVoice?
     private(set) var isVoiceKnown = false
+    private(set) var traces: [TranslationTrace?] = []
     private(set) var translations: [Translator.Output] = []
     private(set) var isTranslating = false
     let translator: Translator
@@ -71,11 +86,19 @@ final class NoticeDetails {
         language = text.language ?? ""
     }
 
+    func restore(_ outputs: [String?], language: String, traces: [TranslationTrace?]? = nil) {
+        self.traces = traces ?? []
+        guard outputs.count == text.blocks.count else { return }
+        self.language = language
+        translations = outputs.map { $0.map(Translator.Output.done) ?? .failed }
+    }
+
     func prepare(for app: AppLocale, speaker: PhraseSpeaker) async {
         guard prepared != language else { return }
         speaker.stop()
         stopTranslation()
         translations = []
+        traces = []
         let language = language
         async let voices: Void = findVoice()
         if !language.isEmpty, language != app.language.rawValue { await translator.check(language, app.language.rawValue) }
@@ -99,6 +122,7 @@ final class NoticeDetails {
     func startTranslation(app: AppLocale, finished: @escaping () -> Void) {
         stopTranslation()
         (translations, isTranslating) = ([], true)
+        traces = []
         work = Task {
             for block in text.blocks {
                 let output = await translate(block.text, app: app)
@@ -113,11 +137,20 @@ final class NoticeDetails {
 
     private func translate(_ text: String, app: AppLocale) async -> Translator.Output {
         var results: [String] = []
+        var trace: TranslationTrace?
+        var english = [String]()
+        defer { if !Task.isCancelled { traces.append(trace) } }
         for part in Self.parts(text) {
             await translator.translate(part, from: language, to: app.language.rawValue)
             guard !Task.isCancelled, case let .done(result) = translator.output else { return translator.output }
             results.append(result)
+            if let partTrace = translator.trace {
+                if trace == nil { trace = partTrace }
+                if let intermediate = partTrace.intermediate { english.append(intermediate) }
+                if !partTrace.dictionary { trace?.dictionary = false }
+            }
         }
+        if !english.isEmpty { trace?.intermediate = english.joined(separator: " ") }
         return .done(results.joined(separator: " "))
     }
 
@@ -148,6 +181,9 @@ struct NoticeView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var phase
     @State private var reader = NoticeReader()
+    @State private var input = NoticeInput()
+    @State private var script = ""
+    private let packages = PackageStore.shared
     @State private var details: NoticeDetails?
     @State private var speaker = PhraseSpeaker()
     @State private var selection: PhotosPickerItem?
@@ -163,6 +199,8 @@ struct NoticeView: View {
             switch reader.state {
             case .idle:
                 source
+                NoticeSources(input: input)
+                scripts
                 Section { limits }
             case .reading:
                 Section { ProgressView(app.text("Reading the text…", table: "Notice")).frame(maxWidth: .infinity, minHeight: 88).accessibilityIdentifier("notice.reading") }
@@ -179,11 +217,21 @@ struct NoticeView: View {
                         .accessibilityIdentifier("notice.official")
                     if text.unreadParts > 0 {
                         DetailLabel(title: app.text("The app did not read all of the text", table: "Notice"),
-                                    detail: app.text("The photo has more text. The app cannot read some alphabets, for example Georgian.", table: "Notice"), symbol: "exclamationmark.triangle", color: .orange)
+                                    detail: app.text("Take the photo again from a shorter distance, straight and in good light.", table: "Notice"), symbol: "exclamationmark.triangle", color: .orange)
                             .accessibilityIdentifier("notice.partial")
                     }
                 }
-                if let details { NoticeContent(details: details, speaker: speaker) }
+                scripts
+                if let details {
+                    NoticeContent(details: details, speaker: speaker)
+                    if let image = reader.photo {
+                        NavigationLink {
+                            NoticeFromPhoto(image: image, details: details)
+                        } label: {
+                            Label(app.text("Save", table: "Localizable") + " · " + app.text("Documents", table: "Documents"), systemImage: "lock.doc")
+                        }.accessibilityIdentifier("notice.save")
+                    }
+                }
                 source
                 Section { limits }
             case .done(.empty):
@@ -191,11 +239,12 @@ struct NoticeView: View {
                         app.text("Take the photo again from a shorter distance, straight and in good light.", table: "Notice"), id: "notice.empty")
             case .done(.unknownScript):
                 message(app.text("The app cannot read this text", table: "Notice"),
-                        app.text("iOS does not read this alphabet, for example Georgian, or the photo is not clear. Ask a person who reads this language.", table: "Notice"), id: "notice.script")
+                        app.text("Take the photo again from a shorter distance, straight and in good light.", table: "Notice"), id: "notice.script")
             case .badPhoto:
                 message(app.text("The app cannot read this photo. Try another one.", table: "Notice"), nil, id: "notice.badPhoto")
             }
         }
+        .modifier(NoticeImportPresentation(input: input, script: script))
         .navigationTitle(app.text("Read a notice", table: "Notice"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton { speaker.stop() } } }
@@ -247,7 +296,7 @@ struct NoticeView: View {
     private func read(_ load: @escaping () async throws -> Data) {
         speaker.stop()
         work?.cancel()
-        work = Task { await reader.read(load) }
+        work = Task { await reader.read(load, package: packages.installed[script]) }
     }
 
     @ViewBuilder private var source: some View {
@@ -275,10 +324,34 @@ struct NoticeView: View {
         }
     }
 
+    private var scripts: some View {
+        Section {
+            Picker(app.text("Language of the notice", table: "Notice"), selection: $script) {
+                Text("Vision").tag("")
+                ForEach(packages.installed.values.filter { $0.manifest.type == .ocr }.sorted { $0.id < $1.id }) { package in
+                    let code = package.manifest.languages?.first ?? ""
+                    Text("Tesseract · " + (app.currentLocale.localizedString(forLanguageCode: code) ?? code)).tag(package.id)
+                }
+            }
+            .accessibilityIdentifier("notice.scriptPicker")
+            .onChange(of: script) { _, _ in
+                guard let image = reader.photo else { return }
+                speaker.stop()
+                work?.cancel()
+                work = Task { await reader.scan(image, package: packages.installed[script]) }
+            }
+            .onChange(of: packages.installed) { _, installed in
+                if installed[script] == nil { script = "" }
+            }
+            NavigationLink { PackagesView() } label: {
+                Label(app.text("Offline packages", table: "Packages") + " · OCR", systemImage: "text.viewfinder")
+            }
+        }
+    }
+
     @ViewBuilder private var limits: some View {
-        Label(app.text("Works without internet. The app reads printed text in Latin, Cyrillic, Arabic, Chinese, Japanese, Korean, Thai and Hindi letters. It cannot read Georgian, Armenian, Greek or Hebrew.", table: "Notice"),
-              systemImage: "character.magnify").accessibilityIdentifier("notice.limits")
-        Label(app.text("The app does not save the photo or the text. It removes them when you leave this screen or the app.", table: "Notice"), systemImage: "hand.raised")
+        Label("Vision · Tesseract", systemImage: "character.magnify").accessibilityIdentifier("notice.limits")
+        Label(app.text("Documents are encrypted on this iPhone. They are not in iPhone backups. A backup file from this app includes them.", table: "Documents"), systemImage: "hand.raised")
             .accessibilityIdentifier("notice.privacy")
     }
 
@@ -309,6 +382,7 @@ struct NoticeView: View {
             .accessibilityIdentifier(id)
         }
         photo
+        scripts
         source
         Section { limits }
     }
@@ -363,6 +437,7 @@ private struct NoticeContent: View {
     var body: some View {
         words
         facts
+        NoticeHighlights(blocks: text.blocks)
         if !language.isEmpty, language != app.language.rawValue { NoticeTranslation(details: details) }
     }
 
@@ -493,6 +568,7 @@ private struct NoticeContent: View {
 struct NoticeTranslation: View {
     @Environment(\.appLocale) private var app
     let details: NoticeDetails
+    var controlsOnly = false
 
     private var language: String { details.language }
     private var translator: Translator { details.translator }
@@ -500,9 +576,14 @@ struct NoticeTranslation: View {
 
     var body: some View {
         Section {
+            TranslatorLink(source: language, target: app.language.rawValue)
+                .task(id: TranslationChoices.shared.revision(language, app.language.rawValue)) {
+                    if !details.isTranslating { await translator.check(language, app.language.rawValue) }
+                }
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
             case .unsupported:
+                if Translator.hasPackage(language, app.language.rawValue) { NavigationLink("OPUS-MT") { PackagesView() } }
                 Text(app.text("iOS cannot translate from \(name(language)) to \(name(app.language.rawValue)) on this iPhone.", table: "Notice")).accessibilityIdentifier("notice.noTranslation")
             case .needsDownload:
                 Text(app.text("These languages are not on this iPhone. Download them while you have internet. Then the translation works offline.", table: "Translation"))
@@ -514,9 +595,10 @@ struct NoticeTranslation: View {
                 }
                 if translator.downloadFailed { Text(app.text("The download did not work.", table: "Notice")) }
             case .ready:
+                Text(Translator.engine(language, app.language.rawValue)).font(.caption)
                 Label(app.translationWarning, systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("notice.machine")
-                if details.translations.isEmpty, !details.isTranslating {
+                if !details.isTranslating {
                     Button(app.text("Translate", table: "Translation"), systemImage: "translate") {
                         details.startTranslation(app: app) {
                             let message = app.text("The translation is ready.", table: "Notice")
@@ -525,18 +607,35 @@ struct NoticeTranslation: View {
                     }
                     .accessibilityIdentifier("notice.translate")
                 }
-                ForEach(details.translations.indices, id: \.self) { index in
-                    VStack(alignment: .leading, spacing: 6) {
-                        if !details.text.isAnnouncement {
-                            Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
-                                .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                if !controlsOnly {
+                    ForEach(details.translations.indices, id: \.self) { index in
+                        VStack(alignment: .leading, spacing: 6) {
+                            if !details.text.isAnnouncement {
+                                Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
+                                    .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                            }
+                            translated(details.translations[index])
+                            if case let .done(result) = details.translations[index] {
+                                TranslationChecks(source: details.text.blocks[index].text, result: result)
+                            }
                         }
-                        translated(details.translations[index])
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("notice.translation.\(index)")
+                        if case let .done(result) = details.translations[index] {
+                            CompareLink(text: details.text.blocks[index].text, result: result, source: language, target: app.language.rawValue,
+                                        trace: details.traces.indices.contains(index) ? details.traces[index] : nil)
+                        }
                     }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier("notice.translation.\(index)")
                 }
-                if details.isTranslating { ProgressView().frame(maxWidth: .infinity) }
+                if details.isTranslating {
+                    ProgressView().frame(maxWidth: .infinity)
+                    Button(app.text("Cancel"), role: .cancel) { details.stopTranslation() }
+                }
+                if !controlsOnly, !details.translations.isEmpty {
+                    NavigationLink(app.text("Translation", table: "Translation")) {
+                        TranslationView(text: details.text.plain, source: language, target: app.language.rawValue)
+                    }
+                }
             }
         } header: {
             Text(app.text("Translation", table: "Translation"))
@@ -551,7 +650,7 @@ struct NoticeTranslation: View {
     }
 }
 
-private struct NoticePhoto: View {
+struct NoticePhoto: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase

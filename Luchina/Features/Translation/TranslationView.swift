@@ -12,6 +12,7 @@ extension Tool {
         symbol: "translate",
         title: { $0.text("Translation", table: "Translation") },
         detail: { $0.text("Translate a text on this iPhone.", table: "Translation") },
+        terms: { $0.text("Translators", table: "Travel") + " Apple Translation OPUS-MT TranslateGemma Tbilisi AI Lab MADLAD" },
         screen: { AnyView(TranslationView()) }
     )
 }
@@ -22,10 +23,15 @@ final class Translator {
     enum Output: Equatable { case none, working, done(String), failed }
 
     struct System {
-        var status: @MainActor (String, String) async -> Pair = { await Translator.status($0, $1) }
-        var translate: @MainActor (String, String, String) async throws -> String = { text, source, target in
-            try await TranslationSession(installedSource: .init(identifier: source), target: .init(identifier: target)).translate(text).targetText
+        var status: @MainActor (String, String) async -> Pair = { source, target in
+            if TranslationChoices.shared.primary(source, target) != .apple { return .ready }
+            return await Translator.status(source, target)
         }
+        var translate: (@MainActor (String, String, String) async throws -> String)?
+    }
+
+    static func appleOnly() -> Translator {
+        Translator(system: System(status: { await Translator.status($0, $1) }))
     }
 
     #if DEBUG
@@ -34,7 +40,27 @@ final class Translator {
 
     static let limit = 1000
 
-    private nonisolated static func status(_ source: String, _ target: String) async -> Pair {
+    static func hasPackage(_ source: String, _ target: String) -> Bool {
+        source == "ka" && ["ru", "en"].contains(target)
+    }
+
+    static func package(_ source: String, _ target: String) -> InstalledPackage? {
+        guard hasPackage(source, target),
+              let package = PackageStore.shared.installed["opus.\(source)-\(target)"],
+              package.manifest.type == .translation, package.manifest.languages == [source, target] else { return nil }
+        return package
+    }
+
+    static func engine(_ source: String, _ target: String) -> String {
+        TranslationChoices.shared.primary(source, target).name
+    }
+
+    static func caption(_ text: String, _ source: String, _ target: String) async -> RoutedTranslation? {
+        guard source != target, await System().status(source, target) == .ready else { return nil }
+        return try? await TranslationChoices.shared.primary(source, target).allParts(text, source, target)
+    }
+
+    nonisolated static func status(_ source: String, _ target: String) async -> Pair {
         switch await LanguageAvailability().status(from: .init(identifier: source), to: .init(identifier: target)) {
         case .installed: .ready
         case .supported: .needsDownload
@@ -49,6 +75,7 @@ final class Translator {
 
     private(set) var pair = Pair.checking
     private(set) var output = Output.none
+    private(set) var trace: TranslationTrace?
     private(set) var download: TranslationSession.Configuration?
     private(set) var downloadFailed = false
     @ObservationIgnored private var languages: [String] = []
@@ -81,6 +108,7 @@ final class Translator {
     func clear() {
         number += 1
         output = .none
+        trace = nil
     }
 
     func stop() {
@@ -108,9 +136,21 @@ final class Translator {
         guard !text.isEmpty, pair == .ready else { return }
         let number = number
         output = .working
-        let result = (try? await system.translate(text, source, target)).map(Output.done) ?? .failed
-        guard number == self.number else { return }
-        output = if case let .done(text) = result, text.trimmed.isEmpty { .failed } else { result }
+        do {
+            let value: String
+            if let translate = system.translate {
+                value = try await translate(text, source, target)
+            } else {
+                let translated = try await TranslationChoices.shared.primary(source, target).run(text, source, target)
+                guard number == self.number, !Task.isCancelled else { return }
+                value = translated.text
+                trace = translated.trace
+            }
+            guard number == self.number else { return }
+            output = value.trimmed.isEmpty ? .failed : .done(value)
+        } catch {
+            if number == self.number { output = .failed }
+        }
     }
 }
 
@@ -123,34 +163,47 @@ struct TranslationView: View {
     @State private var speech = SpeechInput()
     @State private var speaker = PhraseSpeaker()
     @State private var languages: [String] = []
-    @State private var text = ""
+    @State private var text: String
+    @State private var from: String?
+    @State private var to: String?
     @State private var canAnswer = false
+    @State private var checkedRevision: String?
     @State private var work: Task<Void, Never>?
     @FocusState private var isEditing: Bool
 
-    private var source: String { savedSource.isEmpty ? app.language.rawValue : savedSource }
+    init(text: String = "", source: String? = nil, target: String? = nil) {
+        _text = State(initialValue: text)
+        _from = State(initialValue: source)
+        _to = State(initialValue: target)
+    }
+
+    private var source: String { from ?? (savedSource.isEmpty ? app.language.rawValue : savedSource) }
     private var target: String {
-        savedTarget.isEmpty ? Phrasebook.bundled.suggestion(for: app).flatMap { $0 == source ? nil : $0 } ?? (source == "en" ? "de" : "en") : savedTarget
+        if let to { return to }
+        return savedTarget.isEmpty ? Phrasebook.bundled.suggestion(for: app).flatMap { $0 == source ? nil : $0 } ?? (source == "en" ? "de" : "en") : savedTarget
     }
 
     var body: some View {
         List {
             Section {
-                Picker(app.text("From", table: "Translation"), selection: Binding(get: { source }, set: { savedSource = $0 })) { names }
+                Picker(app.text("From", table: "Translation"), selection: Binding(get: { source }, set: { if from == nil { savedSource = $0 } else { from = $0 } })) { names }
                     .accessibilityIdentifier("translation.source")
-                Picker(app.text("To", table: "Translation"), selection: Binding(get: { target }, set: { savedTarget = $0 })) { names }
+                Picker(app.text("To", table: "Translation"), selection: Binding(get: { target }, set: { if to == nil { savedTarget = $0 } else { to = $0 } })) { names }
                     .accessibilityIdentifier("translation.target")
                 Button(app.text("Swap the languages", table: "Translation"), systemImage: "arrow.up.arrow.down") {
                     let (from, to) = (source, target)
-                    (savedSource, savedTarget) = (to, from)
+                    if self.from == nil && self.to == nil { (savedSource, savedTarget) = (to, from) }
+                    else { (self.from, self.to) = (to, from) }
                     if case let .done(result) = translator.output { text = result }
                 }
                 .accessibilityIdentifier("translation.swap")
             }
             .pickerStyle(.navigationLink)
+            if source != target { TranslatorLink(source: source, target: target) }
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
             case .ready:
+                Text(Translator.engine(source, target)).font(.caption)
                 field
                 if canAnswer, SpeechModels.hasRows(for: source, in: .shared), SpeechModels.hasRows(for: target, in: .shared) {
                     Section {
@@ -162,7 +215,13 @@ struct TranslationView: View {
                     }
                 }
             case .needsDownload: languageDownload
-            case .unsupported: unsupported
+            case .unsupported:
+                unsupported
+                if Translator.hasPackage(source, target) {
+                    NavigationLink { PackagesView() } label: {
+                        Label("OPUS-MT · " + app.text("Offline packages", table: "Packages"), systemImage: "arrow.down.circle")
+                    }
+                }
             }
             output
             Section {
@@ -180,14 +239,16 @@ struct TranslationView: View {
             languages = Set(system + Phrasebook.bundled.available + AppLanguage.allCases.map(\.rawValue)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
         }
         .speechInput(speech, language: source)
-        .task(id: source + " " + target) {
+        .task(id: TranslationChoices.shared.revision(source, target)) {
+            let revision = TranslationChoices.shared.revision(source, target)
+            if checkedRevision == revision, case .done = translator.output { return }
             canAnswer = false
             await translator.check(source, target)
             let isReady = await translator.isReady(target, source)
-            if !Task.isCancelled { canAnswer = isReady }
+            if !Task.isCancelled { canAnswer = isReady; checkedRevision = revision }
         }
-        .onChange(of: text) { translator.clear() }
-        .onChange(of: session?.urgent) { if $1 == true { translator.stop() } }
+        .onChange(of: text) { work?.cancel(); translator.clear() }
+        .onChange(of: session?.urgent) { if $1 == true { work?.cancel(); translator.stop() } }
         .onDisappear {
             work?.cancel()
             translator.stop()
@@ -252,8 +313,16 @@ struct TranslationView: View {
     @ViewBuilder private var output: some View {
         switch translator.output {
         case .none: EmptyView()
-        case .working: ProgressView().frame(maxWidth: .infinity)
-        case let .done(result): TranslatedText(speaker: speaker, isRecording: speech.state != .idle, text: result, language: target)
+        case .working:
+            ProgressView().frame(maxWidth: .infinity)
+            Button(app.text("Cancel"), role: .cancel) {
+                work?.cancel()
+                translator.stop()
+            }
+        case let .done(result):
+            CompareLink(text: String(text.trimmed.prefix(Translator.limit)), result: result, source: source, target: target, trace: translator.trace)
+            TranslationChecks(source: text, result: result)
+            TranslatedText(speaker: speaker, isRecording: speech.state != .idle, text: result, language: target)
         case .failed:
             Text(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation")).accessibilityIdentifier("translation.failed")
         }

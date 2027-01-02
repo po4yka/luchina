@@ -9,6 +9,7 @@ final class Conversation {
         let translation: String
         let source: String
         let target: String
+        var trace: TranslationTrace?
     }
 
     private(set) var turns: [Turn] = []
@@ -24,7 +25,7 @@ final class Conversation {
         guard !Task.isCancelled else { return nil }
         await translator.translate(text, from: source, to: target)
         guard !Task.isCancelled, case let .done(translation) = translator.output else { return nil }
-        let turn = Turn(id: turns.count, text: text, translation: translation, source: source, target: target)
+        let turn = Turn(id: turns.count, text: text, translation: translation, source: source, target: target, trace: translator.trace)
         turns.insert(turn, at: 0)
         heard = nil
         return turn
@@ -206,9 +207,11 @@ private struct TurnRows: View {
                 if turn.text.count > Translator.limit {
                     Text(app.text("The app translates only the first \(Translator.limit) characters.", table: "Translation")).font(.footnote)
                 }
+                TranslationChecks(source: turn.text, result: turn.translation)
                 line(turn.translation, turn.target).font(isNewest ? .system(size: size, weight: .bold) : .title3.bold()).accessibilityIdentifier("conversation.translation")
             }
             .id("turn \(turn.id)")
+            CompareLink(text: String(turn.text.trimmed.prefix(Translator.limit)), result: turn.translation, source: turn.source, target: turn.target, trace: turn.trace)
             if voice != nil || !isVoiceKnown {
                 Button(isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"),
                        systemImage: isVoiceKnown ? (isSpeaking ? "stop.fill" : "speaker.wave.2.fill") : "hourglass") {

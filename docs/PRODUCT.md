@@ -18,7 +18,8 @@ This page describes the 0.10 development build. See the [specification](SPECIFIC
 
 - Startup, the family plan, supply estimates and built-in guides need no account or server. Access to private data requires device authentication.
 - The same tools are available in every region. A regional extension can add verified local content and select a site for a manual network check. It cannot restrict the general tools.
-- The user selects the mode. A network observation cannot change the mode or prove the cause of an outage.
+- The user selects the mode. A network observation or a message from a public source cannot change the mode or prove the cause of an outage.
+- This version gets no updates from public sources. When a later version does, the user turns them on and selects the sources. See the [rules](SPECIFICATION.md#public-sources).
 - A missing value stays unknown. An estimate uses the last quantities entered. The user updates them after use. Only the household can estimate its medicine supply.
 - A saved map shows streets, places and routes without internet. It has no live navigation and does not know if a road or a place is open.
 

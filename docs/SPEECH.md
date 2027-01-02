@@ -13,18 +13,19 @@ The app has a fixed list of the languages of the published packages, because it 
 | Translation | The language "From" | The text to translate. The user starts the translation. |
 | Conversation | The language of each person | The translation starts at once, and the app reads it aloud. |
 
-For a talk with another person, use the [conversation](TRANSLATION.md#conversation). The translation uses the framework of iOS, see [Translation](TRANSLATION.md). For Georgian, only the [phrasebook](TRANSLATION.md#georgian) is available.
+For a talk with another person, use the [conversation](TRANSLATION.md#conversation). Both directions need an installed [translator](TRANSLATION.md). The Georgian pilot covers one direction only.
 
 The urgent screen, the emergency cards and the fields for medicines have no speech input. The app never listens without a tap.
 
 ## Spoken announcements
 
-Open **Tools → Spoken announcements**. Select the language that you hear. This selection is independent of the interface and the region. The five packages below cover 13 languages. The app does not detect the language. Download the package before a trip if possible.
+Open **Tools → Spoken announcements**. Select the language that you hear. This selection is independent of the interface and the region. With the [TinyLID package](TRAVEL.md), select **Detect language** to see the likely languages. A short or noisy sample can give the wrong language. Select the correct one and transcribe the saved audio again. Download the package before a trip if possible.
 
 - Tap **Record** and allow the microphone. Tap **Stop recording** to save. The app stops after 10 minutes. It stops the microphone and keeps the audio received so far if you leave the screen, open Urgent or receive a call. Wait for the recording to appear before you lock the phone.
 - Tap **Import audio** to select a file that iOS can decode, for example WAV or M4A. Select a local file for offline use. A file provider can need a connection to get a remote file. The app refuses files longer than 10 minutes. Cancel an import to discard the new copy. The original file does not change.
 - With an installed package, the screen shows the latest words during recording and import. These words can change. The model can omit words or whole phrases, even in a clear recording. Check the complete text against the saved sound, especially numbers, names and places. The app cannot establish that the announcement is authentic.
 - Without the package, save the audio now. Open **Recordings**, select the recording, download the package and tap **Transcribe**. You can also select a different language and try again. A successful transcription replaces the old text. An error or empty result keeps it.
+- **Live translation** translates confirmed phrases to the interface language. Draft words can change. The app saves the original phrase, time interval and translation with the recording. If translation fails, you can still read or replay the original. Tap a time to play that phrase. Select 0.75× for slower playback.
 - Use **Play** to hear the recording. If the announcement is in a different language, tap **Translate** to read it in the interface language. The app also translates emergency messages. The original stays visible. The [translation](TRANSLATION.md) can contain errors. Check names, numbers and instructions against the recording.
 - **Delete recording and text** removes the local copy after confirmation. The files are outside the family plan and remain accessible when the plan is locked. See [Security](SECURITY.md).
 
@@ -51,7 +52,7 @@ A new recording replaces the text in the field. The recording does not hold off 
 | `model.tzf` | One model of TinyASR, uncompressed. The project publishes `.tzf.gz`. |
 | `vad.onnx` | Silero VAD (MIT), uncompressed. Each package has its own copy, because a package must work without other packages. |
 
-Both files are necessary. `languages` is also necessary and has the codes of the model. These five packages have the first nine languages of the interface. The sizes are for the two files, as the user downloads them.
+Both files are necessary. `languages` is also necessary and has the codes of the model. The table lists the five original packages. See the [additional packages](TRAVEL.md). The sizes are for the two files, as the user downloads them.
 
 | Model | Languages | Size |
 | --- | --- | --- |
