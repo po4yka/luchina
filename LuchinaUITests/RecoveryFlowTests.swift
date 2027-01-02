@@ -94,6 +94,90 @@ final class RecoveryFlowTests: XCTestCase {
         XCTAssertTrue(documentName.appears())
     }
 
+    private func readDocument() {
+        tap(any("documents.item"))
+        tap(any("document.read"))
+        XCTAssertTrue(any("document.preview").appears(timeout: 90))
+    }
+
+    private func lockWithRhythm() {
+        app.buttons["public.urgent"].firstMatch.tap()
+        XCTAssertTrue(any("public.close").appears())
+        tap(app.buttons["guide.cpr-adult"])
+        let next = app.buttons["guide.next"]
+        XCTAssertTrue(next.appears())
+        for _ in 0 ..< 4 { next.tap() }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].appears())
+        app.buttons["guide.rhythm"].tap()
+        for _ in 0 ..< 3 where !any("public.close").isHittable { app.navigationBars.buttons.firstMatch.tap() }
+        XCTAssertTrue(any("public.close").becomesHittable(timeout: 8))
+        any("public.close").tap()
+        XCTAssertTrue(any("public.urgent").becomesHittable(timeout: 8))
+    }
+
+    private func checkReaderIsClosed() {
+        capture("reader-after-lock")
+        XCTAssertFalse(any("document.preview").exists)
+        XCTAssertFalse(any("document.page").exists)
+        XCTAssertFalse(any("document.ocr").exists)
+    }
+
+    func testBackgroundClosesTheDocumentReaderAndItsPhoto() {
+        launch()
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        readDocument()
+        any("document.preview").tap()
+        XCTAssertTrue(any("notice.closePhoto").appears())
+        lock(any("notice.closePhoto"), any("document.preview"), any("document.page"), documentName)
+    }
+
+    func testRhythmClosesTheDocumentReaderInTheFamilyTab() {
+        launch()
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        readDocument()
+        lockWithRhythm()
+        checkReaderIsClosed()
+    }
+
+    private func openReaderInTheNowTab() {
+        launch()
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        app.openTab(0)
+        tap(any("now.mode"))
+        app.buttons["Evacuation"].tap()
+        tap(any("now.leaving"))
+        tap(any("leaving.pace.prepared"))
+        tap(any("leaving.documents"))
+        readDocument()
+    }
+
+    func testRhythmClosesTheDocumentReaderInTheNowTab() {
+        openReaderInTheNowTab()
+        lockWithRhythm()
+        XCTAssertTrue(any("private.unlock").appears())
+        checkReaderIsClosed()
+        tap(any("private.unlock"))
+        XCTAssertTrue(any("document.read").appears())
+    }
+
+    func testRhythmClosesTheTranslationOfADocument() {
+        openReaderInTheNowTab()
+        tap(app.buttons["Compare with the original"].firstMatch)
+        XCTAssertTrue(app.navigationBars["Translation"].appears())
+        capture("translation")
+        lockWithRhythm()
+        XCTAssertTrue(any("private.unlock").appears())
+        XCTAssertFalse(app.navigationBars["Translation"].exists)
+        checkReaderIsClosed()
+    }
+
     func testLockClosesTheShareSheet() {
         launch()
         openFamily()

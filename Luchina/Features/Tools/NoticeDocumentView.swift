@@ -77,7 +77,7 @@ struct NoticeDocumentView: View {
                         Label(app.text("The app did not read all of the text", table: "Notice"), systemImage: "exclamationmark.triangle")
                     }
                     if !current.blocks.isEmpty {
-                        NoticeHighlights(blocks: current.blocks, page: page + 1) { index in
+                        NoticeHighlights(blocks: current.blocks, page: page + 1, document: existing?.id) { index in
                             scroll.scrollTo(index, anchor: .center)
                         }.id("page-\(page)")
                     } else { Text(app.text("No text found in this photo", table: "Notice")) }
@@ -215,7 +215,7 @@ struct NoticeDocumentView: View {
                         TranslationChecks(source: block.text, result: result)
                     }
                     NavigationLink(app.text("Compare with the original", table: "Travel")) {
-                        TranslationView(text: block.text, source: details.language, target: app.language.rawValue)
+                        TranslationView(text: block.text, source: details.language, target: app.language.rawValue).closes(withDocument: existing?.id)
                     }.buttonStyle(.borderless)
                 }.id(index - range.lowerBound)
             }
