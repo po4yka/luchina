@@ -1,7 +1,7 @@
 """Shared operations on the meshes of the bodies, the clothes and the equipment."""
 import numpy as np
 
-from body_textures import unit
+from body_textures import ramp, unit
 
 
 def turn(axis, angle):
@@ -138,6 +138,25 @@ def refine(part, chosen):
         return out
     return Part(part.name, np.array(points), faces, uvs, grow(part.weights), {k: grow(d) for k, d in part.deltas.items()},
                 None if part.labels is None else np.array(labels, object))
+
+
+def wrinkle(body, part):
+    """Folds that follow a bent knee, elbow or hip. They grow with the same correction shape as the joint."""
+    k = body.scale
+    normal = normals(part.points, part.triangles)
+    for name, joint, end, wave, reach in (("KneeFlex", "lowerleg01", "foot", 0.042, 0.11), ("ElbowFlex", "lowerarm01", "wrist", 0.036, 0.085),
+                                          ("HipFlex", "upperleg01", "lowerleg01", 0.05, 0.12)):
+        for side in "LR":
+            center, way = body.at(f"{joint}.{side}"), unit(body.at(f"{end}.{side}") - body.at(f"{joint}.{side}"))
+            offset = part.points - center
+            along = offset @ way
+            across = np.linalg.norm(offset - along[:, None] * way, axis=1)
+            face = 0.35 + 0.65 * ramp(offset[:, 2] * (-1 if name == "KneeFlex" else 1), -0.02 * k, 0.04 * k)
+            window = np.exp(-((along / (reach * k)) ** 4)) * (1 - ramp(across, 0.10 * k, 0.14 * k)) * face
+            window *= part.points[:, 0] * center[0] > 0
+            phase = along / (wave * k) * 2 * np.pi + 2.2 * np.sin(np.arctan2(offset[:, 2], offset[:, 0]) * 2 + (side == "L"))
+            d = part.deltas.get(f"{name}{side}", np.zeros_like(part.points))
+            part.deltas[f"{name}{side}"] = d + normal * (0.0045 * k * window * np.maximum(np.sin(phase), -0.35))[:, None]
 
 
 def joined(name, parts):
