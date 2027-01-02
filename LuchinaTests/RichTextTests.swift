@@ -65,8 +65,9 @@ struct RichTextTests {
             #expect(plain.split(whereSeparator: \.isWhitespace).joined(separator: " ") == example.wording, "\(example.name)")
             #expect((rich?.blocks.map(name) ?? ["paragraph"]) == example.blocks, "\(example.name)")
             let speech = rich?.hasTable == true ? "Press." : nil
+            let text = rich?.startsWithAction == false ? "Press.\n\n" + example.text : example.text
             #expect(throws: Never.self, "\(example.name)") {
-                try GuideDocument.load(file(example.text, speech: speech, illustrations: rich?.pictures ?? []), id: "synthetic")
+                try GuideDocument.load(file(text, speech: speech, illustrations: rich?.pictures ?? []), id: "synthetic")
             }
         }
     }
@@ -114,8 +115,8 @@ struct RichTextTests {
 
     @Test func `all bundled texts are valid and a text without markup stays as it is`() throws {
         for (id, data) in GuideLibrary.bundledFiles {
-            #expect(throws: Never.self, "\(id)") { try GuideDocument.load(data, id: id) }
             let document = try GuideDocument.load(data, id: id, bundled: true)
+            #expect(document.hasValidMarkup, "\(id)")
             for (index, step) in document.steps.enumerated() {
                 let names = (step.illustrations ?? []).map(\.name)
                 for text in [step.text] + (step.regional ?? [:]).values.map(\.text) {

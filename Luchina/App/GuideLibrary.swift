@@ -188,7 +188,7 @@ struct GuideDocument: Decodable {
         return true
     }
 
-    private var hasValidMarkup: Bool {
+    var hasValidMarkup: Bool {
         steps.allSatisfy { step in
             let names = (step.illustrations ?? []).map(\.name)
             let texts = [(step.text, false)] + (step.regional ?? [:]).values.map { ($0.text, true) }

@@ -42,8 +42,8 @@ extension RichText.Callout {
 extension RichText.List {
     func label(_ app: AppLocale) -> String {
         items.enumerated().map { index, item in
-            let position = app.text("\(index + 1) of \(items.count)", table: "Belongings")
-            return ([position + ": " + item.line.plain] + [item.nested?.label(app)].compactMap(\.self)).joined(separator: "\n")
+            let position = items.count > 1 ? app.text("\(index + 1) of \(items.count)", table: "Belongings") + ": " : ""
+            return ([position + item.line.plain] + [item.nested?.label(app)].compactMap(\.self)).joined(separator: "\n")
         }.joined(separator: "\n")
     }
 }
@@ -121,8 +121,11 @@ struct RichBlockView: View {
     private func callout(_ kind: RichText.Callout, _ blocks: [RichText.Block]) -> some View {
         let color = neutral ? Color.secondary : kind.color
         return VStack(alignment: .leading, spacing: 8) {
-            Label { Text(kind.title(guide)) } icon: { Image(systemName: kind.symbol).foregroundStyle(color) }
-                .font(.headline)
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: kind.symbol).foregroundStyle(color)
+                Text(kind.title(guide))
+            }
+            .font(.headline)
             ForEach(blocks.indices, id: \.self) { index in
                 switch blocks[index] {
                 case let .paragraph(line): line.text
