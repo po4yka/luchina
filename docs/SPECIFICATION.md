@@ -104,7 +104,22 @@ Only the selected mode and a suggested next action exist in 0.2. The complete mo
 
 Keep personal data encrypted on device. Require user presence for access. Lock in the background and hide personal content in the app switcher. Keep diagnostics voluntary and preview them before sharing. Keep private data out of public packages, probes and lock screen controls. The optional medical card is the only exception. The user enters it and turns on access without authentication. Offer a separate encrypted backup and a tested recovery procedure before release. Document what a former member can still read after revocation. See [Security and privacy](SECURITY.md).
 
-Keep critical guides, family status and diagnostics free of payment checks. Do not promise background exchange, satellite delivery, a live location, a functioning facility or automatic rescue. Exclude diagnosis, dose calculation, claims of medical measurement by phone sensors, food safety classification from images and a public messaging feed.
+Keep critical guides, family status and diagnostics free of payment checks. Do not promise background exchange, satellite delivery, a live location, a functioning facility or automatic rescue. Exclude diagnosis, dose calculation, claims of medical measurement by phone sensors, food safety classification from images and a public messaging feed. A public messaging feed is a place where people post messages to strangers. Updates from selected public sources are not such a feed. They follow the rules below.
+
+### Public sources
+
+These rules apply to each feature that gets alerts, news, measurements or observations from an external public source. They do not apply to the [network check](CONNECTIVITY.md#network-check), which starts only after a tap, or to [packages](PACKAGES.md), which the user downloads on request.
+
+- **SRC-01 Consent** — Updates are off until the user turns them on. The user selects the sources. Before the first request, show each publisher and each host, and say that the host and the network can see the IP address and the time. Ask again before a request to a new host.
+- **SRC-02 Start of an update** — The user can always update manually. After the user turns on automatic updates, the app can update when it is open and the connection returns. Updates in the background have a separate switch, which is also off at first. Each switch stops all later requests of its type.
+- **SRC-03 Data in a request** — Send no household data, position, account, advertising ID or cookie. Get the data for a complete country or region and filter it on the iPhone. If a source needs a more exact area or a value from the user, show that value and send it only after a tap.
+- **SRC-04 Independence** — Startup, Urgent, guides, the plan and calculations never wait for an update. No account, subscription or Luchina server is necessary.
+- **SRC-05 Time and gaps** — Keep the last received data available offline. Show the source, the time of publication, the period of validity and the last successful update of each source. Say that no new message does not mean that there is no danger. Do not promise immediate delivery, because iOS decides when background work runs.
+- **SRC-06 Trust** — Show an external message as the text of its publisher, with a link to the original. Do not show it as a Luchina guide or a signed bulletin. Keep conflicting reports visible. A message cannot change the mode, start a call, declare an emergency or say that a place or a return home is safe.
+- **SRC-07 Forwarded data** — Mark data from another iPhone as forwarded. Keep the original source and time. Call it verified only if the iPhone checked a signature of the original publisher.
+- **SRC-08 Rights** — Before you add a source, record its owner, terms of use, request limits, license and permitted storage. An RSS feed alone does not give permission to store or forward complete articles. Without that permission, keep only the headline, the facts and the link.
+- **SRC-09 Generated text** — The [rules for a generated text](ANSWERS.md#rules-for-a-generated-text) also apply here. A model can select sentences from the sources, but it cannot rate the danger, confirm a claim or write advice.
+- **SRC-10 Notifications** — Notify only after the user permits it, and only about a new important official message, its important change or its cancellation. Put no household data in the notification.
 
 ## Content and storage targets
 

@@ -62,7 +62,8 @@ The [fridge review](fridge-review.json) covers the full Rust file and its string
 catalog. Remove its remaining comments with the next review of those inputs.
 Use [delete-comment](../.agents/skills/delete-comment/SKILL.md) for each finding.
 See the [core and build](adr/0001-core-and-build.md), [app and data](adr/0002-app-and-data.md),
-[features](adr/0003-feature-decisions.md) and [tests](adr/0004-test-decisions.md) records.
+[features](adr/0003-feature-decisions.md), [tests](adr/0004-test-decisions.md)
+and [public sources](adr/0005-public-sources.md) records.
 
 ### 3D guide coverage
 
