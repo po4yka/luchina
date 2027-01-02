@@ -99,7 +99,7 @@ struct ReadinessLine: Identifiable, Equatable {
         let lists = ChecklistCatalog.current()
         let due = plan.dueChecks(lists, at: date).count
         if due > 0 { return (app.text("Time to check again — \(due)", table: "Checklists"), .attention) }
-        guard let next = lists.filter({ !$0.isPublic }).compactMap({ plan.nextCheck($0.id) }).min() else {
+        guard let next = (lists + plan.ownLists).filter({ !$0.isPublic }).compactMap({ plan.nextCheck($0.id) }).min() else {
             return (app.text("No saved date of a check", table: "Checklists"), .info)
         }
         return (app.nextCheck(next), .good)

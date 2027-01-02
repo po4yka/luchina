@@ -192,22 +192,26 @@ enum RehearsalStep: String, CaseIterable {
 
 struct RehearsalView: View {
     @Environment(\.appLocale) private var app
-    @State private var done = Set(PublicSettings.store.stringArray(forKey: PublicSettings.rehearsalSteps) ?? [])
+    @State private var failed = false
+    private var store: ChecklistStore { .shared }
     @State private var last = PublicSettings.date(PublicSettings.rehearsalDate)
     @State private var offline: Bool?
 
     var body: some View {
         let hasMap = !PackageStore.shared.savedMaps.isEmpty
+        let done = store.done(ChecklistStore.rehearsal)
         List {
             Section {
                 DetailLabel(title: app.text("Connection"), detail: connection, symbol: offline == true ? "wifi.slash" : "wifi", color: offline == true ? .green : .secondary)
                     .accessibilityIdentifier("rehearsal.connection")
                 ForEach(RehearsalStep.steps(hasMap: hasMap), id: \.self) { step in
-                    Toggle(step.title(app), isOn: Binding(get: { done.contains(step.rawValue) }, set: { on in
-                        if on { done.insert(step.rawValue) } else { done.remove(step.rawValue) }
-                        PublicSettings.store.set(Array(done), forKey: PublicSettings.rehearsalSteps)
-                    })).accessibilityIdentifier("rehearsal.\(step.rawValue)")
+                    // The rehearsal needs each step, so a step cannot be "not needed".
+                    ChecklistRow(id: "rehearsal.\(step.rawValue)", text: step.title(app), detail: nil, mark: done.contains(step.rawValue) ? .done : nil,
+                                 enabled: true, skippable: false) { mark in
+                        do { try store.set(mark, item: step.rawValue, in: ChecklistStore.rehearsal) } catch { failed = true }
+                    }
                 }
+                ClearPublicMarks(list: ChecklistStore.rehearsal)
             } footer: {
                 Text(app.text("Do not send messages and do not call emergency services during the rehearsal. In Airplane Mode this iPhone cannot receive calls.", table: "Experience"))
             }
@@ -215,9 +219,8 @@ struct RehearsalView: View {
                 Button(app.text("Finish the rehearsal", table: "Experience")) {
                     let now = Date.now
                     PublicSettings.store.set(now, forKey: PublicSettings.rehearsalDate)
-                    PublicSettings.store.removeObject(forKey: PublicSettings.rehearsalSteps)
                     last = now
-                    done = []
+                    do { try store.clear(ChecklistStore.rehearsal) } catch { failed = true }
                 }
                 .disabled(!RehearsalStep.canFinish(done, hasMap: hasMap, offline: offline))
                 .accessibilityIdentifier("rehearsal.finish")
@@ -226,6 +229,7 @@ struct RehearsalView: View {
                     ?? app.text("You can finish after all steps while the iPhone has no connection. Then turn off Airplane Mode.", table: "Experience"))
             }
         }
+        .publicMarksAlert($failed)
         // This reads the state of the connection. It sends nothing.
         .task { for await path in NWPathMonitor() { offline = path.status != .satisfied } }
         .navigationTitle(app.text("Rehearsal", table: "Experience"))
