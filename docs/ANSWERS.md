@@ -257,6 +257,8 @@ With the package, the question about drain cleaner on a hand also has sufficient
 
 After this measurement, the authors read the misses, so this is now a used set.
 
+**Correction after the measurement.** On 2 January 2027, the owner asked to correct the order for the button battery. A missing battery, cell or magnet with a child now shows `swallowed-battery-magnet` first. A battery of a phone does not hide the guide for a missing child. The tests have other sentences than the set. The table shows the version before this correction and does not measure it.
+
 ### Independent measurement of 1 January 2027
 
 A fifth set of 200 questions in English and 200 in Russian ran one time on commit `4aaa1a0c`, without and with the package for the [search by meaning](#search-by-meaning). This is the earlier measurement. The set was not used to select a rule or a number. Language models wrote the questions and their labels. They saw only the list of guides, the steps of the guides and the pages of the books, not the code and not the earlier sets. They marked about 13 labels in English and 18 in Russian as doubtful. No person compared the labels with the guides. The questions are in [independent-5-en.json](../LuchinaTests/Fixtures/independent-5-en.json) and [independent-5-ru.json](../LuchinaTests/Fixtures/independent-5-ru.json).

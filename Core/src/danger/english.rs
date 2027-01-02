@@ -19,6 +19,9 @@ pub(super) const GENERAL: [Part; 4] = [
 const CHILD: &str = "child- kid kids baby babys toddler- infant- son daughter grandson granddaughter nephew niece boy girl little_one youngest my_2- my_3- yr_old year_old yo month_old";
 const PERSON: &str = "he she they him her them hes shes someone somebody friend- mate roommate flatmate neighbour- neighbor- colleague- coworker- man woman guy lady boy girl wife husband partner boyfriend girlfriend mum mom mother mums moms dad dads father sister brother son daughter child- kid kids baby toddler- grandma grandpa granny grandad nan uncle aunt cousin patient worker- teenager jack";
 const SWALLOWED: &str = "downed munched nibbled bitten_into we_ate swig- swigged i_ate she_ate he_ate eating_a chugged drank has_drunk had_drunk swallow- gulp- ate eaten chewed chewing sipped sip sucked sucking licked licking downed necked scoffed ingested took_a_swig in_his_mouth in_her_mouth in_their_mouth got_into we_fried we_cooked";
+const SMALL_BATTERY: &str = "button_battery button_batteries coin_battery coin_batteries coin_cell coin_cells button_cell button_cells round_battery round_cell little_battery small_battery tiny_battery magnet magnets";
+const LOST: &str = "missing gone vanished disappeared lost nowhere cant_find cannot_find fell_out";
+const THROAT: &str = "drool- dribbl- slobber- gag gags gagging cough- choking retching wont_swallow cant_swallow cannot_swallow not_swallow not_swallowing wont_eat refuses_food refusing_food refuses_to_eat throat_hurts sore_throat chest_hurts";
 const HOUSEHOLD: &str = "toilet_cleaners bathroom_cleaners cleaning_products unblocker brake_fluid windscreen_wash screenwash engine_coolant coolant meths moonshine bootleg plant_food fertiliser fertilizer bleach detergent cleaner drain_cleaner drain_unblocker unblocker descaler antifreeze paint_thinner thinner- turps turpentine white_spirit petrol gasoline kerosene paraffin lamp_oil lighter_fluid weedkiller weed_killer pesticide- insecticide- rat_poison mouse_poison slug_pellets pellets dishwasher_tablet- dishwasher_pod- laundry_pod- laundry_capsule- detergent_pod- washing_liquid washing_up_liquid fabric_softener ammonia acid lye caustic perfume aftershave mouthwash sanitiser sanitizer nail_polish acetone methanol vape e_liquid nicotine essential_oil- under_the_sink cleaning_product- cleaning_stuff cleaning_liquid toilet_cleaner oven_cleaner disinfectant chemical-";
 const MEDICINE: &str = "pill pills tablet- medicine- medication- meds paracetamol tylenol ibuprofen aspirin sleeping_pills painkiller- antidepressant- capsule- blister_pack";
 const ILL: &str = "feel_sick heads_are_pounding heads_hurt heads_ache slumped cramps the_runs blurred_vision blurry_vision head_is_splitting splitting_head legs_gave_way legs_have_stopped legs_dont_work collapsed cherry_red headache- head_hurts head_aches head_is_pounding pounding_head banging_head dizzy dizziness nausea nauseous sick vomit- throwing_up threw_up throws_up puking woozy faint fainted sleepy drowsy lightheaded light_headed floppy limp groggy feel_weak so_weak";
@@ -76,11 +79,28 @@ pub(super) const CASES: &[Case] = &[
     (
         "swallowed-battery-magnet",
         &[
-            &[
-                "button_battery button_batteries coin_battery coin_cell button_cell round_battery little_battery small_battery flat_battery magnet magnets",
-            ],
-            &[SWALLOWED, "missing gone cant_find empty"],
+            &[SMALL_BATTERY, "flat_battery"],
+            &[SWALLOWED],
             &[CHILD, PERSON],
+        ],
+    ),
+    (
+        "swallowed-battery-magnet",
+        &[
+            &[SMALL_BATTERY],
+            &[LOST, "empty"],
+            &[CHILD, PERSON],
+            &[WITHOUT, "phone phones"],
+        ],
+    ),
+    (
+        "swallowed-battery-magnet",
+        &[
+            &["battery batteries cell cells magnet magnets"],
+            &[LOST],
+            &[CHILD],
+            &[THROAT],
+            &[WITHOUT, "phone phones"],
         ],
     ),
     (
