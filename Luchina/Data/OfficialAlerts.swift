@@ -36,92 +36,27 @@ extension AlertMessage {
         let english = matching("en")
         return english.isEmpty ? infos.filter { $0.language == infos.first?.language } : english
     }
+
+    func info(for language: AppLanguage, at date: Date) -> AlertInfo? {
+        let own = infos(for: language)
+        return own.first { $0.start <= date && date < $0.end } ?? own.first { date < $0.end } ?? own.first
+    }
 }
 
-@Observable @MainActor
-final class OfficialAlerts {
-    static let shared = OfficialAlerts()
+enum OfficialAlerts {
+    @MainActor static let finland = SourceStore(source: .finnishWeather, read: read)
 
-    let source: PublicSource
-    private(set) var copy: SourceCopy<AlertBook>?
-    private(set) var error: SourceError?
-    private(set) var isUnreadable = false
-    private var task: Task<Void, Never>?
-    private let consents: SourceConsents
-    @ObservationIgnored private let client: SourceClient
-    @ObservationIgnored private let file: LocalFile<SourceCopy<AlertBook>>
-
-    init(source: PublicSource = .finnishWeather, consents: SourceConsents = .shared, client: SourceClient = SourceClient(),
-         file: LocalFile<SourceCopy<AlertBook>> = LocalFile("OfficialAlerts")) {
-        self.source = source
-        self.consents = consents
-        self.client = client
-        self.file = file
+    @Sendable static func read(data: Data, book: AlertBook?) throws -> AlertBook {
+        try addAlerts(book: book, feed: readAlerts(data: data), now: Int64(Date.now.timeIntervalSince1970))
     }
+}
 
-    var isAllowed: Bool { consents.allows(source) }
-    var isUpdating: Bool { task != nil }
-
+extension SourceStore<AlertBook> {
     func list(at date: Date) -> [ListedAlert] {
         copy.map { listAlerts(book: $0.value, now: Int64(date.timeIntervalSince1970)) } ?? []
     }
+}
 
-    func load() {
-        guard copy == nil else { return }
-        do {
-            copy = try file.read()
-            isUnreadable = false
-        } catch { isUnreadable = true }
-    }
-
-    func allowAndUpdate() async {
-        do { try consents.allow(source) } catch {
-            self.error = .notSaved
-            return
-        }
-        await update()
-    }
-
-    func stop() {
-        task?.cancel()
-        task = nil
-        error = nil
-        do { try consents.withdraw(source) } catch { self.error = .notSaved }
-    }
-
-    func update() async {
-        guard task == nil else { return }
-        load()
-        error = nil
-        let running = Task { await run() }
-        task = running
-        await running.value
-        if task == running { task = nil }
-    }
-
-    func delete() {
-        task?.cancel()
-        task = nil
-        do {
-            try file.delete()
-            copy = nil
-            error = nil
-            isUnreadable = false
-        } catch { self.error = .notSaved }
-    }
-
-    private func run() async {
-        do {
-            let next = try await client.update(source, copy: copy, consents: consents) { data, book in
-                try addAlerts(book: book, feed: readAlerts(data: data), now: Int64(Date.now.timeIntervalSince1970))
-            }
-            guard !Task.isCancelled, isAllowed else { return }
-            do { try file.write(next) } catch { throw SourceError.notSaved }
-            copy = next
-            isUnreadable = false
-        } catch {
-            let error = SourceError(error)
-            if error != .cancelled, !Task.isCancelled { self.error = error }
-        }
-    }
+extension ListedAlert: Identifiable {
+    public var id: [String] { [alert.message.sender, alert.message.identifier] }
 }

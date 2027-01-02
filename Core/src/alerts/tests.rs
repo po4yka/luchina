@@ -21,7 +21,6 @@ fn message(identifier: &str, kind: AlertKind, sent: i64, replaces: &[&str]) -> A
         .map(|identifier| AlertReference {
             sender: message.sender.clone(),
             identifier: (*identifier).to_owned(),
-            sent,
         })
         .collect();
     for info in &mut message.infos {
@@ -58,7 +57,7 @@ fn recorded_feed() {
         first
             .references
             .iter()
-            .all(|item| item.sender == first.sender && item.sent < first.sent)
+            .all(|item| item.sender == first.sender && item.identifier != first.identifier)
     );
     assert!(
         first
@@ -178,6 +177,89 @@ fn cancelled_update_does_not_revive_the_original() {
     assert_eq!(
         states(&book, NOW),
         [("new".to_owned(), AlertState::Cancelled { sent: NOW })]
+    );
+}
+
+#[test]
+fn a_cancelled_or_replaced_warning_never_returns() {
+    let mut old = message("old", AlertKind::Alert, NOW - 20, &[]);
+    for info in &mut old.infos {
+        info.expires = NOW + 30 * DAY;
+    }
+    let mut cancel = message("cancel", AlertKind::Cancel, NOW - 10, &["old"]);
+    cancel.infos.clear();
+    let book = add_alerts(None, feed(NOW, vec![old.clone(), cancel]), NOW);
+    let middle = message("middle", AlertKind::Update, NOW - 15, &["old"]);
+    let last = message("last", AlertKind::Update, NOW - 10, &["middle"]);
+    let chain = add_alerts(None, feed(NOW, vec![last, old, middle]), NOW);
+    for day in [8, 20, 29] {
+        let now = NOW + day * DAY;
+        let book = add_alerts(Some(book.clone()), feed(now, vec![]), now);
+        assert_eq!(
+            states(&book, now),
+            [("old".to_owned(), AlertState::Cancelled { sent: NOW - 10 })]
+        );
+        let chain = add_alerts(Some(chain.clone()), feed(now, vec![]), now);
+        assert_eq!(
+            states(&chain, now),
+            [("last".to_owned(), AlertState::Expired)]
+        );
+    }
+    let now = NOW + 38 * DAY;
+    for book in [book, chain] {
+        assert!(
+            add_alerts(Some(book), feed(now, vec![]), now)
+                .alerts
+                .is_empty()
+        );
+    }
+}
+
+#[test]
+fn a_cancellation_with_damaged_details_still_works() {
+    let period = "<expires>2027-01-03T04:00:00+02:00</expires>";
+    let sent = ",2027-01-02T11:11:04+02:00</references>";
+    for (from, to) in [
+        (period, "<expires>2027-01-02T14:00:00+02:00</expires>"),
+        (period, ""),
+        (sent, ",2027</references>"),
+    ] {
+        let text = SYNTHETIC_CANCEL.replace(from, to);
+        assert_ne!(text, SYNTHETIC_CANCEL);
+        let cancel = read_alerts(text.as_bytes()).unwrap();
+        assert_eq!((cancel.messages.len(), cancel.damaged), (1, 0), "{to}");
+        let book = add_alerts(None, recorded(), NOW);
+        let book = add_alerts(Some(book), cancel, NOW + HOUR);
+        assert!(
+            states(&book, NOW + HOUR)
+                .iter()
+                .any(|(_, state)| matches!(state, AlertState::Cancelled { .. }))
+        );
+    }
+    let text = SYNTHETIC_CANCEL.replace(sent, "</references>").replace(
+        "<references>urn:oid:2.49.0.0.246.0,",
+        "<references>urn:oid:2.49.0.0.246.0 ",
+    );
+    let feed = read_alerts(text.as_bytes()).unwrap();
+    assert_eq!((feed.messages.len(), feed.damaged), (0, 1));
+}
+
+#[test]
+fn a_warning_is_in_effect_only_during_one_of_its_periods() {
+    let mut warning = message("a", AlertKind::Alert, NOW, &[]);
+    warning.infos.truncate(2);
+    (warning.infos[0].onset, warning.infos[0].expires) = (NOW, NOW + HOUR);
+    (warning.infos[1].onset, warning.infos[1].expires) = (NOW + 3 * HOUR, NOW + 4 * HOUR);
+    let book = add_alerts(None, feed(NOW, vec![warning]), NOW);
+    let state = |hours| states(&book, NOW + hours * HOUR)[0].1;
+    assert_eq!(
+        [state(0), state(1), state(3), state(4)],
+        [
+            AlertState::InEffect,
+            AlertState::Later,
+            AlertState::InEffect,
+            AlertState::Expired
+        ]
     );
 }
 

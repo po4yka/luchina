@@ -8,7 +8,7 @@ struct OfficialAlertTests {
     private let folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
     private let source: PublicSource
     private let consents: SourceConsents
-    private let alerts: OfficialAlerts
+    private let alerts: SourceStore<AlertBook>
 
     private static func fixture(_ name: String) throws -> Data {
         final class Marker {}
@@ -19,14 +19,14 @@ struct OfficialAlertTests {
         server = try PackageServer()
         source = try .finnishWeather(feed: #require(URL(string: server.address + "/alerts")))
         consents = SourceConsents(file: LocalFile(folder: folder.appending(path: "Consents")))
-        alerts = OfficialAlerts(source: source, consents: consents, client: SourceClient(timeout: 5, total: 10),
-                                file: LocalFile(folder: folder.appending(path: "Alerts")))
+        alerts = SourceStore(source: source, consents: consents, client: SourceClient(timeout: 5, total: 10),
+                             file: LocalFile(folder: folder.appending(path: "Alerts")), read: OfficialAlerts.read)
         try server.set("/alerts", Self.fixture("fmi-alerts"))
     }
 
-    private func reopened() -> OfficialAlerts {
-        let next = OfficialAlerts(source: source, consents: SourceConsents(file: LocalFile(folder: folder.appending(path: "Consents"))),
-                                  client: SourceClient(timeout: 5, total: 10), file: LocalFile(folder: folder.appending(path: "Alerts")))
+    private func reopened() -> SourceStore<AlertBook> {
+        let next = SourceStore(source: source, consents: SourceConsents(file: LocalFile(folder: folder.appending(path: "Consents"))),
+                               client: SourceClient(timeout: 5, total: 10), file: LocalFile(folder: folder.appending(path: "Alerts")), read: OfficialAlerts.read)
         next.load()
         return next
     }
@@ -143,6 +143,39 @@ struct OfficialAlertTests {
         #expect(list.count == 5)
         #expect(list.first { $0.alert.message.identifier == cancel.references[0].identifier }?.state == .cancelled(sent: cancel.sent))
         #expect(list.allSatisfy { !$0.alert.inLatestFeed })
+    }
+
+    @Test func `a second publisher with another format has its own consent and copy`() async throws {
+        struct Quakes: Codable, Equatable { var places: [String] }
+        server.set("/quakes", Data(#"{"places":["Test"]}"#.utf8))
+        let other = try PublicSource(id: "quakes", publisher: "Another publisher", region: "US", feed: #require(URL(string: server.address + "/quakes")),
+                                     page: source.page, license: "", licensePage: source.page, linkDomains: [], limit: 1000)
+        let quakes = SourceStore<Quakes>(source: other, consents: consents, client: SourceClient(timeout: 5, total: 10),
+                                         file: LocalFile(folder: folder.appending(path: "Quakes"))) { data, _ in try JSONDecoder().decode(Quakes.self, from: data) }
+        await alerts.allowAndUpdate()
+        await quakes.update()
+        #expect(quakes.error == .noConsent)
+        #expect(server.requests.map(\.path) == ["/alerts"])
+        await quakes.allowAndUpdate()
+        #expect(quakes.copy?.value == Quakes(places: ["Test"]))
+        alerts.stop()
+        alerts.delete()
+        #expect(quakes.isAllowed)
+        await quakes.update()
+        #expect(quakes.error == nil)
+        #expect(quakes.copy?.value == Quakes(places: ["Test"]))
+    }
+
+    @Test func `a warning with several periods shows the one that applies`() throws {
+        var message = try #require(readAlerts(data: Self.fixture("fmi-alerts")).messages.first)
+        var first = try #require(message.infos(for: .english).first)
+        var second = first
+        (first.onset, first.expires) = (100, 200)
+        (second.onset, second.expires) = (300, 400)
+        message.infos = [first, second]
+        for (now, onset) in [(150, 100), (250, 300), (350, 300), (500, 100)] as [(TimeInterval, Int64)] {
+            #expect(message.info(for: .english, at: Date(timeIntervalSince1970: now))?.onset == onset)
+        }
     }
 
     @Test func `damaged storage is reported and a new copy replaces it`() async throws {

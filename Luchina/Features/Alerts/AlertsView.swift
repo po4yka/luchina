@@ -83,7 +83,7 @@ extension AlertInfo {
 struct AlertsView: View {
     @Environment(\.appLocale) private var app
     @State private var deleting = false
-    var alerts = OfficialAlerts.shared
+    var alerts = OfficialAlerts.finland
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
@@ -96,7 +96,7 @@ struct AlertsView: View {
                             .accessibilityIdentifier("alerts.unreadable")
                     }
                 }
-                saved(alerts.list(at: context.date))
+                saved(alerts.list(at: context.date), at: context.date)
                 about
             }
         }
@@ -111,12 +111,24 @@ struct AlertsView: View {
         }
     }
 
+    private func start(_ work: @escaping () async -> Void) {
+        let before = alerts.copy?.updated
+        Task {
+            await work()
+            if let error = alerts.error {
+                AccessibilityNotification.Announcement(error.text(app)).post()
+            } else if let updated = alerts.copy?.updated, updated != before {
+                AccessibilityNotification.Announcement(app.text("Last successful update", table: "Alerts") + ": " + app.timestamp(updated)).post()
+            }
+        }
+    }
+
     private var consent: some View {
         Section {
             LabeledContent(app.text("Publisher", table: "Alerts"), value: alerts.source.publisher)
             LabeledContent(app.text("Country", table: "Alerts"), value: app.regionName(alerts.source.region))
             LabeledContent(app.text("Address", table: "Alerts"), value: alerts.source.host).accessibilityIdentifier("alerts.host")
-            Button(app.text("Allow and update", table: "Alerts"), systemImage: "arrow.clockwise") { Task { await alerts.allowAndUpdate() } }
+            Button(app.text("Allow and update", table: "Alerts"), systemImage: "arrow.clockwise") { start { await alerts.allowAndUpdate() } }
                 .accessibilityIdentifier("alerts.allow")
             failure
         } header: {
@@ -124,11 +136,12 @@ struct AlertsView: View {
         } footer: {
             Text(app.text("The publisher and the network can see your IP address and the time of each request. The app asks for all of the country and sends no location, plan data or cookies. It sends a request only after you tap.", table: "Alerts"))
         }
+        .labelStyle(AlertLabelStyle())
     }
 
     private var update: some View {
         Section {
-            Button { Task { await alerts.update() } } label: {
+            Button { start { await alerts.update() } } label: {
                 HStack {
                     Label(alerts.isUpdating ? app.text("Updating…", table: "Alerts") : app.text("Update now", table: "Alerts"), systemImage: "arrow.clockwise")
                     if alerts.isUpdating { Spacer(); ProgressView().accessibilityHidden(true) }
@@ -139,6 +152,7 @@ struct AlertsView: View {
         } footer: {
             Text(alerts.source.host)
         }
+        .labelStyle(AlertLabelStyle())
     }
 
     @ViewBuilder private var failure: some View {
@@ -147,7 +161,7 @@ struct AlertsView: View {
         }
     }
 
-    @ViewBuilder private func saved(_ list: [ListedAlert]) -> some View {
+    @ViewBuilder private func saved(_ list: [ListedAlert], at date: Date) -> some View {
         if let copy = alerts.copy {
             Section {
                 LabeledContent(app.text("Last successful update", table: "Alerts"), value: app.timestamp(copy.updated)).accessibilityIdentifier("alerts.updated")
@@ -161,9 +175,9 @@ struct AlertsView: View {
                         .accessibilityIdentifier("alerts.empty")
                 }
             }
-            group(app.text("In effect", table: "Alerts"), list.filter { $0.state == .inEffect })
-            group(app.text("Starts later", table: "Alerts"), list.filter { $0.state == .later })
-            group(app.text("Ended or cancelled", table: "Alerts"), list.filter(\.state.hasEnded))
+            group(app.text("In effect", table: "Alerts"), list.filter { $0.state == .inEffect }, at: date)
+            group(app.text("Starts later", table: "Alerts"), list.filter { $0.state == .later }, at: date)
+            group(app.text("Ended or cancelled", table: "Alerts"), list.filter(\.state.hasEnded), at: date)
         } else if !alerts.isUnreadable {
             Section {
                 Label(app.text("No saved warnings. Update when you have a connection.", table: "Alerts"), systemImage: "tray").accessibilityIdentifier("alerts.none")
@@ -171,11 +185,11 @@ struct AlertsView: View {
         }
     }
 
-    @ViewBuilder private func group(_ title: String, _ list: [ListedAlert]) -> some View {
+    @ViewBuilder private func group(_ title: String, _ list: [ListedAlert], at date: Date) -> some View {
         if !list.isEmpty {
             Section(title) {
-                ForEach(list, id: \.alert.message.identifier) { item in
-                    NavigationLink { AlertView(alerts: alerts, item: item) } label: { AlertRow(item: item) }
+                ForEach(list) { item in
+                    NavigationLink { AlertView(alerts: alerts, item: item) } label: { AlertRow(item: item, date: date) }
                         .accessibilityIdentifier("alert.\(item.alert.message.identifier)")
                 }
             }
@@ -199,6 +213,15 @@ struct AlertsView: View {
                 Text(app.text("Luchina has no official source of warnings for other countries yet. A link opens the browser.", table: "Alerts"))
             }
         }
+        .labelStyle(AlertLabelStyle())
+    }
+}
+
+private struct AlertLabelStyle: LabelStyle {
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    func makeBody(configuration: Configuration) -> some View {
+        if textSize.isAccessibilitySize { configuration.title } else { Label(configuration) }
     }
 }
 
@@ -215,12 +238,19 @@ private struct AlertsNotice: View {
 private struct AlertRow: View {
     @Environment(\.appLocale) private var app
     let item: ListedAlert
+    let date: Date
+
+    private func time(_ info: AlertInfo) -> [String] {
+        switch item.state {
+        case .later: [app.text("From \(app.timestamp(info.start))", table: "Alerts")]
+        case .inEffect, .expired: [app.text("Until \(app.timestamp(info.end))", table: "Alerts")]
+        case .cancelled: []
+        }
+    }
 
     var body: some View {
-        if let info = item.alert.message.infos(for: app.language).first {
-            let time = item.state == .later
-                ? app.text("From \(app.timestamp(info.start))", table: "Alerts") : app.text("Until \(app.timestamp(info.end))", table: "Alerts")
-            DetailLabel(title: info.title, detail: ([item.state.title(app), info.severity.title(app), time]
+        if let info = item.alert.message.info(for: app.language, at: date) {
+            DetailLabel(title: info.title, detail: ([item.state.title(app), info.severity.title(app)] + time(info)
                     + (item.alert.inLatestFeed || item.state.hasEnded ? [] : [app.text("Not in the latest list", table: "Alerts")])).joined(separator: " · "),
                 symbol: item.state.symbol, color: item.state.color)
         }
@@ -229,13 +259,13 @@ private struct AlertRow: View {
 
 private struct AlertView: View {
     @Environment(\.appLocale) private var app
-    let alerts: OfficialAlerts
+    let alerts: SourceStore<AlertBook>
     let item: ListedAlert
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            let message = item.alert.message
-            let current = alerts.list(at: context.date).first { $0.alert.message.identifier == message.identifier && $0.alert.message.sender == message.sender }
+            let current = alerts.list(at: context.date).first { $0.id == item.id }
+            let message = (current ?? item).alert.message
             List {
                 Section { AlertsNotice() }
                 Section {
@@ -251,7 +281,7 @@ private struct AlertView: View {
                     if message.kind == .update { Text(app.text("This message replaces an earlier one.", table: "Alerts")) }
                 }
                 ForEach(Array(message.infos(for: app.language).enumerated()), id: \.offset) { _, info in
-                    AlertInfoSection(info: info)
+                    AlertInfoSection(info: info, publisher: alerts.source.publisher, hasEnded: info.end <= context.date && current?.state.hasEnded == false)
                 }
                 Section {
                     LabeledContent(app.text("Publisher", table: "Alerts"), value: alerts.source.publisher)
@@ -303,11 +333,14 @@ private struct AlertView: View {
 private struct AlertInfoSection: View {
     @Environment(\.appLocale) private var app
     let info: AlertInfo
+    let publisher: String
+    let hasEnded: Bool
 
     var body: some View {
         Section {
+            if hasEnded { Label(AlertState.expired.title(app), systemImage: AlertState.expired.symbol) }
             text(info.title).font(.headline).accessibilityIdentifier("alert.headline")
-            ForEach([info.description, info.impacts, info.instruction].compactMap(\.self), id: \.self) { text($0) }
+            ForEach(Array([info.description, info.impacts, info.instruction].compactMap(\.self).enumerated()), id: \.offset) { text($1) }
             Text(info.severity.title(app))
             LabeledContent(app.text("Starts", table: "Alerts"), value: app.timestamp(info.start))
             LabeledContent(app.text("Ends", table: "Alerts"), value: app.timestamp(info.end)).accessibilityIdentifier("alert.end")
@@ -317,6 +350,8 @@ private struct AlertInfoSection: View {
                     text(info.areas.joined(separator: "\n")).foregroundStyle(.secondary)
                 }.accessibilityElement(children: .combine)
             }
+        } header: {
+            Text(publisher)
         }
     }
 

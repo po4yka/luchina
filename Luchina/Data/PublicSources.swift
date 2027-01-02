@@ -86,6 +86,90 @@ final class SourceConsents {
     }
 }
 
+@Observable @MainActor
+final class SourceStore<Value: Codable & Sendable> {
+    typealias Read = @Sendable (Data, Value?) throws -> Value
+
+    let source: PublicSource
+    private(set) var copy: SourceCopy<Value>?
+    private(set) var error: SourceError?
+    private(set) var isUnreadable = false
+    private var task: Task<Void, Never>?
+    private let consents: SourceConsents
+    @ObservationIgnored private let client: SourceClient
+    @ObservationIgnored private let file: LocalFile<SourceCopy<Value>>
+    @ObservationIgnored private let read: Read
+
+    init(source: PublicSource, consents: SourceConsents = .shared, client: SourceClient = SourceClient(),
+         file: LocalFile<SourceCopy<Value>>? = nil, read: @escaping Read) {
+        self.source = source
+        self.consents = consents
+        self.client = client
+        self.file = file ?? LocalFile("PublicSource-" + source.id)
+        self.read = read
+    }
+
+    var isAllowed: Bool { consents.allows(source) }
+    var isUpdating: Bool { task != nil }
+
+    func load() {
+        guard copy == nil else { return }
+        do {
+            copy = try file.read()
+            isUnreadable = false
+        } catch { isUnreadable = true }
+    }
+
+    func allowAndUpdate() async {
+        do { try consents.allow(source) } catch {
+            self.error = .notSaved
+            return
+        }
+        await update()
+    }
+
+    func stop() {
+        task?.cancel()
+        task = nil
+        error = nil
+        do { try consents.withdraw(source) } catch { self.error = .notSaved }
+    }
+
+    func update() async {
+        guard task == nil else { return }
+        load()
+        error = nil
+        let running = Task { await run() }
+        task = running
+        await running.value
+        if task == running { task = nil }
+    }
+
+    func delete() {
+        task?.cancel()
+        task = nil
+        do {
+            try file.delete()
+            copy = nil
+            error = nil
+            isUnreadable = false
+        } catch { self.error = .notSaved }
+    }
+
+    private func run() async {
+        do {
+            let next = try await client.update(source, copy: copy, consents: consents, read: read)
+            guard !Task.isCancelled, isAllowed else { return }
+            do { try file.write(next) } catch { throw SourceError.notSaved }
+            copy = next
+            isUnreadable = false
+        } catch {
+            let error = SourceError(error)
+            if error != .cancelled, !Task.isCancelled { self.error = error }
+        }
+    }
+}
+
 struct SourceClient: Sendable {
     var timeout: TimeInterval = 20
     var total: TimeInterval = 180

@@ -32,7 +32,6 @@ pub enum AlertSeverity {
 pub struct AlertReference {
     pub sender: String,
     pub identifier: String,
-    pub sent: i64,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
@@ -233,13 +232,11 @@ fn info(node: &Node, sent: i64) -> Option<AlertInfo> {
 }
 
 fn reference(text: &str) -> Option<AlertReference> {
-    let mut parts = text.split(',');
-    let value = AlertReference {
+    let mut parts = text.split(',').filter(|part| !part.is_empty());
+    Some(AlertReference {
         sender: parts.next()?.to_owned(),
         identifier: parts.next()?.to_owned(),
-        sent: time(parts.next()?)?,
-    };
-    parts.next().is_none().then_some(value)
+    })
 }
 
 enum Entry {
@@ -281,10 +278,11 @@ fn message(alert: &Node, link: Option<String>) -> Option<Entry> {
         .take(MAX_REFERENCES)
         .filter_map(reference)
         .collect();
-    let infos = alert
-        .all("info")
-        .map(|node| info(node, sent))
-        .collect::<Option<Vec<_>>>()?;
+    let infos = alert.all("info").map(|node| info(node, sent));
+    let infos: Vec<_> = match kind {
+        AlertKind::Cancel => infos.flatten().take(MAX_INFOS).collect(),
+        AlertKind::Alert | AlertKind::Update => infos.collect::<Option<_>>()?,
+    };
     let is_complete = match kind {
         AlertKind::Cancel => !references.is_empty(),
         AlertKind::Alert | AlertKind::Update => !infos.is_empty(),
@@ -355,6 +353,31 @@ fn period(message: &AlertMessage) -> Option<(i64, i64)> {
     ))
 }
 
+fn is_kept(alerts: &[SavedAlert], now: i64) -> Vec<bool> {
+    let mut order: Vec<_> = (0..alerts.len()).collect();
+    order.sort_by_key(|index| {
+        let message = &alerts[*index].message;
+        (message.sent, message.kind != AlertKind::Alert)
+    });
+    let mut ends: HashMap<(&str, &str), i64> = HashMap::new();
+    let mut kept = vec![true; alerts.len()];
+    for index in order {
+        let message = &alerts[index].message;
+        let own = period(message).map_or(message.sent, |(_, expires)| expires.max(message.sent));
+        let end = message
+            .references
+            .iter()
+            .filter(|reference| reference.sender == message.sender)
+            .filter_map(|reference| {
+                ends.get(&(reference.sender.as_str(), reference.identifier.as_str()))
+            })
+            .fold(own, |end, target| end.max(*target));
+        ends.insert((&message.sender, &message.identifier), end);
+        kept[index] = alerts[index].in_latest_feed || end.saturating_add(RETENTION) >= now;
+    }
+    kept
+}
+
 #[uniffi::export]
 pub fn add_alerts(book: Option<AlertBook>, feed: AlertFeed, now: i64) -> AlertBook {
     let is_newer =
@@ -391,11 +414,8 @@ pub fn add_alerts(book: Option<AlertBook>, feed: AlertFeed, now: i64) -> AlertBo
             }),
         }
     }
-    next.alerts.retain(|alert| {
-        let message = &alert.message;
-        let end = period(message).map_or(message.sent, |(_, expires)| expires.max(message.sent));
-        alert.in_latest_feed || end.saturating_add(RETENTION) >= now
-    });
+    let mut kept = is_kept(&next.alerts, now).into_iter();
+    next.alerts.retain(|_| kept.next() == Some(true));
     next
 }
 
@@ -422,7 +442,8 @@ pub fn list_alerts(book: &AlertBook, now: i64) -> Vec<ListedAlert> {
         .filter(|alert| alert.message.kind != AlertKind::Cancel)
         .filter_map(|alert| {
             let message = &alert.message;
-            let (onset, expires) = period(message)?;
+            let (_, expires) = period(message)?;
+            let is_active = |info: &AlertInfo| info.onset <= now && now < info.expires;
             let key = (message.sender.as_str(), message.identifier.as_str());
             let successors = || {
                 later
@@ -437,8 +458,8 @@ pub fn list_alerts(book: &AlertBook, now: i64) -> Vec<ListedAlert> {
             let state = match successors().map(|cancel| cancel.sent).min() {
                 Some(sent) => AlertState::Cancelled { sent },
                 None if expires <= now => AlertState::Expired,
-                None if onset > now => AlertState::Later,
-                None => AlertState::InEffect,
+                None if message.infos.iter().any(is_active) => AlertState::InEffect,
+                None => AlertState::Later,
             };
             Some(ListedAlert {
                 alert: alert.clone(),
