@@ -50,7 +50,6 @@ final class SkyFlowTests: XCTestCase {
             text(field).tap()
             text(field).typeText(value)
         }
-        // The simulator uses the time zone of the Mac or runner, so only the calculation is checked here.
         XCTAssertTrue(text("sky.invalid").waitForNonExistence(timeout: 4))
         app.swipeUp()
         find(app.buttons["sky.stars"])

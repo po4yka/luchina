@@ -9,7 +9,6 @@ private let water = StockItem(name: "Spring", group: .water, unit: .litre)
 private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
 extension Household {
-    /// Rates for the members, then the pets.
     func rates(_ values: [Double]) -> IndividualUse {
         IndividualUse(rates: zip(members.map(\.id) + pets.map(\.id), values).map { ConsumerRate(id: $0, value: $1) })
     }
@@ -138,7 +137,6 @@ extension Household {
     #expect(batch.attention(at: date, interval: 7, app: en) == "Review overdue")
 }
 
-/// Draw with the processor. `ImageRenderer.uiImage` waits two seconds for the graphics chip and then has no pixels.
 @MainActor private func snapshot(_ view: some View) -> Data? {
     var png: Data?
     ImageRenderer(content: view).render { size, draw in

@@ -1,6 +1,5 @@
 import Foundation
 
-/// Stable IDs for local examples. An example is never a guide instruction.
 enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case height, flashlight, compass
     case meeting, checkInTime, planCopies, localStatus, messageDraft, awaitReply
@@ -151,7 +150,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         let steps: [VisualScene]
     }
 
-    // Only this build can supply models. Package guides never receive a bundled content code.
     private static let sequences: [String: Sequence] = {
         guard let url = Bundle.main.url(forResource: "GuideScenes", withExtension: "json"),
               let data = try? Data(contentsOf: url),
@@ -434,7 +432,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         return library.guides.first(where: source.matches)?.discreet == true
     }
 
-    // A review model may isolate one condition. Keep the original scope and full step together.
     func reviewSource(in library: GuideLibrary, language: AppLanguage) -> String? {
         guard let source = Self.studySources[id],
               let guide = library.guides.first(where: source.matches), let scope = guide.scope else { return nil }
@@ -729,7 +726,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    // A study can illustrate only part of a step. Keep the gallery order when several studies share a step.
     private static let studiesByGuide: [String: [Int: [Self]]] = {
         var index: [String: [Int: [Self]]] = [:]
         for scene in allCases {
@@ -748,7 +744,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    // Check the open snapshot and the current library. A signed update can replace the guide during playback.
     static func guideScenes(for guide: Guide, step: Int, in library: GuideLibrary) -> [Self] {
         guard guide.steps.indices.contains(step), !guide.steps[step].isRegional,
               let current = library.guides.first(where: { $0.id == guide.id }),
@@ -2440,7 +2435,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             drawing.draw(story.stage(at: p))
             return drawing
         }
-        // These scenes ease each reach, hold and release on its own interval.
         let t = keyPoses() != nil || interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy || outdoorStudy || protectionStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)

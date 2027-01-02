@@ -19,7 +19,6 @@ private func book(_ id: String = "book.test", version: Int = 1, _ changes: [Stri
     TestPackage(id: id, version: version, type: "book", files: ["book.zim": bytes(700_000), "extra/a.bin": bytes(300)], changes: changes)
 }
 
-/// One iPhone with its own package folder.
 @MainActor private final class Phone {
     let root: URL
     let folder: PackageFolder
@@ -44,7 +43,6 @@ private func book(_ id: String = "book.test", version: Int = 1, _ changes: [Stri
     func content(_ id: String, _ path: String) throws -> Data { try Data(contentsOf: #require(store.installed[id]?.url(path))) }
 }
 
-/// A server without a search. A test connects to its port.
 private func serve(_ source: ShareSource, _ access: ShareAccess = .everyone, idle: Duration = .seconds(10)) async throws -> (server: ShareServer, port: NWEndpoint.Port) {
     let server = ShareServer(source: source, access: access, idle: idle) { _ in }
     await server.start([.books], name: UUID().uuidString)
@@ -68,7 +66,6 @@ private func connection(_ port: NWEndpoint.Port) -> NWConnection { NWConnection(
 private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) async throws -> ShareClient { try await .connect(connection(port), access, patience: .seconds(5)) }
 
 @Suite struct ShareRuleTests {
-    /// It stays correct after `LUCHINA_WIFI_AWARE` changes. A simulator never supports Wi-Fi Aware.
     @Test func `Wi-Fi Aware is off without its services or its hardware`() {
         let declared = Bundle.main.object(forInfoDictionaryKey: "WiFiAwareServices") != nil
         let hardware = WACapabilities.supportedFeatures.contains(.wifiAware)
@@ -99,11 +96,9 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         for changes in [[:], ["redistribution": false]] as [[String: any Sendable]] {
             await #expect(throws: ShareError.notPermitted) { try await phone.install(book("book.closed", changes)) }
         }
-        // A map with the permission is not a book.
         await #expect(throws: ShareError.notPermitted) {
             try await phone.install(TestPackage(files: ["a.bin": bytes(10)], changes: ["redistribution": true]))
         }
-        // The app installs other packages from the server, but it does not offer them.
         let closed = InstalledPackage(manifest: try phone.signed(book("book.closed", [:])).open(keys: testKeys, app: "1.0.0"), folder: phone.root)
         let (_, list) = try ShareSource.open(books: Array(phone.store.installed.values) + [closed], bulletins: [])
         #expect(list.books.map(\.id) == ["book.test"] && list.valid)
@@ -117,9 +112,7 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         let link = try LocalLink(subnets: [subnet("en0", "192.168.1.20", "255.255.255.0"), subnet("en0", "2001:db8:1:2::20", "ffff:ffff:ffff:ffff::"), subnet("en0", "10.0.0.1", "0.0.0.0"), subnet("lo0", "127.0.0.1", "255.0.0.0"), subnet("en2", "172.16.0.1", "255.255.0.0")])
         func accepts(_ host: String, _ interfaces: [String] = ["en0"]) -> Bool { link.contains(.hostPort(host: .init(host), port: 80), through: interfaces) }
         for host in ["192.168.1.7", "192.168.1.20", "2001:db8:1:2::7", "fe80::7", "::ffff:192.168.1.7"] { #expect(accepts(host), "\(host)") }
-        // A VPN, a public address and a name.
         for host in ["10.8.0.2", "192.168.2.7", "203.0.113.5", "2001:db8:1:3::7", "2001:db8:9::1", "::ffff:203.0.113.5", "example.com"] { #expect(!accepts(host), "\(host)") }
-        // The same addresses through a tunnel, another interface or an unknown path.
         for path in [["utun3"], ["en0", "utun3"], ["en2"], []] { #expect(!accepts("192.168.1.7", path), "\(path)") }
         #expect(!accepts("fe80::7", ["utun3"]) && accepts("192.168.1.20", ["en0", "lo0"]))
         #expect(LocalLink.current.contains(.hostPort(host: "127.0.0.1", port: 80), through: ["lo0"]))
@@ -162,7 +155,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
             try await reader.fetch("book.book.test", "Files/" + file.path, size: file.size, to: target, protection: .none) { _ in }
         }
         #expect(try second.content("book.test", "book.zim") == bytes(700_000) && second.content("book.test", "extra/a.bin") == bytes(300))
-        // The second iPhone can pass it on, because the signed description came with it.
         #expect(second.store.shareable.count == 1)
         reader.close()
         await server.stop()
@@ -231,12 +223,10 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
             #expect(try await channel.receive(limit: 1000) == ShareReply.refused)
             channel.close()
         }
-        // A frame that is too large gets no answer.
         let channel = ShareChannel(connection(port))
         try await channel.open()
         try await channel.send(Data(count: 100_000))
         await #expect(throws: ShareError.self) { try await channel.receive(limit: 1000) }
-        // The server still works.
         let reader = try await client(port)
         #expect(try await reader.data("item", "a", size: 1000) == bytes(1000))
         reader.close()
@@ -252,7 +242,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
             try? await channel.open()
             open.append(channel)
         }
-        // The silent connections end after the time limit, so a new reader gets a place.
         let end = ContinuousClock.now + .seconds(15)
         var list: [String]?
         while list == nil, ContinuousClock.now < end {
@@ -279,7 +268,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         await #expect(throws: (any Error).self) { try await client(port).list([String].self) }
         for reader in readers { #expect(try await reader.list([String].self) == ["x"]) }
         readers[0].close()
-        // A free place works again.
         let end = ContinuousClock.now + .seconds(10)
         var list: [String]?
         while list == nil, ContinuousClock.now < end {
@@ -322,7 +310,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         }
         let home = BookSharing.NetworkMark(connected: true, gateways: ["192.168.1.1"])
         let away: [BookSharing.NetworkMark] = [.init(connected: false, gateways: []), .init(connected: true, gateways: ["10.0.0.1"])]
-        // The real path of this Mac must not decide the test.
         for mark in away {
             #expect(!home.isSame(as: mark))
             start()
@@ -331,7 +318,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
             #expect(!sharing.isOn && sharing.interruption == .network)
         }
         #expect(home.isSame(as: .init(connected: true, gateways: ["192.168.1.1", "fe80::1"])))
-        // The link-local address of two routers is often the same.
         let (first, second) = (BookSharing.NetworkMark(connected: true, gateways: ["192.168.1.1", "fe80::1"]), BookSharing.NetworkMark(connected: true, gateways: ["10.0.0.1", "fe80::1"]))
         #expect(!first.isSame(as: second) && BookSharing.NetworkMark(connected: true, gateways: ["fe80::1"]).isSame(as: first))
         start()
@@ -382,7 +368,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
 
         let files = ReceivedFiles(root: root.appending(path: "Received"))
         try files.begin(offer, from: UUID())
-        // The first connection ended after 200,000 bytes. A new one continues.
         try content.prefix(200_000).write(to: files.part(offer))
         #expect(files.received(offer) == 200_000 && !files.isComplete(offer))
         let reader = try await client(port, .trusted(own: receiver.link, peer: sender.open.link))
@@ -398,7 +383,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         await server.stop()
     }
 
-    /// iOS ends a Wi-Fi Aware listener after a time. A local listener takes its place here.
     @Test func `an ended Wi-Fi Aware listener starts again and accepts a transfer`() async throws {
         let blocker = try NWListener(using: .tcp)
         blocker.newConnectionHandler = { $0.cancel() }
@@ -412,7 +396,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         let server = try ShareServer(source: ShareSource(list: ["a"], files: [:]), access: .trusted(own: own.link, peer: peer.open.link), restart: .milliseconds(50), make: { _, _ in
             switch starts.withLock({ $0 += 1; return $0 }) {
             case 1: throw ShareError.noNetwork
-            // The port is not free, so this listener fails after its start.
             case 2: try NWListener(using: .tcp, on: used)
             default: try NWListener(using: .tcp)
             }
@@ -467,7 +450,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         var problems: [Bool?] = []
         let search = ShareSearch(restart: .milliseconds(20)) { _ in
             starts += 1
-            // Bonjour refuses the first name.
             return NWBrowser(for: .bonjour(type: starts == 1 ? "wrong" : "_luchina-file._tcp", domain: "local."), using: .tcp)
         }
         search.start([.aware]) { _ in } onProblem: { problems.append($0) }
@@ -508,7 +490,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         let copy = try BookFolder.copy(of: #require(first.store.installed["book.test"]))
         defer { try? FileManager.default.removeItem(at: copy) }
         #expect(copy.lastPathComponent == "book.test-1")
-        // A link in the folder must not reach another file.
         let extra = copy.appending(path: "Files/extra/a.bin")
         let saved = try Data(contentsOf: extra)
         try FileManager.default.removeItem(at: extra)
@@ -535,7 +516,7 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         return try JSONEncoder().encode(SignedBulletin(bulletin: data, signature: key.signature(for: Data(prefix.utf8) + data)))
     }
 
-    private let day = Date(timeIntervalSince1970: 1_799_971_200) // 15 January 2027
+    private let day = Date(timeIntervalSince1970: 1_799_971_200)
 
     private func store() throws -> (BulletinStore, URL) {
         let root = try temporary()
@@ -557,7 +538,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         #expect(throws: PackageError.notNewer) { try store.add(bulletin(), at: day) }
         store.remove("water.test")
         #expect(store.items.isEmpty)
-        // An older text does not come back, also after a new start. The same version can.
         let again = BulletinStore(root: root.appending(path: "Bulletins"), keys: testKeys)
         #expect(throws: PackageError.notNewer) { try again.add(bulletin(), at: day) }
         try again.add(bulletin(["version": 2]), at: day)
@@ -570,7 +550,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         let (store, root) = try store()
         defer { try? FileManager.default.removeItem(at: root) }
         #expect(throws: PackageError.invalid) { try store.add(bulletin(), at: day.addingTimeInterval(30 * 86400)) }
-        // An expired bulletin does not go to other iPhones.
         try store.add(bulletin(["published": "2026-01-01", "expires": "2026-01-02"]), at: Date(timeIntervalSince1970: 1_767_225_600))
         #expect(store.items.count == 1)
         #expect(try ShareSource.open(books: [], bulletins: store.items).list.bulletins.isEmpty)
@@ -578,7 +557,6 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
 
     @Test func `a changed or foreign bulletin is refused`() throws {
         #expect(throws: PackageError.untrusted) { try SignedBulletin.read(bulletin(key: .init())).open(keys: testKeys) }
-        // The signature of a package does not work for a bulletin.
         #expect(throws: PackageError.untrusted) { try SignedBulletin.read(bulletin(prefix: "Luchina package 1\n")).open(keys: testKeys) }
         #expect(throws: PackageError.needsNewerApp) { try SignedBulletin.read(bulletin(["format": 2])).open(keys: testKeys) }
         #expect(throws: PackageError.invalid) { try SignedBulletin.read(Data(count: 200_000)) }

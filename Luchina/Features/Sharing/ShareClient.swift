@@ -1,7 +1,6 @@
 import Foundation
 import Network
 
-/// Reads files from one other iPhone. A new client continues a partial file.
 actor ShareClient {
     private let channel: ShareChannel
     private let pipe: SharePipe
@@ -61,7 +60,6 @@ actor ShareClient {
         }
     }
 
-    /// Only for small files.
     func data(_ item: String, _ path: String, size: Int64) async throws -> Data {
         guard size <= PublicList.descriptionLimit else { throw ShareError.damaged }
         var result = Data()
@@ -69,7 +67,6 @@ actor ShareClient {
         return result
     }
 
-    /// Continues after the last byte that is in `target`. The caller checks the hash of the complete file.
     func fetch(_ item: String, _ path: String, size: Int64, to target: URL, protection: FileProtectionType, progress: @Sendable (Int64) -> Void) async throws {
         if !FileManager.default.fileExists(atPath: target.path) {
             guard FileManager.default.createFile(atPath: target.path, contents: nil, attributes: [.protectionKey: protection]) else { throw ShareError.storage }
@@ -86,7 +83,6 @@ actor ShareClient {
         try await read(item, path, from: position, to: size) { part in
             do { try handle.write(contentsOf: part) } catch { throw ShareError.storage }
             position += Int64(part.count)
-            // One report for each MiB is enough for the screen.
             if position - reported >= 1 << 20 || position == size {
                 reported = position
                 progress(position)

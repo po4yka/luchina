@@ -3,7 +3,6 @@ import SwiftUI
 import UniformTypeIdentifiers
 import WiFiAware
 
-/// Large files between trusted iPhones. The screen exists only with an open plan.
 struct FilesView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -58,7 +57,6 @@ struct FilesView: View {
                 } header: { Text(app.text("Received files", table: "Sharing")) } footer: {
                     Text(app.text("Received files are too large for the encrypted plan and its backup. iOS protects them while the iPhone is locked. Save a copy, then remove them here.", table: "Sharing"))
                 }
-                // The pairing and the transfer cannot use the same Wi-Fi Aware service at the same time.
                 if ShareRoute.supportsAware { AwareSection().disabled(transfer.isRunning) }
             }
             .navigationTitle(app.text("Large files", table: "Sharing"))
@@ -74,7 +72,6 @@ struct FilesView: View {
 
     private func choose(_ peer: UUID) {
         #if DEBUG && targetEnvironment(simulator)
-        // The system dialog cannot select a file from the Mac.
         if let path = UserDefaults.standard.string(forKey: "simulateFile") { return nearby.files.send(URL(filePath: path), to: peer) }
         #endif
         choosing = true
@@ -100,7 +97,6 @@ private struct FileState: View {
             DetailLabel(title: offer.name, detail: connected ? app.text("Connected", table: "Exchange") : app.text("Waiting for \(person)", table: "Sharing"), symbol: "arrow.up.doc")
                 .accessibilityIdentifier(connected ? "files.connected" : "files.waiting")
             bar(sent, offer.size)
-            // The other iPhone checks the file later, so this is not a receipt.
             if sent == offer.size { Text(app.text("The complete file was sent. The other iPhone still checks it.", table: "Sharing")).accessibilityIdentifier("files.sent") }
         case .searching: Label(app.text("Searching for \(person)", table: "Sharing"), systemImage: "magnifyingglass").accessibilityIdentifier("files.searching")
         case let .offered(offer):
@@ -126,7 +122,6 @@ private struct FileState: View {
     }
 }
 
-/// iOS must pair two iPhones before they can use Wi-Fi Aware. The pairing gives no trust in Luchina.
 private struct AwareSection: View {
     @Environment(\.appLocale) private var app
 

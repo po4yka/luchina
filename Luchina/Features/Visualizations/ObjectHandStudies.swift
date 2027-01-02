@@ -33,7 +33,6 @@ private extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// Compare smoke at the closed door with smoke that appears only after it opens.
     mutating func doorBackCheck(_ t: Float, alternate: Bool) {
         let alert = phase(t, 0.457, 0.57)
         let grip = phase(t, 0.635, 0.714)
@@ -63,15 +62,12 @@ extension SceneDrawing {
             let lower = phase(t, 0.275, 0.404)
             let test = phase(t, 0.395, 0.454)
             let retreat = phase(t, 0.51, 0.615)
-            // The back lies one palm thickness (0.23 * 0.6) behind the working surface.
-            // Lift clear of the projecting knob before moving down to its end face.
             let panel = V3(0.255, 1.526, 0.138)
             let cap = point(1.764, 0.82, 0.427) + V3(-0.0276, 0, 0.138)
             var surface = panel + V3(0.54, 0.217, 0.6) * (1 - approach)
             surface.x += (cap.x - panel.x) * lower
             surface.y += (cap.y - panel.y) * lower
             surface.z += 0.631 * lift - (panel.z + 0.631 - cap.z) * test
-            // The open hand and the grip share a wrist at the transition.
             let end = alternate ? handle + [0.381, 0.242, 0.426] : cap + [0.39, 0.236, 0.514]
             surface += (end - cap) * retreat
             let pitch = -Float.pi / 2 * approach - 0.52 * (1 - approach)
@@ -108,7 +104,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The bottle and the holding hand share an axis. Only a reported result changes the exit path.
     mutating func wristDrops(_ t: Float, alternate: Bool) {
         objectBench(width: 2.97, depth: 1.123)
         let rest = V3(-0.434, 0.341, 0.097)
@@ -211,7 +206,6 @@ extension SceneDrawing {
 
     mutating func tinBeforeHeat(_ t: Float) { tinSequence(t, flood: false) }
 
-    /// Both drawstrings tighten before the inner bag leaves the support. The outer shell stays put.
     mutating func linerChange(_ t: Float, alternate: Bool) {
         objectBench(width: 3.446, depth: 1.342)
         let start = V3(0, 0.019, 0)
@@ -274,7 +268,6 @@ extension SceneDrawing {
         }
     }
 
-    /// A cutaway keeps the water level horizontal. Only the bowl enters the water in the second path.
     mutating func storedWater(_ t: Float, alternate: Bool) {
         objectBench(width: 3.294, depth: 1.267)
         let raise = phase(t, 0.016, 0.245) - phase(t, 0.718, 0.977)
@@ -353,7 +346,6 @@ private extension SceneDrawing {
             let lower = base + objectUp * level + direction * 0.342
             let upper = lip + direction * opening
             let turn = objectSpin(angle, objectUp) * objectSpin(atan2(opening - 0.342, height), objectRight)
-            // Two different widths describe the pleat as its corners approach the tie.
             for j in 0 ..< 3 {
                 let f = (Float(j) + 0.5) / 3
                 let width = 0.279 * (0.342 + (opening - 0.342) * f)
@@ -367,7 +359,6 @@ private extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// A fixed arc unwinds at the front tangent. The two marks travel with the same strip of paper.
     mutating func tinLabel(_ root: V3, _ peel: Float, lower: Float, open: Float, visible: Bool) {
         let pitch: Float = 0.055
         let unroll: Float = 0.194 + 1.964 * peel

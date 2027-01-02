@@ -1,5 +1,3 @@
-//! Finds the guides for a question among all guides. It compares the question with the nearest example phrase of a guide and with a profile of all its phrases, names and terms.
-
 use std::collections::{BTreeSet, HashMap, HashSet};
 
 use crate::answers::is_question_word;
@@ -7,34 +5,23 @@ use crate::phrases::{ExamplePhrase, groups};
 use crate::search::keys;
 
 const QUERY_LIMIT: usize = 200;
-/// The part of the nearest phrase beside the profile of the guide.
 const PHRASE: f32 = 0.5;
-/// The part of a group of letters that no guide has. Without it, "a recipe for a birthday cake" is near a guide because of its common words only.
 const UNKNOWN: f32 = 0.5;
-/// The used questions in `docs/ANSWERS.md` gave these limits. An answer needs a near guide that also has half of the words: "Who is the mayor of the valley?" is near a guide only because of one rare word.
 const ANSWER: f32 = 0.35;
 const COVERAGE: f32 = 0.5;
-/// The first guide needs this value, and the guides about danger need this part of the values of the first five.
 const DANGER: f32 = 0.15;
 const DANGER_PART: f32 = 0.3;
-/// Without a sign of danger, the first guide must also be an answer about danger, and this part of the values must be about danger.
 const CERTAIN_DANGER_PART: f32 = 0.6;
 const LIMIT: usize = 5;
-/// The part of the model beside the letters. The similarity of a model is almost never near zero, so the start and the scale give a common value the same limits as a value of the letters.
 const MEANING: f32 = 5.;
 const MEANING_START: f32 = 3.5;
 const MEANING_SCALE: f32 = 0.45;
-/// Texts with nearly the same similarity count together. A text that is this much farther has about a third of the weight.
 const NEAR: f32 = 0.03;
-/// The number of the nearest texts that decide together if the question is about danger.
 const NEIGHBOURS: usize = 30;
-/// The needed part of texts about danger among them. The used questions in `docs/ANSWERS.md` gave these limits.
 const DANGER_SHARE: f32 = 0.65;
-/// A guide is an answer if it is near and nearer than the ordinary questions. The letters add a little.
 const LETTERS_PART: f32 = 0.17;
 const MEANING_ANSWER: f32 = 0.97;
 
-/// The names and the terms of a guide.
 #[derive(Clone, uniffi::Record)]
 pub struct GuideWords {
     pub id: String,
@@ -45,44 +32,31 @@ pub struct GuideWords {
 pub struct GuideMatch {
     pub id: String,
     pub score: f32,
-    /// The nearest phrase describes danger to life now.
     pub danger: bool,
-    /// The guide is so near that it can be an answer.
     pub is_answer: bool,
 }
 
-/// How near a text is to a question for a model of meaning.
 #[derive(Clone, uniffi::Record)]
 pub struct TextMeaning {
-    /// The guide of the text, or nothing for an ordinary question that no guide answers.
     pub id: Option<String>,
-    /// The similarity, from -1 to 1.
     pub score: f32,
-    /// The text describes danger to life now.
     pub danger: bool,
 }
 
-/// How near a guide is to a question for a model of meaning.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct GuideMeaning {
     pub id: String,
-    /// The similarity of the nearest texts. Some near texts together are a little nearer than one.
     pub score: f32,
-    /// Most of the near texts describe danger to life now.
     pub danger: bool,
 }
 
-/// What a model of meaning tells about a question.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct QuestionMeaning {
     pub guides: Vec<GuideMeaning>,
-    /// The similarity of the nearest ordinary questions.
     pub ordinary: f32,
-    /// The part of texts about danger among the nearest texts, from 0 to 1.
     pub danger: f32,
 }
 
-/// Nothing without a usable value. One wrong neighbour does not decide, because all near texts count by their distance.
 #[uniffi::export]
 pub fn question_meaning(texts: Vec<TextMeaning>) -> Option<QuestionMeaning> {
     let mut texts: Vec<&TextMeaning> = texts.iter().filter(|text| text.score.is_finite()).collect();
@@ -125,7 +99,6 @@ pub fn question_meaning(texts: Vec<TextMeaning>) -> Option<QuestionMeaning> {
     })
 }
 
-/// The part of danger among texts, where a nearer text has a larger weight.
 fn danger_share(texts: impl Iterator<Item = (f32, bool)>, best: f32, near: f32) -> f32 {
     let (mut danger, mut all) = (0f32, 0f32);
     for (score, is_danger) in texts {
@@ -136,7 +109,6 @@ fn danger_share(texts: impl Iterator<Item = (f32, bool)>, best: f32, near: f32) 
     if all > 0. { danger / all } else { 0. }
 }
 
-/// Texts as weights of their groups of letters. Each text has the length 1.
 struct Space {
     groups: HashMap<String, (f32, Vec<(usize, f32)>)>,
     count: usize,
@@ -157,7 +129,6 @@ impl Space {
         }
         let rarest = (texts.len().max(1) as f32).ln() + 1.;
         let mut lengths = vec![0f32; texts.len()];
-        // The sum of the numbers depends on the order, and the order of a map is different each time.
         let mut names: Vec<String> = found.keys().cloned().collect();
         names.sort_unstable();
         for name in &names {
@@ -185,7 +156,6 @@ impl Space {
             .all(|group| self.groups.contains_key(group))
     }
 
-    /// The similarity of each text, from 0 to 1.
     fn compare(&self, text: &str) -> Vec<f32> {
         let mut near = vec![0f32; self.count];
         let rarest = (self.count.max(1) as f32).ln() + 1.;
@@ -215,24 +185,19 @@ impl Space {
 #[derive(uniffi::Object)]
 pub struct GuideIndex {
     ids: Vec<String>,
-    /// The guide of each phrase, as an index of `ids`, and its mark for danger.
     owners: Vec<(usize, bool)>,
     phrases: Space,
-    /// The phrases of the guides, then the ordinary questions. They are apart from `phrases`, so that an ordinary question does not change the value of a guide.
     subjects: Space,
     profiles: Space,
-    /// The words of each guide, and the number of guides that have each word.
     words: Vec<HashSet<String>>,
     frequency: HashMap<String, usize>,
     is_cyrillic: bool,
-    /// The language of the interface.
     language: String,
 }
 
 #[uniffi::export]
 impl GuideIndex {
     #[uniffi::constructor]
-    /// `ordinary` has examples of questions that no guide answers. Without them, each question is near some guide.
     pub fn new(
         phrases: Vec<ExamplePhrase>,
         words: Vec<GuideWords>,
@@ -285,7 +250,6 @@ impl GuideIndex {
         }
     }
 
-    /// At most five guides, best first. Almost each text has some common letters with a guide. `meaning` has the values of a model, or nothing without a model.
     pub fn find(&self, text: &str, meaning: Option<QuestionMeaning>) -> Vec<GuideMatch> {
         let text = self.written(text);
         let mut best = vec![(0f32, false); self.ids.len()];
@@ -308,7 +272,6 @@ impl GuideIndex {
             .enumerate()
             .map(|(guide, profile)| {
                 let letters = PHRASE * best[guide].0 + profile;
-                // Without a value, nothing is known about the meaning of the guide.
                 let Some(item) = near.get(self.ids[guide].as_str()) else {
                     let is_answer = !is_ordinary && letters >= ANSWER;
                     return (
@@ -337,9 +300,6 @@ impl GuideIndex {
             .collect()
     }
 
-    /// Tells if the text is about danger to life. `has_sign` is true if the words of the text have a sign of danger. Then a guide about danger must only be near: the word "Australia" looked like a word of the guide about spiders.
-    ///
-    /// A model can add a danger that the words do not show. It never removes one, because a missed emergency is worse than a false one.
     pub fn is_danger(&self, text: &str, has_sign: bool, meaning: Option<QuestionMeaning>) -> bool {
         if meaning.is_some_and(|meaning| meaning.danger > DANGER_SHARE) {
             return true;
@@ -362,7 +322,6 @@ impl GuideIndex {
 }
 
 impl GuideIndex {
-    /// An ordinary question is nearer than each phrase of a guide.
     fn is_ordinary(&self, text: &str) -> bool {
         let near = self.subjects.compare(text);
         let (guides, ordinary) = near.split_at(self.owners.len());
@@ -370,7 +329,6 @@ impl GuideIndex {
         best(ordinary) > best(guides)
     }
 
-    /// The part of the words of the text that the guide has, also in another form. A rare word has a larger weight.
     fn coverage(&self, text: &str, guide: usize) -> f32 {
         let asked: BTreeSet<String> = split(text)
             .filter(|word| {
@@ -392,7 +350,6 @@ impl GuideIndex {
         if all > 0. { found / all } else { 0. }
     }
 
-    /// The start of the text. Russian words in Latin letters change to Cyrillic, but a word of the phrases such as "wifi" stays.
     fn written(&self, text: &str) -> String {
         let text: String = text.chars().take(QUERY_LIMIT).collect();
         if !self.is_cyrillic || !text.contains(|c: char| c.is_ascii_alphabetic()) {
@@ -421,7 +378,6 @@ fn split(text: &str) -> impl Iterator<Item = String> {
         .into_iter()
 }
 
-/// The other word has at least a half of the groups of three letters.
 fn is_form(word: &str, other: &str) -> bool {
     let groups = |word: &str| -> HashSet<[char; 3]> {
         let letters: Vec<char> = format!(" {word} ").chars().collect();
@@ -441,7 +397,6 @@ fn is_cyrillic(letter: char) -> bool {
     ('\u{400}'..='\u{4ff}').contains(&letter)
 }
 
-/// The usual ways to write Russian in Latin letters. The longer ones are first.
 const LETTERS: [(&str, &str); 40] = [
     ("shch", "щ"),
     ("sch", "щ"),
@@ -494,7 +449,6 @@ fn cyrillic(word: &str) -> String {
             out.push_str(to);
             rest = &rest[from.len()..];
         } else {
-            // "Y" is a separate vowel after a consonant: "dym", but "moy".
             out.push(match letter {
                 'y' if out.ends_with(|c| "аеиоуыэюя".contains(c)) => 'й',
                 'y' => 'ы',
@@ -605,7 +559,6 @@ mod tests {
         assert!(!is_form("мэр", "море") && !is_form("film", "fire"));
     }
 
-    /// Each text has a guide, a value of the model and a mark for danger. No guide is an ordinary question.
     fn meaning(texts: &[(&str, f32, bool)]) -> Option<QuestionMeaning> {
         let item = |&(id, score, danger): &(&str, f32, bool)| TextMeaning {
             id: (!id.is_empty()).then(|| id.into()),
@@ -683,7 +636,6 @@ mod tests {
         texts.extend([("home-fire", 0.79, true); 6]);
         let found = meaning(&texts).unwrap();
         assert!(found.danger > 0.8, "{}", found.danger);
-        // Some near texts together are nearer than one.
         let score = |id: &str| found.guides.iter().find(|g| g.id == id).unwrap().score;
         assert!(score("home-fire") > score("water"));
     }

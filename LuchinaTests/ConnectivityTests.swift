@@ -4,7 +4,6 @@ import Testing
 
 private let page = Data("<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success</BODY></HTML>".utf8)
 
-/// All requests stay on this computer.
 @MainActor @Suite struct ConnectivityTests {
     let server: PackageServer
     let check = NetworkCheck()
@@ -90,7 +89,6 @@ private let page = Data("<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success<
         let report = try #require(try await run(timeout: 1))
         #expect(report.sites.map(\.result) == [.tooSlow, .tooSlow])
         #expect(report.signIn == .noAnswer)
-        // The requests run together. One after another they need three seconds.
         #expect(ContinuousClock.now - start < .seconds(2.8))
     }
 
@@ -144,7 +142,6 @@ private let page = Data("<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success<
         #expect(again.works(.cards, at: now) == false)
         #expect(again.works(.calls, at: now.addingTimeInterval(7300)) == nil)
         #expect(again.reports[.calls]?.time == now)
-        // A clock that goes back must not make an old report current.
         #expect(again.works(.calls, at: now.addingTimeInterval(-60)) == nil)
         #expect(try folder.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
     }

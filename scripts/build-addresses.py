@@ -22,16 +22,12 @@ osm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(osm)
 
 LANGUAGES = "en ru de fr es it pl uk ka ro pt el hu cs uz kk lt lv et sv da fi sl hy az ky tg tk".split()
-# A town covers a larger area than a village, so an address without a town gets the lowest distance divided by this number of kilometers.
 TOWNS = {"city": 8, "town": 4, "village": 2, "hamlet": 1}
 SETTLEMENTS = {*TOWNS, "suburb"}
 NO_STREET = {"platform", "services", "rest_area", "construction", "proposed", "elevator", "raceway", "razed", "abandoned"}
-# Points of the same name that are nearer than one or two cells of this size belong to one street. 0.005 degrees have about 550 m.
 CELL = 0.005
-# The app refuses longer values: AddressIndex.
 MAX_TEXT = 200
 MAX_NUMBER = 24
-# The application ID and the version of the format, so that the app can refuse another file.
 APPLICATION = 0x4C554348
 FORMAT = 1
 
@@ -72,7 +68,6 @@ def names_of(tags):
     return name, names, other
 
 
-# MARK: Read. Each function reads one block of the file in its own process.
 
 def read_objects(job):
     """Pass 1: the addresses, the streets and the settlements. A way has the numbers of its nodes and no position yet."""
@@ -121,7 +116,6 @@ def read_objects(job):
                     ways.append(item[1])
                     if "addr:housenumber" in tags or "highway" in tags:
                         refs = osm.deltas(osm.packed(item.get(8, b"")))
-                        # Two opposite corners of a building, or the middle of a street.
                         if refs:
                             add("w", item[1], tags, (refs[len(refs) // 2],) if "highway" in tags else (refs[0], refs[len(refs) // 2]))
                 elif tags.get("type") == "associatedStreet" or "addr:housenumber" in tags:
@@ -182,7 +176,6 @@ class Positions:
         return None
 
 
-# MARK: Group
 
 class Towns:
     """Finds the settlement of a point that has no town in its tags."""
@@ -211,7 +204,6 @@ class Towns:
 def clusters(points):
     """Divides the points of one name into streets. Neighboring cells belong together."""
     cells = {}
-    # One width for all points. A width for each latitude moves the cells sideways far from the meridian of Greenwich.
     width = math.cos(math.radians(points[0][0]))
     for index, point in enumerate(points):
         cells.setdefault((math.floor(point[0] / CELL), math.floor(point[1] / CELL * width)), []).append(index)
@@ -271,7 +263,6 @@ def pack_houses(houses, lat, lon):
 def street_rows(raw, towns):
     """The raw rows are in the order of their names. Each yielded item is one street."""
     for (is_place, _), rows in groupby(raw, key=lambda row: row[:2]):
-        # Position, number, town, code, name, names and other names.
         for cluster in clusters([row[2:] for row in rows]):
             for points in by_town(cluster):
                 numbers = {}
@@ -280,7 +271,6 @@ def street_rows(raw, towns):
                         numbers.setdefault(number, (round(lat * 1e5), round(lon * 1e5)))
                 houses = sorted(((number, *place) for number, place in numbers.items()), key=lambda house: (natural(house[0]), house[0]))
                 middle = sum(point[0] for point in points) / len(points), sum(point[1] for point in points) / len(points)
-                # The middle of a curved street is not on the street.
                 lat, lon = min(((point[0], point[1]) for point in points), key=lambda point: (osm.distance(point[::-1], middle[::-1]), point))
                 town = Counter(point[3] for point in points if point[3]).most_common(1)
                 town = town[0][0] if town else towns.nearest(lat, lon)
@@ -300,7 +290,6 @@ def street_rows(raw, towns):
                 yield (is_place, name, names, town, town_names, codes[0] if len(codes) == 1 else "", round(lat * 1e5), round(lon * 1e5), houses, " ".join(words))
 
 
-# MARK: Write
 
 def write(path, date, streets):
     base = sqlite3.connect(path)
@@ -318,7 +307,6 @@ def write(path, date, streets):
         return json.dumps(names, ensure_ascii=False, sort_keys=True, separators=(",", ":")) if names else None
 
     for count, (is_place, name, names, town, town_names, code, lat, lon, numbers, words) in enumerate(streets, 1):
-        # Many streets have the same town, and its names in all languages are long.
         place = towns.setdefault((town, text(town_names)), len(towns) + 1) if town else None
         base.execute("INSERT INTO streets VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (count, int(is_place), name, text(names), place, code or None, len(numbers),
                                                                            pack_houses(numbers, lat, lon) if numbers else None))
@@ -328,7 +316,6 @@ def write(path, date, streets):
     if not count:
         raise ValueError("The OpenStreetMap file has no streets in this area")
     base.executemany("INSERT INTO towns VALUES (?, ?, ?)", ((number, *names) for names, number in towns.items()))
-    # The app calculates the distance to each street that it finds, so the positions are one block and not in the rows.
     base.execute("INSERT INTO facts VALUES (?, ?, ?, ?)", (date, count, houses, positions.tobytes()))
     base.execute("INSERT INTO words (words) VALUES ('optimize')")
     base.commit()
@@ -383,7 +370,6 @@ def find(path, box, work, run=map):
         for place, name, names, other in streets:
             raw.execute("INSERT INTO later VALUES (?, 0, ?, NULL, '', '', ?, ?, ?)", (0, str(place[0]), name, text(names), text(other)))
             wanted.append(place[0])
-    # The relations come after the nodes and the ways, so their names are known only now.
     buildings = []
     for item in homeless + in_relations:
         kind, number, place, numbers, name, *rest = item
@@ -395,7 +381,6 @@ def find(path, box, work, run=map):
         else:
             add_address(kind, number, place, numbers, name, *rest)
     if buildings:
-        # The position of a building with a courtyard comes from its first outer way.
         outer, lines = {item[2] for item in buildings}, {}
         ordered = sorted(outer)
         some = [job for job, limits in zip(jobs, way_ranges) if limits and bisect_left(ordered, limits[0]) < bisect_left(ordered, limits[1] + 1)]

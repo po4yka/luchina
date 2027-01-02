@@ -11,7 +11,6 @@ extension Tool {
     )
 }
 
-/// The core holds the limits. `docs/WATER.md` gives the source of each value.
 struct WaterView: View {
     enum Method: CaseIterable { case boiling, bleach }
 
@@ -56,8 +55,6 @@ struct WaterView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    // MARK: Boiling
-
     @ViewBuilder private var boiling: some View {
         Section {
             if !altitudeUnknown {
@@ -89,8 +86,6 @@ struct WaterView: View {
         }
     }
 
-    // MARK: Bleach
-
     @ViewBuilder private var bleach: some View {
         Section {
             Label(app.text("Use only plain liquid chlorine bleach with a label that says it is suitable for disinfection. It must have no scent, colour protection, cleaner or other additive, and have been stored at room temperature for less than one year. If the label has directions for drinking water, follow them and not this result.", table: "Water"),
@@ -118,7 +113,6 @@ struct WaterView: View {
         Section {
             switch Self.dose(volume: volume, percent: percent, unknown: percentUnknown, condition: condition, locale: app.locale) {
             case .dose(let drops, let low, let high, let wait):
-                // A larger number of drops is not practical to count.
                 if drops <= 40 {
                     Text(app.text("Use drops or millilitres. Do not add both.", table: "Water"))
                     LabeledContent(app.text("Drops", table: "Water"), value: app.decimal(Double(drops), fraction: 0 ... 0))
@@ -156,8 +150,6 @@ struct WaterView: View {
         Label(text, systemImage: "xmark.octagon.fill").accessibilityIdentifier("water.noDose")
     }
 
-    // MARK: Reference
-
     private var reference: some View {
         Section {
             let _ = PackageStore.shared.guideRevision
@@ -192,25 +184,18 @@ struct WaterView: View {
         ]).compactMap { title, link in URL(string: link).map { (title, $0) } }
     }
 
-    // MARK: Input and results
-
     nonisolated static func boilingTime(_ altitude: String, unknown: Bool, locale: Locale) -> BoilingTime? {
         if unknown { return Luchina.boilingTime(altitudeMetres: nil) }
-        // An empty or invalid field is not an unknown altitude.
-        // “2.500” can mean 2500 or 2.5, so accept only digits. A space can only separate thousands.
         let digits = altitude.filter { !$0.isWhitespace }
         guard digits.allSatisfy({ $0.wholeNumberValue != nil }), let metres = digits.number(in: locale) else { return nil }
         return Luchina.boilingTime(altitudeMetres: metres)
     }
 
-    /// Returns no value while an input is missing.
     nonisolated static func dose(volume: String, percent: String, unknown: Bool, condition: WaterCondition?, locale: Locale) -> BleachDose? {
         func isEmpty(_ text: String) -> Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-        // The answer does not depend on the other fields.
         if unknown { return .unknownConcentration }
         guard !isEmpty(volume), !isEmpty(percent) else { return nil }
         guard let litres = volume.number(in: locale), let value = percent.number(in: locale) else { return .invalid }
-        // An invalid number needs a message before the condition is known. The condition changes only the size of a dose.
         let result = bleachDose(litres: litres, percent: value, water: condition ?? .clear)
         if condition == nil, case .dose = result { return nil }
         return result

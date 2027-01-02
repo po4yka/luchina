@@ -2,7 +2,6 @@ import Foundation
 import simd
 
 extension SceneDrawing {
-    /// The dot on this street plan shows a route. It is not a device location.
     mutating func shopOrPasserby(_ t: Float, alternate: Bool) {
         contact([0, -0.157, 0], width: 4.8, depth: 3.18)
         box([0, -0.079, 0], [4.32, 0.156, 2.85], .bone, radius: 0.074)
@@ -13,7 +12,6 @@ extension SceneDrawing {
         openShop()
         telephoneBox()
         streetPawn([1.24, 0, 0.34], .blue)
-        // Keep the shop entrance clear of the counter and both people inside.
         let start = V3(0.06, 0, 0.95)
         let end = alternate ? V3(0.84, 0, 0.46) : V3(-0.56, 0, -0.68)
         let bend = alternate ? V3(0.36, 0, 0.5) : V3(-0.56, 0, 0.39)
@@ -88,7 +86,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The two ceramic tiles stand for booking details. The comparison never opens a door.
     mutating func bookedTaxi(_ t: Float, alternate: Bool) {
         contact([0, -0.119, 0], width: 4.9, depth: 3.19)
         box([0, -0.06, 0], [4.54, 0.12, 2.8], .slate, radius: 0.054)
@@ -156,7 +153,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Rotate the shirt clear of the table, move above the bag, then lower it into the cutaway.
     mutating func paperBag(_ t: Float) {
         contact([0, -0.132, 0], width: 4.35, depth: 2.59)
         box([0, -0.067, 0], [3.941, 0.134, 2.208], .bone, radius: 0.063)
@@ -169,7 +165,6 @@ extension SceneDrawing {
         let x = -0.927 + (0.927 + bag.x) * across
         let y = 0.095 + 1.839 * rise - 1.415 * lower
         let turn = simd_quatf(angle: (rise - 1) * .pi / 2, axis: [1, 0, 0])
-        // The table and the bag floor receive separate shadows. Neither plane rises with the shirt.
         contact([x, 0.001, bag.z], width: 1.54, depth: 1.202 - 0.628 * rise,
                 strength: (0.41 - 0.339 * rise) * (1 - across))
         contact(bag + [0, 0.055, 0], width: 1.54, depth: 0.574,
@@ -207,7 +202,6 @@ extension SceneDrawing {
         box(base + [0, 0.232, 0.441], [1.594, 0.027, 0.015], .wood, radius: 0.006)
         box(base + [0, 1.294, -0.409], [1.594, 0.031, 0.016], .wood, radius: 0.007)
         for side: Float in [-1, 1] {
-            // Two folded side panels meet at a recessed vertical seam.
             for z: Float in [-1, 1] {
                 let turn = simd_quatf(angle: side * z * 0.204, axis: [0, 1, 0])
                 box(base + [side * 0.741, 0.654, z * 0.212], [0.027, 1.308, 0.436],

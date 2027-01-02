@@ -1,15 +1,12 @@
 #if DEBUG
 import Foundation
 
-/// Synthetic rooms for tests and previews. They have no data of a real home.
 extension RoomParts {
-    /// Two rooms from one walk, turned by 30 degrees: a living room of 5 × 4 m and a bedroom of 3 × 4 m to the right of it.
     static let sampleWalk: [RoomParts] = {
         let turn = Double.pi / 6
         func part(_ kind: Part.Kind, _ x: Double, _ y: Double, _ z: Double, _ width: Double, _ height: Double, _ depth: Double = 0,
                   _ angle: Double = 0, parent: UUID? = nil, id: UUID = UUID()) -> Part {
             let place = FloorPoint(x: x, y: z).rotated(turn)
-            // The floor of a scan is below the start of the camera.
             return Part(id: id, kind: kind, x: place.x, y: y - 1.4, z: place.y, width: width, height: height, depth: depth, angle: angle + turn, parent: parent)
         }
         func room(_ use: ScannedRoom.Use, left: Double, width: Double, _ extra: (UUID, UUID) -> [Part]) -> RoomParts {
@@ -41,7 +38,6 @@ extension RoomParts {
 }
 
 extension ScannedRoom {
-    /// The rooms of `RoomParts.sampleWalk`.
     static var samples: [ScannedRoom] { rooms(from: RoomParts.sampleWalk) }
 }
 #endif

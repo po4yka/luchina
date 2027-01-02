@@ -4,7 +4,6 @@ import simd
 private let axisY = V3(0, 1, 0)
 
 private extension SceneDrawing {
-    /// Elevated cutaway roof. The shaded footprint remains visible when the camera turns.
     mutating func trailCover(rain: Bool) {
         campPlot(rain ? .sage : .sand)
         let roof = simd_quatf(angle: 0.16, axis: [0, 0, 1])
@@ -29,7 +28,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// The paws stay planted. Only the neck and the head turn at the shoulder.
     mutating func trailBear(_ p: V3, size: Float, yaw: Float, look: Float) {
         let heading = trailHeading(yaw)
         let turn = trailHeading(yaw + look)
@@ -95,7 +93,6 @@ extension SceneDrawing {
     mutating func shadeLayers(_ t: Float) {
         trailCover(rain: false)
         hiker([0.796, 0.012, -0.362], size: 1.124, facing: -0.212, coat: .porcelain)
-        // The spare layer is shown separately. The scene does not demonstrate how to undress.
         let p = V3(0.917, 0.084 + 0.482 * (1 - phase(t, 0.451, 0.932)), 0.586)
         box(p, [0.674, 0.139, 0.76], .blue, radius: 0.055)
         box(p + [0, 0.08, -0.278], [0.301, 0.086, 0.176], .sky, radius: 0.037)
@@ -110,7 +107,6 @@ extension SceneDrawing {
     mutating func rainBarrier(_ t: Float) {
         trailCover(rain: true)
         let tilt = Float.pi / 2 * phase(t, 0.048, 0.83)
-        // Pivot the pack onto its back. Keep the rear panel above the ground throughout.
         campPack([0.944, 0.2185 * sin(tilt), 0.511], tilt: tilt)
         for i in 0 ..< 38 {
             let a = Float(i)
@@ -126,7 +122,6 @@ extension SceneDrawing {
         campFir([2.109, 0, -1.134], 1.024)
         trailBear([1.859, 0, 0.095], size: 1.211, yaw: -1.458, look: -0.249 + 0.41 * t)
         trailWalker([-1.694, 0, -0.177], 0.977, .amber, yaw: 1.328)
-        // The hikers have stopped together. Neither turns their back on the bear.
         trailWalker([-2.11, 0, 0.269], 0.973, .blue, yaw: 1.61, look: -0.548 + 0.552 * phase(t, 0, 0.73))
     }
 

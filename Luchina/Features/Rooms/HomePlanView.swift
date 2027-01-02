@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The home plan with exits: the drawing, and the same data as text. It needs an unlocked family plan.
 struct HomePlanView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -23,7 +22,6 @@ private struct HomePlanList: View {
     @State private var marking: HomePlan.Mark?
     @State private var arranging = false
     @State private var scanning = false
-    /// The user chose to draw in the scanner. The editor opens after the scanner closes.
     @State private var drawsNext = false
     @State private var failed = false
 
@@ -112,7 +110,6 @@ private struct HomePlanList: View {
         }
     }
 
-    /// Only missing entries. The app never says that the plan is complete or safe.
     @ViewBuilder private func missing(_ home: HomePlan) -> some View {
         let open = plan.roomsWithoutSecondWay
         let hasExit = home.marks.contains { $0.kind == .exit }
@@ -179,7 +176,6 @@ private struct HomePlanList: View {
 extension Household {
     func number(of room: UUID) -> Int? { rooms?.firstIndex { $0.id == room }.map { $0 + 1 } }
 
-    /// The room, the place in it and the note of a mark as text.
     func location(of mark: HomePlan.Mark, _ app: AppLocale) -> String {
         var parts = [app.text("Outside the drawn rooms", table: "Home")]
         if let id = mark.room, let room = room(id), let place = homePlan.place(of: id) {
@@ -203,7 +199,6 @@ extension Household {
 }
 
 extension ScannedRoom {
-    /// A door or a window within one metre, or the nearest wall.
     func nearest(to point: FloorPoint) -> Surface? {
         func first(_ parts: [Surface]) -> Surface? { parts.min { $0.distance(to: point) < $1.distance(to: point) } }
         if let opening = first(openings), opening.distance(to: point) <= 1 { return opening }
@@ -211,9 +206,7 @@ extension ScannedRoom {
     }
 }
 
-/// Marks one exit, extinguisher or shutoff.
 private struct MarkEditor: View {
-    /// Places that VoiceOver users can select without a tap on the drawing.
     private enum Spot: Hashable { case middle, wall(UUID), opening(UUID), own }
 
     @Environment(\.appLocale) private var app
@@ -243,7 +236,6 @@ private struct MarkEditor: View {
                     GeometryReader { geo in
                         RoomPreview(room: room, marks: [mark], numbers: .openings).contentShape(.rect).onTapGesture { location in
                             let drawing = HomeDrawing(room, colors: .print)
-                            // The canvas has a margin of 4 points.
                             let point = HomeDrawing.Scale(drawing.bounds, in: CGRect(origin: .zero, size: geo.size).insetBy(dx: 4, dy: 4)).plan(location)
                             if let spot = room.spot(near: point) { mark.spot = spot }
                         }
@@ -296,7 +288,6 @@ private struct MarkEditor: View {
     }
 }
 
-/// Moves and turns the rooms. The buttons do the same as a drag.
 private struct ArrangeView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.colorScheme) private var scheme
@@ -304,10 +295,8 @@ private struct ArrangeView: View {
     @State private var plan: Household
     @State private var selected: UUID
     @State private var bounds: CGRect
-    /// The position at the start of a drag.
     @State private var start: FloorPoint?
     @State private var missed = false
-    /// It becomes false also when the system cancels the drag.
     @GestureState private var touching = false
 
     init(plan: Household) {
@@ -334,7 +323,6 @@ private struct ArrangeView: View {
                 MoveButtons { move in
                     change { place, room in
                         place.position = (place.position + move).rounded
-                        // Less than half a step, so a room can reach a wall with any size and can leave it again.
                         place.position = place.snapped(room, to: others, within: 0.05)
                     }
                     bounds = Self.area(plan)
@@ -354,7 +342,6 @@ private struct ArrangeView: View {
         return (plan.rooms ?? []).filter { $0.id != selected }.compactMap { room in home.place(of: room.id)?.box(of: room) }
     }
 
-    /// The place of the selected room as text.
     private var position: String {
         let home = plan.homePlan
         let starts = home.places.map(\.position)
@@ -372,7 +359,6 @@ private struct ArrangeView: View {
 
     private var canvas: some View {
         GeometryReader { geo in
-            // The canvas has a margin of 4 points.
             let scale = HomeDrawing.Scale(bounds, in: CGRect(origin: .zero, size: geo.size).insetBy(dx: 4, dy: 4))
             HomeCanvas(make: { HomeDrawing(plan, colors: $0, selected: selected) }, bounds: bounds)
                 .contentShape(.rect)
@@ -392,7 +378,6 @@ private struct ArrangeView: View {
                 .onChange(of: touching) { _, touching in
                     guard !touching else { return }
                     (start, missed) = (nil, false)
-                    // The area changes only without a finger, so the drawing does not move below it.
                     bounds = Self.area(plan)
                 }
         }.frame(height: 340)

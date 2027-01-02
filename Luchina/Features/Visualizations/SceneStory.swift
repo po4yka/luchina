@@ -1,9 +1,7 @@
 import Foundation
 import simd
 
-/// What a face shows. Each weight belongs to one shape of the model, so one expression can change into another.
 struct SceneExpression: Equatable {
-    /// The names of the shapes in `scripts/body_faces.py`. The patient only has the last one.
     static let shapes = ["Attention", "Effort", "Speech", "RescueBreath", "Relaxed"]
     var weights = SIMD8<Float>()
 
@@ -18,27 +16,20 @@ struct SceneExpression: Equatable {
     subscript(_ shape: String) -> Float? { Self.shapes.firstIndex(of: shape).map { weights[$0] } }
 }
 
-/// A person with a skinned body. The renderer sets the joints, the clothes and the shape of the chest.
 struct ScenePerson {
-    /// Each look has a model with its own face, hair and clothes. A patient lies on the back and gets help.
     enum Look: String {
         case patient, child, infant, helper, second
-        /// An adult who can still act and show effort. The body is the one of the second helper in the clothes of a patient.
         case choking
 
         var isPatient: Bool { self != .helper && self != .second }
         var file: String { self == .patient ? "adult" : self == .choking ? "second" : rawValue }
-        /// The helpers have the skeleton of the adult.
         var rig: BodyRig { self == .child ? .child : self == .infant ? .infant : .adult }
     }
 
     let look: Look
     var pose: BodyPose
-    /// From 0 to 1. The breastbone goes down under the hands of the helper.
     var press: Float = 0
-    /// From 0 to 1. The front of the chest rises with a breath.
     var breath: Float = 0
-    /// From 0 to 1. At 1 both eyes are closed.
     var eyesClosed: Float = 0
     var expression = SceneExpression.calm
     var bareChest = false
@@ -47,9 +38,7 @@ struct ScenePerson {
 }
 
 extension SceneDrawing {
-    /// A person with solved joints. Objects in the hands and the renderer use the same solution.
     struct Figure {
-        /// The joints that show the extent of a body. The camera keeps them in view.
         static let extent = ["head", "spine01", "root"] + BodyPose.Side.allCases.flatMap { side in
             ["upperarm01", "lowerarm01", "wrist", "finger3-3", "lowerleg01", "foot", "toe2-3"].map { $0 + side.suffix }
         }
@@ -88,7 +77,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The cable of a pad goes up from its connector, over the shoulder of the patient and along the floor to the side of the device.
     private mutating func cable(from pad: (center: V3, turn: simd_quatf), to end: V3, side: Float, floor: Float) {
         let start = pad.center + pad.turn.act([0, 0.004, 0.045]), length = simd_distance(start, end)
         let up = start + pad.turn.act([0, 0, 0.2 * length]) + [0, 0.32 * length, 0], low = end + [0.3 * length * side, 0, 0]
@@ -103,7 +91,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Soft footprints under the trunk and the legs. They fade when a part of the body leaves the floor.
     private mutating func shade(_ joints: BodyJoints, scale: Float, floor: Float) {
         var spans: [(from: String, to: String, depth: Float)] = [("root", "neck01", 0.46)]
         for side in BodyPose.Side.allCases {
@@ -123,15 +110,12 @@ extension SceneDrawing {
         case .phone: phoneProp(lit: prop.open)
         case .defibrillator: defibrillatorProp(open: prop.open)
         case .pad: padProp(bend: prop.bend)
-        // A small part of a toy.
         case .bead: ball(.zero, V3(repeating: 0.015), .amber)
         case .glasses: glassesProp()
-        // A thick object from a pocket.
         case .wallet: box(.zero, [0.095, 0.024, 0.075], .wood, radius: 0.007)
         }
     }
 
-    /// The bridge is at the origin. The lenses face positive Z and the temples go back to the ears.
     private mutating func glassesProp() {
         for side: Float in [-1, 1] {
             func rim(_ step: Int) -> V3 {
@@ -145,11 +129,9 @@ extension SceneDrawing {
         rod([-0.009, 0.004, 0], [0.009, 0.004, 0], radius: 0.0016, .ink)
     }
 
-    /// The back of the phone is at the origin. The screen faces positive Y.
     private mutating func phoneProp(lit: Float) {
         box([0, 0.004, 0], [0.072, 0.008, 0.148], .ink, radius: 0.0035)
         box([0, 0.0084, 0], [0.066, 0.001, 0.140], lit > 0.5 ? .sky : .graphite, radius: 0.0004)
-        // Three bars stand for the speaker. They appear when the call is on.
         group(visible: lit > 0.5) { drawing in
             for index in 0 ..< 3 {
                 drawing.box([-0.012 + 0.012 * Float(index), 0.0094, 0.02], [0.005, 0.001, 0.016 + 0.014 * Float(index)], .porcelain, radius: 0.0004)
@@ -157,7 +139,6 @@ extension SceneDrawing {
         }
     }
 
-    /// A schematic device: a case with a lid, one power button and one shock button. The user faces positive Z.
     private mutating func defibrillatorProp(open: Float) {
         box([0, 0.035, 0], [0.24, 0.07, 0.22], .amber, radius: 0.018)
         box([0, 0.071, 0], [0.21, 0.004, 0.19], .graphite, radius: 0.002)
@@ -168,11 +149,7 @@ extension SceneDrawing {
         box(SceneProp.hinge + turn.act([0, 0.013, 0.106]), [0.24, 0.022, 0.212], .amber, radius: 0.010, rotation: turn)
     }
 
-    /// An electrode with its cable connector. The adhesive side faces negative Y.
-    /// The picture shows a chest from the front with both places. The head is toward positive Z.
-    /// Small flat parts follow the skin, so a pad on the round side of the chest has no free edge.
     private mutating func padProp(bend: SIMD2<Float>) {
-        /// The place of a point of the flat pad after the bend.
         func place(_ x: Float, _ z: Float) -> (turn: simd_quatf, center: V3) {
             func arc(_ along: Float, _ bend: Float) -> (Float, Float) {
                 abs(bend) < 0.01 ? (along, 0) : (sin(along * bend) / bend, (cos(along * bend) - 1) / bend)
@@ -185,7 +162,6 @@ extension SceneDrawing {
             for column in 0 ..< parts.x {
                 for row in 0 ..< parts.y {
                     let at = center - size / 2 + part * (SIMD2(Float(column), Float(row)) + 0.5), (turn, middle) = place(at.x, at.y)
-                    // The overlap closes the gaps between the parts on the outer side of the bend.
                     placed(turn, at: middle) { $0.box([0, height, 0], [part.x + 0.0008, 0.0016, part.y + 0.0008], tint) }
                 }
             }
@@ -199,14 +175,11 @@ extension SceneDrawing {
     }
 }
 
-/// An object that lies in the scene or moves with a hand.
 struct SceneProp {
     enum Kind { case phone, defibrillator, pad, bead, glasses, wallet }
     enum Place {
         case scene(V3, simd_quatf)
-        /// The offset and the turn from the wrist of a person, in the axes of the hand at rest.
         case hand(Int, BodyPose.Side, V3, simd_quatf)
-        /// The inner side of the lid of a defibrillator at this place. The number is the distance from the middle.
         case lid(V3, Float)
     }
 
@@ -216,16 +189,13 @@ struct SceneProp {
     let kind: Kind
     var place: Place
 
-    /// The object lies on the open hand. Its top faces away from the palm and its far end points to the fingers.
     static func palm(_ person: Int, _ side: BodyPose.Side, along: Float, out: Float) -> Place {
         let palm = BodyRig.adult.palm(side)
         let turn = simd_quatf(simd_float3x3(columns: (simd_cross(palm.normal, -palm.fingers), palm.normal, -palm.fingers)))
         return .hand(person, side, palm.fingers * along + palm.normal * out, turn)
     }
 
-    /// From 0 to 1. It opens the lid of the defibrillator or lights the screen of the phone.
     var open: Float = 0
-    /// The curvature of a pad across and along, in 1/m. A pad is flat before it is on the skin.
     var bend: SIMD2<Float> = .zero
 
     func transform(_ joints: [BodyJoints]) -> (center: V3, turn: simd_quatf) {
@@ -241,35 +211,26 @@ struct SceneProp {
     }
 }
 
-/// The camera looks at the center. The half span is the distance from the center to the top edge of a square view.
 struct SceneFocus {
     var center: V3
     var half: Float
-    /// The camera goes around the center by this angle. The reader can still turn the scene.
     var turn: Float = 0
-    /// The camera goes up or down by this angle, so that no body is before the contact.
     var tilt: Float = 0
 
     static let whole = Self(center: [0.30, 0.40, -0.16], half: 0.94)
 
     static func mix(_ a: Self, _ b: Self, _ t: Float) -> Self {
-        // Equal steps of the zoom factor look like an even movement.
         Self(center: simd_mix(a.center, b.center, V3(repeating: t)), half: a.half * pow(b.half / a.half, t), turn: simd_mix(a.turn, b.turn, t), tilt: simd_mix(a.tilt, b.tilt, t))
     }
 }
 
-/// Everything that can move between two pauses of an example.
 struct SceneStage {
     var people: [ScenePerson]
     var props: [SceneProp] = []
-    /// The surface that carries everybody. Its top is at the height of the center.
     var ground = (center: V3(0.36, 0, -0.26), width: Float(1.96), depth: Float(1.32))
-    /// The part of the scene that the camera shows.
     var focus = SceneFocus.whole
-    /// The place where the step happens. The helpers look at it and the camera must show it.
     var point: V3?
 
-    /// An object that a hand puts down turns to its final side on the way and leaves the hand at the end.
     static func mix(_ a: Self, _ b: Self, _ t: Float) -> Self {
         var stage = a
         stage.focus = .mix(a.focus, b.focus, t)
@@ -289,7 +250,6 @@ struct SceneStage {
                 stage.props[index].place = .lid(simd_mix(from, to, V3(repeating: t)), across)
             case (.scene, .scene), (.lid, .scene):
                 let from = a.props[index].transform([]), to = b.props[index].transform([])
-                // The interpolation of two equal turns has a rounding error, so an object at rest would move.
                 let turn = from.turn == to.turn ? to.turn : simd_slerp(from.turn, to.turn, t)
                 stage.props[index].place = .scene(simd_mix(from.center, to.center, V3(repeating: t)), turn)
             case (.hand, .scene):
@@ -303,7 +263,6 @@ struct SceneStage {
         return stage
     }
 
-    /// The same scene in a mirror at X = 0. The objects change place, but keep their own left and right.
     var mirrored: Self {
         var stage = self
         func flip(_ v: V3) -> V3 { [-v.x, v.y, v.z] }
@@ -322,38 +281,29 @@ struct SceneStage {
     }
 }
 
-/// A movement that repeats during the travel to a pose. It gets the fraction of the travel time.
 struct SceneCycle {
     let move: @Sendable (inout SceneStage, Float) -> Void
 }
 
-/// One list gives the pauses, the captions and the poses of an example. They cannot disagree.
 struct SceneStory {
     struct Beat {
-        /// Seconds of motion to this pose, and seconds at rest in it.
         let travel: Float
         let hold: Float
-        /// A pose without a caption and without a pause is a point on the way. The motion goes through it.
         let caption: String.LocalizationValue?
         let stage: SceneStage
-        /// The wrists go over the body in an arc of this height.
         var lift: Float = 0
         var cycle: SceneCycle?
-        /// The people who carry an object on this way.
         var carriers: Set<Int> = []
     }
 
     private(set) var beats: [Beat]
-    /// Show the mirror image of all poses. A helper then works on the other side of the patient.
     var mirror = false
-    /// The patient does not act, although the helpers move the whole body.
     var helpersMovePatient = false
 
     init(_ caption: String.LocalizationValue, hold: Float, _ stage: SceneStage) {
         beats = [Beat(travel: 0, hold: hold, caption: caption, stage: stage)]
     }
 
-    /// Change the last stage and go to the result.
     mutating func go(_ travel: Float, hold: Float = 0, lift: Float = 0, _ caption: String.LocalizationValue? = nil,
                      cycle: SceneCycle? = nil, _ change: (inout SceneStage) -> Void = { _ in }) {
         let last = beats[beats.count - 1].stage
@@ -376,27 +326,22 @@ struct SceneStory {
         return poses
     }
 
-    /// `clock` is the time in seconds that moves the living details. Without it, the helpers are still.
     func stage(at progress: Float, clock: Float? = nil) -> SceneStage {
         var stage = pose(at: progress)
         if let clock { stage.live(clock) }
         return mirror ? stage.mirrored : stage
     }
 
-    /// The beats that one movement goes through, the first pose at its start and its length in seconds.
     private struct Run {
         let beats: ClosedRange<Int>
         let length: Float
 
-        /// The part of the movement that a body part has done. It starts `after` seconds late and ends `early` seconds before the others.
         func clock(_ time: Float, after: Float, early: Float, soft: Bool = false) -> Float {
             let u = min(1, max(0, (time - after) / (length - after - early)))
-            // The second curve starts as quickly and slows down longer, so a hand arrives softly.
             return length * (soft ? u * u * (6 + u * (3 * u - 8)) : u * u * (3 - 2 * u))
         }
     }
 
-    /// The beat and the fraction of its travel after this time of the movement.
     private func place(_ clock: Float, in run: Run) -> (index: Int, part: Float) {
         var clock = clock
         for index in run.beats where index < run.beats.upperBound {
@@ -410,7 +355,6 @@ struct SceneStory {
     private func pose(at progress: Float) -> SceneStage {
         var time = min(max(0, progress), 1) * length, first = 1
         for (index, beat) in beats.enumerated().dropFirst() {
-            // The movement goes on through a point on the way. A repeated movement starts from rest, so it needs its own run.
             guard beat.caption != nil || beat.hold > 0 || index == beats.count - 1
                     || (beat.cycle == nil && beats[index + 1].cycle != nil) else { continue }
             let run = Run(beats: first ... index, length: beats[first ... index].reduce(0) { $0 + $1.travel })
@@ -424,7 +368,6 @@ struct SceneStory {
         return beats[0].stage
     }
 
-    /// The eyes go first, then the head, the trunk and the arms. All arrive before the movement ends, the hands last.
     private func stage(of run: Run, at time: Float) -> SceneStage {
         let lag = min(0.12, run.length * 0.12)
         let eyes = place(run.clock(time, after: 0, early: 3 * lag), in: run)
@@ -433,18 +376,15 @@ struct SceneStory {
         let reach = place(run.clock(time, after: 2.5 * lag, early: 0, soft: true), in: run)
         let end = beats[run.beats.upperBound].stage, over = time >= run.length
         var stage = over ? end : SceneStage.mix(beats[reach.index - 1].stage, beats[reach.index].stage, reach.part)
-        // The camera takes the whole time.
         let view = place(run.clock(time, after: 0, early: 0), in: run)
         stage.focus = .mix(beats[view.index - 1].stage.focus, beats[view.index].stage.focus, view.part)
         for person in stage.people.indices where !stage.people[person].look.isPatient {
             func ends(_ place: (index: Int, part: Float)) -> (from: BodyPose, to: BodyPose) {
                 (beats[place.index - 1].stage.people[person].pose, beats[place.index].stage.people[person].pose)
             }
-            // The hands of a person who moves back leave with the trunk. A late hand would be too far from the shoulder.
             let start = beats[run.beats.lowerBound - 1].stage.people[person].pose, way = end.people[person].pose.hips - start.hips
             let back = simd_dot(way, (start.left.wrist + start.right.wrist) / 2 - start.hips) < -0.02
             let arms = back ? trunk : reach
-            // A person who carries an object moves as one with it.
             let carries = run.beats.contains { beats[$0].carriers.contains(person) }
             var pose = stage.people[person].pose
             if !over {
@@ -456,34 +396,28 @@ struct SceneStory {
                 pose.walk(body.from, body.to, carries ? arms.part : trunk.part)
                 pose.head = simd_slerp(face.from.head, face.to.head, carries ? arms.part : head.part)
                 pose.nod = simd_mix(face.from.nod, face.to.nod, carries ? arms.part : head.part)
-                // Hands that stay in place do not go up with the hands of another person.
                 let hands = ends(arms), rest = hands.from.left.wrist == hands.to.left.wrist && hands.from.right.wrist == hands.to.right.wrist
                 let arc = V3(0, rest ? 0 : beats[arms.index].lift * sin(.pi * arms.part), 0)
                 pose.left.wrist += arc
                 pose.right.wrist += arc
                 if !carries { pose.keepHandsInReach() }
             }
-            // A pose can have its own place for the eyes.
             func aim(_ beat: Int) -> V3? { beats[beat].stage.people[person].pose.gaze ?? beats[beat].stage.point }
             if let from = aim(eyes.index - 1), let to = aim(eyes.index) {
                 pose.gaze = simd_mix(from, to, V3(repeating: eyes.part))
             }
-            // Who presses looks at their own hands.
             if pose.left.firm > 0 || pose.right.firm > 0 { pose.gaze = (pose.left.wrist + pose.right.wrist) / 2 - [0, 0.04, 0] }
             stage.people[person].pose = pose
         }
-        // A repeated movement keeps its own even time.
         let now = place(time, in: run)
         if !over, now.part < 1, let cycle = beats[now.index].cycle {
             let eyes = stage.people.map(\.pose.gaze)
             cycle.move(&stage, now.part)
-            // The eyes do not jump when a repeated movement says nothing about them.
             for person in eyes.indices where stage.people[person].pose.gaze == nil { stage.people[person].pose.gaze = eyes[person] }
         }
         return stage
     }
 
-    /// The people whose wrist is at an object that goes to another place.
     private static func carriers(_ from: SceneStage, _ to: SceneStage) -> Set<Int> {
         guard !to.props.isEmpty else { return [] }
         let joints = [from, to].map { $0.people.map(\.joints) }
@@ -501,25 +435,20 @@ struct SceneStory {
 }
 
 extension SceneStage {
-    /// Small movements of a waiting helper: breath, a shift of weight, the head and a rare blink.
-    /// A patient with open eyes only blinks. A patient without breath stays completely still.
     mutating func live(_ clock: Float) {
         for index in people.indices where !people[index].look.isPatient || people[index].eyesClosed == 0 {
             let own = Float(index) * 2.3
-            // A blink takes 0.16 seconds.
             let blink = (clock + own * 1.7).truncatingRemainder(dividingBy: 4.6)
             people[index].eyesClosed = max(people[index].eyesClosed, max(0, 1 - abs(blink - 0.08) / 0.08))
             guard !people[index].look.isPatient else { continue }
             func wave(_ period: Float) -> Float { sin(2 * .pi * clock / period + own) }
             var pose = people[index].pose
-            // Straight arms that press stay as they are.
             if pose.left.firm == 0, pose.right.firm == 0 {
                 pose.chest = simd_quatf(angle: 0.010 * wave(3.9), axis: pose.chest.act([1, 0, 0])) * pose.chest
                 pose.hips += pose.pelvis.act([0.004 * wave(7.3), 0, 0])
             }
             pose.head = simd_quatf(angle: 0.014 * wave(5.7), axis: [0, 1, 0]) * pose.head
             people[index].pose = pose
-            // Who speaks opens and closes the mouth slowly.
             people[index].expression.weights[2] *= 0.6 + 0.4 * wave(0.9)
         }
     }

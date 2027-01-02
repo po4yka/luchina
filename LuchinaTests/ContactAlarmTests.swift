@@ -132,7 +132,6 @@ struct ContactAlarmTests {
     }
 }
 
-/// The sixth alarm fails one time.
 @MainActor
 private final class FailingOnce: AlarmStore {
     let store = FakeAlarms()

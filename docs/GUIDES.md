@@ -116,6 +116,31 @@ The review record is a separate file with the same name in [Guides/Reviews](../L
 
 The app guides `meeting-point` and `share-status` explain the app and need no review record. Do not add an ID to this exemption.
 
+### German interface review on 1 January 2027
+
+For [issue 294](https://github.com/po4yka/luchina/issues/294), OpenAI GPT-6 and Anthropic
+Claude Opus 5.6 checked the changes relative to `3f8170903`. The scope of the two
+new checks in each of 383 records is the shared interface change. The search prompt
+now says “Versuch es mit einem anderen Wort.” The muted rhythm cue says “Kein Ton.
+Folge dem sichtbaren Takt.” Both use the singular informal imperative. Neither
+changes a step, a rate or a warning. These were model checks of the differences.
+The earlier checks remain the evidence for the unchanged instructions.
+
+The verifier checked the parent records before the change. All guide files have
+the same bytes except the five destination codes in `after-drowning` and
+`marine-injury`. The destinations and step numbers are the same. The scene
+references use the new codes. The 112 entries in the gap list remain unchanged.
+Neither interface check counts as a missing review of a guide in that list.
+
+The [German catalog test](../scripts/tests/test_german_address.py) checks the
+table, English key and complete German value of each [third-person use](../scripts/tests/german-third-person.json).
+A new or changed sentence needs a context check. Use an explicit subject when
+a reader can mistake the pronoun for an instruction. The review identified this
+risk for an automatic shock, the other person's code, satellite functions, two
+furniture warnings and a withdrawn guide. The German text now names the subject.
+The shock sequence tells the reader to check that nobody touches the person
+immediately before the description of the automatic device.
+
 ## Add a guide
 
 1. Copy a similar file and set a new ID with lowercase letters and hyphens. Use version 1.

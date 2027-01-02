@@ -1,7 +1,6 @@
 import simd
 
 extension VisualScene {
-    /// The examples of the guide for an adult or a child who is choking.
     var chokingStory: SceneStory? {
         switch self {
         case .coughExchange: ChokingStories.cough
@@ -29,16 +28,13 @@ enum ChokingStories {
                    ground: (center: middle, width: 1.5, depth: 1.3), focus: focus, point: point)
     }
 
-    /// The raised hand comes down quickly, stays on the back for a moment and goes up again. `part` is from 0 to 1 for one blow.
     private static func raise(_ part: Float) -> Float {
         part < 0.40 ? 1 - pow(max(0, part - 0.22) / 0.18, 2) : simd_smoothstep(0.52, 0.86, part)
     }
-    /// A quick pull and a slower return to the start.
     private static func pull(_ part: Float) -> Float {
         part < 0.42 ? simd_smoothstep(0.24, 0.42, part) : 1 - simd_smoothstep(0.50, 0.80, part)
     }
 
-    /// Separate blows. After each one, the helper looks at the face of the person. The trunk gives way a little.
     private static func blows(_ count: Int, _ person: C.Person) -> SceneCycle {
         SceneCycle { stage, part in
             let now = part * Float(count), one = now - min(Float(count - 1), now.rounded(.down)), up = raise(one)
@@ -61,7 +57,6 @@ enum ChokingStories {
         }
     }
 
-    /// Both people move together, so the hands keep their contacts.
     private static func together(_ from: C.Person, _ to: C.Person, _ helper: @escaping @Sendable (C.Person) -> BodyPose) -> SceneCycle {
         SceneCycle { stage, part in
             let now = C.Person.mix(from, to, simd_smoothstep(0, 1, part))
@@ -73,9 +68,6 @@ enum ChokingStories {
     private static func face(_ person: C.Person) -> V3 { person.joints.point("head", person.body.face.mouth) }
     private static func back(_ person: C.Person) -> V3 { person.joints.point("spine01", person.body.back) }
 
-    // MARK: Cough
-
-    /// Coughs that bend the trunk. The strength goes from one value to the other.
     private static func coughs(_ count: Int, _ person: C.Person, from: Float, to: Float) -> SceneCycle {
         SceneCycle { stage, part in
             let now = part * Float(count), one = now - min(Float(count - 1), now.rounded(.down)), force = simd_mix(from, to, part)
@@ -83,7 +75,6 @@ enum ChokingStories {
             var person = person
             person.cough = hit
             stage.people[0].pose = person.pose
-            // The mouth opens with the cough.
             stage.people[0].expression.weights = simd_mix(SceneExpression.effort.weights, SceneExpression.speech.weights, SIMD8(repeating: min(1, 1.4 * hit)))
         }
     }
@@ -111,8 +102,6 @@ enum ChokingStories {
         }
         return story
     }()
-
-    // MARK: Back blows
 
     private static func blowStory(_ scene: VisualScene, child: Bool) -> SceneStory {
         let body = child ? C.Body.child : .adult, first = C.Person(body: body), ready = C.Person(body: body, lean: 0.35, rest: 1), bent = C.Person(body: body, lean: 1.05, rest: 1)
@@ -149,8 +138,6 @@ enum ChokingStories {
     }
 
     static let blows = blowStory(.backSupport, child: false), childBlows = blowStory(.childBlows, child: true)
-
-    // MARK: Thrusts
 
     private static func thrustStory(_ scene: VisualScene, child: Bool = false, chest: Bool = false) -> SceneStory {
         let body = child ? C.Body.child : .adult, k: Float = child ? 0.70 : 1
@@ -195,13 +182,10 @@ enum ChokingStories {
 
     static let abdomen = thrustStory(.abdominalGrip), chest = thrustStory(.chestGrip, chest: true), childThrusts = thrustStory(.childThrusts, child: true)
 
-    // MARK: Blows and thrusts in turn
-
     static let cycle: SceneStory = {
         let scene = VisualScene.chokingCycle, low = C.Person(lean: 1.05, rest: 1), high = C.Person(lean: 0.55, apart: 1)
         let whole = shot(scene, [0.12, 0.84, -0.04], 0.92, yaw: -1.15, up: 0.25), front = shot(scene, [0.06, 0.84, -0.10], 0.92, yaw: -0.52, up: 0.20)
         let aside: V3 = [0.12, 0, -0.72]
-        /// The person changes the lean first. Then the helper goes around to the other place.
         func change(_ story: inout SceneStory, _ caption: String.LocalizationValue, toThrusts: Bool) {
             let from = toThrusts ? low : high, to = toThrusts ? high : low
             func ready(_ person: C.Person, _ thrusts: Bool) -> BodyPose { thrusts ? C.thrust(person, chest: false, fist: 0, grasp: 0) : C.blow(person, support: 0, strike: 0) }
@@ -218,7 +202,6 @@ enum ChokingStories {
                 $0.point = toThrusts ? to.joints.point("spine03", to.body.belly) : back(to)
                 $0.focus = toThrusts ? front : whole
             }
-            // A short rest: the hands go around the trunk only after the helper is in place.
             story.go(0.9, hold: 0.1) { $0.people[1].pose = ready(to, toThrusts) }
             story.go(0.6) { $0.people[1].pose = near(to, toThrusts) }
             story.go(0.8, hold: 0.6, caption) {

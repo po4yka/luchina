@@ -1,7 +1,6 @@
 import AVFoundation
 import SwiftUI
 
-/// The camera view for codes. iOS asks for access only when the user opens the scanner.
 struct CodeCamera: View {
     @Environment(\.appLocale) private var app
     @Environment(\.openURL) private var openURL
@@ -68,7 +67,6 @@ private struct CameraPreview: UIViewRepresentable {
     }
 
     @MainActor final class Coordinator: NSObject, @MainActor AVCaptureMetadataOutputObjectsDelegate {
-        /// Only `queue` starts and stops the session, because these calls block their thread.
         nonisolated(unsafe) let session = AVCaptureSession()
         private let queue = DispatchQueue(label: "Luchina.codes")
         var read: (String) -> Void = { _ in }

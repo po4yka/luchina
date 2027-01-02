@@ -1,16 +1,12 @@
 import CoreLocation
 import Foundation
 
-// `docs/MAPS.md` describes the files of a map package. `scripts/build-map.py` makes them.
-
 enum PlaceKind: String, CaseIterable, Codable, Sendable {
     case hospital, clinic, pharmacy, water, police, fire, fuel, shop, transport
 
-    /// The map shows the lowest number if there is no space for all places.
     var rank: Int { Self.allCases.firstIndex(of: self) ?? 0 }
 }
 
-/// A place from OpenStreetMap. The data cannot show if it is open, or if water is safe.
 struct Place: Decodable, Identifiable, Equatable, Sendable {
     enum Water: String, Decodable, Sendable { case tap, spring, well }
 
@@ -18,7 +14,6 @@ struct Place: Decodable, Identifiable, Equatable, Sendable {
     let kind: PlaceKind
     let lat: Double
     let lon: Double
-    /// The position is the middle of an outline and not the entrance.
     var area: Bool?
     var name: String?
     var names: [String: String]?
@@ -35,14 +30,12 @@ struct Place: Decodable, Identifiable, Equatable, Sendable {
             && ([id, name, address].compactMap(\.self) + (names.map { Array($0.values) } ?? [])).allSatisfy { $0.utf8.count <= 1000 }
     }
 
-    /// The text to compare with a search. It has no case and no accents.
     fileprivate var searchText: String {
         ([name, address].compactMap(\.self) + (names.map { Array($0.values) } ?? [])).joined(separator: "\n").foldedForSearch
     }
 }
 
 extension String {
-    /// The keyboard writes another apostrophe than the map data, and "ł" is a letter and not an accent.
     var foldedForSearch: String {
         func same(_ letter: Unicode.Scalar) -> Unicode.Scalar? {
             switch letter {
@@ -62,7 +55,6 @@ extension CLLocationCoordinate2D {
         CLLocation(latitude: latitude, longitude: longitude).distance(from: CLLocation(latitude: other.latitude, longitude: other.longitude))
     }
 
-    /// The direction to the other point: 0 is north, 1 is northeast and 7 is northwest.
     func sector(to other: Self) -> Int {
         let (a, b) = (latitude * .pi / 180, other.latitude * .pi / 180)
         let turn = (other.longitude - longitude) * .pi / 180
@@ -71,30 +63,23 @@ extension CLLocationCoordinate2D {
     }
 }
 
-/// The places of one area with their search text.
 struct PlaceIndex: Sendable {
     struct Hit: Identifiable, Equatable, Sendable {
         let place: Place
         let meters: Double
         var id: String { place.id }
-        /// Water that is not for drinking comes only after all other places.
         fileprivate var order: (Int, Double) { (place.notForDrinking == true ? 1 : 0, meters) }
     }
 
     static let sizeLimit = 64 << 20
-    /// The search reads all places, and 180,000 places need 160 MB of memory. `scripts/build-map.py` has the same limit.
     static let countLimit = 250_000
-    /// From this zoom level, a tile has all its places.
     static let fullZoom = 14
-    /// The size of a cell is one tile of this zoom level.
     private static let cellZoom = 10
     static let empty = PlaceIndex(date: nil, places: [], texts: [])
 
-    /// The date of the OpenStreetMap data.
     let date: String?
     let places: [Place]
     private let texts: [[UInt8]]
-    /// The places in each tile of `cellZoom`.
     private let cells: [Tile: [Int]]
 
     private struct Tile: Hashable {
@@ -102,7 +87,6 @@ struct PlaceIndex: Sendable {
 
         init(x: Int, y: Int) { (self.x, self.y) = (x, y) }
 
-        /// The tile of the Web Mercator grid with this number of tiles on each side.
         init(_ place: Place, side: Int) {
             let x = (place.lon + 180) / 360
             let y = (1 - asinh(tan(max(-85, min(85, place.lat)) * .pi / 180)) / .pi) / 2
@@ -116,7 +100,6 @@ struct PlaceIndex: Sendable {
     }
 
     init(_ data: Data) throws {
-        /// A later version of the format can add a kind. The app then ignores only these places.
         struct Entry: Decodable {
             let place: Place?
             init(from decoder: any Decoder) { place = (try? Place(from: decoder)).flatMap { $0.isValid ? $0 : nil } }
@@ -133,11 +116,9 @@ struct PlaceIndex: Sendable {
         self.init(date: file.date, places: places, texts: places.map { Array($0.searchText.utf8) })
     }
 
-    /// The places for one tile of the map. Below `fullZoom`, places that would cover each other give only the most important one.
     func places(tileX x: Int, y: Int, zoom: Int) -> [Place] {
         let tile = Tile(x: x, y: y)
         guard zoom < Self.fullZoom else { return candidates(tile, zoom).filter { Tile($0, side: 1 << zoom) == tile } }
-        // A tile has 512 points, so this square has 8 points. The icons are larger.
         var shown: [Tile: Place] = [:]
         for place in candidates(tile, zoom) {
             let square = Tile(place, side: 64 << zoom)
@@ -154,11 +135,9 @@ struct PlaceIndex: Sendable {
         return cells.filter { $0.key.x >> shift == tile.x && $0.key.y >> shift == tile.y }.flatMap { $0.value.map { places[$0] } }
     }
 
-    /// The nearest places first. All words of the search must be in the text of the place or in the title of its kind.
     func find(_ kind: PlaceKind? = nil, _ search: String = "", titles: [PlaceKind: String] = [:], from origin: CLLocationCoordinate2D, limit: Int = 100) -> [Hit] {
         let words = search.foldedForSearch.split(whereSeparator: \.isWhitespace).map { Array($0.utf8) }
         let titles = titles.mapValues { Array($0.foldedForSearch.utf8) }
-        // A comparison of bytes. The comparison of characters needs more than one second for all places.
         func has(_ text: [UInt8], _ word: [UInt8]) -> Bool { memmem(text, text.count, word, word.count) != nil }
         let missing = titles.mapValues { title in words.filter { !has(title, $0) } }
         let hits = places.indices.compactMap { index -> Hit? in
@@ -179,7 +158,6 @@ struct PlaceIndex: Sendable {
     }
 }
 
-/// An installed map package that the app can open.
 struct SavedArea: Identifiable, Sendable {
     static let placesPath = "places.json"
     static let routesPath = "routes.tar"
@@ -190,13 +168,9 @@ struct SavedArea: Identifiable, Sendable {
     let tiles: URL
     let header: TileHeader
     let places: PlaceIndex
-    /// The map opens without the list of places if this file is damaged.
     let placesFailed: Bool
-    /// The road tiles of Valhalla. A map can have none.
     let routes: RouteTiles?
-    /// The map has road tiles, but the side of the traffic is wrong or not known.
     let routesRefused: Bool
-    /// The streets and house numbers. Earlier maps have none.
     let addresses: AddressIndex?
     let addressesFailed: Bool
 

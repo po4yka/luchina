@@ -1,14 +1,12 @@
 import Foundation
 import UserNotifications
 
-/// One reading of the device clocks. The user can change `date`. Only a restart resets `uptime`.
 struct ClockReading {
     var date: Date
     var uptime: TimeInterval
     var boot: String?
 
     static var now: Self {
-        // CLOCK_MONOTONIC_RAW also counts the time while the iPhone sleeps.
         Self(date: .now, uptime: Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1e9, boot: bootID)
     }
 
@@ -21,19 +19,16 @@ struct ClockReading {
     }()
 }
 
-/// Holds the time since the explosion. It keeps no location and does not read the private plan.
 struct ShelterTimer: Codable, Equatable {
     static let key = "shelterTimer"
 
     private(set) var elapsed: TimeInterval
-    /// The iPhone clock supplied part of the elapsed time, so a wrong clock can make it wrong.
     private(set) var usedClock = false
     var notifies = false
     private var date: Date
     private var uptime: TimeInterval
     private var boot: String?
 
-    /// Returns nil for an explosion time in the future.
     init?(explosion: Date, at reading: ClockReading = .now) {
         guard explosion <= reading.date else { return nil }
         elapsed = reading.date.timeIntervalSince(explosion)
@@ -49,14 +44,12 @@ struct ShelterTimer: Codable, Equatable {
 
     var data: Data? { try? JSONEncoder().encode(self) }
 
-    /// Without a restart, a change of the iPhone clock has no effect. After a restart, only that clock is available.
     func advanced(to reading: ClockReading = .now) -> Self {
         var value = self
         if let boot, boot == reading.boot, reading.uptime >= uptime {
             value.elapsed += reading.uptime - uptime
         } else {
             var passed = max(0, reading.date.timeIntervalSince(date))
-            // Without a boot identifier a restart is not certain. The shorter time is the safer one.
             if boot == nil, reading.boot == nil, reading.uptime >= uptime { passed = min(passed, reading.uptime - uptime) }
             value.elapsed += passed
             value.usedClock = true
@@ -71,7 +64,6 @@ struct ShelterTimer: Codable, Equatable {
     var period: ShelterPeriod { .at(elapsed) }
 }
 
-/// The limits come from the sources in `ShelterGuide`. They are not a radiation estimate.
 enum ShelterPeriod: CaseIterable {
     case firstDay, secondDay, later
 

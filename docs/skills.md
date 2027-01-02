@@ -25,6 +25,7 @@ These files support development. They do not belong in the application target.
 
 | Skill | Version | Source | Task |
 | --- | --- | --- | --- |
+| `delete-comment` | 1.0.0 | Luchina | [Remove comments and record decisions](../.agents/skills/delete-comment/SKILL.md) |
 | `ios-build-test` | 1.0.1 | Luchina | [Build the app and run selected tests](../.agents/skills/ios-build-test/SKILL.md) |
 | `ios-accessibility` | 1.0.1 | Luchina | [Check VoiceOver and accessible controls](../.agents/skills/ios-accessibility/SKILL.md) |
 | `ios-privacy` | 1.0.1 | Luchina | [Check what leaves the screen or device](../.agents/skills/ios-privacy/SKILL.md) |

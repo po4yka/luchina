@@ -47,7 +47,6 @@ final class ChecklistFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(app.buttons["checklist.clear"]))
         XCTAssertFalse(app.buttons["checklist.finish"].isEnabled)
         capture("Family communication, own item")
-        // Back in the list of lists, the count includes the own item.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["checklist.family-communication"].label.contains("Items left — 10"))
     }
@@ -101,7 +100,7 @@ final class ChecklistFlowTests: XCTestCase {
         text.typeText(" 5 L")
         capture("Own list, editor")
         app.buttons["checklist.saveText"].tap()
-        XCTAssertTrue(app.buttons["Water 5 L"].appears() || app.buttons[" 5 LWater"].exists)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier == 'checklist.item.own' AND label IN {'Water 5 L', '5 LWater'}")).firstMatch.appears())
         capture("Own list")
         tap(app.buttons["checklist.print"])
         capture("Own list, print options")

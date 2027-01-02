@@ -46,7 +46,6 @@ private extension Household {
     return session
 }
 
-/// A connection from a stranger who sends nothing.
 @MainActor private final class SilentLink: PacketLink {
     let packets: AsyncStream<Data>
     private let output: AsyncStream<Data>.Continuation
@@ -81,7 +80,6 @@ private extension Household {
         let packet = try #require(ann.packets.first)
         #expect(throws: Never.self) { try ben.ingest(packet, at: start) }
         #expect(ben.exchange?.messages.last?.text == "New" && ben.exchange?.messages.count == Exchange.itemLimit)
-        // A repeated delivery gets a receipt and does not bring the message back.
         ben.exchange?.messages = []
         #expect(try ben.ingest(packet, at: start) && ben.exchange?.messages.isEmpty == true)
         _ = try ann.ingest(#require(ben.exchange).receipt(for: ben.peerID))
@@ -115,25 +113,21 @@ private extension Household {
         #expect(!ben.history.contains { $0.id == old[0].id } && ben.valid)
         let saved = ben.history
         #expect(try ben.ingest(packet, at: start) && ben.history == saved)
-        // My own reports stay and keep their order for the other iPhone, also if an older one goes later.
         let last = ben.add(.arrived)
         for item in [last, later, own] { try ben.sendReport(item, to: ben.peerID) }
         for packet in ben.packets { _ = try ann.ingest(packet, at: start) }
         #expect(ann.latest(of: ann.members[1].id)?.id == last)
-        // `last`, `later` and `own` arrived in this sequence. A report of another person can lie between them, so the numbers can have gaps.
         let orders = ann.history.suffix(3).compactMap(\.order)
         #expect(orders.count == 3 && orders[0] > orders[1] && orders[1] > orders[2])
     }
 
     @Test func `a plan from another iPhone keeps who uses my supplies`() throws {
         var (ann, ben) = try pair()
-        // Ben lives in another place, as the member form explains.
         ann.members[1].sharesSupplies = false
         #expect(Agreement(ann).members.allSatisfy { $0.sharesSupplies })
         try ann.sendPlan(to: ann.peerID)
         _ = try ben.ingest(#require(ann.packets.first), at: start)
         try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
-        // A new person counts until Ben changes it.
         #expect(ben.consumers == Set(ben.members.map(\.id)) && ben.members.count == 2)
         let index = try #require(ben.members.firstIndex { $0.id == ann.me })
         ben.members[index].sharesSupplies = false
@@ -170,7 +164,6 @@ private extension Household {
         try ann.sendMessage("After the new trust", to: ann.peerID)
         for packet in ann.packets { #expect(try ben.ingest(packet, at: start)) }
         #expect(ben.exchange?.messages.map(\.text) == ["After the new trust"])
-        // The sequence has no gap, so later events are not refused.
         #expect(ben.exchange?.peers[0].received == Received(upTo: 2, beyond: []))
         _ = try ann.ingest(#require(ben.exchange).receipt(for: ben.peerID))
         #expect(ann.exchange?.outgoing.map(\.state) == [.failed, .received] && ann.packets.isEmpty)
@@ -245,7 +238,6 @@ private extension Household {
         for _ in 0 ..< 13107 { bytes += one }
         var buffer = FrameBuffer()
         var count = 0
-        // The processor time of this thread does not include the wait on a busy Mac.
         let begin = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
         count = try buffer.add(bytes).count
         let time = Duration.nanoseconds(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - begin)
@@ -296,7 +288,6 @@ private extension Household {
         let links = (0 ..< 20).map { _ in SilentLink() }
         links.forEach { carrier.onAccept($0) }
         try await Task.sleep(for: .milliseconds(200))
-        // The newest ones stay, so silent connections do not keep a trusted iPhone out.
         #expect(links.map { $0.closed } == Array(repeating: true, count: 12) + Array(repeating: false, count: 8))
         nearby.stop()
         try await Task.sleep(for: .milliseconds(200))

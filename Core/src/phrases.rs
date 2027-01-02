@@ -1,17 +1,11 @@
-//! Finds a guide by example phrases, as people type them. It compares groups of letters, so another word form or a spelling error still agrees.
-
 use std::collections::HashMap;
 
 use crate::search::{is_here, is_plan};
 
 const QUERY_LIMIT: usize = 200;
-/// The part of the first guide of the ordinary search. The result is almost the same from 0.05 to 0.2.
 const ORDINARY: f32 = 0.1;
-/// A nearer phrase than this one can be a sign of danger. Lower values mark more ordinary questions.
 const DANGER: f32 = 0.3;
-/// A phrase as near as this one needs no person or place.
 const CLEAR: f32 = 0.5;
-/// A question about a price names a car or a ferry, but no danger. "Ticket" is not here: "They took my ticket home until I marry".
 const PRICE: [&str; 6] = [
     " cost ",
     " price ",
@@ -21,14 +15,11 @@ const PRICE: [&str; 6] = [
     " бесплатно ",
 ];
 
-/// The text is about a film, a recipe, a lesson, a language or a price, and not about an event.
 const CALM: &str = "film, films, movie, movies, tv series, documentary, lyrics, recipe, costume, halloween, themed party, school project, science fair, homework, crossword, joke, meme, how do you say, how to spell, spell, safety course, cpr course, first aid course, course dates, opening hours, what time does, how much is a, how much is the, how much does, how much are, price, for sale, where can i buy, where to buy, what is the difference, what year, who invented, history of, definition of, meaning of the word, board game, video game, cartoon, poem, essay, exam, quiz, \
 фильм, фильма, фильмы, фильме, сериал, сериала, песня, песни, рецепт, костюм, хэллоуин, по английски, на английском, как пишется, как правильно пишется, что значит слово, курсы, реферат, доклад, кроссворд, анекдот, мем, подарить, пдд, расписание, во сколько отходит, во сколько открывается, сколько стоит, цена, где купить, какой выбрать, какую выбрать, чем отличается, в каком году, кто придумал, кто изобрел, история создания, что означает слово, настольная игра, мультик, мультфильм, стих, сочинение, экзамен, викторина";
-/// With one of these words, the text can be about a real person. "I was at the movies and my friend collapsed" stays urgent.
 const SOMEONE: &str = "im my me we us our he she him her his they them someone somebody man woman guy boy girl baby child kid son daughter wife husband mother father mum mom dad brother sister friend neighbour neighbor grandfather grandmother grandpa grandma colleague now help cant cannot not wont \
 я мне меня мой моя мое мою моего моей мы нам нас наш наша он она его ее её ему ей они их кто человек мужчина женщина парень девушка мальчик девочка ребенок ребёнок ребенка ребёнка ребенку ребёнку малыш сын сына дочь дочка муж мужа жена жену мама маму папа папу мать отец брат брата сестра сестру друг друга подруга бабушка дедушка сосед соседка коллега сейчас помогите срочно не";
 
-/// The words in small letters with one space around each of them.
 fn plain(text: &str) -> String {
     let text = text.to_lowercase().replace(['\'', '\u{2019}'], "");
     let words: Vec<&str> = text
@@ -38,7 +29,6 @@ fn plain(text: &str) -> String {
     format!(" {} ", words.join(" "))
 }
 
-/// A question about a film or a price can have the name of a danger, but nobody is in danger.
 #[uniffi::export]
 pub fn is_calm(text: &str) -> bool {
     let text = plain(text);
@@ -58,29 +48,23 @@ pub(crate) fn is_price(text: &str) -> bool {
 pub struct ExamplePhrase {
     pub id: String,
     pub text: String,
-    /// The phrase describes danger to life now, but its guide is not urgent.
     pub danger: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct PhraseMatch {
     pub id: String,
-    /// The cosine between the text and the nearest phrase, from 0 to 1, and a small part for the place in the ordinary search.
     pub score: f32,
-    /// The nearest phrase describes danger to life now.
     pub danger: bool,
 }
 
 #[derive(uniffi::Object)]
 pub struct PhraseIndex {
     ids: Vec<String>,
-    /// The guide of each phrase, as an index of `ids`, and its mark for danger.
     owners: Vec<(usize, bool)>,
-    /// For each group of letters, how rare it is, and the phrases that have it.
     groups: HashMap<String, (f32, Vec<(usize, f32)>)>,
 }
 
-/// Groups of 3, 4 and 5 letters inside each word, with a space at both ends, and how often each one occurs.
 pub(crate) fn groups(text: &str) -> HashMap<String, f32> {
     let text = text.to_lowercase().replace('ё', "е");
     let mut found = HashMap::new();
@@ -98,13 +82,11 @@ pub(crate) fn groups(text: &str) -> HashMap<String, f32> {
     found
 }
 
-/// The weight of each group, with the length 1 for the complete text.
 fn weigh(groups: HashMap<String, f32>, rare: impl Fn(&str) -> Option<f32>) -> Vec<(String, f32)> {
     let mut found: Vec<(String, f32)> = groups
         .into_iter()
         .filter_map(|(group, count)| rare(&group).map(|rare| (group, (1. + count.ln()) * rare)))
         .collect();
-    // The sum of the numbers depends on the order, and the order of a map is different each time.
     found.sort_unstable_by(|a, b| a.0.cmp(&b.0));
     let length = found.iter().map(|item| item.1 * item.1).sum::<f32>().sqrt();
     found.iter_mut().for_each(|item| item.1 /= length);
@@ -158,7 +140,6 @@ impl PhraseIndex {
         index
     }
 
-    /// The nearest phrase describes danger to life, and the text is about a person or a place.
     pub fn is_danger(&self, text: &str, ordinary: Vec<String>, language: &str) -> bool {
         self.find(text, ordinary).first().is_some_and(|best| {
             best.danger
@@ -168,8 +149,6 @@ impl PhraseIndex {
         })
     }
 
-    /// The guides with the nearest phrases, best first. `ordinary` has the guides that the ordinary search finds, best first: both ways together find more than each one.
-    /// Almost each text has some common letters with a phrase, so a guide in this list is not a sign that the text has an answer.
     pub fn find(&self, text: &str, ordinary: Vec<String>) -> Vec<PhraseMatch> {
         let text: String = text.chars().take(QUERY_LIMIT).collect();
         let mut near = vec![0f32; self.owners.len()];
@@ -282,7 +261,6 @@ mod tests {
                 "{text}"
             );
         }
-        // The same letter in both ways of writing.
         assert_eq!(groups("ребёнок"), groups("Ребенок"));
     }
 
@@ -327,7 +305,6 @@ mod tests {
             assert!(index().find(text, vec![]).is_empty(), "{text}");
         }
         assert!(PhraseIndex::new(vec![]).find("water", vec![]).is_empty());
-        // A long text has a limit.
         index().find(&"ё a".repeat(100_000), vec![]);
     }
 

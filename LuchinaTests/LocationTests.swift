@@ -8,7 +8,6 @@ import Testing
 private let start = Date(timeIntervalSince1970: 1_800_000_000)
 private let english = AppLocale(language: .english, region: "001")
 
-/// All positions in these tests are synthetic.
 private func point(_ latitude: Double = 42.5063, _ longitude: Double = 1.5218, accuracy: Double = 12, at date: Date = start) -> GeoPoint {
     GeoPoint(latitude: latitude, longitude: longitude, accuracy: accuracy, date: date)
 }
@@ -20,7 +19,6 @@ private func plan(_ name: String) -> Household {
     return plan
 }
 
-/// Ann shares her location. Ben trusts Ann.
 private func family() throws -> (ann: Household, ben: Household) {
     var (ann, ben) = (plan("Ann"), plan("Ben"))
     func add(_ other: Household, to plan: inout Household) -> UUID {
@@ -55,7 +53,6 @@ private extension Household {
         try ann.sendReport(second, to: ben.thisDevice, withLocation: false, at: start)
         _ = try ben.openBundle(ann.bundle(for: ben.thisDevice), at: start)
         #expect(ben.history.map(\.location) == [point(), nil])
-        // The saved status of the sender does not change.
         #expect(ann.history.map(\.location) == [point(), point()])
     }
 
@@ -69,7 +66,6 @@ private extension Household {
         #expect(!ann.canSendLocation(of: ann.history[0]))
         _ = try ben.openBundle(ann.bundle(for: ben.thisDevice), at: start)
         #expect(ben.history.map(\.location) == [nil, nil] && ben.history.map(\.place) == ["Gate", "Gate"])
-        // The status itself still gets its receipt.
         _ = try ann.openBundle(ben.bundle(for: ann.thisDevice), at: start)
         #expect(ann.exchange?.outgoing.allSatisfy { $0.state == .received } == true)
     }

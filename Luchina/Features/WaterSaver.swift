@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The purpose decides if the water counts in the estimate of the household.
 enum WaterUse: CaseIterable {
     case drinking, other
 
@@ -11,7 +10,6 @@ enum WaterUse: CaseIterable {
         }
     }
 
-    /// Only the water group counts as drinking water. The name keeps the difference visible in the list.
     func item(_ app: AppLocale) -> StockItem {
         switch self {
         case .drinking: StockItem(name: "", group: .water, unit: .litre)
@@ -20,12 +18,10 @@ enum WaterUse: CaseIterable {
     }
 }
 
-/// Saves water that the user measured. Only this step needs the plan, so it asks to unlock it.
 struct WaterSaver: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(Session.self) private var session
-    /// The low end of the estimate. No value for a printed volume.
     let litres: Double?
     let saved: () -> Void
 
@@ -48,7 +44,6 @@ struct WaterSaver: View {
                 WaterEditor(litres: litres, saved: saved)
             }
         }
-        // The editor cannot keep its draft over a lock, so the sheet closes as the other editors do.
         .onChange(of: session.household == nil) { _, locked in if locked { dismiss() } }
     }
 }

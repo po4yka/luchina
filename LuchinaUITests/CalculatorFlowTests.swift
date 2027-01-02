@@ -1,6 +1,5 @@
 import XCTest
 
-/// The plan stays locked in all these tests.
 @MainActor
 final class CalculatorFlowTests: XCTestCase {
     private let app = XCUIApplication()

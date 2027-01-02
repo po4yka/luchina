@@ -221,7 +221,6 @@ final class FamilyFlowTests: XCTestCase {
         }
     }
 
-    /// The simulator of iOS 27.3 refuses AlarmKit without a question.
     func testRefusedAlarmsStayOff() {
         let toggle = openContactAlarms()
         toggle.switches.firstMatch.tap()
@@ -233,7 +232,6 @@ final class FamilyFlowTests: XCTestCase {
         capture("contact-alarms-refused")
     }
 
-    /// The rhythm turns off Auto-Lock, so the plan is covered while it runs and locked when the guide closes.
     func testRhythmLocksFamilyScreens() {
         for start in ["member", "preview"] {
             openFamily()
@@ -254,7 +252,6 @@ final class FamilyFlowTests: XCTestCase {
             XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
             capture("rhythm-over-\(start)")
             app.navigationBars.buttons.firstMatch.tap()
-            // The end of the guide must not close the list of the urgent guides.
             XCTAssertTrue(app.buttons["public.close"].appears(), start)
             XCTAssertTrue(app.buttons["public.close"].stays(for: 2), start)
             app.buttons["public.close"].tap()
@@ -269,7 +266,6 @@ final class FamilyFlowTests: XCTestCase {
         let share = app.otherElements["ActivityListView"]
         let print = app.navigationBars["Options"]
         let save = app.buttons["DOCPicker.actionButton"]
-        // The share sheet can open another panel above it.
         for (id, action, panel) in [("paper.share", nil, share), ("paper.print", nil, print), ("paper.share", "Print", print),
                                     ("paper.share", "Save to Files", save)] as [(String, String?, XCUIElement)] {
             openFamily()
@@ -279,8 +275,6 @@ final class FamilyFlowTests: XCTestCase {
             if let action {
                 XCTAssertTrue(share.appears(timeout: 15), app.debugDescription)
                 let row = app.cells[action].firstMatch
-                // The activity sheet can expose the last row before it finishes moving.
-                // Expand it above the home indicator and wait for a stable tap target.
                 if !row.appears(timeout: 5) || !row.isHittable || row.frame.maxY > app.frame.height * 0.9 {
                     share.swipeUp()
                 }
@@ -313,7 +307,6 @@ final class FamilyFlowTests: XCTestCase {
             XCTAssertTrue(point.appears(timeout: 8))
             if useSwipe {
                 point.swipeLeft(velocity: .slow)
-                // A long swipe opens the question at once.
                 if !confirm.appears(timeout: 2) { app.buttons["Remove"].firstMatch.tap() }
             } else {
                 tap(point)
@@ -335,7 +328,6 @@ final class FamilyFlowTests: XCTestCase {
         confirm.tap()
         XCTAssertTrue(app.buttons["editor.cancel"].disappears(timeout: 8))
         XCTAssertEqual(members.count, 1)
-        // The estimate needs one person, so the last member has no such action.
         tap(members.firstMatch)
         XCTAssertTrue(app.buttons["editor.cancel"].appears(timeout: 8))
         for _ in 0 ..< 3 { app.swipeUp() }
@@ -352,7 +344,6 @@ final class FamilyFlowTests: XCTestCase {
                 capture("\(locale)-\(id)")
                 back()
             }
-            // The list is now at its end, and the search for an element only goes down.
             app.swipeDown(velocity: .fast)
             tap(app.buttons["family.members"])
             tap(app.buttons["member.row"].firstMatch)

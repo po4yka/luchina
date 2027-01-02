@@ -1,4 +1,3 @@
-// Runs only on the Mac of the owner. It uses the package rules of the app and publishes nothing.
 import CryptoKit
 import Foundation
 
@@ -30,7 +29,6 @@ func createKey(_ path: String) throws {
         folder.deleteLastPathComponent()
     }
     let key = Curve25519.Signing.PrivateKey()
-    // O_EXCL refuses an existing file, so a key is never overwritten.
     let file = open(path, O_CREAT | O_EXCL | O_WRONLY, 0o600)
     guard file >= 0 else { throw Failure(text: "Cannot create \(path): \(String(cString: strerror(errno)))") }
     let handle = FileHandle(fileDescriptor: file, closeOnDealloc: true)
@@ -49,7 +47,6 @@ func sign(_ keyFile: String, _ manifestFile: String, _ folder: URL, _ output: UR
     let key = try readKey(keyFile)
     let files = FileManager.default
     let paths = try files.subpathsOfDirectory(atPath: folder.path).sorted().filter { path in
-        // macOS adds "._" files on a disk without extended attributes, such as exFAT.
         let name = (path as NSString).lastPathComponent
         guard name != ".DS_Store", !name.hasPrefix("._") else { return false }
         let type = try files.attributesOfItem(atPath: folder.appending(path: path).path)[.type] as? FileAttributeType
@@ -92,7 +89,6 @@ func sign(_ keyFile: String, _ manifestFile: String, _ folder: URL, _ output: UR
     print("Signed \(checked.id) version \(checked.version): \(checked.files.count) files, \(checked.size) bytes")
 }
 
-/// Without IDs, it checks each package of the catalog. With IDs, the folder needs only the files of these packages.
 func verify(_ publicKey: String, _ output: URL, _ ids: [String]) throws {
     guard let key = Data(base64Encoded: publicKey) else { throw Failure(text: "The public key is not valid") }
     let catalog = try readCatalog(output)

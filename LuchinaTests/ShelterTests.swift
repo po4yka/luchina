@@ -25,7 +25,6 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
 
 @Test func `shelter timer uses the clock after a restart`() throws {
     let timer = try #require(ShelterTimer(explosion: explosion, at: reading(0))).advanced(to: reading(10))
-    // The new uptime can be shorter or longer than the old one.
     for uptime in [0.1, 11] {
         let restarted = try relaunched(timer).advanced(to: reading(20, uptime: uptime, boot: "b"))
         #expect(restarted.elapsed == 20 * hour && restarted.usedClock)
@@ -37,7 +36,6 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
 }
 
 @Test func `a clock correction before a restart is not counted twice`() throws {
-    // The clock was 48 hours slow at the start and correct at the next use of the app.
     let slow = ClockReading(date: explosion - 48 * hour, uptime: 500, boot: "a")
     let timer = try #require(ShelterTimer(explosion: slow.date, at: slow)).advanced(to: reading(1))
     #expect(timer.advanced(to: reading(3, uptime: 0.1, boot: "b")).elapsed == 3 * hour)
@@ -75,7 +73,6 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
 }
 
 @Test func `shelter periods follow the sources`() {
-    // Ready.gov: the first 24 hours. BfS and SSK: the first 24 to 48 hours.
     let expected: [(Double, ShelterPeriod)] = [
         (0, .firstDay), (23.99, .firstDay), (24, .secondDay), (47.99, .secondDay), (48, .later), (10000, .later),
     ]
@@ -131,7 +128,6 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
     #expect(ShelterView.duration(50 * hour, app) == "50 hours")
 }
 
-/// The app always shows the card, so an open finding or an unreviewed text must stop the change here.
 @Test @MainActor func `the shelter card has a complete review of the current text`() throws {
     let review = try #require(ShelterReview.bundled)
     #expect(review.content == ShelterGuide.digest, "The card changed. Repeat the review and record \(ShelterGuide.digest)")

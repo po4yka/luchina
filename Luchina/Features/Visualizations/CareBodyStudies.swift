@@ -10,7 +10,6 @@ extension SceneDrawing {
         let child = ChildPose(tilt: 0)
         let rise = 0.017 * (1 - cos(5.14 * t))
         childOnSupport(child, full: true, rise: rise)
-        // The child stays clothed. The extra layers and the sponge have their own shelf.
         let pad = V3(child.center.x, ChildPose.support, 0)
         box(pad, [0.486, 0.007, 0.631], .fabric, radius: 0.003)
         for side: Float in [-1, 1] {
@@ -38,7 +37,6 @@ extension SceneDrawing {
         box([0.154, 0.093, 0], [0.827, 0.029, 0.47], .fabric, radius: 0.014)
         contact([0.086, 0.1075, 0], width: 0.661, depth: 0.341)
         clothedInfant(baby, breath: 0.009 * (1 - cos(7 * t)))
-        // The visible hand is bare. The romper stays on and there is no stream above the head.
         let elbow = baby.point(-0.148, -0.092, -0.26)
         let wrist = baby.point(-0.277, -0.131, -0.231)
         let hand = wrist + simd_normalize(wrist - elbow) * 0.034
@@ -77,7 +75,6 @@ extension SceneDrawing {
         turned(scarf, [0.396, 0.114, 0.395], .knuckle, .amber)
         turned(scarf - up * 0.073, [0.412, 0.117, 0.386], .knuckle, .clay)
         box(scarf + [-0.073, -0.199, 0.19], [0.11, 0.359, 0.063], .clay, radius: 0.025)
-        // The right side stays open. Both arcs share the waist and have distinct radii.
         for layer in 0 ... 1 {
             let gap = Float(layer) * (0.045 + 0.062 * (1 - phase(t, 0, 0.51)))
             for i in 0 ... 9 {
@@ -119,7 +116,6 @@ extension SceneDrawing {
         let origin = V3(-1.467, 0, 0.024)
         let tremor = sin(47 * t)
         walker(at: origin, gait: gait, shirt: .blue, pitch: 0.203 + 0.042 * tremor)
-        // Use the same pelvic sway and vertical excursion as the walking model.
         let half = (gait.left.x - gait.right.x) * 0.5
         let sway = (gait.right.y - gait.left.y) * 0.37
         let shoulder = origin + V3(gait.advance + 0.032, 1.843 - 0.52 * half * half, -sway)
@@ -137,7 +133,6 @@ extension SceneDrawing {
         let person = Mannequin.seated(0, 0, 0.065, 0.25)
         observerBody(person, turn: 0)
         let close = phase(t, 0.68, 0.99)
-        // Open front of the wrap exposes both forearms and the supported thighs.
         box(person.hip + [0, 0.32, -0.232], [0.931, 0.86, 0.115], .sage, radius: 0.054)
         box(person.hip + [0, 0.144, 0.319], [0.731, 0.095, 0.624], .sage, radius: 0.04)
         box(person.hip + [0, -0.144, 0.682], [0.738, 0.649, 0.111], .sage, radius: 0.047)
@@ -210,7 +205,6 @@ private extension SceneDrawing {
             fingers(wrist: wrist, forward: direction, palm: -lateral * side, side: side, flex: 0.13)
         }
         if let damp {
-            // Small patches conform to the sleeve. Water falls down from its lower edge.
             for j in 0 ..< 4 {
                 let wet = phase(damp, 0.025 * Float(j), 0.36 + Float(j) * 0.087)
                 let point = elbow + direction * (0.058 + Float(j) * 0.055)

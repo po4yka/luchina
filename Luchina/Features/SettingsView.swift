@@ -132,7 +132,6 @@ struct SettingsView: View {
     }
 }
 
-/// The tour from Settings. It returns to Settings.
 private struct SettingsTour: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View { TourView(close: { _ in dismiss() }, offersSetup: false) }
@@ -238,19 +237,16 @@ struct ZonePicker: View {
     }
 }
 
-/// The file comes from `scripts/collect-licenses.py`.
 private struct LicensesView: View {
     @State private var blocks: [String] = []
 
     var body: some View {
         List {
-            // The license of the app is the first block. It gives each user the right to the source code.
             if let source = URL(string: "https://github.com/po4yka/luchina") { Link(destination: source) { Text(verbatim: "github.com/po4yka/luchina") }.frame(minHeight: 44) }
             ForEach(blocks.indices, id: \.self) { Text(verbatim: blocks[$0]).font(.footnote).textSelection(.enabled) }
         }
             .navigationBarTitleDisplayMode(.inline)
             .task {
-                // `collect-licenses.py` writes the first file. A Swift library has its own file.
                 blocks = ["Licenses", "MapLibre-LICENSE", "Valhalla-LICENSE"].flatMap { name in
                     let text = Bundle.main.url(forResource: name, withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) }
                     return text?.components(separatedBy: "\n\n" + String(repeating: "=", count: 40) + "\n\n") ?? []

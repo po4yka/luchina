@@ -7,8 +7,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 SIMULATOR = "DEBUG && targetEnvironment(simulator)"
-# The number of conditions in each file. They only give data or hardware to the tests.
-# Do not add a screen, a guide, a scene or a tool that a release does not have.
 TEST_HELPERS = {
     ("Luchina/App/GuideLibrary.swift", SIMULATOR): 2,
     ("Luchina/App/LuchinaApp.swift", SIMULATOR): 3,
@@ -38,7 +36,6 @@ TEST_HELPERS = {
     ("Luchina/Features/Translation/TranslationView.swift", "DEBUG"): 2,
     ("Shared/PublicFunction.swift", SIMULATOR): 2,
 }
-# These conditions depend on the platform and not on the build type.
 PLATFORM = re.compile(r"!?(targetEnvironment|canImport|os|arch|compiler|swift)\([^()]*\)")
 REVEALS = re.compile(r"""["-]show(Hidden|Unapproved|Unreleased|Internal|Debug)\w*""", re.I)
 

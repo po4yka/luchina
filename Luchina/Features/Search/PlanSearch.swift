@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// A record of the unlocked plan. The app makes it from the plan for each search and never saves it.
 struct PlanRecord: Identifiable, Equatable {
     enum Target: Hashable {
         case members, contacts, points, medicines, home, belongings, quake
@@ -14,7 +13,6 @@ struct PlanRecord: Identifiable, Equatable {
     let target: Target
     fileprivate var words = ""
 
-    /// Only in memory. The caller must show the result only while the plan is unlocked and visible.
     static func find(_ text: String, in plan: Household, _ app: AppLocale) -> [PlanRecord] {
         let records = all(plan, app).filter { !$0.title.trimmed.isEmpty }
         let index = SearchIndex(entries: records.map {
@@ -66,11 +64,9 @@ struct PlanRecord: Identifiable, Equatable {
 }
 
 extension Session {
-    /// The plan that the search can read: unlocked and not hidden.
     var searchable: Household? { hidden ? nil : household }
 }
 
-/// Opens the screen of a record. After a lock it asks for the identity, and it does not close a screen above it.
 struct PlanRecordView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session

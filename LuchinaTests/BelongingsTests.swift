@@ -12,7 +12,6 @@ private let start = Date(timeIntervalSince1970: 1_800_000_000)
 
 private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? value()) == nil }
 
-/// A synthetic photo with a place, a comment and a date.
 private func photo(_ color: UIColor = .red, date: String? = "2026:03:04 05:06:07", size: CGSize = CGSize(width: 300, height: 200)) throws -> Data {
     let format = UIGraphicsImageRendererFormat()
     format.scale = 1
@@ -52,7 +51,6 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
     return thing
 }
 
-/// Saves a thing with one photo of each given role.
 @MainActor @discardableResult private func add(_ name: String, _ roles: [BelongingPhoto.Role] = [.before], to session: Session) async throws -> Belonging {
     var item = thing(name)
     var draft = PhotoDraft([])
@@ -73,7 +71,6 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         #expect(small.taken == ISO8601DateFormatter().date(from: "2026-03-04T05:06:07+04:00"))
         #expect(try await PreparedPhoto.make(photo(date: nil)).taken == nil)
         #expect(try await PreparedPhoto.make(photo(), taken: start).taken == start)
-        // A date after today is a wrong clock.
         let future = PreparedPhoto(jpeg: small.jpeg, taken: start.addingTimeInterval(3 * 86400))
         #expect(BelongingPhoto(future, role: .before, at: start).taken == nil)
         await #expect(throws: (any Error).self) { try await PreparedPhoto.make(Data("text".utf8)) }
@@ -94,10 +91,8 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         #expect(fails(try second.photos[0].open(sealed)))
         let snapshot = try JSONEncoder().encode(PlanSnapshot(plan: #require(session.household)))
         #expect(snapshot.count < 10000)
-        // Without its record, a photo has no row.
         #expect(session.update { $0.changeBelongings { $0.things.removeFirst() } })
         #expect(fails(try session.file(first.photos[0].id)) && !fails(try session.file(second.photos[0].id)))
-        // A record without its file is not saved.
         let saved = session.household
         let lone = try await BelongingPhoto(PreparedPhoto.make(photo()), role: .before)
         #expect(!session.update { $0.changeBelongings { $0.things[0].photos.append(lone) } } && session.household == saved)
@@ -179,8 +174,6 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         #expect(fails(try session.file(item.photos[1].id)) && !fails(try session.file(item.photos[0].id)))
     }
 
-    // MARK: Migration and copies
-
     @Test func `a store from version 7 opens and accepts a record`() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -207,10 +200,8 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         session.lock()
         let reopened = try vault(at: folder, key: key)
         #expect(try reopened.read().belongings?.things == [item] && item.photos[0].open(reopened.file(item.photos[0].id)).isEmpty == false)
-        // Version 7 cannot have the record.
         plan.belongings = BelongingsRecord()
         #expect(fails(try JSONDecoder().decode(PlanSnapshot.self, from: snapshot(plan))))
-        // A wrong key changes nothing.
         let wrong = Session()
         await wrong.unlock(english) { _ in try vault(at: folder) }
         #expect(wrong.household == nil && wrong.error != nil && !wrong.update { $0.city = "Lost" })
@@ -239,8 +230,6 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         #expect(fails(try target.file(replaced.photos[0].id)))
     }
 
-    // MARK: Report
-
     @Test func `the PDF has only the selected content`() async throws {
         let session = try await open()
         try await add("Lamp", [.before, .after, .receipt], to: session)
@@ -262,7 +251,6 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
             return try (#require(PDFDocument(data: data)?.string), report)
         }
         let (full, report) = try await text(selection)
-        // PDFKit can read the narrow space before AM or PM as a regular space.
         let created = "Created " + english.timestamp(start)
         #expect(full.components(separatedBy: .newlines).contains { line in
             line.replacingOccurrences(of: "\u{202F}", with: " ") == created.replacingOccurrences(of: "\u{202F}", with: " ")
@@ -274,7 +262,6 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         let (short, bare) = try await text(selection)
         #expect(short.contains("Lamp") && bare.photoCount == 0)
         for value in ["SYN-1", "EUR", "Damaged", "Synthetic flood"] { #expect(!short.contains(value), "\(value)") }
-        // A missing photo stops the export.
         let broken = BelongingsReport(record: record, selection: ReportSelection(record, app: english), app: english)
         await #expect(throws: (any Error).self) { try await broken.pdf { _ in throw VaultError.corrupted } }
     }
@@ -293,7 +280,6 @@ private func thing(_ name: String, _ amount: Decimal? = nil, _ currency: String 
         selection.plans = false
         let short = try await BelongingsReport(record: record, plans: plan.rooms ?? [], selection: selection, app: english).pdf { _ in Data() }
         #expect(PDFDocument(data: short)?.string?.contains("Area") == false)
-        // The record stays if the user removes the room from the home.
         #expect(session.update { $0.removeRoom(rooms[0].id) })
         #expect(session.household?.belongings?.rooms.count == rooms.count && session.household?.belongings?.rooms[0].plan == nil)
     }

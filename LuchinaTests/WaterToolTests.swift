@@ -32,7 +32,6 @@ private let german = Locale(identifier: "de_DE")
     }
     #expect(dose("", "5") == nil && dose("10", " \n") == nil && dose("10", "5", nil) == nil)
     #expect(dose("10", "", unknown: true) == .unknownConcentration)
-    // A hidden percentage from before must not give a dose.
     #expect(dose("10", "5", unknown: true) == .unknownConcentration)
     #expect(dose("10", "2,6", nil) == .unsupportedConcentration)
     #expect(dose("0", "5") == .invalid && dose("-1", "5") == .invalid && dose("x", "5") == .invalid && dose("10", "101") == .invalid)

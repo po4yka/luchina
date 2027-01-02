@@ -3,45 +3,37 @@ use std::f64::consts::{PI, TAU};
 
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Enum)]
 pub enum SolarSource {
-    /// Rated watts, the latitude in degrees with the south as negative, and the month from 1 to 12.
     Rating {
         watts: f64,
         latitude: f64,
         month: u32,
     },
-    /// The user's own reading in watt hours for one clear day.
-    Measured { watt_hours: f64 },
+    Measured {
+        watt_hours: f64,
+    },
 }
 
-/// Watt hours for one day. The low end is an overcast day and the high end is a clear day.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct SolarDay {
     pub energy: ValueRange,
-    /// FAO: the equations have limited validity above 55 degrees.
     pub limited: bool,
 }
 
-/// Whole days, rounded up. The slow end has no value if an overcast day gives no energy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct ChargeDays {
     pub fast: u32,
     pub slow: Option<u32>,
 }
 
-/// FAO Irrigation and Drainage Paper 56, equation 35: the part of the radiation above the atmosphere
-/// that reaches the ground on an overcast day and on a clear day.
 const SKY: (f64, f64) = (0.25, 0.75);
-/// PVWatts default losses of 14 percent: dirt, shade, mismatch, wiring and others.
 const SYSTEM: f64 = 0.86;
 const MAX_WATTS: f64 = 10_000.;
 const MAX_ENERGY: f64 = 100_000.;
 
-/// Radiation above the atmosphere on a horizontal surface, MJ/m² for one day. FAO 56, equations 21 to 25.
 fn radiation(latitude: f64, day: f64) -> f64 {
     let latitude = latitude.to_radians();
     let distance = 1. + 0.033 * (TAU * day / 365.).cos();
     let declination = 0.409 * (TAU * day / 365. - 1.39).sin();
-    // The limits give the polar night and the polar day.
     let sunset = (-latitude.tan() * declination.tan()).clamp(-1., 1.).acos();
     24. * 60. / PI
         * 0.082
@@ -50,13 +42,11 @@ fn radiation(latitude: f64, day: f64) -> f64 {
             + latitude.cos() * declination.cos() * sunset.sin())
 }
 
-/// The fifteenth day of the month, as in the FAO table.
 fn middle(month: u32) -> f64 {
     const BEFORE: [u32; 12] = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     f64::from(BEFORE[month as usize - 1] + 15)
 }
 
-/// A flat panel without shade. The low end also includes our margin.
 #[uniffi::export]
 pub fn solar_day(source: SolarSource) -> Option<SolarDay> {
     let (overcast, clear, limited) = match source {
@@ -77,7 +67,6 @@ pub fn solar_day(source: SolarSource) -> Option<SolarDay> {
             {
                 return None;
             }
-            // The rating is for 1000 W/m², so 1 kWh/m² is one hour at the rated power.
             let hours = radiation(latitude, middle(month)).max(0.) / 3.6;
             let energy = watts * hours * SYSTEM;
             (energy * SKY.0, energy * SKY.1, latitude.abs() > 55.)
@@ -92,8 +81,6 @@ pub fn solar_day(source: SolarSource) -> Option<SolarDay> {
     })
 }
 
-/// The days to fill a power station with the stated capacity in watt hours from its present charge.
-/// No value if the panel gives no energy at all or a number is not possible.
 #[uniffi::export]
 pub fn charge_days(day: SolarDay, capacity: f64, percent: f64) -> Option<ChargeDays> {
     if !(capacity > 0. && capacity <= MAX_ENERGY)
@@ -124,7 +111,6 @@ mod tests {
 
     #[test]
     fn worked_examples_and_table_of_the_fao() {
-        // Example 8 is 20° S on 3 September, and example 10 is 22° 54' S on 15 May.
         assert!((radiation(-20., 246.) - 32.2).abs() < 0.05);
         assert!((radiation(-22.9, middle(5)) - 25.1).abs() < 0.05);
         for (latitude, month, value) in [
@@ -141,7 +127,6 @@ mod tests {
 
     #[test]
     fn a_day_has_a_range_from_overcast_to_clear() {
-        // 40.8 MJ/m² are 11.3 kWh/m². A clear day gives 75 percent of it, with 14 percent losses.
         let day = solar_day(rating(40., 7)).unwrap();
         assert!((day.energy.high - 100. * 40.8 / 3.6 * 0.75 * 0.86).abs() < 1.);
         assert!((day.energy.high / day.energy.low - 4.).abs() < 1e-9);
@@ -155,7 +140,6 @@ mod tests {
         let day = solar_day(SolarSource::Measured { watt_hours: 400. }).unwrap();
         assert_eq!(day.energy.high, 400.);
         assert!((day.energy.low - 100.).abs() < 1e-9);
-        // 1000 Wh at 20 percent need 800 Wh.
         assert_eq!(
             charge_days(day, 1000., 20.),
             Some(ChargeDays {

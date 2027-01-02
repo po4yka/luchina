@@ -6,8 +6,6 @@ private let frontal = V3(0, 0, 1)
 private let sideAxis = V3(1, 0, 0)
 private let forwardFrame = simd_quatf(real: 1, imag: .zero)
 
-// A supported teaching model keeps small changes visible. The guide gives the
-// conditions. The spacing and motion of a marker do not measure a symptom.
 extension SceneDrawing {
     mutating func lipContour(_ t: Float) {
         let swell = phase(t, 0.11, 0.84)
@@ -30,7 +28,6 @@ extension SceneDrawing {
     }
 
     mutating func neckReference(_ t: Float) {
-        // This side view shows the existing angle, with no movement to another position.
         let look = simd_quatf(angle: 0.16, axis: sideAxis)
         let head = V3(0, 0.025, 0.041)
         face(at: head, look: look, tiedHair: false)
@@ -44,7 +41,6 @@ extension SceneDrawing {
             ellipse(at: p, x: frontal * 0.052, y: vertical * 0.052, width: 0.005, tint: .amber)
             rod(p + frontal * 0.06, [p.x, p.y, 0.239], radius: 0.0033, .silver)
         }
-        // Speech comes from outside the profile. Its markers never touch the head.
         for i in 0 ... 2 {
             let a = Float(i) * 0.052
             let open = syllable(t, 0.02 + a) + syllable(t, 0.39 + a) + syllable(t, 0.8 + a)
@@ -153,7 +149,6 @@ extension SceneDrawing {
             let drop: Float = side > 0 ? drift : 0
             let shoulder = person.shoulder(side: side, reach: 0)
             let lift = 1.31 * raise - 0.65 * drop
-            // Clear the seat with the fingers before raising the arms.
             let upper = simd_normalize(V3(0.5 * side, -cos(lift), sin(lift)))
             let bend = lift + 0.34 + 0.039 * raise
             let lower = simd_normalize(V3(0.2 * side, -cos(bend), sin(bend)))
@@ -207,7 +202,6 @@ extension SceneDrawing {
             let p = V3(0.054 * side, -0.019, 0.172)
             ellipse(at: p, x: sideAxis * 0.038, y: vertical * 0.026, width: 0.0022, tint: .gold)
             let arc = p - V3(0, 0.021, 0.016)
-            // A curved fold marks the lower orbital rim, above the cheek.
             for i in -3 ..< 3 {
                 func point(_ k: Int) -> V3 {
                     let a = Float(k) / 3
@@ -238,7 +232,6 @@ extension SceneDrawing {
 
     mutating func chestToBack(_ t: Float) {
         restingTorso()
-        // The track goes outside the stationary arm on the nearer side.
         let path: [V3] = [
             [0, 0.606, 0.232], [0.239, 0.61, 0.207], [0.423, 0.589, 0.142],
             [0.499, 0.571, 0.012], [0.434, 0.587, -0.131], [0.244, 0.619, -0.194],
@@ -340,7 +333,6 @@ private extension SceneDrawing {
         }
     }
 
-    // Preserve the segment list while the tip passes each anatomical landmark.
     mutating func trace(_ points: [V3], _ progress: Float) {
         let advance = progress * Float(points.count - 1)
         var tip = points[0]

@@ -1,6 +1,5 @@
 import XCTest
 
-/// The server runs in the test process and has a signed synthetic book.
 @MainActor
 final class BookFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -8,7 +7,6 @@ final class BookFlowTests: XCTestCase {
     private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
-        // Without a server, the key is not usable, so the downloads are closed.
         app.launchArguments += ["-packageTest", "books-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(server == nil ? "-" : TestPackage.publicKey)\"",
                                 "-packageServer", "\"\(server?.address ?? "https://example.com")\""]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
@@ -29,8 +27,6 @@ final class BookFlowTests: XCTestCase {
         element.tap()
     }
 
-    /// The system can start a background download late. A new book is above the other rows, and `reach` scrolls only down.
-    /// So wait at the top of the list.
     private func openBook(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let row = app.buttons["book.\(id)"]
         for _ in 0 ..< 12 where !row.waitForExistence(timeout: 5) { app.swipeDown() }
@@ -57,7 +53,6 @@ final class BookFlowTests: XCTestCase {
         open(server, locale: "ru-GE")
         tap(app.buttons["books.choose"])
         tap(app.buttons["books.check"])
-        // The suggestion is for the language of the interface. The size, license, date and source are visible before the download.
         let offer = app.switches["offer.book.wikivoyage.ru"]
         XCTAssertTrue(offer.waitForExistence(timeout: 10))
         XCTAssertEqual(offer.value as? String, "1")
@@ -70,7 +65,6 @@ final class BookFlowTests: XCTestCase {
         tap(app.buttons["books.download"])
         openBook("book.wikivoyage.ru")
         XCTAssertTrue(app.descendants(matching: .any)["book.notice"].firstMatch.waitForExistence(timeout: 10))
-        // The book works without the server.
         server.stop()
         tap(app.webViews.links["Старое название"])
         XCTAssertTrue(app.webViews.staticTexts["Горное озеро"].waitForExistence(timeout: 8))
@@ -89,14 +83,12 @@ final class BookFlowTests: XCTestCase {
         capture("search")
         hit.tap()
         XCTAssertTrue(app.webViews.staticTexts["Старый маяк"].waitForExistence(timeout: 8))
-        // The text of the license is in the package, so it is readable without a connection.
         tap(app.buttons["book.info"])
         tap(app.buttons["book.text.LICENSE.txt"])
         XCTAssertTrue(text("Synthetic license text").waitForExistence(timeout: 8))
         capture("license")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         tap(app.navigationBars.buttons["Закрыть"])
-        // Books are not a part of Urgent.
         tap(app.buttons["public.urgent"].firstMatch)
         XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
         XCTAssertFalse(text("Учебная книга").isHittable)
@@ -115,15 +107,12 @@ final class BookFlowTests: XCTestCase {
         let travel = app.switches["offer.book.wikivoyage.en"]
         XCTAssertTrue(app.reach(travel.switches.firstMatch))
         travel.switches.firstMatch.flip()
-        // The new value can come after the tap.
         XCTAssertTrue(app.switches.matching(NSPredicate(format: "identifier == 'offer.book.wikivoyage.en' AND value == '0'")).firstMatch.appears())
         if !app.switches["books.manuals"].isHittable { app.swipeDown() }
-        // A tap in the middle of a row does not change its switch.
         XCTAssertTrue(app.reach(app.switches["books.manuals"].switches.firstMatch))
         app.switches["books.manuals"].switches.firstMatch.flip()
         XCTAssertTrue(manual.waitForExistence(timeout: 8))
         XCTAssertEqual(manual.value as? String, "1")
-        // The book that the user removed does not come back.
         if !travel.exists { app.swipeUp() }
         XCTAssertEqual(travel.value as? String, "0")
         capture("manuals")
@@ -156,7 +145,6 @@ final class BookFlowTests: XCTestCase {
         server.hold(file, 1000)
         tap(app.buttons["books.packages"])
         tap(app.buttons["packages.check"])
-        // The installed version has the same identifier.
         tap(app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS 'Update available'", "package.\(id)")).firstMatch)
         tap(app.buttons["package.download"])
         XCTAssertTrue(app.buttons["transfer.pause"].waitForExistence(timeout: 8))
@@ -166,7 +154,6 @@ final class BookFlowTests: XCTestCase {
         XCTAssertTrue(app.webViews.staticTexts["Горное озеро"].waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["book.back"].isEnabled)
         server.hold(file, nil)
-        // The new edition has no reading history, but it shows the same page.
         let reopened = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == false"), object: app.buttons["book.back"])
         XCTAssertEqual(XCTWaiter.wait(for: [reopened], timeout: 20), .completed)
         XCTAssertTrue(app.webViews.staticTexts["Горное озеро"].waitForExistence(timeout: 8))

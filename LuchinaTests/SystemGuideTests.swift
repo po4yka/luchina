@@ -8,7 +8,6 @@ import Testing
 struct SystemGuideTests {
     private nonisolated static let languages = AppLanguage.allCases
 
-    /// A person who takes the phone must not find these guides in the search, in the suggestions or in a saved shortcut.
     @Test(arguments: languages) func `the system does not get a discreet guide`(language: AppLanguage) {
         let app = AppLocale(language: language, region: "GE")
         let discreet = Guide.catalog(app).filter(\.discreet)
@@ -28,7 +27,6 @@ struct SystemGuideTests {
         for guide in guides {
             let found = GuideQuery.find(guide.title, app)
             #expect(found.allSatisfy { !ids.contains($0.id) }, "\(guide.id)")
-            // A guide about another subject must not replace it.
             if GuideSearch(app).find(guide.title).first?.discreet == true { #expect(found.isEmpty, "\(guide.id)") }
         }
     }
@@ -38,7 +36,6 @@ struct SystemGuideTests {
         #expect(GuideQuery.find("ожог", AppLocale(language: .russian, region: "GE")).first?.id == "burns")
     }
 
-    /// Siri listens in the language of the iPhone, and the user can select another language in the app.
     @Test func `a guide has its title in the language of the iPhone`() throws {
         let app = AppLocale(language: .russian, region: "GE")
         let burns = try #require(GuideEntity.all(app, system: .english).first { $0.id == "burns" })
@@ -50,7 +47,6 @@ struct SystemGuideTests {
         #expect(GuideEntity.all(app, system: .russian).first { $0.id == "burns" }?.otherTitle == nil)
     }
 
-    /// An instruction without its conditions can cause harm, and a withdrawal cannot remove it from another screen of the system at once.
     @Test func `the search gets no instruction`() {
         let app = AppLocale(language: .english, region: "GE")
         let steps = Dictionary(uniqueKeysWithValues: Guide.catalog(app).map { ($0.id, $0.steps.map(\.text)) })
@@ -77,7 +73,6 @@ struct SystemGuideTests {
         #expect(SystemGuides.version(GuideEntity.all(english)) != SystemGuides.version(GuideEntity.all(russian)))
     }
 
-    /// The system accepts 1000 phrases of an app and ignores the others.
     @Test func `the phrases stay below the limit of the system`() async throws {
         let guides = try await GuideQuery().suggestedEntities()
         #expect(!guides.isEmpty && guides.count <= GuideQuery.suggestions)
@@ -90,7 +85,6 @@ struct SystemGuideTests {
         let guide = try #require(found.first)
         _ = try await OpenGuideIntent(guide).perform()
         #expect(FunctionRequests.shared.next == .guide("burns"))
-        // A saved shortcut keeps these names.
         #expect(OpenGuideIntent.persistentIdentifier == "OpenGuideIntent")
         #expect(GuideEntity.persistentIdentifier == "GuideEntity")
         let refused = try await GuideQuery().entities(for: ["violence-at-home-now", "unknown"])

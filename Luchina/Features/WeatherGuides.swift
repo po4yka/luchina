@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Only IDs belong here. A row or a link must come from the current, visible catalog.
 enum WeatherGuides {
     struct Group: Identifiable {
         let id: String

@@ -1,8 +1,6 @@
 import Foundation
 import Network
 
-/// The networks that this iPhone is connected to directly.
-/// `NWParameters.acceptLocalOnly` has the same purpose, but in the simulator it also closes each local connection, so no test could check the server.
 struct LocalLink {
     struct Subnet {
         let interface: String
@@ -12,7 +10,6 @@ struct LocalLink {
 
     let subnets: [Subnet]
 
-    /// A VPN and mobile data use point-to-point interfaces. They are not a local network.
     static var current: LocalLink {
         var first: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&first) == 0 else { return LocalLink(subnets: []) }
@@ -27,7 +24,6 @@ struct LocalLink {
 
     private static func bytes(_ pointer: UnsafeMutablePointer<sockaddr>?, family: sa_family_t? = nil) -> Data? {
         guard let pointer else { return nil }
-        // Darwin stores a mask without its last zero bytes, so `sa_len` can be shorter than the structure.
         func copy<T>(_ value: T) -> T {
             var value = value
             withUnsafeMutableBytes(of: &value) { $0.copyMemory(from: UnsafeRawBufferPointer(start: pointer, count: min(Int(pointer.pointee.sa_len), $0.count))) }
@@ -40,11 +36,8 @@ struct LocalLink {
         }
     }
 
-    /// `interfaces` are the names from the path of the accepted connection. A VPN can use the same addresses as the home network, so the address alone proves nothing.
     func contains(_ endpoint: NWEndpoint, through interfaces: [String]) -> Bool {
-        // `subnets` has no point-to-point interface. One unknown interface refuses the connection.
         guard case let .hostPort(host, _) = endpoint, !interfaces.isEmpty, interfaces.allSatisfy({ name in subnets.contains { $0.interface == name } }) else { return false }
-        // The other side is on this device.
         if interfaces.contains("lo0") { return true }
         switch host {
         case let .ipv4(address): return contains(address.rawValue, interfaces)
@@ -55,7 +48,6 @@ struct LocalLink {
 
     private func contains(_ remote: Data, _ interfaces: [String]) -> Bool {
         subnets.contains { subnet in
-            // A mask of zero would contain every address.
             interfaces.contains(subnet.interface) && subnet.address.count == remote.count && subnet.mask.contains { $0 != 0 } && zip(zip(remote, subnet.address), subnet.mask).allSatisfy { $0.0 & $1 == $0.1 & $1 }
         }
     }

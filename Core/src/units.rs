@@ -18,17 +18,14 @@ pub enum MeasureUnit {
     Fahrenheit,
 }
 
-/// Two ends of an estimate in the unit that the function names.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct ValueRange {
     pub low: f64,
     pub high: f64,
 }
 
-/// The factor of a worst case without a sourced value. This margin is our decision.
 pub(crate) const MARGIN: f64 = 4. / 3.;
 
-/// Whole units, rounded down. Binary fractions can put a whole number slightly below it.
 pub(crate) fn whole(value: f64) -> u32 {
     (value + 1e-9).floor() as u32
 }
@@ -42,7 +39,6 @@ enum Quantity {
 }
 
 impl MeasureUnit {
-    /// The exact size in litres, metres, kilograms or kelvins, and the zero point in kelvins.
     fn scale(self) -> (Quantity, f64, f64) {
         use Quantity::*;
         match self {
@@ -66,13 +62,11 @@ impl MeasureUnit {
     }
 }
 
-/// Returns no value for different quantities, negative amounts or a temperature below absolute zero.
 #[uniffi::export]
 pub fn convert(value: f64, from: MeasureUnit, to: MeasureUnit) -> Option<f64> {
     let (quantity, size, zero) = from.scale();
     let (target, target_size, target_zero) = to.scale();
     let base = value * size + zero;
-    // Rounding can put absolute zero slightly below 0 K.
     if quantity != target || !base.is_finite() || base < -1e-9 {
         return None;
     }

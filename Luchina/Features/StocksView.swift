@@ -206,7 +206,6 @@ private struct RateEditor: View {
         _animals = State(initialValue: rates(pets, plan.stocks[kind]?.pet))
     }
 
-    /// Values in the order of the people, then of the pets. One common value each if the rates are not separate.
     private var values: (people: [Double], pets: [Double])? {
         let first = humans.prefix(separate ? people.count : 1).map { $0.stockNumber(app) }
         let second = animals.prefix(separate ? pets.count : 1).map { $0.stockNumber(app) }

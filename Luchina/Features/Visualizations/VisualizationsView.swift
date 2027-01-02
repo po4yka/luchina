@@ -145,7 +145,6 @@ private struct VisualizationsView: View {
     }
 }
 
-/// A sheet keeps the guide session and its step timer active under the example.
 struct OutdoorStudyLink: View {
     let scene: VisualScene
     let stopReading: () -> Void
@@ -215,7 +214,6 @@ private struct VisualExample: View {
     }
 }
 
-/// Use the same return to the locked start screen as the source guide.
 private struct ReviewQuickClose: View {
     @Environment(\.appLocale) private var app
 
@@ -264,7 +262,6 @@ private struct PreviewNotice: View {
     }
 }
 
-/// Stay on the same step so closing the model cannot end the guide session or interrupt its clock.
 struct VisualizationDisclosure: View {
     private let scenes: [VisualScene]
     private let guideLanguage: Bool

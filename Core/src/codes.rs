@@ -1,12 +1,8 @@
-//! Data in a series of QR codes. The reader restores it from any sufficient set of frames.
-
 use std::sync::{Arc, Mutex, PoisonError};
 
 use ur::{Decoder, Encoder};
 
-/// A frame of this size stays readable on the screen of a small iPhone.
 const FRAGMENT: usize = 180;
-/// Covers the largest event with its signature, encryption and receipt.
 const MAX_FRAMES: usize = 1200;
 const MAX_TEXT: usize = 1024;
 const KIND: &str = "ur:luchina/";
@@ -22,7 +18,6 @@ pub fn write_codes(data: &[u8]) -> Option<Arc<CodeWriter>> {
 
 #[uniffi::export]
 impl CodeWriter {
-    /// Upper case lets the QR code use its compact alphanumeric mode.
     pub fn next_frame(&self) -> Option<String> {
         let mut encoder = self.0.lock().unwrap_or_else(PoisonError::into_inner);
         encoder
@@ -52,7 +47,6 @@ pub fn read_codes() -> Arc<CodeReader> {
     Arc::new(CodeReader(Mutex::default()))
 }
 
-/// The decoder allocates memory for the number of frames that the text claims, so check it first.
 fn frame_count(text: &str) -> Option<usize> {
     let (place, _) = text.strip_prefix(KIND)?.split_once('/')?;
     let (_, total) = place.split_once('-')?;
@@ -62,7 +56,6 @@ fn frame_count(text: &str) -> Option<usize> {
 
 #[uniffi::export]
 impl CodeReader {
-    /// No value if this is not a Luchina code. A code with other data starts again.
     pub fn read(&self, text: &str) -> Option<CodeProgress> {
         if text.len() > MAX_TEXT {
             return None;
@@ -70,7 +63,6 @@ impl CodeReader {
         let text = text.to_ascii_lowercase();
         let total = frame_count(&text)?;
         let mut decoder = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        // A complete decoder ignores new frames, so it cannot tell that the data is different.
         if decoder.complete() || decoder.receive(&text).is_err() {
             let mut next = Decoder::default();
             next.receive(&text).ok()?;
@@ -102,7 +94,6 @@ mod tests {
             let writer = write_codes(&data(length)).unwrap();
             let reader = read_codes();
             let mut result = None;
-            // The camera misses two of three frames.
             for index in 0..3000 {
                 let frame = writer.next_frame().unwrap();
                 assert!(frame.len() <= MAX_TEXT);

@@ -13,7 +13,6 @@ extension Checklist.Kind {
 }
 
 extension AppLocale {
-    /// The bundled lists have the same languages as the guides.
     func checklist(_ text: [String: String]) -> String { text[guides.language.rawValue] ?? text["en"] ?? "" }
 
     func detail(_ state: ChecklistState) -> String {
@@ -29,7 +28,6 @@ extension AppLocale {
     }
 }
 
-/// The way from Now to all lists. With an unlocked plan, it shows the number of overdue checks.
 struct ChecklistsLink: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -44,7 +42,6 @@ struct ChecklistsLink: View {
     }
 }
 
-/// A direct way to one list. It has no row if the list lost the support of its guides.
 struct ChecklistLink: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -52,7 +49,6 @@ struct ChecklistLink: View {
     let identifier: String
 
     var body: some View {
-        // A guide update can withdraw a guide while this row is on the screen.
         let _ = PackageStore.shared.guideRevision
         if let list = ChecklistCatalog.find(id, in: session.household) {
             let state = ChecklistState(list: list, plan: session.household, publicMarks: ChecklistStore.shared.marks[id] ?? [:])
@@ -87,6 +83,7 @@ struct ChecklistsView: View {
                 Text(app.text("A mark is your own note. The app cannot check it and does not confirm that you are ready.", table: "Checklists"))
             }
         }
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle(app.text("Checklists", table: "Checklists"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -236,7 +233,6 @@ struct ChecklistView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("checklist.note")
                 }
-                // The first guide of the note tells what to do without this list.
                 if list.hasUrgentNote, let card = Guide.catalog(app).first(where: { $0.id == list.note.basis.first?.guide }) {
                     NavigationLink { GuideView(guide: card) } label: { Label(card.title, systemImage: card.icon) }
                         .accessibilityIdentifier("checklist.urgentGuide")
@@ -268,6 +264,7 @@ struct ChecklistView: View {
             }
             if list.kind == .own { management } else { guides(list) }
         }
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle(app.checklist(list.title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -444,7 +441,6 @@ struct ChecklistView: View {
     private func change(_ edit: (inout ChecklistRecord) -> Void) -> Bool { session.update { edit(&$0[checklist: id]) } }
 }
 
-/// A tap marks the item as done. The menu has the other choices.
 struct ChecklistRow: View {
     /// The actions on an item that the user wrote.
     struct Own {
@@ -526,7 +522,6 @@ struct ChecklistRow: View {
 }
 
 extension View {
-    /// A form keeps the title of a disabled button black, so the button looks as if it works.
     func inactive(_ inactive: Bool) -> some View {
         disabled(inactive).foregroundStyle(inactive ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
     }

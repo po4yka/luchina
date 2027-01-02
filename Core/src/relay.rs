@@ -1,17 +1,10 @@
-//! Sealed envelopes that one trusted device carries from another one to a third one.
-//! An envelope takes one step only: the origin gives it to the carrier, and the carrier gives it to the recipient.
-//! The caller seals, signs and stores the bytes. This module has no keys and no clock.
-
 use crate::exchange::{ID, Reader};
 
 const ENVELOPE_MAGIC: &[u8; 4] = b"LUV1";
 const LETTER_MAGIC: &[u8; 4] = b"LUY1";
 const MESSAGE_MAGIC: &[u8; 4] = b"LUM1";
-/// The proof that the recipient opened the envelope, and its hash.
 const PROOF: usize = 32;
-/// The sealed bytes of one envelope, with the padding and the overhead of the seal.
 const MAX_SEALED: usize = 64 * 1024 + 256;
-/// The clear bytes of one envelope after the padding.
 const MAX_CLEAR: usize = 64 * 1024;
 const SMALLEST: usize = 1024;
 const MAX_FROM_ONE: usize = 16;
@@ -20,22 +13,17 @@ const MAX_CARRIED: usize = 64;
 const MAX_BYTES: usize = 1024 * 1024;
 const HOUR_MS: i64 = 3_600_000;
 const LIFETIME_MS: i64 = 72 * HOUR_MS;
-/// The clocks of two devices can differ.
 const CLOCK_MS: i64 = 24 * HOUR_MS;
 
-/// All that the carrier can see.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct Envelope {
     pub id: Vec<u8>,
-    /// Only the origin and the recipient can connect it to the recipient.
     pub tag: Vec<u8>,
-    /// The hash of the proof in the letter.
     pub lock: Vec<u8>,
     pub expires_ms: i64,
     pub sealed: Vec<u8>,
 }
 
-/// The content of an envelope. The origin signs it. Each packet is a signed event or a signed receipt.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct Letter {
     pub id: Vec<u8>,
@@ -54,7 +42,6 @@ pub struct EnvelopeTag {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
 pub enum CarryRefusal {
-    /// The user of the carrier did not permit it.
     NotWanted,
     Full,
     Expired,
@@ -62,42 +49,16 @@ pub enum CarryRefusal {
 
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Enum)]
 pub enum RelayMessage {
-    /// Origin to carrier: the envelopes that are still wanted. The carrier deletes the others of this origin.
-    Live {
-        ids: Vec<Vec<u8>>,
-    },
-    /// Carrier to origin: the envelopes of this origin that the carrier has or delivered.
-    Held {
-        ids: Vec<Vec<u8>>,
-    },
-    Refused {
-        id: Vec<u8>,
-        reason: CarryRefusal,
-    },
-    /// Origin to carrier.
-    Give {
-        envelope: Envelope,
-    },
-    /// Carrier to each trusted device.
-    Offer {
-        tags: Vec<EnvelopeTag>,
-    },
-    /// Recipient to carrier.
-    Fetch {
-        ids: Vec<Vec<u8>>,
-    },
-    /// Carrier to recipient.
-    Deliver {
-        envelope: Envelope,
-    },
-    /// Recipient to carrier. Only the recipient can know the proof.
-    Done {
-        id: Vec<u8>,
-        proof: Vec<u8>,
-    },
+    Live { ids: Vec<Vec<u8>> },
+    Held { ids: Vec<Vec<u8>> },
+    Refused { id: Vec<u8>, reason: CarryRefusal },
+    Give { envelope: Envelope },
+    Offer { tags: Vec<EnvelopeTag> },
+    Fetch { ids: Vec<Vec<u8>> },
+    Deliver { envelope: Envelope },
+    Done { id: Vec<u8>, proof: Vec<u8> },
 }
 
-/// One envelope in the storage of the carrier.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct Carried {
     pub id: Vec<u8>,
@@ -132,7 +93,6 @@ fn i64_value(reader: &mut Reader) -> Option<i64> {
     Some(i64::from_be_bytes(reader.take(8)?.try_into().ok()?))
 }
 
-/// The part that the carrier reads. The seal covers it, so the recipient sees each change.
 #[uniffi::export]
 pub fn envelope_header(id: &[u8], tag: &[u8], lock: &[u8], expires_ms: i64) -> Option<Vec<u8>> {
     let mut out = ENVELOPE_MAGIC.to_vec();
@@ -170,7 +130,6 @@ fn read_envelope(reader: &mut Reader) -> Option<Envelope> {
     (!item.sealed.is_empty()).then_some(item)
 }
 
-/// The canonical bytes for the signature.
 #[uniffi::export]
 pub fn encode_letter(letter: &Letter) -> Option<Vec<u8>> {
     if letter.sender == letter.recipient || letter.packets.is_empty() {
@@ -218,7 +177,6 @@ pub fn decode_letter(bytes: &[u8]) -> Option<Letter> {
     })
 }
 
-/// Hides the exact size: the result has 1, 2, 4, 8, 16, 32 or 64 KiB. No value if the content is too large.
 #[uniffi::export]
 pub fn pad_letter(content: &[u8]) -> Option<Vec<u8>> {
     let mut out = Vec::new();
@@ -355,7 +313,6 @@ pub fn decode_relay(bytes: &[u8]) -> Option<RelayMessage> {
     reader.0.is_empty().then_some(message)
 }
 
-/// The end of the life of a new envelope, in full hours, so that it does not show the exact time of the message.
 #[uniffi::export]
 pub fn envelope_expiry(now_ms: i64) -> i64 {
     now_ms
@@ -364,18 +321,15 @@ pub fn envelope_expiry(now_ms: i64) -> i64 {
         .saturating_mul(HOUR_MS)
 }
 
-/// False for an envelope that is too old, or that claims a longer life than the rules permit.
 #[uniffi::export]
 pub fn envelope_is_current(expires_ms: i64, now_ms: i64) -> bool {
     expires_ms > now_ms && expires_ms <= now_ms.saturating_add(LIFETIME_MS + CLOCK_MS)
 }
 
-/// Decides if the carrier takes an envelope. `held` also has the delivered envelopes, so a repeat has no effect.
 #[uniffi::export]
 pub fn carry(held: &[Carried], envelope: &Envelope, origin: &[u8], now_ms: i64) -> CarryAnswer {
     let refused = |reason| CarryAnswer::Refused { reason };
     if let Some(known) = held.iter().find(|item| item.id == envelope.id) {
-        // Another device cannot learn that the ID exists.
         return if known.origin == origin {
             CarryAnswer::Known
         } else {
@@ -450,7 +404,6 @@ mod tests {
         }
         assert_eq!(take(16, 1, 100), full);
         assert_eq!(take(3, 1, 100), CarryAnswer::Known);
-        // Another origin cannot use this ID, but it still has its own space.
         assert_eq!(take(3, 2, 100), full);
         for number in 20..23 {
             assert_eq!(take(number, 2, 65_536), CarryAnswer::Store);
@@ -560,7 +513,6 @@ mod tests {
         assert_eq!(encode_letter(&letter(5, vec![vec![0; MAX_CLEAR]])), None);
     }
 
-    /// Stands for the real seal. A change of the header or of the content breaks it.
     fn check(parts: &[&[u8]]) -> Vec<u8> {
         parts
             .concat()
@@ -600,7 +552,6 @@ mod tests {
         .then_some(letter)
     }
 
-    /// The first or the last device. They never have a connection with each other.
     #[derive(Default)]
     struct End {
         name: u8,
@@ -656,7 +607,6 @@ mod tests {
             self.carrier_has_it = false;
         }
 
-        /// The proof goes back only if the envelope is complete and current.
         fn read(&mut self, item: &Envelope, now_ms: i64) -> Option<Vec<u8>> {
             let letter = open(item, now_ms)?;
             assert_eq!(letter.recipient, id(self.name));
@@ -692,12 +642,10 @@ mod tests {
     #[derive(Default)]
     struct Carrier {
         held: Vec<(Carried, Envelope, bool)>,
-        /// A bad carrier keeps each envelope for a later repeat.
         copies: Vec<Envelope>,
     }
 
     impl Carrier {
-        /// A connection with one end, in the order of the real messages.
         fn meet(&mut self, end: &mut End, now_ms: i64, honest: bool) {
             let origin = id(end.name);
             let live = end.given.as_ref().map(|item| item.id.clone());
@@ -733,7 +681,6 @@ mod tests {
         first.give(true, 0);
         assert!(!first.carrier_has_it);
         carrier.meet(&mut first, 1, true);
-        // The carrier has it. This is not a receipt.
         assert!(first.carrier_has_it);
         assert!(
             first
@@ -769,9 +716,7 @@ mod tests {
         carrier.meet(&mut first, 0, true);
         carrier.meet(&mut last, LIFETIME_MS + 1, true);
         assert!(last.inbox.is_empty() && carrier.held.is_empty());
-        // The carrier lies and keeps the envelope.
         assert_eq!(last.read(&carrier.copies[0], LIFETIME_MS + 1), None);
-        // The message is still at its author.
         first.give(true, LIFETIME_MS + 1);
         carrier.meet(&mut first, LIFETIME_MS + 1, true);
         carrier.meet(&mut last, LIFETIME_MS + 2, true);
@@ -792,9 +737,7 @@ mod tests {
         Write(bool),
         Give(bool),
         Meet(bool, bool),
-        /// The carrier delivers any old envelope again.
         Repeat(prop::sample::Index),
-        /// The carrier changes one byte.
         Change(prop::sample::Index, prop::sample::Index, u8),
         Wait(i64),
         Forget,
@@ -851,7 +794,6 @@ mod tests {
                     }
                 }
             }
-            // An honest carrier then completes the exchange.
             for end in &mut ends { end.give(true, now); }
             for end in [0, 1, 0, 1, 0, 1] { carrier.meet(&mut ends[end], now, true); }
             for end in 0..2 {

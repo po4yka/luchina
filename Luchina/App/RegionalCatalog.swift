@@ -1,6 +1,5 @@
 import Foundation
 
-/// Read-only data shipped in the signed application. No remote catalog is accepted.
 struct RegionalCatalog: Decodable {
     let version: Int
     let checked: String
@@ -23,7 +22,6 @@ struct RegionalCatalog: Decodable {
         return try? load(data).translated()
     }()
 
-    /// Adds the languages that the catalog does not contain. An incomplete text stays out.
     private func translated() -> Self {
         var catalog = self
         for language in AppLanguage.allCases where !AppLanguage.sourceLanguages.contains(language) {
@@ -62,14 +60,12 @@ struct RegionalCatalog: Decodable {
         return catalog
     }
 
-    /// Guides that have a helpline in at least one region. The other regions tell the user that they have none.
     var helplineGuides: Set<String> {
         Set(profiles.values.flatMap { $0.helplines ?? [] }.flatMap(\.guides))
     }
 
     func resources(for code: String) -> RegionalResources {
         var profile = profiles[countries[code] ?? "world"] ?? .general
-        // Countries can share a profile. A country must not show the number of another country.
         profile.helplines?.removeAll { $0.countries?.contains(code) == false }
         return profile
     }
@@ -95,7 +91,6 @@ struct EmergencyContact: Decodable, Identifiable {
     var id: String { number }
 }
 
-/// A support line for the listed guides. It is never an emergency contact.
 struct Helpline: Decodable, Identifiable {
     enum Audience: String, Decodable {
         case missingChild, domesticViolence, shelter, women, violence, trafficking, family, children, cybersecurity, onlineAbuseYouth
@@ -116,31 +111,22 @@ struct Helpline: Decodable, Identifiable {
         }
     }
 
-    /// The number as the source prints it, with spaces.
     let number: String
-    /// The countries of a shared profile that have this line. Nil means all of them.
     let countries: [String]?
     let audience: [Audience]
-    /// The name of the operator, if the screen must say that it is not a state service.
     let association: String?
-    /// A guide that is not installed has no effect.
     let guides: [String]
     let source: URL
     let checked: String
-    /// "24", "regional" or local hours such as "08:00–20:00" or "weekdays 09:00–18:00". Nil if the source gives no hours.
     let hours: String?
-    /// Language codes. Nil if the source gives no languages.
     let languages: [String]?
-    /// True only if the source says that the call is free. Nil does not mean that the call has a price.
     let free: Bool?
 
     var id: String { number }
     var digits: String { number.filter { $0 != " " } }
-    /// VoiceOver reads "116 000" as two numbers, so give it single digits.
     var spoken: String { digits.map(String.init).joined(separator: " ") }
     var host: String { source.host ?? "" }
 
-    /// The number has the national form, or the international form with "+" and a country code.
     var valid: Bool {
         number.wholeMatch(of: /[0-9]+( [0-9]+)*|\+[1-9][0-9]*( [0-9]+){2,}/) != nil && (3 ... 12).contains(digits.count)
             && countries?.isEmpty != true && association?.isEmpty != true && !audience.isEmpty && !guides.isEmpty && guides.allSatisfy { !$0.isEmpty }
@@ -150,7 +136,6 @@ struct Helpline: Decodable, Identifiable {
             && languages.map { !$0.isEmpty && $0.allSatisfy { $0.wholeMatch(of: /[a-z]{2}/) != nil } } ?? true
     }
 
-    /// Who the line helps, its hours and its languages.
     func details(_ app: AppLocale) -> String {
         var lines = audience.map { $0.title(app) }
         if let association { lines.append(app.text("Non-governmental organization, not a state service: \(association)", table: "Helplines")) }
@@ -172,7 +157,6 @@ struct Helpline: Decodable, Identifiable {
 }
 
 struct RegionalResources: Decodable {
-    /// Operator coverage is narrower than the emergency profile.
     struct GasService: Decodable {
         let operatorName: String
         let number: String
@@ -184,7 +168,6 @@ struct RegionalResources: Decodable {
     let contacts: [EmergencyContact]
     let emergencySource: URL?
     var instructions: [String: [String]]?
-    /// Sites in the country for the manual network check.
     let probes: [String]?
     var helplines: [Helpline]?
 
@@ -202,7 +185,6 @@ struct RegionalResources: Decodable {
         helplines?.filter { $0.guides.contains(guide) } ?? []
     }
 
-    /// Sites that people use in many countries. `docs/CONNECTIVITY.md` gives the reasons for each site.
     static let internationalProbes = ["www.who.int", "www.apple.com"]
 
     var valid: Bool {
@@ -221,7 +203,6 @@ struct RegionalResources: Decodable {
                   AppLanguage.sourceLanguages.allSatisfy({ help.text[$0.rawValue]?.trimmed.isEmpty == false }) else { return false }
         }
         let lines = helplines ?? []
-        // A number can occur again in another country, but not twice in one country.
         let targets = lines.flatMap { line in (line.countries ?? [""]).map { line.digits + $0 } }
         guard lines.allSatisfy(\.valid), Set(targets).count == targets.count,
               Set(lines.map(\.digits)).isDisjoint(with: contacts.map(\.number)) else { return false }
@@ -237,7 +218,6 @@ struct RegionalResources: Decodable {
     }
 }
 
-/// Public directory numbers from GNERC, checked on 2026-12-29. The user selects the supplier.
 struct WaterSupplier: Identifiable {
     let name: String
     let number: String

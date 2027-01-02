@@ -1064,8 +1064,6 @@ private func streamCallback(
   if let errorMessage = errorMessage {
     let errorString = String(cString: errorMessage)
     let error = LiteRTLMError.conversation(.invalidResponse(errorString))
-    // Local change: upstream releases the context also after a chunk that is not final, but the
-    // next chunk still uses it.
     if isFinal {
       endStream(context, userData, throwing: error)
     } else {
@@ -1095,7 +1093,6 @@ private func streamCallback(
     } catch {
       logger.error("Failed to parse response JSON: \(error.localizedDescription)")
       // The native producer still owns this context until its terminal callback.
-      // Local change: upstream never releases the context if this chunk is the final one.
       if isFinal {
         endStream(context, userData, throwing: error)
       } else {

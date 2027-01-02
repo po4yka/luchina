@@ -1,6 +1,5 @@
 import Foundation
 
-/// The bulletins on this iPhone. They are public, so they are outside the plan and stay readable with a locked plan.
 @Observable @MainActor
 final class BulletinStore {
     struct Item: Identifiable, Equatable, Sendable {
@@ -23,7 +22,6 @@ final class BulletinStore {
         refresh()
     }
 
-    /// Checks each signature again. A file from a key that the app no longer trusts is not visible.
     func refresh() {
         let names = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
         items = names.compactMap { name in
@@ -33,10 +31,8 @@ final class BulletinStore {
         }.sorted { ($0.bulletin.published, $0.id) > ($1.bulletin.published, $1.id) }
     }
 
-    /// The highest version that was here, also after its removal. The signature stays with it, as for a package.
     private func last(_ id: String) -> URL { root.appending(path: "Versions/" + id + ".json") }
 
-    /// Checks a bulletin without saving it.
     func check(_ data: Data, at date: Date = .now) throws(PackageError) -> Bulletin {
         let bulletin = try SignedBulletin.read(data).open(keys: keys)
         guard !bulletin.isExpired(at: date) else { throw .invalid }
@@ -47,7 +43,6 @@ final class BulletinStore {
 
     func add(_ data: Data, at date: Date = .now) throws(PackageError) {
         let bulletin = try check(data, at: date)
-        // Only expired bulletins make space. The user decides about the others.
         if items.count >= Self.limit, !items.contains(where: { $0.id == bulletin.id }) {
             guard let old = items.last(where: { $0.bulletin.isExpired(at: date) }) else { throw .noSpace }
             remove(old.id)

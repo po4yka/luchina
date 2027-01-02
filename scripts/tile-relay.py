@@ -9,7 +9,6 @@ import sys
 import time
 
 PART = 8 << 20
-# A new connection can take 10 seconds, so the parts use the open ones again.
 idle = queue.LifoQueue()
 
 
@@ -55,7 +54,6 @@ class Relay(http.server.BaseHTTPRequestHandler):
             self.send_header(name, str(value))
         self.end_headers()
         self.wfile.write(data)
-        # All parts are from one version of the file. A failure closes the connection, so pmtiles sees an incomplete answer.
         self.close_connection = True
         for start in range(first + PART, last + 1, PART):
             status, data, _, _ = get(self.path, start, min(last, start + PART - 1), tag)

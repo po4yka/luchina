@@ -1,21 +1,16 @@
 import CryptoKit
 import Foundation
 
-// `scripts/package.sh` compiles this file too, so the signing tool and the app use the same rules.
-
-/// A short public message with a signature. It is reference text and never an urgent guide.
 struct Bulletin: Codable, Equatable, Sendable {
     static let titleLimit = 120
     static let textLimit = 2000
 
     let format: Int
     let id: String
-    /// A higher number replaces an earlier version.
     let version: Int
     let title: [String: String]
     let text: [String: String]
     let published: String
-    /// The last day of its validity in UTC.
     let expires: String
     let source: String
     let link: URL
@@ -47,7 +42,6 @@ struct SignedBulletin: Codable, Equatable, Sendable {
     let bulletin: Data
     let signature: Data
 
-    /// Another first line than for a package, so that one signature cannot stand for the other.
     static func message(_ bulletin: Data) -> Data { Data("Luchina bulletin 1\n".utf8) + bulletin }
 
     static func read(_ data: Data) throws(PackageError) -> Self {

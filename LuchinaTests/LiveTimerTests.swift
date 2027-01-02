@@ -30,7 +30,6 @@ private func walk(ascent: Double? = 0, returns: Bool = false) -> Walk {
 @Test func `a doubtful fridge time has no timer`() throws {
     #expect(try cut(door: .opened).liveTimer(app) == nil)
     #expect(try cut(door: .unknown).liveTimer(app) == nil)
-    // The core reports a passed limit also with an open door.
     #expect(try cut(at: 5, door: .opened).liveTimer(app) == nil && cut(at: 5, door: .unknown).liveTimer(app) == nil)
     #expect(try cut().advanced(to: reading(5, boot: "b")).liveTimer(app) == nil)
     #expect(try cut().advanced(to: reading(2, boot: "b")).liveTimer(app) == nil, "The iPhone restarted")
@@ -73,7 +72,6 @@ private func walk(ascent: Double? = 0, returns: Bool = false) -> Walk {
     #expect(!second.hasSameTimes(as: first))
 }
 
-/// iOS refuses more than 4 KB. Georgian needs three bytes for each letter.
 @Test(arguments: AppLanguage.allCases) func `a timer in each language is small enough`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let end = (start + 9 * hour).timeIntervalSince1970

@@ -75,7 +75,6 @@ import Testing
             try #require(palms.count == 2)
             for (forearm, palm) in zip(lower, palms) {
                 let axis = V3(0, 1, 0)
-                // In these four poses each hand points within 60 degrees of the forearm.
                 #expect(simd_dot(forearm.rotation.act(axis), palm.rotation.act(axis)) > 0.5)
             }
         }

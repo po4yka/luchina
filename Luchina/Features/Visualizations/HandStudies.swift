@@ -16,7 +16,6 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// The index pad meets the cap before it moves. The speaker gives no simulated reply.
     mutating func alarmPress(_ t: Float) {
         let advance = phase(t, 0.03, 0.35)
         let press = phase(t, 0.35, 0.48) - phase(t, 0.57, 0.68)
@@ -32,7 +31,6 @@ extension SceneDrawing {
                 box([-0.85, y, z], [0.006, 0.014, 0.067], .rubber, radius: 0.002)
             }
         }
-        // Fixed speaker grille and an unlit waiting indicator below the alarm.
         box([-0.854, 1.613, 0], [0.038, 0.382, 0.972], .graphite, radius: 0.018)
         for i in -2 ... 2 {
             box([-0.834, 1.613 + Float(i) * 0.064, 0], [0.009, 0.029, 0.809],
@@ -48,7 +46,6 @@ extension SceneDrawing {
         let cap = rim + V3(0.107 - press * 0.092, 0, 0)
         cylinder(cap, radius: 0.312, height: 0.17, .amber, rotation: alongX)
         let face = cap + [0.085, 0, 0]
-        // A raised bell on the moving cap.
         ball(face + [0, 0.05, 0], [0.018, 0.218, 0.237], .ink)
         box(face + [0, -0.024, 0], [0.017, 0.134, 0.232], .ink, radius: 0.008)
         box(face + [0, -0.1, 0], [0.018, 0.041, 0.321], .ink, radius: 0.008)
@@ -58,7 +55,6 @@ extension SceneDrawing {
         studyHand(at: pad, pointing: true, angle: 0)
     }
 
-    /// The proximal knuckle of the middle finger touches the top of the tube.
     mutating func pipeTap(_ t: Float) {
         let axis = simd_quatf(angle: -.pi / 2, axis: [0, 0, 1])
         let center = V3(0, 0.565, 0)
@@ -77,7 +73,6 @@ extension SceneDrawing {
         let lifted = 1 - phase(t, 0.09, 0.44) + 0.81 * phase(t, 0.51, 0.83)
         let knuckle = center + V3(0.205 * lifted, 0.307 + 0.069 + 0.485 * lifted, 0)
         studyHand(at: knuckle, pointing: false, angle: .pi / 2 - 0.365 - 0.32 * lifted)
-        // These bands trace the signal along the stationary pipe. They measure no distance or speed.
         let wave = phase(t, 0.56, 0.97)
         group(visible: wave > 0) { drawing in
             for side: Float in [-1, 1] {
@@ -87,7 +82,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The axle stays on the opener. The knob turns on the end of the crank.
     mutating func canOpener(_ t: Float) {
         contact([0, 0, 0.305], width: 3.9, depth: 3.14)
         box([0, 0.074, 0.305], [3.145, 0.148, 2.572], .wood, radius: 0.063)
@@ -132,12 +126,10 @@ extension SceneDrawing {
         let knob = end + [0, 0.209, 0]
         cylinder(knob, radius: 0.05, height: 0.16, .amber)
         let free = 1 - phase(t, 0, 0.15) + phase(t, 0.65, 0.78)
-        // Keep the released hand outside the moving tray.
         let grip = knob + V3(0.186 * free, 0.27 * free, 0.085 * free + 1.227 * stow)
         pinch(at: grip, yaw: -0.36, opening: free)
     }
 
-    /// A transparent panel keeps both items visible below the sliding closure.
     mutating func sealPouch(_ t: Float) {
         contact([0, 0, 0], width: 2.97, depth: 1.09)
         box([0, 0.605, -0.177], [2.234, 1.108, 0.055], .teal, radius: 0.027)
@@ -169,7 +161,6 @@ extension SceneDrawing {
         }
         let slide = phase(t, 0.67, 0.95)
         let slider = V3(2 * slide - 1, 1.255, 0)
-        // Each pair of lips meets as the slider passes. The open gap admits both stacks.
         for i in 0 ..< 20 {
             let x = (Float(i) - 9.5) * 0.1
             let closed = phase(slider.x, x - 0.107, x + 0.055)
@@ -191,8 +182,6 @@ extension SceneDrawing {
     }
 }
 
-// The origin of the hand is the middle of the row of knuckles. Its back faces
-// local +Y. The index is on the +Z side, next to the thumb.
 extension SceneDrawing {
     private mutating func studyHand(at target: V3, pointing: Bool, angle: Float) {
         let frame = simd_quatf(angle: angle, axis: [0, 0, 1])
@@ -217,7 +206,6 @@ extension SceneDrawing {
                 base = next
             }
         }
-        // The thumb folds across the curved fingers and stays clear of the pipe.
         let thenar = point([0.299, -0.037, 0.193])
         ball(thenar, [0.361, 0.216, 0.219], .skin, rotation: frame)
         let root = point([0.213, -0.085, 0.235])
@@ -227,8 +215,6 @@ extension SceneDrawing {
         handLink(joint, tip, width: 0.141, nail: frame.act([0, -0.61, 0.79]))
     }
 
-    /// The thumb and index rotate about separate roots. At closure the pads
-    /// lie on opposite tangents of the same upright pin in both mechanisms.
     mutating func pinch(at center: V3, yaw: Float, opening: Float) {
         let frame = simd_quatf(angle: yaw, axis: [0, 1, 0])
         func point(_ local: V3) -> V3 { center + frame.act(local) }

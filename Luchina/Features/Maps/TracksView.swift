@@ -1,14 +1,11 @@
 import CryptoKit
 import SwiftUI
 
-/// Records a track and shows the saved ones. A track tells where a person was, so it opens only with the plan.
 struct TracksView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let navigator: Navigator
-    /// Shows a line on the map. There is none without a saved map.
     var show: ((Track) -> Void)?
-    /// Closes the screen after the way back starts, so that the map and the panel are visible.
     var close: () -> Void = {}
 
     private var key: Curve25519.KeyAgreement.PrivateKey? { session.hidden ? nil : session.trackKey }
@@ -47,7 +44,6 @@ struct TracksView: View {
                 }
                 Button(app.text("Go back to the start", table: "Navigation"), systemImage: "arrow.uturn.backward") {
                     Task {
-                        // The plan can lock before this task starts.
                         if let key = self.key, await navigator.goBack(key: key, app) { close() }
                     }
                 }

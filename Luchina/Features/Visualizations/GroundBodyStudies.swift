@@ -13,14 +13,12 @@ private func floorBlend(_ first: V3, _ last: V3, _ p: Float) -> V3 {
     first + (last - first) * p
 }
 
-/// The columns match the frame that `fingers` builds from the same two directions.
 private func handFrame(_ forward: V3, palm: V3) -> simd_quatf {
     let axis = simd_normalize(forward)
     let normal = simd_normalize(palm - axis * simd_dot(axis, palm))
     return simd_quatf(simd_float3x3(columns: (simd_cross(axis, normal), axis, normal)))
 }
 
-/// Model space has a fixed floor at y = 0. Positive Z is the direction of travel.
 private struct FloorBody {
     var hip: V3
     var frame: simd_quatf
@@ -64,7 +62,6 @@ private extension SceneDrawing {
         contact([sole.x, 0, sole.z], width: 0.277, depth: 0.478, strength: max(0.02, 0.54 - sole.y))
     }
 
-    /// Solve the two links from the planted ankle. The pole defines the bend plane.
     mutating func floorLeg(_ hip: V3, _ ankle: V3, pole: V3, foot: simd_quatf) {
         let axis = simd_normalize(ankle - hip)
         let d = simd_distance(hip, ankle)
@@ -127,7 +124,6 @@ extension SceneDrawing {
 
     mutating func smokeCrawl(_ t: Float) {
         floorSlab(width: 2.03, depth: 4.29)
-        // Section through the smoke behind the figure. The front stays open for inspection.
         box([-0.867, 1.267, 0], [0.085, 0.75, 4.016], .slate, radius: 0.04)
         for n in 0 ... 6 {
             let z = Float(n - 3) * 0.576
@@ -139,7 +135,6 @@ extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// The heel lifts around the front of the shoe. At the end, both knees carry the trunk.
     mutating func kneelUnderTable(x: Float, drop: Float, cover: Float, shift: Float, table: Bool = true) {
         let pitch = Float.pi / 2 * phase(drop, 0.19, 0.83)
         let shoe = pitchOnFloor(pitch)
@@ -179,8 +174,6 @@ extension SceneDrawing {
             let nape = body.point(-0.145, 0.98, -0.192)
             var wrist = floorBlend(target, side > 0 ? grip : nape, lift)
             wrist.x += side * (side < 0 ? 0.399 : 0.051) * sin(.pi * lift)
-            // The fingers point almost the opposite way at the neck. Turn the whole hand.
-            // A straight blend of the two directions passes near zero and flips the hand in one frame.
             let flat = handFrame(floorFront, palm: -floorUp)
             let held = side > 0 ? handFrame(floorFront, palm: floorRight)
                                 : handFrame(body.frame.act([0.22, -1, 0]), palm: body.frame.act(floorFront))
@@ -228,7 +221,6 @@ extension SceneDrawing {
         fireMovement(stop: 1, drop: 1, roll: t)
     }
 
-    /// The full action has one skeleton and one floor. The detail views use the same joint paths.
     mutating func stopDropRoll(_ t: Float) {
         let stop = phase(t, 0, 0.15)
         let drop = min(1, max(0, (t - 0.15) / 0.345))
@@ -274,7 +266,6 @@ extension SceneDrawing {
             let z = -0.54 + 0.293 * Float(i)
             box([0, 0.001, z], [1.731, 0.002, 0.015], .slate)
         }
-        // A fallen conductor behind the figure. The excerpt has no scale or finish line.
         for i in -4 ... 3 {
             func wire(_ j: Int) -> V3 { [Float(j) * 0.235, 0.04, -0.952 + 0.062 * sin(Float(j))] }
             rod(wire(i), wire(i + 1), radius: 0.04, .ink)
@@ -299,7 +290,6 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let ankle = V3(0.09 * side, 0.109 + level, z)
             floorLeg(hip + floorRight * side * 0.146, ankle, pole: floorFront, foot: pitchOnFloor(0))
-            // Keep both elbows tucked in and the hands against the chest throughout the jump.
             floorArm(body, side, to: body.point(side * 0.151, 0.476, 0.251),
                      fingers: body.frame.act([-side * 0.54, 0.83, 0.11]),
                      palm: body.frame.act([0, 0, -1]), pole: body.frame.act([side * 0.11, -1, 0.23]), grip: 0.28)
@@ -329,7 +319,6 @@ private extension SceneDrawing {
                  palm: -side * floorRight, pole: [0.12 * side, -0.1, -1], grip: 0.29)
     }
 
-    /// Only the threshold of an already open door is shown. The sole plane is y = 0.412.
     mutating func carThreshold() {
         floorSlab(width: 2.904, depth: 3.88)
         box([0, 0.307, -0.844], [2.747, 0.21, 1.572], .slate, radius: 0.058)
@@ -354,7 +343,6 @@ private extension SceneDrawing {
     }
 
     mutating func floorShuffle(_ t: Float, start: Float, fromCar: Bool) {
-        // Each foot slides until its heel is level with the toe of the other foot. The last slide brings the feet together.
         let shoe: Float = 0.398
         let progress = phase(t, 0, 1)
         let beat = progress * 3
@@ -377,7 +365,6 @@ extension SceneDrawing {
     mutating func restAfterFall(_ t: Float) {
         floorSlab(width: 2.01, depth: 3.52)
         crawlAcrossFloor(0, start: 0, distance: 0, low: false, turn: 0)
-        // The locator moves, not the person. It gives no result for the check.
         let z = 0.961 - 1.937 * phase(t, 0.03, 0.97)
         for side: Float in [-1, 1] {
             let x = 0.57 * side
@@ -413,7 +400,6 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let move = side < 0 ? plant : phase(t, 0.315, 0.519)
             let sweep = sin(.pi * move)
-            // The other sole carries the load while this foot turns to face away from the seat.
             let pivot = side < 0 ? left : right
             let yaw = simd_quatf(angle: .pi / 2 * pivot, axis: floorUp)
             let lift = Float.pi / 2 * (1 - move)
@@ -455,8 +441,6 @@ private extension SceneDrawing {
         rod([-0.47, 1.068, 0.568], [-0.312, 1.068, 0.568], radius: 0.039, .brass)
     }
 
-    /// The trailing hand and the opposite knee stay on the floor. Compute the hip height
-    /// from the span of the knees. The unloaded knee arcs out and returns to the same track.
     mutating func crawlAcrossFloor(_ t: Float, start: Float, distance: Float, low: Bool,
                                    turn: Float = 1, hold: Float = 0) {
         let stride = FootTravel(t, distance: distance, count: low ? 6 : 3, clearance: 0.18)

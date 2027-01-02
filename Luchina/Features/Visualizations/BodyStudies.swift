@@ -3,7 +3,6 @@ import simd
 
 private let studyUp = V3(0, 1, 0)
 
-/// The chest has its own frame. The hip and limb supports stay in world space.
 private struct StudyTorso {
     let hip: V3
     let frame: simd_quatf
@@ -19,7 +18,6 @@ private struct StudyTorso {
 }
 
 extension SceneDrawing {
-    /// A chair supports the pelvis throughout. The hands go around the head to the nape.
     mutating func seatedCover(_ t: Float) {
         box([0, 0.036, 0.015], [1.76, 0.072, 1.79], .slate, radius: 0.035)
         contact([0, -0.003, 0], width: 2.12, depth: 2.15)
@@ -38,7 +36,6 @@ extension SceneDrawing {
         let cover = phase(t, 0.03, 0.66)
         let bow = phase(t, 0.13, 0.71)
         let lean = simd_quatf(angle: 0.037 + 0.576 * bow, axis: [1, 0, 0])
-        // Keep the pelvis on the seat as the upper body bends. Hold the cover until the end.
         let torso = StudyTorso(hip: [0, seat.y + 0.057 + 0.151, -0.21], frame: lean, shirt: .blue)
         let gaze = lean * simd_quatf(angle: 0.09 + 0.29 * bow, axis: [1, 0, 0])
         upperBody(torso, look: gaze, pelvis: simd_quatf(real: 1, imag: .zero))
@@ -61,7 +58,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The mattress supports a side-to-front turn. Both hands then follow the pillow seams.
     mutating func pillowCover(_ t: Float) {
         let top: Float = 0.445
         contact([0, -0.003, 0], width: 4.37, depth: 2.34)
@@ -98,14 +94,12 @@ extension SceneDrawing {
             let start = V3(-0.865, top + 0.324 + 0.159 * side, side * 0.478 + 0.018)
             let edge = pillow + V3(0.239, -0.012, side * 0.448)
             let wrist = start + (edge - start) * approach
-            // Draw the elbows back with the pillow. The wrists stay ahead of the elbows.
             let pole = V3(-0.285 + 1.5 * draw, 0.52 - 0.77 * draw, side)
             studyArm(torso, side: side, wrist: wrist, pole: pole, direction: [-1, 0, 0],
                      normal: [0, 0, -side])
         }
     }
 
-    /// The doors stay closed. Compare the jacket seam with the back wall through one breath.
     mutating func cabinBreath(_ t: Float) {
         contact([0, -0.003, 0], width: 2.45, depth: 2.26)
         box([0, 0.036, 0], [2.111, 0.072, 1.892], .slate, radius: 0.033)
@@ -141,7 +135,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Only the reachable alarm branch. The button moves under the hand without a response signal.
     mutating func floorReach(_ t: Float) {
         let top: Float = 0.08
         contact([0, -0.003, 0.271], width: 3.633, depth: 2.473)
@@ -200,7 +193,6 @@ private extension SceneDrawing {
         box(chest, [0.041, 0.068, 0.031], .brass, radius: 0.014, rotation: body.frame)
     }
 
-    /// Solve the elbow from fixed segment lengths. The pole selects the side of the bend.
     mutating func studyArm(_ body: StudyTorso, side: Float, wrist: V3, pole: V3,
                            direction: V3, normal: V3, breath: Float = 0) {
         let shoulder = reachingShoulder(body.shoulder(side, breath: breath), wrist)
@@ -238,7 +230,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// Preserve the thigh and shin lengths as a side support becomes a front support.
     mutating func restingLeg(_ torso: StudyTorso, side: Float, top: Float, sideLoad: Float) {
         let hip = torso.point(0.146 * side, 0, 0)
         let lateral = torso.frame.act([1, 0, 0])

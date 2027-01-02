@@ -6,7 +6,6 @@ private let up = V3(0, 1, 0)
 private let front = V3(0, 0, 1)
 
 extension SceneDrawing {
-    /// Two lanes. Traffic keeps moving on the far side. A warning can be given only when possible.
     mutating func crashPerimeter(_ t: Float, alternate: Bool) {
         incidentRoad()
         let flash = sin(t * .pi * 5)
@@ -31,12 +30,10 @@ extension SceneDrawing {
         }
     }
 
-    /// The inset shows the switch in the observer's own stopped car.
     mutating func crashWarningLights(_ t: Float, alternate: Bool) {
         let travel = phase(t, 0.045, 0.18) - phase(t, 0.21, 0.32)
         let lit = t >= 0.18 && cos((t - 0.21) * 8 * .pi) > 0
 
-        // Mount the switch on a separate panel. The triangle travels with the cap.
         let panel = V3(-1.304, 0.508, 0.791)
         box(panel, [0.976, 1.016, 0.358], .slate, radius: 0.104)
         box(panel + front * 0.182, [0.814, 0.811, 0.072], .ink, radius: 0.095)
@@ -51,7 +48,6 @@ extension SceneDrawing {
         group(visible: lit) { $0.ball(mark, [0.082, 0.082, 0.022], .gold) }
         contact([panel.x, 0, panel.z], width: 1.17, depth: 0.59)
 
-        // Turn the same car around its vertical axis. The switch stays in view.
         let center = V3(0.51, 0, 0)
         let facing = simd_quatf(angle: alternate ? .pi : 0, axis: up)
         func point(_ x: Float, _ y: Float, _ z: Float) -> V3 { center + facing.act([x, y, z]) }
@@ -80,7 +76,6 @@ extension SceneDrawing {
         contact(center, width: 2.06, depth: 3.32)
     }
 
-    /// A model report uses the same horizontal direction and vehicle count as the road.
     mutating func crashReport(_ t: Float, alternate: Bool) {
         incidentRoad()
         let direction: Float = alternate ? -1 : 1
@@ -105,7 +100,6 @@ extension SceneDrawing {
         roadArrow([-0.27, 0.073 + 0.129 * tip, 1.241], sign: direction, length: 0.701)
     }
 
-    /// Two independent conditions. A possible fire changes the cabin only.
     mutating func crashCabin(_ t: Float, alternate: Bool) {
         box([0, -0.049, 0], [3.511, 0.098, 1.814], .slate, radius: 0.047)
         contact([0, -0.098, 0], width: 3.69, depth: 2.04)
@@ -133,7 +127,6 @@ extension SceneDrawing {
         ball([-0.635, 1.105, -0.042], [0.306, 0.358, 0.31], .skin)
         rod([-0.759, 0.93, 0.133], [-0.506, 0.577, 0.147], radius: 0.032, .ink)
         group(visible: alternate) { d in d.incidentFire([0.112, 0.366, 0.014], t) }
-        // The helmet belongs to a separate rider, with the strap still in place.
         let face = V3(1.087, 0.78, 0.003)
         ball([1.087, 0.274, 0], [0.955, 0.537, 0.61], .fabric)
         cylinder([face.x, 0.483, face.z], radius: 0.152, height: 0.273, .skin)
@@ -224,13 +217,11 @@ extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// The moving focus stops short. No scene uses a working model of the object.
     mutating func fieldStop(_ t: Float) {
         fieldTerrain()
         roadsideFigure([-1.253, 0, 0.018], .teal)
         let cue = phase(t, 0.05, 0.579)
         let x = 0.974 - 1.742 * cue
-        // A line of sight, not a route across the ground.
         let start = V3(-1.151, 0.512, 0)
         let focus = V3(x, 0.238 + 0.198 * cue, -0.237 + 0.234 * cue)
         rod(start, focus, radius: 0.013, .porcelain)
@@ -239,7 +230,6 @@ extension SceneDrawing {
         fieldObject([1.129, 0, -0.271])
     }
 
-    /// The call is represented by an expanding voice cue. All four feet are fixed.
     mutating func fieldVoice(_ t: Float) {
         box([0, 0.045, 0], [4.276, 0.09, 1.992], .sand, radius: 0.038)
         contact([0, 0, 0], width: 4.54, depth: 2.191)
@@ -267,7 +257,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The road, sign, wire and observer do not move. An arc scans from a fixed eye point.
     mutating func fieldSurvey(_ t: Float) {
         fieldTerrain()
         box([-1.742, 0.006, 0], [0.686, 0.012, 2.589], .slate)
@@ -301,12 +290,10 @@ extension SceneDrawing {
         stopMark([-1.174, 0.085 + 0.431 * warn, -0.614], size: 0.212)
     }
 
-    /// Summon help from the fixed position by voice. No transmission or rescue path is shown.
     mutating func fieldHelp(_ t: Float) {
         fieldTerrain()
         fieldSign([-0.401, 0, -0.366])
         roadsideFigure([-1.43, 0, 0.203], .blue)
-        // A person in the distance. The observer remains on the near side.
         ball([1.32, 0.094, 0.057], [0.493, 0.175, 0.255], .teal)
         ball([1.002, 0.096, 0.057], V3(repeating: 0.186), .skin)
         for side: Float in [-1, 1] {
@@ -363,7 +350,6 @@ extension SceneDrawing {
         ball([0.984, 0.029, 0.381], [0.548, 0.082, 0.315], .ink)
         fieldObject([-0.611, 0, 0.409])
         roadsideFigure([-1.671, 0, 1.021], .teal)
-        // A review overlay grows along the limit. It is not a walking trail.
         for k in 0 ..< 9 {
             let reveal = phase(t, 0.064 + 0.083 * Float(k), 0.273 + 0.083 * Float(k))
             let point = V3(-1.721 + Float(k) * 0.429, 0.021, 0.756)
