@@ -367,6 +367,8 @@ final class ExperienceFlowTests: XCTestCase {
         app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["public.close"].disappears())
         tap(any("simple.off"))
+        XCTAssertTrue(any("simple.off").disappears())
+        scrollUp(to: app.buttons["now.mode"])
         tap(app.buttons["now.mode"])
         XCTAssertTrue(app.buttons["Evacuation"].appears())
     }
