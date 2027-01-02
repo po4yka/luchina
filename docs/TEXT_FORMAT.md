@@ -28,9 +28,9 @@ Put an empty line between two blocks. In a text with markup, a paragraph has no 
 | Picture | `![](Name)` in a block of its own | `Name` is in `illustrations` of the step. |
 | Symbol | `![](symbol:drop)` in a text | An SF Symbol. It is decorative, so the text must be complete without it. |
 
-Bold, italic, underline, symbols and values such as `{cooling}` can be in paragraphs, items, callouts and cells. Bold and italic do not overlap. The app puts in the values before it reads the markup.
+Bold, italic, underline, symbols and values such as `{cooling}` can be in paragraphs, items, callouts and cells. Marks do not nest: one part of a text has at most one of bold, italic and underline. A symbol can be in a mark, but a mark needs a word. Do not put a space directly inside a mark. A mark that touches a letter outside must not have a punctuation mark at that end inside, because Markdown then shows the signs: write `**“Leave”** now`, not `**“Leave”**now`. The app puts in the values before it reads the markup, so a mark must not split the name of a value.
 
-The verifier rejects all other syntax: HTML, headings, links, code, escapes with a backslash, a callout or table in a list, a table in a callout, an unknown callout kind and an unclosed mark. The number in the marker `1.` is the only digit that a text can contain.
+The verifier rejects all other syntax: HTML, headings, links, code, escapes with a backslash, `_`, `~`, `<`, `>` and entities such as `&amp;` in a text, a callout or table in a list, a table, picture or callout in a callout, an unknown callout kind, an unclosed mark, two adjacent lists of the same kind, a line with outer spaces and more than one empty line between two blocks. The number in the marker `1.` is the only digit that a text can contain. This rule includes the names of pictures and symbols.
 
 ## Plain text
 
@@ -41,11 +41,13 @@ Search, answers, scenes, the names of linked cards, App Intents and the speech u
 
 The **wording** is the plain text with one space in place of each group of white space. For a text without markup, the wording comes from the text itself.
 
+`blocks` in the shared examples names each block. A list shows its number of items and its nested lists, and a table shows `rows x columns` without the header: `table(2x3)` has two rows and three columns.
+
 The speech reads the plain text with a pause after each line. It reads the title of a callout before its content. A step with a table needs its own `speech`, because a table is not clear as a sequence of words. A picture is not read aloud.
 
 ## Pictures
 
-`illustrations` is a list. Each entry has `name`, `label` and `sha256`. Each picture appears exactly one time in the text, in each language. The label is the caption and the description for VoiceOver. A picture contains no words, because the app has 28 languages, and it must be clear in the light and the dark appearance. An update package can use only the pictures of the app.
+`illustrations` is a list. Each entry has `name`, `label` and `sha256`. In a text with markup, each picture of the step appears exactly one time, in each language. The app shows the pictures of a text without markup after the text. The label is the caption and the description for VoiceOver. A picture contains no words, because the app has 28 languages, and it must be clear in the light and the dark appearance. An update package can use only the pictures of the app.
 
 ## View
 
@@ -60,7 +62,7 @@ The speech reads the plain text with a pause after each line. It reads the title
 A change of the markup keeps the checks of the wording and the translations valid if the wording of each language is the same. The markup needs its own check, because emphasis, numbering or a split can change the meaning.
 
 - **Wording** — The checks in `checks` count for the current wording of the guide, its values, sources, routes and the interface text around it.
-- **Markup** — A guide with markup also needs checks in `formatting` by models from two vendors. They count for the exact current file. They compare the first action, the order, the conditions, the limits and the negations with the same text without markup, in English and Russian. A model check is not a professional or human review.
+- **Markup** — A guide with markup also needs checks in `formatting` by models from two vendors. They count for the exact current file, so check the markup after the codes are current. They compare the first action, the order, the conditions, the limits and the negations with the same text without markup, in English and Russian. A model check is not a professional or human review.
 - **Translations** — Each language has the same blocks in the same order as English: the same kinds, number of items, levels, rows, columns, pictures and symbols. It has the same number of bold, italic and underlined parts.
 
 A new table, a changed word or a changed order changes the wording. Then the full [content review](GUIDES.md#content-review) and the translations are necessary.

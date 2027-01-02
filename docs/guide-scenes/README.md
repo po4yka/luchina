@@ -69,7 +69,7 @@ Open **Home, camp and roadside → Fire and smoke** for the [new models](../../L
 
 The wildfire guide split moved six models to new guides. Run `python3 scripts/verify-guide-scenes.py --compare origin/main` to check that each model remains available. The report checks both guide IDs, both step numbers and the same model ID for each transfer.
 
-After a text change, compare the motion, description and conditions with the revised step in every language. Update the version and content code in the design, the movement storyboard if present and [StudySources.json](../../Luchina/Resources/StudySources.json) only after that comparison. Run `python3 -B -m unittest discover -s scripts/tests -p test_guide_scenes.py`. The fire tests reject a stale source, a missing design, duplicate use of a model and a detail assigned to a different step.
+After a text change, compare the motion, description and conditions with the revised step in every language. Update the version and content code in the design, the movement storyboard if present and [StudySources.json](../../Luchina/Resources/StudySources.json) only after that comparison. If only the [markup](../TEXT_FORMAT.md) changed, `python3 scripts/guide-format.py refresh` updates these codes. Run `python3 -B -m unittest discover -s scripts/tests -p test_guide_scenes.py`. The fire tests reject a stale source, a missing design, duplicate use of a model and a detail assigned to a different step.
 
 ## Outdoor survival studies
 

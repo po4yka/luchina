@@ -105,14 +105,18 @@ The app shows each bundled guide in each build type. The list, search and speech
 
 The quality check is before the merge. `python3 scripts/verify-guides.py` runs in CI and fails in these cases:
 
-- The review record is missing or its `content` is not the code of the current text.
+- The review record is missing, its `wording` is not the code of the current wording, or its `content` is not the code of the current file.
 - A finding has no resolution, also a finding on an earlier text.
-- Models from fewer than two vendors checked the current text, and [guide-review-gaps.json](../scripts/guide-review-gaps.json) does not name this text. The same rule applies to the shelter card.
+- Models from fewer than two vendors checked the current wording, and [guide-review-gaps.json](../scripts/guide-review-gaps.json) does not name this text. The same rule applies to the shelter card.
+- A guide has markup, and models from fewer than two vendors checked the markup of the exact current file.
+- A link has an old code of the other guide.
 - A card names a withdrawn card.
 
-The gap list contains the texts that did not have checks by two vendors when this rule started on 31 December 2026. Each entry has the SHA-256 code of its guide file, so a change of the guide ends the gap. Do not add an entry for a new or changed guide. Remove an entry when the two checks are complete. If a change of Guides.xcstrings makes the checks of many guides old, the owner decides between new checks and new entries.
+`python3 scripts/guide-format.py compare --base origin/main` also runs in CI. It fails if the pull request changes or removes an earlier check, or if one text has new markup and new words but the English words are the same.
 
-The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. For a discreet guide, the code also covers the text of [DiscreetGuides.xcstrings](../Luchina/Resources/DiscreetGuides.xcstrings), which only these guides show. A change of that catalog does not affect the codes of the other guides. The app uses the same code to match a 3D study to its guide. After any change of the covered content, a model must check it again before its entry counts for the new text. Put interface text that is not on a card in another catalog.
+The gap list contains the texts that did not have checks by two vendors when this rule started on 31 December 2026. Each entry has the SHA-256 code of its guide without markup, so a change of the wording or the data ends the gap. A change of the markup keeps the gap, but the markup still needs its own checks. Do not add an entry for a new or changed guide. Remove an entry when the two checks are complete. If a change of Guides.xcstrings makes the checks of many guides old, the owner decides between new checks and new entries.
+
+The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). It has two codes. `wording` identifies what the checks cover: all data of the guide file without its [markup](TEXT_FORMAT.md), and the interface text. In a link to another guide, the text of that guide takes the place of its file code. `content` identifies the exact file, and the app compares this code. Both codes cover the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. For a discreet guide, the codes also cover the text of [DiscreetGuides.xcstrings](../Luchina/Resources/DiscreetGuides.xcstrings), which only these guides show. A change of that catalog does not affect the codes of the other guides. The app uses the same code to match a 3D study to its guide. A check counts if its `wording` is the current wording code. A check from before this rule has no `wording` if its text was already old. After any change of the wording, a model must check it again before its entry counts for the new text. Put interface text that is not on a card in another catalog.
 
 The app guides `meeting-point` and `share-status` explain the app and need no review record. Do not add an ID to this exemption.
 
@@ -278,7 +282,8 @@ Resolve each finding from the source, not by a vote. If a resolution changes the
   "model": "Exact model version",
   "version": 1,
   "date": "2026-12-26",
-  "content": "Content code of the text that the model checked",
+  "content": "Content code of the file that the model checked",
+  "wording": "Wording code of the same file",
   "findings": [{ "text": "What the model found", "resolution": "What the source shows and what changed" }]
 }
 ```
@@ -291,7 +296,20 @@ The owner can read the card, the sources and the findings at any time and record
 "decision": { "result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "Content code" }
 ```
 
-After a later change of the content, remove the decision, update `content` and repeat the review. A card in the bundled withdrawal list is not visible, so correct or withdraw each card that names it in the same change. The app itself keeps the first card, because a missing link is less dangerous than a missing stroke card. To take a card away from users, withdraw it.
+After a later change of the content, remove the decision, update `content` and `wording`, and repeat the review. A card in the bundled withdrawal list is not visible, so correct or withdraw each card that names it in the same change. The app itself keeps the first card, because a missing link is less dangerous than a missing stroke card. To take a card away from users, withdraw it.
+
+## Format a guide
+
+Markup can change only how a step looks. [TEXT_FORMAT.md](TEXT_FORMAT.md) has the syntax. Change the words in a different pull request. Do not change `version` or `updated` for markup, because the wording code covers them.
+
+1. Add the same markup in English, in Russian and in the 26 translations.
+2. Run `python3 scripts/guide-format.py compare --markup`. It shows each changed guide and language and fails if a word or other data changed. Add the IDs of the formatted guides if the branch also has other changes. The base is `origin/main`. Use `--base` for a different commit.
+3. Run `python3 scripts/guide-format.py refresh`. It updates the codes in the review records, the links, the translations, [StudySources.json](../Luchina/Resources/StudySources.json), [GuideScenes.json](../Luchina/Resources/GuideScenes.json) and the [scene registers](guide-scenes/). It changes a code only if the code was correct in the base and the wording is the same.
+4. Run `python3 scripts/guide-format.py prompt burns` for each guide and give the output to models from two vendors. Give no other context. The answer is JSON with the content code and the findings.
+5. Run `python3 scripts/guide-format.py record burns OpenAI exact-model-name < answer.json` for each answer. The command refuses an answer about an earlier file. Write a resolution for each finding in `formatting`. If a finding changes the markup, repeat steps 2 to 5.
+6. Run `python3 scripts/verify-guides.py` and the script tests.
+
+A change of the markup also changes the file of each guide that links to it. If that guide has markup, repeat its markup checks too.
 
 ## Withdraw a guide
 

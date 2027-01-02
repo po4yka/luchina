@@ -17,10 +17,10 @@ GUIDES = verifier["RESOURCES"] / "Guides"
 class GuideTests(unittest.TestCase):
     def setUp(self):
         self.guide = verifier["load"](GUIDES / "burns.json")
-        self.review = {"content": "code", "checks": [self.check(vendor) for vendor in ("Anthropic", "OpenAI")], "decision": None}
+        self.review = {"content": "code", "wording": "words", "checks": [self.check(vendor) for vendor in ("Anthropic", "OpenAI")], "decision": None}
 
     def check(self, vendor):
-        return {"vendor": vendor, "model": "test", "version": self.guide["version"], "date": "2026-12-26", "content": "code",
+        return {"vendor": vendor, "model": "test", "version": self.guide["version"], "date": "2026-12-26", "content": "code", "wording": "words",
                 "findings": [{"text": "Test", "resolution": "Fixed"}]}
 
     def reject(self, message, change):
@@ -29,11 +29,11 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message):
             verifier["check_guide"](guide, self.guide["id"])
 
-    def reject_review(self, message, change, code="code"):
+    def reject_review(self, message, change, code="code", words="words", guide=None):
         review = copy.deepcopy(self.review)
         change(review)
         with self.assertRaisesRegex(ValueError, message):
-            verifier["check_review"](review, self.guide, code)
+            verifier["check_review"](review, guide or self.guide, code, words)
 
     def test_each_search_resource_has_unique_keys(self):
         for name in ("GuidePhrases.json", "SearchTerms.json"):
@@ -57,23 +57,26 @@ class GuideTests(unittest.TestCase):
             verifier["main"]()
 
     def test_a_review_needs_the_same_content_and_no_open_finding(self):
-        verifier["check_review"](self.review, self.guide, "code")
-        self.reject_review("new content code", lambda review: None, code="new")
+        verifier["check_review"](self.review, self.guide, "code", "words")
+        self.reject_review("same wording but a new content code new", lambda review: None, code="new")
+        self.reject_review("new wording", lambda review: None, code="new", words="new words")
+        self.reject_review("wrong wording code", lambda review: review["checks"][0].pop("wording"))
+        self.reject_review("wrong wording code", lambda review: review["checks"][0].update(wording="old words"))
         self.reject_review("unknown vendor", lambda review: review["checks"][0].update(vendor="openai"))
         self.reject_review("open finding", lambda review: review["checks"][0]["findings"][0].update(resolution=None))
         self.reject_review("open finding", lambda review: review["checks"].append(
-            {**self.check("Google"), "content": "old", "findings": [{"text": "Test", "resolution": " "}]}))
+            {**self.check("Google"), "content": "old", "wording": "old words", "findings": [{"text": "Test", "resolution": " "}]}))
         decision = {"result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "code"}
-        verifier["check_review"]({**self.review, "decision": decision}, self.guide, "code")
+        verifier["check_review"]({**self.review, "decision": decision}, self.guide, "code", "words")
         for change in ({"by": "model"}, {"result": "rejected"}):
             self.reject_review("invalid decision", lambda review: review.update(decision=decision | change))
 
     def test_a_text_needs_current_checks_by_two_vendors(self):
         def check(checks, gaps, code="file"):
-            verifier["check_vendors"]("burns", checks, "code", gaps, code)
+            verifier["check_vendors"]("burns", {check["vendor"] for check in checks if check.get("wording") == "words"}, gaps, code)
 
         both = self.review["checks"]
-        old = [both[0], {**both[1], "content": "old"}]
+        old = [both[0], {**both[1], "content": "old", "wording": "old words"}]
         check(both, {})
         check(old, {"burns": "file"})
         for message, checks, gaps in (("It has no vendor", [], {}), ("It has Anthropic", old, {}), ("It has OpenAI", [both[1], both[1]], {}),
@@ -121,10 +124,10 @@ class GuideTests(unittest.TestCase):
         finding = self.review["checks"][0]["findings"][0]
         finding["resolution"] = "Corrected in the text from the cited passage."
         with self.assertRaisesRegex(ValueError, "specific resolution"):
-            verifier["check_review"](self.review, guide, "code")
+            verifier["check_review"](self.review, guide, "code", "words")
         finding["resolution"] = None
         with self.assertRaisesRegex(ValueError, "open finding"):
-            verifier["check_review"](self.review, guide, "code")
+            verifier["check_review"](self.review, guide, "code", "words")
 
     def test_hypoglycaemia_speech_keeps_the_swallowing_conditions(self):
         guide = verifier["load"](GUIDES / "low-blood-sugar.json")

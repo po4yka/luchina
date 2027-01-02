@@ -95,6 +95,33 @@
       "blocks": [
         "paragraph"
       ]
+    },
+    {
+      "name": "table with one row and three columns",
+      "text": "| Person | Hands | Place |\n| --- | --- | --- |\n| Infant | thumbs | breastbone |",
+      "plain": "Person, Hands, Place\nInfant, thumbs, breastbone",
+      "wording": "Person, Hands, Place Infant, thumbs, breastbone",
+      "blocks": [
+        "table(1x3)"
+      ]
+    },
+    {
+      "name": "symbol in a mark",
+      "text": "**![](symbol:phone.fill) Call** now.",
+      "plain": "Call now.",
+      "wording": "Call now.",
+      "blocks": [
+        "paragraph"
+      ]
+    },
+    {
+      "name": "white space without markup",
+      "text": "Leave  now.\n\nCall.",
+      "plain": "Leave  now.\n\nCall.",
+      "wording": "Leave now. Call.",
+      "blocks": [
+        "paragraph"
+      ]
     }
   ],
   "invalid": [
@@ -185,6 +212,54 @@
     {
       "name": "other bullet",
       "text": "* Leave.\n* Call."
+    },
+    {
+      "name": "nested marks",
+      "text": "**Leave *now* quickly**."
+    },
+    {
+      "name": "mark in an underline",
+      "text": "^[**Leave**](style: 'underline') now."
+    },
+    {
+      "name": "space in a mark",
+      "text": "** Leave** now."
+    },
+    {
+      "name": "mark between a sign and a letter",
+      "text": "**“Leave”**now."
+    },
+    {
+      "name": "underscore",
+      "text": "_Leave_ **now**."
+    },
+    {
+      "name": "entity",
+      "text": "Leave &amp; **call**."
+    },
+    {
+      "name": "mark in a value name",
+      "text": "Wait {*cooling*} minutes."
+    },
+    {
+      "name": "two adjacent lists",
+      "text": "- a\n\n- b"
+    },
+    {
+      "name": "two empty lines",
+      "text": "**Leave.**\n\n\nCall."
+    },
+    {
+      "name": "outer space",
+      "text": "**Leave.** \n\nCall."
+    },
+    {
+      "name": "picture in a callout",
+      "text": "> [!NOTE]\n> ![](FirstAidCooling)"
+    },
+    {
+      "name": "only a symbol",
+      "text": "![](symbol:drop)"
     }
   ]
 }
