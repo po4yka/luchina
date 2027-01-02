@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 verifier = runpy.run_path(str(Path(__file__).resolve().parents[1] / "verify-guides.py"))
 GUIDES = verifier["RESOURCES"] / "Guides"
@@ -54,6 +55,12 @@ class GuideTests(unittest.TestCase):
 
     def test_bundled_guides(self):
         with redirect_stdout(io.StringIO()):
+            verifier["main"]()
+
+    def test_a_guide_without_a_review_record_cannot_have_markup(self):
+        marked = lambda guide: guide["id"] in verifier["APP_GUIDES"]
+        with (mock.patch.dict(verifier["main"].__globals__, has_markup=marked), redirect_stdout(io.StringIO()),
+              self.assertRaisesRegex(ValueError, "no review record")):
             verifier["main"]()
 
     def test_a_review_needs_the_same_content_and_no_open_finding(self):
