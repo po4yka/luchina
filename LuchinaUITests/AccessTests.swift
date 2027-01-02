@@ -1013,6 +1013,10 @@ extension XCUIApplication {
         XCTAssertTrue(card.disappears(), file: file, line: line)
     }
 
+    func step(saying text: String) -> XCUIElement {
+        staticTexts.matching(NSPredicate(format: "identifier == 'guide.instruction' AND label CONTAINS %@", text)).firstMatch
+    }
+
     var secondStep: XCUIElement {
         navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH 'Step 2 of '")).firstMatch
     }
