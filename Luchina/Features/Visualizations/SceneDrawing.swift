@@ -8,8 +8,6 @@ enum SceneTint: CaseIterable {
     case skin, nail, helperSkin, grayHair, chestnut, darkHair, bone, fabric, rubber, brass, aluminum, leather, glass
 }
 
-/// Each point is [height from the bottom, fraction of the outer radius].
-/// Trace the outside from bottom to top. A hollow profile returns along its inside.
 struct SceneProfile: Hashable {
     let points: [SIMD2<Float>]
     let hollow: Bool
@@ -20,8 +18,6 @@ struct SceneProfile: Hashable {
     }
 }
 
-/// A complete pose in model space. Y points up. The front of the model faces positive Z.
-/// Keep each part in the same slot throughout a motion. The renderer reuses its mesh.
 struct SceneDrawing {
     let showsJoints: Bool
 
@@ -44,9 +40,7 @@ struct SceneDrawing {
 
     private(set) var parts: [Part] = []
     private(set) var contacts: [Contact] = []
-    /// The people keep their order and look during a motion. The renderer reuses their models.
     private(set) var people: [Figure] = []
-    /// The camera frames the whole motion if this is empty.
     var focus: SceneFocus?
 
     struct Contact: Equatable {
@@ -59,7 +53,6 @@ struct SceneDrawing {
 
     mutating func person(_ person: ScenePerson) { people.append(Figure(person)) }
 
-    /// Keep the same mesh slots in both branches of an interactive comparison.
     mutating func group(visible: Bool, draw: (inout SceneDrawing) -> Void) {
         let start = parts.count
         draw(&self)
@@ -68,7 +61,6 @@ struct SceneDrawing {
         }
     }
 
-    /// Turn everything in the closure about the origin of the scene.
     mutating func rotated(_ turn: simd_quatf, draw: (inout SceneDrawing) -> Void) {
         let start = parts.count
         draw(&self)
@@ -78,14 +70,12 @@ struct SceneDrawing {
         }
     }
 
-    /// Move everything in the closure from the origin to a place in the scene.
     mutating func placed(_ turn: simd_quatf, at center: V3, draw: (inout SceneDrawing) -> Void) {
         let start = parts.count
         rotated(turn, draw: draw)
         for index in start ..< parts.count { parts[index].center += center }
     }
 
-    /// Place a soft footprint on a support surface. It must not affect framing or selection.
     mutating func contact(_ center: V3, width: Float, depth: Float, strength: Float = 0.35, yaw: Float = 0) {
         contacts.append(Contact(center: center, width: width, depth: depth, strength: strength, yaw: yaw))
     }
@@ -95,8 +85,6 @@ struct SceneDrawing {
         parts.append(Part(shape: .turned(profile), center: center, size: size, rotation: rotation, tint: tint))
     }
 
-    /// The mesh joins the skull, cheeks, chin and nose. Ears, hair and eyes are separate parts.
-    /// shortcut: the nose goes 0.034 past the size of the part. Count it before a scene frames a face without a margin.
     mutating func wholeFace(_ center: V3, rotation: simd_quatf) {
         parts.append(Part(shape: .face, center: center, size: SceneProfile.faceSize, rotation: rotation, tint: .skin))
     }
@@ -125,9 +113,6 @@ struct SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// Faces at the same depth flicker as the model turns. Where flat faces of two colors share a plane,
-    /// the part drawn later lies above. The result is the growth of each part on every side.
-    /// One step is about a tenth of a pixel, so it does not move an edge that the reader can see.
     static func lifts(in poses: [[Part]]) -> [Float] {
         guard let start = poses.first else { return [] }
         var steps = Array(repeating: 0, count: start.count)
@@ -144,8 +129,6 @@ extension SceneDrawing {
 extension SceneDrawing.Part {
     private var axes: simd_float3x3 { simd_float3x3(rotation) }
 
-    /// Neither part is a ball. Test a face plane of each, then look for a gap along the edges of both.
-    /// A round end counts as its bounding square. An extra step there is harmless.
     func sharesPlane(with other: Self) -> Bool {
         guard visible, other.visible, tint != other.tint else { return false }
         let offset = other.center - center

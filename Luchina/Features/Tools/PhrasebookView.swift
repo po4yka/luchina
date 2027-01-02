@@ -29,12 +29,10 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     var isSpeaking: Bool { current != nil }
     @ObservationIgnored private let synthesizer = AVSpeechSynthesizer()
 
-    /// Portuguese phrases use the European form.
     nonisolated private static let preferred = ["en": "en-US", "pt": "pt-PT", "es": "es-ES", "fr": "fr-FR", "nl": "nl-NL"]
 
     @VoiceActor static func voice(for language: String) -> AVSpeechSynthesisVoice? { voice(for: language, in: VoiceActor.installed()) }
 
-    /// The best installed voice. The system can return a voice for another language, so compare the language.
     nonisolated static func voice(for language: String, in voices: [AVSpeechSynthesisVoice]) -> AVSpeechSynthesisVoice? {
         voices
             .filter { Locale.Language(identifier: $0.language).languageCode?.identifier == language && !$0.voiceTraits.contains(.isNoveltyVoice) }
@@ -48,7 +46,6 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     func speak(_ text: String, voice: AVSpeechSynthesisVoice) {
         stop()
         synthesizer.delegate = self
-        // Another person must hear the phrase also in silent mode.
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
         try? session.setActive(true)
@@ -69,7 +66,6 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     private func release() {
         let session = AVAudioSession.sharedInstance()
         try? session.setActive(false, options: .notifyOthersOnDeactivation)
-        // Guide speech must obey silent mode again.
         try? session.setCategory(.soloAmbient, mode: .default)
     }
 
@@ -77,14 +73,12 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
         finish(ObjectIdentifier(utterance))
     }
 
-    /// The system can also end the speech.
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
         finish(ObjectIdentifier(utterance))
     }
 
     private nonisolated func finish(_ finished: ObjectIdentifier) {
         Task { @MainActor in
-            // The user can start the next phrase before this runs.
             guard current == finished else { return }
             current = nil
             release()
@@ -92,7 +86,6 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     }
 }
 
-/// A picker stays open if the user selects the language that the app suggests.
 private struct LanguageList: View {
     let codes: [String]
     let name: (String) -> String
@@ -189,7 +182,6 @@ private struct UncheckedNote: View {
     }
 }
 
-/// Another person reads this screen, so the phrase comes first and in large text.
 struct PhraseCard: View {
     @Environment(\.appLocale) private var app
     @ScaledMetric(relativeTo: .largeTitle) private var size = 44.0
@@ -205,7 +197,6 @@ struct PhraseCard: View {
         Locale.Language(identifier: language).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
     }
 
-    /// VoiceOver reads the phrase with a voice for its language.
     private var phrase: AttributedString {
         var value = AttributedString(text)
         value.languageIdentifier = language
@@ -249,13 +240,11 @@ struct PhraseCard: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton { speaker.stop() } } }
         .runsWhileVisible(start: findVoice, stop: speaker.stop)
-        // The user can install or remove a voice in the iPhone settings.
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification).receive(on: DispatchQueue.main)) { _ in findVoice() }
     }
 
     private func findVoice() {
         Task {
-            // The voice service can take minutes to answer. The screen must work during this time.
             voice = await PhraseSpeaker.voice(for: language)
             isVoiceKnown = true
         }

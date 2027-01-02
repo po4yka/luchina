@@ -30,14 +30,12 @@ struct VisualizationPlayer: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            // The model comes first. The description follows the controls.
             canvas
             if !unavailable {
                 if reducedMotion {
                     stillPositions
                 } else {
                     let poses = scene.keyPoses(alternate: alternate)
-                    // The caption stays next to the model. At accessibility sizes the controls come first, so that they stay with the model.
                     if !typeSize.isAccessibilitySize, let poses { stepCaption(poses) }
                     playbackControls
                         .dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -58,7 +56,6 @@ struct VisualizationPlayer: View {
                 }
             }
             ZStack(alignment: .topLeading) {
-                // Reserve both captions so the text below stays in place when the view changes.
                 if scene.hasJointView {
                     Text(scene.description(language, showsJoints: !showsJoints))
                         .hidden().accessibilityHidden(true)
@@ -94,7 +91,6 @@ struct VisualizationPlayer: View {
         if unavailable {
             ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
         } else {
-            // The surface stays when the row goes off screen. A second surface in the same row can stay empty until the row moves.
             SceneSurface(scene: scene, progress: playback.position, alternate: alternate, showsJoints: showsJoints,
                          viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: highlight,
                          visible: visible && phase != .background, unavailable: $unavailable)
@@ -106,13 +102,11 @@ struct VisualizationPlayer: View {
                 .accessibilitySortPriority(1)
                 .accessibilityIdentifier("scene.surface")
                 .frame(height: canvasHeight)
-            // A control that floats over the content is the place for Liquid Glass.
             .overlay(alignment: .topTrailing) { viewMenu.padding(8) }
             .accessibilityElement(children: .contain)
         }
     }
 
-    /// Each camera action, also the ones that a gesture does, for one tap, VoiceOver and Switch Control.
     private var viewMenu: some View {
         Menu {
             Button(app.text("Overview", table: "Visualizations")) { viewpoint = .overview(scene) }
@@ -120,7 +114,6 @@ struct VisualizationPlayer: View {
             Button(app.text("Side", table: "Visualizations")) { viewpoint = .init(yaw: .pi / 2, elevation: 0) }
             Button(app.text("Above", table: "Visualizations")) { viewpoint = .init(yaw: 0, elevation: .pi / 2 - 0.001) }
             Divider()
-            // The menu stays open, so that the reader can zoom in steps.
             Group {
                 Button(app.text("Zoom in", table: "Visualizations"), systemImage: "plus.magnifyingglass") {
                     viewpoint = camera.magnified(by: 1.25)
@@ -160,14 +153,12 @@ struct VisualizationPlayer: View {
         let next = marks.first { $0 > playback.progress + 0.001 }
         return VStack(spacing: 4) {
             Slider(value: Binding { playback.progress } set: { value in
-                // Settle on a still pose nearby.
                 playback.seek(marks.first { abs($0 - value) < 0.01 } ?? value)
             }, in: 0 ... 1) {
                 Text(app.text("Animation progress", table: "Visualizations"))
             }
             .background { SliderMarks(marks: marks) }
             .accessibilityValue(Text(playback.progress, format: .percent.precision(.fractionLength(0))))
-            // VoiceOver goes from step to step.
             .accessibilityAdjustableAction { direction in
                 if let mark = direction == .increment ? next : previous { playback.seek(mark) }
             }
@@ -221,7 +212,6 @@ struct VisualizationPlayer: View {
 
     private func stepCaption(_ poses: [SceneKeyPose]) -> some View {
         ZStack(alignment: .topLeading) {
-            // Reserve the longest caption so the controls stay in place during playback.
             ForEach(poses.indices, id: \.self) { step in
                 let caption = Text(language.text(poses[step].caption, table: "Visualizations"))
                 if step == playback.step {
@@ -233,7 +223,6 @@ struct VisualizationPlayer: View {
         }
         .font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        // The comparison switch can change the caption without a change of the step.
         .onChange(of: poses[playback.step].caption) {
             AccessibilityNotification.Announcement(language.text(poses[playback.step].caption, table: "Visualizations")).post()
         }
@@ -260,13 +249,11 @@ struct VisualizationPlayer: View {
 
 }
 
-/// A dot for each still pose. A system `SliderTick` makes the slider stop only at the ticks, and the reader must also see the motion between them.
 private struct SliderMarks: View {
     let marks: [Float]
 
     var body: some View {
         GeometryReader { proxy in
-            // The center of the thumb stops this far from each end of the track.
             let inset = 18.0
             ForEach(marks, id: \.self) { mark in
                 Circle().fill(.secondary).frame(width: 4, height: 4)
@@ -278,7 +265,6 @@ private struct SliderMarks: View {
 }
 
 extension ScenePlayback {
-    /// The progress at which each of the first `count` still poses is on screen.
     func marks(_ count: Int) -> [Float] {
         var copy = self
         return (0 ..< count).map { copy.seek(step: $0); return copy.progress }
@@ -327,7 +313,6 @@ private struct SceneSurface: View {
                            center: .init(x: 0.45, y: 0.41), startRadius: 8, endRadius: 224)
         }
         .clipShape(.rect(cornerRadius: 22))
-        // A row that goes off screen stops the load. The load starts again when the row returns.
         .task {
             guard renderer == nil else { return }
             do { renderer = try await SceneRenderer(scene) }
@@ -342,7 +327,6 @@ private struct SceneSurface: View {
     }
 }
 
-/// Decline vertical drags before recognition. A list must still scroll when a swipe starts on the model.
 private struct SceneRotation: UIGestureRecognizerRepresentable {
     @Binding var viewpoint: SceneViewpoint
 

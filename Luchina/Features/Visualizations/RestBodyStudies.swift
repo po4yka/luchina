@@ -7,7 +7,6 @@ private let frontRest = V3(0, 0, 1)
 private let restFrame = simd_quatf(real: 1, imag: .zero)
 
 extension SceneDrawing {
-    /// No transition between two acceptable resting positions. Only the contact cues move.
     mutating func supportedRest(_ t: Float, alternate: Bool) {
         let pose = RestPose(chair: alternate)
         observerFloor(1.69, 2.28)
@@ -36,7 +35,6 @@ extension SceneDrawing {
         restTrunk(pose)
         for sign: Float in [-1, 1] { _ = restLeg(pose, sign) }
         let head = pose.hip + upRest * 0.95
-        // The hand brings the cloth around the chin. Neither the head nor the slab rises.
         let center = head + V3(0.192 * (1 - lift), -0.47 + 0.398 * lift, 0.181 + 0.193 * (1 - lift) + 0.098 * arc)
         let tilt = simd_quatf(angle: -0.37 * (1 - lift), axis: acrossRest)
         box(center, [0.286, 0.119, 0.039], .water, radius: 0.018, rotation: tilt)
@@ -109,7 +107,6 @@ extension SceneDrawing {
             let bend = phase(t, 0, 0.24) - phase(t, 0.28, 0.59)
             let dir = V3(0, sin(bend * 1.31), cos(bend * 1.31))
             let elbow = pose.hip + V3(side * 0.342, 0.238, 0.123)
-            // After the leg movement both hands settle on the thighs.
             let settle = phase(t, 0.74, 1)
             let rest = knee + V3(0, 0.155, -0.18)
             let wrist = (elbow + dir * AdultFigure.forearm) * (1 - settle) + rest * settle
@@ -131,7 +128,6 @@ extension SceneDrawing {
         }
         let p = V3(-0.761 + 0.521 * slide, 1.069, 0.495)
         box(p, [0.521, 0.042, 0.558], .silver, radius: 0.02)
-        // A cutaway tracks the amount left, with pauses between sips. There is no volume scale.
         let bottom = p + upRest * 0.053
         cylinder(p + upRest * 0.037, radius: 0.173, height: 0.032, .porcelain)
         for side: Float in [-1, 1] {
@@ -144,7 +140,6 @@ extension SceneDrawing {
         cylinder(bottom + upRest * height, radius: 0.151, height: 0.008, .sky)
     }
 
-    /// Keep the pelvis, wrists and feet supported as the torso rotates above the seat.
     mutating func forwardSeat(_ t: Float) {
         let pose = RestPose(chair: true)
         let lean = phase(t, 0.06, 0.85)
@@ -270,7 +265,6 @@ private extension SceneDrawing {
         for (i, p) in sites.enumerated() {
             let u = span * t - Float(i)
             group(visible: u >= 0 && (u < 1 || i == sites.count - 1)) { d in
-                // Focus on one site at a time. No line joins two sites.
                 let focus = phase(u, 0, 0.8)
                 let radius = 0.182 - 0.068 * focus
                 let center = p + normal * 0.054

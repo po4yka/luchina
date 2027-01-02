@@ -16,7 +16,6 @@ extension SceneDrawing {
         contact([0, -0.146, 0], width: width + 0.29, depth: depth + 0.29)
     }
 
-    /// A pawn marks one person on a plan. Its foot and shadow stay on the map.
     mutating func heatPawn(_ p: V3, _ tint: SceneTint) {
         cylinder(p + [0, 0.025, 0], radius: 0.126, height: 0.05, .graphite)
         ball(p + [0, 0.144, 0], [0.212, 0.255, 0.212], tint)
@@ -40,7 +39,6 @@ extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// Horizontal tent ridge. The front panels fold outwards about vertical poles.
     mutating func heatTent(_ p: V3, scale s: Float, opening: Float) {
         func at(_ x: Float, _ y: Float, _ z: Float) -> V3 { p + V3(x, y, z) * s }
         box(at(0, 0.016, 0), V3(1.77, 0.032, 1.337) * s, .slate)
@@ -50,7 +48,6 @@ extension SceneDrawing {
             for end: Float in [-0.663, 0.663] {
                 rod(at(sign * 0.877, 0, end), at(0, 1.431, end), radius: 0.032 * s, .aluminum)
             }
-            // The upper canvas stays attached to the ridge as the two lower flaps part.
             for i in 0 ..< 7 {
                 let y = 0.104 + Float(i) * 0.203
                 let width = (1.45 - y) * 0.614
@@ -164,7 +161,6 @@ extension SceneDrawing {
             let level = ground * (1 - phase(z, 0.016, 0.647))
             let side: Float = i == 0 ? -1 : 1
             let x = p.x + side * (0.176 + 0.364 * phase(z, 0.54, 1.22))
-            // The marker follows the threshold. Its shadow stays on the campsite.
             cylinder([x, level + 0.029, z], radius: 0.117, height: 0.058, .ink)
             ball([x, level + 0.153, z], [0.21, 0.239, 0.21], i == 0 ? .blue : .amber)
             ball([x, level + 0.315, z], V3(repeating: 0.17), .skin)
@@ -175,7 +171,6 @@ extension SceneDrawing {
     mutating func passengerHelp(_ t: Float) {
         heatBase(3.79, 2.625, .silver)
         heatCall([-1.384, 0, 0.134], phase(t, 0.036, 0.253))
-        // Section through the cabin. Only the driver's side has a steering column.
         box([0.538, 0.123, 0], [2.107, 0.246, 2.404], .blue, radius: 0.114)
         box([0.538, 0.398, -0.924], [2.01, 0.373, 0.426], .graphite, radius: 0.083)
         for x: Float in [0.064, 1.018] {
@@ -203,7 +198,6 @@ extension SceneDrawing {
     mutating func tentFlap(_ t: Float) {
         heatBase(4.126, 2.724, .sage)
         heatTent([-0.967, 0, -0.396], scale: 1, opening: phase(t, 0.059, 0.908))
-        // No appliance moves toward the changing opening.
         heatGrill([1.339, 0, -0.712], scale: 0.86, glow: 0)
         heatCylinder([0.403, 0, -0.763], scale: 0.591, closure: 1, tint: .blue)
         box([0.702, 0.362, 0.521], [0.61, 0.724, 0.368], .graphite, radius: 0.074)
@@ -222,7 +216,6 @@ extension SceneDrawing {
         heatBase(3.78, 2.01, .sage)
         let fade = phase(t, 0.035, 0.43)
         heatGrill([-0.706, 0, 0.028], scale: 1.647, glow: 1 - fade)
-        // An untimed dial keeps moving after the last visible glow. No gas plume or safe endpoint.
         let q = V3(1.048, 0.82, -0.236)
         let face = simd_quatf(angle: .pi / 2, axis: heatRight)
         box([1.048, 0.139, -0.236], [0.989, 0.278, 0.434], .graphite, radius: 0.066)
@@ -239,7 +232,6 @@ extension SceneDrawing {
 
     mutating func levelCooksite(_ t: Float) {
         heatBase(4.996, 3.27, .sage)
-        // Six equal intervals join the nearest canvas and caravan edges. The cooking area is separate.
         let x: Float = 0.946
         heatTent([-x - 0.598, 0, -0.877], scale: 0.66, opening: 1)
         heatTrailer([x + 0.652, 0, -0.935], scale: 0.66)
@@ -288,7 +280,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// Open front section. Coordinates are relative to the hearth, with the sill at 0.37.
     mutating func heatStove(_ p: V3, opening: Float, flame: Float, section: Bool = false) {
         box(p + [0, 0.055, 0], [1.506, 0.11, 1.074], .silver, radius: 0.036)
         for side: Float in [-1, 1] {
@@ -388,12 +379,10 @@ extension SceneDrawing {
             ball(p + [0, 0.369, 0], V3(repeating: 0.189), .skin)
             contact([x, 0, p.z], width: 0.43, depth: 0.43)
         }
-        // Symptoms or an alarm have the same result: everyone goes out and calls.
         heatSounder([0.42, 1.78, -1.499], scale: 0.55, push: 0, sound: alternate ? phase(t, 0, 0.13) : 0)
         group(visible: t > 0.82) { $0.heatCall([-0.968, 0, 0.949], phase(t, 0.82, 0.98)) }
     }
 
-    // The call appears only once both people have left. No valve or switch moves.
     mutating func heatingEscape(_ scene: VisualScene, _ t: Float) {
         heatBase(4.8, 3.5, .sage)
         box([-1.1, 0.025, -0.55], [2.53, 0.05, 2.24], .bone)
@@ -411,7 +400,6 @@ extension SceneDrawing {
                     rod(p, p + [x * 0.1, 0.072, 0], radius: 0.024, .amber)
                 }
             } else {
-                // Smoke comes into the room. Do not depict invisible CO as smoke.
                 for i in 0 ..< 5 {
                     let u = phase(t, Float(i) * 0.05, 0.8 + Float(i) * 0.05)
                     let p = stove + V3(u * 0.56, 1.04 + 0.86 * u, 0.47 + 0.19 * u)
@@ -451,7 +439,6 @@ extension SceneDrawing {
         heatBase(4.3, 2.5)
         switch scene {
         case .generatorExhaust:
-            // An orientation study. Distances are in the step, not to scale here.
             box([-1.49, 0.83, -0.47], [1.23, 1.66, 1.17], .bone)
             box([-1.47, 0.99, 0.13], [0.71, 0.54, 0.05], .sky)
             box([0.63, 0.43, 0.18], [1.04, 0.78, 0.69], .slate, radius: 0.09)
@@ -505,7 +492,6 @@ extension SceneDrawing {
             let installed = phase(t, 0.026 + Float(i) * 0.213, 0.282 + Float(i) * 0.219)
             heatSounder([side * 1.631, 1.976, 0.564 - 1.435 * installed], scale: 0.629, push: 0, sound: 0)
         }
-        // A split on the flue stays in place as the inspection lens crosses it.
         let crack = V3(0.937, 1.711, -0.118)
         rod(crack + [-0.081, 0.099, 0], crack, radius: 0.015, .amber)
         rod(crack, crack + [-0.036, -0.11, 0], radius: 0.015, .amber)
@@ -521,7 +507,6 @@ extension SceneDrawing {
     mutating func stoveGap(_ t: Float) {
         heatBase(4.881, 2.808, .bone)
         heatStove([-1.549, 0, -0.199], opening: 0, flame: 0)
-        // One metre starts at the widest part of the casing, not its centre.
         let edge: Float = -0.9
         let move = phase(t, 0.027, 0.737)
         let span = 0.01 + phase(t, 0.23, 0.932) * 1.49
@@ -599,7 +584,6 @@ extension SceneDrawing {
             heatLog(p, 0.528, .wood)
             contact([p.x, 0, p.z], width: 1.329, depth: 0.411, strength: 0.324 - 0.273 * lift)
         }
-        // A separate fixed tray holds a painted board, a tyre and wet, uncut wood.
         box([-0.216, 0.062, -0.815], [3.043, 0.124, 0.524], .slate, radius: 0.041)
         box([-1.062, 0.193, -0.815], [1.064, 0.138, 0.352], .teal, radius: 0.027)
         cylinder([-0.082, 0.208, -0.815], radius: 0.239, height: 0.168, .rubber)
@@ -612,7 +596,6 @@ extension SceneDrawing {
         heatBase(2.794, 3.052, .bone)
         let open = phase(t, 0.036, 0.263) - phase(t, 0.724, 0.955)
         heatStove([0, 0, -0.652], opening: open, flame: 0.815)
-        // The door has cleared the log before the leading edge crosses the frame.
         let feed = phase(t, 0.282, 0.608)
         let lower = phase(t, 0.608, 0.697)
         heatLog([0, 0.684 - 0.213 * lower, 1.139 - 1.625 * feed], 0.382, .wood)
@@ -670,7 +653,6 @@ private extension SceneDrawing {
         contact(p, width: 1.92 * s, depth: 1.34 * s)
     }
 
-    /// The people, ready bag and pet keep the same positions relative to one another on the plan.
     mutating func heatFamily(_ p: V3, bag: V3) {
         heatPawn(p + [-0.18, 0, 0], .teal)
         heatPawn(p + [0.128, 0, 0], .blue)
@@ -731,7 +713,6 @@ extension SceneDrawing {
         }
         let phone = V3(1.106, 0, 0.043)
         heatCall(phone, call)
-        // The same roof and both windows identify the isolated house on the call diagram.
         group(visible: call > 0.52) { d in
             d.heatHouse(phone + [0, 0.128, -0.212], scale: 0.257, lit: light)
         }
@@ -755,7 +736,6 @@ extension SceneDrawing {
         heatPawn(person, .blue)
         let facing = simd_quatf(angle: -.pi * phase(exit, 0, 0.24), axis: heatUp)
         ball(person + facing.act([0, 0.291, 0.068]), [0.162, 0.091, 0.083], .porcelain, rotation: facing)
-        // Smoke stays outside the window. Keep the doorway clear even in plan view.
         for i in 0 ..< 7 {
             let x = -1.77 + Float(i) * 0.163
             let y = 1.221 + 0.164 * Float(i % 3) + 0.28 * phase(t, 0.05, 0.88)
@@ -800,7 +780,6 @@ extension SceneDrawing {
         let wall = 0.7445 * scale
         let front = 0.479 * scale
         let zone: Float = 0.964
-        // The nearest strip is noncombustible. Low plants remain farther out after the dead leaves go.
         let border = zone * 0.15
         box([0, 0.004, 0], [2 * (wall + zone), 0.008, 2 * (front + zone)], .sand)
         box([0, 0.011, 0], [2 * (wall + border), 0.006, 2 * (front + border)], .silver)
@@ -810,7 +789,6 @@ extension SceneDrawing {
             }
         }
         heatHouse([0, 0.014, 0], scale: scale)
-        // One mark per metre from the exterior wall. The tap stays fixed above the clear area.
         for i in 0 ... 10 {
             let z: Float = i.isMultiple(of: 5) ? 0.271 : 0.106
             box([wall + zone * Float(i) / 10, 0.027, -0.148], [0.013, 0.026, z], .graphite)
@@ -835,7 +813,6 @@ extension SceneDrawing {
             cylinder(hub + heatRight * (side * 0.156), radius: 0.238, height: 0.032, .graphite, rotation: heatAxle)
         }
         let payout = phase(t, 0.353, 0.971)
-        // The cross-section of hose on the reel decreases with the length paid out.
         let radius = sqrt(0.22 * 0.22 - 0.039 * payout)
         cylinder(hub, radius: radius, height: 0.285, .blue, rotation: heatAxle)
         let outlet = hub + [0, -0.201, 0.289]
@@ -843,7 +820,6 @@ extension SceneDrawing {
         lotHose(from: outlet, payout: payout)
     }
 
-    /// Pay out the hose around the walls. Each length already on the ground stays in place.
     private mutating func lotHose(from outlet: V3, payout: Float) {
         let x: Float = 1.877, z: Float = 1.648
         let corners = [outlet, V3(x, outlet.y, z), V3(-x, outlet.y, z),
@@ -968,7 +944,6 @@ extension SceneDrawing {
         box(at(0, 2.083, 0.184), [0.442, 0.134, 0.112], .glass, radius: 0.043, rotation: turn)
         box(at(0, 2.148, 0.183), [0.468, 0.035, 0.13], .slate, radius: 0.016, rotation: turn)
 
-        // A damp cloth crosses a thin deposit on an intact surface. No spray, rubble or airborne ash.
         box([0.867, 0.195, 0], [2.026, 0.39, 1.18], .porcelain, radius: 0.044)
         let wipe = phase(t, 0.44, 0.965)
         let edge = 0.052 + 1.627 * wipe

@@ -25,7 +25,6 @@ import UIKit
         let document = try GuideDocument.load(data, id: "hidden-tracker", bundled: true)
         for language in AppLanguage.allCases {
             let guide = Guide(document, language)
-            // Finnish and Estonian have a word between the name and the number.
             #expect(guide.steps.contains { $0.text.contains("iOS") && $0.text.contains(" 14.5") && $0.text.contains(" 17.5") }, "\(language)")
         }
     }
@@ -261,7 +260,6 @@ import UIKit
         #expect(Mode.offline.availableGuides(in: catalog).contains { $0.id == "offline-communication" })
         let outage = try #require(catalog.first { $0.id == "no-communication" })
         #expect(outage.related(at: 0, in: app, library: library).first?.id == "offline-communication")
-        // A complete local name must select the guide even when the steps use another language.
         let name = try #require(SearchTerms.bundled["offline-communication"]?[language.rawValue]?.exact?.first)
         let search = GuideSearch(app, library: library)
         #expect(search.find(name).first?.id == "offline-communication", "\(language) \(name)")
@@ -694,7 +692,6 @@ func incidentSectionsUseOnlyVisibleGuides(_ language: AppLanguage) {
         let linked = try #require(decision.related(at: 1, in: app, library: library).first)
         #expect(linked.id == local.id)
         #expect(linked.steps[0].isRegional && linked.steps[0].text == local.steps[0].text)
-        // The name can change with the grammatical case in the instruction.
         let country = switch language {
         case .english: "Kyrgyzstan"
         case .russian: "Кыргызстане"

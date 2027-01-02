@@ -74,7 +74,6 @@ def find_mosaics(quarter, box, wanted, get=get):
             shape = product["GeoFootprint"]
             parts = [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]
             rings = [part[0] for part in parts]
-            # The box of the mosaic is small. The box of a large country has millions of tiles.
             if images.cover(box_of(rings), rings)[-1] & wanted:
                 found[product["Name"]] = product["S3Path"]
         address = page.get("@odata.nextLink")
@@ -111,7 +110,6 @@ def main():
         raise SystemExit("The catalog has no mosaics for this quarter")
     if options.list:
         return
-    # The storage is not from Amazon and does not have the newer checksums.
     environment = os.environ | {"AWS_RESPONSE_CHECKSUM_VALIDATION": "when_required"}
     for number, (name, path) in enumerate(mosaics.items(), 1):
         print(f"{number}/{len(mosaics)} {name}", flush=True)

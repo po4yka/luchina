@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The home plan on A4 paper: the drawing, then the same data as text.
 @MainActor
 struct HomePaper {
     struct Selection: Equatable {
@@ -19,12 +18,10 @@ struct HomePaper {
     init(plan: Household, selection: Selection, app: AppLocale, date: Date = .now) {
         var localized = app
         localized.language = selection.language
-        // Values that the user did not select do not reach the document.
         var plan = plan
         plan.updateHome { home in
             for index in home.places.indices {
                 if !selection.ways { home.places[index].ways = [] }
-                // The way stays, but the words of the user do not.
                 guard !selection.notes else { continue }
                 for way in home.places[index].ways.indices {
                     let known = home.places[index].ways[way].opening != nil
@@ -47,7 +44,6 @@ struct HomePaper {
         let home = plan.homePlan
         let lines = (plan.rooms ?? []).enumerated().map { index, room -> String in
             let title = "\(index + 1) · " + room.title(app)
-            // Without the ways on the paper, a missing way is not a statement about the plan.
             guard selection.ways, let place = home.place(of: room.id) else { return title }
             var parts: [String] = []
             let ways = place.wayNames(in: room, app)
@@ -91,7 +87,6 @@ struct HomePaper {
         let storage = NSTextStorage(attributedString: text)
         let layout = NSLayoutManager()
         storage.addLayoutManager(layout)
-        // The layout manager does not keep its text storage.
         return withExtendedLifetime(storage) {
             UIGraphicsPDFRenderer(bounds: page, format: settings).pdfData { context in
                 var top = area.minY

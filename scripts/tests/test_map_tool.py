@@ -200,7 +200,6 @@ class MapToolTests(unittest.TestCase):
 
     def test_a_failed_extract_starts_again(self):
         with tempfile.TemporaryDirectory() as folder:
-            # Each start adds one line, and the third start is the first that is correct.
             command = ["sh", "-c", 'echo x >> "$0/n"; [ $(wc -l < "$0/n") -ge 3 ]', folder]
             with self.assertRaises(subprocess.CalledProcessError):
                 tool.extract(command, 2, 0)

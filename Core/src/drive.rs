@@ -1,6 +1,5 @@
 use crate::units::{MeasureUnit, ValueRange, convert};
 
-/// Kilometres, litres, litres for 100 km and hours. Zero is a known value for the detour, the reserve and the delay.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct Drive {
     pub distance: f64,
@@ -13,34 +12,26 @@ pub struct Drive {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum DriveVerdict {
-    /// The fuel also covers the worst case, and the reserve stays in the tank.
     Covers,
-    /// The fuel covers only a free road without the detour.
     Doubtful,
     NotEnough,
 }
 
-/// The low need is a free road without a detour. The high need has the detour, the delay and slow traffic.
-/// The range is the distance in kilometres with the fuel above the reserve, from the worst case to the best case.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct DriveEstimate {
     pub need: ValueRange,
     pub range: ValueRange,
     pub verdict: DriveVerdict,
-    /// Litres to add for the worst case with the reserve. Zero if the fuel covers it.
     pub missing: f64,
 }
 
-/// US DOE and EPA: stop-and-go driving can lower the distance for each gallon by 10 to 40 percent.
 const SLOWEST: f64 = 0.6;
-/// US DOE and EPA: a stationary engine uses a quarter to a half US gallon each hour.
 const IDLE_GALLONS: f64 = 0.5;
 const MAX_DISTANCE: f64 = 5_000.;
 const MAX_FUEL: f64 = 1_000.;
 const MAX_CONSUMPTION: f64 = 100.;
 const MAX_DELAY: f64 = 72.;
 
-/// Litres for 100 km from miles for one US gallon. NIST SP 811 gives the rounded factor 235.215.
 #[uniffi::export]
 pub fn litres_per_100_km(miles_per_gallon: f64) -> Option<f64> {
     let litres = convert(1., MeasureUnit::UsGallon, MeasureUnit::Litre)?;
@@ -104,7 +95,6 @@ mod tests {
     fn worst_and_best_cases() {
         let estimate = drive_estimate(DRIVE).unwrap();
         assert!((estimate.need.low - 6.).abs() < 1e-9);
-        // 150 km at 10 L for 100 km and one US gallon for two hours without movement.
         assert!((estimate.need.high - 18.785_411_784).abs() < 1e-9);
         assert!((estimate.range.low - (35. - 3.785_411_784) * 10.).abs() < 1e-6);
         assert!((estimate.range.high - 3500. / 6.).abs() < 1e-6);

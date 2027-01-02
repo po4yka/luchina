@@ -3,15 +3,11 @@ use crate::units::{ValueRange, whole};
 
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Enum)]
 pub enum ToiletWater {
-    /// A toilet that the user flushes with a small quantity of poured water.
     PourFlush,
-    /// The user's own measurement: litres for one flush and flushes for each person each day.
     Bucket { litres: f64, flushes: f64 },
-    /// A dry toilet or a working toilet with its own supply.
     NoWater,
 }
 
-/// Litres for each day, and the days that each separate stock lasts. An unknown stock gives no days.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct HygieneBudget {
     pub washing: ValueRange,
@@ -20,17 +16,13 @@ pub struct HygieneBudget {
     pub toilet_days: Option<DayRange>,
 }
 
-/// WHO Technical Note 9 and Sphere 2018: basic hygiene practices, litres for each person each day.
 const WASHING: ValueRange = ValueRange { low: 2., high: 6. };
-/// WHO Technical Note 9 and Sphere 2018: pour-flush toilets, litres for each user each day.
 const POUR_FLUSH: ValueRange = ValueRange { low: 3., high: 5. };
 const MAX_PEOPLE: u32 = 1_000;
 const MAX_FLUSH: f64 = 30.;
 const MAX_FLUSHES: f64 = 30.;
 const MAX_STOCK: f64 = 1_000_000.;
 
-/// Does not include water for drinking or food. The two stocks are separate, because only the toilet
-/// can use water that is not clean.
 #[uniffi::export]
 pub fn hygiene_budget(
     people: u32,
@@ -96,7 +88,6 @@ mod tests {
         };
         let budget = hygiene_budget(2, bucket, None, Some(0.)).unwrap();
         assert_eq!((budget.toilet.low, budget.toilet.high), (36., 36.));
-        // An unknown stock is not an empty stock.
         assert_eq!(budget.washing_days, None);
         assert_eq!(budget.toilet_days, Some(DayRange { low: 0, high: 0 }));
     }

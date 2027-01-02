@@ -32,7 +32,6 @@ extension SatelliteStep {
 }
 
 extension ReadinessFacts {
-    /// Only information: many countries do not have these functions, and the app cannot check the preparation.
     static func satellite(_ app: AppLocale, catalog: SatelliteCatalog?, isSupported: Bool?) -> (String, ReadinessLine.State) {
         guard let catalog else { return (app.text("Unknown"), .unknown) }
         if isSupported == false { return (app.text("This iPhone has no satellite functions of Apple.", table: "Satellite"), .info) }
@@ -46,7 +45,6 @@ extension ReadinessFacts {
     }
 }
 
-/// Shows before a trip what Apple offers without mobile coverage. It reads only the lists in the app and sends nothing.
 struct SatelliteView: View {
     @Environment(\.appLocale) private var app
     @State private var failed = false

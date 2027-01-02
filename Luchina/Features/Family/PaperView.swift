@@ -3,7 +3,6 @@ import PDFKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Holds the PDF in memory. The share sheet writes its own copy, see `removeSharedFiles`.
 private struct PaperFile: Transferable {
     let data: Data
 
@@ -25,7 +24,6 @@ struct PaperView: View {
         _format = State(initialValue: communication ? .wallet : .a4)
     }
 
-    /// Without a selected contact or meeting point, the paper has no code.
     private var canPrintCode: Bool {
         var selection = selection
         selection.code = true
@@ -133,11 +131,9 @@ struct PaperView: View {
     }
 }
 
-/// The print and share controls for one open PDF.
 struct PaperPreview: View {
     @Environment(\.appLocale) private var app
     @State var data: Data
-    /// The name in the share sheet.
     let title: String
     var warning: String?
     @State private var failed = false
@@ -163,7 +159,6 @@ struct PaperPreview: View {
                     }.accessibilityIdentifier("paper.share")
                 }
             }
-            // The tab bar covers the bottom toolbar.
             .toolbarVisibility(.hidden, for: .tabBar)
             .alert(app.text("Printing is not available.", table: "Family"), isPresented: $failed) { Button(app.text("OK")) {} }
             .onDisappear { removeSharedFiles() }
@@ -176,7 +171,6 @@ struct PaperPreview: View {
         }
         let controller = UIPrintInteractionController.shared
         let info = UIPrintInfo.printInfo()
-        // The job name can appear on a shared printer.
         info.jobName = "Luchina"
         info.outputType = .general
         controller.printInfo = info
@@ -185,8 +179,6 @@ struct PaperPreview: View {
     }
 }
 
-/// The system presents these panels outside the SwiftUI tree, so a lock does not remove them.
-/// The share sheet can open its own print panel or a message, so remove each presented panel, not only known types.
 @MainActor func closePaperPanels() {
     UIPrintInteractionController.shared.dismiss(animated: false)
     for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
@@ -196,7 +188,6 @@ struct PaperPreview: View {
     }
 }
 
-/// The share sheet leaves an open copy of each shared file in the temporary folder of the app.
 func removeSharedFiles(in folder: URL = FileManager.default.temporaryDirectory) {
     let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
     for file in files { try? FileManager.default.removeItem(at: file) }

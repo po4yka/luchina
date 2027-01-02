@@ -2,13 +2,11 @@ import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 #if DEBUG && targetEnvironment(simulator)
-/// A simulator has no camera. Two simulators exchange the text of the codes through a file on the Mac.
 enum CodeSimulation {
     static let file = UserDefaults.standard.string(forKey: "simulateCodes").map { URL(filePath: $0) }
 
     static func write(_ data: Data) {
         guard let file, let codes = writeCodes(data: data) else { return }
-        // Leave out every third frame, as a camera can do.
         let frames = (1 ... codes.frames() * 3 + 9).compactMap { index in
             let frame = codes.nextFrame()
             return index % 3 == 1 && codes.frames() > 1 ? nil : frame
@@ -22,7 +20,6 @@ enum CodeSimulation {
 }
 #endif
 
-/// One QR code, or a series that repeats until the other iPhone has all parts.
 struct CodeView: View {
     @Environment(\.appLocale) private var app
     let data: Data
@@ -69,13 +66,11 @@ struct CodeView: View {
     }
 }
 
-/// The waiting events and the receipt for one iPhone.
 struct BundleView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(Session.self) private var session
     let peer: UUID
-    /// Encryption is random, so new data would make the other iPhone start again.
     @State private var data: Data?
     @State private var scanning = false
 
@@ -99,7 +94,6 @@ struct BundleView: View {
     }
 }
 
-/// A sheet with private data. It closes when the plan locks.
 struct PrivateSheet<Content: View>: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -158,7 +152,6 @@ struct InviteView: View {
     private func start() {
         guard invitation == nil else { return }
         do {
-            // Save the plan first. Then its IDs and the keys are permanent.
             let value = try session.exchange { plan in
                 try plan.prepareExchange()
                 return try Invitation(from: plan, guest: guest.id, app: app)
@@ -170,7 +163,6 @@ struct InviteView: View {
     }
 }
 
-/// Reads an invitation, an answer or data from a trusted iPhone.
 struct ScanView: View {
     private enum Step {
         case scanning, invited(Invitation), answered(InvitationAnswer), trusted(DeviceCard, Data?), stored(Household.OpenedBundle, Data)
@@ -179,17 +171,13 @@ struct ScanView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(Session.self) private var session
-    /// The invitation that this iPhone shows now.
     var invitation: Invitation?
-    /// The invitation has its answer now and must not accept another one.
     var onTrust: () -> Void = {}
     @State private var step = Step.scanning
     @State private var reader = readCodes()
     @State private var progress: CodeProgress?
     @State private var problem: String?
-    /// A complete series was refused. Its next frame must not remove the explanation.
     @State private var refused = false
-    /// A new camera view reads the same code again.
     @State private var attempt = 0
 
     var body: some View {

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// A system list label with a persistent secondary line.
 struct DetailLabel: View {
     let title: String
     let detail: String
@@ -25,8 +24,6 @@ struct DetailLabel: View {
 }
 
 extension View {
-    /// The label of a menu in a list row. A menu accepts a tap only on its label, so the label must fill the row.
-    /// A menu centers its text. At large text sizes the list puts the icon in the first line, and centered text then loses letters.
     func menuRow() -> some View {
         multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
     }
@@ -57,15 +54,12 @@ struct EntryField: View {
     }
 }
 
-/// Runs all audio work in order on one background queue, because the audio session can block its thread for many seconds.
-/// A stop always runs after the start before it.
 @globalActor actor SoundActor {
     static let shared = SoundActor()
     private let queue = DispatchSerialQueue(label: "sound", qos: .userInitiated)
     nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 }
 
-/// Turns off Auto-Lock while one or more tools need the screen.
 @MainActor enum KeepAwake {
     private static var owners: Set<ObjectIdentifier> = []
 
@@ -93,13 +87,11 @@ struct UrgentButton: View {
 }
 
 extension EnvironmentValues {
-    /// The screen is in the sheet of the urgent guides. A lock clears `Session.urgent`, but this sheet can stay open above Settings.
     @Entry var inUrgentGuides = false
 }
 
 private struct UrgentGuides: ViewModifier {
     @Environment(\.appLocale) private var app
-    // Setup has no session.
     @Environment(Session.self) private var session: Session?
     @Binding var isPresented: Bool
 
@@ -125,11 +117,9 @@ private struct UrgentGuides: ViewModifier {
 }
 
 extension View {
-    /// Shows the guides and the emergency numbers above all screens.
     func urgentGuides(isPresented: Binding<Bool>) -> some View { modifier(UrgentGuides(isPresented: isPresented)) }
 }
 
-/// Asks before a removal, because the plan has no undo. The question has no names, because the privacy cover is below it.
 private struct RemovalQuestion: ViewModifier {
     @Environment(\.appLocale) private var app
     @Binding var asking: Bool
@@ -162,14 +152,12 @@ private struct SwipeRemoval: ViewModifier {
     func body(content: Content) -> some View {
         content
             .swipeActions {
-                // The destructive role hides the row before the user confirms.
                 if remove != nil { Button(app.text("Remove"), systemImage: "trash") { asking = true }.tint(.red) }
             }
             .modifier(RemovalQuestion(asking: $asking) { remove?() })
     }
 }
 
-/// Closes a form. Asks first if the draft changed.
 struct CancelButton: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -186,7 +174,6 @@ struct CancelButton: View {
 }
 
 extension View {
-    /// A swipe is a shortcut. The form of the item must also have the action.
     func swipeRemoval(_ remove: (() -> Void)?) -> some View { modifier(SwipeRemoval(remove: remove)) }
 }
 
@@ -196,10 +183,8 @@ struct Editor<Draft: Equatable, Content: View>: View {
     @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session
     let title: String
-    /// All values that the user can change. Use nil until the form loads them.
     let draft: Draft?
     var valid = true
-    /// Only a saved item has a removal.
     var remove: (() -> Bool)?
     let save: () -> Bool
     @ViewBuilder let content: () -> Content
@@ -240,13 +225,11 @@ struct Editor<Draft: Equatable, Content: View>: View {
                 Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
             }
         }
-        // A swipe must not lose the draft. `dismissalConfirmationDialog` does not stop it on iOS 27.3.
         .interactiveDismissDisabled(changed)
         .onChange(of: draft, initial: true) { _, new in
             if original == nil { original = new }
         }
         .overlay { if phase != .active || session.hidden || session.household == nil { PrivacyCover() } }
-        // A tool can lock the plan below its own screen. The Now tab does not reset, so the draft must close here.
         .onChange(of: session.household == nil) { _, locked in
             if locked { dismiss() }
         }

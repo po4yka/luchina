@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Routes contain only identifiers. A package can replace or withdraw a guide on either screen.
 struct GuideBrowser: View {
     enum Page: Hashable {
         case index
@@ -39,7 +38,6 @@ struct GuideBrowser: View {
             case .collection(.outdoors):
                 outdoorIndex(catalog)
             case let .outdoors(topic):
-                // The same guide can also open from search or urgent access. Only this route uses a sheet.
                 let outdoors = topic.guides(in: catalog).map { original in
                     var guide = original
                     guide.openedFromOutdoors = true
@@ -289,7 +287,6 @@ struct GuideBrowser: View {
         }
     }
 
-    /// A list label reserves space for its symbol even when the title needs the entire line.
     @ViewBuilder private func rowTitle(_ title: String, symbol: String) -> some View {
         if textSize.isAccessibilitySize {
             Text(title).fixedSize(horizontal: false, vertical: true)

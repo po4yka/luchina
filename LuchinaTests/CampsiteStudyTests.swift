@@ -100,14 +100,12 @@ import Testing
                 let parked = before.filter { $0.tint == .aluminum }.map(\.center)
                 #expect(parked == after.filter { $0.tint == .aluminum }.map(\.center))
                 #expect(parked.isEmpty == (scene == .brushAlarm))
-                // Both people stop well clear of the fire before the symbol appears.
                 func people(_ t: Float) -> [Float] {
                     visible(scene, t, alternate: ember).filter { $0.shape == .turned(.jacket) }.map(\.center.x)
                 }
                 #expect(people(0.18).count == 2)
                 #expect(zip(people(0.18), people(0.59)).allSatisfy { $1 > $0 + 1.1 })
                 #expect(people(0.59) == people(1))
-                // The ground continues behind the people. At its edge, they seem to stand in the air.
                 let rear = before.filter { $0.tint == .sand }.map { $0.center.z - $0.size.z / 2 }.min() ?? 0
                 #expect(before.filter { $0.shape == .turned(.jacket) }.allSatisfy { $0.center.z - rear > 0.4 })
                 #expect(!call(visible(scene, 0.59, alternate: ember)))

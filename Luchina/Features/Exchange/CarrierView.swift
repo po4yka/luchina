@@ -1,11 +1,9 @@
 import SwiftUI
 
-/// Gives the waiting messages for one iPhone to another trusted iPhone.
 struct CarrierSection: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @Environment(Nearby.self) private var nearby
-    /// The recipient.
     let id: UUID
     @State private var carrier: Peer?
     @State private var problem: String?
@@ -51,7 +49,6 @@ struct CarrierSection: View {
     }
 }
 
-/// The state of one envelope. Each text says only what this iPhone knows.
 struct CarrierLabel: View {
     @Environment(\.appLocale) private var app
     let item: GivenEnvelope
@@ -75,7 +72,6 @@ struct CarrierLabel: View {
     }
 }
 
-/// The user permits the trusted iPhones to leave sealed messages on this iPhone.
 struct CarryingSection: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session

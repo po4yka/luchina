@@ -1,6 +1,5 @@
 import Foundation
 
-/// A stable ID identifies a person. Names, contacts and countries can change.
 struct Member: Identifiable, Codable, Equatable {
     enum Role: String, Codable, CaseIterable { case coordinator, adult, child, support }
 
@@ -11,9 +10,7 @@ struct Member: Identifiable, Codable, Equatable {
     var zone: String?
     var phone = ""
     var duties = ""
-    /// Only these members count for household supplies.
     var sharesSupplies = true
-    /// Lets the user of this iPhone add a location to their own status. It never leaves this iPhone and is not part of the agreement.
     var sharesLocation = false
 }
 
@@ -40,22 +37,18 @@ struct TrustedContact: Identifiable, Codable, Equatable {
     var valid: Bool { !name.trimmed.isEmpty || !phone.trimmed.isEmpty }
 }
 
-/// One installation. The ID alone proves nothing. `Exchange` binds it to keys.
 struct Device: Identifiable, Codable, Equatable {
     var id = UUID()
     var name = ""
     var owner: UUID?
     var replaced: Date?
-    /// The record that followed on the same iPhone.
     var successor: UUID?
 }
 
-/// Identifies one agreed text of the plan. A confirmation applies to this ID only.
 struct PlanRevision: Codable, Equatable {
     var id = UUID()
     var number = 1
     var date: Date?
-    /// The versions that this one replaced, newest first. The number is not unique across iPhones.
     var ancestors: [UUID]?
 }
 
@@ -69,7 +62,6 @@ struct PlanConfirmation: Identifiable, Codable, Equatable {
 }
 
 extension String {
-    /// Keep a local number as typed. Reject a malformed international number.
     var contactPhone: String? {
         trimmed.hasPrefix("+") ? trimmed.internationalPhone : trimmed
     }
@@ -78,7 +70,6 @@ extension String {
 extension Household {
     var people: Int { members.count(where: \.sharesSupplies) }
     var consumers: Set<UUID> { Set(members.filter(\.sharesSupplies).map(\.id) + pets.map(\.id)) }
-    /// The person who uses this iPhone.
     var me: UUID? { devices.first { $0.id == thisDevice }?.owner }
 
     func name(of id: UUID?, _ app: AppLocale) -> String {
@@ -115,17 +106,14 @@ extension Household {
         members.map { ($0.id, $0.name.trimmed) } + pets.map { ($0.id, $0.name.trimmed) }
     }
 
-    /// The entered name. It is empty for a member who has only a number.
     func enteredName(of id: UUID) -> String { names.first { $0.id == id }?.name ?? "" }
 
-    /// Only the user links a medicine. An equal name does not prove who the owner is.
     private mutating func renameOwner(_ id: UUID) {
         let name = enteredName(of: id)
         guard !name.isEmpty else { return }
         for index in medicines.indices where medicines[index].ownerID == id { medicines[index].owner = name }
     }
 
-    /// The supply estimate needs one person or more.
     func canRemove(_ member: Member) -> Bool { !member.sharesSupplies || people > 1 }
 
     mutating func removeMember(_ id: UUID) {
@@ -142,7 +130,6 @@ extension Household {
         unlinkMedicines(id)
     }
 
-    /// The text label stays on the package.
     private mutating func unlinkMedicines(_ id: UUID) {
         for index in medicines.indices where medicines[index].ownerID == id { medicines[index].ownerID = nil }
     }
@@ -152,13 +139,10 @@ extension Household {
         for index in windows.indices where windows[index].group == id { windows[index].group = nil }
     }
 
-    /// A backup can be older than events from its device. A restored plan never reuses that device ID.
     func restored(over current: Household, at date: Date = .now) -> Household {
         var plan = self
         plan.restoredDate = date
-        // The new device ID gets new keys and counters. Trust starts again in person.
         plan.exchange = nil
-        // The copies that this iPhone keeps for others are not part of the replaced plan.
         plan.recovery = current.recovery
         plan.recovery?.accepts = []
         var device = Device()
@@ -166,7 +150,6 @@ extension Household {
         while let earlier = current.devices.first(where: { !known.contains($0.id) && $0.successor.map(known.contains) == true }) {
             known.insert(earlier.id)
         }
-        // The backup can know a later record of this iPhone that the current plan does not have.
         while let later = plan.devices.first(where: { known.contains($0.id) && $0.successor.map { !known.contains($0) } == true })?.successor {
             known.insert(later)
         }
@@ -186,9 +169,6 @@ extension Household {
         medicine.ownerID.map { name(of: $0, app) } ?? medicine.owner
     }
 
-    // MARK: Plan agreement
-
-    /// Restored plans have their own revision and keep it.
     mutating func updateRevision(from old: Household, at date: Date = .now) {
         guard revision == old.revision, !Agreement(self).matches(Agreement(old)) else { return }
         revision = PlanRevision(number: min(PlanRevision.last, old.revision.number + 1), date: date, ancestors: PlanRevision.ancestors(of: [old.revision.line]))

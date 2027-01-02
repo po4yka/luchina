@@ -1,6 +1,5 @@
 import Foundation
 
-/// The countries in which Apple offers its satellite functions. The lists are in the signed app and can be older than the lists of Apple.
 struct SatelliteCatalog: Decodable {
     struct Entry: Decodable {
         let id: SatelliteService
@@ -9,12 +8,10 @@ struct SatelliteCatalog: Decodable {
         let countries: Set<String>
     }
 
-    /// Each source is on this site.
     static let host = "support.apple.com"
 
     let version: Int
     let checked: String
-    /// The general page about the connection and the demo.
     let source: URL
     let services: [Entry]
 
@@ -41,11 +38,9 @@ enum SatelliteService: String, Decodable, CaseIterable {
     case sos, messages, roadside
 }
 
-/// What the user can do before a trip. The app cannot check these steps.
 enum SatelliteStep: String, CaseIterable {
     case update, contacts, iMessage, sim, carrier, demo
 
-    /// Only the steps for the functions that at least one of the countries has.
     static func steps(for services: Set<SatelliteService>) -> [Self] {
         guard !services.isEmpty else { return [] }
         return allCases.filter { step in
@@ -60,10 +55,8 @@ enum SatelliteStep: String, CaseIterable {
 }
 
 enum SatelliteDevice {
-    /// The satellite functions of Apple need iPhone 14 or later. `nil` means that the model is not known.
     static func isSupported(_ model: String = current) -> Bool? {
         guard let match = model.wholeMatch(of: /iPhone([0-9]+),([0-9]+)/), let major = Int(match.1), let minor = Int(match.2) else { return nil }
-        // iPhone14,7 is the first iPhone 14. The smaller numbers are iPhone 13 and the third iPhone SE.
         return major > 14 || major == 14 && minor >= 7
     }
 
@@ -79,7 +72,6 @@ enum SatelliteDevice {
 }
 
 extension AppLocale {
-    /// The current country and the saved travel destinations.
     var satelliteCountries: [String] {
         ([region] + travelRegions.filter { $0 != region }).filter { $0 != Self.worldwide }
     }

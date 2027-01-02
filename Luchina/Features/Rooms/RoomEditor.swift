@@ -1,17 +1,14 @@
 import SwiftUI
 
 extension AppLocale {
-    /// A length for the user. The plan has no smaller unit than a centimetre.
     func metres(_ value: Double) -> String {
         let number = value.formatted(.number.precision(.fractionLength(0 ... 2)).locale(locale))
         return text("\(number) m", table: "Home")
     }
 
-    /// A place on a drawing for a user who does not see it.
     func edges(_ point: FloorPoint) -> String { text("From the left edge: \(metres(point.x)). From the top edge: \(metres(point.y)).", table: "Home") }
 }
 
-/// Edits one room: its name, walls, doors and ways out. A new room starts as a rectangle.
 struct RoomEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -20,7 +17,6 @@ struct RoomEditor: View {
     struct Draft: Equatable, Identifiable {
         var room: ScannedRoom
         var place: HomePlan.Place
-        /// The move of the first corner. The marks in the room follow it.
         var shift = FloorPoint(x: 0, y: 0)
         var id: UUID { room.id }
 
@@ -31,7 +27,6 @@ struct RoomEditor: View {
             place = plan.homePlan.place(of: room.id) ?? HomePlan.Place(room: room.id)
         }
 
-        /// A rectangle that the user changes.
         static func new(in plan: Household) -> Draft? {
             ScannedRoom(drawing: rectangle(4, 3)).map { Draft($0, in: plan) }
         }
@@ -55,7 +50,6 @@ struct RoomEditor: View {
 
         func save(in plan: inout Household) {
             var room = room
-            // The check opens from this editor and saves its own changes, so the draft can have an old value.
             room.quake = plan.room(room.id)?.quake
             plan.saveRoom(room)
             plan.updateHome { home in
@@ -159,7 +153,6 @@ struct RoomEditor: View {
     }
 
     private func add(_ kind: ScannedRoom.Surface.Kind) {
-        // The first wall without a part gives a place that nothing covers.
         let used = Set(draft.room.openings.compactMap(\.wall))
         guard draft.room.surfaces.count < ScannedRoom.partLimit,
               let wall = draft.room.walls.first(where: { !used.contains($0.id) }) ?? draft.room.walls.first else { return }
@@ -168,7 +161,6 @@ struct RoomEditor: View {
 }
 
 extension ScannedRoom {
-    /// The number in the drawing and the kind.
     func name(ofOpening index: Int, _ app: AppLocale) -> String { "\(index + 1) · " + openings[index].kind.title(app) }
 }
 
@@ -184,7 +176,6 @@ extension PlanSide {
 }
 
 extension HomePlan.Place {
-    /// A list of what is not marked yet. It says nothing about the safety of the marked ways.
     func missingWays(_ app: AppLocale) -> String? {
         switch ways.count {
         case 0: app.text("No way out is marked.", table: "Home")
@@ -219,7 +210,6 @@ struct RoomPreview: View {
         }.frame(height: 240)
     }
 
-    /// The numbers are inside the room, so that they do not cover the arrows.
     private var labels: [(point: FloorPoint, text: String, strong: Bool)] {
         let parts = switch numbers {
         case .openings: room.openings
@@ -232,7 +222,6 @@ struct RoomPreview: View {
     }
 }
 
-/// The kind, wall, width and position of one door or window.
 private struct OpeningEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -283,7 +272,6 @@ private struct OpeningEditor: View {
         let target = wall ?? old
         let place = distance ?? (target.id == old.id ? draft.room.distance(of: part, on: old) : target.width / 2)
         var next = ScannedRoom.opening(kind ?? part.kind, on: target, distance: place, width: width ?? part.width, id: part.id)
-        // A scan measured these heights.
         if next.kind == part.kind { (next.height, next.elevation) = (part.height, part.elevation) }
         draft.room.surfaces[index] = next
     }
@@ -296,20 +284,16 @@ private struct OpeningEditor: View {
 }
 
 extension ScannedRoom {
-    /// The wall of a door, or the nearest wall if the scan did not give it.
     func wall(of part: Surface) -> Surface? {
         walls.first { $0.id == part.wall } ?? walls.min { $0.distance(to: part.center) < $1.distance(to: part.center) }
     }
 
-    /// From the start of the wall to the center of the part.
     func distance(of part: Surface, on wall: Surface) -> Double { (part.center - wall.ends.start).rotated(-wall.angle).x }
 }
 
-/// Changes the corners of a drawn room. A finger can move a corner, and the buttons do the same without a drag.
 private struct OutlineEditor: View {
     @Environment(\.appLocale) private var app
     @Binding var draft: RoomEditor.Draft
-    /// Points of the room in the draft. The draft gets them after each change that makes a correct room.
     @State private var corners: [FloorPoint]
     @State private var selected = 0
     @State private var width: String
@@ -317,7 +301,6 @@ private struct OutlineEditor: View {
     @State private var bounds: CGRect
     @State private var dragging = false
     @State private var lost = false
-    /// It becomes false also when the system cancels the drag.
     @GestureState private var touching = false
 
     init(draft: Binding<RoomEditor.Draft>) {
@@ -381,14 +364,12 @@ private struct OutlineEditor: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    /// The place of the selected corner as text.
     private var position: String {
         let (corner, next) = (corners[selected], corners[(selected + 1) % corners.count])
         let left = corners.map(\.x).min() ?? 0, top = corners.map(\.y).min() ?? 0
         return app.edges(corner - FloorPoint(x: left, y: top)) + " " + app.text("To the next corner: \(app.metres((next - corner).length)).", table: "Home")
     }
 
-    /// Gives a correct shape to the draft. The start of the room can move, so the corners come back from the draft.
     private func keep() {
         if valid, corners != draft.room.outline {
             let count = draft.room.openings.count
@@ -415,7 +396,6 @@ private struct OutlineEditor: View {
             let rect = CGRect(origin: .zero, size: geo.size)
             let scale = HomeDrawing.Scale(bounds, in: rect)
             Canvas { context, _ in
-                // One square is half a metre.
                 var grid = Path()
                 for x in stride(from: (bounds.minX * 2).rounded(.up) / 2, through: bounds.maxX, by: 0.5) {
                     grid.move(to: scale.screen(FloorPoint(x: x, y: bounds.minY)))
@@ -456,7 +436,6 @@ private struct OutlineEditor: View {
             })
             .onChange(of: touching) { _, touching in
                 guard !touching else { return }
-                // The area changes only without a finger, so the drawing does not move below it.
                 if dragging { keep() }
                 dragging = false
             }
@@ -466,7 +445,6 @@ private struct OutlineEditor: View {
     }
 }
 
-/// Moves something by 10 cm.
 struct MoveButtons: View {
     @Environment(\.appLocale) private var app
     let move: (FloorPoint) -> Void
@@ -478,7 +456,6 @@ struct MoveButtons: View {
             button(app.text("Move up", table: "Home"), "arrow.up", 0, -0.1)
             button(app.text("Move down", table: "Home"), "arrow.down", 0, 0.1)
         }
-        // A list row with one plain button would run all of them.
         .buttonStyle(.bordered)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }

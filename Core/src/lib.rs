@@ -56,7 +56,6 @@ pub struct Lot {
     pub valid_days: Option<u32>,
 }
 
-/// One estimate for a category. Only the household can specify medicine coverage.
 #[derive(Clone, uniffi::Record)]
 pub struct Supply {
     pub resource: Resource,
@@ -82,7 +81,6 @@ pub struct Readiness {
     pub minimum: Option<u32>,
 }
 
-// Use thousandths so that 0.3 litres at 0.1 litres/day gives three whole days.
 fn units(value: f64) -> Option<u64> {
     let scaled = (value * 1000.).round();
     if !(0.0..=1_000_000_000.).contains(&value) || scaled / 1000. != value {
@@ -122,8 +120,6 @@ fn coverage(s: &Supply, people: u32, pets: u32, target_days: u32) -> Option<Cove
     } else if s.resource == Resource::Cash || s.amount != 0. || s.valid_days.is_some() {
         return None;
     }
-    // A lot can only fill the unused part of demand up to its last valid day.
-    // Keep partial days until all lots have been applied.
     lots.sort_unstable_by_key(|lot| lot.valid_days.unwrap_or(u32::MAX));
     let mut usable = 0u64;
     for lot in lots {

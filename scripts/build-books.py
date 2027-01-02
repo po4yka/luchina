@@ -10,7 +10,6 @@ import subprocess
 from pathlib import Path
 
 KIWIX = "https://download.kiwix.org/zim/"
-# The public address of the server. The source of a book under the GPL is there beside the book.
 SERVER = "https://huggingface.co/datasets/po4yka/luchina-packages/tree/main/"
 DEVDOCS = "caad8787ac357c60ab48265f43739e52eb99ef3a"
 GIT_SITE = "https://raw.githubusercontent.com/git/git-scm.com/ef1f48ac2661fdb15c20df12851cc2fc45beae1c/"
@@ -45,7 +44,6 @@ def wikivoyage(code, language, name, title, published, sha256, faults=None):
     }
 
 
-# `faults` are the links that zimcheck reports in exactly this file: links to pages and pictures that the book does not contain. Any other fault stops the build.
 BOOKS = {
     "book.manual-git.en": {
         "path": "devdocs/devdocs_en_git_2026-12.zim",
@@ -61,7 +59,6 @@ BOOKS = {
         "notice": "Git 2.98.0, reference manual\n© 2005–2026 Linus Torvalds and others\nLicense: GPL-2.0-only\n"
                   f"{DEVDOCS_NOTE} DevDocs made the pages on 2026-12-21, and openZIM made the file on 2026-12-31.\n"
                   "The source text and the scripts that made the pages: {sources}",
-        # The user cannot give this book to another iPhone, because the source text would not go with it.
         "redistribution": False,
         "sources": {
             "git-2.98.0.tar.xz": ("https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz", "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725"),
@@ -77,7 +74,6 @@ BOOKS = {
         "path": "devdocs/devdocs_en_python_2026-10.zim",
         "sha256": "f9ac72bb99c0b29f57ddff1c686e83b63b35568d35dc58b63bdd7ef554a83009",
         "zim_language": "eng",
-        # Examples and animated pictures that only docs.python.org has.
         "faults": {"url_internal": 15, "url_external": 12},
         "language": "en",
         "published": "2026-10-31",
@@ -116,11 +112,9 @@ BOOKS = {
         "notice": f"ArchWiki\nCopyright: the authors of https://wiki.archlinux.org/\nLicense: GNU Free Documentation License 1.3 or later\n{WIKI_NOTE}",
         "redistribution": True,
     },
-    # In the English and Russian files, zimcheck reads a question mark in `#How_high_is_high?` as the start of a query. The pages exist.
     "book.wikivoyage.en": wikivoyage("en", "eng", "English", "Wikivoyage", "2026-12-12", "79a470885a0d93970c2181cdeed55915fdbb62ca9486959c60b2574371c7ee30", {"url_internal": 3}),
     "book.wikivoyage.ru": wikivoyage("ru", "rus", "русский", "Викигид", "2026-12-16", "9d7292a0d827affe89ad3022883bb8b699b57ec2829ff12e95e6d93b423e61dc", {"url_internal": 2817}),
     "book.wikivoyage.de": wikivoyage("de", "deu", "Deutsch", "Wikivoyage", "2026-10-13", "8bec5c58f10971d10e464a50a8c7cea77751f424b31cd7eabe81adaa0fc17c69"),
-    # One category page is a message that the site deleted the page.
     "book.wikivoyage.fr": wikivoyage("fr", "fra", "français", "Wikivoyage", "2026-10-22", "c25c4c616f4c283508d8fea1c4b8ef9f1df8ae7d3f72354e608be97f645356ad", {"url_internal": 2}),
     "book.wikivoyage.it": wikivoyage("it", "ita", "italiano", "Wikivoyage", "2026-12-16", "9021aa73ebda76a50a907630d2037ebdfdf23d23ec801975a078a7574f9c63ef"),
     "book.wikivoyage.es": wikivoyage("es", "spa", "español", "Wikiviajes", "2026-12-16", "8198340da14ff45c41062b5c9a6ef10796f358e2bb20c7dfd6b2343668e32a92"),
@@ -145,7 +139,6 @@ def manifest(name, version):
         "id": name,
         "type": "book",
         "version": version,
-        # This version has the reader and the texts of the licenses.
         "minimumApp": "0.10.0",
         "name": book["name"],
         "published": book["published"],
@@ -167,7 +160,6 @@ def get(address, sha256, target):
         return
     part = target.with_name(target.name + ".part")
     command = ["curl", "-fL", "--no-progress-meter", "--proto", "=https", "--proto-redir", "=https", "--connect-timeout", "20", "--retry", "3", "-C", "-", "-o", part, address]
-    # 33: the server cannot continue a file, for example an archive that GitHub makes on request. Start from the first byte.
     if part.exists() and subprocess.run(command).returncode == 33:
         part.unlink()
     if not part.exists() or not has_hash(part, sha256):
@@ -190,7 +182,6 @@ def check_report(name, report):
 
 def check(name, path, tools):
     run = subprocess.run([tools / "zimcheck", "-A", "-J", path], capture_output=True, text=True)
-    # zimcheck ends with 1 if it finds a fault, and it can write other lines before the report.
     check_report(name, json.loads(run.stdout[run.stdout.index("{"):]))
     for key, value in (("Date", BOOKS[name]["published"]), ("Language", BOOKS[name]["zim_language"])):
         found = subprocess.run([tools / "zimdump", "show", "--ns=M", f"--url={key}", path], capture_output=True, text=True, check=True).stdout.strip()
@@ -224,7 +215,6 @@ def build(output, downloads, tools, name, version):
     (part / "manifest.json").write_text(json.dumps(manifest(name, version), ensure_ascii=False, indent=2) + "\n")
     if "sources" in book:
         copy = output / f".{name}.sources.part"
-        # Without the package, this folder is the rest of an interrupted run.
         for folder in (copy, sources):
             shutil.rmtree(folder, ignore_errors=True)
         copy.mkdir()

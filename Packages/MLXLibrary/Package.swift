@@ -1,7 +1,6 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// A separate package, because MLX does not run in the iOS simulator. A Mac can test it with real model files, see docs/MODELS.md.
 let package = Package(
     name: "MLXLibrary",
     platforms: [.iOS(.v18), .macOS(.v15)],

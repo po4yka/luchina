@@ -52,11 +52,8 @@ class AddressToolTests(unittest.TestCase):
         street = {"addr:street": "Hauptstraße", "addr:city": "Altdorf", "addr:postcode": "12345"}
         nodes = [
             (1, 1.0, 42.0, {**street, "addr:housenumber": "10"}), (2, 1.0002, 42.0, {**street, "addr:housenumber": "2;4"}),
-            # A building has the middle of its opposite corners.
             (3, 1.001, 42.0, {}), (4, 1.0012, 42.0, {}), (5, 1.0012, 42.0002, {}), (6, 1.001, 42.0002, {}),
-            # Another town far away has the same street, and its address names no town.
             (7, 1.5, 42.5, {"addr:street": "Hauptstraße", "addr:housenumber": "1"}), (8, 1.51, 42.5, {"place": "village", "name": "Neudorf", "name:ru": "Нойдорф"}),
-            # A village without streets, and a number that belongs to nothing.
             (9, 1.3, 42.3, {"addr:place": "Weiler", "addr:housenumber": "7"}), (10, 1.3, 42.3001, {"place": "hamlet", "name": "Weiler"}),
             (11, 1.7, 42.7, {"addr:housenumber": "99"}), (12, 1.2, 42.2, {"addr:housenumber": "5"}),
             (13, 1.2, 42.201, {}), (14, 1.2, 42.202, {}), (15, 1.2, 42.203, {}),
@@ -84,7 +81,6 @@ class AddressToolTests(unittest.TestCase):
         file = File()
         nodes = [(i + 1, 1 + i * 0.001, 42.0, {"addr:street": "Ring", "addr:housenumber": str(i + 1), **({"addr:city": "A" if i < 10 else "B"} if i % 2 else {})}) for i in range(20)]
         rows = self.build(file.dense(nodes), file=file)
-        # A house without a town gets the most frequent town near it, so the border is not exact.
         self.assertEqual(sorted(row[3] for row in rows), ["A", "B"])
         self.assertEqual(sum(row[5] for row in rows), 20)
         self.assertGreaterEqual(min(row[5] for row in rows), 5)
@@ -101,7 +97,6 @@ class AddressToolTests(unittest.TestCase):
             self.build(file.dense(nodes), file=file, box=(5, 41, 6, 43))
 
     def test_the_app_folds_words_in_the_same_way(self):
-        # AddressTests in the app reads the same file.
         for text, words in json.loads((ROOT / "TestSupport/Map/address-words.json").read_text(encoding="utf-8")).items():
             self.assertEqual(tool.fold(text), words, text)
         source = (ROOT / "Luchina/Data/Addresses.swift").read_text(encoding="utf-8")

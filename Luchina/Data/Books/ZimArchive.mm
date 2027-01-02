@@ -6,7 +6,6 @@
 #include <zim/search.h>
 #include <zim/suggestion.h>
 
-// A page of a book has some hundred kilobytes. The limits stop a damaged or hostile file from using all memory.
 static const zim::size_type pageLimit = 64 << 20;
 static const size_t cacheLimit = 16 << 20;
 

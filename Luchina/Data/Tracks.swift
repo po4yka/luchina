@@ -2,7 +2,6 @@ import CoreLocation
 import CryptoKit
 import Foundation
 
-/// A position of a recorded track.
 struct TrackPoint: Equatable, Sendable {
     static let size = 32
 
@@ -10,7 +9,6 @@ struct TrackPoint: Equatable, Sendable {
     let longitude: Double
     let date: Date
     let accuracy: Float
-    /// The iPhone had no position before this point, so the way to it is not known.
     var startsPart = false
 
     var coordinate: CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
@@ -43,7 +41,6 @@ struct Track: Identifiable, Sendable {
     let id: UUID
     let points: [TrackPoint]
 
-    /// The recorded parts. Between two parts, the iPhone had no position.
     var parts: [[TrackPoint]] {
         points.reduce(into: []) { parts, point in
             if point.startsPart || parts.isEmpty { parts.append([point]) } else { parts[parts.count - 1].append(point) }
@@ -52,18 +49,14 @@ struct Track: Identifiable, Sendable {
 
     var start: Date? { points.first?.date }
     var end: Date? { points.last?.date }
-    /// The gaps do not count, because their way is not known.
     var meters: Double { parts.reduce(0) { sum, part in sum + zip(part, part.dropFirst()).reduce(0) { $0 + $1.0.coordinate.meters(to: $1.1.coordinate) } } }
 }
 
-/// Selects the positions of a track, so that a person who stands still makes no distance.
 struct TrackFilter: Sendable {
-    /// After this time without a good position, a new part starts.
     static let gap: TimeInterval = 60
     private var last: TrackPoint?
     private var lastGood: Date?
     private(set) var meters = 0.0
-    /// The smallest distance between two points. Low Power Mode uses a larger one.
     var spacing = 5.0
 
     mutating func add(_ fix: Fix) -> TrackPoint? {
@@ -83,7 +76,6 @@ struct TrackFilter: Sendable {
 
 enum TrackError: Error { case locked, unreadable, notSaved }
 
-/// Writes the points of one track. It has only the public key, so it can write but not read while the plan is locked.
 struct TrackWriter {
     private let file: FileHandle
     private var sender: HPKE.Sender
@@ -91,7 +83,6 @@ struct TrackWriter {
     fileprivate init(_ url: URL, _ id: UUID, _ key: Curve25519.KeyAgreement.PublicKey) throws {
         sender = try HPKE.Sender(recipientKey: key, ciphersuite: TrackStore.suite, info: TrackStore.info(id))
         file = try FileHandle(forUpdating: url)
-        // The last record can be incomplete after a sudden end of the app.
         let data = try file.readToEnd() ?? Data()
         try file.truncate(atOffset: UInt64(TrackStore.records(data).end))
         try file.seekToEnd()
@@ -113,19 +104,16 @@ struct TrackWriter {
     func close() { try? file.close() }
 }
 
-/// The recorded tracks. Each track is one file, and only the key of the plan opens it. See `docs/MAPS.md`.
 struct TrackStore: Sendable {
     fileprivate static let suite = HPKE.Ciphersuite.Curve25519_SHA256_ChachaPoly
     fileprivate static let (start, points): (UInt8, UInt8) = (1, 2)
     private static let header = Data("LUCHTRK1".utf8)
-    /// About 150 days with one point each second.
     private static let sizeLimit = 400 << 20
 
     let folder: URL
 
     static let standard: TrackStore = {
         #if DEBUG && targetEnvironment(simulator)
-        // The key of a UI test ends with its process, and so do its tracks.
         if ProcessInfo.processInfo.arguments.contains("-isolatedInventoryTests") {
             return TrackStore(folder: URL.temporaryDirectory.appending(path: "Tracks-\(UUID().uuidString)", directoryHint: .isDirectory))
         }
@@ -138,7 +126,6 @@ struct TrackStore: Sendable {
     private func url(_ id: UUID) -> URL { folder.appending(path: id.uuidString + ".track") }
 
     private func prepare() throws {
-        // A file that is open stays writable after the iPhone is locked. A closed file is not readable then.
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true, attributes: [.protectionKey: FileProtectionType.completeUnlessOpen])
         var folder = folder
         var flags = URLResourceValues()
@@ -146,7 +133,6 @@ struct TrackStore: Sendable {
         try folder.setResourceValues(flags)
     }
 
-    /// Starts a new track, or adds a part to an earlier one.
     func write(_ id: UUID, _ key: Curve25519.KeyAgreement.PublicKey) throws -> TrackWriter {
         try prepare()
         let url = url(id)
@@ -182,7 +168,6 @@ struct TrackStore: Sendable {
 
     func remove(_ id: UUID) throws { try FileManager.default.removeItem(at: url(id)) }
 
-    /// The complete records, and the place where an incomplete one starts.
     fileprivate static func records(_ data: Data) -> (records: [(kind: UInt8, content: Data)], end: Int) {
         var (records, offset) = ([(UInt8, Data)](), header.count)
         while data.count - offset >= 5 {
@@ -197,7 +182,6 @@ struct TrackStore: Sendable {
 }
 
 extension Vault {
-    /// The key for the tracks comes from the key of the plan, so a track opens only after the plan.
     var trackKey: Curve25519.KeyAgreement.PrivateKey? {
         let secret = HKDF<SHA256>.deriveKey(inputKeyMaterial: key, info: Data("Luchina tracks 1".utf8), outputByteCount: 32)
         return try? secret.withUnsafeBytes { try Curve25519.KeyAgreement.PrivateKey(rawRepresentation: $0) }

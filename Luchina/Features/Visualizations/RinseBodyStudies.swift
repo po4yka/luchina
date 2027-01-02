@@ -68,7 +68,6 @@ extension SceneDrawing {
         rod(elbow + [-0.127, 0.177, 0], elbow + [-0.031, 0.042, 0], radius: 0.092, .teal)
         fingers(wrist: wrist, forward: axis, palm: -normal, side: 1, flex: 0.055)
         rod([0.105, 0.182, -0.195], [0.329, 0.182, -0.195], radius: 0.009, .amber)
-        // The towel moves normal to the palm. Its path does not follow the later lift.
         let remove = phase(t, 0.207, 0.414)
         let height = 0.239 + 0.147 * (1 - phase(t, 0, 0.184)) + 0.209 * remove
         let towel = V3(0.165, height, 0.267 * phase(t, 0.339, 0.523))
@@ -143,8 +142,6 @@ private extension SceneDrawing {
         contact([elbow.x, 0.142, 0], width: 0.162, depth: 0.231)
         ball(elbow, V3(repeating: 0.152), .skin)
         limb(elbow, wrist, width: 0.145, overlap: 0.041, profile: .forearm, tint: .skin)
-        // During cooling, the wrist turns the mark under the tap without lifting the elbow.
-        // In the cuff study the arm is already in position.
         let turn: Float = slideCuff ? 0 : 0.612 * (1 - phase(t, 0, 0.49))
         let rotation = simd_quatf(angle: turn, axis: horizontal)
         fingers(wrist: wrist, forward: horizontal, palm: rotation.act(-vertical), side: 1, flex: 0.071)
@@ -177,7 +174,6 @@ private extension SceneDrawing {
     }
 
     mutating func eyeRinse(_ t: Float, mode: EyeExample) {
-        // A cropped view shows the eye, the support of the neck and the runoff separately.
         let head = V3(-0.026, 0.336, -0.048)
         let pose = simd_quatf(angle: -0.417, axis: near) * simd_quatf(angle: 0.173, axis: horizontal)
         func p(_ x: Float, _ y: Float, _ z: Float) -> V3 { head + pose.act([x, y, z]) }
@@ -214,7 +210,6 @@ private extension SceneDrawing {
                 }
             }
         case .lids, .dust:
-            // Two pads touch the lid margins. Neither tip traverses the eye.
             let hand = p(0.264, 0.014, 0.162)
             ball(hand, [0.141, 0.126, 0.081], .skin, rotation: pose)
             for sign: Float in [-1, 1] {
@@ -231,7 +226,6 @@ private extension SceneDrawing {
                 limb(start, tip, width: 0.027, overlap: 0.018, profile: .knuckle, tint: .skin)
             }
             if mode == .dust {
-                // The water carries the specks away. No finger moves them.
                 for j in 0 ... 3 {
                     let away = phase(t, 0.12 + 0.13 * Float(j), 0.42 + 0.13 * Float(j))
                     let start = p(0.047 + 0.006 * Float(j), 0.014 - 0.005 * Float(j), 0.177)

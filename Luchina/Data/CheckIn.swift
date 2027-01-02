@@ -3,13 +3,11 @@ import Foundation
 enum StatusKind: String, Codable, CaseIterable {
     case safe, help, moving, arrived, changedPlan, lost, unknown
 
-    /// Statuses that a person can give about themselves.
     static let own: [Self] = [.safe, .help, .moving, .arrived, .changedPlan]
     static let reported: [Self] = own + [.lost]
 
     var isContact: Bool { self != .lost && self != .unknown }
 
-    /// The text of my own status and of an SMS.
     func title(_ app: AppLocale) -> String {
         switch self {
         case .safe: app.text("I’m OK")
@@ -57,23 +55,17 @@ struct Acknowledgement: Codable, Equatable {
     let date: Date
 }
 
-/// One report about one member. A report never changes. Only acknowledgements are added.
 struct CheckIn: Identifiable, Codable, Equatable {
     var id = UUID()
     let kind: StatusKind
     let place: String
     let created: Date
-    /// Who the report is about.
     var member: UUID?
-    /// Who gave the report.
     var author: UUID?
-    /// The device that made this record.
     var device: UUID?
     var source = ReportSource.device
-    /// When a report from another person reached this iPhone.
     var received: Date?
     var location: GeoPoint?
-    /// The position among the reports of the sending iPhone, only for its user's own status. It does not depend on a clock.
     var order: UInt64?
     private(set) var acknowledgements: [Acknowledgement] = []
 
@@ -89,11 +81,8 @@ struct CheckIn: Identifiable, Codable, Equatable {
         self.received = received
     }
 
-    /// A wrong clock cannot make a report newer than its receipt.
     var time: Date { received.map { min($0, created) } ?? created }
-    /// When this iPhone learned about the report. It does not depend on the clock of another iPhone.
     var known: Date { received ?? created }
-    /// A wrong clock cannot make a position newer than the receipt of its report.
     var locationTime: Date? { location.map { point in received.map { min($0, point.date) } ?? point.date } }
 
     mutating func acknowledge(_ member: UUID, at date: Date = .now) {
@@ -107,13 +96,11 @@ struct CheckIn: Identifiable, Codable, Equatable {
         acknowledgements = acknowledgements.map { $0.member == old ? Acknowledgement(member: new, date: $0.date) : $0 }
     }
 
-    /// The recipient can be in another zone, so the time names its zone.
     func text(_ app: AppLocale, zone: TimeZone = .current, withLocation: Bool = true) -> String {
         [kind.title(app), place, withLocation ? locationText(app) : "", app.timestamp(created) + " " + app.zoneOffset(zone, at: created)]
             .filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
-    /// The time of the position follows only if it is not the time of the status.
     private func locationText(_ app: AppLocale) -> String {
         guard let location else { return "" }
         let accuracy = app.text("±\(app.decimal(location.accuracy)) m", table: "Compass")
@@ -123,10 +110,8 @@ struct CheckIn: Identifiable, Codable, Equatable {
 }
 
 struct MemberState: Equatable {
-    /// The state to show now. Old good news becomes unknown.
     let kind: StatusKind
     let last: CheckIn?
-    /// A request for help that a later record of lost contact did not answer.
     var help: CheckIn?
     var current: Bool { last != nil && last?.kind == kind }
 }
@@ -152,14 +137,11 @@ extension Household {
 
     func latest(_ reports: [CheckIn]) -> CheckIn? {
         let newest = Dictionary(grouping: reports.filter { $0.order != nil }, by: \.device).mapValues { $0.compactMap(\.order).max() ?? 0 }
-        // The clock of the other iPhone can go back. Its later report still replaces the earlier one.
         let reports = reports.filter { $0.order == nil || $0.order == newest[$0.device] }
-        // This iPhone adds its own reports in order. Its clock can change between them.
         if reports.allSatisfy({ $0.received == nil }) { return reports.last }
         return reports.enumerated().max { ($0.element.time, $0.offset) < ($1.element.time, $1.offset) }?.element
     }
 
-    /// True for the latest report about a person while it describes the state now.
     func isCurrent(_ report: CheckIn, at date: Date) -> Bool {
         guard let member = report.member, member != me else {
             return latest(myUpdates)?.id == report.id && state(report, at: date).current
@@ -179,11 +161,8 @@ extension Household {
         return state
     }
 
-    /// A request for help that arrived after all other news. If the clock of its iPhone is slow, it looks older than a report from another source.
-    /// It can also be an old request that arrived late. The app cannot tell the difference, so the user sees the request until a new report.
     private func lateHelp(_ reports: [CheckIn]) -> CheckIn? {
         guard let arrival = reports.map(\.known).max() else { return nil }
-        // One bundle can bring several reports. Its iPhone gives their order.
         let last = Dictionary(grouping: reports.filter { $0.known == arrival }, by: \.device).values
         guard last.count == 1, let device = last.first?.first?.device,
               let report = latest(reports.filter { $0.device == device }),
@@ -193,7 +172,6 @@ extension Household {
 
     func state(_ last: CheckIn?, missed: Bool = false, at date: Date) -> MemberState {
         guard let last else { return MemberState(kind: .unknown, last: nil) }
-        // Never hide a request for help or a loss of contact because it is old.
         if last.kind == .help || last.kind == .lost { return MemberState(kind: last.kind, last: last) }
         let age = date.timeIntervalSince(last.time)
         let fresh = age >= -300 && age < Double(freshHours * 3600) && !missed &&
@@ -201,6 +179,5 @@ extension Household {
         return MemberState(kind: fresh ? last.kind : .unknown, last: last)
     }
 
-    /// Reports from the person who uses this iPhone. Earlier versions did not record a member.
     var myUpdates: [CheckIn] { history.filter { $0.member == nil || $0.member == me } }
 }

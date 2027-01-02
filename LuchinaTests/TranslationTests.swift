@@ -29,11 +29,9 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(first?.translation == "<Where is the station?>" && conversation.heard == nil)
         _ = await conversation.add("Um 15:30 Uhr.", from: "de", to: "en", app: app)
         #expect(conversation.turns.map(\.source) == ["de", "en"] && Set(conversation.turns.map(\.id)).count == 2)
-        // The speaker sees the text that has no translation. iOS does not get it.
         #expect(await conversation.add("He is not breathing", from: "en", to: "de", app: app) == nil)
         #expect(conversation.translator.output == .urgent && conversation.heard?.text == "He is not breathing")
         #expect(conversation.turns.count == 2 && calls.texts.count == 2)
-        // The emergency call must stay on the screen after the call, which moves the app to the background.
         conversation.stop()
         #expect(conversation.translator.output == .urgent && conversation.heard != nil && conversation.turns.count == 2)
         conversation.delete()
@@ -47,7 +45,6 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(await work.value == nil && conversation.turns.isEmpty && conversation.heard == nil && calls.texts.isEmpty)
     }
 
-    /// The app translates only the first part of a long text, but the danger can be in the rest.
     @Test func theEndOfALongTextCanBeUrgent() async {
         let translator = translator()
         await translator.check("en", "de")
@@ -55,7 +52,6 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(translator.output == .urgent && calls.texts.isEmpty)
     }
 
-    /// An error in an urgent text is dangerous, so iOS never gets it.
     @Test func anUrgentTextIsNotTranslated() async {
         let translator = translator()
         await translator.check("en", "ru")
@@ -99,7 +95,6 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(calls.texts.last?.count == Translator.limit)
     }
 
-    /// iOS can answer after the user changed the text or the languages.
     @Test func aLateResultIsNotShown() async {
         let (gate, open) = AsyncStream.makeStream(of: Void.self), (started, start) = AsyncStream.makeStream(of: Void.self)
         let translator = Translator(system: .init(status: { _, _ in .ready }, translate: { _, _, _ in
@@ -117,7 +112,6 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(translator.output == .none)
     }
 
-    /// The user can select other languages while a download does not end. The new pair needs its own button.
     @Test func aDownloadThatDoesNotEndStopsNothing() async {
         let (gate, open) = AsyncStream.makeStream(of: Void.self), (started, start) = AsyncStream.makeStream(of: Void.self)
         let translator = translator(.needsDownload)
@@ -137,7 +131,6 @@ private let app = AppLocale(language: .english, region: "US")
         translator.startDownload()
         open.finish()
         await work.value
-        // The late error belongs to German.
         #expect(translator.download?.target?.languageCode?.identifier == "fr" && !translator.downloadFailed)
     }
 
@@ -153,7 +146,6 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(!translator.downloadFailed && translator.download == nil && translator.pair == .needsDownload)
     }
 
-    /// A cancelled download can end after the user selected another pair.
     @Test func aCancelledCheckChangesNothing() async {
         let translator = Translator(system: .init(status: { _, target in target == "de" ? .ready : .needsDownload }))
         await translator.check("en", "de")
@@ -166,10 +158,8 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(translator.pair == .ready)
     }
 
-    /// iOS 27.3 has no Georgian. If this changes, `docs/TRANSLATION.md` must change too.
     @Test func iOSHasNoGeorgian() async throws {
         let translator = Translator()
-        // The simulator supports no pair at all, so its answer about Georgian has no value.
         await translator.check("en", "de")
         guard translator.pair != .unsupported else { try Test.cancel("iOS cannot translate here") }
         await translator.check("en", "ka")

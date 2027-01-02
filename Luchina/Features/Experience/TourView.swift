@@ -7,7 +7,6 @@ enum TourStep: CaseIterable {
         allCases.filter { step in
             switch step {
             case .tools: Tool.all.contains { $0.isAvailable() }
-            // Without a saved map and without downloads, this build has no places to show.
             case .places: PackageStore.shared.trust.canDownload || !PackageStore.shared.savedMaps.isEmpty
             case .urgent, .modes, .plan, .readiness: true
             }
@@ -52,10 +51,8 @@ struct TourView: View {
     @Environment(\.appLocale) private var app
     @AccessibilityFocusState private var focused: Bool
     @State private var index = 0
-    /// The parameter is true if the user selects the optional setup.
     let close: (Bool) -> Void
     @State private var position = ScrollPosition(edge: .top)
-    /// Settings cannot open the setup, because it must show no part of the plan.
     var offersSetup = true
 
     var body: some View {
@@ -102,7 +99,6 @@ struct TourView: View {
 
     private func move(_ value: Int) {
         index += value
-        // A long step can be scrolled. The next step must start with its title.
         position.scrollTo(edge: .top)
         focused = true
     }

@@ -165,7 +165,6 @@ import Testing
         #expect(!water(true))
     }
 
-    /// The card for a fallen power line asks for 10 metres. A person 1.7 metres high gives the scale.
     @Test(arguments: [(VisualScene.reportWire, Float(0.062), Float(0.717 / 0.198)),
                       (.coastDamage, 0.044, 0.79 / 0.133), (.coastDebris, 0.044, 0.79 / 0.133)])
     func peopleStayTenMetresFromAFallenWire(_ scene: VisualScene, thickness: Float, heightPerHead: Float) throws {

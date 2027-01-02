@@ -2,24 +2,20 @@ import AVFoundation
 import SwiftUI
 import Synchronization
 
-/// The installed packages that write down speech. `docs/SPEECH.md` describes the files and the limits.
 enum SpeechModels {
     static let model = "model.tzf"
     static let voiceDetector = "vad.onnx"
 
-    /// The languages of the published packages. The app knows them without a connection, so it offers a download only for these.
     static let languages: Set = ["cs", "de", "en", "es", "fr", "hy", "it", "ka", "pl", "pt", "ru", "sk", "uk"]
 
     static func recognizes(_ manifest: PackageManifest, _ language: String) -> Bool {
         manifest.type == .speech && manifest.languages?.contains(language) == true
     }
 
-    /// The package on the server. It is empty before the check of the list.
     @MainActor static func offer(for language: String, in store: PackageStore) -> PackageManifest? {
         store.available.filter { recognizes($0, language) }.min { $0.id < $1.id }
     }
 
-    /// A screen has rows for speech if the user can speak or can download the package.
     @MainActor static func hasRows(for language: String, in store: PackageStore) -> Bool {
         package(for: language, in: store.installed.values) != nil || store.trust.canDownload && languages.contains(language)
     }
@@ -30,7 +26,6 @@ enum SpeechModels {
             .min { $0.id < $1.id }
     }
 
-    /// The core opens the model for this call only.
     @concurrent static func write(_ sound: SpeechSound, language: String, package: InstalledPackage) async throws -> String {
         guard let model = package.url(model), let detector = package.url(voiceDetector) else { throw SpeechError.Model }
         let samples = try sound.samples(rate: Double(speechSampleRate()))
@@ -39,7 +34,6 @@ enum SpeechModels {
     }
 }
 
-/// The sound of one recording. It is only in memory, and the app never writes it to a file.
 final class SpeechSound: Sendable {
     static let limit = 60.0
     private let rate: Double
@@ -47,7 +41,6 @@ final class SpeechSound: Sendable {
 
     init(rate: Double) { self.rate = rate }
 
-    /// Uses the first channel. The sound after the limit is lost.
     func append(_ buffer: AVReadOnlyAudioPCMBuffer) {
         guard case let .float(span) = buffer.channelData(0) else { return }
         let stride = buffer.stride
@@ -67,7 +60,6 @@ final class SpeechSound: Sendable {
               let start = from.floatChannelData?[0], let result = to.floatChannelData?[0] else { throw CocoaError(.featureUnsupported) }
         start.update(from: source, count: source.count)
         from.frameLength = AVAudioFrameCount(source.count)
-        // The converter calls the block on this thread before `convert` returns.
         nonisolated(unsafe) var rest: AVAudioPCMBuffer? = from
         var problem: NSError?
         converter.convert(to: to, error: &problem) { _, status in
@@ -80,22 +72,18 @@ final class SpeechSound: Sendable {
     }
 }
 
-/// Records only after a tap, and only while the screen is visible.
 @Observable @MainActor
 final class SpeechInput {
     enum State: Equatable { case idle, starting, recording, writing }
     enum Problem: Equatable { case denied, silent, failed }
 
-    /// The microphone and the model, which a test can replace.
     struct System {
         var isAllowed: @MainActor () async -> Bool = { await AVAudioApplication.requestRecordPermission() }
-        /// Starts the recording and returns its sound and the action that ends it.
         var record: @MainActor () throws -> (sound: SpeechSound, stop: @MainActor () -> Void) = SpeechInput.record
         var write: @Sendable (SpeechSound, String, InstalledPackage) async throws -> String = { try await SpeechModels.write($0, language: $1, package: $2) }
     }
 
     #if DEBUG
-    /// NOT SPEECH RECOGNITION. A UI test has no person who speaks, so it gets a fixed text without the microphone.
     static let standIn = System(isAllowed: { true }, record: { (SpeechSound(rate: 16000), {}) },
                                 write: { _, language, _ in language == "de" ? "Er kommt um 15:30 Uhr." : "Where is the station?" })
     #endif
@@ -131,20 +119,17 @@ final class SpeechInput {
         }
     }
 
-    /// Ends the recording and writes the text.
     func stop() {
         guard state == .recording else { return }
         work?.cancel()
         finish?()
     }
 
-    /// Deletes the recording.
     func cancel() {
         guard state != .idle else { return }
         end(nil)
     }
 
-    /// A call, another app or a change of the headset stopped the recording.
     func interrupt() {
         if state == .recording { end(.failed) }
     }
@@ -180,7 +165,6 @@ final class SpeechInput {
             engine.inputNode.removeTap(onBus: 0)
             engine.stop()
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
-            // Guide speech must obey silent mode again.
             try? session.setCategory(.soloAmbient, mode: .default)
         }
         do {
@@ -200,16 +184,13 @@ final class SpeechInput {
     }
 }
 
-/// The rows for speech. The screen owns `input` and needs `speechInput(_:language:)`. Without a package for the language, they offer the download.
 struct SpeechRows: View {
     @Environment(\.appLocale) private var app
     @Environment(\.openURL) private var openURL
     var store = PackageStore.shared
     let input: SpeechInput
     let language: String
-    /// Two people have one screen: it has its own note and message, and the button names the language.
     var isConversation = false
-    /// Stops other sound of the screen.
     var starts: () -> Void = {}
     let done: (String) -> Void
 
@@ -253,12 +234,10 @@ struct SpeechRows: View {
     }
 }
 
-/// Downloads the package for the language. Nothing goes to the server before the tap.
 private struct SpeechOffer: View {
     @Environment(\.appLocale) private var app
     let store: PackageStore
     let language: String
-    /// Another screen can also check the list. Its result is not an answer to this tap.
     @State private var asked = false
 
     var body: some View {
@@ -324,9 +303,6 @@ extension SpeechInput.Problem {
 }
 
 extension View {
-    /// Deletes the recording when the user leaves the screen or the app, opens the urgent guides, or selects another language.
-    /// It is on the screen and not on a row, because a row also disappears when its state changes or the list scrolls.
-    /// In a list, iOS shows a disabled button as usual text with a coloured symbol. Use this before `disabled`.
     func dimmedWhenDisabled() -> some View { modifier(DimmedWhenDisabled()) }
 
     func speechInput(_ input: SpeechInput, language: String) -> some View { modifier(SpeechLife(input: input, language: language)) }
@@ -334,7 +310,6 @@ extension View {
 
 private struct SpeechLife: ViewModifier {
     @Environment(\.appLocale) private var app
-    // Setup has no session.
     @Environment(Session.self) private var session: Session?
     let input: SpeechInput
     let language: String
@@ -343,17 +318,13 @@ private struct SpeechLife: ViewModifier {
         let center = NotificationCenter.default
         return content
             .onChange(of: language) { input.cancel() }
-            // The urgent sheet covers the stop button, and its rhythm needs the sound.
             .onChange(of: session?.urgent) { if $1 == true { input.cancel() } }
-            // Without its package, the button that ends the recording is not on the screen.
             .onChange(of: SpeechModels.package(for: language, in: PackageStore.shared.installed.values)) { input.cancel() }
             .onChange(of: input.problem) { if let problem = $1 { AccessibilityNotification.Announcement(problem.message(app)).post() } }
             .onReceive(center.publisher(for: AVAudioSession.didBecomeInactiveNotification).receive(on: DispatchQueue.main)) { note in
-                // A late notification about the end of a recording must not stop the next one.
                 let context = note.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
                 if context?.source != .app { input.interrupt() }
             }
-            // The engine stops when a headset connects or disconnects. It can also send this at its start, while it runs.
             .onReceive(center.publisher(for: .AVAudioEngineConfigurationChange).receive(on: DispatchQueue.main)) { note in
                 if (note.object as? AVAudioEngine)?.isRunning == false { input.interrupt() }
             }

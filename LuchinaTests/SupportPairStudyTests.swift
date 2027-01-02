@@ -36,7 +36,6 @@ import Testing
     }
 
     @Test func theFingersFollowTheHemAndLeaveTheHeadClear() throws {
-        // From the instant the hand takes the pad until it has left the pad.
         for frame in 0 ... 120 {
             let t: Float = 0.465 + 0.535 * Float(frame) / 120
             let parts = VisualScene.clearHazards.drawing(at: t).parts

@@ -1,6 +1,5 @@
 import XCTest
 
-/// Measures a container by hand, saves the water and checks where it counts.
 @MainActor
 final class ContainerFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -44,7 +43,6 @@ final class ContainerFlowTests: XCTestCase {
         add(picture)
     }
 
-    /// The tool calculates with a locked plan. Only the save asks for the plan.
     func testMeasureByHandAndSaveBothUses() {
         launch()
         openTool()
@@ -62,7 +60,6 @@ final class ContainerFlowTests: XCTestCase {
         tap(app.buttons["private.unlock"])
         let quantity = any("container.quantity")
         XCTAssertTrue(quantity.appears())
-        // The low end, so that the supply is not too high.
         XCTAssertEqual(quantity.value as? String, "21")
         let save = app.buttons["editor.save"]
         XCTAssertFalse(save.isEnabled)
@@ -73,7 +70,6 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertTrue(save.disappears())
         XCTAssertTrue(app.reach(any("container.saved")))
 
-        // A decimal keyboard can return with the form and cover the tabs.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.keyboards.firstMatch.disappears())
         app.openTab(2)
@@ -82,7 +78,6 @@ final class ContainerFlowTests: XCTestCase {
         enter("2", in: "rate.person.0")
         save.tap()
         XCTAssertTrue(save.disappears())
-        // The water for other uses does not count.
         XCTAssertTrue(water.label.contains("Add batch"), water.label)
 
         tap(app.buttons["inventory.container"])
@@ -112,7 +107,6 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertTrue(any("container.length").appears())
         app.terminate()
 
-        // The simulator has no world tracking.
         launch()
         openTool()
         tap(app.buttons["container.camera"])
@@ -135,7 +129,6 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(any("container.height")))
         XCTAssertEqual(any("container.height").value as? String, "30")
 
-        // The iPhone locks while the user measures.
         app.sendToBackground()
         app.activate()
         openTool()
@@ -145,7 +138,6 @@ final class ContainerFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["container.clear"].disappears())
     }
 
-    /// Pictures for the check of the text. Each step must stay reachable with large text.
     func testLanguagesWithLargeText() {
         let large = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL", "-simulateSensors", "on"]
         for (locale, full) in [("ru-GE", "Полная до верха"), ("de-DE", "Bis oben voll"), ("fr-FR", "Rempli jusqu’en haut"), ("ka-GE", "ბოლომდე სავსე")] {

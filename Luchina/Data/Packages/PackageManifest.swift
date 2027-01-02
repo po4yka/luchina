@@ -1,13 +1,10 @@
 import CryptoKit
 import Foundation
 
-// `scripts/package.sh` compiles this file too, so the signing tool and the app use the same rules.
-
 enum PackageError: String, Error, Codable, CaseIterable {
     case untrusted, invalid, otherPackage, needsNewerApp, notNewer, damaged, noSpace, offline, server, storage
 }
 
-/// `docs/PACKAGES.md` describes each field. Every value is untrusted until `SignedPackage.open` returns it.
 struct PackageManifest: Codable, Equatable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
         case map, book, document, guides, model, images, speech, search
@@ -32,14 +29,11 @@ struct PackageManifest: Codable, Equatable, Sendable {
     let license: String
     let attribution: String
     let source: URL
-    /// The license permits a copy for another person. A missing value means no.
     let redistribution: Bool?
     let size: Int64
-    /// Only for a model: the memory in gigabytes that the iPhone must have.
     let memory: Int?
     let files: [File]
 
-    /// Read first. A later format can change all other fields.
     private struct Header: Decodable {
         let format: Int
         let minimumApp: String?
@@ -79,16 +73,13 @@ struct PackageManifest: Codable, Equatable, Sendable {
               (regions ?? []).allSatisfy({ $0.wholeMatch(of: /[A-Z]{2}/) != nil }),
               !license.isEmpty, !attribution.isEmpty, source.scheme == "https", source.host != nil,
               type == .model ? (1 ... 64).contains(memory ?? 0) : memory == nil,
-              // The model and the voice detector, see `docs/SPEECH.md`.
               type != .speech || (languages?.isEmpty == false && Set(files.map(\.path)).isSuperset(of: ["model.tzf", "vad.onnx"])),
-              // The model of meaning and its values for the guides, see `docs/ANSWERS.md`.
               type != .search || Set(files.map(\.path)).isSuperset(of: ["model.litertlm", "vectors.bin"]),
               (1 ... 1000).contains(files.count) else { return false }
         let limit: Int64 = 1_000_000_000_000
         guard files.allSatisfy({
             Self.isPath($0.path) && (1 ... limit).contains($0.size) && $0.sha256.wholeMatch(of: /[0-9a-f]{64}/) != nil
         }), size <= limit, files.reduce(0, { $0 + $1.size }) == size else { return false }
-        // Two spellings of one path are one file on some file systems.
         let paths = Set(files.map { $0.path.lowercased() })
         return paths.count == files.count && paths.allSatisfy { path in
             var folder = path[...]
@@ -101,7 +92,6 @@ struct PackageManifest: Codable, Equatable, Sendable {
     }
 }
 
-/// A manifest with its signature. The signature covers the exact bytes.
 struct SignedPackage: Codable, Equatable, Sendable {
     let manifest: Data
     let signature: Data
@@ -125,7 +115,6 @@ struct PackageCatalog: Codable, Sendable {
     var packages: [String: SignedPackage]
 }
 
-/// Reads a file in small parts, because one file can have several gigabytes.
 func packageHash(_ url: URL) throws -> (size: Int64, sha256: String) {
     let file = try FileHandle(forReadingFrom: url)
     defer { try? file.close() }

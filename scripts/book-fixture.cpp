@@ -1,7 +1,3 @@
-// Writes LuchinaTests/Fixtures/book.zim, a small synthetic book for the tests. Its text has the license of the project.
-// It needs the macOS part of the CoreKiwix archive that scripts/fetch-corekiwix.sh names:
-//   clang++ -std=c++17 -I macos-arm64_x86_64/Headers scripts/book-fixture.cpp macos-arm64_x86_64/merged.a -framework CoreFoundation -o make-book
-//   ./make-book LuchinaTests/Fixtures/book.zim
 #include <string>
 #include <zim/archive.h>
 #include <zim/writer/creator.h>

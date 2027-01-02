@@ -21,14 +21,12 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// The long edge and both sight lines lie in the same vertical plane.
     mutating func height(_ t: Float) {
         let origin: V3 = [-1.39, 1.05, 0]
         let tower: Float = 1.32
         shore(tower: tower)
         lighthouse(x: tower)
 
-        // Follow the near outline to keep the sight mark outside the opaque tower.
         func target(_ y: Float) -> V3 {
             let footing = max(0, 0.31 - y) * 0.43
             let balcony = max(0, 0.17 - abs(y - 1.83) * 0.48)
@@ -43,7 +41,6 @@ extension SceneDrawing {
                 ball(p, [0.025, 0.025, 0.025], .slate)
             }
         }
-        // The dial and the dotted lines share the point on the long edge.
         let sweep = t * t * (3 - 2 * t)
         let destination = target(0.15 + 2.25 * sweep)
         let tilt = simd_quatf(from: [1, 0, 0], to: simd_normalize(destination - origin))
@@ -150,7 +147,6 @@ extension SceneDrawing {
             rod(point(tick * cos(a), tick * sin(a), 0.028),
                 point(0.18 * cos(a), 0.18 * sin(a), 0.028), radius: 0.006, .porcelain)
         }
-        // The level in the display stays horizontal as the phone tilts.
         let dial = point(0, 0, 0.037)
         rod(dial - V3(0.119, 0, 0), dial + V3(0.119, 0, 0), radius: 0.011, .gold)
         ball(dial, [0.052, 0.052, 0.025], .gold)
@@ -179,14 +175,12 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// The bezel and the tail cap clear their seats before the reflector and cell slide out.
     mutating func flashlight(_ t: Float) {
         func travel(_ start: Float, _ end: Float) -> Float {
             let u = min(1, max(0, (t - start) / (end - start)))
             return u * u * (3 - 2 * u)
         }
         let axis = simd_quatf(angle: -.pi / 2, axis: [0, 0, 1])
-        // The rear opens first. Then the parts of the lamp come off the front.
         let cap: Float = 0.576 + 1.45 * travel(0, 0.385)
         let twist = travel(0, 0.16)
         let cell: Float = 1.115 * travel(0.135, 0.5)
@@ -232,10 +226,8 @@ extension SceneDrawing {
 
     private mutating func torchBattery(cell: Float, cap: Float, twist: Float, axis: simd_quatf) {
         func center(_ x: Float) -> V3 { [x, 1.35, 0] }
-        // The cell has a radius of 0.21. The narrowest part of the sleeve has a radius of 0.238.
         cylinder(center(cell), radius: 0.21, height: 0.84, .blue, rotation: axis)
         cylinder(center(cell - 0.336), radius: 0.213, height: 0.156, .gold, rotation: axis)
-        // Put both polarity marks on the wrapper. They remain inside the sleeve during travel.
         for side: Float in [-1, 1] {
             let p = center(cell + side * 0.325) + [0, 0.042, 0.206]
             let face = simd_quatf(angle: -0.2, axis: [1, 0, 0])
@@ -262,7 +254,6 @@ extension SceneDrawing {
                 i == 0 ? .gold : .slate, radius: 0.012, rotation: q)
         }
 
-        // The spring expands against the negative terminal until it reaches its free length.
         let base = cap - 0.029
         let length = min(0.238, base - (cell + 0.438))
         func coil(_ i: Int) -> V3 {
@@ -289,7 +280,6 @@ private extension SceneProfile {
 
 extension SceneDrawing {
     mutating func compass(_ t: Float) {
-        // Pause with the case one quarter turn away from the stationary pointer.
         let quarter = min(1, 2 * t)
         let remainder = max(0, 2 * t - 1)
         let turn: Float = .pi * (0.5 * quarter * quarter * (3 - 2 * quarter)
@@ -324,7 +314,6 @@ extension SceneDrawing {
             turned(q.act([0, 0.545, -length / 2]), [0.115, length, 0.019], .needle, .silver, rotation: face)
         }
 
-        // The two rails mark the case reference. The needle starts between them.
         for side: Float in [-1, 1] {
             box(rotation.act([0.158 * side, 0.56, -0.488]), [0.037, 0.023, 0.536],
                 .teal, radius: 0.01, rotation: rotation)
@@ -333,7 +322,6 @@ extension SceneDrawing {
                 .teal, radius: 0.01, rotation: tip)
         }
 
-        // Both halves of the needle, the axle and the north reference stay in world space.
         for side: Float in [-1, 1] {
             let q = simd_quatf(angle: side * .pi / 2, axis: [1, 0, 0])
             let color: SceneTint = side < 0 ? .amber : .ink
@@ -368,7 +356,6 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// A section through the housing exposes the layers. No change in color indicates water quality.
     mutating func filter(_ t: Float) {
         contact([0, -0.19, 0], width: 1.26, depth: 1.08, strength: 0.42)
         for side: Float in [-1, 1] {
@@ -378,7 +365,6 @@ extension SceneDrawing {
             turned([0, 1.4 + side * 0.987, 0], [0.538, 0.218, 0.538], .cartridgePort, .aluminum, rotation: q)
             turned([0, 1.4 + side * 0.644, 0], [1.461, 0.047, 1.461], .fineRim, .rubber)
         }
-        // The rear half of the shell follows the same circular seats as the end caps.
         for i in 0 ..< 12 {
             let q = simd_quatf(angle: (Float(i) - 5.5) * .pi / 12, axis: [0, 1, 0])
             box(q.act([0, 1.4, -0.677]), [0.19, 1.31, 0.081], .slate, radius: 0.008, rotation: q)
@@ -388,7 +374,6 @@ extension SceneDrawing {
         }
         filterLayers()
 
-        // Keep the outlet clear. Each drop meets the same surface that carries its ripple.
         turned([0, -0.085, 0], [0.97, 0.21, 0.97], .catchBowl, .aluminum)
         let floor: Float = -0.15
         let firstImpact: Float = 0.607
@@ -401,7 +386,6 @@ extension SceneDrawing {
             let f = min(1, max(0, phase))
             let start: Float = i.isMultiple(of: 2) ? 2.641 : 2.731
             let y = start + (surface + 0.057 - start) * f
-            // Keep the drops in each open port. Spread them across the exposed face only inside the chamber.
             let u = min(1, max(0, (0.711 - abs(y - 1.4)) / 0.218))
             let spread = u * u * (3 - 2 * u)
             let x = (0.059 + 0.155 * spread) * Float(i - 2)

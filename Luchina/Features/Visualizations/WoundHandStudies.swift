@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-/// A section of the forearm with a cylindrical contact area. Angles run
-/// from the top towards the viewer. Marks turn with the skin.
 private enum WoundSite {
     static let arm = SceneProfile([
         [0, 0.85], [0.032, 0.94], [0.15, 0.99], [0.29, 1], [0.805, 1],
@@ -41,8 +39,6 @@ private extension SceneDrawing {
                rotation: pose * WoundSite.alongArm)
         turned([-1.017, 0.42, 0], [0.556, 0.23, 0.556], .sleeve, .slate, rotation: WoundSite.alongArm)
         cylinder([-0.911, 0.42, 0], radius: 0.268, height: 0.034, .fabric, rotation: WoundSite.alongArm)
-        // The hand can roll above a low wrist rest. The proximal forearm
-        // bears the load on the broad pad, away from the fingers.
         box([0.746, 0.202, 0], [0.399, 0.093, 0.366], .fabric, radius: 0.041)
         let palm = WoundSite.center + pose.act([0.789, -0.064, 0])
         workingHand(at: palm, .palm(curl: 0.055, spread: 0.19),
@@ -66,8 +62,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// A raised fold gives the pads opposed surfaces. The fold settles
-    /// only after the pads have separated. Its base stays on the cover.
     mutating func foldGrip(_ at: V3, _ tint: SceneTint, left: Bool, release: Float = 0,
                            glove: Bool = false) {
         let tilt = WoundSite.roll(1.51 * phase(release, 0.68, 1))
@@ -82,8 +76,6 @@ private extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// A single sideways pass. The fingertip reaches the exposed shaft
-    /// before the tip leaves the surface. There is no opposing thumb.
     mutating func stingClear(_ t: Float, alternate: Bool) {
         washStand()
         supportedForearm()
@@ -105,7 +97,6 @@ extension SceneDrawing {
                     rotation: WoundSite.reach(0.48), scale: 0.61)
     }
 
-    /// Keep the centre clear when an object projects from the site.
     mutating func crashDressing(_ t: Float, alternate: Bool) {
         washStand()
         supportedForearm()
@@ -152,8 +143,6 @@ extension SceneDrawing {
         let press = phase(t, 0.57, 0.83)
         let depth = 0.078 - 0.032 * press
         let gap = 0.011 + 0.145 * (1 - settle)
-        // Section the cloth across the arm. The outer folds stay free as
-        // the thickness changes under the palm.
         let span = 0.169 * (WoundSite.radius + gap + depth)
         for i in -4 ... 4 {
             let a = Float(i) * 0.167
@@ -206,8 +195,6 @@ extension SceneDrawing {
             let loose = phase(t, 0.36, 0.8)
             let release = phase(t, 0.5, 0.86)
             let crown = WoundSite.top + 0.019 + 0.222 * (1 - lay)
-            // Each section has the same length. Bending the outer sections
-            // brings two separate free edges down towards the sides.
             for side: Float in [-1, 1] {
                 var previous = V3(0, crown, 0)
                 for i in 0 ..< 7 {
@@ -227,8 +214,6 @@ extension SceneDrawing {
     }
 }
 
-/// The pump, soap and water share the same coordinate system as the skin.
-/// The playback fraction describes the order of events, never wash time.
 private extension SceneDrawing {
     mutating func tapFlow(_ t: Float, flow: Float, eye: Bool = false) {
         let neck = V3(0.393, 1.161, -0.572)
@@ -316,7 +301,6 @@ private extension SceneDrawing {
             let width = 0.577 - 0.005 * Float(i * i)
             box(at, [width, 0.008, 0.032], .sky, radius: 0.003, rotation: turn)
             for end: Float in [-0.135, 0.135] {
-                // Each adhesive wing touches the skin beyond the central pad.
                 let wing = WoundSite.point(x + (end < 0 ? -0.19 : 0.19), a, 0.014 + lift)
                 box(wing, [0.15, 0.026, 0.031], .sand, radius: 0.004, rotation: turn)
                 box(at + turn.act([end, 0.005, 0]), [0.012, 0.003, 0.033], .teal, rotation: turn)
@@ -374,8 +358,6 @@ private extension SceneDrawing {
             d.workingHand(at: pad, .index(bend: 0.59 - 0.34 * brush),
                           rotation: forward * WoundSite.reach(0.5), scale: 0.604, glove: true)
         }
-        // Each grain stays at its own angle until the leading edge catches it.
-        // Gravity takes over when the grain leaves the convex surface.
         for i in 0 ..< 13 {
             let seed = Float(i)
             let original = -0.247 + 0.056 * seed
@@ -393,8 +375,6 @@ private extension SceneDrawing {
         tapFlow(t, flow: phase(t, 0.78, 0.855))
     }
 
-    /// A receiver on a screen is a cue in the model. It has no action,
-    /// service number, call status or dependency on the device.
     mutating func emergencyCue(_ t: Float) {
         let frame = simd_quatf(angle: -0.318, axis: [1, 0, 0])
         let center = V3(-1.054, 0.896, -0.493)
@@ -425,7 +405,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// Magnified eye without a brush, garment, particles or contact tool.
     mutating func eyeDetail() {
         box([0, 0.339, 0], [1.538, 0.367, 0.786], .skin, radius: 0.173)
         let angle: Float = 0.308

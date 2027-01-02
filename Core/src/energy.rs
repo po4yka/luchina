@@ -1,28 +1,17 @@
-//! Battery estimates from the readings that the app recorded. iOS rounds the level to 5 percent.
-
-/// The largest error of a difference between two rounded levels.
 const STEP: f64 = 5.;
 const MIN_DROP: u8 = 10;
 const MIN_SECONDS: i64 = 30 * 60;
-/// An estimate for a day needs a longer measurement.
 const DAY_SECONDS: i64 = 6 * 3600;
-/// In a longer gap an unseen charge is too probable, for example during the night.
 const MAX_GAP: i64 = 6 * 3600;
-/// Small corrections of the clock change the calculated start time.
 const MAX_CLOCK_CHANGE: u64 = 60;
 const WINDOW: i64 = 24 * 3600;
-/// The newest reading must describe the current state.
 const MAX_AGE: i64 = 3600;
-/// The part of the energy on the label that reaches the battery of the phone.
 const DELIVERED: (f64, f64) = (0.5, 0.75);
-/// The nominal voltage of the cells, which the label in mAh refers to.
 const CELL_VOLTS: f64 = 3.7;
 
 #[derive(Clone, Copy, Debug, uniffi::Record)]
 pub struct BatteryReading {
-    /// Seconds since 1970.
     pub time: i64,
-    /// The start of the system on the same clock. It changes after a restart and with the clock.
     pub started: i64,
     pub percent: u8,
     pub on_battery: bool,
@@ -40,11 +29,9 @@ pub struct BatteryEstimate {
     pub longest_minutes: u32,
     pub measured_minutes: u32,
     pub used_percent: u8,
-    /// No value if the measurement is too short for a day.
     pub per_day: Option<PercentRange>,
 }
 
-/// Uses the readings since the last known charge. No value if they show too little.
 #[uniffi::export]
 pub fn battery_estimate(readings: Vec<BatteryReading>, now: i64) -> Option<BatteryEstimate> {
     let last = *readings.last()?;
@@ -56,7 +43,6 @@ pub fn battery_estimate(readings: Vec<BatteryReading>, now: i64) -> Option<Batte
     let mut fastest = 0f64;
     let mut whole = None;
     for reading in readings.iter().rev().skip(1) {
-        // A charge, a higher level later, a changed clock, a restart or a long gap ends the measurement.
         let gap = later.time.checked_sub(reading.time)?;
         if !reading.on_battery
             || reading.percent > 100
@@ -73,7 +59,6 @@ pub fn battery_estimate(readings: Vec<BatteryReading>, now: i64) -> Option<Batte
             continue;
         }
         let hours = seconds as f64 / 3600.;
-        // A recent period of heavy use shortens the estimate.
         fastest = fastest.max((f64::from(drop) + STEP) / hours);
         whole = Some((drop, seconds, (f64::from(drop) - STEP) / hours));
     }
@@ -92,7 +77,6 @@ pub fn battery_estimate(readings: Vec<BatteryReading>, now: i64) -> Option<Batte
     })
 }
 
-/// Energy of a battery with a label in mAh.
 #[uniffi::export]
 pub fn watt_hours(milliamp_hours: f64) -> f64 {
     milliamp_hours * CELL_VOLTS / 1000.
@@ -104,7 +88,6 @@ pub struct ExternalBattery {
     pub percent: u8,
 }
 
-/// The charge for this phone in percent of its battery. No value if a number is not possible.
 #[uniffi::export]
 pub fn external_charge(batteries: Vec<ExternalBattery>, phone: f64) -> Option<PercentRange> {
     if !(1. ..=100.).contains(&phone) {
@@ -136,7 +119,6 @@ pub struct DailyBudget {
     pub pace: BudgetPace,
 }
 
-/// Divides the lowest expected charge by the days without power.
 #[uniffi::export]
 pub fn daily_budget(
     percent: u8,
@@ -179,7 +161,6 @@ mod tests {
 
     #[test]
     fn a_steady_use_gives_a_range_around_the_true_time() {
-        // 5 percent in each hour, so 60 percent last 12 hours.
         let estimate = battery_estimate(readings(&[(0, 100), (4, 80), (8, 60)]), 8 * HOUR).unwrap();
         assert_eq!(
             (estimate.measured_minutes, estimate.used_percent),
@@ -204,13 +185,9 @@ mod tests {
             vec![],
             vec![(0, 90)],
             vec![(0, 90), (5, 90)],
-            // One step can be a rounding effect.
             vec![(0, 90), (5, 85)],
-            // The level increased, so a charge occurred in a time without a record.
             vec![(0, 90), (1, 60), (2, 80)],
-            // Too long without a record.
             vec![(0, 90), (7, 60)],
-            // The clock moved back.
             vec![(9, 90), (8, 60)],
         ] {
             let now = values.last().map_or(0, |(hour, _)| hour * HOUR);
@@ -224,7 +201,6 @@ mod tests {
     #[test]
     fn a_charge_or_an_old_reading_ends_the_estimate() {
         let mut values = readings(&[(0, 100), (1, 40), (3, 90), (8, 70)]);
-        // Only the time after the charge counts.
         let estimate = battery_estimate(values.clone(), 8 * HOUR).unwrap();
         assert_eq!(
             (estimate.measured_minutes, estimate.used_percent),
@@ -240,17 +216,14 @@ mod tests {
     #[test]
     fn a_restart_or_a_changed_clock_ends_the_estimate() {
         let mut values = readings(&[(0, 100), (3, 80), (6, 60)]);
-        // The network corrected the clock by some seconds.
         values[0].started = -20;
         assert!(battery_estimate(values.clone(), 6 * HOUR).is_some());
-        // The clock moved 3 hours forward, so the time between the readings is not real.
         values[2].started = 3 * HOUR;
         assert_eq!(battery_estimate(values, 6 * HOUR), None);
     }
 
     #[test]
     fn external_batteries_lose_energy() {
-        // 10 000 mAh are 37 Wh. A phone with 14.8 Wh gets 125 to 187 percent.
         let bank = ExternalBattery {
             watt_hours: watt_hours(10_000.),
             percent: 100,
@@ -318,7 +291,6 @@ mod tests {
 #[derive(Clone, Copy, Debug, uniffi::Record)]
 pub struct OutageLoad {
     pub watts: f64,
-    /// Total at startup, including the running watts.
     pub start_watts: f64,
     pub hours_per_day: f64,
 }
@@ -333,8 +305,6 @@ pub struct OutageEstimate {
     pub longest_hours: Option<f64>,
 }
 
-/// Nameplate capacity, charge and the range of delivered energy from the manual.
-/// The reserve is a fraction of full capacity, not of the remaining charge.
 #[derive(Clone, Copy, Debug, uniffi::Record)]
 pub struct OutageSource {
     pub capacity_wh: f64,
@@ -346,8 +316,6 @@ pub struct OutageSource {
     pub efficiency_high: u8,
 }
 
-/// Assume all selected loads can start at the same time. Hours are an average
-/// over a repeated day. They cannot predict the time of a particular shutdown.
 #[uniffi::export]
 pub fn outage_estimate(source: OutageSource, loads: Vec<OutageLoad>) -> Option<OutageEstimate> {
     let valid = |x: f64| x.is_finite() && x > 0.;
@@ -403,7 +371,6 @@ pub fn outage_estimate(source: OutageSource, loads: Vec<OutageLoad>) -> Option<O
     })
 }
 
-/// The range of fuel use must come from the manual for the selected load.
 #[uniffi::export]
 pub fn fuel_hours(litres: f64, litres_per_hour: f64) -> Option<f64> {
     let hours = litres / litres_per_hour;

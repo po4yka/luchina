@@ -3,7 +3,6 @@
 #include <cstring>
 #include <string>
 
-// The functions of the binary that the app needs. They come from `src/wrapper/include/main.h` of valhalla-mobile 0.6.6.
 class ValhallaMobileHttpClient;
 void *create_valhalla_actor(const char *config_path, ValhallaMobileHttpClient *http_client);
 void delete_valhalla_actor(void *actor);

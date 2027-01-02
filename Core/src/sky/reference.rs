@@ -1,6 +1,3 @@
-//! Published values from the Astronomical Applications API 4.0.1 of the U.S. Naval Observatory, read on 26 December 2026:
-//! `rstt/oneday`, `moon/phases/year` and `celnav` at https://aa.usno.navy.mil/api/. Do not change a value to make a test pass.
-
 pub(super) struct Day {
     pub place: &'static str,
     pub latitude: f64,
@@ -8,7 +5,6 @@ pub(super) struct Day {
     pub start: f64,
     pub rises: &'static [i32],
     pub sets: &'static [i32],
-    /// The table says that the Sun is continuously above or below the horizon.
     pub always_up: Option<bool>,
 }
 
@@ -159,7 +155,6 @@ pub(super) const DAYS: &[Day] = &[
     },
 ];
 
-/// Time and phase angle of each principal phase in 2026.
 pub(super) const PHASES: &[(f64, f64)] = &[
     (1767434580., 180.),
     (1768060080., 270.),
@@ -213,10 +208,8 @@ pub(super) const PHASES: &[(f64, f64)] = &[
     (1798657140., 270.),
 ];
 
-/// Name, azimuth and altitude in degrees. The altitude includes the published parallax and refraction.
 type Position = (&'static str, f64, f64);
 
-/// Place, latitude, longitude, time and published positions above the horizon.
 pub(super) const POSITIONS: &[(&str, f64, f64, f64, &[Position])] = &[
     (
         "tbilisi 2026-12-26",
@@ -423,8 +416,6 @@ pub(super) const POSITIONS: &[(&str, f64, f64, f64, &[Position])] = &[
     ),
 ];
 
-/// A second set from the same source, collected by the reviewer: place, latitude, longitude, day of 2026 from 0,
-/// offsets from UTC at the start and end of the day in hours, sunrises and sunsets on the local clock.
 type ReviewDay = (
     &'static str,
     f64,
@@ -459,8 +450,6 @@ pub(super) const REVIEW_DAYS: &[ReviewDay] = &[
     ("mcmurdo", -77.85, 166.67, 354, 13., 13., &[], &[]),
 ];
 
-/// Latitude, longitude, time, then the true azimuth and the altitude without refraction.
-/// Jupiter, Mars and Venus come from JPL Horizons and all others from the U.S. Naval Observatory.
 type ReviewPositions = (f64, f64, f64, &'static [(&'static str, f64, f64)]);
 
 #[rustfmt::skip]

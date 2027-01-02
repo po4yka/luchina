@@ -1,6 +1,5 @@
 import Foundation
 
-/// The private plan of versions 1 to 4. Do not change these fields.
 struct LegacyHousehold: Decodable {
     private struct Entry: Decodable {
         let id: UUID
@@ -40,7 +39,6 @@ struct LegacyHousehold: Decodable {
         plan.city = city
         plan.members = (0 ..< people).map { _ in Member() }
         plan.pets = (0 ..< pets).map { _ in Pet() }
-        // With several people the plan does not say who uses this iPhone.
         plan.devices[0].owner = people == 1 ? plan.members[0].id : nil
         let phone = (internationalPhone ?? "").trimmed
         if !contact.trimmed.isEmpty || !phone.isEmpty {
@@ -66,7 +64,6 @@ struct LegacyHousehold: Decodable {
                                    batches: supplies.batches, purchases: supplies.purchases)
         for (kind, use) in supplies.individual {
             guard use.valid else { throw CocoaError(.fileReadCorruptFile) }
-            // The new members take the positions that the old form showed. A pending review makes the match uncertain.
             guard use.needsReview != true, use.people.count == people, use.pets.count == pets else {
                 plan.inventory.individual[kind] = IndividualUse(rates: [], needsReview: true, unlinked: use)
                 continue

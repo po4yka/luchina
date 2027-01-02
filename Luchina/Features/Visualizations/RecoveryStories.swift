@@ -1,7 +1,5 @@
 import simd
 
-/// The poses of the guide for a person who breathes, but does not respond. The axes are the same as in `CPRPoses`.
-/// The helper is at negative Z, so the left arm of the patient is the near one. The stories show the mirror image.
 enum RecoveryPoses {
     typealias P = CPRPoses
     typealias V2 = SIMD2<Float>
@@ -10,27 +8,17 @@ enum RecoveryPoses {
     private static let fore: Float = 0.231
     private static let thigh: Float = 0.3818, shin: Float = 0.4317
 
-    /// The turn towards the helper. At a right angle the left side is on the floor.
     private static func turned(_ angle: Float) -> simd_quatf { simd_quatf(angle: -angle, axis: along) * P.lying }
-    /// A turn in the plane of the floor and the body axis. A positive angle lowers the head.
     private static func dip(_ angle: Float) -> simd_quatf { simd_quatf(angle: angle, axis: [0, 0, 1]) }
 
-    /// The patient as five movements. Each one goes from 0 to 1.
     struct Patient {
-        /// The near arm goes to a right angle with the body. The elbow bends and the palm turns up.
         var arm: Float = 0
-        /// The far hand goes over the chest to the near cheek.
         var cheek: Float = 0
-        /// The far knee goes up until the foot is flat on the floor.
         var knee: Float = 0
         var roll: Float = 0
-        /// The upper leg goes to a right angle at the hip and the knee.
         var angle: Float = 0
-        /// The head goes back and the chin goes up.
         var open: Float = 0
-        /// The near knee lies to the side before the helper straightens the legs.
         var loose: Float = 0
-        /// After an injury, the head stays in line with the trunk and somebody holds it.
         var aligned = false
 
         static func mix(_ a: Self, _ b: Self, _ t: Float) -> Self {
@@ -42,9 +30,7 @@ enum RecoveryPoses {
 
         var pose: BodyPose {
             var pose = P.patient()
-            // The near hand lies a little away from the body, so the bent knee does not touch it.
             pose.left.wrist = [0.44, 0.060, -0.33]
-            // The pull on the leg turns the pelvis first. The chest follows it.
             let hip = 1.72 * roll, chest = aligned ? hip : 1.66 * simd_smoothstep(0, 1, roll) * 0.4 + 1.66 * roll * 0.6
             pose.hips = [0.42, simd_length(V2(0.184 * sin(hip), 0.088 * cos(hip))), -0.17 * roll]
             pose.pelvis = dip(-0.11 * roll) * turned(hip)
@@ -57,14 +43,12 @@ enum RecoveryPoses {
             return pose
         }
 
-        /// The arm slides along the floor. The elbow bends first, so the hand does not go far from the body.
         private func near(_ pose: inout BodyPose) {
             let shoulder = BodyJoints(pose, rig: .adult).position("upperarm01_L"), start = pose.left
             let side = simd_mix(0.25, 1.84, arm), bent = side + 1.28 * simd_smoothstep(0, 0.6, arm)
             func floor(_ angle: Float) -> V3 { [cos(angle), 0, -sin(angle)] }
             var elbow = shoulder + floor(side) * 0.252, wrist = elbow + floor(bent) * fore
             (elbow.y, wrist.y) = (0.048, 0.046)
-            // During the turn, the hand and the elbow stay on their places.
             elbow = simd_mix(elbow, [-0.07, 0.048, -0.455], V3(repeating: min(1, 3 * roll)))
             wrist = simd_mix(wrist, [-0.305, 0.046, -0.47], V3(repeating: min(1, 3 * roll)))
             let free = simd_smoothstep(0, 0.12, arm), up = simd_smoothstep(0, 0.6, arm)
@@ -74,11 +58,9 @@ enum RecoveryPoses {
 
         private func legs(_ pose: inout BodyPose) {
             let flat = P.yaw(.pi / 2), start = pose.rightFoot, side = turned(1.60 * roll + 0.02)
-            // The foot goes along the floor to its place below the knee.
             let ankle = simd_mix(start.ankle, V3(0.81, 0.094, 0.135), V3(repeating: knee))
             pose.rightFoot = .init(ankle: ankle, turn: simd_slerp(start.turn, flat, simd_smoothstep(0, 0.7, knee)), knee: simd_mix(V3(0, 1, 0.4), V3(0, 1, 0.05), V3(repeating: knee)))
             if roll > 0 {
-                // From the bent knee on, the thigh falls to the helper and the shin follows it above the other leg.
                 let from = BodyJoints(P.patientWithKnee, rig: .adult), hip = pose.hips + pose.pelvis.act([-0.11, 0, 0])
                 let high = simd_normalize(from.position("lowerleg01_R") - from.position("upperleg01_R")), low = simd_normalize(from.position("foot_R") - from.position("lowerleg01_R"))
                 func swing(_ a: V3, _ b: V3) -> V3 { simd_slerp(BodyPose.level, simd_quatf(from: a, to: simd_normalize(b)), roll).act(a) }
@@ -90,7 +72,6 @@ enum RecoveryPoses {
                                   knee: simd_mix(still.knee, V3(0, 0.05, -1), V3(repeating: max(roll, min(1, 4 * loose)))))
         }
 
-        /// The back of the hand lies on the cheek and stays there during the turn.
         private func far(_ pose: inout BodyPose) {
             guard cheek > 0 else { return }
             let start = pose.right, joints = BodyJoints(pose, rig: .adult), head = joints.turn("head")
@@ -102,18 +83,14 @@ enum RecoveryPoses {
         }
     }
 
-    /// A point on the skin of the left cheek in the rest pose of the model.
     static let cheek = V3(0.072, 1.550, -0.004)
-    /// The distance from the wrist to the part of the hand that touches the cheek. The mouth stays free, because the wrist is below the jaw.
     static let knuckles: Float = 0.110
 
-    /// A hand with the middle of its palm on a point.
     static func palm(_ point: V3, _ fingers: V3, _ palm: V3, elbow: V3, curl: Float = 0.3, thumb: Float = 0.2) -> BodyPose.Hand {
         let along = simd_normalize(fingers), out = simd_normalize(palm - along * simd_dot(palm, along))
         return .init(wrist: point - along * 0.075 - out * 0.024, fingers: along, palm: out, elbow: elbow, curl: SIMD8(0.15, curl, curl, curl, curl, 0, 0, 0), thumb: thumb)
     }
 
-    /// The helper takes the wrist of the far arm from above. On the way, the palm goes to the palm of the patient and holds the hand at the cheek.
     static func holdFar(_ patient: BodyPose, _ cheek: Float) -> BodyPose.Hand {
         let hand = patient.right, along = simd_normalize(hand.fingers)
         let above = palm(hand.wrist + [0, 0.044, 0], [-0.35, -0.15, 1], [0, -1, -0.15], elbow: [-1, 0.4, -0.3], curl: 0.35, thumb: 0.5)
@@ -121,13 +98,11 @@ enum RecoveryPoses {
         return .mix(above, against, simd_smoothstep(0.05, 0.7, cheek))
     }
 
-    /// The right hand has the forearm of the near arm above the wrist, the left hand is at the elbow.
     static func holdNear(_ patient: BodyJoints) -> (left: BodyPose.Hand, right: BodyPose.Hand) {
         (palm(patient.position("lowerarm01_L") + [0.02, 0.070, -0.01], [-0.35, 0.2, 1], [0, -1, 0.2], elbow: [1, 0.4, -0.3], curl: 0.22, thumb: 0.4),
          palm(simd_mix(patient.position("wrist_L"), patient.position("lowerarm01_L"), V3(repeating: 0.25)) + [0, 0.048, 0], [0.1, -0.2, 1], [0, -1, -0.2], elbow: [-1, 0.4, -0.3], curl: 0.35, thumb: 0.5))
     }
 
-    /// The hands are on both sides of the head, with the fingers along the neck. The helper is behind the head.
     static func holdHead(_ patient: BodyJoints) -> (left: BodyPose.Hand, right: BodyPose.Hand) {
         func hand(_ side: Float) -> BodyPose.Hand {
             palm(patient.point("head", [0.082 * side, 1.575, -0.052]), patient.turn("head").act([0.02 * side, -1, -0.16]), patient.turn("head").act([-side, 0, 0.25]),
@@ -136,7 +111,6 @@ enum RecoveryPoses {
         return (hand(1), hand(-1))
     }
 
-    /// On the side: the right hand is on the forehead and two fingers of the left hand lift the chin.
     static func openAirway(_ pose: inout BodyPose, _ patient: BodyJoints) {
         let head = patient.turn("head"), out = head.act([0, 0, 1]), chin = head.act([0, -1, 0]), up = head.act([-1, 0, 0])
         pose.right = palm(patient.point("head", P.Face.adult.forehead + [0, 0.012, 0]), -up - chin * 0.2, -out, elbow: [-1, 0.5, -0.3], curl: 0.12, thumb: 0.2)
@@ -145,7 +119,6 @@ enum RecoveryPoses {
         pose.left.wrist = joints.position("wrist_L") + patient.point("head", P.Face.adult.chin) + chin * 0.009 - tips
     }
 
-    /// The hand is on the far knee. While the knee falls to the helper, the hand goes from the kneecap to the outer side.
     static func holdKnee(_ patient: BodyJoints, _ roll: Float) -> BodyPose.Hand {
         let share = simd_smoothstep(0.1, 0.8, roll), knee = patient.turn("lowerleg01_R")
         let point = simd_mix(V3(-0.150, 0.555, 0.035), V3(-0.232, 0.555, -0.020), V3(repeating: share))
@@ -153,7 +126,6 @@ enum RecoveryPoses {
         return palm(patient.point("lowerleg01_R", point), knee.act(fingers), knee.act(simd_normalize(into)), elbow: [1, 0.3, -0.3], curl: 0.6, thumb: 0.5)
     }
 
-    /// Kneel and lean until both hands reach their places. A hand without a place lies on the thigh.
     static func helper(_ x: Float, knees: Float, back: Float = 0.06, turn: Float = 0, left: BodyPose.Hand? = nil, right: BodyPose.Hand? = nil, look: V3, least: Float = 0.25) -> BodyPose {
         func pose(_ lean: Float) -> BodyPose {
             var pose = P.kneel(x, knees: knees, back: back, lean: lean, chest: P.yaw(turn * min(1, lean)) * P.tilt(lean))
@@ -165,7 +137,6 @@ enum RecoveryPoses {
             let joints = BodyJoints(pose, rig: .adult)
             return max(left.map { simd_distance(joints.position("upperarm01_L"), $0.wrist) } ?? 0, right.map { simd_distance(joints.position("upperarm01_R"), $0.wrist) } ?? 0)
         }
-        // The first lean that brings the shoulders near enough. A larger one can go past a near hand.
         var high = least
         while high < 1.6, far(pose(high)) > 0.455 { high += 0.1 }
         if high > least {
@@ -177,7 +148,6 @@ enum RecoveryPoses {
         }
         var found = pose(high)
         let joints = BodyJoints(found, rig: .adult), eyes = joints.point("head", [0, 1.60, 0.05]), way = look - eyes
-        // A far lean takes a free hand off the thigh.
         for side in BodyPose.Side.allCases where (side == .left ? left : right) == nil {
             let shoulder = joints.position("upperarm01" + side.suffix), arm = found[side].wrist - shoulder
             found[side].wrist = shoulder + arm * min(1, 0.45 / simd_length(arm))
@@ -186,8 +156,6 @@ enum RecoveryPoses {
         return found
     }
 
-    /// A helper who kneels behind the head and looks along the body.
-    /// Without a patient, the hands lie on the thighs.
     static func behind(_ patient: BodyJoints?) -> BodyPose {
         let turn = P.yaw(.pi / 2), back = turn.inverse, knees: Float = -0.66
         guard let patient else { return P.kneel(0, knees: knees, back: 0.24, lean: 0.35, head: P.tilt(0.8)).placed(turn, .zero) }
@@ -202,12 +170,10 @@ enum RecoveryPoses {
 }
 
 extension CPRPoses {
-    /// The far knee is up and the foot is flat on the floor.
     static let patientWithKnee = RecoveryPoses.Patient(knee: 1).pose
 }
 
 extension VisualScene {
-    /// The examples of the guide for a person who breathes, but does not respond.
     var recoveryStory: SceneStory? {
         switch self {
         case .infantHold: RecoveryStories.infant
@@ -237,19 +203,16 @@ enum RecoveryStories {
                           + zip(looks, helpers).map { ScenePerson(look: $0, pose: $1, expression: .attention) }, focus: focus, point: point)
     }
 
-    /// Even, quiet breaths.
     private static func breaths(_ count: Int) -> SceneCycle {
         SceneCycle { stage, part in stage.people[0].breath = 0.5 - 0.5 * cos(2 * .pi * Float(count) * part) }
     }
 
-    /// A helper who moves with the patient. The trunk goes through solved poses, and the hands keep their contacts.
     private struct Guide {
         let person: Int
         let body: @Sendable (Patient) -> BodyPose
         let hands: @Sendable (inout BodyPose, Patient, BodyPose, BodyJoints) -> Void
     }
 
-    /// Move the patient by the hands of the helpers.
     private static func move(_ story: inout SceneStory, _ travel: Float, hold: Float = 0, _ caption: String.LocalizationValue?, _ from: Patient, _ to: Patient, steps: Int = 1, by guides: [Guide],
                              _ change: (inout SceneStage) -> Void = { _ in }) {
         story.helpersMovePatient = true
@@ -270,8 +233,6 @@ enum RecoveryStories {
         }
     }
 
-    // MARK: The near arm
-
     static let arm: SceneStory = {
         let loose = Patient(loose: 1), flat = Patient(), placed = Patient(arm: 1), scene = VisualScene.recoveryArm
         @Sendable func legs(_ patient: BodyJoints) -> (left: BodyPose.Hand, right: BodyPose.Hand) {
@@ -287,7 +248,6 @@ enum RecoveryStories {
             return R.helper(0.17 - 0.05 * patient.arm, knees: -0.76, left: hands.left, right: hands.right, look: joints.position("lowerarm01_L"))
         }, hands: { body, _, _, joints in (body.left, body.right) = R.holdNear(joints) })
 
-        // The glasses and the object from the pocket keep their place in the hand.
         let joints = flat.joints, eyes = joints.point("head", [0, 1.592, 0.071]), turn = joints.turn("head"), pocket = V3(0.475, 0.140, -0.135), tucked = simd_quatf(angle: -0.75, axis: [1, 0, 0])
         func carry(_ pose: BodyPose, _ side: BodyPose.Side, _ center: V3, _ turn: simd_quatf) -> SceneProp.Place {
             let joints = BodyJoints(pose, rig: .adult), name = "wrist" + side.suffix, hand = joints.turn(name).inverse
@@ -304,7 +264,6 @@ enum RecoveryStories {
         let take = R.helper(0.02, knees: -0.52, right: pinch(.right, near, [-0.45, -0.62, 0.64], [0.2, -0.75, -0.6]), look: eyes)
         let aside = V3(-0.52, 0.022, -0.16), put = R.helper(-0.16, knees: -0.56, right: pinch(.right, aside + [0.06, 0.01, 0], [-0.55, -0.65, 0.5], [0, -0.7, -0.7]), look: aside)
         let grip = V3(-0.05, 0.012, -0.01), search = R.helper(0.28, knees: -0.56, left: pinch(.left, pocket + grip, [0.45, -0.62, 0.64], [-0.2, -0.75, -0.6]), look: pocket)
-        // The object lies beside the helper, out of the way of the turn.
         let away = V3(0.54, 0.014, -0.66), drop = R.helper(0.28, knees: -0.76, back: 0.24, left: pinch(.left, away + grip, [0.55, -0.70, 0.45], [0, -0.6, -0.8]), look: away)
 
         var first = stage(loose, P.kneel(0.88, knees: -0.66, back: 0.2, lean: 0.25), point: loose.joints.position("lowerleg01_L"), focus: shot(scene, [0.42, 0.34, -0.24], 0.92, yaw: -0.10, up: 0.55))
@@ -347,9 +306,6 @@ enum RecoveryStories {
         return story
     }()
 
-    // MARK: The far arm and the far knee
-
-    /// The right hand of the helper holds the far hand, the left hand is on the far knee.
     private static func side(_ person: Int, knee: Bool, _ place: @escaping @Sendable (Patient) -> (x: Float, knees: Float)) -> Guide {
         Guide(person: person, body: { patient in
             let pose = patient.pose, joints = BodyJoints(pose, rig: .adult), place = place(patient)
@@ -383,11 +339,9 @@ enum RecoveryStories {
         return story
     }()
 
-    /// The person lies on the side. Both hands of the helper move the upper leg to a right angle.
     private static func bend(_ person: Int) -> Guide {
         @Sendable func hold(_ patient: BodyJoints) -> (left: BodyPose.Hand, right: BodyPose.Hand) {
             let knee = patient.position("lowerleg01_R"), foot = patient.position("foot_R")
-            // The hand at the knee follows the slope of the thigh.
             let thigh = simd_normalize(patient.position("upperleg01_R") - knee), out = simd_normalize(V3(0, 1, 0) - thigh * thigh.y)
             return (R.palm(simd_mix(knee, foot, V3(repeating: 0.55)) + [0, 0.078, 0], [0.15, -0.05, 1], [0, -1, -0.05], elbow: [1, 0.4, -0.3], curl: 0.12, thumb: 0.8),
                     R.palm(knee + thigh * 0.05 + out * 0.092, thigh, -out, elbow: [-1, 0.4, -0.3], curl: 0.08, thumb: 0.8))
@@ -398,7 +352,6 @@ enum RecoveryStories {
         }, hands: { body, _, _, joints in (body.left, body.right) = hold(joints) })
     }
 
-    /// A helper on the knees goes to a pose in short steps.
     private static func walk(_ story: inout SceneStory, _ travel: Float, hold: Float = 0, _ person: Int = 1, to pose: BodyPose, _ change: (inout SceneStage) -> Void = { _ in }) {
         let start = story.beats[story.beats.count - 1].stage, from = start.people[person].pose, way = pose.hips - from.hips
         let steps = max(1, Int((simd_length(V3(way.x, 0, way.z)) / 0.30).rounded(.up)))
@@ -419,8 +372,6 @@ enum RecoveryStories {
             change(&$0)
         }
     }
-
-    // MARK: The turn
 
     static let roll: SceneStory = {
         let ready = Patient(arm: 1, cheek: 1, knee: 1), scene = VisualScene.recoveryRoll
@@ -461,8 +412,6 @@ enum RecoveryStories {
         return story
     }()
 
-    // MARK: The turn after an injury
-
     static let aligned: SceneStory = {
         let scene = VisualScene.alignedRoll, first = Patient(aligned: true), arm = Patient(arm: 1, aligned: true), cheek = Patient(arm: 1, cheek: 1, aligned: true)
         let ready = Patient(arm: 1, cheek: 1, knee: 1, aligned: true), turned = Patient(arm: 1, cheek: 1, knee: 1, roll: 1, aligned: true), angled = Patient(arm: 1, cheek: 1, knee: 1, roll: 1, angle: 1, aligned: true)
@@ -493,8 +442,6 @@ enum RecoveryStories {
         }
         walk(&story, 2, hold: 0.1, 2, to: bend(2).body(turned))
         move(&story, 1.6, hold: 0.2, nil, turned, angled, steps: 2, by: [bend(2)])
-        // The view goes to the front, because the face and the open airway are what the helpers watch.
-        // It goes around the feet and a little higher on the way. On the other way, the back of the first helper hides the head.
         let start = story.beats[story.beats.count - 1].stage
         var front = start
         front.people[2].pose = R.helper(0.40, knees: -0.88, back: 0.24, look: turned.joints.position("head"), least: 0.3)
@@ -511,8 +458,6 @@ enum RecoveryStories {
         story.mirror = true
         return story
     }()
-
-    // MARK: The checks
 
     static let breathing: SceneStory = {
         let scene = VisualScene.recoveryBreathing, mouth = P.tilted.point("head", P.mouth), knees: Float = -0.36
@@ -533,7 +478,6 @@ enum RecoveryStories {
             $0.focus = shot(scene, [-0.02, 0.26, -0.14], 0.50, yaw: 0.45, up: 0.34)
         }
         story.go(6.4, hold: 0.4, "While you call, watch the chest, listen and feel for airflow for up to 10 seconds.", cycle: breaths(2))
-        // The head sinks a little, so that the second opening is visible.
         story.go(1.4, hold: 0.1) {
             $0.people[0].pose = person(0.16)
             $0.people[1].pose = ChildPoses.hold(BodyJoints(person(0.16), rig: .adult), .adult, knees: knees)
@@ -578,14 +522,10 @@ enum RecoveryStories {
         return story
     }()
 
-    // MARK: The infant
-
     static let infant: SceneStory = {
         let scene = VisualScene.infantHold
-        // At 0 the head is as high as the hips. At 1 it is about 5 cm lower.
         @Sendable func baby(_ low: Float) -> BodyPose {
             var pose = ChildPoses.infant(back: 0.06)
-            // The legs hang down over the arm and the near hand lies on the body.
             for side in BodyPose.Side.allCases {
                 pose[foot: side].ankle = pose.hips + V3(0.135, -0.015, -0.052 * side.sign)
                 pose[foot: side].knee = [0, 1, -0.35 * side.sign]

@@ -1,7 +1,6 @@
 import CoreLocation
 import SwiftUI
 
-/// The streets and houses that agree with the search.
 struct AddressRows: View {
     private struct Query: Equatable {
         let area: String
@@ -53,7 +52,6 @@ struct AddressRows: View {
         } header: { Text(app.text("Addresses", table: "Navigation")) }
             .task(id: Query(area: area.id, search: search, latitude: start.latitude, longitude: start.longitude)) {
                 guard let addresses = area.addresses else { return }
-                // A new letter cancels this task, so only the last text starts a search.
                 try? await Task.sleep(for: .milliseconds(150))
                 guard !Task.isCancelled else { return }
                 let search = search
@@ -86,7 +84,6 @@ private struct AddressNote: View {
     }
 }
 
-/// A street with its house numbers.
 struct StreetView: View {
     @Environment(\.appLocale) private var app
     let model: MapModel
@@ -170,6 +167,5 @@ private struct AddressActions: View {
 }
 
 extension AppLocale {
-    /// Each country writes the number at its own side of the street. The order of the data is not known, so a comma separates them.
     func address(_ street: Street, _ house: House?) -> String { [street.name(language), house?.number].compactMap(\.self).joined(separator: ", ") }
 }

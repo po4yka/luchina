@@ -117,7 +117,6 @@ struct Batch: Identifiable, Codable, Equatable {
         history = [Movement(.receipt, amount: amount, date: date)]
     }
 
-    /// A batch is the receipt of one lot. Replenishment creates a separate lot.
     private var balance: Double? {
         guard let first = history.first, first.kind == .receipt, first.amount.isStockNumber else { return nil }
         var remaining = Int64((first.amount * 1000).rounded())
@@ -157,7 +156,6 @@ struct Purchase: Identifiable, Codable, Equatable {
     var cost: Double?
     var currency: String?
     var bought = false
-    /// Linked quantities cover part of the current gap until receipt or removal.
     var linked = false
 
     var valid: Bool {
@@ -167,7 +165,6 @@ struct Purchase: Identifiable, Codable, Equatable {
     }
 }
 
-/// What the user confirmed for a barcode. It has no date, because each package has its own.
 struct KnownProduct: Codable, Equatable, Identifiable {
     let code: String
     var item: StockItem
@@ -178,12 +175,10 @@ struct KnownProduct: Codable, Equatable, Identifiable {
 }
 
 struct ConsumerRate: Codable, Equatable, Identifiable {
-    /// The ID of a member or a pet.
     let id: UUID
     let value: Double
 }
 
-/// Rates by position from versions 3 and 4. A position does not identify a person.
 struct PositionalUse: Codable, Equatable {
     let people: [Double]
     let pets: [Double]
@@ -198,7 +193,6 @@ struct PositionalUse: Codable, Equatable {
 struct IndividualUse: Codable, Equatable {
     var rates: [ConsumerRate]
     var needsReview: Bool?
-    /// Old rates without a certain match. The rate form shows them until the next save.
     var unlinked: PositionalUse?
 
     var valid: Bool {
@@ -214,7 +208,6 @@ struct Inventory: Codable, Equatable {
     var batches: [Batch] = []
     var purchases: [Purchase] = []
     var individual: [Category: IndividualUse] = [:]
-    /// No value before the user saves the first barcode.
     private(set) var products: [KnownProduct]?
 
     var valid: Bool {

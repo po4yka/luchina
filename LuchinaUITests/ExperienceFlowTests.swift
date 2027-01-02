@@ -5,7 +5,6 @@ import XCTest
 final class ExperienceFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    /// A widget, a control or Siri can ask while a private screen and Settings are open.
     func testASystemRequestLocksThePlanAndClosesSettings() throws {
         launch("en-GE", arguments: ["-simulateLight"])
         app.tabBars.buttons["Supplies"].tap()
@@ -15,7 +14,6 @@ final class ExperienceFlowTests: XCTestCase {
         app.navigationBars.buttons["Settings"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].appears())
         request("light")
-        // The question protects unsaved text. "Cancel" closes nothing.
         XCTAssertTrue(app.alerts.buttons["Cancel"].appears(timeout: 12))
         capture("Question above Settings")
         app.alerts.buttons["Cancel"].tap()
@@ -27,7 +25,6 @@ final class ExperienceFlowTests: XCTestCase {
         request("urgent")
         XCTAssertTrue(app.buttons["public.close"].appears(timeout: 12))
         XCTAssertFalse(app.switches["light.steady"].firstMatch.exists)
-        // A request must not stop a rhythm for CPR.
         tap(app.buttons["guide.cpr-adult"].firstMatch)
         for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { app.buttons["guide.next"].tap() }
         tap(app.buttons["guide.rhythm"])
@@ -44,14 +41,12 @@ final class ExperienceFlowTests: XCTestCase {
         app.tabBars.buttons["Supplies"].tap()
         XCTAssertTrue(app.buttons["private.unlock"].appears())
 
-        // A public function also works before the first setup.
         launch("setup", arguments: ["-simulateLight"])
         XCTAssertTrue(app.buttons["setup.continue"].appears(timeout: 12))
         app.open(try XCTUnwrap(URL(string: "luchina-function:/light")))
         XCTAssertTrue(app.switches["light.steady"].firstMatch.appears(timeout: 12))
         app.buttons["function.close"].tap()
         XCTAssertTrue(app.buttons["setup.continue"].appears())
-        // The request closes the urgent guides of the setup.
         app.buttons["public.urgent"].firstMatch.tap()
         XCTAssertTrue(app.buttons["public.close"].appears())
         request("light")
@@ -64,14 +59,12 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No saved map"].appears(timeout: 12))
     }
 
-    /// The answers about the door decide if the fridge has a time to show.
     func testTheFridgeTimerFollowsTheDoor() {
         launch("en-GE")
         request("fridge")
         let start = app.buttons["fridge.start"]
         let clear = app.buttons["fridge.clear"]
         XCTAssertTrue(app.descendants(matching: .any)["fridge.warning"].firstMatch.appears(timeout: 12))
-        // An earlier failed run can leave an entry.
         if !start.exists { clearFridge() }
         XCTAssertTrue(app.reach(start))
         start.tap()
@@ -82,7 +75,6 @@ final class ExperienceFlowTests: XCTestCase {
         let shown = app.descendants(matching: .any)["timer.shown"].firstMatch
         XCTAssertTrue(shown.appears())
 
-        // The timer belongs to iOS, so it stays after the app stops.
         app.terminate()
         launch("en-GE")
         request("fridge")
@@ -96,7 +88,6 @@ final class ExperienceFlowTests: XCTestCase {
         clearFridge()
         app.buttons["function.close"].tap()
 
-        // The other timer opens its tool too.
         request("departure")
         XCTAssertTrue(app.descendants(matching: .any)["departure.warning"].firstMatch.appears(timeout: 12))
     }
@@ -118,12 +109,10 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["fridge.start"].appears())
     }
 
-    /// At the top of the list, one more swipe closes the sheet.
     private func scrollUp(to element: XCUIElement) {
         for _ in 0 ..< 6 where !(element.exists && element.isHittable) { app.swipeDown() }
     }
 
-    /// The urgent widget on the lock screen brings the app back. The background already closed the plan, so there is no question.
     func testUrgentRequestAfterTheBackgroundHasNoQuestion() {
         launch("en-GE")
         app.navigationBars.buttons["Settings"].tap()
@@ -134,7 +123,6 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["public.close"].appears(timeout: 12))
         XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Settings"].exists)
 
-        // Here the request arrives before the app is active. The guides replace the step that returns after a call.
         app.openBurnsFromUrgent()
         app.buttons["guide.next"].tap()
         XCTAssertTrue(app.secondStep.appears())
@@ -147,7 +135,6 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.secondStep.appears(timeout: 8))
     }
 
-    /// The search shows a record of the plan above the tabs, and its field can contain a name.
     func testASystemRequestClosesARecordFromTheSearch() throws {
         launch("en-001", arguments: ["-trustedPeer", "-simulateLight"])
         app.tabBars.buttons["Family"].tap()
@@ -158,7 +145,6 @@ final class ExperienceFlowTests: XCTestCase {
         app.searchFields.firstMatch.typeText("ben\n")
         tap(any("search.plan"))
         XCTAssertTrue(app.buttons["search.close"].appears())
-        // The guides are now one more screen above the record.
         tap(app.buttons["public.urgent"].firstMatch)
         XCTAssertTrue(app.buttons["public.close"].appears())
         request("light")
@@ -177,18 +163,15 @@ final class ExperienceFlowTests: XCTestCase {
         capture("Search after the request")
     }
 
-    /// The search of the iPhone and Siri can ask for a guide while another guide or the plan is open.
     func testASystemRequestOpensAGuide() {
         launch("en-GE")
         requestGuide("cpr-adult")
         for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { tap(app.buttons["guide.next"]) }
         tap(app.buttons["guide.rhythm"])
         XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
-        // The same guide is open, so its rhythm must continue.
         requestGuide("cpr-adult")
         XCTAssertFalse(app.alerts.firstMatch.appears(timeout: 2))
         XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
-        // The question names the other guide.
         requestGuide("burns")
         XCTAssertTrue(app.alerts["Burns and scalds"].appears(timeout: 12))
         capture("Question before another guide")
@@ -220,7 +203,6 @@ final class ExperienceFlowTests: XCTestCase {
         element.tap()
     }
 
-    /// Asks the running app, as a control or Siri does. `app.open` starts the app again.
     private func request(_ function: String) { notify_post("luchina.function." + function) }
 
     private func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
@@ -232,7 +214,6 @@ final class ExperienceFlowTests: XCTestCase {
         add(shot)
     }
 
-    /// Each step has a way out, and Urgent opens above the tour and returns to it.
     func testTourKeepsUrgentAndSkipOnEachStep() {
         launch("ru-GE", large: true, arguments: ["-showTour"])
         XCTAssertTrue(any("tour.title").appears(timeout: 12))
@@ -244,14 +225,12 @@ final class ExperienceFlowTests: XCTestCase {
         while app.buttons["tour.next"].exists, steps < 10 {
             XCTAssertTrue(app.buttons["tour.skip"].isHittable && app.buttons["public.urgent"].firstMatch.isHittable, "\(steps)")
             capture("Tour-\(steps)")
-            // A scrolled step must not hide the title of the next step.
             app.swipeUp()
             app.buttons["tour.next"].tap()
             XCTAssertGreaterThan(any("tour.title").frame.minY, app.buttons["public.urgent"].firstMatch.frame.maxY)
             steps += 1
         }
         XCTAssertGreaterThanOrEqual(steps, 5)
-        // The last step opens the optional setup without a household entry.
         app.buttons["tour.setup"].tap()
         XCTAssertTrue(any("prepare.household").appears())
         capture("Preparation")
@@ -263,7 +242,6 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(any("settings.tour").appears())
     }
 
-    /// The screen needs no plan and no network. The current country is first, then the travel destination.
     func testSatelliteScreenWorksWithALockedPlan() {
         launch(#"v2:{"homeRegion":"GE","language":"en","region":"GE","travelRegions":["US"]}"#)
         tap(any("now.readiness"))
@@ -279,7 +257,6 @@ final class ExperienceFlowTests: XCTestCase {
         step.tap()
         XCTAssertTrue(step.shows("Done"))
         capture("Satellite-steps")
-        // The mark stays after the screen closes.
         back()
         tap(any("readiness.satellite"))
         XCTAssertTrue(app.reach(step))
@@ -335,7 +312,6 @@ final class ExperienceFlowTests: XCTestCase {
             XCTAssertTrue(app.reach(any("outage.unknown")), locale)
             XCTAssertFalse(any("outage.save").exists)
             capture("Outage-" + locale)
-            // A full swipe can move the field from below the tab bar to behind the navigation bar.
             let reserve = app.textFields["outage.reserve"]
             for _ in 0 ..< 12 {
                 if reserve.exists, reserve.isHittable, reserve.frame.midY < app.frame.height * 0.8 { break }
@@ -348,7 +324,6 @@ final class ExperienceFlowTests: XCTestCase {
         }
     }
 
-    /// A locked plan shows only public lines in the mode that the user selected. The simple view keeps Urgent and asks to unlock for the plan.
     func testLockedModeAndSimpleView() {
         launch("en-GE")
         XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
@@ -368,7 +343,6 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["private.unlock"].appears())
         app.buttons["private.unlock"].tap()
         XCTAssertTrue(app.buttons["private.unlock"].disappears())
-        // The end of a guide with a rhythm locks the plan. Urgent must stay open above the private screen.
         tap(app.buttons["public.urgent"].firstMatch)
         tap(app.buttons["guide.cpr-adult"])
         for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { app.buttons["guide.next"].tap() }
@@ -383,7 +357,6 @@ final class ExperienceFlowTests: XCTestCase {
         back()
         tap(any("simple.urgent"))
         XCTAssertTrue(app.navigationBars["Urgent"].appears())
-        // The rhythm hides the plan. It must not cover its own guide.
         tap(app.buttons["guide.cpr-adult"])
         for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { app.buttons["guide.next"].tap() }
         tap(app.buttons["guide.rhythm"])
@@ -394,11 +367,12 @@ final class ExperienceFlowTests: XCTestCase {
         app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["public.close"].disappears())
         tap(any("simple.off"))
+        XCTAssertTrue(any("simple.off").disappears())
+        scrollUp(to: app.buttons["now.mode"])
         tap(app.buttons["now.mode"])
         XCTAssertTrue(app.buttons["Evacuation"].appears())
     }
 
-    /// The buttons on Now open the map, also before the user opened its tab.
     func testMapFunctionsOpenFromNow() throws {
         let server = try PackageServer()
         func sample(_ name: String, _ type: String) throws -> Data {
@@ -412,11 +386,9 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["shortcut.water"].exists)
         app.tabBars.buttons.element(boundBy: 3).tap()
         for id in ["map.packages", "packages.check", "package.map.andorra", "package.download"] { tap(app.buttons[id]) }
-        // The map can replace the screen of the packages, or stay below it.
         if !app.buttons["map.places"].appears(timeout: 30) { back() }
         XCTAssertTrue(app.buttons["map.places"].appears())
         server.stop()
-        // After a new start, the map is not open.
         app.terminate()
         app.launch()
         XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
@@ -426,7 +398,6 @@ final class ExperienceFlowTests: XCTestCase {
         tap(app.buttons["place.show"])
         XCTAssertTrue(any("map.drawn").appears(timeout: 30))
         capture("Hospital-on-map")
-        // Another screen above the map must not stay between the map and the list.
         tap(app.buttons["map.options"])
         XCTAssertTrue(app.buttons["map.points"].appears())
         app.tabBars.buttons.element(boundBy: 0).tap()

@@ -2,24 +2,18 @@ import CoreLocation
 import Foundation
 import zlib
 
-/// The part of the PMTiles header that the map needs. https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md
 struct TileHeader: Equatable, Sendable {
     let zooms: ClosedRange<Int>
     let west: Double, south: Double, east: Double, north: Double
-    /// The root directory, the metadata, the leaf directories and the tiles.
     let sections: [Range<UInt64>]
 
-    /// The type and the compression of the tiles, as the header stores them.
     enum Tiles { case vector, webP }
 
-    /// - Parameter size: the size of the complete file.
     init(_ data: Data, size: Int, tiles: Tiles = .vector) throws(PackageError) {
         let bytes = [UInt8](data.prefix(127))
-        // Version 3 with a gzip directory. Vector tiles have gzip too, and WebP tiles have no more compression.
         let (compression, type): (UInt8, UInt8) = tiles == .vector ? (2, 1) : (1, 4)
         guard bytes.count == 127, bytes.starts(with: Array("PMTiles".utf8)), bytes[7] == 3, bytes[97] == 2, bytes[98] == compression, bytes[99] == type,
               bytes[100] <= bytes[101], bytes[101] <= 22 else { throw .invalid }
-        // The root directory, the metadata, the leaf directories and the tiles must be in the file.
         var sections: [Range<UInt64>] = []
         for start in stride(from: 8, to: 72, by: 16) {
             func number(_ start: Int) -> UInt64 { (0 ..< 8).reduce(0) { $0 | UInt64(bytes[start + $1]) << (8 * $1) } }
@@ -38,12 +32,10 @@ struct TileHeader: Equatable, Sendable {
 
     var center: CLLocationCoordinate2D { .init(latitude: (south + north) / 2, longitude: (west + east) / 2) }
 
-    /// The area that both boxes contain, in square degrees.
     func overlap(_ other: Self) -> Double {
         max(0, min(east, other.east) - max(west, other.west)) * max(0, min(north, other.north) - max(south, other.south))
     }
 
-    /// The zoom level that shows the complete area in a view. The world has a width of 512 points at level 0.
     func zoomToFit(width: Double, height: Double) -> Double {
         func y(_ latitude: Double) -> Double { asinh(tan(max(-85, min(85, latitude)) * .pi / 180)) / (2 * .pi) }
         let zoom = log2(min(width / 512 / ((east - west) / 360), height / 512 / max(1e-9, y(north) - y(south))))
@@ -55,17 +47,12 @@ struct TileHeader: Equatable, Sendable {
     }
 }
 
-/// Reads the metadata and the directories of an archive before MapLibre does.
-///
-/// MapLibre reserves memory for each length in the file, unpacks each block completely and reads nested metadata without a limit.
-/// A wrong value can thus end the app. `build-map.py` checks the unpacked size of each tile, because the app cannot read all tiles at each start.
 struct TileCheck {
     static let mapPath = "map.pmtiles"
 
     static let tileLimit: UInt64 = 2 << 20
     private static let metadataLimit = 4 << 20
     private static let directoryLimit = 32 << 20
-    /// MapLibre reads these values from the metadata and not from the header. `tiles` can name a server or another file.
     private static let refused = ["tiles", "bounds", "center", "minzoom", "maxzoom", "scheme", "encoding"]
 
     private let file: FileHandle
@@ -84,7 +71,6 @@ struct TileCheck {
     private static func run(_ file: FileHandle, _ header: TileHeader) throws {
         var check = Self(file: file, header: header)
         if !header.sections[1].isEmpty {
-            // This reader refuses deep nesting.
             let metadata = try JSONSerialization.jsonObject(with: check.unpack(header.sections[1], limit: metadataLimit)) as? [String: Any]
             guard let metadata, refused.allSatisfy({ metadata[$0] == nil }) else { throw PackageError.invalid }
         }
@@ -112,7 +98,6 @@ struct TileCheck {
                 }
                 throw PackageError.invalid
             }
-            // Each entry has at least four bytes.
             let count = Int(try number(UInt64(bytes.count / 4)))
             var tile: UInt64 = 0
             for _ in 0 ..< count {
@@ -132,7 +117,6 @@ struct TileCheck {
                 guard length > 0, length <= size, start <= size - length else { throw PackageError.invalid }
                 end = start + length
                 if isLeaf[entry] {
-                    // Two entries cannot have the same directory, so the work has a limit.
                     leafBytes += length
                     guard leafBytes <= size, depth < 3 else { throw PackageError.invalid }
                     next.append(section.lowerBound + start ..< section.lowerBound + start + length)
@@ -150,7 +134,6 @@ struct TileCheck {
         try file.seek(toOffset: range.lowerBound)
         guard var packed = try file.read(upToCount: range.count), packed.count == range.count else { throw PackageError.invalid }
         var stream = z_stream()
-        // 31 means the gzip format.
         guard inflateInit2_(&stream, 31, ZLIB_VERSION, Int32(MemoryLayout<z_stream>.size)) == Z_OK else { throw PackageError.invalid }
         defer { inflateEnd(&stream) }
         var result = Data()
@@ -175,7 +158,6 @@ struct TileCheck {
     }
 }
 
-/// An installed package with satellite images. The map shows them below its streets and names.
 struct SavedImages: Equatable, Sendable {
     static let tilesPath = "images.pmtiles"
 

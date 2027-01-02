@@ -1,9 +1,7 @@
 import CoreLocation
 import Foundation
 
-/// One measured position.
 struct Fix: Equatable, Sendable {
-    /// A worse position cannot tell if a person is on the way.
     static let goodAccuracy = 50.0
 
     let latitude: Double
@@ -18,7 +16,6 @@ struct Fix: Equatable, Sendable {
 }
 
 extension CLLocationCoordinate2D {
-    /// The direction to the other point in degrees from north.
     func bearing(to other: Self) -> Double {
         let (a, b) = (latitude * .pi / 180, other.latitude * .pi / 180)
         let turn = (other.longitude - longitude) * .pi / 180
@@ -27,12 +24,9 @@ extension CLLocationCoordinate2D {
     }
 }
 
-/// A line on the ground with the distance of each point from the start.
 struct PathLine: Sendable {
     struct Match: Equatable, Sendable {
-        /// The distance from the start of the line.
         let along: Double
-        /// The distance between the position and the line.
         let deviation: Double
     }
 
@@ -51,12 +45,10 @@ struct PathLine: Sendable {
         self.distances = distances
     }
 
-    /// The nearest point of the line between two distances from its start.
     func match(_ place: CLLocationCoordinate2D, in range: ClosedRange<Double>? = nil) -> Match? {
         guard let first = points.first else { return nil }
         guard points.count > 1 else { return Match(along: 0, deviation: first.meters(to: place)) }
         let range = range ?? 0 ... length
-        // A flat plane around the position. The error is less than one meter for the distances that matter.
         let height = 111_195.0
         let width = height * cos(place.latitude * .pi / 180)
         func flat(_ point: CLLocationCoordinate2D) -> (x: Double, y: Double) {
@@ -80,7 +72,6 @@ struct PathLine: Sendable {
         return best
     }
 
-    /// The number of the first point that is not before this distance.
     private func segment(at along: Double) -> Int {
         var (low, high) = (0, max(0, distances.count - 1))
         while low < high {
@@ -102,10 +93,8 @@ struct PathLine: Sendable {
     }
 }
 
-/// Follows a position along a line. It does not jump to another part of the line that crosses or touches the same road.
 struct LineFollower: Sendable {
     let line: PathLine
-    /// A person is off the line after this distance. A less accurate position needs more.
     let limit: Double
     private(set) var match: PathLine.Match?
     private(set) var isOff = false
@@ -117,29 +106,24 @@ struct LineFollower: Sendable {
     var along: Double { match?.along ?? 0 }
     var remaining: Double { max(0, line.length - along) }
 
-    /// Returns false if the position is too inaccurate to use.
     @discardableResult
     mutating func update(_ fix: Fix) -> Bool {
         guard fix.isGood, last.map({ fix.date > $0.date }) ?? true else { return false }
         let allowed = max(limit, fix.accuracy * 1.5)
         let next: PathLine.Match?
         if let match, let last {
-            // The fastest legal drive moves about 50 m in one second.
             let reach = 100 + 50 * min(120, fix.date.timeIntervalSince(last.date))
             let time = fix.date.timeIntervalSince(last.date)
-            // At a sharp turn, a later part of the line can be next to this one. The likely part of the line counts first.
             let step = last.coordinate.meters(to: fix.coordinate) * 1.5
             let likely = time <= 10 ? line.match(fix.coordinate, in: max(0, match.along - 30) ... match.along + 30 + step) : nil
             let near = if let likely, likely.deviation <= allowed { likely as PathLine.Match? } else { line.match(fix.coordinate, in: max(0, match.along - 100) ... match.along + reach) }
             if let near, near.deviation <= allowed {
                 next = near
             } else {
-                // The user can come back at another part of the line.
                 let any = line.match(fix.coordinate)
                 next = if let any, any.deviation <= allowed { any } else { near ?? any }
             }
         } else {
-            // The end of a round trip is next to its start, so the start counts first.
             let near = line.match(fix.coordinate, in: 0 ... 200)
             next = if let near, near.deviation <= allowed { near } else { line.match(fix.coordinate) }
         }
@@ -148,7 +132,6 @@ struct LineFollower: Sendable {
         if next.deviation <= allowed {
             (match, isOff, offSince) = (next, false, nil)
         } else {
-            // One wrong position between two buildings is not a deviation.
             offSince = offSince.map { ($0.date, $0.count + 1) } ?? (fix.date, 1)
             if let offSince, offSince.count >= 3, fix.date.timeIntervalSince(offSince.date) >= 4 { isOff = true }
             match = PathLine.Match(along: isOff ? next.along : match?.along ?? next.along, deviation: next.deviation)
@@ -157,10 +140,8 @@ struct LineFollower: Sendable {
     }
 }
 
-/// The state of a person on a calculated route.
 struct RouteGuide: Sendable {
     enum Event: Equatable, Sendable {
-        /// The number of the step, the distance to it, and if the turn is now.
         case turn(step: Int, meters: Double, isNow: Bool)
         case left, returned, arrived
     }
@@ -169,9 +150,7 @@ struct RouteGuide: Sendable {
     let mode: RouteMode
     private(set) var follower: LineFollower
     private(set) var hasArrived = false
-    /// The distance of each turn from the start of the line.
     private let turns: [Double]
-    /// How many of the two announcements of each step are done.
     private var announced: [Int]
 
     init(route: Route, mode: RouteMode) {
@@ -182,7 +161,6 @@ struct RouteGuide: Sendable {
         announced = Array(repeating: 0, count: route.steps.count)
     }
 
-    /// The step that the person does next. A person who did not move yet sees the first turn and not the start.
     var nextStep: Int? {
         guard !hasArrived else { return nil }
         return route.steps.indices.first { $0 > 0 && turns[$0] > follower.along + 1 } ?? route.steps.indices.last
@@ -191,7 +169,6 @@ struct RouteGuide: Sendable {
     var metersToNext: Double { nextStep.map { max(0, turns[$0] - follower.along) } ?? 0 }
     var remaining: Double { follower.remaining }
 
-    /// The rest of the current step and all later steps, without stops.
     var remainingSeconds: Double {
         guard let next = nextStep else { return 0 }
         let later = route.steps[next...].reduce(0) { $0 + $1.seconds }
@@ -206,7 +183,6 @@ struct RouteGuide: Sendable {
         guard follower.update(fix) else { return [] }
         if follower.isOff { return wasOff ? [] : [.left] }
         var events: [Event] = wasOff ? [.returned] : []
-        // A single position beside the line moves nothing.
         guard let match = follower.match, match.deviation <= max(follower.limit, fix.accuracy * 1.5) else { return events }
         if remaining <= (mode == .walking ? 15 : 25) {
             hasArrived = true
@@ -225,21 +201,17 @@ struct RouteGuide: Sendable {
     }
 }
 
-/// The state of a person who goes back along a recorded track.
 struct TrackGuide: Sendable {
     enum Event: Equatable, Sendable { case left, returned, gap, arrived }
 
     private(set) var follower: LineFollower
     private(set) var hasArrived = false
-    /// The recorded parts in the order of the way back.
     let parts: [[CLLocationCoordinate2D]]
-    /// The parts of the way without a recorded position, as distances from the start of the way back.
     let gaps: [ClosedRange<Double>]
     private var announcedGaps = 0
     private var announcedOff = false
     private(set) var position: CLLocationCoordinate2D?
 
-    /// - Parameter parts: the recorded parts in the order of the recording.
     init?(_ parts: [[CLLocationCoordinate2D]]) {
         let back = parts.filter { !$0.isEmpty }.reversed().map { Array($0.reversed()) }
         let line = PathLine(back.flatMap(\.self))
@@ -255,13 +227,10 @@ struct TrackGuide: Sendable {
 
     var remaining: Double { follower.remaining }
     var deviation: Double? { follower.match?.deviation }
-    /// The person is in a part that the iPhone did not record.
     var isInGap: Bool { gaps.contains { $0.contains(follower.along) && $0.upperBound > $0.lowerBound && follower.along < $0.upperBound } }
 
-    /// A gap has no known way, so nobody can leave it.
     var isOff: Bool { follower.isOff && !isInGap }
 
-    /// The point to go to: the track itself after a deviation, the next recorded point in a gap, else a point that is some steps ahead.
     var target: CLLocationCoordinate2D? {
         if let gap = gaps.first(where: { $0.contains(follower.along) && follower.along < $0.upperBound }) { return follower.line.point(at: gap.upperBound) }
         return follower.line.point(at: follower.isOff ? follower.along : min(follower.line.length, follower.along + 25))

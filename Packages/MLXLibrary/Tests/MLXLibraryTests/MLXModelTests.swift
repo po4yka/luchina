@@ -12,7 +12,6 @@ import Testing
         await #expect(throws: (any Error).self) { _ = try await MLXModel(folder) }
     }
 
-    /// Runs a real model. Set `TEST_RUNNER_MLX_MODEL` to its folder.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["MLX_MODEL"] != nil)) func aRealModelWritesStopsAndCloses() async throws {
         let path = try #require(ProcessInfo.processInfo.environment["MLX_MODEL"])
         let clock = ContinuousClock(), start = clock.now
@@ -36,7 +35,6 @@ import Testing
         try await Task.sleep(for: .milliseconds(700))
         work.cancel()
         await #expect(throws: CancellationError.self) { try await work.value }
-        // A stopped text does not block the next one.
         #expect(try await !model.write(instructions: rules, text: texts[0]).isEmpty)
         await model.close()
         #expect(Memory.activeMemory < 200 << 20)

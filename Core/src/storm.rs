@@ -1,5 +1,3 @@
-/// Distance in kilometres from the delay between lightning and thunder.
-/// Uses the speed of sound in dry air at 20 °C. Thunder is not audible after a longer delay.
 #[uniffi::export]
 pub fn storm_distance(seconds: f64) -> Option<f64> {
     (seconds > 0. && seconds <= 120.).then_some(seconds * 0.343)

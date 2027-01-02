@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// One line of a mode on Now. `docs/SPECIFICATION.md` has the table of the modes.
 enum Priority: CaseIterable {
     case readiness, expiring, updates
     case nextDay, battery, downloads, cash, confirmation, threats
@@ -8,7 +7,6 @@ enum Priority: CaseIterable {
     case water, food, medicines, guides
     case gathering, people, route, documents, things
 
-    /// A private line is visible only with an unlocked plan.
     var isPrivate: Bool {
         switch self {
         case .readiness, .updates, .battery, .downloads, .channels, .guides, .things, .threats: false
@@ -89,7 +87,6 @@ extension Mode {
         }
     }
 
-    /// The guides that apply to the mode. A withdrawn guide is not in the library, so it does not show here.
     var guides: [String] {
         switch self {
         case .blackout: OutageGroup.allCases.flatMap(\.ids)
@@ -105,30 +102,23 @@ extension Mode {
         return catalog.filter { selection.contains($0.id) }
     }
 
-    /// The result of a check that the user started. This is only a suggestion: the user changes the mode.
-    /// An outage or an evacuation is more important than the network.
     func suggestsOffline(_ conclusion: Connectivity?) -> Bool {
         guard self == .normal || self == .preparing, let conclusion else { return false }
         return [.noPath, .noneRespond, .namesFail].contains(conclusion)
     }
 }
 
-/// The place on Now that a shortcut or another screen opens.
 enum NowDestination: Hashable {
     case shortcut(Shortcut), readiness, preparation
 }
 
-/// The state of Now that stays after a lock. It contains no part of the plan.
 @Observable @MainActor
 final class NowState {
     var destination: NowDestination?
-    /// The mode whose suggested action the user declined.
     var declinedAction: Mode?
-    /// The time of the network check whose suggestion the user declined.
     var declinedCheck: Date?
 }
 
-/// A private screen that opens from a public one. After a lock it asks to unlock and shows no old content.
 struct PlanGate<Content: View>: View {
     @Environment(Session.self) private var session
     @ViewBuilder let content: (Household) -> Content
@@ -142,7 +132,6 @@ struct PlanGate<Content: View>: View {
     }
 }
 
-/// The meeting points outside the map.
 struct PointsScreen: View {
     @Environment(\.appLocale) private var app
 
@@ -156,11 +145,9 @@ struct PointsScreen: View {
 }
 
 extension Household {
-    /// The place where the family meets first.
     var firstPoint: MeetingPoint? { points.first { $0.kind == .primary } ?? points.first }
 }
 
-/// A row that opens another tab.
 struct OtherTabLabel: View {
     let label: DetailLabel
 
@@ -172,7 +159,6 @@ struct OtherTabLabel: View {
     }
 }
 
-/// The way to the first meeting point. Without a map or coordinates, the row tells what is missing.
 struct MeetingRouteRow: View {
     @Environment(\.appLocale) private var app
     let plan: Household
@@ -187,7 +173,6 @@ struct MeetingRouteRow: View {
             if PackageStore.shared.savedMaps.isEmpty {
                 DetailLabel(title: title, detail: app.text("No saved map", table: "Maps"), symbol: "map", color: .secondary)
             } else {
-                // The map finds and draws the route, so it also shows the screen of the route.
                 Button {
                     map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true, isMeetingPoint: true))
                     tab = .map
@@ -200,7 +185,6 @@ struct MeetingRouteRow: View {
     }
 }
 
-/// The lines of the selected mode.
 struct ModeSection: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -350,13 +334,11 @@ struct ModeSection: View {
 }
 
 extension Household {
-    /// Tells why a category has no estimate. An entered category is not "not set".
     func missingEstimate(_ kind: Category, _ app: AppLocale) -> String {
         guard stocks[kind] != nil else { return app.text("Not set") }
         return hasBatches(kind) ? app.text("Check daily use") : app.text("Add batch")
     }
 
-    /// Supplies, medicines and documents that need a look.
     func attentionCount(at date: Date, app: AppLocale) -> Int {
         reviewCategories(at: date).count + inventory.batches.count { $0.attention(at: date, interval: inventory.reviewDays, app: app) != nil }
             + medicines.count { !$0.warnings(at: date, app: app).isEmpty } + (documents ?? []).count { $0.needsRenewal(at: date) }

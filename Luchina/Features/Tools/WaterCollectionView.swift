@@ -10,7 +10,6 @@ extension Tool {
     )
 }
 
-/// The entered text of one calculation. A blank field is missing and never zero.
 struct WaterCollectionForm {
     enum Source: Hashable { case rain, container }
     enum Shape: Hashable { case rectangular, cylinder, bath }
@@ -34,7 +33,6 @@ struct WaterCollectionForm {
         locale.measurementSystem == .us ? .us : .metric
     }
 
-    /// The same digits describe another size in other units. The number of people has no unit.
     mutating func changeUnits() {
         (area, rainfall, length, width, depth, rate) = ("", "", "", "", "", "")
     }
@@ -81,7 +79,6 @@ struct WaterCollectionForm {
         return calculate(values).map(Result.value) ?? .invalid
     }
 
-    /// Rounds down, so the text never shows more water than the estimate. The larger value selects the decimals.
     private static func digits(_ litres: Double, _ unit: MeasureUnit, largest: Double, app: AppLocale) -> String {
         let digits = (convert(value: largest, from: .litre, to: unit) ?? 0) < 10 ? 1 : 0
         let scale = pow(10, Double(digits))
@@ -107,7 +104,6 @@ struct WaterCollectionForm {
         return app.text("\(digits(litres, gallon(units), largest: litres, app: app)) gal (\(amount) L)", table: "WaterCollection")
     }
 
-    /// No water is a known zero. A small volume is not.
     static func text(_ days: DayRange, of volume: CollectedVolume, app: AppLocale) -> String {
         if volume.high == 0 { return app.decimal(0) }
         if days.high == 0 { return app.text("Less than 1", table: "WaterCollection") }
@@ -118,7 +114,6 @@ struct WaterCollectionForm {
 }
 
 struct WaterCollectionView: View {
-    /// The step of each guide that names collected water or water for other uses.
     static let guideSteps = ["water-uses": 4, "water-supply": 1, "toilet-without-water": 1]
 
     private static let guides = ["safer-water", "water-uses", "water-containers", "children-near-water"]
@@ -355,7 +350,6 @@ struct WaterCollectionView: View {
     }
 }
 
-/// Opens the calculator from a guide step. It needs no open plan.
 struct WaterCollectionGuideLink: View {
     @Environment(\.appLocale) private var app
 

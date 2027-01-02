@@ -19,10 +19,8 @@ struct FeltTemperatureForm {
     var wind = ""
     var humidity = ""
 
-    /// The humidity in percent has no other unit.
     mutating func clearTemperature() { (air, wind) = ("", "") }
 
-    /// The index selects the value that it needs, so the other one can stay empty.
     func output(_ units: CalculatorUnits, wind unit: Wind, locale: Locale) -> CalculatorResult<FeltTemperature> {
         guard case let .value(windValue) = CalculatorResult<Double?>.optional(wind, locale: locale),
               case let .value(humidityValue) = CalculatorResult<Double?>.optional(humidity, locale: locale) else { return .invalid }
@@ -38,7 +36,6 @@ struct FeltTemperatureForm {
             convert(value: values[0], from: units.temperature, to: .celsius)
                 .flatMap { feltTemperature(air: $0, wind: speed, humidity: humidityValue) }
         }
-        // The core gives no value if the necessary field is empty. A possible value there shows the difference.
         if case .invalid = result, speed == nil || humidityValue == nil,
            let air = air.number(in: locale).flatMap({ convert(value: $0, from: units.temperature, to: .celsius) }),
            feltTemperature(air: air, wind: speed ?? 10, humidity: humidityValue ?? 50) != nil { return .missing }
@@ -141,7 +138,6 @@ struct FeltTemperatureView: View {
         }
     }
 
-    /// Both weather services publish the index in whole degrees, rounded to the nearest one.
     private func temperature(_ celsius: Double) -> String {
         "\(app.decimal(convert(value: celsius, from: .celsius, to: units.temperature) ?? 0)) \(app.symbol(units.temperature))"
     }

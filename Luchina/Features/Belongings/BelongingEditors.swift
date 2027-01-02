@@ -76,7 +76,6 @@ struct ThingEditor: View {
     @State private var price: String?
     @State private var selectedCurrency: String?
     @State private var reading = false
-    /// The alert can open only after the sheet closes.
     @State private var rejected: String?
     @State private var problem: String?
 
@@ -91,7 +90,6 @@ struct ThingEditor: View {
     private var priceText: String { price ?? thing.price.map { $0.amount.formatted(.number.grouping(.never).precision(.fractionLength(0 ... 3)).locale(app.locale)) } ?? "" }
     private var currency: String { selectedCurrency ?? app.currency ?? "EUR" }
 
-    /// The outer value is nil if the text is not a price.
     private var entered: Belonging.Price?? {
         if priceText.trimmed.isEmpty { return .some(nil) }
         return priceText.price(app, currency: currency).map { .some($0) }
@@ -163,7 +161,6 @@ struct ThingEditor: View {
 }
 
 extension String {
-    /// No value for text that is not a price. The caller handles an empty field.
     func price(_ app: AppLocale, currency: String) -> Belonging.Price? {
         guard let number = number(in: app.locale), number >= 0, (number * 1000).rounded() / 1000 == number,
               let amount = Decimal(string: String(number), locale: Locale(identifier: "en_US_POSIX")) else { return nil }
@@ -172,7 +169,6 @@ extension String {
     }
 }
 
-/// Finds text that can be the serial number. Nothing changes before the user confirms a value.
 private struct SerialReader: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -181,7 +177,6 @@ private struct SerialReader: View {
     let photos: PhotoDraft
     let commit: (String, PreparedPhoto?) -> Void
     @State private var photo: LabelPhoto?
-    /// Only a new photo can be kept with the thing.
     @State private var fresh: PreparedPhoto?
     @State private var keeps = true
     @State private var values: [String]?
@@ -238,7 +233,6 @@ private struct SerialReader: View {
     private func read(_ data: Data, _ taken: Date?) async {
         await recognize {
             let small = try await PreparedPhoto.make(data, taken: taken)
-            // The recognition gets the better copy.
             return try await (LabelRecognition.prepare(data), small)
         }
     }

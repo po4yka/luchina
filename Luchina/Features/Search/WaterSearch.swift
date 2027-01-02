@@ -1,13 +1,11 @@
 import Foundation
 
-/// The ordinary index removes pronouns. In a rescue they can change the first action.
 enum WaterSearch {
     private static func words(_ text: String) -> [String] {
         text.lowercased().replacingOccurrences(of: "ё", with: "е")
             .split { !$0.isLetter && !$0.isNumber }.map(String.init)
     }
 
-    /// Use complete expressions for short reports. Do not let a single shared noun decide the role.
     private static let expressions: [String: String] = {
         var result = [String: String]()
         let ids = WaterSafetySection.allCases.flatMap(\.ids)

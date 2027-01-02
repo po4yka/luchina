@@ -1,25 +1,19 @@
 import CoreLocation
 import SwiftUI
 
-/// The result of one reading after a tap.
 enum LocationReading: Equatable {
     case found(GeoPoint)
-    /// The user or a restriction refused the access.
     case denied
     case unavailable
 }
 
-/// Selects the position to keep from the updates of one reading.
 struct LocationChoice {
-    /// The system can give a saved position first. An older one is not the position now.
     static let ageLimit: TimeInterval = 60
-    /// The reading ends at once with this accuracy in metres.
     let goal: Double
     private(set) var best: GeoPoint?
 
     init(goal: Double) { self.goal = goal }
 
-    /// True if the reading can end.
     mutating func add(_ point: GeoPoint, at date: Date = .now) -> Bool {
         guard point.valid, date.timeIntervalSince(point.date) < Self.ageLimit else { return false }
         if best.map({ point.accuracy <= $0.accuracy }) ?? true { best = point }
@@ -27,9 +21,7 @@ struct LocationChoice {
     }
 }
 
-/// Reads one position after the user taps a button. Nothing is read in the background.
 enum LocationReader {
-    /// `goal` is an accuracy in metres. Without it, the first fresh position ends the reading.
     static func read(goal: Double = .infinity) async -> LocationReading {
         switch SensorSimulation.mode {
         case nil: break
@@ -47,13 +39,11 @@ enum LocationReader {
                     guard let place = update.location, place.horizontalAccuracy >= 0 else { continue }
                     let point = GeoPoint(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude,
                                          accuracy: place.horizontalAccuracy.rounded(.up), date: place.timestamp)
-                    // Without precise location, a later update is not better.
                     if await choice.add(point) || update.accuracyLimited, let best = await choice.best { return .found(best) }
                 }
                 return .unavailable
             }
             group.addTask {
-                // A weak signal gives a poor position. Wait for a better one, but not long.
                 try? await Task.sleep(for: .seconds(10))
                 if let best = await choice.best { return .found(best) }
                 try? await Task.sleep(for: .seconds(20))
@@ -74,25 +64,20 @@ enum LocationReader {
 }
 
 extension GeoPoint {
-    /// From this accuracy in metres, the interface warns about a large error.
     static let poorAccuracy = 100.0
     var coordinate: CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
     var isPoor: Bool { accuracy >= Self.poorAccuracy }
 
-    /// No direction if the error of the two positions is larger than the distance.
     func way(to other: GeoPoint) -> (meters: Double, sector: Int?) {
         let meters = coordinate.meters(to: other.coordinate)
         return (meters, meters > accuracy + other.accuracy ? coordinate.sector(to: other.coordinate) : nil)
     }
 }
 
-/// The coordinates with their accuracy, time and age. An old position never looks like the current one.
 struct LocationRows: View {
     @Environment(\.appLocale) private var app
     let location: GeoPoint
-    /// When the position was known. A wrong clock cannot make it newer than the receipt.
     let time: Date
-    /// The sender can read the position again.
     var isDraft = false
 
     var body: some View {
@@ -116,7 +101,6 @@ struct LocationRows: View {
     }
 }
 
-/// Explains why there is no position.
 struct LocationProblem: View {
     @Environment(\.appLocale) private var app
     @Environment(\.openURL) private var openURL
@@ -137,7 +121,6 @@ struct LocationProblem: View {
     }
 }
 
-/// Adds one position to one status.
 struct LocationField: View {
     @Environment(\.appLocale) private var app
     @Binding var location: GeoPoint?
@@ -171,14 +154,12 @@ struct LocationField: View {
     }
 }
 
-/// The position in a saved report, and the ways to find it.
 struct ReportLocation: View {
     @Environment(\.appLocale) private var app
     @Environment(\.showOnMap) private var showOnMap
     let location: GeoPoint
     let time: Date
     let name: String
-    /// Kept only while the report is open.
     @State private var mine: LocationReading?
     @State private var reading = false
 
@@ -191,7 +172,6 @@ struct ReportLocation: View {
                         .accessibilityIdentifier("location.noMap")
                 } else {
                     Button(app.text("Show on the map", table: "Maps"), systemImage: "map") {
-                        // The name has the time, so the map does not show an old position as the current one.
                         showOnMap(Destination(name: name + " · " + app.timestamp(time), coordinate: location.coordinate, isPrivate: true))
                     }.accessibilityIdentifier("location.map")
                 }
@@ -223,6 +203,5 @@ struct ReportLocation: View {
 }
 
 extension EnvironmentValues {
-    /// Opens the Map tab with one private position. Without a value, a report has no button for the map.
     @Entry var showOnMap: ((Destination) -> Void)?
 }

@@ -2,7 +2,6 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 extension Bulletin {
-    /// The language of the text. English is the fallback.
     func language(_ app: AppLocale) -> String { title[app.language.rawValue] == nil ? "en" : app.language.rawValue }
     func title(_ app: AppLocale) -> String { title[language(app)] ?? "" }
     func text(_ app: AppLocale) -> String { text[language(app)] ?? "" }

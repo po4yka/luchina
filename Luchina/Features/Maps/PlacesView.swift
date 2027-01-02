@@ -17,7 +17,6 @@ struct PlacesView: View {
             }
             if search.isEmpty || !area.placesFailed { OriginSection(model: model) }
             if area.placesFailed {
-                // An empty list would say that the area has no such places.
             } else if search.isEmpty {
                 if case let .point(point) = model.origin {
                     RouteLink(model: model, area: area, destination: Destination(name: nil, coordinate: point),
@@ -66,7 +65,6 @@ struct PlaceList: View {
     }
 }
 
-/// The nearest place of each kind.
 private struct KindRows: View {
     private struct Query: Equatable {
         let area: String
@@ -122,7 +120,6 @@ private struct HitRows: View {
     let kind: PlaceKind?
     let search: String
     let close: () -> Void
-    /// The distances and the directions belong to the same start.
     @State private var found: (hits: [PlaceIndex.Hit], start: CLLocationCoordinate2D)?
 
     var body: some View {
@@ -174,7 +171,6 @@ extension MapModel.Origin {
     }
 }
 
-/// Shows and changes the point that the distances start from.
 struct OriginSection: View {
     @Environment(\.appLocale) private var app
     let model: MapModel
@@ -195,7 +191,6 @@ struct OriginSection: View {
             }
             if model.origin != .center {
                 Button(app.text("Use the center of the map", table: "Maps"), systemImage: "scope") {
-                    // The start of a route stays at its point.
                     model.origin = .center
                     if isRoute { model.origin = .point(model.start) }
                 }

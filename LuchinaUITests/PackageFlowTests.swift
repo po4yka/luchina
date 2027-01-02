@@ -1,6 +1,5 @@
 import XCTest
 
-/// The server runs in the test process, so it stays available while the app does not run.
 @MainActor
 final class PackageFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -9,7 +8,6 @@ final class PackageFlowTests: XCTestCase {
     private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false, packages: Bool = true) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
-        // Without a server, the key is not usable, so the downloads are closed.
         app.launchArguments += ["-packageTest", folder, "-packageKey", "\"\(server == nil ? "-" : TestPackage.publicKey)\"",
                                 "-packageServer", "\"\(server?.address ?? "https://example.com")\""]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
@@ -18,7 +16,6 @@ final class PackageFlowTests: XCTestCase {
     }
 
     private func openPackages() {
-        // Settings is the first button. Its label depends on the language.
         tap(app.navigationBars.buttons.element(boundBy: 0))
         tap(app.buttons["settings.packages"])
     }
@@ -43,7 +40,6 @@ final class PackageFlowTests: XCTestCase {
         tap(app.buttons["package.download"])
     }
 
-    // One language for each test. The runner is slow, and a test must stay short.
     func testDownloadsAreClosedWithoutKeyInEnglish() { checkClosed("en-001") }
     func testDownloadsAreClosedWithoutKeyInRussian() { checkClosed("ru-GE") }
     func testDownloadsAreClosedWithoutKeyInGeorgian() { checkClosed("ka-GE") }
@@ -69,13 +65,11 @@ final class PackageFlowTests: XCTestCase {
         app.terminate()
         let before = server.requests.count
         server.hold("/map.test/1/a.bin", nil)
-        // iOS starts the app for the finished download, but without the arguments of the test. End that process first.
         if app.wait(for: .runningBackground, timeout: 15) { app.terminate() }
         app.launch()
         openPackages()
         let installed = app.buttons["package.map.test"]
         XCTAssertTrue(installed.waitForExistence(timeout: 30), app.debugDescription)
-        // The same request continued. The app did not ask for the file again.
         XCTAssertEqual(server.requests.count, before, "\(server.requests)")
         capture("installed")
         tap(installed)
@@ -83,7 +77,6 @@ final class PackageFlowTests: XCTestCase {
         XCTAssertTrue(installed.waitForNonExistence(timeout: 8))
     }
 
-    /// One file finishes while the app does not run, and the other one still loads at the next start.
     func testFinishedFileDoesNotLoadAgainAfterRestart() throws {
         let server = try PackageServer()
         let (one, two) = ("/map.test/1/a.bin", "/map.test/1/b.bin")
@@ -128,7 +121,6 @@ final class PackageFlowTests: XCTestCase {
 
     func testMissingSpaceAndMissingList() throws {
         let server = try PackageServer()
-        // The size is above the free space of each device. The app must not ask for the file.
         server.publish(TestPackage(id: "map.large", files: ["a.bin": Data(count: 1)], changes: [
             "size": 900_000_000_000 + 1,
             "files": [["path": "a.bin", "size": 1, "sha256": String(repeating: "a", count: 64)] as [String: any Sendable],
@@ -170,7 +162,6 @@ final class PackageFlowTests: XCTestCase {
         download("guides")
         XCTAssertTrue(app.buttons["transfer.pause"].waitForExistence(timeout: 8))
         tap(app.buttons["public.urgent"].firstMatch)
-        // Find the guide while the withdrawal waits. Its position in the full list changes with each release.
         let field = app.searchFields.firstMatch
         tap(field)
         field.typeText("Agree on a meeting point\n")

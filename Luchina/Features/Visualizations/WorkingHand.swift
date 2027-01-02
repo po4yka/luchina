@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-/// The anchor is the palm surface, the index pad, the middle of a pinch
-/// or the axis of a handle. Opening a grip never changes the object size.
 enum HandAction {
     case palm(curl: Float, spread: Float)
     case index(bend: Float)
@@ -10,8 +8,6 @@ enum HandAction {
     case grip(radius: Float, open: Float)
 }
 
-/// A chain starts at the knuckle. The thumb starts at the base of its metacarpal.
-/// In the local right hand the fingertips point along -X and the nails face +Y.
 struct WorkingHand {
     static let lengths: [V3] = [[0.271, 0.181, 0.136], [0.282, 0.201, 0.14],
                                 [0.263, 0.189, 0.129], [0.219, 0.147, 0.103], [0.323, 0.209, 0.16]]
@@ -65,7 +61,6 @@ struct WorkingHand {
         nails = normals
     }
 
-    /// Resolve the two proximal links in the plane through the knuckle and the desired pad.
     private static func opposition(_ i: Int, gap: Float, open: Float) -> [V3] {
         let thumb = i == 4
         let root = roots[i]
@@ -110,8 +105,6 @@ struct WorkingHand {
         return result
     }
 
-    /// Place successive links on tangents of a cylinder. Interpolate the joint angles,
-    /// not the pad positions, so opening the hand preserves the length of each link.
     private static func handle(_ i: Int, radius: Float, open: Float) -> [V3] {
         let shift = V3(0, radius + 0.115, 0)
         var p = roots[i] + shift

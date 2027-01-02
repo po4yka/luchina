@@ -81,7 +81,6 @@ import Testing
             .dynamicTypeSize(.accessibility3)
         let host = UIHostingController(rootView: label)
         let wide = host.sizeThatFits(in: CGSize(width: 800, height: 600))
-        // A short title fits in 220 points, for example in Azerbaijani.
         let width = min(220, wide.width - 20)
         let narrow = host.sizeThatFits(in: CGSize(width: width, height: 600))
         #expect(narrow.width <= width)
@@ -118,7 +117,6 @@ import Testing
         let list = try #require(scrollView(in: host.view))
         let viewport = list.convert(list.bounds, to: host.view)
         #expect(viewport.height > 0)
-        // The entire 44-point tap target must be outside the scrolling text.
         #expect(viewport.maxY <= host.view.bounds.maxY - 44, "Guide controls overlap the list in \(language)")
     }
 }
@@ -177,7 +175,6 @@ import Testing
         let regular = try listHeight(plan, app)
         plan.inventory.batches[0].expires = ExpirationDay(Date(timeIntervalSince1970: 0))
         let expired = try listHeight(plan, app)
-        // The date can wrap, but the warning must not add a full extra row.
         #expect(regular > 0)
         #expect(expired > 0)
         #expect(expired < regular + 44, "Excess space below expired food in \(language)")

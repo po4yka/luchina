@@ -6,7 +6,6 @@ import SwiftData
 import SwiftUI
 import Testing
 
-/// Replaces the speaker.
 @SoundActor private final class Speaker {
     var starts = 0
     var stops = 0
@@ -25,7 +24,6 @@ import Testing
     }
 }
 
-/// SwiftUI observes the sound only in the body of a view.
 private struct SoundHost: View {
     let sound: SignalSound
     var body: some View { Text(verbatim: "").managesSound(sound) }
@@ -100,7 +98,6 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(!sound.isPlaying && sound.problem == nil)
     gate.signal()
     #expect(await !speaker.isOn)
-    // An earlier start must not end this one.
     sound.start(SignalSound.tone)
     gate.signal()
     while await !speaker.isOn { await Task.yield() }
@@ -156,7 +153,6 @@ private func samples(_ wave: Data) -> [Int16] {
     signal.start(pulses, usesLight: true, usesSound: true)
     while await speaker.audible.count < 5 { await Task.yield() }
     #expect(signal.isSending && signal.lightFailed && signal.sound.isPlaying)
-    // Without the sound, nothing is left to send.
     signal.sound.interrupt(.interrupted)
     signal.soundStopped()
     #expect(!signal.isSending && signal.lightFailed)
@@ -235,7 +231,6 @@ private func samples(_ wave: Data) -> [Int16] {
     await speaker.set(error: .failed)
     signal.start(pulses, usesLight: false, usesSound: true)
     while signal.sound.isPlaying { await Task.yield() }
-    // The view reports the end of the sound.
     signal.soundStopped()
     #expect(!signal.isSending && signal.sound.problem == .failed)
 }
@@ -268,7 +263,6 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(change.hpa == -3 && change.trend == .falling)
     #expect(change.from == 1_000_000 && change.to == 1_003_600)
 
-    // The first reading is now too old. A reading from the future does not count.
     #expect(log.readings(at: start.addingTimeInterval(86401)).map(\.hpa) == [1007])
     #expect(log.readings(at: start.addingTimeInterval(-1)).isEmpty)
     sensor.clear()
@@ -301,7 +295,6 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(UnitsView.format(litres, locale: Locale(identifier: "en_US")) == "3.78541")
     #expect(UnitsView.format(-0.0, locale: german) == "0")
     #expect("abc".number(in: german) == nil)
-    // The keyboard can add a line break.
     #expect("1,5\n".number(in: german) == 1.5)
     #expect(AppLocale(language: .english, region: "US").decimal(-0.04, fraction: 1 ... 1) == "0.0")
     #expect(MorseView.visible("\u{200B}") == "U+200B" && MorseView.visible("!") == "!")
@@ -339,7 +332,6 @@ private struct ActivityHost: View {
     rhythm.stop()
     #expect(UIApplication.shared.isIdleTimerDisabled)
 
-    // The tool stops, and later its screen closes. The rhythm continues.
     rhythm.start(rate: 110)
     try await show(false)
     #expect(UIApplication.shared.isIdleTimerDisabled)

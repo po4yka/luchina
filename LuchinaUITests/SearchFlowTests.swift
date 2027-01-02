@@ -1,7 +1,6 @@
 import AVFoundation
 import XCTest
 
-/// One field finds a guide, a place, a page of a book and a record of the plan. All data is synthetic, except the map of Andorra.
 @MainActor
 final class SearchFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -19,14 +18,12 @@ final class SearchFlowTests: XCTestCase {
         element.tap()
     }
 
-    /// Replaces the text of the field.
     private func search(_ text: String) {
         let field = app.searchFields.firstMatch
         tap(field)
         if let old = field.value as? String, old != field.placeholderValue, !old.isEmpty {
             field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count))
         }
-        // The Return key also closes the keyboard, which covers the results.
         field.typeText(text + "\n")
     }
 
@@ -41,7 +38,6 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
-    // A full swipe can move a tall row behind the search field on a small screen.
     private func open(_ id: String, above bottom: CGFloat) {
         let row = any(id)
         for _ in 0 ..< 20 {
@@ -49,7 +45,6 @@ final class SearchFlowTests: XCTestCase {
                 row.tap()
                 return
             }
-            // At maximum text size the quick-close button can cover the usual drag start.
             let top = app.coordinate(withNormalizedOffset: .zero)
             let height = app.frame.height
             let start = min(height * 0.7, bottom - 24)
@@ -241,12 +236,9 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 5" : "Step 1 of 5"].appears())
             XCTAssertTrue(any("guide.instruction").appears())
             app.navigationBars.buttons.element(boundBy: 0).tap()
-            // Back restores the scroll position at the link, below the step shortcuts.
             XCTAssertTrue(app.navigationBars[russian ? "Шаг 1 из 8" : "Step 1 of 8"].appears())
             XCTAssertTrue(any("guide.related.tourniquet").appears())
-            // A large text size can put the shortcut above the visible rows of the list.
             let jump = any("guide.jump.4")
-            // A partly visible shortcut can be hittable while its centre is under the bar.
             let top = app.navigationBars.firstMatch.frame.maxY
             for _ in 0 ..< 8 {
                 if jump.exists && jump.isHittable && jump.frame.midY > top { break }
@@ -281,7 +273,6 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
-    /// On the smallest phone, a full swipe can move an entire row behind the navigation bar.
     private func openGuideMenu(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let link = any(id)
         for _ in 0 ..< 10 {
@@ -295,7 +286,6 @@ final class SearchFlowTests: XCTestCase {
         XCTFail("Cannot reach \(id)", file: file, line: line)
     }
 
-    /// A full swipe can skip a short row between the instruction and the sources.
     private func followStepLink(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let link = any(id)
         let next = any("guide.next")
@@ -349,7 +339,6 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.emergency-call"))
         XCTAssertTrue(any("guide.instruction").appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        // Back restores the emergency row below the menu. Start the menu search from the top.
         for _ in 0 ..< 3 where !any("guides.browse").isHittable { app.swipeDown() }
         openGuideMenu("guides.browse")
         tap(any("browse.group.evacuation"))
@@ -414,8 +403,6 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
-    // A full swipe can take the row from behind the tab bar to above the visible list.
-    // Start the drag above the fixed guide controls, also on a small phone.
     private func tapSafetyRow(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let element = any(id)
         let bar = app.tabBars.firstMatch
@@ -485,7 +472,6 @@ final class SearchFlowTests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(any("guide.cpr-adult").appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        // The list keeps its position, and the grouping is above it.
         for _ in 0 ..< 6 where !any("browse.grouping").isHittable { app.swipeDown() }
         tap(any("browse.grouping"))
         any("browse.by.person").tap()
@@ -520,7 +506,6 @@ final class SearchFlowTests: XCTestCase {
         app.openTab(4)
         openGuideMenu("guides.browse")
 
-        // A full swipe can move a short row past the screen. Keep its centre above the fixed step controls.
         func openRow(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
             let row = any(id)
             for _ in 0 ..< 24 {
@@ -548,7 +533,6 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Как сделать воду безопаснее"].firstMatch.appears())
         app.navigationBars.buttons.firstMatch.tap()
 
-        // The link can still be at the top of the list, with the instruction above the visible area.
         XCTAssertTrue(app.navigationBars["Шаг 1 из 4"].appears())
         for step in 2 ... 4 {
             XCTAssertTrue(next.wait(for: \.label, toEqual: "Далее", timeout: 4))
@@ -583,7 +567,6 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertTrue(any("guide.home-fire").appears())
     }
 
-    /// The list keeps its position, so the best guide of a changed query was above the visible part.
     func testAChangedQueryShowsTheStartOfTheList() {
         launch("en-001")
         app.openTab(4)
@@ -591,7 +574,6 @@ final class SearchFlowTests: XCTestCase {
         tap(field)
         field.typeText("fire")
         XCTAssertTrue(best.appears())
-        // On a small screen, the button above the keyboard is in the middle of the screen, and a drag from it does not move the list.
         let close = any("search.quickClose"), top = app.coordinate(withNormalizedOffset: .zero)
         XCTAssertTrue(close.appears() && app.keyboards.firstMatch.appears())
         for _ in 0 ..< 4 {
@@ -599,17 +581,14 @@ final class SearchFlowTests: XCTestCase {
             top.withOffset(CGVector(dx: app.frame.midX, dy: start)).press(forDuration: 0.05, thenDragTo: top.withOffset(CGVector(dx: app.frame.midX, dy: app.frame.height * 0.15)))
         }
         XCTAssertFalse(best.exists && best.isHittable)
-        // The field keeps the cursor, and the query is never empty.
         field.typeText(" home")
         XCTAssertTrue(best.appears() && best.isHittable)
         capture("changed query")
     }
 
-    /// The first letter built the index and stopped the screen. A Return key during this time left the keyboard open above the guide.
     func testAGuideFromTheSearchClosesTheKeyboard() {
         continueAfterFailure = false
         for (locale, query, id) in [("ru-GE", "экстренный", "emergency-call"), ("en-GE", "kidnap", "kidnap-prevention")] {
-            // The isolated store turns off the animations, and then the keyboard always closes.
             app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)"]
             app.launch()
             app.openTab(4)
@@ -655,7 +634,6 @@ final class SearchFlowTests: XCTestCase {
         }
     }
 
-    /// The title and the scope filled the first screen.
     func testTheLargestTextShowsTheFirstStepWithoutAScroll() {
         for (locale, query) in [("ru-GE", "пожар"), ("en-GE", "fire")] {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
@@ -665,7 +643,6 @@ final class SearchFlowTests: XCTestCase {
             let instruction = app.staticTexts["guide.instruction"].firstMatch
             XCTAssertTrue(instruction.appears())
             XCTAssertFalse(app.buttons["guide.next"].exists, locale)
-            // The first step has choices. Measure the visible text between the bars before any scroll.
             let top = app.navigationBars.firstMatch.frame.maxY
             let tabs = app.tabBars.firstMatch
             let bottom = tabs.exists ? tabs.frame.minY : app.frame.maxY
@@ -692,7 +669,6 @@ final class SearchFlowTests: XCTestCase {
             if any("packages.check").exists == false { app.navigationBars.buttons.element(boundBy: 0).tap() }
         }
         app.openTab(4)
-        // A spelling error.
         search("пожрр")
         XCTAssertTrue(any("guide.home-fire").appears())
         XCTAssertTrue(app.reach(any("search.locked")))
@@ -725,14 +701,12 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(any("search.plan")))
         capture("record")
         tap(any("search.plan"))
-        // The cover of the record keeps the way to the emergency guides.
         tap(app.buttons["public.urgent"].firstMatch)
         tap(any("public.close"))
         capture("record-open")
         tap(any("search.close"))
         app.sendToBackground()
         app.activate()
-        // The lock closes the screen and removes the text.
         app.openTab(4)
         search("ben")
         XCTAssertTrue(app.reach(any("search.locked")))

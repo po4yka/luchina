@@ -26,7 +26,6 @@ import Testing
     @Test func `US units use miles for one gallon`() throws {
         let form = CarFuelForm(distance: "90", detour: "0", fuel: "10", reserve: "2", consumption: "30", delay: "1")
         let estimate = try #require(form.estimate(.us, locale: app.locale).value)
-        // 3 gallons in the best case, and 5 gallons with half a gallon for the delay in the worst case.
         #expect(abs(estimate.need.low / 3.785_411_784 - 3) < 1e-3)
         #expect(abs(estimate.need.high / 3.785_411_784 - 5.5) < 1e-3)
         var changed = form

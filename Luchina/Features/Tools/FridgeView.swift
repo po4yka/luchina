@@ -15,7 +15,6 @@ struct FridgeSource: Identifiable {
     let publisher: String
     let title: String
     let url: String
-    /// The country that also shows this source. Without a country, each region shows it.
     var region: String?
     var id: String { url }
 
@@ -79,18 +78,14 @@ struct FridgeView: View {
             if phase != .inactive { update() }
             timer.refresh()
         }
-        // Another answer, a clear entry or the return of the power also changes the lock screen.
         .onChange(of: stored, initial: true) { timer.correct(cut?.advanced().liveTimer(app)) }
         .onChange(of: app) { timer.correct(cut?.advanced().liveTimer(app)) }
         .onReceive(NotificationCenter.default.publisher(for: .NSSystemClockDidChange).receive(on: RunLoop.main)) { _ in update() }
     }
 
-    /// After the limit, a new timer has no use.
     private func timerState(_ cut: PowerCut) -> LiveTimer.State? {
         cut.liveTimer(app).flatMap { $0.isOver() ? nil : $0 }
     }
-
-    // MARK: Results
 
     private var check: some View {
         Section {
@@ -123,13 +118,11 @@ struct FridgeView: View {
             ForEach(estimate.doubts, id: \.self) { doubt in
                 Label(reason(doubt), systemImage: "questionmark.circle")
             }
-            // The food guides use 48 hours in each region. Thus the shorter national time is a note and not a different limit.
             if isFreezer, app.region == "AU" {
                 Label(app.text("In Australia, FSANZ gives about 24 hours for a closed freezer and no separate time for a full one. Use the shorter time.", table: "Fridge"),
                       systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("fridge.regional")
             }
-            // An open door shortens the time, so no advice asks to open it before the limit without need.
             if estimate.status == .doubtful, cut.duration == nil {
                 Text(app.text("Keep the door closed as much as possible. Check the temperature with a thermometer inside.", table: "Fridge"))
             }
@@ -186,8 +179,6 @@ struct FridgeView: View {
         }
         return app.text("Measure with a thermometer. Throw away perishable food that was above 4 °C (40 °F) for 2 hours or more, or if you do not know for how long.", table: "Fridge")
     }
-
-    // MARK: Inputs
 
     private var begin: some View {
         Section {
@@ -294,8 +285,6 @@ struct FridgeView: View {
         }
     }
 
-    // MARK: Guides and sources
-
     private var guides: some View {
         Group {
             Section {
@@ -328,8 +317,6 @@ struct FridgeView: View {
         }
     }
 
-    // MARK: Storage
-
     private func binding<Value>(_ path: WritableKeyPath<PowerCut, Value>, _ fallback: Value) -> Binding<Value> {
         Binding {
             cut?[keyPath: path] ?? fallback
@@ -351,7 +338,6 @@ struct FridgeView: View {
         stored = value.data
     }
 
-    /// Records the clocks, so a later restart adds as little as possible from the iPhone clock.
     private func update() {
         guard let cut else { return }
         stored = cut.advanced().data

@@ -29,7 +29,6 @@ import Testing
         }
     }
 
-    /// The cards that each step of the English text opens. All languages use them, so the test finds them one time.
     private static let englishCards: [String: [Set<String>]] = {
         let english = AppLocale(language: .english, region: "GE")
         let catalog = Guide.catalog(english)
@@ -70,7 +69,6 @@ import Testing
         }
     }
 
-    /// A package can bring another edition. A translation of the old edition must not describe it.
     @Test func anUpdatedGuideIsCompletelyInEnglish() throws {
         let data = try #require(GuideLibrary.bundledFiles["burns"])
         let guide = Guide(try GuideDocument.load(data, id: "burns"), .german)

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Support lines below the emergency numbers. The color and the header keep them apart from an emergency call.
 struct HelplineSection: View {
     @Environment(\.appLocale) private var app
     let guide: String
@@ -15,11 +14,9 @@ struct HelplineSection: View {
                 }
                 ForEach(lines) { line in
                     let details = line.details(app)
-                    // VoiceOver makes a pause at a comma, but not at each line break.
                     let spokenDetails = details.replacingOccurrences(of: "\n", with: ", ")
                     if let url = URL(string: "tel:\(line.digits)") {
                         Link(destination: url) {
-                            // A list wraps a `Label` around its icon at large text sizes and indents each line of the details.
                             HStack(alignment: .firstTextBaseline, spacing: 12) {
                                 Image(systemName: "phone").foregroundStyle(.blue)
                                 VStack(alignment: .leading, spacing: 3) {
@@ -51,7 +48,6 @@ struct HelplineSection: View {
     }
 }
 
-/// These are instructions for a separate service. Do not open a message, dial or share a location.
 struct TextServiceSection: View {
     @Environment(\.appLocale) private var app
 

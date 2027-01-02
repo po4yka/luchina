@@ -1,10 +1,3 @@
-// Writes LuchinaTests/Fixtures/manual.zim, a small synthetic software manual for the tests. Its text has the license of the project.
-// The pages have the structure of the DevDocs books: a list that needs a script, code blocks, tables and only a title index.
-// It uses the simulator part of CoreKiwix that scripts/fetch-corekiwix.sh keeps, so it runs in a started simulator:
-//   xcrun -sdk iphonesimulator clang++ -std=c++20 -target arm64-apple-ios27.0-simulator -I .build/CoreKiwix.xcframework/ios-arm64-simulator/Headers \
-//     scripts/manual-fixture.cpp .build/CoreKiwix.xcframework/ios-arm64-simulator/merged.a -framework CoreFoundation -o .build/make-manual
-//   xcrun simctl spawn booted "$PWD/.build/make-manual" "$PWD/LuchinaTests/Fixtures/manual.zim"
-// With the argument "text" after the path, the book also has a text index.
 #include <string>
 #include <zim/writer/creator.h>
 #include <zim/writer/item.h>

@@ -1,17 +1,14 @@
 import simd
 
-/// Side-by-side and cutaway studies of rooms and objects at home. They have no distance scale.
 private let axisX = V3(1, 0, 0), axisY = V3(0, 1, 0), axisZ = V3(0, 0, 1)
 
 private func turn(_ angle: Float, _ axis: V3) -> simd_quatf { simd_quatf(angle: angle, axis: axis) }
 
 extension SceneDrawing {
-    /// Turn the parts of the closure about a hinge. The closure uses coordinates from the hinge.
     private mutating func hinged(_ hinge: V3, _ angle: Float, _ axis: V3, draw: (inout SceneDrawing) -> Void) {
         placed(turn(angle, axis), at: hinge, draw: draw)
     }
 
-    /// An open cabinet. The origin is the front lower edge, so a fall turns about it.
     private mutating func openCabinet(width: Float, height: Float, depth: Float, shelves: Int) {
         box([0, height / 2, 0.02 - depth], [width, height, 0.04], .wood)
         for side: Float in [-1, 1] {
@@ -44,16 +41,13 @@ extension SceneDrawing {
 
     mutating func quakeHazards(_ t: Float) {
         floorSlab(width: 3.5, depth: 2.7)
-        // The left part of the back wall has a window. The right part has a cupboard in front of it.
         box([0, 0.9, -1.27], [3.34, 1.8, 0.08], .sand)
         glassPane([-0.95, 1.1, -1.21], width: 0.86, height: 0.8, whole: t < 0.18)
-        // The doorway is in the right wall. The opening stays free.
         box([1.67, 0.9, -0.87], [0.08, 1.8, 0.74], .sand)
         box([1.67, 0.9, 0.97], [0.08, 1.8, 0.6], .sand)
         box([1.67, 1.68, 0.08], [0.08, 0.24, 1.18], .sand)
         for z: Float in [-0.47, 0.63] { box([1.67, 0.79, z], [0.14, 1.58, 0.07], .wood) }
         box([1.67, 1.58, 0.08], [0.14, 0.07, 1.17], .wood)
-        // Places to avoid. The marks do not depend on the movement.
         box([-0.95, 0.008, -0.66], [1.16, 0.014, 1.0], .amber)
         box([0.72, 0.008, -0.1], [0.84, 0.014, 1.52], .amber)
         box([1.5, 0.01, 0.08], [0.42, 0.014, 1.02], .amber)
@@ -90,7 +84,6 @@ extension SceneDrawing {
                 }
             }
         }
-        // The two brackets join the wall to the top of the right cupboard only.
         for x: Float in [0.42, 0.94] {
             box([x, 1.53, -0.79], [0.1, 0.03, 0.34], .amber)
             box([x, 1.61, -0.92], [0.1, 0.19, 0.03], .amber)
@@ -108,7 +101,6 @@ extension SceneDrawing {
             placed(turn(0, axisY), at: [x, 0.04, -0.27]) { d in
                 d.openCabinet(width: 0.86, height: 1.56, depth: 0.45, shelves: 3)
             }
-            // The heavy pots are low in the right cupboard and high in the left one.
             for i in 0 ..< 2 {
                 let px = x - 0.18 + 0.36 * Float(i)
                 let low = V3(px, 0.25, -0.48), high = V3(px, 1.27, -0.48)
@@ -119,7 +111,6 @@ extension SceneDrawing {
                 ball(p + [0, 0.17, 0], V3(repeating: 0.055), .ink)
                 box([px, latched ? 1.2 : 0.17, -0.48], [0.24, 0.1, 0.2], i == 0 ? .sky : .bone, radius: 0.03)
             }
-            // A glass door shows the shelves. The latch is at the edge of the right door.
             hinged([x - 0.43, 0.82, -0.25], latched ? 0 : -1.75 * open, axisY) { d in
                 d.box([0.43, 0, 0.02], [0.78, 1.48, 0.015], .glass)
                 for y: Float in [-0.75, 0.75] { d.box([0.43, y, 0.02], [0.86, 0.07, 0.04], .wood) }
@@ -135,7 +126,6 @@ extension SceneDrawing {
         floorSlab(width: 4, depth: 2.9)
         box([0, 0.95, -1.35], [3.8, 1.9, 0.08], .sand)
         box([0, 0.5, 0], [0.05, 1, 2.6], .still)
-        // Left: the bed is under a heavy frame and beside the window. Right: the bed is clear of both.
         box([-1.89, 0.95, -0.1], [0.06, 1.9, 2.4], .sand)
         box([-1.853, 1.1, -0.45], [0.014, 0.8, 0.9], .ink)
         group(visible: t < 0.28) { $0.box([-1.837, 1.1, -0.45], [0.014, 0.8, 0.9], .sky) }
@@ -159,7 +149,6 @@ extension SceneDrawing {
                       rotation: turn(n, axisY) * turn((1 - drop) * .pi / 2, axisZ))
             }
         }
-        // The low picture on the right leans at floor level, away from the bed.
         box([1.72, 0.27, -1.2], [0.34, 0.5, 0.05], .wood, rotation: turn(-0.16, axisX))
     }
 
@@ -168,7 +157,6 @@ extension SceneDrawing {
         box([0, 0.85, -0.72], [2.3, 1.7, 0.1], .sky)
         for side: Float in [-1, 1] { box([side * 0.66, 0.44, -0.28], [0.06, 0.88, 0.78], .wood) }
         box([0, 0.03, -0.28], [1.3, 0.06, 0.78], .wood)
-        // The worktop leaves an opening for the basin.
         for side: Float in [-1, 1] { box([side * 0.53, 0.91, -0.26], [0.36, 0.06, 0.86], .porcelain) }
         box([0, 0.91, 0.08], [0.7, 0.06, 0.18], .porcelain)
         box([0, 0.91, -0.6], [0.7, 0.06, 0.18], .porcelain)
@@ -177,7 +165,6 @@ extension SceneDrawing {
             box([0, 0.82, -0.26 + side * 0.245], [0.69, 0.2, 0.03], .silver)
         }
         box([0, 0.72, -0.26], [0.69, 0.03, 0.5], .silver)
-        // The supply pipe comes from the wall, through the cupboard and up to the tap.
         let path: [V3] = [[0.1, 0.34, -0.68], [0.1, 0.34, -0.54], [0.1, 1.3, -0.54], [0.1, 1.3, -0.25], [0.1, 1.2, -0.25]]
         for (a, b) in zip(path, path.dropFirst()) { rod(a, b, radius: 0.032, .amber) }
         for p in path.dropFirst() { ball(p, V3(repeating: 0.068), .amber) }
@@ -201,7 +188,6 @@ extension SceneDrawing {
         box([0, -0.05, 0.25], [2.9, 0.1, 2.3], .sage)
         for i in 0 ..< 9 { box([0, 0.11 + 0.22 * Float(i), -0.6], [2.7, 0.2, 0.3], .clay) }
         glassPane([-0.72, 1.42, -0.43], width: 0.62, height: 0.6)
-        // The vent of the furnace is low on the wall.
         rod([0.55, 0.5, -0.5], [0.55, 0.5, -0.16], radius: 0.12, .aluminum)
         rod([0.55, 0.5, -0.162], [0.55, 0.5, -0.155], radius: 0.09, .ink)
         box([0.55, 0.5, -0.43], [0.38, 0.38, 0.04], .silver)
@@ -221,7 +207,6 @@ extension SceneDrawing {
         floorSlab(width: 3, depth: 2.5)
         box([0, 0.95, -1.15], [2.8, 1.9, 0.08], .sand)
         box([-1.38, 0.95, 0], [0.08, 1.9, 2.3], .sand)
-        // Door, vent and a small window in two walls of the inner room.
         box([0.62, 0.78, -1.09], [0.78, 1.5, 0.05], .wood)
         ball([0.9, 0.76, -1.03], V3(repeating: 0.07), .brass)
         box([0.62, 0.02, -1.08], [0.78, 0.03, 0.05], .ink)
@@ -249,7 +234,6 @@ extension SceneDrawing {
         placed(turn(.pi / 2, axisY), at: [-1.26, 1.15, 0.15]) { cover(&$0, 0.62, [0.94, 0.82], tape: .amber) }
     }
 
-    /// The pram faces the reader with its left side. The same child seat is empty in both.
     private mutating func pram(_ p: V3) {
         box(p + [0, 0.72, 0], [1.0, 0.1, 0.54], .blue, radius: 0.04)
         for z: Float in [-0.25, 0.25] { box(p + [0, 0.86, z], [1.0, 0.3, 0.05], .blue, radius: 0.02) }
@@ -277,10 +261,8 @@ extension SceneDrawing {
                 box(p + [0, 1.37, 0], [1.02, 0.03, 0.62], .fabric, radius: 0.01)
                 box(p + [0, 1.16, -0.31], [1.02, 0.44, 0.025], .fabric)
                 for x: Float in [-0.51, 0.51] { box(p + [x, 1.16, 0], [0.025, 0.44, 0.62], .fabric) }
-                // The near side is a short edge, so the reader can see the air below the cover.
                 box(p + [0, 1.33, 0.31], [1.02, 0.1, 0.025], .fabric)
             }
-            // Warm air stays below the cover. It leaves the open pram.
             for i in 0 ..< 10 {
                 let n = Float(i), x = -0.36 + 0.18 * Float(i % 5), z: Float = i < 5 ? -0.1 : 0.1
                 if covered {
@@ -302,13 +284,11 @@ extension SceneDrawing {
         for z: Float in [-0.43, 0.72] { box([1.87, 0.76, z], [0.14, 1.52, 0.07], .wood) }
         box([1.87, 1.55, 0.15], [0.14, 0.07, 1.22], .wood)
         bedFrame([-1.35, 0, -0.35])
-        // The path runs from the side of the bed to the door.
         box([0.44, 0.006, 0.15], [2.55, 0.01, 0.62], .gold)
         let rug = phase(t, 0.06, 0.44), cable = phase(t, 0.5, 0.88)
         let p = V3(0.1, 0.03, 0.15 + 0.85 * rug)
         box(p, [0.86, 0.035, 0.62], .clay, radius: 0.01)
         box(p + [0.47, 0.06 * (1 - rug), 0], [0.16, 0.03, 0.62], .clay, rotation: turn(0.7 * (1 - rug), axisZ))
-        // A cable crosses the path between the socket and the lamp. Then it runs along the wall.
         let crossing: [V3] = [[0.3, 0.3, -1.2], [0.55, 0.03, -0.9], [1.02, 0.03, -0.3], [0.84, 0.03, 0.15], [1.1, 0.03, 0.55], [1.3, 0.03, 0.8]]
         let wall: [V3] = [[0.3, 0.3, -1.2], [0.42, 0.06, -1.2], [0.7, 0.06, -1.2], [0.95, 0.06, -1.2], [1.18, 0.06, -1.2], [1.3, 0.06, -1.03]]
         let line = zip(crossing, wall).map { $0 + ($1 - $0) * cable }
@@ -334,7 +314,6 @@ extension SceneDrawing {
             for i in -3 ... 3 { rod([x, 0.36, Float(i) * 0.1], [x, 0.98, Float(i) * 0.1], radius: 0.014, .wood) }
         }
         box([0, 0.4, 0], [1.34, 0.12, 0.72], .porcelain, radius: 0.02)
-        // Each soft object goes over the rail before it goes down beside the cot.
         func leave(_ from: V3, _ to: V3, _ start: Float) -> V3 {
             let lift = phase(t, start, start + 0.1), move = phase(t, start + 0.08, start + 0.17), lower = phase(t, start + 0.15, start + 0.24)
             let top: Float = 1.34

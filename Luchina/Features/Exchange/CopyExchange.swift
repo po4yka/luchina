@@ -1,7 +1,6 @@
 import CryptoKit
 import SwiftUI
 
-/// Moves the sealed copies between trusted iPhones. `Nearby` carries the packets. The receiver asks for each part.
 @Observable @MainActor
 final class CopyExchange {
     enum State: Equatable {
@@ -14,9 +13,7 @@ final class CopyExchange {
         let documents: Bool
         let belongings: Bool?
         let code: Date?
-        /// A later trust with the same iPhone needs a new decision.
         let trusted: Date
-        /// The copy of another person that goes back.
         let kept: UUID?
     }
 
@@ -25,23 +22,17 @@ final class CopyExchange {
         var data = Data()
     }
 
-    /// The copies from this iPhone, by the ID of the other one.
     private(set) var states: [UUID: State] = [:]
-    /// The kept copy that goes back or went back, by the ID of the other iPhone. The other states are about my copy.
     private(set) var returning: [UUID: UUID] = [:]
-    /// The part that arrived, by the ID of the other iPhone.
     private(set) var arriving: [UUID: Double] = [:]
-    /// The recovery screen waits for my copy.
     var waitsForMine = false
     @ObservationIgnored private let session: Session
     @ObservationIgnored private var outgoing: [UUID: Outgoing] = [:]
-    /// The parts stay after a broken connection until the lock.
     @ObservationIgnored private var incoming: [UUID: Incoming] = [:]
     @ObservationIgnored private var generation = 0
 
     init(session: Session) { self.session = session }
 
-    /// The last connection to this iPhone ended. The parts stay for the next one.
     func pause(_ peer: UUID) {
         if case .moving = states[peer] { states[peer] = .waiting }
         arriving[peer] = nil
@@ -49,10 +40,8 @@ final class CopyExchange {
 
     func pause() { Set(states.keys).union(arriving.keys).forEach { pause($0) } }
 
-    /// The state of giving back one kept copy, by the ID of the other iPhone.
     func returns(of copy: UUID) -> [State] { returning.filter { $0.value == copy }.compactMap { states[$0.key] } }
 
-    /// Removes all copies from memory.
     func reset() {
         generation += 1
         states = [:]
@@ -63,9 +52,6 @@ final class CopyExchange {
         waitsForMine = false
     }
 
-    // MARK: Sending
-
-    /// Prepares a copy of my plan. Nothing goes out before a connection.
     func prepare(for peer: UUID, documents: Bool, belongings: Bool = false, app: AppLocale, at date: Date = .now) async throws {
         guard var plan = session.household, let code = plan.recovery?.code, let trusted = plan.exchange?.peer(peer), trusted.removed == nil else { throw ExchangeError.notSaved }
         if !documents { plan.documents = nil }
@@ -78,7 +64,6 @@ final class CopyExchange {
         start(file, .keep, person: person, created: date, peer: peer, documents: documents, belongings: belongings, code: code.created, trusted: trusted.trusted)
     }
 
-    /// The helper gives a kept copy to the new iPhone of its owner.
     func giveBack(_ copy: KeptCopy, to peer: UUID) throws {
         guard let trusted = session.household?.exchange?.peer(peer), trusted.removed == nil else { throw ExchangeError.notSaved }
         let file = try session.file(copy.id)
@@ -95,7 +80,6 @@ final class CopyExchange {
         states[peer] = .waiting
     }
 
-    /// The first packet for each new connection.
     func offer(for peer: UUID) -> (copy: UUID, packet: Data)? {
         guard let item = outgoing[peer], let exchange = session.household?.exchange else { return nil }
         guard let known = exchange.peer(peer), known.removed == nil, known.trusted == item.trusted, !isDeleted(item) else {
@@ -106,7 +90,6 @@ final class CopyExchange {
         return (item.offer.copy, packet)
     }
 
-    /// The user deleted the kept copy after the decision to give it back.
     private func isDeleted(_ item: Outgoing) -> Bool {
         guard let kept = item.kept else { return false }
         return session.household?.recovery?.kept.contains { $0.id == kept } != true
@@ -118,9 +101,6 @@ final class CopyExchange {
         returning[peer] = nil
     }
 
-    // MARK: Receiving
-
-    /// Handles one packet and returns the answer for the same connection.
     func answer(_ packet: Data, from id: UUID, at date: Date = .now) throws -> Data? {
         guard let exchange = session.household?.exchange else { throw ExchangeError.notSaved }
         guard let peer = exchange.peer(id) else { throw ExchangeError.unknownDevice }
@@ -139,12 +119,10 @@ final class CopyExchange {
             return try write(.need(copy: offer.copy, from: position))
         case let .part(copy, from, bytes):
             guard var item = incoming[id], item.offer.copy == copy, from == item.data.count, item.data.count + bytes.count <= item.offer.size else { return nil }
-            // The user can turn off the copies during the transfer.
             if let refusal = refusal(of: item.offer, from: id, at: date) {
                 drop(id)
                 return try write(.refused(copy: copy, refusal))
             }
-            // Without the second reference, the append does not copy the complete data.
             incoming[id] = nil
             item.data += bytes
             guard item.data.count == item.offer.size else {
@@ -194,7 +172,6 @@ final class CopyExchange {
     private func refusal(of offer: CopyOffer, from peer: UUID, at date: Date) -> CopyRefusal? {
         guard offer.purpose == .giveBack ? waitsForMine : session.household?.recovery?.accepts.contains(peer) == true else { return .notWanted }
         let created = Date(milliseconds: offer.created)
-        // A wrong clock must not block all later copies.
         guard offer.valid, created < date.addingTimeInterval(86400) else { return .damaged }
         if offer.purpose == .keep, let known = kept(offer, from: peer), known.created > created { return .older }
         return nil
