@@ -14,8 +14,8 @@ if [[ "$phase" == build || "$phase" == all ]]; then
 fi
 if [[ "$phase" != build ]]; then
     guideSearch=(GuideSearchTests)
-    guideWithdrawals=(GuideWithdrawalTests)
-    guideContent=(AnswerFinderTests GuideTranslationTests)
+    guideWithdrawals=(GuideWithdrawalTests RegionalCoverageTests)
+    guideContent=(AnswerFinderTests GuideTranslationTests GuideTopicsTests FireGuideTests WeatherGuideTests)
     separate=("${guideSearch[@]}" "${guideWithdrawals[@]}" "${guideContent[@]}")
     remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess

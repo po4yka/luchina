@@ -56,7 +56,7 @@ struct GuideQuery: EntityStringQuery, IndexedEntityQuery {
     func entities(matching string: String) async throws -> [GuideEntity] { Self.find(string, Self.app) }
 
     static func find(_ text: String, _ app: AppLocale, library: GuideLibrary = .bundled) -> [GuideEntity] {
-        let found = GuideSearch(app, library: library).find(text)
+        let found = GuideSearch.shared(app, library: library).find(text)
         guard found.first?.discreet == false else { return [] }
         let entities = Dictionary(GuideEntity.all(app, library: library).map { ($0.id, $0) }) { first, _ in first }
         return found.compactMap { entities[$0.id] }

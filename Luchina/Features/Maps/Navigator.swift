@@ -334,7 +334,7 @@ final class Navigator {
         guard voice?.language != language else { return }
         hasVoice = nil
         Task {
-            let found = await Task.detached { PhraseSpeaker.voice(for: language) }.value
+            let found = await PhraseSpeaker.voice(for: language)
             voice = (language, found)
             hasVoice = found != nil
         }

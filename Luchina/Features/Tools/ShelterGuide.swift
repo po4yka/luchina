@@ -68,7 +68,7 @@ struct ShelterGuide {
         let language = app.guides.language
         if language == .russian { return russian }
         guard let index = Self.all.firstIndex(where: { $0.english == english }) else { return english }
-        return GuideTranslation.all(language.rawValue)[GuideTranslation.shelter]?.text["/\(index)"] ?? english
+        return GuideTranslation.file(GuideTranslation.shelter, language.rawValue)?.text["/\(index)"] ?? english
     }
 
     static let all = ShelterPeriod.allCases.map(period) + steps

@@ -25,7 +25,7 @@ struct RegionalCatalog: Decodable {
     private func translated() -> Self {
         var catalog = self
         for language in AppLanguage.allCases where !AppLanguage.sourceLanguages.contains(language) {
-            guard let text = GuideTranslation.all(language.rawValue)[GuideTranslation.regions]?.text else { continue }
+            guard let text = GuideTranslation.file(GuideTranslation.regions, language.rawValue)?.text else { continue }
             for (key, profile) in profiles {
                 if let steps = profile.instructions?["en"] {
                     let translated = steps.indices.compactMap { text["/profiles/\(key)/instructions/\($0)"] }
