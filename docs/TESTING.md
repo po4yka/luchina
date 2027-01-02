@@ -138,9 +138,32 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Fridge tests](../LuchinaTests/FridgeTests.swift) | Time limits, doubtful answers, relaunch, restart, clock change, time zone change, the end of the power cut and agreement with the food guides |
 | [System guide tests](../LuchinaTests/SystemGuideTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The guides that the search of the iPhone and Siri can open, no discreet guide and no instruction in the index, withdrawal, the second language and the screen that opens |
 | [Timer tests](../LuchinaTests/LiveTimerTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The limits of the timers on the lock screen, doubtful times, the size of the data in each language, relaunch, a changed answer and the screen that opens |
+| [People tests](../LuchinaTests/PeopleKitTests.swift) | Joint limits, planted feet, contacts, clothes and a constant number of people in the scenes with the detailed body |
 | [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools, light controls and shelter timer, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
 The live rhythm test needs two minutes and an audio output. Run it on request with `TEST_RUNNER_MEASURE_RHYTHM=1` before the `xcodebuild` test command.
+
+### Scenes on a Mac
+
+`scripts/render-scenes/` draws the 3D scenes on a Mac without an app build or a simulator. It compiles the scene code of the app with a small stand-in for the parts of iOS. The result shows geometry, movement and materials. It does not show the interface, and its times are not iPhone times.
+
+```bash
+scripts/render-scenes/build.sh
+```
+
+The command writes the program `.build/render-scenes/scenes`. Set `OUT` to use another folder. Run the program from that folder:
+
+- `./scenes sheet out.png riseToSeat,iceLip+ 0,0.5,1 -,0:0.05,0:1.5` makes one contact sheet. The arguments are scenes, times and views. A `+` after a scene selects its comparison state. A view is `-` for the camera of the app, or `yaw:elevation:zoom` in radians. Set `MODE=dark` for the dark appearance.
+- `./scenes skin riseToSeat 20 0` lists body parts that go into another body or below the floor, and hands that do not reach their goal. The arguments are the number of steps and the height of the floor. The values are in scene units, multiplied by 1000.
+- `./scenes cost exitRehearsal` measures triangles, load time and the time of one pose. Compare two scenes in the same run on a quiet computer.
+
+Run the geometry tests of the scenes with the names of their files:
+
+```bash
+scripts/render-scenes/test.sh PeopleKitTests StudyTests
+```
+
+This does not replace the app tests in the simulator. If a change of `SceneRenderer.swift` stops the build, update the replacements in `build.sh`.
 
 ## Simulator scenarios
 

@@ -42,7 +42,7 @@ These files support development. They do not belong in the application target.
 | --- | --- | --- | --- |
 | `luchina-visual-style` | 1.0.0 | Luchina | [Set the materials, lighting and camera](../.agents/skills/luchina-visual-style/SKILL.md) |
 | `luchina-scene-authoring` | 1.0.1 | Luchina | [Build a scene for a guide or tool](../.agents/skills/luchina-scene-authoring/SKILL.md) |
-| `luchina-human-animation` | 1.0.0 | Luchina | [Check joints, poses and contact](../.agents/skills/luchina-human-animation/SKILL.md) |
+| `luchina-human-animation` | 1.1.2 | Luchina | [Check joints, poses and contact](../.agents/skills/luchina-human-animation/SKILL.md) |
 | `luchina-mechanisms` | 1.0.0 | Luchina | [Model equipment and moving parts](../.agents/skills/luchina-mechanisms/SKILL.md) |
 | `luchina-environments` | 1.0.0 | Luchina | [Build rooms, terrain and meeting points](../.agents/skills/luchina-environments/SKILL.md) |
 | `luchina-motion` | 1.0.1 | Luchina | [Control playback and test key positions](../.agents/skills/luchina-motion/SKILL.md) |

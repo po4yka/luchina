@@ -129,9 +129,9 @@ import Testing
         #expect(simd_distance(palm, button + [0, 0.052, 0]) < 0.0001)
     }
 
-    @Test(arguments: [VisualScene.exitRehearsal, .quietCorner, .petExit])
+    @Test(arguments: [VisualScene.quietCorner, .petExit])
     func eachWalkerHasSupportThroughoutTheCrossing(_ scene: VisualScene) throws {
-        let count = scene == .exitRehearsal ? 6 : (scene == .quietCorner ? 4 : 2)
+        let count = scene == .quietCorner ? 4 : 2
         var previous: [V3] = []
         for frame in 0 ... 100 {
             let soles = centers(scene, Float(frame) / 100, .rubber, [0.181, 0.398, 0.058])

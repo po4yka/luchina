@@ -47,18 +47,24 @@ struct SceneDrawing {
         let center: V3
         let width: Float
         let depth: Float
-        let strength: Float
+        var strength: Float
         let yaw: Float
     }
 
-    mutating func person(_ person: ScenePerson) { people.append(Figure(person)) }
+    mutating func person(_ person: ScenePerson, floor: Float? = nil) {
+        let figure = Figure(person)
+        people.append(figure)
+        if let floor { shade(figure, floor: floor) }
+    }
 
     mutating func group(visible: Bool, draw: (inout SceneDrawing) -> Void) {
-        let start = parts.count
+        let start = parts.count, person = people.count, contact = contacts.count
         draw(&self)
-        if !visible {
-            for index in start ..< parts.count { parts[index].visible = false }
-        }
+        guard !visible else { return }
+        for index in start ..< parts.count { parts[index].visible = false }
+        guard person < people.count else { return }
+        for index in person ..< people.count { people[index].visible = false }
+        for index in contact ..< contacts.count { contacts[index].strength = 0 }
     }
 
     mutating func rotated(_ turn: simd_quatf, draw: (inout SceneDrawing) -> Void) {
