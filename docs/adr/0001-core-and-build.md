@@ -37,6 +37,9 @@ same version of the app can read.
   first. Leave absent breathing to the resuscitation rules. Keep the texts of
   [the tests](../../Core/src/danger.rs) different from the question sets. Otherwise a rule can
   know only one sentence. An empty term would match every text.
+  A short prefix can match an unrelated word. For example, the Russian prefix for a forest also
+  matches the word for stairs. Write the forms of a short word instead. A word that blocks a rule
+  must name the harmless situation: "phone" alone also blocks a call for help without a signal.
 - Combine ordinary search with weighted groups of three to five letters and the nearest
   example phrases. Normalize sums in a stable order because map iteration varies.
   Keep ordinary questions as negative examples outside the guide profiles. Otherwise
