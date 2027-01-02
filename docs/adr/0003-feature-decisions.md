@@ -180,6 +180,8 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   A model can isolate one movement. Use fictional objects, people, routes and clocks. Show no
   implicit call, delivery, diagnosis, safe boundary or permission. A schematic sequence conveys
   order. Its playback time and dimensions cannot supply real measurements.
+  When a step requires a clearance, keep a wide gap in the layout too. The generator studies keep
+  at least two widths of the house, because a place near the wall would look permitted.
 - Use one timeline for poses, captions and pauses. Give translations time to be read. Keep the same
   times, camera frame and mesh slots across comparisons. Fit the swept extents of each part across
   both variants. Reserve caption space, allow continuous seeking and provide accessible step and

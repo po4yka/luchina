@@ -1294,10 +1294,10 @@
     "version": 1,
     "content": "578fa5406f0123d4",
     "steps": [
-      ["decision", "For a propane alarm, gas odour, hissing, a vapour cloud, fire or a hot cylinder, move well away now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "For a propane alarm, gas odour, hissing, a vapour cloud, fire or a hot cylinder, move well away now.", "Text first. Find the signs that stop all work on the cylinder. Check that the fire service comes before the supplier."],
       ["equipment", "The restraint closes around the upright cylinder. Keep the valve at the top.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
-      ["decision", "For a routine change only, work outdoors away from sparks and flames.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Check local cylinder transport rules first.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "For a routine change only, work outdoors away from sparks and flames.", "Text first. Find the one case in which a person can close the supply: a routine test, a valve within reach and no fire or gas cloud."],
+      ["decision", "Check local cylinder transport rules first.", "Text first. Transport rules depend on the location. Find the cylinder position, the valve position and the place that is not permitted."]
     ]
   },
   "stove-season-preparation": {
@@ -1305,9 +1305,9 @@
     "content": "8bf5bae41866bb94",
     "steps": [
       ["equipment", "A professional brush moves down a cold flue. Do not show access to the roof.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
-      ["decision", "Keep air inlets and exhaust outlets clear.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "If anyone feels ill, an alarm sounds, smoke enters the room, the chimney roars or sparks or flames come out, leave now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "For normal use, follow the stove instructions.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "Keep air inlets and exhaust outlets clear.", "Text first. Find the clearance for combustibles and the two alarm types to check."],
+      ["decision", "If anyone feels ill, an alarm sounds, smoke enters the room, the chimney roars or sparks or flames come out, leave now.", "Text first. Compare the signs of fire or carbon monoxide with a smell of gas. Find who allows entry in each case."],
+      ["decision", "For normal use, follow the stove instructions.", "Text first. Find when the damper opens and when it can close. Warm embers still need an open damper."]
     ]
   }
 }

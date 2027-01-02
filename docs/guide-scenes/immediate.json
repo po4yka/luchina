@@ -3,7 +3,7 @@
     "version": 1,
     "content": "5d04d6ed1c4c008e",
     "steps": [
-      ["terrain", "Once movement is safe, paths from a low coast or tsunami zone rise to high ground or lead away from the water. A walking route passes stationary traffic without waiting for a warning.", "Text first. Keep the order of shelter and movement and the conditions at the coast in the same instruction."],
+      ["terrain", "A new tremor comes before any movement. Once movement is safe, the route leaves a damaged building. Near the coast it continues uphill or inland.", "Text first. Find what to do during a new tremor. Then find the difference between any shaking at the waterfront and the signs on a low coast."],
       ["terrain", "Later waves can be larger than the first. The return route remains closed through successive days until official clearance.", "Text first. A time sequence cannot tell the reader when officials will allow a return."],
       ["home", "Leave by a safe exit. Avoid damaged stairs. The warning about phone use applies before a trapped person chooses how to signal.", "Text first. Keep the escape route, alternatives to a phone and official clearance together."],
       ["body", "Each new tremor brings the figure to hands and knees with head and neck covered and a grip held until shaking stops.", "Replay a second tremor from the side. Inspect head and neck cover and the grip before and after the last movement."],
@@ -205,25 +205,25 @@
     "content": "ac2efe740e68799b",
     "steps": [
       ["home", "The cylinder stays in place. Both people move away without touching the valve.", "Check the start, middle and end. The phone appears only after both people leave."],
-      ["decision", "Do not approach a leaking cylinder or return to operate a valve or open windows.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "From a safe place, also notify your gas supplier.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "This gas is heavier than air: it can collect in cellars and pits.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "After a fire, wait for the fire service to allow entry.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "Nobody returns to the cylinder, the valve or the windows. Vehicles stay off.", "Text first. Check that no condition in this step permits a person to close the valve."],
+      ["decision", "The supplier gets a report from a safe place. People stay away after the smell fades.", "Text first. Find the second call and the clearance that ends the wait."],
+      ["decision", "The gas is heavier than air and can collect in a cellar or a pit. People stay out of low places.", "Text first. The step gives the cause and the action. A visible layer of gas can suggest that a clear cellar is safe."],
+      ["decision", "After a fire, exposed equipment goes to the supplier. After a leak without fire, a licensed professional repairs and checks the system.", "Text first. Compare the two cases. Find who allows entry and who examines the equipment in each one."]
     ]
   },
   "gas-smell": {
     "version": 3,
     "content": "0dc82a0f285b214d",
     "steps": [
-      ["decision", "Get everyone away from the suspected leak.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Do not smoke, light a flame, use a doorbell or plug in or unplug equipment.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Even with a faint smell, do not adjust appliance controls or thermostats in the affected area.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Call from outside, away from the gas.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Keep people away.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "Everyone moves away from the suspected leak. Lifts, switches and phones stay unused until the group is outside and away from gas.", "Text first. Find the place from which to call. Then find the signs that need the emergency services at once."],
+      ["decision", "No flame, doorbell, plug or switch is used. A device that is on stays on, and a device that is off stays off.", "Text first. Find why an electrical device must stay as it is. A picture of a switch can look like an instruction to use it."],
+      ["decision", "A faint smell does not change the exit. The controls and the thermostat stay untouched, and nobody searches for the leak.", "Text first. Check that a faint smell gives no permission to close a valve or to open a window first."],
+      ["decision", "The call comes from outside. The emergency services come first for a fire, an explosion, a strong smell, hissing or an uncontrolled leak.", "Text first. Find who to call first for each sign and who to call if the gas service does not answer."],
+      ["decision", "People and vehicles stay out of the area where gas can be. Nobody looks for the leak.", "Text first. A drawn boundary can look like a safe distance, and the step gives no distance."],
       ["pair", "Both people leave together without a detour. The call follows the exit.", "Check the last person crosses the threshold before the call appears."],
-      ["decision", "From safety outside, call emergency services if someone does not respond normally.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Do not go back until the gas service says that you can.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Do not turn the gas back on yourself: call the gas company.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "The response and breathing checks happen outside. The guide separates resuscitation from the side position.", "Text first. Find the next guide for no normal breathing. Then find the injury exception for the side position."],
+      ["decision", "The way back stays closed until the gas service gives permission.", "Text first. Find who gives the permission. The end of the smell is not a permission."],
+      ["decision", "The gas stays off until the gas company acts. A registered specialist checks and repairs the appliance before use.", "Text first. Find who turns the gas on and what must happen before the appliance is used."]
     ]
   },
   "head-injury": {
@@ -2401,8 +2401,8 @@
     "content": "f611a5d0389445ee",
     "steps": [
       ["home", "Sparks rise above the flue. Nobody approaches it or stays to inspect it.", "Check the start, middle and end. The phone appears only after both people leave."],
-      ["decision", "Smoke or a burning smell in the loft or adjoining rooms can also mean fire.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Stay outside.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "Smoke or a burning smell in the loft or adjoining rooms can also mean fire.", "Text first. Find the two places where smoke can also mean fire and the two actions that delay the exit."],
+      ["decision", "Stay outside.", "Text first. Find who allows entry and what a professional checks before the stove is used again."]
     ]
   },
   "stove-smoke": {
@@ -2410,8 +2410,8 @@
     "content": "89eb805bc82e9d88",
     "steps": [
       ["home", "Smoke enters the room. Both people move outside without adjusting the stove.", "Check the start, middle and end. The phone appears only after both people leave."],
-      ["decision", "Once outside, report any roaring, sparks, smoke in other rooms or a carbon monoxide alarm.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Stay out until responders allow entry.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "Once outside, report any roaring, sparks, smoke in other rooms or a carbon monoxide alarm.", "Text first. Find the signs to report and the guide for a person who is unresponsive."],
+      ["decision", "Stay out until responders allow entry.", "Text first. Find who allows entry and who checks the stove, the air supply and the chimney."]
     ]
   },
   "gas-cylinder-fire": {
@@ -2419,8 +2419,8 @@
     "content": "f4f656485ec2556d",
     "steps": [
       ["home", "Heat reaches the cylinder. Both people retreat. The valve does not move.", "Check the start, middle and end. The phone appears only after both people leave."],
-      ["decision", "Heat can make a cylinder release gas.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Wait for the fire service to allow entry.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "Heat can make a cylinder release gas.", "Text first. Check that people stay away after the flames disappear."],
+      ["decision", "Wait for the fire service to allow entry.", "Text first. Find who allows entry and what happens to equipment that was exposed to heat."]
     ]
   },
   "gas-leak-outside": {
@@ -2428,8 +2428,8 @@
     "content": "f2656bd1540d51c0",
     "steps": [
       ["home", "The flat door stays closed as both people move away.", "Check the start, middle and end. The phone appears only after both people leave."],
-      ["decision", "Outside, move well away from the leak, upwind if possible.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Call from a safe place.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "Outside, move well away from the leak, upwind if possible.", "Text first. Find the direction of movement and the actions near gas that are not permitted. A drawn distance can look like a safe distance."],
+      ["decision", "Call from a safe place.", "Text first. Find the order of the calls and the data that the dispatcher needs."]
     ]
   },
   "gas-alarm": {
@@ -2437,8 +2437,8 @@
     "content": "7d671c76bfa290b0",
     "steps": [
       ["home", "An unknown alarm starts the exit without a search for its source.", "Check the start, middle and end. The phone appears only after both people leave."],
-      ["decision", "From safety tell responders which alarm sounded, if known.", "Text first. Preserve conditions and exceptions when reading this step alone."],
-      ["decision", "Only after danger is ruled out, check the manual.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "From safety tell responders which alarm sounded, if known.", "Text first. Compare the smoke, carbon monoxide and gas alarms. Find the medical advice that applies without symptoms."],
+      ["decision", "Only after danger is ruled out, check the manual.", "Text first. Check that the battery instruction starts only after the danger is ruled out. Find the exception for a detector that the supplier maintains."]
     ]
   }
 }
