@@ -210,9 +210,9 @@ import Testing
                 breath = all[0].breath
             }
         }
-        let clear = try #require(VisualScene.adultClear.story)
-        #expect(clear.beats[1].stage.people.map(\.expression) == [.relaxed, .speech, .attention])
-        #expect(clear.beats[2].stage.people.map(\.expression) == [.relaxed, .attention, .speech])
+        let clear = try #require(VisualScene.adultClear.story).beats.filter { $0.caption != nil }
+        #expect(clear[1].stage.people.map(\.expression) == [.relaxed, .speech, .attention])
+        #expect(clear[2].stage.people.map(\.expression) == [.relaxed, .attention, .speech])
     }
 
     @Test @MainActor func theModelKeepsItsSkeletonClothesAndShapesWithAndWithoutTheShirt() async throws {
@@ -346,6 +346,86 @@ import Testing
                 [("upperarm01", "lowerarm01", Float(0.05)), ("lowerarm01", "wrist", 0.035), ("upperleg01", "lowerleg01", 0.08), ("lowerleg01", "foot", 0.055)]
                     .map { (joints.position($0.0 + side.suffix), joints.position($0.1 + side.suffix), $0.2 * scale) }
             }
+    }
+
+    private func frames(_ scene: VisualScene) throws -> (stages: [SceneStage], rate: Float) {
+        let story = try #require(scene.story), seconds = story.beats.reduce(Float(0)) { $0 + $1.travel }, count = Int(seconds * 30)
+        return ((0 ... count).map { story.stage(at: Float($0) / Float(count)) }, Float(count) / seconds)
+    }
+
+    @Test(arguments: adult + child + recovery)
+    func handsMoveAroundPeopleAndNotThroughThem(_ scene: VisualScene) throws {
+        for (frame, stage) in try frames(scene).stages.enumerated() {
+            for (index, person) in stage.people.enumerated() where person.look == .infant || !person.look.isPatient {
+                let names = ["wrist", "finger3-1", "finger2-3", "finger3-3", "finger4-3", "finger5-3"] + (person.look == .infant ? ["foot"] : [])
+                let points = names.flatMap { name in Self.sides.map { (name + $0.suffix, person.joints.position(name + $0.suffix)) } }
+                for (other, figure) in stage.people.enumerated() where other != index {
+                    for (part, body) in parts(figure).enumerated() {
+                        let line = body.to - body.from, limit: Float = part == 0 ? 0.033 : part < 3 ? 0.01 : 0.025
+                        for (name, point) in points {
+                            let near = body.from + line * min(1, max(0, simd_dot(point - body.from, line) / simd_length_squared(line)))
+                            #expect(body.radius - simd_distance(point, near) < limit, "\(scene) \(frame) \(index) \(name) \(other) \(part)")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test(arguments: scenes)
+    func elbowsDoNotFlipBetweenTwoSteps(_ scene: VisualScene) throws {
+        let (stages, rate) = try frames(scene), joints = stages.map { $0.people.map(\.joints) }
+        for (frame, (old, new)) in zip(joints, joints.dropFirst()).enumerated() {
+            for person in old.indices {
+                for name in Self.sides.map({ "lowerarm01" + $0.suffix }) {
+                    #expect(simd_distance(old[person].position(name), new[person].position(name)) * rate < 4, "\(scene) \(frame) \(person) \(name)")
+                }
+            }
+        }
+    }
+
+    @Test(arguments: [(VisualScene.recoveryCheek, 4, 1), (.recoveryRoll, 0, 1), (.alignedRoll, 2, 2)])
+    func theHandRestsOnTheRaisedKnee(_ scene: VisualScene, _ step: Int, _ helper: Int) throws {
+        let figures = try people(scene, #require(scene.keyPoses())[step].position), knee = figures[0].joints.position("lowerleg01_L")
+        #expect(simd_distance(figures[helper].joints.position("finger3-1_R"), knee) < 0.10, "\(scene) \(simd_distance(figures[helper].joints.position("finger3-1_R"), knee))")
+    }
+
+    @Test func theArmWithTheSecondPadIsNotFolded() throws {
+        let second = try people(.adultPads, #require(VisualScene.adultPads.keyPoses())[3].position)[2].joints
+        for side in Self.sides {
+            let elbow = second.position("lowerarm01" + side.suffix), upper = second.position("upperarm01" + side.suffix) - elbow, lower = second.position("wrist" + side.suffix) - elbow
+            #expect(simd_dot(simd_normalize(upper), simd_normalize(lower)) < 0.5, "\(side)")
+        }
+    }
+
+    @Test(arguments: [(VisualScene.adultCall, 4), (.childCheck, 1), (.recoveryBreathing, 3)])
+    func theHelperLooksAtTheChestDuringTheBreathingCheck(_ scene: VisualScene, _ step: Int) throws {
+        let figures = try people(scene, #require(scene.keyPoses())[step].position), helper = figures[1].joints
+        let way = figures[0].joints.position("spine02") + [0, 0.10, 0] - helper.position("eye_L"), sight = helper.turn("eye_L").act([0, 0, 1])
+        #expect(simd_dot(simd_normalize(way), sight) > 0.9, "\(scene) \(sight)")
+    }
+
+    @Test(arguments: [VisualScene.adultResponse, .childResponse])
+    func theHelperLooksAwayFromThePatientToShoutForHelp(_ scene: VisualScene) throws {
+        let figures = try people(scene, #require(scene.keyPoses())[2].position), helper = figures[1].joints
+        let way = figures[0].joints.position("head") - helper.position("eye_L"), sight = helper.turn("eye_L").act([0, 0, 1])
+        #expect(simd_dot(simd_normalize(way), sight) < 0.5 && sight.y > -0.5, "\(scene) \(sight)")
+    }
+
+    @Test(arguments: adult + child)
+    func theHeelsOfThePatientLieOnTheFloor(_ scene: VisualScene) throws {
+        let patient = try #require(scene.story).stage(at: 0).people[0]
+        guard patient.look != .infant else { return }
+        for foot in [patient.pose.leftFoot, patient.pose.rightFoot] {
+            let heel = foot.ankle + foot.turn.act(V3(0, -0.094, -0.05) * patient.look.rig.scale)
+            #expect((0.01 ... 0.03).contains(heel.y), "\(scene) \(heel.y)")
+        }
+    }
+
+    @Test func theHelperWithTheDeviceStaysClearOfTheHelperAtTheChest() throws {
+        for stage in try frames(.adultDefibrillator).stages {
+            #expect(simd_distance(stage.people[1].joints.position("head"), stage.people[2].joints.position("head")) > 0.22)
+        }
     }
 
     @Test(arguments: scenes)

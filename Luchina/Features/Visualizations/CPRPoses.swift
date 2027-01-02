@@ -11,8 +11,8 @@ enum CPRPoses {
         BodyPose(hips: [0.42, 0.088, 0], pelvis: lying, chest: lying, head: lying * tilt(-back), nod: 0.39 - 1.17 * back,
                  left: .init(wrist: [0.455, 0.084, -0.235], fingers: [1, -0.08, 0.02], palm: [0, -0.3, 1], elbow: [0, -0.2, -1], curl: relaxed),
                  right: .init(wrist: apart ? [0.36, 0.081, 0.47] : [0.43, 0.081, 0.295], fingers: [1, -0.08, apart ? 0.5 : -0.05], palm: [0, -0.5, -1], elbow: [0, 0, 1], curl: relaxed),
-                 leftFoot: .init(ankle: [1.232, 0.052, -0.15], turn: simd_quatf(angle: -0.44, axis: [1, 0, 0]) * lying, knee: [0, 1, -0.4]),
-                 rightFoot: .init(ankle: [1.232, 0.052, 0.15], turn: simd_quatf(angle: 0.44, axis: [1, 0, 0]) * lying, knee: [0, 1, 0.4]))
+                 leftFoot: .init(ankle: [1.232, 0.066, -0.15], turn: simd_quatf(angle: -0.44, axis: [1, 0, 0]) * lying, knee: [0, 1, -0.4]),
+                 rightFoot: .init(ankle: [1.232, 0.066, 0.15], turn: simd_quatf(angle: 0.44, axis: [1, 0, 0]) * lying, knee: [0, 1, 0.4]))
     }
 
     static let breastbone = V3(0, 1.250, 0.0575), mouth = V3(0, 1.513, 0.078)
@@ -102,6 +102,19 @@ enum CPRPoses {
         return pose
     }
 
+    static func handsInFront(_ pose: inout BodyPose) {
+        let joints = BodyJoints(pose, rig: .adult)
+        for side in BodyPose.Side.allCases {
+            pose[side] = .init(wrist: joints.position("upperarm01" + side.suffix) + pose.chest.act([0.02 * side.sign, -0.24, 0.26]), fingers: pose.chest.act([0, 0.5, 1]), palm: pose.chest.act([0, -1, 0.5]),
+                               elbow: pose.chest.act([side.sign, -0.5, -0.4]), curl: SIMD8(repeating: 0.1), spread: 0.06, thumb: 0.6)
+        }
+    }
+
+    static func glance(_ pose: inout BodyPose, yaw: Float, tilt: Float) {
+        pose.head = self.yaw(yaw) * self.tilt(tilt)
+        pose.gaze = BodyJoints(pose, rig: .adult).point("head", [0, 1.60, 1])
+    }
+
     static func touch(_ pose: inout BodyPose, _ side: BodyPose.Side, _ joint: String, _ goal: V3) {
         let joints = BodyJoints(pose, rig: .adult)
         pose[side].wrist = goal - (joints.position(joint + side.suffix) - joints.position("wrist" + side.suffix))
@@ -145,6 +158,8 @@ enum CPRPoses {
         pose.right.wrist = joints.position("wrist_R") + patient.point("head", nose) - grip
     }
 
+    static let toHead: SceneStory.Aside = ([0.08, 0.05, -0.02], [-0.02, 0.07, -0.02])
+
     static func holdHead(_ pose: inout BodyPose, _ patient: BodyJoints, _ face: Face = .adult, pinch: Bool, steep: Bool = false) {
         let along = patient.turn("head").act([0, -1, 0]), out = patient.turn("head").act([0, 0, 1])
         pose.right = .init(wrist: .zero, fingers: [0, 0, 1], palm: -out, elbow: [-1, 0.5, 0],
@@ -155,6 +170,43 @@ enum CPRPoses {
                           curl: SIMD8(1.2, 0.25, 0.25, 1.4, 1.4, 0, 0, 0), thumb: -0.4)
         let joints = BodyJoints(pose, rig: .adult), tips = (tip(joints, "finger2", .left) + tip(joints, "finger3", .left)) / 2
         pose.left.wrist = joints.position("wrist_L") + patient.point("head", face.chin) - along * 0.014 + out * 0.004 - tips
+    }
+}
+
+extension SceneStory {
+    typealias Aside = (left: V3, right: V3)
+
+    mutating func reach(_ travel: Float, hold: Float = 0, lift: Float = 0, person: Int = 1, leave: Aside? = nil, arrive: Aside? = nil, _ caption: String.LocalizationValue? = nil,
+                        _ change: (inout SceneStage) -> Void) {
+        let start = beats[beats.count - 1].stage
+        var end = start, past: Float = 0
+        change(&end)
+        for (share, pose, aside, lift) in [(Float(0.18), start.people[person].pose, leave, 0), (0.85, end.people[person].pose, arrive, lift)] {
+            guard let aside else { continue }
+            go(travel * (share - past), lift: lift) {
+                $0 = .mix(start, end, share)
+                $0.people[person].pose = pose
+                $0.people[person].pose.left.wrist += aside.left
+                $0.people[person].pose.right.wrist += aside.right
+            }
+            past = share
+        }
+        go(travel * (1 - past), hold: hold, caption) { $0 = end }
+    }
+
+    mutating func passHandsInFront(_ travel: Float, up: Bool, hold: Float = 0, _ caption: String.LocalizationValue? = nil, _ change: (inout SceneStage) -> Void) {
+        let start = beats[beats.count - 1].stage
+        var end = start
+        change(&end)
+        let share: Float = up ? 0.65 : 0.35
+        go(travel * share) {
+            $0 = .mix(start, end, share)
+            for person in $0.people.indices where !$0.people[person].look.isPatient {
+                $0.people[person].pose = (up ? end : start).people[person].pose
+                CPRPoses.handsInFront(&$0.people[person].pose)
+            }
+        }
+        go(travel * (1 - share), hold: hold, caption) { $0 = end }
     }
 }
 
@@ -206,7 +258,7 @@ enum CPRStories {
         for side in BodyPose.Side.allCases {
             let near = side == .right
             let goal = P.resting.position(near ? "upperarm01_L" : "upperarm01_R") + V3(near ? -0.02 : -0.015, 0.075, near ? 0 : 0.03)
-            shoulders[side] = .init(wrist: goal + V3(near ? -0.02 : 0.03, near ? 0.03 : 0.05, -0.09), fingers: [near ? 0.1 : -0.2, near ? 0 : -0.35, 1], palm: [0, -1, near ? 0 : -0.35],
+            shoulders[side] = .init(wrist: goal + V3(near ? -0.02 : 0.03, near ? 0.03 : 0.04, -0.09), fingers: [near ? 0.1 : -0.2, near ? 0 : -0.35, 1], palm: [0, -1, near ? 0 : -0.35],
                                     elbow: [side.sign, 0.3, -0.2], spread: 0.05)
         }
         var story = SceneStory("Make sure that the place is safe. Kneel beside the person.", hold: 2.8, stage(beside))
@@ -223,9 +275,9 @@ enum CPRStories {
             stage.people[0].pose.chest = simd_quatf(angle: shake * 2, axis: [1, 0, 0]) * stage.people[0].pose.chest
         })
         story.go(1, hold: 4, "Watch for a reply or a movement on purpose. If there is none, shout for help.") {
-            $0.people[1].pose.head = P.yaw(0.5) * P.tilt(0.35)
+            P.glance(&$0.people[1].pose, yaw: 0.5, tilt: 0.35)
         }
-        story.go(1.4, lift: 0.05, "The person does not react. Go to the next step.") {
+        story.reach(1.7, leave: ([0, 0.16, -0.10], [0, 0.08, -0.10]), "The person does not react. Go to the next step.") {
             $0.people[1].expression = .attention
             $0.point = face
             $0.people[1].pose = beside
@@ -257,6 +309,7 @@ enum CPRStories {
         var listen = P.bend(x, knees: knees, point: ear, to: patient.point("head", face.mouth) + [0, 0.035, 0],
                             chest: { P.yaw(0.35) * P.tilt($0) }, head: simd_quatf(angle: -0.2, axis: [0, 0, 1]) * turn)
         P.holdHead(&listen, patient, face, pinch: false)
+        listen.gaze = patient.position("spine02") + [0, 0.10, 0]
         return listen
     }
 
@@ -278,7 +331,7 @@ enum CPRStories {
             $0.point = floor + [0, 0.01, 0]
             $0.focus = shot(.adultCall, [-0.16, 0.34, -0.28], 0.58, yaw: 0.62, up: 0.44)
         }
-        story.go(1.5, hold: 1.9, lift: 0.08, "Gently tilt the head back and lift the chin.") {
+        story.reach(1.8, hold: 1.9, leave: (.zero, [0, 0.12, 0]), arrive: P.toHead, "Gently tilt the head back and lift the chin.") {
             $0.people[1].pose = listen
             $0.point = mouth
             $0.people[0].pose = P.patient(back: 0.42)
@@ -363,7 +416,7 @@ enum CPRStories {
     static let breaths: SceneStory = {
         var story = SceneStory("These are the last of the 30 compressions.", hold: 0.3, { var first = stage(P.released); first.focus = press(.adultBreaths, yaw: 0.75); return first }())
         story.go(5.45, hold: 0.3, "Not trained? Continue compressions without pauses. After drowning, give breaths if you can.", cycle: P.compressions(10))
-        story.go(1.5, hold: 3.5, lift: 0.1, "Slow demonstration. Gently tilt the head back and lift the chin.") {
+        story.reach(1.8, hold: 3.5, leave: ([0, 0.09, 0], [0, 0.17, 0]), arrive: P.toHead, "Slow demonstration. Gently tilt the head back and lift the chin.") {
             $0.people[0].pose = P.patient(back: 0.42)
             $0.people[1].pose = breath.hold
             $0.people[1].expression = .attention
@@ -455,7 +508,7 @@ enum CPRStories {
     static let secondKneels = P.kneel(atDevice, knees: -0.36, back: 0.2, lean: 0.25)
 
     static func pressButton(_ button: V3) -> BodyPose {
-        var pose = P.kneel(atDevice, knees: -0.38, back: 0.24, lean: 1.1, head: P.yaw(0.35) * P.tilt(1.2))
+        var pose = P.kneel(atDevice, knees: -0.46, back: 0.24, lean: 0.9, head: P.yaw(0.35) * P.tilt(1.1))
         pose.left = .init(wrist: .zero, fingers: [0.1, -0.85, 0.35], palm: [0, -0.35, -0.9], elbow: [1, 0.3, -0.5], curl: SIMD8(0.6, 0.02, 1, 1.1, 1.1, 0, 0, 0))
         P.touch(&pose, .left, "finger2-3", local(button) + [0, 0.022, 0])
         return pose
@@ -497,7 +550,7 @@ enum CPRStories {
     }
 
     static let setDown: BodyPose = {
-        var down = P.kneel(atDevice, knees: -0.38, back: 0.30, lean: 1.5, chest: P.yaw(0.2) * P.tilt(1.5), head: P.yaw(0.3) * P.tilt(1.25))
+        var down = P.kneel(atDevice, knees: -0.46, back: 0.30, lean: 1.5, chest: P.yaw(0.2) * P.tilt(1.5), head: P.yaw(0.3) * P.tilt(1.25))
         P.carry(&down, local(device) + [0, 0.045, 0])
         return down
     }()
@@ -528,7 +581,7 @@ enum CPRStories {
     }()
 
     private static func way(_ place: P.Pad, _ above: Float) -> V3 {
-        place == .collarbone ? P.pad(place).out * above : (P.pad(place).out * 0.25 + [0, 1, 0]) * above
+        place == .collarbone ? P.pad(place).out * above : (P.pad(place).out * 0.9 + [0, 1, 0]) * above
     }
 
     private static func stick(_ place: P.Pad, above: Float) -> BodyPose {
@@ -536,7 +589,7 @@ enum CPRStories {
         var pose = P.kneel(atDevice, knees: -0.36, back: high ? 0.10 : 0.22, lean: high ? 1.5 : 1.06)
         let hand: BodyPose.Side = high ? .left : .right, palm = across.inverse.act(-pad.out)
         let toward = across.inverse.act(high ? V3(0.4, -0.4, -1) : V3(1, -0.35, 0)), fingers = simd_normalize(toward - palm * simd_dot(toward, palm))
-        pose[hand] = .init(wrist: local(pad.center + pad.out * 0.028 + way(place, above)) - fingers * (above > 0 ? 0.18 : 0.10), fingers: fingers, palm: palm,
+        pose[hand] = .init(wrist: local(pad.center + pad.out * 0.028 + way(place, above)) - fingers * (above > 0 ? 0.18 : 0.13), fingers: fingers, palm: palm,
                            elbow: [hand.sign, 0.5, -0.3], curl: SIMD8(0.1, 0.05, 0.05, 0.05, 0.05, 0, 0, 0), thumb: 0.7)
         return pose
     }
@@ -572,17 +625,19 @@ enum CPRStories {
             $0.focus = shot(.adultPads, P.chest + [-0.12, 0.24, 0.02], 0.60, yaw: 1.55, up: 0.32)
         }
         story.go(1.64, hold: 1.1, "Stick it below the right collarbone of the person.", cycle: P.compressions(3)) { hold(&$0, 1, .collarbone, 0) }
-        story.go(1.64, cycle: P.compressions(3)) {
+        story.go(0.545, cycle: P.compressions(1)) { $0.people[2].pose.left.wrist += [0, 0.10, 0.04] }
+        story.go(1.095, cycle: P.compressions(2)) {
             $0.people[2].pose = second(take(2, .right))
             $0.point = $0.props[2].transform([]).center
             $0.focus = device(.adultPads, yaw: 0.80)
         }
         story.go(2.18, hold: 0.2, "Take the second pad and remove the backing.", cycle: P.compressions(4)) {
-            hold(&$0, 2, .side, 0.26)
+            hold(&$0, 2, .side, 0.17)
             $0.focus = shot(.adultPads, P.chest + [-0.08, 0.26, 0.06], 0.62, yaw: -0.30, up: 0.42)
         }
         story.go(2.18, hold: 1.5, "Stick it on the left side of the person, directly below the armpit.", cycle: P.compressions(4)) { hold(&$0, 2, .side, 0) }
-        story.go(3.27, "Continue compressions until the device tells you to stop.", cycle: P.compressions(6)) {
+        story.go(0.545, cycle: P.compressions(1)) { $0.people[2].pose.right.wrist += [0, 0.05, 0.10] }
+        story.go(2.725, "Continue compressions until the device tells you to stop.", cycle: P.compressions(5)) {
             $0.people[2].pose = second(secondKneels)
             $0.point = P.chest
             $0.focus = team(.adultPads)
@@ -611,6 +666,7 @@ enum CPRStories {
         var pose = pressButton(shock)
         pose.right = secondAway.right
         pose.right.wrist += [0, -0.05, 0.22]
+        pose.right.elbow = [-1, -0.3, -0.6]
         return pose
     }()
 
@@ -626,7 +682,7 @@ enum CPRStories {
         var looks = secondAway
         looks.head = P.yaw(-0.5) * P.tilt(0.3)
         var story = SceneStory("Continue compressions until the device tells you to stop.", hold: 0.3, { var first = ready(P.released, secondKneels); first.focus = team(.adultClear); return first }())
-        story.go(0.9, hold: 4.2, "Take the hands away. Nobody touches the person while the device checks the heart rhythm.") {
+        story.passHandsInFront(1.3, up: true, hold: 4.2, "Take the hands away. Nobody touches the person while the device checks the heart rhythm.") {
             $0.people[1].pose = away
             $0.people[1].expression = .speech
             $0.people[2].pose = second(secondAway)
@@ -654,7 +710,7 @@ enum CPRStories {
 
     static let resume: SceneStory = {
         var story = SceneStory("The device gave a shock, or no shock is needed.", hold: 0.3, { var first = ready(away, secondAway); first.focus = shot(.adultResume, [-0.06, 0.50, 0.06], 0.94, yaw: -0.52, up: 0.36); return first }())
-        story.go(1) {
+        story.passHandsInFront(1.5, up: false) {
             $0.people[1].pose = P.released
             $0.people[1].expression = .effort
             $0.people[2].pose = second(secondKneels)
