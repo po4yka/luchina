@@ -33,7 +33,7 @@ There are no automatic updates, notifications or maps.
 - It counts a message without a valid status, time, period, severity or event as damaged, and it keeps the others. The screen shows the number. It ignores tests, exercises and messages that are not public.
 - An `Update` hides the messages that it refers to. A `Cancel` marks them as cancelled. Both work only for the same sender and only if they are not older than the message. The order of arrival has no effect.
 - A message with a known identifier replaces the saved one only if it is not older.
-- An older list does not replace the state of a newer one.
+- An older list does not replace the state of a newer one. A saved time more than one hour in the future does not count, so a wrong date cannot block later lists.
 - A saved warning that is missing from the newest list stays until its end, with a note. The publisher can have removed it, but the list does not say why.
 - `expires` ends a warning. The screen checks the time every 30 seconds.
 - The app removes a message 7 days after its end, but not while the newest list has it. Until then, a late original cannot come back after its replacement.

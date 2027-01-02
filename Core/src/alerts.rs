@@ -1,10 +1,8 @@
 mod xml;
 
 use std::collections::HashMap;
-use xml::Node;
+use xml::{Node, Space};
 
-const ATOM: &str = "http://www.w3.org/2005/Atom";
-const CAP: &str = "urn:oasis:names:tc:emergency:cap:1.2";
 const MAX_BYTES: usize = 24 << 20;
 const MAX_MESSAGES: usize = 1_000;
 const MAX_INFOS: usize = 50;
@@ -12,6 +10,7 @@ const MAX_AREAS: usize = 1_000;
 const MAX_REFERENCES: usize = 1_000;
 const MAX_TEXT: usize = 20_000;
 const RETENTION: i64 = 7 * 86_400;
+const CLOCK_TOLERANCE: i64 = 3_600;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum AlertKind {
@@ -249,7 +248,7 @@ enum Entry {
 }
 
 fn message(alert: &Node, link: Option<String>) -> Option<Entry> {
-    if alert.space != CAP {
+    if alert.space != Space::Cap {
         return None;
     }
     let (status, scope) = (alert.value("status")?, alert.value("scope")?);
@@ -325,7 +324,7 @@ pub fn read_alerts(data: &[u8]) -> Result<AlertFeed, AlertError> {
     }
     let text = str::from_utf8(data).map_err(|_| AlertError::NotAFeed)?;
     let root = xml::parse(text)
-        .filter(|root| root.name == "feed" && root.space == ATOM)
+        .filter(|root| root.name == "feed" && root.space == Space::Atom)
         .ok_or(AlertError::NotAFeed)?;
     let issued = root
         .value("updated")
@@ -358,7 +357,11 @@ fn period(message: &AlertMessage) -> Option<(i64, i64)> {
 
 #[uniffi::export]
 pub fn add_alerts(book: Option<AlertBook>, feed: AlertFeed, now: i64) -> AlertBook {
-    let is_latest = book.as_ref().is_none_or(|book| feed.issued >= book.issued);
+    let is_newer =
+        |new: i64, saved: i64| new >= saved || saved > now.saturating_add(CLOCK_TOLERANCE);
+    let is_latest = book
+        .as_ref()
+        .is_none_or(|book| is_newer(feed.issued, book.issued));
     let mut next = book.unwrap_or(AlertBook {
         issued: feed.issued,
         damaged: feed.damaged,
@@ -377,7 +380,7 @@ pub fn add_alerts(book: Option<AlertBook>, feed: AlertFeed, now: i64) -> AlertBo
         });
         match saved {
             Some(saved) => {
-                if message.sent >= saved.message.sent {
+                if is_newer(message.sent, saved.message.sent) {
                     saved.message = message;
                 }
                 saved.in_latest_feed |= is_latest;

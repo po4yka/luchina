@@ -60,4 +60,27 @@ final class AlertFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(element("alerts.allow")))
         XCTAssertTrue(app.reach(element("alert.test-1")))
     }
+
+    func testWarningsWithTheLargestText() throws {
+        continueAfterFailure = false
+        for locale in ["ru-GE", "fi-FI"] {
+            let server = try PackageServer()
+            server.set("/alerts", feed())
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-sourceServer", "\"\(server.address)\"",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            app.tapVisibleRow(element("now.tools"))
+            tap(element("tool.alerts"))
+            XCTAssertTrue(app.reach(element("alerts.host")))
+            capture("large-consent-" + locale)
+            tap(element("alerts.allow"))
+            XCTAssertTrue(app.reach(element("alerts.updated")))
+            capture("large-list-" + locale)
+            tap(element("alert.test-1"))
+            XCTAssertTrue(app.reach(element("alert.end")))
+            capture("large-detail-" + locale)
+            XCTAssertTrue(app.reach(element("alert.guide.strong-wind")))
+            app.terminate()
+        }
+    }
 }

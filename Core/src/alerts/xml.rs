@@ -2,11 +2,29 @@ const MAX_DEPTH: usize = 32;
 const MAX_NODES: usize = 400_000;
 const MAX_ATTRIBUTES: usize = 32;
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Space {
+    Atom,
+    Cap,
+    #[default]
+    Other,
+}
+
+impl From<&str> for Space {
+    fn from(text: &str) -> Self {
+        match text {
+            "http://www.w3.org/2005/Atom" => Self::Atom,
+            "urn:oasis:names:tc:emergency:cap:1.2" => Self::Cap,
+            _ => Self::Other,
+        }
+    }
+}
+
 #[derive(Debug, Default)]
 pub struct Node<'a> {
     raw: &'a str,
     pub name: &'a str,
-    pub space: String,
+    pub space: Space,
     pub attributes: Vec<(&'a str, String)>,
     pub text: String,
     pub children: Vec<Node<'a>>,
@@ -125,7 +143,7 @@ fn open_tag<'a>(tag: &'a str, parents: &[Node<'a>]) -> Option<Node<'a>> {
         .iter()
         .chain(parents.iter().rev().flat_map(|node| &node.attributes))
         .find(|(key, _)| declares(key))
-        .map(|(_, value)| value.clone());
+        .map(|(_, value)| Space::from(value.as_str()));
     if space.is_none() && !prefix.is_empty() {
         return None;
     }
@@ -205,16 +223,16 @@ mod tests {
 
     #[test]
     fn elements_namespaces_entities_and_sections() {
-        let text = "\u{feff}<?xml version=\"1.0\"?><!-- a --><a xmlns='one' xmlns:b=\"two\"><b:c d='x &gt; y'>1 &amp; 2 &#x41;&#66;</b:c><e/><![CDATA[<raw>]]></a>\n";
+        let text = "\u{feff}<?xml version=\"1.0\"?><!-- a --><a xmlns='http://www.w3.org/2005/Atom' xmlns:b=\"urn:oasis:names:tc:emergency:cap:1.2\"><b:c d='x &gt; y'>1 &amp; 2 &#x41;&#66;</b:c><e/><![CDATA[<raw>]]></a>\n";
         let root = parse(text).unwrap();
         assert_eq!(
-            (root.name, root.space.as_str(), root.text.as_str()),
-            ("a", "one", "<raw>")
+            (root.name, root.space, root.text.as_str()),
+            ("a", Space::Atom, "<raw>")
         );
         let child = &root.children[0];
         assert_eq!(
-            (child.name, child.space.as_str(), child.text.as_str()),
-            ("c", "two", "1 & 2 AB")
+            (child.name, child.space, child.text.as_str()),
+            ("c", Space::Cap, "1 & 2 AB")
         );
         assert_eq!(child.attribute("d"), Some("x > y"));
         assert!(root.value("c").is_none());

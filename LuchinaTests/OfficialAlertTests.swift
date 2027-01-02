@@ -111,7 +111,6 @@ struct OfficialAlertTests {
     @Test(arguments: [
         ("HTTP/1.1 503 Busy\r\nContent-Length: 0\r\nConnection: close\r\n\r\n", SourceError.refused(503)),
         ("HTTP/1.1 200 OK\r\nContent-Length: 28\r\nConnection: close\r\n\r\n<!DOCTYPE html><html></html>", .unreadable),
-        ("HTTP/1.1 200 OK\r\nContent-Length: 999999999\r\nConnection: close\r\n\r\n", .tooLarge),
         ("HTTP/1.1 200 OK\r\nContent-Length: 5000\r\nConnection: close\r\n\r\n<feed", .noAnswer),
     ]) func `a failed update keeps the saved messages`(answer: String, error: SourceError) async {
         await alerts.allowAndUpdate()
@@ -124,11 +123,11 @@ struct OfficialAlertTests {
         #expect(reopened().copy?.value == saved)
     }
 
-    @Test func `a body without a length stops at the limit`() async throws {
+    @Test(arguments: ["", "Content-Length: 101\r\n"]) func `a body stops at the limit with and without a length`(length: String) async throws {
         let small = PublicSource(id: "small", publisher: "Test", region: "FI", feed: source.feed, page: source.page, license: "", licensePage: source.page,
                                  linkDomains: [], limit: 100)
         try consents.allow(small)
-        server.answer("/alerts", "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n" + String(repeating: "a", count: 101))
+        server.answer("/alerts", "HTTP/1.1 200 OK\r\n\(length)Connection: close\r\n\r\n" + String(repeating: "a", count: 101))
         await #expect(throws: SourceError.tooLarge) {
             _ = try await SourceClient(timeout: 5, total: 10).update(small, copy: nil as SourceCopy<Data>?, consents: consents) { data, _ in data }
         }

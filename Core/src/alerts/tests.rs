@@ -217,6 +217,16 @@ fn missing_message_stays_until_it_expires_and_is_marked() {
 }
 
 #[test]
+fn time_in_the_future_does_not_block_the_next_list() {
+    let future = message("a", AlertKind::Alert, NOW + 400 * DAY, &[]);
+    let book = add_alerts(None, feed(NOW + 400 * DAY, vec![future]), NOW);
+    let next = message("a", AlertKind::Alert, NOW, &[]);
+    let book = add_alerts(Some(book), feed(NOW, vec![next.clone()]), NOW);
+    assert_eq!(book.issued, NOW);
+    assert_eq!(book.alerts[0].message, next);
+}
+
+#[test]
 fn damaged_messages_are_counted_and_the_others_stay() {
     for (from, to) in [
         ("<status>Actual</status>", "<status>Real</status>"),
