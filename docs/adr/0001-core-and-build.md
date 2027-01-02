@@ -174,7 +174,9 @@ same version of the app can read.
 - For satellite mosaics, use medians to reject clouds, field boundaries and ships.
   The seam threshold separates the observed 1.46 and 1.51 bounds in 135 mosaics.
   Account for crossing lines and one-pixel resampling. Prefer matching edges over a
-  uniform correction. Use a separate dataset per thread. Initialize files before SQLite
+  uniform correction. Use a separate dataset per thread, and keep only 16 mosaics open in
+  each thread. All 278 mosaics in 16 threads used more than 25 GB of memory. Do not check
+  a complete mosaic on the server again; one check takes 10 seconds. Initialize files before SQLite
   opens them on exFAT. Budget disk for the PMTiles copy and expose only verified files.
   Reuse relay connections and abort an incomplete response if the source version changes.
 - The [body builder](../../scripts/build-bodies.py) shares a skeleton per figure.
