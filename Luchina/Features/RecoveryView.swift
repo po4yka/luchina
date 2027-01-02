@@ -34,6 +34,7 @@ struct RecoveryView: View {
     @State private var checked: CheckedBackup?
     @State private var checkFailed = false
     @State private var creating = false
+    @FocusState private var isEntering: Bool
 
     var body: some View {
         Form {
@@ -60,7 +61,7 @@ struct RecoveryView: View {
             Section {
                 SecureField(app.text("Recovery key"), text: $code)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("recovery.key")
+                    .focused($isEntering).accessibilityIdentifier("recovery.key")
             }
             Section {
                 Button(app.text("Choose a file to check", table: "Recovery")) { choose(.check) }
@@ -132,6 +133,7 @@ struct RecoveryView: View {
         purpose = next
         candidate = nil
         checked = nil
+        isEntering = false
         importing = true
     }
 
