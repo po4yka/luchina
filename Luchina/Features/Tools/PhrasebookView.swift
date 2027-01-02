@@ -6,7 +6,7 @@ extension Tool {
         id: "phrasebook",
         symbol: "character.bubble",
         title: { $0.text("Phrasebook", table: "Phrasebook") },
-        detail: { $0.text("Phrases to show or play in 22 languages", table: "Phrasebook") },
+        detail: { $0.text("Phrases to show or play in 31 languages", table: "Phrasebook") },
         isAvailable: { !Phrasebook.bundled.available.isEmpty },
         screen: { AnyView(PhrasebookView()) }
     )
@@ -26,6 +26,7 @@ extension Tool {
 @MainActor @Observable
 final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     private var current: ObjectIdentifier?
+    @ObservationIgnored private var recording: PhraseRecording?
     var isSpeaking: Bool { current != nil }
     @ObservationIgnored private let synthesizer = AVSpeechSynthesizer()
 
@@ -43,7 +44,27 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
         (voice.language == preferred[language] ? 10 : 0) + voice.quality.rawValue
     }
 
-    func speak(_ text: String, voice: AVSpeechSynthesisVoice) {
+    func playRecording(_ text: String, slow: Bool) -> Bool {
+        stop()
+        let recording = PhraseRecording()
+        self.recording = recording
+        current = ObjectIdentifier(recording)
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+            try session.setActive(true)
+            try recording.play(text, slow: slow) { [weak self, weak recording] in
+                guard let self, let recording, self.recording === recording else { return }
+                self.stop()
+            }
+            return true
+        } catch {
+            stop()
+            return false
+        }
+    }
+
+    func speak(_ text: String, voice: AVSpeechSynthesisVoice, slow: Bool = false) {
         stop()
         synthesizer.delegate = self
         let session = AVAudioSession.sharedInstance()
@@ -51,7 +72,7 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
         try? session.setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.85
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * (slow ? 0.6 : 0.85)
         current = ObjectIdentifier(utterance)
         synthesizer.speak(utterance)
     }
@@ -59,7 +80,12 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     func stop() {
         guard isSpeaking else { return }
         current = nil
-        synthesizer.stopSpeaking(at: .immediate)
+        if let recording {
+            recording.stop()
+            self.recording = nil
+        } else {
+            synthesizer.stopSpeaking(at: .immediate)
+        }
         release()
     }
 
@@ -111,7 +137,13 @@ struct PhrasebookView: View {
     @AppStorage("phrasebookLanguage") private var saved = ""
     var book = Phrasebook.bundled
 
-    private var language: String? { book.available.contains(saved) ? saved : book.suggestion(for: app) }
+    var destination: String?
+    var region: String?
+    @State private var selected: String?
+
+    private var language: String? {
+        [selected, destination, saved].compactMap { $0 }.first { book.available.contains($0) } ?? book.suggestion(for: app)
+    }
 
     var body: some View {
         List {
@@ -126,6 +158,21 @@ struct PhrasebookView: View {
                 }
             }
             if let language {
+                if let pair = TravelPhrases.bundled?.pair(language, for: app.language) {
+                    Section {
+                        NavigationLink {
+                            PhraseTopics(pair: pair)
+                        } label: {
+                            Label(pair.label("topics"), systemImage: "square.grid.2x2")
+                                .badge(pair.index.topics.count)
+                        }.accessibilityIdentifier("phrases.topics")
+                        NavigationLink {
+                            PhraseBoard(pair: pair, region: region ?? app.region)
+                        } label: {
+                            Label(pair.label("point"), systemImage: "hand.point.up.left")
+                        }.accessibilityIdentifier("phrases.board")
+                    }
+                }
                 ForEach(Phrase.Topic.allCases, id: \.self) { topic in
                     let phrases = book.phrases.filter { $0.topic == topic && book.text($0, in: language) != nil }
                     if !phrases.isEmpty {
@@ -149,7 +196,10 @@ struct PhrasebookView: View {
     }
 
     private var languages: some View {
-        LanguageList(codes: book.available, name: name, selection: language) { saved = $0 }
+        LanguageList(codes: book.available, name: name, selection: language) {
+            selected = $0
+            if destination == nil { saved = $0 }
+        }
             .navigationTitle(app.text("Language of the other person", table: "Phrasebook"))
     }
 
@@ -173,7 +223,7 @@ struct PhrasebookView: View {
     }
 }
 
-private struct UncheckedNote: View {
+struct UncheckedNote: View {
     @Environment(\.appLocale) private var app
 
     var body: some View {
@@ -188,10 +238,17 @@ struct PhraseCard: View {
     @State private var speaker = PhraseSpeaker()
     @State private var voice: AVSpeechSynthesisVoice?
     @State private var isVoiceKnown = false
+    @State private var slow = false
+    @State private var recordingFailed = false
     let text: String
     let meaning: String
     let language: String
     let isTranslation: Bool
+    var symbol: String?
+
+    private var recorded: Bool {
+        language == "ka" && !recordingFailed && PhraseAudio.georgian?.segments(text) != nil
+    }
 
     static func direction(of language: String) -> LayoutDirection {
         Locale.Language(identifier: language).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
@@ -206,6 +263,9 @@ struct PhraseCard: View {
     var body: some View {
         List {
             Section {
+                if let symbol {
+                    Image(systemName: symbol).font(.system(size: 76)).frame(maxWidth: .infinity).accessibilityHidden(true)
+                }
                 Text(phrase)
                     .font(.system(size: size, weight: .bold))
                     .typesettingLanguage(.init(identifier: language))
@@ -215,16 +275,31 @@ struct PhraseCard: View {
                     .accessibilityIdentifier("phrase.text")
             }
             Section {
-                if let voice {
+                if recorded || voice != nil {
                     Button {
-                        if speaker.isSpeaking { speaker.stop() } else { speaker.speak(text, voice: voice) }
+                        if speaker.isSpeaking {
+                            speaker.stop()
+                        } else if recorded {
+                            if !speaker.playRecording(text, slow: slow) {
+                                recordingFailed = true
+                                findVoice()
+                            }
+                        } else if let voice {
+                            speaker.speak(text, voice: voice, slow: slow)
+                        }
                     } label: {
                         LargeActionLabel(title: speaker.isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Play the phrase", table: "Phrasebook"),
                                          symbol: speaker.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
+                            .contentTransition(.identity)
                     }
                     .buttonStyle(.borderedProminent)
                     .listRowInsets(EdgeInsets())
                     .accessibilityIdentifier("phrase.play")
+                    if let pair = TravelPhrases.bundled?.pair(language, for: app.language) {
+                        Toggle(pair.label("slow"), isOn: $slow)
+                            .disabled(speaker.isSpeaking)
+                            .accessibilityIdentifier("phrase.slow")
+                    }
                 } else if !isVoiceKnown {
                     ProgressView().frame(maxWidth: .infinity)
                 } else {
@@ -244,6 +319,7 @@ struct PhraseCard: View {
     }
 
     private func findVoice() {
+        guard !recorded else { return }
         Task {
             voice = await PhraseSpeaker.voice(for: language)
             isVoiceKnown = true

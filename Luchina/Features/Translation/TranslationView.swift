@@ -330,8 +330,8 @@ struct TranslationView: View {
 
     @ViewBuilder private var phrasebook: some View {
         if !Phrasebook.bundled.available.isEmpty {
-            NavigationLink { PhrasebookView() } label: {
-                DetailLabel(title: app.text("Phrasebook", table: "Phrasebook"), detail: app.text("Phrases to show or play in 22 languages", table: "Phrasebook"), symbol: "character.bubble")
+            NavigationLink { PhrasebookView(destination: target) } label: {
+                DetailLabel(title: app.text("Phrasebook", table: "Phrasebook"), detail: app.text("Phrases to show or play in 31 languages", table: "Phrasebook"), symbol: "character.bubble")
             }
             .accessibilityIdentifier("translation.phrasebook")
         }
