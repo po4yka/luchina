@@ -823,6 +823,8 @@ extension VisualScene {
     /// The current frame already has its pose, so playback does not solve each body two times.
     private var posed = false
     private var life: EventSubscription?
+    /// The time since the last pose of a person at rest.
+    private var rest: Float = 0
     /// Off screen, the people do not move and there is nothing to draw.
     var visible = true {
         didSet { if visible != oldValue { model.isEnabled = visible } }
@@ -872,7 +874,7 @@ extension VisualScene {
             }
             for body in bodies { model.addChild(body.root) }
         }
-        if let material = SceneStudio.floor() {
+        if let material = await SceneStudio.floor() {
             let box = layout.bounds
             let node = ModelEntity(mesh: .generatePlane(width: 1, depth: 1), materials: [material])
             node.components.set(DynamicLightShadowComponent(castsShadow: false))
@@ -881,8 +883,10 @@ extension VisualScene {
             model.addChild(node)
             floor = node
         }
+        // A stopped load has no shadow. Start again instead of a scene without it.
+        try Task.checkCancellation()
         colors = Array(repeating: nil, count: max(surface.nodes.count, joints?.nodes.count ?? 0))
-        if !pose.contacts.isEmpty, let material = SceneDrawing.Contact.material() {
+        if !pose.contacts.isEmpty, let material = await SceneDrawing.Contact.material() {
             let plane = MeshResource.generatePlane(width: 1, depth: 1)
             for _ in pose.contacts {
                 let node = ModelEntity(mesh: plane, materials: [material])
@@ -912,7 +916,10 @@ extension VisualScene {
         guard !still || clock != 0 else { return }
         clock = still ? 0 : clock + min(elapsed, 0.1)
         defer { posed = false }
-        guard still || !posed else { return }
+        rest += elapsed
+        // The movement at rest is slow. 30 poses in a second look the same as 60 and use less energy.
+        guard still || (!posed && rest > 0.03) else { return }
+        rest = 0
         for (body, person) in zip(bodies, story.stage(at: progress, clock: still ? nil : clock).people) {
             body.pose(SceneDrawing.Figure(person))
         }
