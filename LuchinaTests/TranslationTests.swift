@@ -2,8 +2,6 @@ import Foundation
 @testable import Luchina
 import Testing
 
-private let app = AppLocale(language: .english, region: "US")
-
 @MainActor private final class Calls { var texts: [String] = [] }
 
 @MainActor @Suite struct TranslationTests {
@@ -17,7 +15,7 @@ private let app = AppLocale(language: .english, region: "US")
     @Test func aTextIsTranslated() async {
         let translator = translator()
         await translator.check("en", "de")
-        await translator.translate("  Where is the station? ", from: "en", to: "de", app: app)
+        await translator.translate("  Where is the station? ", from: "en", to: "de")
         #expect(translator.pair == .ready && translator.output == .done("<Where is the station?>"))
         translator.clear()
         #expect(translator.output == .none)
@@ -25,59 +23,68 @@ private let app = AppLocale(language: .english, region: "US")
 
     @Test func aConversationKeepsTheSentencesOfBothPeople() async {
         let conversation = Conversation(translator: translator())
-        let first = await conversation.add("Where is the station?", from: "en", to: "de", app: app)
+        let first = await conversation.add("Where is the station?", from: "en", to: "de")
         #expect(first?.translation == "<Where is the station?>" && conversation.heard == nil)
-        _ = await conversation.add("Um 15:30 Uhr.", from: "de", to: "en", app: app)
+        _ = await conversation.add("Um 15:30 Uhr.", from: "de", to: "en")
         #expect(conversation.turns.map(\.source) == ["de", "en"] && Set(conversation.turns.map(\.id)).count == 2)
-        // The speaker sees the text that has no translation. iOS does not get it.
-        #expect(await conversation.add("He is not breathing", from: "en", to: "de", app: app) == nil)
-        #expect(conversation.translator.output == .urgent && conversation.heard?.text == "He is not breathing")
-        #expect(conversation.turns.count == 2 && calls.texts.count == 2)
-        // The emergency call must stay on the screen after the call, which moves the app to the background.
+        let urgent = await conversation.add("He is not breathing", from: "en", to: "de")
+        #expect(urgent?.translation == "<He is not breathing>" && conversation.heard == nil)
+        #expect(conversation.turns.first == urgent && conversation.turns.count == 3 && calls.texts.count == 3)
         conversation.stop()
-        #expect(conversation.translator.output == .urgent && conversation.heard != nil && conversation.turns.count == 2)
+        #expect(conversation.translator.output == .none && conversation.turns.first == urgent)
         conversation.delete()
         #expect(conversation.translator.output == .none && conversation.heard == nil && conversation.turns.isEmpty)
     }
 
     @Test func aStoppedSentenceIsNotInTheConversation() async {
         let conversation = Conversation(translator: translator())
-        let work = Task { await conversation.add("Where is the station?", from: "en", to: "de", app: app) }
+        let work = Task { await conversation.add("Where is the station?", from: "en", to: "de") }
         work.cancel()
         #expect(await work.value == nil && conversation.turns.isEmpty && conversation.heard == nil && calls.texts.isEmpty)
     }
 
-    /// The app translates only the first part of a long text, but the danger can be in the rest.
-    @Test func theEndOfALongTextCanBeUrgent() async {
+    @Test func anUrgentTextUsesTheSameLengthLimit() async {
         let translator = translator()
+        let text = "Fire! " + String(repeating: "We are at the station. ", count: 50) + "He is not breathing"
         await translator.check("en", "de")
-        await translator.translate(String(repeating: "We are at the station. ", count: 50) + "He is not breathing", from: "en", to: "de", app: app)
-        #expect(translator.output == .urgent && calls.texts.isEmpty)
+        await translator.translate(text, from: "en", to: "de")
+        let sent = String(text.prefix(Translator.limit))
+        #expect(translator.output == .done("<" + sent + ">") && calls.texts == [sent])
     }
 
-    /// An error in an urgent text is dangerous, so iOS never gets it.
-    @Test func anUrgentTextIsNotTranslated() async {
+    @Test func urgentTextsReachTheTranslator() async {
         let translator = translator()
-        await translator.check("en", "ru")
         for (text, source) in [("My father has chest pain", "en"), ("Hello. We are at the station. He is not breathing!", "en"), ("У отца боль в груди", "ru"), ("Дом горит", "ru")] {
-            await translator.translate(text, from: source, to: "de", app: app)
-            #expect(translator.output == .urgent, "\(text)")
+            await translator.check(source, "de")
+            await translator.translate(text, from: source, to: "de")
+            #expect(translator.output == .done("<" + text + ">") && calls.texts.last == text)
         }
-        #expect(calls.texts.isEmpty)
+        #expect(calls.texts.count == 4)
     }
 
-    @Test func theInterfaceLanguageStillProtectsAnUrgentText() async {
-        let translator = translator()
-        let russian = AppLocale(language: .russian, region: "GE")
-        await translator.check("de", "en")
-        await translator.translate("У отца боль в груди", from: "de", to: "en", app: russian)
-        #expect(translator.output == .urgent && calls.texts.isEmpty)
+    @Test func aFailedUrgentTurnKeepsTheOriginal() async {
+        let conversation = Conversation(translator: translator(.ready) { _ in "" })
+        let original = "Дом горит"
+        let turn = await conversation.add(original, from: "ru", to: "en")
+        conversation.stop()
+        #expect(turn == nil && conversation.turns.isEmpty)
+        #expect(conversation.translator.output == .failed && conversation.heard?.text == original)
+        #expect(calls.texts == [original])
+    }
+
+    @Test func everyLanguageHasATranslationWarning() {
+        let english = AppLocale(language: .english, region: "001").translationWarning
+        #expect(english.contains("It can contain errors."))
+        for language in AppLanguage.allCases {
+            let warning = AppLocale(language: language, region: "GE").translationWarning
+            #expect(!warning.trimmed.isEmpty && (language == .english || warning != english), "\(language)")
+        }
     }
 
     @Test(arguments: [Translator.Pair.unsupported, .needsDownload]) func nothingRunsWithoutTheLanguages(_ pair: Translator.Pair) async {
         let translator = translator(pair)
         await translator.check("en", "ka")
-        await translator.translate("Hello", from: "en", to: "ka", app: app)
+        await translator.translate("The house is on fire", from: "en", to: "ka")
         #expect(translator.pair == pair && translator.output == .none && calls.texts.isEmpty)
     }
 
@@ -91,11 +98,11 @@ private let app = AppLocale(language: .english, region: "US")
         struct Failure: Error {}
         let failing = translator(.ready) { _ in throw Failure() }
         await failing.check("en", "de")
-        await failing.translate("Hello", from: "en", to: "de", app: app)
+        await failing.translate("Hello", from: "en", to: "de")
         #expect(failing.output == .failed)
         let translator = translator()
         await translator.check("en", "de")
-        await translator.translate(String(repeating: "a", count: 5000), from: "en", to: "de", app: app)
+        await translator.translate(String(repeating: "a", count: 5000), from: "en", to: "de")
         #expect(calls.texts.last?.count == Translator.limit)
     }
 
@@ -108,7 +115,7 @@ private let app = AppLocale(language: .english, region: "US")
             return "late"
         }))
         await translator.check("en", "de")
-        let work = Task { await translator.translate("Where is the station?", from: "en", to: "de", app: app) }
+        let work = Task { await translator.translate("Where is the station?", from: "en", to: "de") }
         for await _ in started {}
         #expect(translator.output == .working)
         await translator.check("en", "fr")

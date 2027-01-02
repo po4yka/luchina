@@ -21,14 +21,14 @@ final class Conversation {
     init(translator: Translator? = nil) { self.translator = translator ?? Translator() }
 
     /// Returns `nil` if the text has no translation. `translator` has the reason.
-    func add(_ text: String, from source: String, to target: String, app: AppLocale) async -> Turn? {
+    func add(_ text: String, from source: String, to target: String) async -> Turn? {
         // The user can stop the sentence before this runs.
         guard !Task.isCancelled else { return nil }
         heard = (text, source)
         await translator.check(source, target)
         // A cancelled sentence must not clear the next one.
         guard !Task.isCancelled else { return nil }
-        await translator.translate(text, from: source, to: target, app: app)
+        await translator.translate(text, from: source, to: target)
         guard !Task.isCancelled, case let .done(translation) = translator.output else { return nil }
         let turn = Turn(id: turns.count, text: text, translation: translation, source: source, target: target)
         turns.insert(turn, at: 0)
@@ -36,9 +36,8 @@ final class Conversation {
         return turn
     }
 
-    /// Keeps an urgent text and its emergency call on the screen, also after the call.
     func stop() {
-        guard ![.urgent, .failed].contains(translator.output) else { return }
+        guard translator.output != .failed else { return }
         clear()
     }
 
@@ -89,7 +88,7 @@ struct ConversationView: View {
             person(myInput, other: theirInput, from: mine, to: theirs)
             person(theirInput, other: myInput, from: theirs, to: mine)
             problem
-            if !conversation.turns.isEmpty, !textSize.isAccessibilitySize { warning }
+            if conversation.turns.isEmpty || !textSize.isAccessibilitySize { warning }
             ForEach(conversation.turns) { turn in
                 TurnRows(turn: turn, isNewest: turn == conversation.turns.first, isRecording: isRecording, isSpeaking: spoken == turn.id,
                          voice: voices[turn.target], isVoiceKnown: areVoicesKnown,
@@ -98,7 +97,7 @@ struct ConversationView: View {
                 if textSize.isAccessibilitySize, turn == conversation.turns.first { warning }
             }
             Section {} footer: {
-                Text(app.text("Tap the microphone button under your language. One recording is at most one minute. Check the text above the translation, especially numbers. The app deletes the conversation when you leave this screen. Do not use it for urgent help.", table: "Translation"))
+                Text(app.text("Tap the microphone button under your language. One recording is at most one minute. Check the text above the translation, especially numbers. The app deletes the conversation when you leave this screen.", table: "Translation"))
                     .accessibilityIdentifier("conversation.limits")
             }
         }
@@ -137,7 +136,6 @@ struct ConversationView: View {
             Section {
                 Text(TranslatedText.spoken(heard.text, language: heard.language)).foregroundStyle(.secondary).id("heard").accessibilityIdentifier("conversation.heard")
                 switch conversation.translator.output {
-                case .urgent: UrgentTextRows()
                 case .failed: failure
                 case .none where conversation.translator.pair == .needsDownload:
                     Text(app.text("These languages are not on this iPhone. Download them while you have internet. Then the translation works offline.", table: "Translation"))
@@ -155,13 +153,12 @@ struct ConversationView: View {
 
     /// Both people must know that no person checked the text.
     private var warning: some View {
-        let text = { (app: AppLocale) in app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation") }
-        return Section {
+        Section {
             Label {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(text(app))
+                    Text(app.translationWarning)
                     ForEach([mine, theirs].filter { $0 != app.language.rawValue && AppLanguage(rawValue: $0) != nil }, id: \.self) { language in
-                        Text(TranslatedText.spoken(text(locale(language)), language: language))
+                        Text(TranslatedText.spoken(locale(language).translationWarning, language: language))
                     }
                 }
             } icon: { Image(systemName: "exclamationmark.triangle") }
@@ -171,16 +168,15 @@ struct ConversationView: View {
 
     private func say(_ text: String, from source: String, to target: String) {
         work = Task {
-            let turn = await conversation.add(text, from: source, to: target, app: app)
+            let turn = await conversation.add(text, from: source, to: target)
             guard !Task.isCancelled else { return }
             // One message, because VoiceOver can lose the first of two. The voice of the app would speak at the same time.
             if UIAccessibility.isVoiceOverRunning {
                 let message = turn.map {
-                    AttributedString(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation") + " ")
+                    AttributedString(app.translationWarning + " ")
                         + TranslatedText.spoken($0.text + " ", language: source) + TranslatedText.spoken($0.translation, language: target)
                 }
-                    ?? AttributedString(conversation.translator.output == .urgent ? app.text("The app does not translate urgent texts", table: "Translation")
-                        : app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation"))
+                    ?? AttributedString(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation"))
                 AccessibilityNotification.Announcement(message).post()
             } else if let turn {
                 // The first sentence can be ready before the voices.

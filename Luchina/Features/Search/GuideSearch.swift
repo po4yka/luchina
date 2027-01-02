@@ -914,7 +914,6 @@ struct SubjectCheck: Sendable {
         !isCalm(text: text) && parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
     }
 
-    /// Only the words of the text, without the example phrases. A false mark stops a translation completely.
     func namesDanger(_ text: String) -> Bool {
         parts(text).contains { part in
             tellsDanger(text: part, language: language) || names(part)

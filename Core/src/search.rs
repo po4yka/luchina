@@ -342,7 +342,6 @@ const SIGNS: [(&str, &str, usize, bool); 20] = [
     ),
 ];
 
-/// More pairs in English and Russian only. They also stop a translation, so an ordinary pair such as "end" and "tonight" is not here.
 const MORE_SIGNS: [(&str, &str, bool); 66] = [
     // A limb in a machine.
     (
@@ -2210,7 +2209,6 @@ mod tests {
         ] {
             assert!(tells_danger(text, language), "{text}");
         }
-        // A false mark also stops a translation.
         for (text, language) in [
             ("when does the concert end tonight", "en"),
             ("where can i buy a hand saw", "en"),

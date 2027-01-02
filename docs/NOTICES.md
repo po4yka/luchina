@@ -39,11 +39,7 @@ A unit test reads the language list of iOS. If a later version adds Georgian, th
 
 The app uses only the Translation framework of iOS, with the same rules as [Translation](TRANSLATION.md). The initializer `TranslationSession(installedSource:target:)` works only with languages that are on the iPhone, see [the Apple documentation](https://developer.apple.com/documentation/translation/translationsession/init(installedsource:target:)). If they are not there, the user can start the download, and iOS asks first. If iOS does not support the pair, for example with Georgian, the screen says so.
 
-Each paragraph shows the original and the translation below it. The label tells that it is a machine translation and that no person checked it.
-
-A paragraph about a danger stays in the original language. An error in an urgent text is dangerous, so the [limits of the translation](TRANSLATION.md#limits) also apply here. The other paragraphs are translated. As a result, the most important part of an evacuation notice can have no translation. The screen tells the reason and asks the user to show the original to a person who reads the language.
-
-The app checks the original and the translation for a danger. The words for a danger exist only in the languages of the interface, so the app can miss one. The screen tells the user not to rely on the translation in an emergency.
+The app translates each paragraph, including warnings and evacuation instructions. It shows the original above each translation. A label and a VoiceOver announcement warn that machine translation can contain errors. If iOS cannot translate a paragraph, the app keeps the original, marks the error and continues with the next paragraph.
 
 ## Privacy
 

@@ -81,11 +81,11 @@ Names of urgent guides also have ordinary words: water, house, car, kitchen, bat
 
 In English and Russian, the index selects the first card. In the other languages, and if the index finds no near guide, the first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
 
-A missed emergency is worse than a false one, and the passages are below the urgent part. The rule accepts some false marks. For example, "She breathes well" can show the emergency call. The translation does not use the phrases, because a false mark stops it completely.
+A missed emergency is worse than a false one, and the passages are below the urgent part. The rule accepts some false marks. For example, "She breathes well" can show the emergency call. The [translation tools](TRANSLATION.md#limits) do not use this rule.
 
 [urgent-sentences.json](../LuchinaTests/Fixtures/urgent-sentences.json) has urgent and ordinary sentences for each language. The author of the rule and two reviews wrote them, and all of them were used for corrections. A review of an earlier version had 33 new urgent sentences and 17 quiet ones in English and Russian: that version missed 32 of the 33 and marked 12 of the 17. The test has no error now, so its result is not a measurement for new sentences.
 
-`SIGNS` and `MORE_SIGNS` have pairs of words that tell of an accident only together, for example "finger" and "crushed". `MORE_SIGNS` has only English and Russian words. These pairs also stop a translation, so a pair that is usual in ordinary texts is not in the lists. "I have a plan to end it tonight" stays without a mark for this reason.
+`SIGNS` and `MORE_SIGNS` have pairs of words that tell of an accident only together, for example "finger" and "crushed". `MORE_SIGNS` has only English and Russian words. The lists exclude pairs that occur often in ordinary texts. "I have a plan to end it tonight" stays without a mark for this reason.
 
 On 1 January 2027, a new set of 100 urgent and 100 ordinary texts ran one time before and one time after `MORE_SIGNS`. A language model wrote the texts and their labels. It did not see the code, the words or the earlier sets, and no person compared the labels. The texts are in [independent-urgent.json](../LuchinaTests/Fixtures/independent-urgent.json).
 
@@ -109,9 +109,9 @@ The 24 urgent texts without a mark in this set were then used to select 36 more 
 | Urgent texts that the words alone find | 71 of 200 | 83 of 200 |
 | Ordinary texts that the words alone mark | 18 of 200 | 18 of 200 |
 
-The new pairs did not find an urgent text of this set that the index did not find already. They help where only the words count, for example before a translation.
+The new pairs did not find an urgent text of this set that the index did not find already.
 
-A question about a film, a recipe, a lesson, a language or a price can have the name of a danger. `CALM` in [phrases.rs](../Core/src/phrases.rs) has the English and Russian words for such questions, and the app then shows no emergency call. A word of `SOMEONE`, which is a person, "now", "help" or a negation, keeps the call: "We were at the movies and my friend collapsed" is urgent. The app still writes no text of its own about the danger, and the rule does not change the check before a translation.
+A question about a film, a recipe, a lesson, a language or a price can have the name of a danger. `CALM` in [phrases.rs](../Core/src/phrases.rs) has the English and Russian words for such questions, and the app then shows no emergency call. A word of `SOMEONE`, which is a person, "now", "help" or a negation, keeps the call: "We were at the movies and my friend collapsed" is urgent. The app still writes no text of its own about the danger.
 
 The false marks of the second set were used to select these words. A third new set of 200 urgent and 200 ordinary texts, [independent-urgent-3.json](../LuchinaTests/Fixtures/independent-urgent-3.json), ran one time before and one time after the change. It was made in the same way.
 

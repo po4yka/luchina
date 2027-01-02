@@ -455,8 +455,7 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         }
     }
 
-    /// Phrase matching can mark a harmless request as urgent. Only an explicit danger stops translation.
-    @Test func aFalseMarkDoesNotStopATranslation() {
+    @Test func anUrgentMatchCanLackExplicitDangerWords() {
         let subjects = SubjectCheck(english)
         let tickets = "Two adults and one child, please"
         #expect(!subjects.isUrgent(tickets) && !subjects.namesDanger(tickets))
@@ -607,7 +606,6 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(ordinary.filter { subjects.isUrgent($0) } == [])
     }
 
-    /// A false mark stops a translation completely, and here the names of all guides count too.
     @Test(arguments: [(AppLanguage.english, "What is your blood pressure?", "There is a lot of blood"), (.russian, "Где кровать?", "У него идёт кровь"),
                       (.english, "Is the road closed?", "How do I apply pressure to stop the blood?"), (.russian, "Какая у вас группа крови?", "У него кровь из руки, давление падает"),
                       (.ukrainian, "Де можна здати кров?", "У нього йде кров"), (.german, "Wo kann ich Blut spenden?", "Überall ist Blut"),
@@ -633,7 +631,7 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
                       (.kyrgyz, "Кайда кан тапшырса болот?", "Бардык жерде кан"),
                       (.tajik, "Дар куҷо хун супорам?", "Ҳама ҷо хун аст"),
                       (.turkmen, "Nirede gan tabşyryp bilerin?", "Hemme ýer gan")])
-    func ordinaryBloodDoesNotStopATranslation(_ language: AppLanguage, _ ordinary: String, _ danger: String) {
+    func ordinaryWordsDoNotNameADanger(_ language: AppLanguage, _ ordinary: String, _ danger: String) {
         let subjects = SubjectCheck(AppLocale(language: language, region: "DE"))
         #expect(!subjects.namesDanger(ordinary) && subjects.namesDanger(danger))
     }
