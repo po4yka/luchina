@@ -516,7 +516,7 @@ import XCTest
             launch("en-GE")
             openGuide("share-status", search: "share your status")
             tap("scene.disclosure")
-            _ = XCTWaiter.wait(for: [expectation(description: "frames")], timeout: 11)
+            _ = XCTWaiter.wait(for: [expectation(description: "frames")], timeout: 15)
         }
     }
 

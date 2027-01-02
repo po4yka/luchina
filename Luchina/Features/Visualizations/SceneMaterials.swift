@@ -33,6 +33,9 @@ import UIKit
         return 0.86 + 0.14 * fold
     }
 
+    static let white = texture { _, _ in 1 }
+    static let whiteScalar = texture(scalar: true) { _, _ in 1 }
+
     static let penumbra = texture(scalar: true) { x, y in
         let dx = (Float(x) - 63.5) / 63.5
         let dy = (Float(y) - 63.5) / 63.5
@@ -227,6 +230,19 @@ extension SceneTint {
             surface.clearcoatRoughness = 0.36
         case .sky, .blue, .teal:
             surface.roughness = 0.61
+        }
+        switch SceneRenderer.variant {
+        case "nocoat": surface.clearcoat = 0
+        case "notex":
+            texture = nil
+            surface.roughness = .init(scale: surface.roughness.scale, texture: nil)
+        case "slots", "maps":
+            texture = texture ?? SurfaceMaps.white
+            if surface.roughness.texture == nil {
+                surface.roughness = .init(scale: surface.roughness.scale, texture: SurfaceMaps.whiteScalar.map { .init($0) })
+            }
+            if SceneRenderer.variant == "slots", surface.clearcoat.scale == 0 { surface.clearcoat = 0.001 }
+        default: break
         }
         surface.baseColor = .init(tint: tint, texture: texture.map { .init($0) })
         return surface

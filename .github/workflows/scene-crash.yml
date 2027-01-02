@@ -50,20 +50,17 @@ jobs:
         run: |
           id=$(xcrun simctl create 'Luchina CI' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3)
           SECONDS=0; round=0; boot=1
-          while [ "$SECONDS" -lt 2400 ]; do
-            for order in full,empty,one,noibl,plain,gradual gradual,plain,noibl,one,empty,full noibl,full,gradual,empty,plain,one; do
-              [ "$SECONDS" -lt 2400 ] || break
-              round=$((round + 1))
-              if [ -n "$boot" ]; then xcrun simctl shutdown "$id" 2> /dev/null || true; xcrun simctl bootstatus "$id" -b > /dev/null; boot=; fi
-              from=$(date '+%Y-%m-%d %H:%M:%S'); code=0
-              TEST_RUNNER_SCENE_VARIANTS=$order xcodebuild test-without-building -project Luchina.xcodeproj -scheme Luchina \
-                -destination "platform=iOS Simulator,id=$id" -derivedDataPath .build/DerivedData -parallel-testing-enabled NO \
-                -only-testing:LuchinaUITests/VisualizationFlowTests/testFirstSceneCost > "$RUNNER_TEMP/test.log" 2>&1 || code=$?
-              log show --start "$from" --style compact --predicate 'eventMessage CONTAINS "GPU Timeout" OR eventMessage CONTAINS "GPURestart" OR eventMessage CONTAINS "GPU Hang"' | grep -E 'SimMetalHost|GPURestart' | grep -v 'log run' > "$RUNNER_TEMP/gpu.txt" || true
-              [ ! -s "$RUNNER_TEMP/gpu.txt" ] && [ "$code" = 0 ] || boot=1
-              echo "== $round exit $code gpu $(wc -l < "$RUNNER_TEMP/gpu.txt" | tr -d ' ') load $(sysctl -n vm.loadavg)"
-              { cut -c12-23 "$RUNNER_TEMP/gpu.txt" | sed 's/$/ GPU STOPPED/' | sort -u
-                xcrun simctl spawn "$id" log show --start "$from" --style compact --predicate 'subsystem == "scene.meter"' | sed -nE 's/^[0-9-]+ ([0-9:.]+).*METER/\1/p'; } | sort
-              grep -E 'error: -' "$RUNNER_TEMP/test.log" | cut -c1-260 || true
-            done
+          for variant in empty full notex nocoat slots maps plain plain maps slots nocoat notex full slots full plain maps nocoat notex; do
+            [ "$SECONDS" -lt 2100 ] || break
+            round=$((round + 1))
+            if [ -n "$boot" ]; then xcrun simctl shutdown "$id" 2> /dev/null || true; xcrun simctl bootstatus "$id" -b > /dev/null; boot=; fi
+            from=$(date '+%Y-%m-%d %H:%M:%S'); code=0
+            TEST_RUNNER_SCENE_VARIANTS=$variant xcodebuild test-without-building -project Luchina.xcodeproj -scheme Luchina \
+              -destination "platform=iOS Simulator,id=$id" -derivedDataPath .build/DerivedData -parallel-testing-enabled NO \
+              -only-testing:LuchinaUITests/VisualizationFlowTests/testFirstSceneCost > "$RUNNER_TEMP/test.log" 2>&1 || code=$?
+            log show --start "$from" --style compact --predicate 'eventMessage CONTAINS "GPU Timeout" OR eventMessage CONTAINS "GPURestart" OR eventMessage CONTAINS "GPU Hang"' | grep -E 'SimMetalHost|GPURestart' | grep -v 'log run' > "$RUNNER_TEMP/gpu.txt" || true
+            [ ! -s "$RUNNER_TEMP/gpu.txt" ] && [ "$code" = 0 ] || boot=1
+            echo "== $round $variant exit $code gpu $(wc -l < "$RUNNER_TEMP/gpu.txt" | tr -d ' ') load $(sysctl -n vm.loadavg)"
+            xcrun simctl spawn "$id" log show --start "$from" --style compact --predicate 'subsystem == "scene.meter"' | sed -nE 's/^[0-9-]+ ([0-9:.]+).*METER/\1/p' || true
+            grep -E 'error: -' "$RUNNER_TEMP/test.log" | cut -c1-260 || true
           done
