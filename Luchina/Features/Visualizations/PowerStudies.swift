@@ -70,7 +70,7 @@ extension SceneDrawing {
     }
 
     mutating func exhaustPath(_ t: Float) {
-        outageHouse(-1.12)
+        outageHouse(-2)
         contact([0.76, 0, 0], width: 0.8, depth: 0.65)
         box([0.76, 0.29, 0], [0.64, 0.44, 0.46], .graphite, radius: 0.06)
         box([0.76, 0.52, 0], [0.7, 0.13, 0.51], .amber, radius: 0.04)

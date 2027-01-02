@@ -413,7 +413,8 @@ extension SceneDrawing {
             } else {
                 // Smoke comes into the room. Do not depict invisible CO as smoke.
                 for i in 0 ..< 5 {
-                    let u = phase(t, Float(i) * 0.05, 0.8 + Float(i) * 0.05)
+                    // Each puff stops at its own height. At one point they look like a ball.
+                    let u = phase(t, Float(i) * 0.05, 0.8 + Float(i) * 0.05) * (0.28 + Float(i) * 0.18)
                     let p = stove + V3(u * 0.56, 1.04 + 0.86 * u, 0.47 + 0.19 * u)
                     ball(p, V3(repeating: 0.12 + u * 0.25), .grayHair)
                 }
@@ -448,20 +449,20 @@ extension SceneDrawing {
     mutating func heatingEquipment(_ scene: VisualScene, _ t: Float) {
         if scene == .alarmCheck { cabinAlarm(t, alternate: false); return }
         let u = phase(t, 0.04, 0.96)
-        heatBase(4.3, 2.5)
+        heatBase(scene == .generatorExhaust ? 5.8 : 4.3, 2.5)
         switch scene {
         case .generatorExhaust:
-            // An orientation study. Distances are in the step, not to scale here.
-            box([-1.49, 0.83, -0.47], [1.23, 1.66, 1.17], .bone)
-            box([-1.47, 0.99, 0.13], [0.71, 0.54, 0.05], .sky)
-            box([0.63, 0.43, 0.18], [1.04, 0.78, 0.69], .slate, radius: 0.09)
-            box([0.63, 0.81, 0.18], [1.11, 0.14, 0.74], .amber, radius: 0.04)
-            for x: Float in [0.25, 1.01] {
+            // The gap is two widths of the house, because a generator near the wall looks permitted. Distances are in the step.
+            box([-2.24, 0.83, -0.47], [1.23, 1.66, 1.17], .bone)
+            box([-2.22, 0.99, 0.13], [0.71, 0.54, 0.05], .sky)
+            box([1.38, 0.43, 0.18], [1.04, 0.78, 0.69], .slate, radius: 0.09)
+            box([1.38, 0.81, 0.18], [1.11, 0.14, 0.74], .amber, radius: 0.04)
+            for x: Float in [1, 1.76] {
                 rod([x, 0.05, 0.6], [x, 0.97, 0.6], radius: 0.046, .ink)
             }
-            rod([1.11, 0.52, 0.2], [1.39, 0.52, 0.2], radius: 0.081, .ink)
-            let end = V3(1.58 + 0.45 * u, 0.52, 0.2)
-            rod([1.4, 0.52, 0.2], end, radius: 0.029, .amber)
+            rod([1.86, 0.52, 0.2], [2.14, 0.52, 0.2], radius: 0.081, .ink)
+            let end = V3(2.33 + 0.45 * u, 0.52, 0.2)
+            rod([2.15, 0.52, 0.2], end, radius: 0.029, .amber)
             for side: Float in [-1, 1] {
                 rod(end, end + [-0.13, side * 0.11, 0], radius: 0.029, .amber)
             }
