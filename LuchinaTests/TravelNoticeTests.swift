@@ -1,5 +1,6 @@
 import CoreLocation
 import Foundation
+import PDFKit
 @testable import Luchina
 import SQLite3
 import SwiftUI
@@ -38,6 +39,28 @@ import UniformTypeIdentifiers
         #expect(facts.contains { $0.kind == .place && $0.block == 1 })
         let image = try await input.image(1)
         #expect(image.height == NoticeRecognition.maxPixels)
+    }
+
+    @Test func smallPagesFillThePreviewAtEveryRotation() async throws {
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 320, height: 180))
+        let data = renderer.pdfData { context in
+            context.beginPage()
+            UIColor.black.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 80, height: 45))
+        }
+        let document = try #require(PDFDocument(data: data))
+        let page = try #require(document.page(at: 0))
+        for rotation in [0, 90, 180, 270] {
+            page.rotation = rotation
+            let source = try #require(document.dataRepresentation())
+            let image = try await DocumentPDF(source).image(0)
+            let pixels = try #require(image.dataProvider?.data)
+            let bytes = try #require(CFDataGetBytePtr(pixels))
+            for (index, point) in [(1, 1), (7, 1), (7, 7), (1, 7)].enumerated() {
+                let offset = image.height * point.1 / 8 * image.bytesPerRow + image.width * point.0 / 8 * 4
+                #expect((bytes[offset] < 128) == (rotation == index * 90))
+            }
+        }
     }
 
     @Test func georgianSourceNotTranslation() {

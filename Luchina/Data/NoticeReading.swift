@@ -58,13 +58,17 @@ extension DocumentPDF {
         let size = page.rotationAngle % 180 == 0 ? bounds.size : CGSize(width: bounds.height, height: bounds.width)
         guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else { throw Problem.unreadable }
         let scale = CGFloat(NoticeRecognition.maxPixels) / max(size.width, size.height)
+        guard scale.isFinite, bounds.midX.isFinite, bounds.midY.isFinite else { throw Problem.unreadable }
         let width = Int((size.width * scale).rounded()), height = Int((size.height * scale).rounded())
         guard width > 0, height > 0, let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
               space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { throw Problem.unreadable }
         let box = CGRect(x: 0, y: 0, width: width, height: height)
         context.setFillColor(gray: 1, alpha: 1)
         context.fill(box)
-        context.concatenate(page.getDrawingTransform(.cropBox, rect: box, rotate: 0, preserveAspectRatio: true))
+        context.translateBy(x: box.midX, y: box.midY)
+        context.scaleBy(x: scale, y: scale)
+        context.rotate(by: -CGFloat(page.rotationAngle % 360) * .pi / 180)
+        context.translateBy(x: -bounds.midX, y: -bounds.midY)
         context.drawPDFPage(page)
         guard let result = context.makeImage() else { throw Problem.unreadable }
         return result
