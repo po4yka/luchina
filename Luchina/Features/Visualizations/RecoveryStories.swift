@@ -60,6 +60,7 @@ enum RecoveryPoses {
             let flat = P.yaw(.pi / 2), start = pose.rightFoot, side = turned(1.60 * roll + 0.02)
             let ankle = simd_mix(start.ankle, V3(0.81, 0.094, 0.135), V3(repeating: knee))
             pose.rightFoot = .init(ankle: ankle, turn: simd_slerp(start.turn, flat, simd_smoothstep(0, 0.7, knee)), knee: simd_mix(V3(0, 1, 0.4), V3(0, 1, 0.05), V3(repeating: knee)))
+            pose.rightFoot.clearFloor()
             if roll > 0 {
                 let from = BodyJoints(P.patientWithKnee, rig: .adult), hip = pose.hips + pose.pelvis.act([-0.11, 0, 0])
                 let high = simd_normalize(from.position("lowerleg01_R") - from.position("upperleg01_R")), low = simd_normalize(from.position("foot_R") - from.position("lowerleg01_R"))
@@ -79,7 +80,7 @@ enum RecoveryPoses {
             let end = BodyPose.Hand(wrist: joints.point("head", RecoveryPoses.cheek) - fingers * RecoveryPoses.knuckles + palm * 0.020, fingers: fingers, palm: palm,
                                     elbow: pose.chest.act([-0.35, -0.75, 0.55]), curl: SIMD8(0.1, 0.12, 0.12, 0.12, 0.12, 0, 0, 0))
             pose.right = .mix(start, end, cheek)
-            pose.right.wrist.y += 0.24 * sin(.pi * cheek)
+            pose.right.wrist.y += 0.31 * sin(.pi * cheek)
         }
     }
 
@@ -94,13 +95,16 @@ enum RecoveryPoses {
     static func holdFar(_ patient: BodyPose, _ cheek: Float) -> BodyPose.Hand {
         let hand = patient.right, along = simd_normalize(hand.fingers)
         let above = palm(hand.wrist + [0, 0.044, 0], [-0.35, -0.15, 1], [0, -1, -0.15], elbow: [-1, 0.4, -0.3], curl: 0.35, thumb: 0.5)
-        let against = palm(hand.wrist + along * 0.080 + simd_normalize(hand.palm) * 0.034, hand.fingers * 0.9 - hand.palm * 0.35 + [0, -0.30, 0], -hand.palm, elbow: [-0.6, 1, -0.3], curl: 0.10, thumb: 0.3)
+        let against = palm(hand.wrist + along * 0.080 + simd_normalize(hand.palm) * 0.034, hand.fingers * 0.9 - hand.palm * 0.35 + [0, -0.30, 0], -hand.palm, elbow: [0.1, 0.8, -1], curl: 0.10, thumb: 0.3)
         return .mix(above, against, simd_smoothstep(0.05, 0.7, cheek))
     }
 
+    static let over: SceneStory.Aside = ([0, 0.16, 0], [0, 0.16, 0])
+    static let besideHead: SceneStory.Aside = ([0, 0.02, -0.09], [0, 0.02, 0.09])
+
     static func holdNear(_ patient: BodyJoints) -> (left: BodyPose.Hand, right: BodyPose.Hand) {
-        (palm(patient.position("lowerarm01_L") + [0.02, 0.070, -0.01], [-0.35, 0.2, 1], [0, -1, 0.2], elbow: [1, 0.4, -0.3], curl: 0.22, thumb: 0.4),
-         palm(simd_mix(patient.position("wrist_L"), patient.position("lowerarm01_L"), V3(repeating: 0.25)) + [0, 0.048, 0], [0.1, -0.2, 1], [0, -1, -0.2], elbow: [-1, 0.4, -0.3], curl: 0.35, thumb: 0.5))
+        (palm(patient.position("lowerarm01_L") + [0.02, 0.078, -0.01], [-0.35, 0.2, 1], [0, -1, 0.2], elbow: [1, 0.4, -0.3], curl: 0.22, thumb: 0.4),
+         palm(simd_mix(patient.position("wrist_L"), patient.position("lowerarm01_L"), V3(repeating: 0.25)) + [0, 0.062, 0], [0.1, -0.2, 1], [0, -1, -0.2], elbow: [-1, 0.4, -0.3], curl: 0.2, thumb: 0.5))
     }
 
     static func holdHead(_ patient: BodyJoints) -> (left: BodyPose.Hand, right: BodyPose.Hand) {
@@ -119,11 +123,11 @@ enum RecoveryPoses {
         pose.left.wrist = joints.position("wrist_L") + patient.point("head", P.Face.adult.chin) + chin * 0.009 - tips
     }
 
-    static func holdKnee(_ patient: BodyJoints, _ roll: Float) -> BodyPose.Hand {
+    static func holdKnee(_ patient: BodyJoints, _ bent: Float, _ roll: Float) -> BodyPose.Hand {
         let share = simd_smoothstep(0.1, 0.8, roll), knee = patient.turn("lowerleg01_R")
-        let point = simd_mix(V3(-0.150, 0.555, 0.035), V3(-0.232, 0.555, -0.020), V3(repeating: share))
+        let point = simd_mix(simd_mix(V3(-0.140, 0.560, 0.095), V3(-0.143, 0.542, 0.014), V3(repeating: bent)), V3(-0.232, 0.555, -0.020), V3(repeating: share))
         let into = simd_mix(V3(0.2, -0.5, -0.8), V3(1, 0, 0), V3(repeating: share)), fingers = simd_mix(V3(-1, 0, -0.2), V3(-0.1, 0.25, -1), V3(repeating: share))
-        return palm(patient.point("lowerleg01_R", point), knee.act(fingers), knee.act(simd_normalize(into)), elbow: [1, 0.3, -0.3], curl: 0.6, thumb: 0.5)
+        return palm(patient.point("lowerleg01_R", point), knee.act(fingers), knee.act(simd_normalize(into)), elbow: [1, 0.3, -0.3], curl: simd_mix(0.2, 0.45, share), thumb: 0.5)
     }
 
     static func helper(_ x: Float, knees: Float, back: Float = 0.06, turn: Float = 0, left: BodyPose.Hand? = nil, right: BodyPose.Hand? = nil, look: V3, least: Float = 0.25) -> BodyPose {
@@ -245,7 +249,7 @@ enum RecoveryStories {
         }, hands: { body, _, _, joints in (body.left, body.right) = legs(joints) })
         let sweep = Guide(person: 1, body: { patient in
             let joints = patient.joints, hands = R.holdNear(joints)
-            return R.helper(0.17 - 0.05 * patient.arm, knees: -0.76, left: hands.left, right: hands.right, look: joints.position("lowerarm01_L"))
+            return R.helper(0.17 - 0.05 * patient.arm, knees: -0.83, left: hands.left, right: hands.right, look: joints.position("lowerarm01_L"))
         }, hands: { body, _, _, joints in (body.left, body.right) = R.holdNear(joints) })
 
         let joints = flat.joints, eyes = joints.point("head", [0, 1.592, 0.071]), turn = joints.turn("head"), pocket = V3(0.475, 0.140, -0.135), tucked = simd_quatf(angle: -0.75, axis: [1, 0, 0])
@@ -269,9 +273,9 @@ enum RecoveryStories {
         var first = stage(loose, P.kneel(0.88, knees: -0.66, back: 0.2, lean: 0.25), point: loose.joints.position("lowerleg01_L"), focus: shot(scene, [0.42, 0.34, -0.24], 0.92, yaw: -0.10, up: 0.55))
         first.props = [SceneProp(kind: .glasses, place: .scene(eyes, turn)), SceneProp(kind: .wallet, place: .scene(pocket, tucked))]
         var story = SceneStory("Kneel beside the person.", hold: 1.6, first)
-        story.go(1.4) { $0.people[1].pose = straighten.body(loose) }
+        story.reach(1.7, arrive: lifts) { $0.people[1].pose = straighten.body(loose) }
         move(&story, 1.8, hold: 1.2, "Straighten the legs.", loose, flat, by: [straighten]) { $0.point = flat.joints.position("lowerleg01_L") }
-        walk(&story, 3.6, hold: 0.2, to: take) {
+        walk(&story, 4.4, hold: 0.2, leave: lifts, to: take) {
             $0.props[0].place = carry(take, .right, eyes, turn)
             $0.point = eyes
             $0.focus = shot(scene, [-0.10, 0.34, -0.22], 0.56, yaw: 0.35, up: 0.52)
@@ -292,13 +296,13 @@ enum RecoveryStories {
             $0.props[1].place = .scene(away, P.yaw(0.4))
             $0.point = away
         }
-        story.go(1.6) {
+        story.reach(2.3, leave: (lifts.left, .zero), arrive: lifts) {
             $0.people[1].pose = sweep.body(flat)
             $0.point = flat.joints.position("lowerarm01_L")
             $0.focus = shot(scene, [0.02, 0.30, -0.34], 0.58, yaw: 0.25, up: 0.72)
         }
         move(&story, 2.8, hold: 3.6, "Put the near arm at a right angle to the body, with the elbow bent and the palm up.", flat, placed, steps: 8, by: [sweep]) { $0.point = placed.joints.position("lowerarm01_L") }
-        story.go(1.4, "The near arm is ready.") {
+        story.reach(1.7, leave: lifts, "The near arm is ready.") {
             $0.people[1].pose = P.kneel(0.12, knees: -0.76, back: 0.2, lean: 0.35)
             $0.focus = shot(scene, [0.30, 0.36, -0.30], 0.92, yaw: 0.10, up: 0.62)
         }
@@ -309,10 +313,10 @@ enum RecoveryStories {
     private static func side(_ person: Int, knee: Bool, _ place: @escaping @Sendable (Patient) -> (x: Float, knees: Float)) -> Guide {
         Guide(person: person, body: { patient in
             let pose = patient.pose, joints = BodyJoints(pose, rig: .adult), place = place(patient)
-            return R.helper(place.x, knees: place.knees, back: -0.06 + 0.24 * patient.roll, left: knee ? R.holdKnee(joints, patient.roll) : nil, right: R.holdFar(pose, patient.cheek), look: joints.position(knee && patient.roll < 0.5 ? "lowerleg01_R" : "head"))
+            return R.helper(place.x, knees: place.knees, back: -0.06 + 0.24 * patient.roll, left: knee ? R.holdKnee(joints, patient.knee, patient.roll) : nil, right: R.holdFar(pose, patient.cheek), look: joints.position(knee && patient.roll < 0.5 ? "lowerleg01_R" : "head"))
         }, hands: { body, patient, pose, joints in
             body.right = R.holdFar(pose, patient.cheek)
-            if knee { body.left = R.holdKnee(joints, patient.roll) }
+            if knee { body.left = R.holdKnee(joints, patient.knee, patient.roll) }
         })
     }
 
@@ -321,7 +325,7 @@ enum RecoveryStories {
         let reach = side(1, knee: false) { (0.47 - 0.17 * $0.cheek, -0.42) }, lift = side(1, knee: true) { _ in (0.29, -0.42) }
         let face = held.joints.point("head", R.cheek)
         var story = SceneStory("The near arm lies at a right angle to the body.", hold: 2.4, stage(first, P.kneel(0.40, knees: -0.42, back: 0.2, lean: 0.3), point: first.pose.left.wrist, focus: shot(scene, [0.26, 0.36, -0.22], 0.78, yaw: 0.35, up: 0.58)))
-        story.go(1.5, hold: 0.8, lift: 0.12, "Take the far arm.") {
+        story.reach(1.9, hold: 0.8, lift: 0.12, arrive: R.over, "Take the far arm.") {
             $0.people[1].pose = reach.body(first)
             $0.point = first.pose.right.wrist
         }
@@ -329,7 +333,7 @@ enum RecoveryStories {
             $0.point = face
             $0.focus = shot(scene, [-0.02, 0.30, -0.18], 0.52, yaw: 0.55, up: 0.55)
         }
-        story.go(1.5, hold: 1.2, lift: 0.08, "With your other hand, take the far knee.") {
+        story.reach(1.8, hold: 1.2, lift: 0.04, arrive: ([0, 0.09, 0], .zero), "With your other hand, take the far knee.") {
             $0.people[1].pose = lift.body(held)
             $0.point = held.joints.position("lowerleg01_R")
             $0.focus = shot(scene, [0.36, 0.34, -0.14], 0.72, yaw: 0.55, up: 0.55)
@@ -343,7 +347,7 @@ enum RecoveryStories {
         @Sendable func hold(_ patient: BodyJoints) -> (left: BodyPose.Hand, right: BodyPose.Hand) {
             let knee = patient.position("lowerleg01_R"), foot = patient.position("foot_R")
             let thigh = simd_normalize(patient.position("upperleg01_R") - knee), out = simd_normalize(V3(0, 1, 0) - thigh * thigh.y)
-            return (R.palm(simd_mix(knee, foot, V3(repeating: 0.55)) + [0, 0.078, 0], [0.15, -0.05, 1], [0, -1, -0.05], elbow: [1, 0.4, -0.3], curl: 0.12, thumb: 0.8),
+            return (R.palm(simd_mix(knee, foot, V3(repeating: 0.55)) + [0, 0.088, 0], [0.15, -0.05, 1], [0, -1, -0.05], elbow: [1, 0.4, -0.3], curl: 0.12, thumb: 0.8),
                     R.palm(knee + thigh * 0.05 + out * 0.092, thigh, -out, elbow: [-1, 0.4, -0.3], curl: 0.08, thumb: 0.8))
         }
         return Guide(person: person, body: { patient in
@@ -352,22 +356,33 @@ enum RecoveryStories {
         }, hands: { body, _, _, joints in (body.left, body.right) = hold(joints) })
     }
 
-    private static func walk(_ story: inout SceneStory, _ travel: Float, hold: Float = 0, _ person: Int = 1, to pose: BodyPose, _ change: (inout SceneStage) -> Void = { _ in }) {
+    private static let lifts: SceneStory.Aside = ([0, 0.10, -0.04], [0, 0.10, -0.04])
+
+    private static let offSide: SceneStory.Aside = (lifts.left, [0, 0.03, -0.14])
+
+    private static func walk(_ story: inout SceneStory, _ travel: Float, hold: Float = 0, _ person: Int = 1, leave: SceneStory.Aside = (.zero, .zero), arrive: SceneStory.Aside = lifts, to pose: BodyPose, _ change: (inout SceneStage) -> Void = { _ in }) {
         let start = story.beats[story.beats.count - 1].stage, from = start.people[person].pose, way = pose.hips - from.hips
         let steps = max(1, Int((simd_length(V3(way.x, 0, way.z)) / 0.30).rounded(.up)))
         func knees(_ pose: BodyPose) -> Float { (pose.leftFoot.ankle.z + pose.rightFoot.ankle.z) / 2 + 0.432 }
         var end = start
         end.people[person].pose = pose
         change(&end)
+        let part = travel / Float(steps), leaves = leave.left != .zero || leave.right != .zero
+        if leaves {
+            story.go(0.3 * part) {
+                $0.people[person].pose.left.wrist += leave.left
+                $0.people[person].pose.right.wrist += leave.right
+            }
+        }
         for step in 1 ..< steps {
             let share = Float(step) / Float(steps)
-            story.go(travel / Float(steps)) {
+            story.go(leaves && step == 1 ? 0.7 * part : part) {
                 $0.people[person].pose = P.kneel(simd_mix(from.hips.x, pose.hips.x, share), knees: simd_mix(knees(from), knees(pose), share), back: 0.12, lean: 0.45)
                 if let a = start.point, let b = end.point { $0.point = simd_mix(a, b, V3(repeating: share)) }
                 $0.focus = .mix(start.focus, end.focus, share)
             }
         }
-        story.go(travel / Float(steps), hold: hold) {
+        story.reach(part, hold: hold, person: person, arrive: arrive) {
             $0.people[person].pose = pose
             change(&$0)
         }
@@ -393,16 +408,16 @@ enum RecoveryStories {
             $0.point = turned.joints.position("lowerleg01_R")
             $0.focus = shot(scene, [0.24, 0.26, -0.30], 0.90, yaw: -0.10, up: 1.10)
         }
-        walk(&story, 2.2, hold: 0.1, to: bend(1).body(turned)) {
+        walk(&story, 3.0, hold: 0.1, leave: offSide, to: bend(1).body(turned)) {
             $0.focus = shot(scene, [0.43, 0.24, -0.34], 0.86, yaw: -0.25, up: 0.95)
         }
         move(&story, 1.8, hold: 1.8, "Bend the top leg at a right angle.", turned, angled, steps: 2, by: [bend(1)]) { $0.point = angled.joints.position("lowerleg01_R") }
-        walk(&story, 3.4, hold: 0.2, to: airway(angled)) {
+        walk(&story, 4.2, hold: 0.2, leave: lifts, to: airway(angled)) {
             $0.point = face
             $0.focus = shot(scene, [-0.24, 0.20, -0.28], 0.34, yaw: 2.50, up: 0.50)
         }
         move(&story, 1.8, hold: 3, "If there is no injury, gently tilt the head back and lift the chin.", angled, open, steps: 2, by: [tilt]) { $0.point = face }
-        story.go(1.8, hold: 0.6) {
+        story.reach(2.1, hold: 0.6, leave: ([0.02, 0.02, -0.10], [0, 0.08, -0.08])) {
             $0.people[1].pose = R.helper(0.02, knees: -0.76, back: 0.24, look: open.joints.position("spine01"), least: 0.3)
             $0.point = open.joints.position("spine01") + [0, 0.12, 0]
             $0.focus = shot(scene, [0.24, 0.26, -0.38], 0.90, yaw: 1.92, up: 0.52)
@@ -418,17 +433,17 @@ enum RecoveryStories {
         let head = Guide(person: 1, body: { R.behind($0.joints) }, hands: { body, _, _, joints in (body.left, body.right) = R.holdHead(joints) })
         let near = Guide(person: 2, body: { patient in
             let joints = patient.joints, hands = R.holdNear(joints)
-            return R.helper(0.17 - 0.05 * patient.arm, knees: -0.76, left: hands.left, right: hands.right, look: joints.position("lowerarm01_L"))
+            return R.helper(0.17 - 0.05 * patient.arm, knees: -0.83, left: hands.left, right: hands.right, look: joints.position("lowerarm01_L"))
         }, hands: { body, _, _, joints in (body.left, body.right) = R.holdNear(joints) })
         let far = side(2, knee: false) { (0.47 - 0.13 * $0.cheek, -0.46) }, lift = side(2, knee: true) { _ in (0.29, -0.44) }, pull = side(2, knee: true) { (0.16 + 0.03 * $0.roll, -0.62 + 0.03 * $0.roll) }
         let face = first.joints.point("head", P.mouth)
         var story = SceneStory("Injured, and the airway does not stay open? Turn the person onto the side.", hold: 4.2, stage(first, R.behind(nil), P.kneel(0.30, knees: -0.70, back: 0.2, lean: 0.3), point: face, focus: shot(scene, [0.14, 0.34, -0.26], 1.0, yaw: 0.20, up: 0.62)))
-        story.go(1.5, hold: 2.2, "One helper holds the head and neck.") { $0.people[1].pose = R.behind(first.joints) }
-        story.go(1.2) { $0.people[2].pose = near.body(first) }
+        story.reach(1.8, hold: 2.2, arrive: R.besideHead, "One helper holds the head and neck.") { $0.people[1].pose = R.behind(first.joints) }
+        story.reach(1.5, person: 2, arrive: lifts) { $0.people[2].pose = near.body(first) }
         move(&story, 1.6, hold: 0.1, nil, first, arm, steps: 8, by: [near]) { $0.point = arm.joints.position("lowerarm01_L") }
-        story.go(1.4, lift: 0.16) { $0.people[2].pose = far.body(arm) }
+        story.reach(2.3, lift: 0.12, person: 2, leave: lifts, arrive: R.over) { $0.people[2].pose = far.body(arm) }
         move(&story, 1.6, hold: 0.1, nil, arm, cheek, steps: 8, by: [far]) { $0.point = cheek.joints.point("head", R.cheek) }
-        story.go(1.2, lift: 0.10) {
+        story.reach(1.5, lift: 0.05, person: 2, arrive: ([0, 0.09, 0], .zero)) {
             $0.people[2].pose = lift.body(cheek)
             $0.point = ready.joints.position("lowerleg01_R")
         }
@@ -440,8 +455,12 @@ enum RecoveryStories {
         move(&story, 4.6, hold: 2.4, "Turn the whole body in one piece. The head turns together with the body.", ready, turned, steps: 6, by: [head, pull]) {
             $0.focus = shot(scene, [0.14, 0.28, -0.28], 0.94, yaw: 0.05, up: 0.95)
         }
-        walk(&story, 2, hold: 0.1, 2, to: bend(2).body(turned))
+        walk(&story, 2.8, hold: 0.1, 2, leave: offSide, to: bend(2).body(turned))
         move(&story, 1.6, hold: 0.2, nil, turned, angled, steps: 2, by: [bend(2)])
+        story.go(0.4) {
+            $0.people[2].pose.left.wrist += lifts.left
+            $0.people[2].pose.right.wrist += lifts.right
+        }
         let start = story.beats[story.beats.count - 1].stage
         var front = start
         front.people[2].pose = R.helper(0.40, knees: -0.88, back: 0.24, look: turned.joints.position("head"), least: 0.3)
@@ -464,7 +483,7 @@ enum RecoveryStories {
         func person(_ back: Float) -> BodyPose { P.patient(back: back) }
         let first = stage(Patient(), P.kneel(-0.16, knees: knees, back: 0.2, lean: 0.3), point: P.resting.point("head", P.mouth), focus: shot(scene, [0.02, 0.44, -0.20], 0.70, yaw: 0.30, up: 0.42))
         var story = SceneStory("No response? Call emergency services on speaker.", hold: 3.4, first)
-        story.go(1.4, hold: 0.2, lift: 0.06, "Open the airway.") {
+        story.reach(1.7, hold: 0.2, arrive: P.toHead, "Open the airway.") {
             $0.people[1].pose = ChildPoses.hold(P.resting, .adult, knees: knees)
             $0.focus = shot(scene, mouth + [0.13, 0.13, -0.10], 0.46, yaw: 0.62, up: 0.36)
         }
@@ -496,7 +515,7 @@ enum RecoveryStories {
     static let neck: SceneStory = {
         let scene = VisualScene.recoveryNeck, patient = Patient(aligned: true), joints = patient.joints
         var story = SceneStory("If an injured person does not respond, kneel behind the head.", hold: 3.6, stage(patient, R.behind(nil), point: joints.point("head", P.mouth), focus: shot(scene, [-0.10, 0.40, -0.10], 0.86, yaw: 0.45, up: 0.45)))
-        story.go(1.6, hold: 3.4, "Hold the head and neck with your hands so that they do not move.") {
+        story.reach(1.9, hold: 3.4, arrive: R.besideHead, "Hold the head and neck with your hands so that they do not move.") {
             $0.people[1].pose = R.behind(joints)
             $0.focus = shot(scene, [-0.28, 0.30, 0], 0.54, yaw: 0.50, up: 0.62)
         }
@@ -508,10 +527,10 @@ enum RecoveryStories {
     static let watch: SceneStory = {
         let scene = VisualScene.recoveryWatch, patient = Patient(arm: 1, cheek: 1, knee: 1, roll: 1, angle: 1, open: 1), joints = patient.joints
         let rest = R.helper(0.02, knees: -0.76, back: 0.24, look: joints.position("spine01"), least: 0.3), shoulder = joints.position("upperarm01_R")
-        let ask = R.helper(-0.02, knees: -0.76, right: R.palm(shoulder + [0.0, 0.056, -0.01], [0.1, -0.1, 1], [0, -1, -0.1], elbow: [-1, 0.3, -0.3], curl: 0.22, thumb: 0.7), look: joints.point("head", P.mouth))
+        let ask = R.helper(-0.02, knees: -0.76, right: R.palm(shoulder + [0.0, 0.070, -0.01], [0.1, -0.1, 1], [0, -1, -0.1], elbow: [-1, 0.3, -0.3], curl: 0.22, thumb: 0.7), look: joints.point("head", P.mouth))
         var story = SceneStory("Stay with the person until help arrives.", hold: 2.4, stage(patient, rest, point: joints.position("spine01") + [0, 0.12, 0], focus: shot(scene, [0.24, 0.28, -0.38], 0.92, yaw: 1.90, up: 0.52)))
         story.go(6.4, hold: 0.4, "Keep checking the breathing and the response. Check a child at least every minute.", cycle: breaths(2)) { $0.focus = shot(scene, [0.04, 0.32, -0.40], 0.78, yaw: 1.98, up: 0.46) }
-        story.go(1.6, hold: 2, "Speak to the person and check the response.") {
+        story.reach(1.9, hold: 2, arrive: (.zero, [0, 0.08, 0]), "Speak to the person and check the response.") {
             $0.people[1].pose = ask
             $0.people[1].expression = .speech
             $0.point = joints.point("head", P.mouth)
@@ -527,20 +546,20 @@ enum RecoveryStories {
         @Sendable func baby(_ low: Float) -> BodyPose {
             var pose = ChildPoses.infant(back: 0.06)
             for side in BodyPose.Side.allCases {
-                pose[foot: side].ankle = pose.hips + V3(0.135, -0.015, -0.052 * side.sign)
+                pose[foot: side].ankle = pose.hips + V3(0.088, 0.002, -0.048 * side.sign)
                 pose[foot: side].knee = [0, 1, -0.35 * side.sign]
                 pose[side].wrist = pose.hips + V3(-0.045 - 0.03 * side.sign, 0.085, -0.052 * side.sign)
                 pose[side].fingers = [0.6, -0.1, 0.8 * side.sign]
                 pose[side].palm = [0, -1, 0]
                 pose[side].elbow = [0.2, -0.3, -side.sign]
             }
-            return pose.placed(simd_quatf(angle: -0.25, axis: [1, 0, 0]) * simd_quatf(angle: 0.20 + 0.22 * low, axis: [0, 0, 1]), [-0.12, 0.61, -0.125])
+            return pose.placed(simd_quatf(angle: -0.25, axis: [1, 0, 0]) * simd_quatf(angle: 0.20 + 0.22 * low, axis: [0, 0, 1]), [-0.155, 0.61, -0.088])
         }
         @Sendable func hold(_ low: Float) -> BodyPose {
             let joints = BodyJoints(baby(low), rig: .infant), up = joints.turn("spine02").act([0, 0, 1])
             var pose = P.kneel(0.0, knees: -0.20, back: 0.22, lean: 0.10)
-            pose.left = R.palm(joints.point("root", [0, 0.43, -0.082]), joints.turn("root").act([0, 1, 0]) + [0, 0, 0.15], up, elbow: [1, 0.9, 0], curl: 0.15, thumb: 0.6)
-            pose.right = R.palm(joints.point("head", [0, 0.59, -0.088]), [0.6, 0, 0.75], up, elbow: [-1, -0.4, -0.4], curl: 0.35, thumb: 0.4)
+            pose.left = R.palm(joints.point("root", [0, 0.37, -0.082]), joints.turn("root").act([0, 1, 0]) + [0, 0, 0.15], up, elbow: [1, 0.9, 0], curl: 0.15, thumb: 0.6)
+            pose.right = R.palm(joints.point("head", [0, 0.59, -0.097]), [0.6, 0, 0.75], up, elbow: [-1, -0.4, -0.4], curl: 0.35, thumb: 0.4)
             pose.head = P.yaw(-0.25) * P.tilt(0.75)
             return pose
         }
