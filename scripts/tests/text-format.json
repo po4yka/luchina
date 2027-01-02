@@ -289,6 +289,46 @@
     {
       "name": "two symbols without a space",
       "text": "**Call** ![](symbol:phone)![](symbol:phone) now."
+    },
+    {
+      "name": "only a symbol in a mark",
+      "text": "Call ![](symbol:phone) **![](symbol:phone)** now."
+    },
+    {
+      "name": "two different symbols without a space",
+      "text": "**Call** ![](symbol:phone)![](symbol:drop) now."
+    },
+    {
+      "name": "two symbols without a space at a mark",
+      "text": "Call ![](symbol:phone)**![](symbol:drop) now**."
+    },
+    {
+      "name": "space in an underline",
+      "text": "^[ Leave](style: 'underline') now."
+    },
+    {
+      "name": "no-break space in a mark",
+      "text": "**Leave ** now."
+    },
+    {
+      "name": "no-break space at the end of an item",
+      "text": "- Leave \n- Call"
+    },
+    {
+      "name": "two marks without a space",
+      "text": "**Leave***now*."
+    },
+    {
+      "name": "mark between a letter and a degree sign",
+      "text": "Keep {heat} C**° now**."
+    },
+    {
+      "name": "web address after a sign",
+      "text": "**Open** -www.example.com."
+    },
+    {
+      "name": "number that is not a digit",
+      "text": "**Wait** ½ minute."
     }
   ]
 }

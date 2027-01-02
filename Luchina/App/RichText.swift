@@ -16,6 +16,41 @@ struct RichText: Equatable, Sendable {
         var plain: String {
             runs.map(\.text).joined().replacing(/\ {2,}/, with: " ").trimmingCharacters(in: .whitespaces)
         }
+
+        fileprivate var parts: [(mark: Mark?, runs: ArraySlice<Run>)] {
+            var result: [(mark: Mark?, runs: ArraySlice<Run>)] = [], rest = runs[...]
+            while let mark = rest.first.map(\.mark) {
+                let group = rest.prefix { $0.mark == mark }
+                rest = rest.dropFirst(group.count)
+                result.append((mark, group))
+            }
+            return result
+        }
+
+        fileprivate var isValid: Bool {
+            let parts = parts.map { (mark: $0.mark, text: $0.runs.map(\.source).joined(), words: $0.runs.filter { $0.symbol == nil }.map(\.source).joined()) }
+            let words = runs.filter { $0.symbol == nil }.map(\.source)
+            return Self.hasContent(parts.map(\.text).joined(), words: words.joined())
+                && parts.allSatisfy { $0.mark == nil || Self.hasContent($0.text, words: $0.words) }
+                && zip(runs, runs.dropFirst()).allSatisfy { $0.symbol == nil || $1.symbol == nil }
+                && zip(parts, parts.dropFirst()).allSatisfy { !Self.touch($0, $1) }
+                && !words.contains { $0.replacing(/\{[a-z-]+\}/, with: "").contains(/[{}*_~\[\]|`<>\\@\u{FFFC}\u{2029}]|:\/\/|(?i:www\.)|&#?\w+;/) }
+        }
+
+        private static func hasContent(_ text: String, words: String) -> Bool {
+            !words.allSatisfy(\.isWhitespace) && text.first?.isWhitespace == false && text.last?.isWhitespace == false
+        }
+
+        private static func touch(_ one: (mark: Mark?, text: String, words: String), _ other: (mark: Mark?, text: String, words: String)) -> Bool {
+            guard let left = one.text.last, let right = other.text.first else { return true }
+            let stars: [Mark?] = [.bold, .italic]
+            return switch (stars.contains(one.mark), stars.contains(other.mark)) {
+            case (true, true): true
+            case (true, false): left.isSymbol && right.isLetterInMarkdown
+            case (false, true): right.isSymbol && left.isLetterInMarkdown
+            case (false, false): false
+            }
+        }
     }
 
     struct Item: Equatable, Sendable {
@@ -96,10 +131,7 @@ struct RichText: Equatable, Sendable {
         }
         let found = root.children.compactMap(\.block)
         guard !found.isEmpty, found.count == root.children.count,
-              found.flatMap(\.content).allSatisfy({ line in
-                  !line.runs.allSatisfy { $0.source.allSatisfy(\.isWhitespace) || $0.symbol != nil }
-                      && !line.runs.contains { $0.symbol == nil && $0.source.replacing(/\{[a-z-]+\}/, with: "").contains(where: "{}*_~[]|`<>\\\u{FFFC}\u{2029}".contains) }
-              }) else { return nil }
+              found.flatMap(\.content).allSatisfy(\.isValid) else { return nil }
         let source = markup.split(separator: "\n", omittingEmptySubsequences: false).map { line in
             line.hasPrefix("|") && line.hasSuffix("|") && line.count > 1
                 ? "| " + line.dropFirst().dropLast().split(separator: "|", omittingEmptySubsequences: false)
@@ -137,19 +169,15 @@ struct RichText: Equatable, Sendable {
     }
 
     private static func markup(_ line: Line) -> String {
-        var result = "", rest = line.runs[...]
-        while let mark = rest.first.map(\.mark) {
-            let group = rest.prefix { $0.mark == mark }
-            rest = rest.dropFirst(group.count)
-            let text = group.map(\.source).joined()
-            switch mark {
-            case nil: result += text
-            case .bold: result += "**\(text)**"
-            case .italic: result += "*\(text)*"
-            case .underline: result += "^[\(text)](style: 'underline')"
+        line.parts.map { mark, runs in
+            let text = runs.map(\.source).joined()
+            return switch mark {
+            case nil: text
+            case .bold: "**\(text)**"
+            case .italic: "*\(text)*"
+            case .underline: "^[\(text)](style: 'underline')"
             }
-        }
-        return result
+        }.joined()
     }
 
     private final class Node {
@@ -237,6 +265,10 @@ extension RichText.Block {
         default: content.map(\.plain)
         }
     }
+}
+
+private extension Character {
+    var isLetterInMarkdown: Bool { !isWhitespace && !isPunctuation && !(isASCII && isSymbol) }
 }
 
 private enum MarkupStyle: CodableAttributedStringKey, MarkdownDecodableAttributedStringKey {
