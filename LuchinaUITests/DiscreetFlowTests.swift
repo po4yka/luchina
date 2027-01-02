@@ -53,7 +53,8 @@ final class DiscreetFlowTests: XCTestCase {
         field.typeText(word)
         XCTAssertTrue(field.shows(word))
         field.typeText("\n")
-        XCTAssertTrue(app.buttons["guide.\(guide)"].firstMatch.appears(timeout: 12))
+        let result = app.buttons["guide.\(guide)"].firstMatch
+        XCTAssertTrue(app.reach(result, shortDrags: true), "Cannot reach \(guide) for \(word)")
     }
 
     private func checkStart(file: StaticString = #filePath, line: UInt = #line) {
