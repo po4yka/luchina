@@ -40,6 +40,9 @@ struct AnnouncementsView: View {
             if session.phase == .idle {
                 Section {
                     AnnouncementLanguage(language: Binding(get: { language }, set: { preferred = $0 }))
+                    if translate && language != "auto" && language != app.language.rawValue {
+                        TranslatorLink(source: language, target: app.language.rawValue)
+                    }
                     Toggle(app.text("Live translation", table: "Travel") + " · " + app.language.nativeName, isOn: $translate)
                         .accessibilityIdentifier("announcement.translate")
                     if translate {
@@ -176,7 +179,10 @@ private struct AnnouncementProgress: View {
             if let live = session.live {
                 if !live.candidates.isEmpty { LanguageCandidates(codes: live.candidates) }
                 if let caption = live.captions.last {
-                    CaptionText(caption: caption, language: live.language, target: live.target)
+                    CaptionText(caption: caption, language: live.language, target: live.target, pending: live.translating, live: true)
+                    if live.translating, let previous = live.captions.last(where: { $0.translation != nil }) {
+                        CaptionText(caption: previous, language: live.language, target: live.target, live: true)
+                    }
                 } else if !live.candidates.isEmpty, SpeechModels.package(for: live.language, in: PackageStore.shared.installed.values) == nil {
                     Text(app.text("Without a speech package, only the audio is saved.", table: "Speech"))
                 }
@@ -303,6 +309,8 @@ private struct CaptionText: View {
     let caption: Announcement.Caption
     let language: String
     let target: String?
+    var pending = false
+    var live = false
 
     var body: some View {
         Text(TranslatedText.spoken(caption.text, language: language)).font(.title3).textSelection(.enabled)
@@ -311,9 +319,9 @@ private struct CaptionText: View {
                 Label(app.translationWarning, systemImage: "exclamationmark.triangle").font(.footnote)
                 Text(TranslatedText.spoken(result, language: target)).font(.title2.bold()).textSelection(.enabled)
                 TranslationChecks(source: caption.text, result: result)
-                NavigationLink(app.text("Compare with the original", table: "Travel")) {
-                    TranslationView(text: caption.text, source: language, target: target)
-                }
+                CompareLink(text: caption.text, result: result, source: language, target: target, trace: caption.trace, canOpen: !live)
+            } else if pending {
+                ProgressView(app.text("Translation", table: "Translation"))
             } else {
                 Text(app.text("The translation of this part did not work.", table: "Notice")).font(.callout)
             }

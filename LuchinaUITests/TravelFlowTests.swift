@@ -31,6 +31,21 @@ final class TravelFlowTests: XCTestCase {
         capture("Offline-" + locale)
     }
 
+    func testTranslatorKits() {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", "ru-GE", "-isolatedInventoryTests", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        app.launch()
+        app.tapVisibleRow(row("now.tools"))
+        XCTAssertTrue(app.reach(row("tool.travel")))
+        app.tapVisibleRow(row("tool.travel"))
+        app.tapVisibleRow(row("travel.GE"))
+        app.tapVisibleRow(row("travel.translators"))
+        app.tapVisibleRow(row("translation.kit.maximum"))
+        capture("Translators-GE")
+        XCTAssertTrue(app.reach(row("kit.translation.madlad"), shortDrags: true))
+        capture("MADLAD-GE")
+    }
+
     func testGeorgiaFromAnotherCountry() { open("en-AM", large: false) }
     func testGeorgiaInLargeText() { open("ru-GE", large: true) }
 }

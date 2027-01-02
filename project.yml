@@ -45,7 +45,9 @@ targets:
     platform: iOS
     sources:
       - path: Luchina
-        excludes: [Info.plist, WiFiAware, Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones]
+        excludes: [Info.plist, WiFiAware, Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones, Features/Translation/TranslationMath.c]
+      - path: Luchina/Features/Translation/TranslationMath.c
+        compilerFlags: "-DACCELERATE_NEW_LAPACK -O3"
       - path: Luchina/Resources/Guides
         type: folder
         buildPhase: resources

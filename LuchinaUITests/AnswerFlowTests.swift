@@ -188,6 +188,32 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertLessThan(label.frame.minY + 60, app.tabBars.firstMatch.frame.minY)
     }
 
+    func testCompareAnEmergencyMessage() {
+        launch("en-GE", ["-translationSource", "en", "-translationTarget", "ru", "-translationStandIn"])
+        tap(any("now.tools"))
+        tap(any("tool.translation"))
+        tap(any("translation.text"))
+        any("translation.text").typeText("Do not enter. Exit 12.")
+        tap(any("translation.start"))
+        tap(any("translation.compare"))
+        XCTAssertTrue(any("comparison.warning").appears())
+        XCTAssertTrue(app.staticTexts["Do not enter. Exit 12."].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["[ru] Do not enter. Exit 12."].firstMatch.exists)
+        capture("Comparison")
+    }
+
+    func testOfflineTranslatorSelection() {
+        launch("ru-AM", ["-translationSource", "ka", "-translationTarget", "ru"])
+        tap(any("now.tools"))
+        tap(any("tool.translation"))
+        tap(any("translation.engines"))
+        XCTAssertTrue(any("translator.primary").appears())
+        XCTAssertTrue(any("translator.second").appears())
+        capture("Offline translators")
+        XCTAssertTrue(app.reach(app.staticTexts["Tbilisi AI Lab → MADLAD-400 3B"].firstMatch))
+        capture("English intermediate")
+    }
+
     func testTranslationExplainsWhatIsNotPossible() {
         launch("en-001", ["-translationSource", "en", "-translationTarget", "ka"])
         tap(any("now.tools"))
