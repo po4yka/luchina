@@ -653,7 +653,8 @@ struct EmergencyCall: View {
     var body: some View {
         let contacts = app.resources.contacts
         if contacts.isEmpty {
-            DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary).id(Self.noNumber)
+            DetailLabel(title: app.text("Call for help with this iPhone"), detail: app.text("Press and hold the side button and either volume button. Keep holding until the countdown ends, then release. The iPhone calls emergency services. In India, press the side button three times quickly instead. A mobile network is necessary."), symbol: "sos", color: .red).accessibilityIdentifier("call.sos").id(Self.noNumber)
+            DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary)
         }
         if textSize.isAccessibilitySize && !contacts.isEmpty {
             Text(app.regionName(app.region)).font(.subheadline).foregroundStyle(.secondary)
