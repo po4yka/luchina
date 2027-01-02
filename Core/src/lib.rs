@@ -1,3 +1,4 @@
+mod alerts;
 mod answers;
 mod codes;
 mod collection;

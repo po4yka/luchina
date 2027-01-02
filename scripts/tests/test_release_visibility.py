@@ -13,6 +13,7 @@ TEST_HELPERS = {
     ("Luchina/Data/Energy.swift", SIMULATOR): 1,
     ("Luchina/Data/LocalFile.swift", SIMULATOR): 1,
     ("Luchina/Data/NetworkCheck.swift", SIMULATOR): 1,
+    ("Luchina/Data/OfficialAlerts.swift", SIMULATOR): 1,
     ("Luchina/Data/Packages/PackageFolder.swift", SIMULATOR): 1,
     ("Luchina/Data/Packages/PackageStore.swift", SIMULATOR): 1,
     ("Luchina/Data/RoomSamples.swift", "DEBUG"): 1,
