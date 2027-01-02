@@ -30,6 +30,13 @@ same version of the app can read.
   distances for paired signs and negation. Preparations, prices and fiction can cancel
   weak matches. They must not erase a strong danger signal. Use exact exceptions for
   collisions such as donations and blood pressure. A false positive can also stop translation.
+- Describe a danger as parts that can stand in any order, not as complete sentences. One word
+  must not fill two parts. Compare written letters, because the Latin keys make «съел» and «сел»,
+  or "lie" and "lye", equal. Use the keys only for Russian in Latin letters. Permit one free word
+  inside a term, but not a negation. Put an injured person before an animal and the nearest danger
+  first. Leave absent breathing to the resuscitation rules. Keep the texts of
+  [the tests](../../Core/src/danger.rs) different from the question sets. Otherwise a rule can
+  know only one sentence. An empty term would match every text.
 - Combine ordinary search with weighted groups of three to five letters and the nearest
   example phrases. Normalize sums in a stable order because map iteration varies.
   Keep ordinary questions as negative examples outside the guide profiles. Otherwise
