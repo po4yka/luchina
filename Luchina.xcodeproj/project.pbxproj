@@ -351,6 +351,7 @@
 		8EFCD739C5D9E93A2A9B7028 /* AnswerFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10EBC0E7794CEE4D209EACD /* AnswerFinder.swift */; };
 		8F1AC32F51A5AE02BB93F8D5 /* AnswerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4036952980BA9FD17553BAD /* AnswerTests.swift */; };
 		8F2A8D1A6D44D336CB881A54 /* andorra-routes.tar.xz in Resources */ = {isa = PBXBuildFile; fileRef = CC4818DBE23AB9D93FAE19B3 /* andorra-routes.tar.xz */; };
+		90FA0F7FF9D7AD8B9ACCB451 /* ChecklistPaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A880C78C597C9B2DFFD14F /* ChecklistPaper.swift */; };
 		91362904222FB7B196BF0046 /* DepartureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAD9ED9720B611F17E3EAE85 /* DepartureView.swift */; };
 		917D6397ADDEFE208656E543 /* OutdoorHazardStudies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4290E7BC696B4D403A0F768F /* OutdoorHazardStudies.swift */; };
 		92A308B2595F66811DECE944 /* LiveTimerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811CB68ED40C2A5A4C8949F3 /* LiveTimerTests.swift */; };
@@ -655,6 +656,7 @@
 		043AC443D606949510077D89 /* BulletinStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulletinStore.swift; sourceTree = "<group>"; };
 		0468AD6DA00209F5BC8E7BDC /* SearchSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSources.swift; sourceTree = "<group>"; };
 		04EAADCE910F4F33976B2F8A /* StatusScenes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusScenes.swift; sourceTree = "<group>"; };
+		05A880C78C597C9B2DFFD14F /* ChecklistPaper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecklistPaper.swift; sourceTree = "<group>"; };
 		05E52715AC8669023F187544 /* Sharing.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Sharing.xcstrings; sourceTree = "<group>"; };
 		0628AE66E31AF55E079EA840 /* HumanScenes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumanScenes.swift; sourceTree = "<group>"; };
 		0787F54611D40AD2D006F685 /* GuideTopicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideTopicsTests.swift; sourceTree = "<group>"; };
@@ -1544,6 +1546,7 @@
 		7A7452F74A7922427BD9B4DF /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				05A880C78C597C9B2DFFD14F /* ChecklistPaper.swift */,
 				971C75E70A845A28416649DE /* ChecklistsView.swift */,
 				EE6D5CB493DE985AD0611F40 /* GuideFunctions.swift */,
 				B114F28223052BF1F1775EDB /* HelplineSection.swift */,
@@ -2475,6 +2478,7 @@
 				D6F8D394AEDD28E2B36F278A /* Carrier.swift in Sources */,
 				C63DD60A3FD0DB2F29A10610 /* CarrierView.swift in Sources */,
 				9CA1FA2EF21F3953DF403904 /* CheckIn.swift in Sources */,
+				90FA0F7FF9D7AD8B9ACCB451 /* ChecklistPaper.swift in Sources */,
 				98D9DB276B5F4CCF74129988 /* Checklists.swift in Sources */,
 				FB1F940385E7758D05474AB6 /* ChecklistsView.swift in Sources */,
 				5ED4783E8E7CDF0DFFA820A1 /* ChildCPRStories.swift in Sources */,

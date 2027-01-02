@@ -47,7 +47,8 @@ extension ReadinessFacts {
 
 struct SatelliteView: View {
     @Environment(\.appLocale) private var app
-    @State private var done = Set(PublicSettings.store.stringArray(forKey: PublicSettings.satelliteSteps) ?? [])
+    @State private var failed = false
+    private var store: ChecklistStore { .shared }
     private let isSupported = SatelliteDevice.isSupported()
 
     var body: some View {
@@ -62,6 +63,7 @@ struct SatelliteView: View {
                 ContentUnavailableView(app.text("Unknown"), systemImage: "questionmark.circle")
             }
         }
+        .publicMarksAlert($failed)
         .navigationTitle(app.text("Satellite connection", table: "Satellite"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -118,11 +120,12 @@ struct SatelliteView: View {
         if !steps.isEmpty {
             Section {
                 ForEach(steps, id: \.self) { step in
-                    Toggle(step.title(app), isOn: Binding(get: { done.contains(step.rawValue) }, set: { on in
-                        if on { done.insert(step.rawValue) } else { done.remove(step.rawValue) }
-                        PublicSettings.store.set(done.sorted(), forKey: PublicSettings.satelliteSteps)
-                    })).accessibilityIdentifier("satellite.step.\(step.rawValue)")
+                    ChecklistRow(id: "satellite.\(step.rawValue)", text: step.title(app), detail: nil,
+                                 mark: store.marks[ChecklistStore.satellite]?[step.rawValue], enabled: true) { mark in
+                        do { try store.set(mark, item: step.rawValue, in: ChecklistStore.satellite) } catch { failed = true }
+                    }
                 }
+                ClearPublicMarks(list: ChecklistStore.satellite)
             } header: {
                 Text(app.text("Before you lose coverage", table: "Satellite"))
             } footer: {

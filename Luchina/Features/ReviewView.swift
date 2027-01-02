@@ -41,7 +41,7 @@ enum InventoryReminders {
             return early > now ? early : date
         }
         let renewals = (plan.documents ?? []).flatMap { [$0.reminder(in: zone), $0.renewal?.date(in: zone)].compactMap(\.self) }.filter { $0 > now }
-        let checks = lists.filter { !$0.isPublic }.compactMap { plan.nextCheck($0.id, in: zone) }.filter { $0 > now }
+        let checks = (lists + plan.ownLists).filter { !$0.isPublic }.compactMap { plan.nextCheck($0.id, in: zone) }.filter { $0 > now }
         return (expiries + renewals + checks).min()
     }
 
