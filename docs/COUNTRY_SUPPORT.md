@@ -42,7 +42,13 @@ National alternatives, text access and separately coded territories require indi
 | TM | Turkmenistan | Mobile fire 001, police 002, ambulance 003. The guide lists landline 01, 02 and 03 separately. | [National directory, page 29](https://saylav.gov.tm/en/books/47/read#page=29) and [UK travel advice](https://www.gov.uk/foreign-travel-advice/turkmenistan/getting-help) |
 | UA | Ukraine | 112 for emergency services. No claim about calls without cellular service. | [Ministry of Internal Affairs](https://mvs.gov.ua/news/sluzba-112-mvs-ekstrenu-dopomogu-mozna-viklikati-navit-bez-mobilnogo-zviazku) |
 | UZ | Uzbekistan | 112 to report an emergency. | [Ministry of Emergency Situations](https://gov.uz/ru/fvv/news/view/163002) |
-| 001 | Worldwide | Two general guides. No emergency call link or suggested currency. | Product fallback |
+| 001 | Worldwide | General guides. No emergency call link or suggested currency. The [emergency call of the iPhone](#regions-without-a-verified-number) is shown. | Product fallback |
+
+### Regions without a verified number
+
+If the selected region has no verified number, the app does not guess one. The place of the call buttons shows how to call emergency services with the buttons of the iPhone. Apple describes this action in [Use SOS to contact emergency services on your iPhone](https://support.apple.com/en-us/104992), read on 2 January 2027. iOS makes the call, not Luchina. Apple gives a different action for India, so the text names it. The call needs a mobile network. Apple does not say which number the iPhone calls, so the app does not say it.
+
+Claude Opus 5.6 translated the text into the 27 other languages. OpenAI gpt-6.3-astra compared each translation with English. Its corrections for German, Spanish, Portuguese, Romanian, Swedish and Hungarian are in the app. This was a model check, not a professional review.
 
 ## Water suppliers in Georgia
 

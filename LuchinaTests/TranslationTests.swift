@@ -12,6 +12,81 @@ import Testing
         return Translator(system: .init(status: { _, _ in pair }, translate: { text, _, _ in calls.texts.append(text); return try result(text) }))
     }
 
+    @Test func routesAndPreferencesAreDirectional() throws {
+        let name = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let choices = TranslationChoices(defaults: defaults)
+        #expect(TranslationRoute.tbilisi.supports("ka", "en"))
+        #expect(!TranslationRoute.tbilisi.supports("en", "ka"))
+        #expect(TranslationRoute.viaGemma.models == [.tbilisi, .translategemma])
+        #expect(TranslationRoute.viaMadlad.models == [.tbilisi, .madlad])
+        #expect(TranslationRoute.viaMadlad.supports("ka", "ru"))
+        #expect(!TranslationRoute.viaGemma.supports("ka", "en"))
+        #expect(!TranslationRoute.gemma.supports("ru", "ru"))
+        #expect(TranslationRoute.madlad.supports("ru", "ka"))
+        choices.select(.gemma, "ka", "ru")
+        choices.select(.madlad, "ka", "ru", second: true)
+        let saved = TranslationChoices(defaults: defaults)
+        #expect(saved.preference("ka", "ru") == .gemma)
+        #expect(saved.preference("ka", "ru", second: true) == .madlad)
+        #expect(saved.preference("ru", "ka") == nil)
+        choices.select(.madlad, "ka", "ru")
+        #expect(choices.preference("ka", "ru", second: true) == nil)
+        choices.select(.tbilisi, "ka", "ru")
+        #expect(choices.preference("ka", "ru") == .madlad)
+        choices.select(nil, "ka", "ru")
+        #expect(choices.preference("ka", "ru") == nil)
+    }
+
+    @Test func comparisonPreservesClockAndDetectsReversedInstructions() {
+        #expect(TranslationChecks.differences("15:30", "3:30 p.m.").isEmpty)
+        #expect(TranslationChecks.differences("00:15", "12:15 AM").isEmpty)
+        #expect(!TranslationChecks.differences("3:30 am", "3:30 pm").isEmpty)
+        #expect(!TranslationChecks.differences("დარჩით", "Leave").isEmpty)
+        #expect(!TranslationChecks.differences("გასასვლელი 12", "Вход 12").isEmpty)
+        #expect(!TranslationChecks.differences("17 მაისამდე", "17 июня").isEmpty)
+        #expect(!TranslationChecks.differences("12 ლარია", "12 USD").isEmpty)
+        #expect(!TranslationChecks.differences("არ დატოვოთ", "Покиньте").isEmpty)
+        #expect(TranslationChecks.differences("12 GEL", "12 ლარი").isEmpty)
+    }
+
+    @Test func georgiaKitsIncludeBothOpusDirections() {
+        #expect(GeorgiaKit.compact.ids == ["opus.ka-ru", "opus.ka-en"])
+        #expect(GeorgiaKit.extended.ids == GeorgiaKit.compact.ids + ["translation.translategemma"])
+        #expect(GeorgiaKit.maximum.ids.reduce(Int64(0)) { $0 + TranslatorPackage.size($1) } == 7056476382)
+    }
+
+    @Test func traceSurvivesSavingAndOlderCaptionsRemainReadable() throws {
+        let trace = TranslationTrace(route: .viaGemma, intermediate: "Exit 12")
+        var caption = Announcement.Caption(start: 1, end: 3, text: "გასასვლელი 12", translation: "Выход 12")
+        let old = try JSONEncoder().encode(caption)
+        #expect(try JSONDecoder().decode(Announcement.Caption.self, from: old).trace == nil)
+        caption.trace = trace
+        #expect(try JSONDecoder().decode(Announcement.Caption.self, from: JSONEncoder().encode(caption)) == caption)
+        let block = NoticeBlock(lines: [caption.text])
+        var reading = NoticeReading(pages: [.init(blocks: [block], partial: false)], language: "ka", target: "ru",
+                                    translations: [caption.translation], traces: [trace])
+        #expect(reading.valid(for: 1))
+        #expect(try JSONDecoder().decode(NoticeReading.self, from: JSONEncoder().encode(reading)) == reading)
+        reading.traces = []
+        #expect(!reading.valid(for: 1))
+    }
+
+    @Test func rejectsUnverifiedModelFiles() async throws {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try Data("{}".utf8).write(to: folder.appending(path: "index.json"))
+        let runtime = TravelInference()
+        await #expect(throws: TranslationFailure.invalid) {
+            try await runtime.translate("თბილისი", from: "ka", to: "en", model: .tbilisi, folder: folder)
+        }
+        await #expect(throws: TranslationFailure.unavailable) {
+            try await runtime.translate("Tbilisi", from: "en", to: "ka", model: .tbilisi, folder: folder)
+        }
+    }
+
     @Test func aTextIsTranslated() async {
         let translator = translator()
         await translator.check("en", "de")

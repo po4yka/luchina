@@ -5,7 +5,7 @@ extension Tool {
     static let travel = Tool(id: "travel", symbol: "suitcase",
                              title: { $0.text("Prepare for a trip", table: "Travel") },
                              detail: { [$0.text("Offline packages", table: "Packages"), $0.text("Translation", table: "Translation"), $0.text("Map")].joined(separator: " · ") },
-                             terms: { $0.regionName("GE") + " TinyLID TinyASR OPUS-MT OCR Tesseract" },
+                             terms: { $0.regionName("GE") + " TinyLID TinyASR OPUS-MT TranslateGemma Tbilisi AI Lab MADLAD OCR Tesseract" },
                              screen: { AnyView(TravelView()) })
 }
 
@@ -82,7 +82,7 @@ struct TravelPlan {
         case .map: return package.regions?.contains(region) == true
         case .speech: return languages.contains(source) || languages.contains(target)
         case .languageID: return true
-        case .translation: return languages == [source, target] || languages == [target, source]
+        case .translation: return package.memory == nil && (languages == [source, target] || languages == [target, source])
         case .ocr: return languages == [source]
         case .images: return package.regions?.contains(region) == true
         default: return false
@@ -114,7 +114,7 @@ struct TravelPreparation: View {
     @State private var overrides: [String: Bool] = [:]
     @State private var voice: Bool?
     @State private var map: SavedArea?
-    @State private var translator = Translator()
+    @State private var translator = Translator.appleOnly()
     @State private var systemLanguages: [String] = []
     @State private var checkedFiles = Set<String>()
     @State private var checking = true
@@ -143,6 +143,17 @@ struct TravelPreparation: View {
     var body: some View {
         List {
             preferences
+            Section {
+                if region == "GE" {
+                    NavigationLink {
+                        GeorgiaTranslators(store: store)
+                    } label: {
+                        DetailLabel(title: app.text("Translators", table: "Travel") + " · " + app.regionName("GE"),
+                                    detail: GeorgiaKit.allCases.map { $0.title(app) }.joined(separator: " · "), symbol: "suitcase")
+                    }.accessibilityIdentifier("travel.translators")
+                }
+                if local != target { TranslatorLink(source: local, target: target) }
+            }
             readiness
             downloads
             Section {
@@ -211,6 +222,8 @@ struct TravelPreparation: View {
                 line("TinyLID", ready(.languageID))
                 line(app.text("Speech recognition", table: "Speech"), ready(.speech))
                 if local != target {
+                    let primary = TranslationChoices.shared.primary(local, target)
+                    if !primary.models.isEmpty { line(primary.name, primary.ready(local, target, apple: translator.pair)) }
                     if Translator.hasPackage(local, target) {
                         line("OPUS-MT", ready(.translation))
                     }
