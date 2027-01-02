@@ -396,9 +396,9 @@ def main():
     options = parser.parse_args()
     if not shutil.which("pmtiles"):
         parser.error("Install pmtiles")
-    # Each thread opens each band of each source.
+    # Each thread opens each band of each source: 16 threads and 278 mosaics need 13,344 files. macOS permits 122,880.
     _, most = resource.getrlimit(resource.RLIMIT_NOFILE)
-    resource.setrlimit(resource.RLIMIT_NOFILE, (10240 if most == resource.RLIM_INFINITY else min(10240, most), most))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (100_000 if most == resource.RLIM_INFINITY else min(100_000, most), most))
     warnings.simplefilter("ignore", NotGeoreferencedWarning)
     target = options.output / "images.pmtiles"
     if target.exists():
