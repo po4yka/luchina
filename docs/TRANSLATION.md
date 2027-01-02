@@ -4,7 +4,7 @@ The tool Translation changes a text of the user into another language on the iPh
 
 ## Behavior
 
-The user selects two languages. The app first checks for a matching installed OPUS-MT package. Otherwise it asks iOS for the state of this pair.
+The user selects two languages. Open **Translators** to set a primary and a second translator for this direction. The reverse pair has separate settings. Automatic selection uses the matching installed OPUS-MT package first, then asks iOS for the state of this pair. Select a large model only after installation. If a selected package is missing, the screen identifies the missing model and uses automatic selection. The [Georgia sets](TRAVEL.md#translator-sets) show which packages to install.
 
 | State | Screen |
 | --- | --- |
@@ -15,6 +15,14 @@ The user selects two languages. The app first checks for a matching installed OP
 After the download, the translation works without internet. The result is in large text for another person. If the iPhone has a voice for the language, the app can speak it. Each result has a label: it is a machine translation, no person checked it, and it can contain errors. The app does not save the text. It translates at most 1000 characters. If the user changes the text or the languages, a result or a download for the old ones has no effect on the screen.
 
 The user can also [speak](SPEECH.md) the text. The iPhone writes it into the field, and the user checks it before the translation.
+
+## Compare translations
+
+Open **Compare with the original** from a result, a document paragraph, a notice, a conversation or a time-coded caption. Read the source and the result together. Choose another installed translator or translate the first result back. The star marks the preferred available translator. A comparison starts only when you select the engine. For two stages, compare the English text with both the source and the final result. The two routes through Tbilisi AI Lab share the same first step. A repeated error can make the results agree.
+
+Live recognition continues while a translation runs. If the recognizer corrects a span, the app discards the outdated result. A long translation can delay the final save.
+
+The app stores the engine and intermediate English with a saved caption or a protected document translation. Old entries can lack these fields. The comparison results stay on screen only. The preference stores engine IDs and language codes. No text goes to a model server.
 
 ## Conversation
 

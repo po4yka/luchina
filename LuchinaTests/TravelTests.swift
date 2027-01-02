@@ -24,6 +24,39 @@ import Testing
         }
     }
 
+    @Test func rejectsAChangedTranslatorIndexOrDirection() throws {
+        for model in TravelModel.allCases {
+            let data = TestPackage(id: model.id, type: "translation", files: [:]).manifest
+            var fields = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            fields["languages"] = model.languages
+            fields["memory"] = model.memory
+            fields["size"] = model.size
+            fields["redistribution"] = false
+            let license = model == .translategemma ? 8431 : 11347
+            var files = [
+                PackageManifest.File(path: "weights.bin", size: Int64(model.weights.size), sha256: model.weights.digest),
+                PackageManifest.File(path: "index.json", size: Int64(model.index.size), sha256: model.index.digest),
+                PackageManifest.File(path: "LICENSE", size: Int64(license), sha256: String(repeating: "a", count: 64))
+            ]
+            if model != .madlad {
+                files.append(.init(path: "Notice", size: model == .tbilisi ? 1416 : 97, sha256: String(repeating: "b", count: 64)))
+            }
+            fields["files"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(files))
+            func read() throws -> PackageManifest {
+                try PackageManifest.read(JSONSerialization.data(withJSONObject: fields), app: "0.10.0")
+            }
+            let package = try read()
+            #expect(!AnswerModels.canDownload(package, memory: 2 << 30))
+            #expect(AnswerModels.canDownload(package, memory: 6 << 30))
+            fields["languages"] = ["ru", "ka"]
+            #expect(throws: PackageError.invalid) { try read() }
+            fields["languages"] = model.languages
+            files[1] = .init(path: "index.json", size: Int64(model.index.size), sha256: model.weights.digest)
+            fields["files"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(files))
+            #expect(throws: PackageError.invalid) { try read() }
+        }
+    }
+
     @Test func destinationAndLanguageAreIndependent() throws {
         #expect(TravelPlan.suggestion("GE") == "ka")
         let basic = TravelPlan(region: "GE", source: "ka", target: "ru", level: .basic)
@@ -95,17 +128,27 @@ import Testing
         defer { window.isHidden = true }
         for language in AppLanguage.allCases {
             let app = AppLocale(language: language, region: language == .english ? "AM" : "GE")
-            let view = NavigationStack { TravelPreparation(region: "GE") }
-                .environment(Session()).environment(\.appLocale, app).environment(\.locale, app.currentLocale)
-                .dynamicTypeSize(.accessibility3)
-            let host = UIHostingController(rootView: view)
-            window.rootViewController = host
-            window.isHidden = false
-            window.layoutIfNeeded()
-            host.view.layoutIfNeeded()
-            let scroll = try #require(list(host.view))
-            #expect(scroll.bounds.width > 0 && scroll.contentSize.width <= scroll.bounds.width + 1, "\(language)")
-            #expect(scroll.contentSize.height > 0)
+            let screens = [
+                AnyView(TravelPreparation(region: "GE")),
+                AnyView(GeorgiaTranslators(store: .shared)),
+                AnyView(TranslatorsView(source: "ka", target: "ru")),
+                AnyView(TranslationComparison(original: "გასასვლელი 12", translation: "Вход 12", source: "ka", target: "ru",
+                                              trace: TranslationTrace(route: .viaGemma, intermediate: "Exit 12")))
+            ]
+            for screen in screens {
+                let view = NavigationStack { screen }
+                    .environment(Session()).environment(\.appLocale, app).environment(\.locale, app.currentLocale)
+                    .dynamicTypeSize(.accessibility3)
+                let host = UIHostingController(rootView: view)
+                window.isHidden = true
+                window.rootViewController = host
+                window.isHidden = false
+                window.layoutIfNeeded()
+                host.view.layoutIfNeeded()
+                let scroll = try #require(list(host.view))
+                #expect(scroll.bounds.width > 0 && scroll.contentSize.width <= scroll.bounds.width + 1, "\(language)")
+                #expect(scroll.contentSize.height > 0)
+            }
         }
     }
 }
