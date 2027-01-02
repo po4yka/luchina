@@ -15,6 +15,7 @@ extension ScenePerson {
         let hand = BodyPose.Hand(wrist: goal - (along * 0.08 + out * 0.022) * scale, fingers: along, palm: out,
                                  elbow: elbow ?? pose[side].elbow, curl: curl, spread: 0.05, thumb: 0.3)
         pose[side] = .mix(pose[side], hand, amount)
+        if amount > 0 { clear(side) }
     }
 
     mutating func grip(_ side: BodyPose.Side, _ goal: V3, fingers: V3, palm: V3, radius: Float, elbow: V3? = nil, amount: Float = 1) {
@@ -22,6 +23,13 @@ extension ScenePerson {
         let hand = BodyPose.Hand(wrist: goal - along * 0.075 * scale - out * (0.016 * scale + radius), fingers: along, palm: out,
                                  elbow: elbow ?? pose[side].elbow, curl: BodyPose.closedHand, thumb: 0.9)
         pose[side] = .mix(pose[side], hand, amount)
+        if amount > 0 { clear(side) }
+    }
+
+    fileprivate mutating func clear(_ side: BodyPose.Side) {
+        let shoulder = joints.position("upperarm01" + side.suffix), way = pose[side].wrist - shoulder, near = 0.165 * scale
+        guard simd_length(way) < near else { return }
+        pose[side].wrist = shoulder + simd_normalize(way + pose.chest.act([0, 0, 0.3 * (near - simd_length(way))])) * near
     }
 
     mutating func forearm(_ side: BodyPose.Side, from way: V3) {
@@ -191,6 +199,7 @@ struct PersonMove {
     func at(_ time: Float) -> ScenePerson {
         var person = person
         person.pose = .through(frames, at: time, lift: lift, scale: person.scale)
+        for side in BodyPose.Side.allCases { person.clear(side) }
         return person
     }
 }

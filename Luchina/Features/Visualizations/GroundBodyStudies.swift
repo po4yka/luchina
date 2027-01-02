@@ -421,6 +421,8 @@ extension SceneDrawing {
         (bent.pelvis, bent.chest, bent.head) = (CPRPoses.tilt(0.45), CPRPoses.tilt(0.75), CPRPoses.tilt(0.4))
         bent.restHands()
         lowered.pelvis = CPRPoses.tilt(-0.06)
+        var stepping = half([0.02, 0.45, 0], lean: 0.3)
+        stepping.rightFoot = .init(ankle: [-0.21, 0.16, 0.02], turn: CPRPoses.tilt(0.5), knee: [-0.5, 0, 1])
         let up = still(risen, floor, rail: 0, gaze: ahead)
         var turning = still(turned, seat, yaw: .pi / 2, rail: 1, gaze: [2, 1.2, 0.2])
         turning.pose.rightFoot = up.pose.rightFoot
@@ -437,6 +439,7 @@ extension SceneDrawing {
         return PersonMove([
             (0, still(.allFours(), floor, rail: 0, gaze: [0, 0, 1])),
             (0.15, still(.kneel(lean: 0.3), floor, rail: 0, gaze: bar)),
+            (0.225, still(stepping, floor, rail: 0, gaze: bar)),
             (0.3, still(half([0, 0.43, 0], lean: 0.3), floor, rail: 0, gaze: [0, 0, 0.6])),
             (0.4, still(half([-0.02, 0.5, 0.17], lean: 0.62), floor, rail: 0, gaze: ahead)),
             (0.57, up),
@@ -444,8 +447,8 @@ extension SceneDrawing {
             (0.78, still(turned, seat, yaw: .pi / 2, rail: 1, gaze: [2, 1.2, 0.2])),
             (0.88, still(bent, seat, yaw: .pi / 2, rail: 1, gaze: [2, 0.6, 0.2])),
             (0.94, leaving),
-            (1, rested),
-        ])
+            (1, rested)
+        ], lift: 0.03)
     }()
 }
 
