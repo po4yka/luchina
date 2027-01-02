@@ -47,6 +47,8 @@ flowchart TD
 | --- | --- |
 | [App](../Luchina/App/LuchinaApp.swift) | Resolve setup, inject settings, own tab selection, session, mode and network state. Each tab has its own navigation stack. |
 | [AppLocale](../Luchina/App/AppLocale.swift) | Validate the saved selection. Resolve translations, formats, speech language, currency and regional resources. |
+| [RichText](../Luchina/App/RichText.swift) | Read the [text format](TEXT_FORMAT.md) of a guide step into blocks. Foundation finds the structure. The type writes the blocks back as markup and refuses a text that is different from the result. A text without markup is not parsed. |
+| [RichBlockView](../Luchina/Features/RichTextView.swift) | Draw one block and give its text for VoiceOver. [RichTableView](../Luchina/Features/RichTableView.swift) draws a table. |
 | [RegionalCatalog](../Luchina/App/RegionalCatalog.swift) | Decode the offline contact profiles. Reject incomplete or unsafe data. No network access. |
 | [RegionalValues](../Luchina/Data/RegionalValues.swift) | Read and write calendar days. Parse ungrouped input and explicit international numbers. |
 | [Features](../Luchina/Features/) | Present state, collect input, show validation errors and call platform services when requested. Editors hold drafts until save. |
@@ -276,7 +278,7 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 [Maps](MAPS.md) describes the files of a map package, the display and the list of places. The map tab holds no part of the plan except the meeting points of an unlocked session.
 
-`GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. The guide list reads the library again when `PackageStore.guideRevision` changes.
+`GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. `GuideDocument.render` always returns plain text, so search, answers, scenes and links do not see markup. Only the guide screen uses the blocks. The app checks the markup of an installed update when it loads the guide. The tests and the verifier check the markup of the bundled guides, because this check would make the start slower. The guide list reads the library again when `PackageStore.guideRevision` changes.
 
 [Books](BOOKS.md) describes the offline library, its reader and the protection against untrusted pages.
 

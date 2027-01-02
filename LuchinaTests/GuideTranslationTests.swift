@@ -19,7 +19,7 @@ import Testing
                 #expect((step.speech == nil) == (original.speech == nil))
                 #expect(step.choices.allSatisfy { !$0.label.isEmpty } && step.shortcuts.allSatisfy { !$0.label.isEmpty })
                 #expect(step.continuations.allSatisfy { !$0.label.isEmpty } && step.destinations.allSatisfy { !$0.label.isEmpty })
-                #expect([step.timerEnd, step.timerAction, step.choice, step.illustration?.label].allSatisfy { $0?.isEmpty != true })
+                #expect([step.timerEnd, step.timerAction, step.choice].allSatisfy { $0?.isEmpty != true } && step.illustrations.allSatisfy { !$0.label.isEmpty })
                 if let category = original.category {
                     let translated = try #require(step.category)
                     #expect(!translated.isEmpty && translated != category, "\(document.id)")

@@ -107,7 +107,7 @@ private func recordedContent(_ data: Data) throws -> String {
         let guide = try GuideDocument.load(data, id: id, bundled: true)
         #expect(UIImage(systemName: guide.symbol) != nil, "\(id)")
         for step in guide.steps {
-            if let image = step.illustration { #expect(UIImage(named: image.name) != nil, "\(id)") }
+            for image in step.illustrations ?? [] { #expect(UIImage(named: image.name) != nil, "\(id)") }
         }
     }
     #expect(GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals).guides.isEmpty)
@@ -147,12 +147,12 @@ func `every guide is in the list and in the search unless its version is withdra
     func file(_ code: String) throws -> Data {
         var guide = try object("burns")
         var steps = try #require(guide["steps"] as? [[String: Any]])
-        steps[0]["illustration"] = ["name": "cooling", "label": ["en": "Water", "ru": "Вода"], "sha256": code]
+        steps[0]["illustrations"] = [["name": "cooling", "label": ["en": "Water", "ru": "Вода"], "sha256": code]]
         guide["steps"] = steps
         return try JSONSerialization.data(withJSONObject: guide, options: .sortedKeys)
     }
     let first = try file("a")
-    #expect(try GuideDocument.load(first, id: "burns").steps[0].illustration?.name == "cooling")
+    #expect(try GuideDocument.load(first, id: "burns").steps[0].illustrations?.map(\.name) == ["cooling"])
     #expect(try GuideReview.content(first) != GuideReview.content(file("b")))
 }
 

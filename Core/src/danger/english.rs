@@ -122,6 +122,29 @@ pub(super) const CASES: &[Case] = &[
         ],
     ),
     (
+        "ketoacidosis",
+        &[
+            &["breath breathing"],
+            &["nail_varnish nail_polish acetone pear_drops fruity"],
+            &[
+                "thirst thirsty litres liters gallons weeing peeing diabet- lost_weight losing_weight breathing_deep breathing_fast breathing_very_deep",
+            ],
+            &[
+                WITHOUT,
+                "swallowed sipped swig gulped licked drank_nail drank_acetone drank_some drank_the drunk_nail got_into ate",
+            ],
+        ],
+    ),
+    (
+        "chemical-indoors",
+        &[
+            &["mixed mixing combined"],
+            &["cleaner cleaners cleaning_products cleaning_stuff janitor chemicals"],
+            &["coughing eyes_sting- eyes_burn- eyes_water- cant_breathe choking fumes"],
+            &[WITHOUT, "paint honey syrup"],
+        ],
+    ),
+    (
         "poisoning",
         &[
             &["vodka whisky whiskey gin rum spirits booze alcohol tequila"],
@@ -567,6 +590,16 @@ pub(super) const CASES: &[Case] = &[
         ],
     ),
     (
+        "eye-injury",
+        &[
+            &["eye eyes"],
+            &[
+                "splashed sprayed squirted went_into got_into in_his_eye in_her_eye in_my_eye in_my_eyes in_his_eyes in_her_eyes",
+            ],
+            &[HOUSEHOLD, "glue cement plaster lime shampoo "],
+        ],
+    ),
+    (
         "chemical-burn",
         &[
             &["acid battery_acid lye caustic drain_cleaner oven_cleaner bleach wet_cement"],
@@ -577,16 +610,50 @@ pub(super) const CASES: &[Case] = &[
         ],
     ),
     (
-        "eye-injury",
+        "crush-injury",
         &[
-            &["eye eyes"],
-            &[
-                "splashed sprayed squirted went_into got_into in_his_eye in_her_eye in_my_eye in_my_eyes in_his_eyes in_her_eyes",
-            ],
-            &[HOUSEHOLD, "glue cement plaster lime shampoo "],
+            &[HEAVY],
+            &[STUCK_ON],
+            &[LIMB],
+            &[WITHOUT, "cat_is cat_lying dog_is dog_lying"],
         ],
     ),
-    ("crush-injury", &[&[HEAVY], &[STUCK_ON], &[LIMB]]),
+    (
+        "chemical-burn",
+        &[
+            &[
+                "caustic drain_cleaner drain_unblocker toilet_cleaner oven_cleaner descaler rust_remover limescale_remover paint_stripper bleach wet_cement battery_acid",
+            ],
+            &[
+                "skin my_hand my_hands his_hand her_hand arm arms wrist leg legs thigh knee foot feet his_face her_face my_face neck finger fingers",
+            ],
+            &["burn- blister- sting- stung peeling turned_white gone_white went_white"],
+            &[WITHOUT, "jeans shirt trousers carpet"],
+        ],
+    ),
+    (
+        "chemical-burn",
+        &[
+            &[
+                "caustic drain_cleaner drain_unblocker toilet_cleaner oven_cleaner descaler rust_remover paint_stripper battery_acid",
+            ],
+            &[
+                "on_my_skin over_my_skin on_my_hand over_my_hand on_his_hand on_her_hand on_my_arm over_my_arm on_his_arm over_his_arm on_my_wrist over_my_wrist on_my_leg on_his_leg on_her_leg on_my_foot on_his_foot on_his_face on_her_face",
+            ],
+            &["spilled spilt splashed dripped sprayed"],
+        ],
+    ),
+    (
+        "crush-injury",
+        &[
+            &[HEAVY],
+            &[
+                "on_his_leg on_his_legs on_her_leg on_her_legs on_my_leg on_my_legs on_his_arm on_her_arm on_my_arm on_his_chest on_her_chest on_my_chest on_his_foot on_her_foot on_my_foot",
+            ],
+            &["rolled tipped toppled pinned trapped lift_it pull_it get_it_off still_on been_on"],
+            &[WITHOUT, "asleep cat dog baby"],
+        ],
+    ),
     (
         "electric-shock",
         &[
@@ -648,6 +715,31 @@ pub(super) const CASES: &[Case] = &[
                 "throwing_things hits_me hit_me choking_me strangling hitting_me kicking_me beating_me hitting_mum hitting_mom hitting_her beating_mum beating_mom beating_her punching_me punching_her smashing_everything smashing_up threatening coming_at_me has_a_knife",
             ],
             &["me us scared afraid kids hiding "],
+        ],
+    ),
+    (
+        "forced-travel",
+        &[
+            &["marry marry_me married_off marriage"],
+            &["flight plane airport fly flying abroad passport"],
+            &[
+                "against_my_will forcing_me force_me forced_to_marry dont_want_to_marry dont_want_him took_my_passport has_my_passport hid_my_passport marry_me_to marry_me_off marry_me_there",
+            ],
+            &[
+                "parents dad father mum mom mother family uncle aunt brother brothers relatives they",
+            ],
+        ],
+    ),
+    (
+        "forced-marriage",
+        &[
+            &[
+                "marry married_off into_a_wedding into_a_marriage into_marriage forced_marriage arranged_marriage",
+            ],
+            &["against_my_will forcing_me forced_me force_me being_forced marry_me_off locked_me"],
+            &[
+                "parents dad father mum mom mother family uncle aunt brother brothers relatives they my",
+            ],
         ],
     ),
     (
@@ -735,9 +827,28 @@ pub(super) const CASES: &[Case] = &[
         "man-overboard",
         &[
             &[
+                "over_the_rail over_the_railing over_the_railings off_the_deck off_the_yacht off_the_boat off_the_ferry off_the_ship",
+            ],
+            &["yacht boat ship ferry deck skipper sail-"],
+            &["went_over just_went fell fallen knocked swept washed"],
+            &[PERSON],
+            &[
+                WITHOUT,
+                "phone_fell dropped_my_phone keys_fell hat_fell sunglasses_fell ring_fell wallet_fell bag_fell toy_fell drone_fell",
+            ],
+        ],
+    ),
+    (
+        "man-overboard",
+        &[
+            &[
                 "overboard fell_in_the_water fell_in_the_sea fell_in_from went_overboard over_the_side fell_off_the_boat fell_off_our_boat off_the_back_of",
             ],
             &["boat sailboat yacht dinghy ship ferry kayak"],
+            &[
+                WITHOUT,
+                "phone_fell dropped_my_phone keys_fell hat_fell sunglasses_fell ring_fell wallet_fell bag_fell toy_fell drone_fell",
+            ],
         ],
     ),
     (
@@ -835,6 +946,19 @@ pub(super) const CASES: &[Case] = &[
         "abdominal-injury",
         &[
             &["belly stomach abdomen tummy"],
+            &[
+                "hit kicked punched kneed elbowed headbutted rammed tackled steering_wheel handlebar- the_bars seat_belt seatbelt fell_on landed_on crashed",
+            ],
+            &[
+                "swelling swollen is_hard hard_as gone_hard like_a_board pale looks_white went_white gone_white turned_white rigid clammy faint- being_sick vomit- throwing_up",
+            ],
+            &[WITHOUT, "bug virus flu norovirus baby_kicked"],
+        ],
+    ),
+    (
+        "abdominal-injury",
+        &[
+            &["belly stomach abdomen tummy"],
             &["hit kicked punched steering_wheel handlebar- fell_on crashed "],
             &["swollen is_hard hard_as gone_hard bad_pain pale agony rigid tender"],
         ],
@@ -922,7 +1046,9 @@ pub(super) const CASES: &[Case] = &[
         &[
             &["ceiling roof building house "],
             &["came_down fell_on_me wall_fell collapsed caved_in"],
-            &["im_under im_trapped cant_move in_the_dark pinned move_only"],
+            &[
+                "im_under im_trapped i_am_under i_am_trapped i_am_stuck cant_move in_the_dark pinned move_only",
+            ],
         ],
     ),
     (
@@ -943,6 +1069,21 @@ pub(super) const CASES: &[Case] = &[
             &[
                 "husband he_has he_wont she_wont he_locked she_locked they_wont boyfriend partner boss landlord",
             ],
+        ],
+    ),
+    (
+        "dementia-missing",
+        &[
+            &[
+                "grandma gran nan nana granny grandad grandpa mum mom dad mother father old_lady old_man elderly neighbour neighbor husband wife aunt uncle",
+            ],
+            &[
+                "went_out wandered walked_out walked_off hasnt_come_back not_come_back not_back disappeared left_the_house not_home is_missing",
+            ],
+            &[
+                "doesnt_know_her_own doesnt_know_his_own doesnt_know_where_she doesnt_know_where_he gets_confused is_confused very_confused forgets_where forgets_everything bad_memory no_memory",
+            ],
+            &[WITHOUT, "glasses keys purse recipe remote"],
         ],
     ),
     (
@@ -1066,6 +1207,26 @@ pub(super) const CASES: &[Case] = &[
             &["tesla electric_car ev hybrid"],
             &["crash- hit smashed collided accident"],
             &["smoke hiss- popping crackl- "],
+        ],
+    ),
+    (
+        "battery-fire",
+        &[
+            &["battery batteries powerbank power_bank"],
+            &["smoking sparking on_fire flames"],
+            &["hissing puffed_up swollen bulging popping hot phone scooter laptop ebike hallway"],
+        ],
+    ),
+    (
+        "battery-warning",
+        &[
+            &["phone laptop power_bank powerbank battery ebike e_bike vape hoverboard tablet"],
+            &["swollen swelling bulging puffed_up puffing_up ballooning bloated hissing"],
+            &["hot burning leaking smells lifting"],
+            &[
+                WITHOUT,
+                "ankle knee hand foot leg face finger throat took_a",
+            ],
         ],
     ),
     (
@@ -1275,6 +1436,42 @@ pub(super) const CASES: &[Case] = &[
         ],
     ),
     (
+        "armed-attack",
+        &[
+            &["knife machete axe gun sword"],
+            &["lunging slashing stabbing swinging attacking shooting running_at"],
+            &["people everyone everybody passers strangers crowd us"],
+            &[WITHOUT, "game film movie"],
+        ],
+    ),
+    (
+        "virtual-kidnapping",
+        &[
+            &["police officer embassy consulate customs official detective inspector immigration"],
+            &["phone call called calling caller line"],
+            &["hotel hide hiding isolate room"],
+            &[
+                "tell_no_one tell_nobody dont_tell not_tell not_to_tell not_telling not_talk_to_anyone keep_it_secret cut_contact",
+            ],
+            &[WITHOUT, "shooter gunshots shooting gunman stabbing"],
+        ],
+    ),
+    (
+        "aggressive-person",
+        &[
+            &[
+                "drunk drunken bloke man guy woman lunatic nutter stranger off_his_head off_her_head",
+            ],
+            &[
+                "smashing_bottles smashing_windows throwing_bottles throwing_stuff throwing_things throwing_chairs kicking_doors kicking_cars lashing_out swinging_at spitting_at screaming_at threatening_people threatening_everyone picking_fights",
+            ],
+            &[
+                "right_here next_to_me near_me in_front_of_me towards_me at_me coming_closer getting_closer bus_stop on_the_bus on_the_train scared opposite_me",
+            ],
+            &[WITHOUT, "game match film comedy show"],
+        ],
+    ),
+    (
         "aggressive-person",
         &[
             &[
@@ -1282,6 +1479,55 @@ pub(super) const CASES: &[Case] = &[
             ],
             &["chairs seats everybody everyone passengers strangers people himself"],
             &["getting_nearer coming_closer waiting_room scared "],
+        ],
+    ),
+    (
+        "rubble-witness",
+        &[
+            &[
+                "building_collapsed house_collapsed roof_collapsed wall_collapsed garage_collapsed ceiling_collapsed shed_collapsed block_collapsed caved_in wall_fell house_fell building_fell roof_fell rubble ruins debris",
+            ],
+            &["hear heard voice voices knocking tapping calling shouting screaming moaning crying"],
+            &["under from_under inside beneath underneath from_the_rubble"],
+            &[
+                WITHOUT,
+                "im_under im_trapped i_am_trapped i_am_under i_am_stuck we_are_trapped were_trapped cannot_move cant_move on_me im_stuck pinned",
+            ],
+        ],
+    ),
+    (
+        "car-in-flood",
+        &[
+            &["car van truck taxi engine"],
+            &["water flood-"],
+            &[
+                "up_to_the_door up_to_the_doors up_to_the_window up_to_the_windows up_to_the_bonnet to_the_doors at_the_doors through_the_doors under_the_doors",
+            ],
+        ],
+    ),
+    (
+        "cut-off-by-tide",
+        &[
+            &["sea tide waves"],
+            &["way_back path_back route_back cant_get_back causeway"],
+            &["island islet sandbank sand beach rocks cove cliff-"],
+            &["covered rising risen rose came_in came_up cut_off under_water flooded gone_under"],
+        ],
+    ),
+    (
+        "being-followed",
+        &[
+            &["behind_me"],
+            &[
+                "same_guy same_man same_bloke same_woman stranger some_guy some_man some_bloke this_guy a_man a_guy footsteps",
+            ],
+            &[
+                "streets crossed every_turn when_i_turn speeds_up every_time since_i wherever still_there walking_home",
+            ],
+            &[
+                WITHOUT,
+                "queue line_at seat cinema theatre plane class held_the_door",
+            ],
         ],
     ),
     (

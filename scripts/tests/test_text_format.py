@@ -70,7 +70,7 @@ class GuideTests(unittest.TestCase):
             ("flag", lambda guide: guide.update(discreet=True)),
             ("urgency", lambda guide: guide.update(urgency="plan")),
             ("order", lambda guide: guide["steps"].reverse()),
-            ("picture", lambda guide: guide["steps"][0]["illustration" if "illustration" in guide["steps"][0] else "illustrations"].clear()),
+            ("picture", lambda guide: guide["steps"][0]["illustrations"].clear()),
             ("unknown", lambda guide: guide.update(unknown=1)),
         ):
             with self.subTest(label):
@@ -85,13 +85,11 @@ class GuideTests(unittest.TestCase):
             other = verifier["wording"](data)
         self.assertNotEqual(other, verifier["wording"](data))
 
-    def test_a_list_of_pictures_has_the_wording_code_of_one_picture(self):
+    def test_each_picture_changes_the_wording_code(self):
         picture = {"name": "FirstAidCooling", "label": {"en": "Water", "ru": "Вода"}, "sha256": "x"}
         codes = set()
-        for field, value in (("illustration", picture), ("illustrations", [picture]), ("illustrations", [picture, picture])):
-            self.guide["steps"][0].pop("illustration", None)
-            self.guide["steps"][0].pop("illustrations", None)
-            self.guide["steps"][0][field] = value
+        for value in ([picture], [picture, picture]):
+            self.guide["steps"][0]["illustrations"] = value
             codes.add(self.words())
         self.assertEqual(len(codes), 2)
 
@@ -335,16 +333,16 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(self.run_tool("compare", "--base", "HEAD")[1], "")
 
     def test_a_return_to_an_earlier_text_makes_its_checks_current(self):
-        path = GUIDES / "burns.json"
-        earlier = self.codes("burns")
+        path = GUIDES / "after-flood.json"
+        earlier = self.codes("after-flood")
         self.edit(path, lambda guide: guide["title"].update(en="Other"))
-        other = self.codes("burns")
-        self.edit(REVIEWS / "burns.json", lambda review: (review.update(content=other[0], wording=other[1]),
+        other = self.codes("after-flood")
+        self.edit(REVIEWS / "after-flood.json", lambda review: (review.update(content=other[0], wording=other[1]),
                                                            [check.pop("wording", None) for check in review["checks"]]))
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false", "commit", "-qam", "other"], cwd=self.root, check=True)
-        for suffix in (path, REVIEWS / "burns.json"):
+        for suffix in (path, REVIEWS / "after-flood.json"):
             shutil.copy(self.source / suffix, self.root / suffix)
-        self.assertEqual(self.codes("burns"), earlier)
+        self.assertEqual(self.codes("after-flood"), earlier)
         self.assertEqual(self.run_tool("compare", "--base", "HEAD")[1], "")
 
     def test_an_earlier_check_of_the_markup_keeps_its_findings(self):

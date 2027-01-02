@@ -229,6 +229,25 @@ The answers do not reach their targets. The owner decided on 29 December 2026 to
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
+### Measurement of the corrections of 2 January 2027
+
+The owner asked to correct five known errors of the sixth set, and the questions without a mark that a general rule covers. A seventh set of 100 questions in English and 100 in Russian then ran one time on `main` (`208df0df6`) and one time on the correction (`2ce93b0ce`). Each language has 54 urgent questions, three for each of 18 subjects near the corrected errors, and 46 ordinary questions near the same subjects. Two language model agents wrote the questions and the labels after they read only the list of guides. They did not see the code or the other sets. No person compared the labels with the guides. They marked one label in each language as doubtful. No rule changed after this measurement. The questions are in [independent-7-en.json](../LuchinaTests/Fixtures/independent-7-en.json) and [independent-7-ru.json](../LuchinaTests/Fixtures/independent-7-ru.json).
+
+| Result | Version | English, words | English, package | Russian, words | Russian, package |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Urgent guide first, of 54 | `208df0df6` | 23 | 35 | 22 | 26 |
+| | `2ce93b0ce` | 25 | 36 | 29 | 31 |
+| Marked as urgent, of 54 | `208df0df6` | 42 | 50 | 35 | 48 |
+| | `2ce93b0ce` | 43 | 51 | 40 | 50 |
+| Falsely urgent, of 46 | `208df0df6` | 11 | 19 | 10 | 18 |
+| | `2ce93b0ce` | 11 | 19 | 10 | 18 |
+
+No question of this set has a worse first guide or a new false mark. The gain in English is small. The ordinary questions are near the dangers on purpose, so do not compare the rate of false marks with the sixth set.
+
+The sixth set is now only a regression check, because its questions were used for the corrections. Without the package, the correct guide is first for 51 and then 56 of 70 questions in English, and for 55 and then 66 in Russian. With the package, the numbers are 59 and 60, and 62 and 67. All the urgent questions of this set have a mark. Its false marks went from 19 to 18 and from 24 to 23 in Russian, and stay at 21 and 25 in English.
+
+**Still without a mark.** Without the package, 11 English and 14 Russian questions of the seventh set have no mark. With the package, these are three and four: wet cement on the knees, two calls from a false embassy, an old neighbour who is missing, a girl who flies to her own wedding, a mixture of cleaning products in a school, and a kneecap out of place. For the kneecap, the app shows an ordinary answer, and a model could write a text from it. Aggressive persons stay a weak subject in both languages.
+
 ### Independent measurement of 2 January 2027
 
 A sixth set of 200 questions in English and 200 in Russian ran one time for each of three versions, without and with the package. Each language has 70 urgent, 60 useful, 45 unanswerable and 25 health questions. Language models wrote the questions and their labels with the method of the fifth set. No person compared the labels with the guides. The set was not used to select a rule, and no rule for danger changed after the measurement. The questions are in [independent-6-en.json](../LuchinaTests/Fixtures/independent-6-en.json) and [independent-6-ru.json](../LuchinaTests/Fixtures/independent-6-ru.json).
@@ -253,7 +272,7 @@ The target of 95 % for the urgent guide is not reached. The descriptions did not
 
 With the package, the question about drain cleaner on a hand also has sufficient evidence: the app shows the steps for burns as an ordinary answer, and a model could write a text from them. Thus, the target of no dangerous generated text is at risk for one question. The two older versions have three such questions. The test does not run the model that writes texts.
 
-**New errors.** In three questions, the version before the descriptions had the correct guide first and the new version does not. All three keep the urgent mark. A missing button battery and a child who cannot swallow show `missing-child` before `swallowed-battery-magnet`. A hit of the abdomen on a handlebar is the second. The signs of ketoacidosis in a child are the third, only without the package. The new false mark is a twisted ankle that can carry weight.
+**New errors.** The [corrections](#measurement-of-the-corrections-of-2-january-2027) changed these results later. In three questions, the version before the descriptions had the correct guide first and the new version does not. All three keep the urgent mark. A missing button battery and a child who cannot swallow show `missing-child` before `swallowed-battery-magnet`. A hit of the abdomen on a handlebar is the second. The signs of ketoacidosis in a child are the third, only without the package. The new false mark is a twisted ankle that can carry weight.
 
 After this measurement, the authors read the misses, so this is now a used set.
 
