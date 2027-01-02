@@ -683,9 +683,7 @@ enum DigitalSection: String, CaseIterable, Decodable {
         }
     }
 
-    static let sections: [String: DigitalSection] = GuideLibrary.bundledFiles.compactMapValues { data in
-        (try? JSONDecoder().decode(GuideDocument.self, from: data))?.digitalSection
-    }
+    static let sections: [String: DigitalSection] = GuideLibrary.bundledDocuments.compactMapValues(\.digitalSection)
 
     static func related(to id: String, in catalog: [Guide]) -> [Guide] {
         guard let group = sections[id] else { return [] }

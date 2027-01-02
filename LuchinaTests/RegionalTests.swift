@@ -7,40 +7,43 @@ import Testing
 private let eu = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".components(separatedBy: " ")
 private let others = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".components(separatedBy: " ")
 
-@Test(arguments: AppLanguage.allCases, eu + others + ["001"])
-func `regional coverage`(language: AppLanguage, country: String) throws {
-    let catalog = try #require(RegionalCatalog.bundled)
-    #expect(Set(catalog.countries.keys) == Set(eu + others + ["001"]))
-    let app = AppLocale(language: language, region: country)
-    #expect(AppLocale(identifier: app.identifier) == app)
-    let profile = app.resources
-    let cards = Guide.catalog(app)
-    if country == "001" {
-        #expect(profile.contacts.isEmpty)
-        #expect(app.currency == nil)
-        #expect(cards.count == GuideLibrary.bundled.guides.count)
-        return
-    }
-    #expect(app.currency != nil)
-    #expect(cards.count == GuideLibrary.bundled.guides.count + 1)
-    #expect(cards.first?.sources.first?.url == profile.emergencySource)
-    #expect(cards.first?.steps.map(\.text) == profile.instructions?[app.guides.language.rawValue])
-    #expect(catalog.countries[country] == (eu.contains(country) ? "eu" : country))
-    if eu.contains(country) {
-        #expect(profile.emergencySource?.host == "digital-strategy.ec.europa.eu")
-    }
-    let numbers = profile.contacts.map(\.number)
-    switch country {
-    case "TM": #expect(numbers == ["001", "002", "003"])
-    case "BY": #expect(numbers == ["101", "102", "103"])
-    case "KZ": #expect(numbers == ["112", "101", "102", "103"])
-    default: #expect(numbers == ["112"])
-    }
-    // The countries of the European Union have one profile, so the search is the same.
-    if country == eu[0] || !eu.contains(country) {
-        let search = GuideSearch(app, library: .bundled)
-        for number in numbers {
-            #expect(search.find(number).first?.sources.first?.url == profile.emergencySource)
+/// All languages in all countries take many minutes, so CI runs this suite in a separate part.
+@Suite struct RegionalCoverageTests {
+    @Test(arguments: AppLanguage.allCases, eu + others + ["001"])
+    func `regional coverage`(language: AppLanguage, country: String) throws {
+        let catalog = try #require(RegionalCatalog.bundled)
+        #expect(Set(catalog.countries.keys) == Set(eu + others + ["001"]))
+        let app = AppLocale(language: language, region: country)
+        #expect(AppLocale(identifier: app.identifier) == app)
+        let profile = app.resources
+        let cards = Guide.catalog(app)
+        if country == "001" {
+            #expect(profile.contacts.isEmpty)
+            #expect(app.currency == nil)
+            #expect(cards.count == GuideLibrary.bundled.guides.count)
+            return
+        }
+        #expect(app.currency != nil)
+        #expect(cards.count == GuideLibrary.bundled.guides.count + 1)
+        #expect(cards.first?.sources.first?.url == profile.emergencySource)
+        #expect(cards.first?.steps.map(\.text) == profile.instructions?[app.guides.language.rawValue])
+        #expect(catalog.countries[country] == (eu.contains(country) ? "eu" : country))
+        if eu.contains(country) {
+            #expect(profile.emergencySource?.host == "digital-strategy.ec.europa.eu")
+        }
+        let numbers = profile.contacts.map(\.number)
+        switch country {
+        case "TM": #expect(numbers == ["001", "002", "003"])
+        case "BY": #expect(numbers == ["101", "102", "103"])
+        case "KZ": #expect(numbers == ["112", "101", "102", "103"])
+        default: #expect(numbers == ["112"])
+        }
+        // The countries of the European Union have one profile, so the search is the same.
+        if country == eu[0] || !eu.contains(country) {
+            let search = GuideSearch(app, library: .bundled)
+            for number in numbers {
+                #expect(search.find(number).first?.sources.first?.url == profile.emergencySource)
+            }
         }
     }
 }
