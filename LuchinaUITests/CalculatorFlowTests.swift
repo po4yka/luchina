@@ -107,4 +107,19 @@ final class CalculatorFlowTests: XCTestCase {
         enter([("solar.capacity", "1000"), ("solar.percent", "20")])
         check("solar.days", "–")
     }
+
+    func testLinkCheckExplainsALinkWithLargeText() {
+        open("link", "ru-GE", large: true)
+        enter([("link.text", "http://112.gov.ge.pay-fine.com")])
+        app.swipeUp()
+        check("link.domain", "pay-fine.com")
+        check("link.host", "112.gov.ge.pay-fine.com")
+        check("link.sign", "112.gov.ge")
+        find(item("link.registry"))
+        item("link.registry").tap()
+        check("registry.domain", "pay-fine.com")
+        check("registry.host", "rdap.verisign.com")
+        find(item("registry.ask"))
+        XCTAssertFalse(item("registry.failed").exists)
+    }
 }

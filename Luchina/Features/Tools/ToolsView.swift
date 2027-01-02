@@ -38,6 +38,7 @@ import SwiftUI
         .announcements,
         .translation,
         .notice,
+        .link,
         .shelter,
         .books,
         .sharing,

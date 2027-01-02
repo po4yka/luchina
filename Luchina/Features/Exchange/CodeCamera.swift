@@ -4,6 +4,7 @@ import SwiftUI
 struct CodeCamera: View {
     @Environment(\.appLocale) private var app
     @Environment(\.openURL) private var openURL
+    let fallback: String
     let read: (String) -> Void
     @State private var allowed: Bool?
 
@@ -14,7 +15,7 @@ struct CodeCamera: View {
             } else if allowed != nil {
                 VStack(spacing: 12) {
                     Label(app.text("The camera is not available", table: "Exchange"), systemImage: "camera.fill").font(.headline)
-                    Text(app.text("A new iPhone needs the camera on both sides. With an iPhone that you already trust, Connect nearby and SMS still work.", table: "Exchange"))
+                    Text(fallback)
                         .foregroundStyle(.secondary)
                     if allowed == false {
                         Button(app.text("Open iPhone settings", table: "Exchange")) {

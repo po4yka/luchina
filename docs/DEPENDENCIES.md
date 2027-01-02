@@ -1,6 +1,6 @@
 # Dependencies and project license
 
-This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. Astronomy Engine is in the app since that date. Version 0.6 adds snow and ur. CoreKiwix is in the app since the [offline library](BOOKS.md). MapLibre Native and valhalla-mobile are in the app since the [offline map](MAPS.md). TinyASR is in the app since the [speech input](SPEECH.md). LiteRT-LM and MLX are in the app since the [language models](MODELS.md). The [Georgia pilot](TRAVEL.md) adds the OCR library below. Add each other library with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size. Version 0.6 with these two libraries and the family exchange adds 3.3 MB to the unsigned Release app for iPhone, from 14.6 MB to 17.9 MB. The compressed app grows by 0.9 MB, from 7.8 MB to 8.6 MB.
+This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. Astronomy Engine is in the app since that date. Version 0.6 adds snow and ur. CoreKiwix is in the app since the [offline library](BOOKS.md). MapLibre Native and valhalla-mobile are in the app since the [offline map](MAPS.md). TinyASR is in the app since the [speech input](SPEECH.md). LiteRT-LM and MLX are in the app since the [language models](MODELS.md). The [Georgia pilot](TRAVEL.md) adds the OCR library below. The owner approved psl, idna and unicode-security for the link check on 2 January 2027. Add each other library with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size. Version 0.6 with these two libraries and the family exchange adds 3.3 MB to the unsigned Release app for iPhone, from 14.6 MB to 17.9 MB. The compressed app grows by 0.9 MB, from 7.8 MB to 8.6 MB.
 
 After a change of the libraries, run `./scripts/collect-licenses.py`. It writes the license texts of the Rust libraries and of [scripts/licenses](../scripts/licenses) to `Luchina/Resources/Licenses.txt`. The app shows them in Settings.
 
@@ -19,6 +19,9 @@ After a change of the libraries, run `./scripts/collect-licenses.py`. It writes 
 | Speech recognition | [TinyASR](https://github.com/dkaraush/tinyasr) 0.1.0 | GPL-3.0-or-later | [Speech input](SPEECH.md) | In the app. Exact copy of `src`, `Cargo.toml` and `LICENSE` from commit `39021c5372df3d311c9968583c60331e03ab097b` in [Core/vendor/tinyasr](../Core/vendor/tinyasr), because the repository also contains the models. Do not edit it. It has no other libraries and no network code. The owner selected it on 28 December 2026. System dictation has no Georgian and had more errors in Russian. It was not compared with GigaAM. |
 | Live connection between phones | [snow](https://github.com/mcginty/snow) 0.10.3 | Apache-2.0 or MIT | LUC-058, 079 | In the app since 0.6. Implements the Noise protocol in Rust. Trail of Bits audited an earlier version in 2024. |
 | Transfer with several QR codes | [ur](https://github.com/dspicher/ur-rs) 0.5.2 | MIT | 0.6 QR transfer | In the app since 0.6. Restores the data when the camera misses some frames. The core checks the number of frames in a code before the library reads it, because the library reserves memory for that number. |
+| End of a domain | [psl](https://github.com/addr-rs/psl) 2.1.284 | MIT or Apache-2.0, list MPL-2.0 | LUC-105 | In the app. Contains the [Public Suffix List](https://publicsuffix.org) as code, so the check works offline. The list is as old as the crate. Update the crate to get new endings. |
+| International domain names | [idna](https://github.com/servo/rust-url) 1.1.0 | MIT or Apache-2.0, Unicode data Unicode-3.0 | LUC-105 | In the app. Converts a name to and from punycode as browsers do (UTS #46). |
+| Similar letters | [unicode-security](https://github.com/unicode-rs/unicode-security) 0.1.4 | MIT or Apache-2.0 | LUC-105 | In the app. Finds mixed scripts and similar characters (UTS #39). |
 | Sun, moon and planets | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | MIT | LUC-050, 055 | In the app. One C file in [Core/vendor/astronomy](../Core/vendor/astronomy). The last release was in 2023. See [Sky data](#sky-data). |
 | Page for a phone without the app | [FlyingFox](https://github.com/swhitty/FlyingFox) 0.29.0 | MIT | LUC-080 | Serves a local web page over Wi-Fi. |
 
@@ -30,6 +33,10 @@ After a change of the libraries, run `./scripts/collect-licenses.py`. It writes 
 - **Not selected** — HYG 4.4 uses CC BY-SA 4.0, which does not permit technical protection such as that of the App Store. Its 120,000 stars are not necessary to find north.
 - **Notices** — The app shows the license of Astronomy Engine and the source of the stars in Tools → Sun, Moon and stars → Sources and licenses.
 - **Accuracy** — The core tests compare the results with the tables of the U.S. Naval Observatory. See [Tool checks](TESTING.md#tool-checks).
+
+## Domain registries
+
+[RegistryServers.json](../Luchina/Resources/RegistryServers.json) is an exact copy of the IANA file [dns.json](https://data.iana.org/rdap/dns.json), published on 2 December 2026 and read on 2 January 2027. IANA gives its protocol registries the [CC0 1.0](https://www.iana.org/help/licensing-terms) dedication. Replace the file to update the list. The app ignores servers without HTTPS. Many country endings, such as `.ge`, `.ru` and `.am`, have no server in the file.
 
 ## Body models
 

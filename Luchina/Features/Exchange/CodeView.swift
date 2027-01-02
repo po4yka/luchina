@@ -185,7 +185,8 @@ struct ScanView: View {
             switch step {
             case .scanning:
                 Section {
-                    CodeCamera(read: read).id(attempt).frame(minHeight: 300).listRowInsets(EdgeInsets())
+                    CodeCamera(fallback: app.text("A new iPhone needs the camera on both sides. With an iPhone that you already trust, Connect nearby and SMS still work.", table: "Exchange"),
+                               read: read).id(attempt).frame(minHeight: 300).listRowInsets(EdgeInsets())
                     if let progress, progress.total > 1 {
                         ProgressView(value: Double(progress.found), total: Double(progress.total)) {
                             Text(app.text("Parts — \(Int(progress.found)) of \(Int(progress.total))", table: "Exchange"))
