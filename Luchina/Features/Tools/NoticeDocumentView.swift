@@ -114,8 +114,9 @@ struct NoticeDocumentView: View {
         Section {
             if let photo {
                 Button { showing = true } label: {
-                    Image(decorative: photo, scale: 1).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: 220)
+                    Image(decorative: photo, scale: 1).resizable().scaledToFit().frame(height: 220).frame(maxWidth: .infinity)
                 }.buttonStyle(.plain).accessibilityLabel(app.text("Photo of the notice", table: "Notice"))
+                    .accessibilityHint(app.text("Opens the photo in full size", table: "Notice"))
                     .accessibilityIdentifier("document.preview")
             } else if imageFailed { Text(app.text("Cannot read this document.", table: "Documents")) }
             else { ProgressView() }

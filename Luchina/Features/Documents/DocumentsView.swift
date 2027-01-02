@@ -86,6 +86,11 @@ struct ProtectNotice: View {
                         }
                     } else { editing = true }
                 }.disabled(translating).accessibilityIdentifier("document.protect")
+                .sheet(isPresented: $editing) {
+                    if session.household != nil {
+                        DocumentEditor(pdf: pdf, name: "", reading: value)
+                    }
+                }
                 if updated { Label(app.text("Documents", table: "Documents"), systemImage: "checkmark.circle") }
                 if let error = session.error { Text(app.text(error)) }
             }
@@ -93,11 +98,6 @@ struct ProtectNotice: View {
             Text(app.text("Documents are encrypted on this iPhone. They are not in iPhone backups. A backup file from this app includes them.", table: "Documents"))
         }
         .onChange(of: value) { updated = false }
-        .sheet(isPresented: $editing) {
-            if session.household != nil {
-                DocumentEditor(pdf: pdf, name: "", reading: value)
-            }
-        }
     }
 }
 

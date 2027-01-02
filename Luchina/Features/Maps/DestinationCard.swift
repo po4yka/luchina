@@ -28,9 +28,10 @@ struct DestinationCard: View {
 
     var body: some View {
         Section {
-            names
+            names(large: false)
             Button(app.text("Show to the driver", table: "NoticeImport"), systemImage: "car") { showing = true }
                 .accessibilityIdentifier("destination.driver")
+                .fullScreenCover(isPresented: $showing) { driver }
             if let voice {
                 Button(speaker.isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"), systemImage: "speaker.wave.2") {
                     if speaker.isSpeaking { speaker.stop() } else { speaker.speak(local, voice: voice) }
@@ -65,31 +66,32 @@ struct DestinationCard: View {
             }
         }
         .runsWhileVisible(stop: speaker.stop)
-        .fullScreenCover(isPresented: $showing) {
-            NavigationStack {
-                ScrollView {
-                    VStack(spacing: 22) {
-                        Image(systemName: "mappin.and.ellipse").font(.largeTitle)
-                        names
-                        Text(verbatim: String(format: "%.5f, %.5f", locale: Locale(identifier: "en_US_POSIX"), coordinate.latitude, coordinate.longitude))
-                            .font(.title2.monospacedDigit())
-                    }.padding().multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                }
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(app.text("Close"), systemImage: "xmark") { showing = false }.accessibilityIdentifier("destination.close")
-                    }
-                }
-            }
-            .overlay { if session.hidden || favoriteID != nil && session.household == nil { PrivacyCover() } }
-        }
     }
 
-    @ViewBuilder private var names: some View {
+    private var driver: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 22) {
+                    Image(systemName: "mappin.and.ellipse").font(.largeTitle)
+                    names(large: true)
+                    Text(verbatim: String(format: "%.5f, %.5f", locale: Locale(identifier: "en_US_POSIX"), coordinate.latitude, coordinate.longitude))
+                        .font(.title2.monospacedDigit())
+                }.padding().multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(app.text("Close"), systemImage: "xmark") { showing = false }.accessibilityIdentifier("destination.close")
+                }
+            }
+        }
+        .overlay { if session.hidden || favoriteID != nil && session.household == nil { PrivacyCover() } }
+    }
+
+    @ViewBuilder private func names(large: Bool) -> some View {
         let roman = GeorgianNames.latin(local)
-        Text(TranslatedText.spoken(local, language: language ?? "")).font(showing ? .largeTitle.bold() : .title2.bold()).textSelection(.enabled)
+        Text(TranslatedText.spoken(local, language: language ?? "")).font(large ? .largeTitle.bold() : .title2.bold()).textSelection(.enabled)
         if roman != local { Text(roman).font(.title3).textSelection(.enabled) }
-        if translated != local && translated != roman { Text(translated).font(.headline).textSelection(.enabled) }
+        if !local.hasPrefix(translated) && translated != roman { Text(translated).font(.headline).textSelection(.enabled) }
     }
 }
 

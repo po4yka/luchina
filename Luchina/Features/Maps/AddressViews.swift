@@ -96,6 +96,7 @@ struct StreetView: View {
     var body: some View {
         List {
             AddressActions(model: model, area: area, street: street, house: nil, coordinate: street.coordinate, close: close)
+            if let addresses = area.addresses { Section { AddressNote(date: addresses.date) } }
             Section(app.text("House numbers", table: "Navigation")) {
                 switch houses {
                 case nil: ProgressView()
@@ -112,7 +113,6 @@ struct StreetView: View {
                     }
                 }
             }
-            if let addresses = area.addresses { Section { AddressNote(date: addresses.date) } }
         }
         .searchable(text: $filter, prompt: app.text("House numbers", table: "Navigation"))
         .navigationTitle(app.address(street, nil))

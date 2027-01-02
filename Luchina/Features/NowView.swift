@@ -88,9 +88,14 @@ struct NowView: View {
     @AppStorage(PublicSettings.preparationHidden, store: PublicSettings.store) private var preparationHidden = false
     @State private var status: StatusKind?
     @State private var sending: CheckIn?
+    @Environment(\.scenePhase) private var phase
+    @State private var inbox = NoticeInboxContents()
 
     var body: some View {
         TimelineView(.everyMinute) { tick in list(at: tick.date) }
+        .onAppear(perform: inbox.refresh)
+        .onChange(of: phase) { _, next in if next == .active { inbox.refresh() } }
+        .onChange(of: app.language, initial: true) { _, language in inbox.setLanguage(language) }
         .onChange(of: mode) { now.declinedAction = nil }
         .navigationDestination(item: $now.destination) { place in
             switch place {
@@ -109,7 +114,7 @@ struct NowView: View {
                 modePicker
             }
             suggestion
-            NoticeInboxLink()
+            NoticeInboxLink(inbox: inbox)
             if mode == .evacuating || LeavingStore.shared.current != nil { Section { LeavingLink(tab: $tab, map: map) } }
 
             Section {

@@ -62,6 +62,7 @@ final class NoticeFlowTests: XCTestCase {
         open("en-US", photo: Self.notice)
         see("notice.privacy")
         capture("start")
+        for _ in 0 ..< 12 where !any("notice.camera").isHittable { app.swipeDown() }
         tap("notice.camera")
         waitForText()
         capture("result")

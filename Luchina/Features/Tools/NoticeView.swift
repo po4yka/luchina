@@ -168,6 +168,7 @@ struct NoticeView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var phase
     @State private var reader = NoticeReader()
+    @State private var input = NoticeInput()
     @State private var script = ""
     private let packages = PackageStore.shared
     @State private var details: NoticeDetails?
@@ -185,7 +186,7 @@ struct NoticeView: View {
             switch reader.state {
             case .idle:
                 source
-                NoticeSources(script: script)
+                NoticeSources(input: input)
                 scripts
                 Section { limits }
             case .reading:
@@ -230,6 +231,7 @@ struct NoticeView: View {
                 message(app.text("The app cannot read this photo. Try another one.", table: "Notice"), nil, id: "notice.badPhoto")
             }
         }
+        .modifier(NoticeImportPresentation(input: input, script: script))
         .navigationTitle(app.text("Read a notice", table: "Notice"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton { speaker.stop() } } }
