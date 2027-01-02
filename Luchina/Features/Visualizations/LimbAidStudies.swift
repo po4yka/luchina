@@ -11,7 +11,7 @@ extension SceneDrawing {
         box([-0.069, 0.032, 0], [1.251, 0.064, 0.698], .slate, radius: 0.025)
         contact([-0.069, 0, 0], width: 1.49, depth: 0.854)
         contact([-0.073, 0.065, 0], width: 1.164, depth: 0.3)
-        let scale: Float = 2.3, wound = V3(-0.229, 0.23, 0)
+        let scale: Float = 2.3, wound = V3(-0.229, 0.255, 0)
         func arm(_ look: ScenePerson.Look, _ side: BodyPose.Side, shirt: SceneTint? = nil) -> ScenePerson {
             var person = ScenePerson(look, .stand(), scale: scale, shirt: shirt)
             person.sides = [side]
@@ -24,7 +24,7 @@ extension SceneDrawing {
         let elbow = hurt.joints.position("lowerarm01_L")
         rod(elbow - [0.12, 0, 0], elbow + [0.04, 0, 0], radius: 0.13, .blue)
         rod(elbow + [0.028, 0, 0], elbow + [0.05, 0, 0], radius: 0.132, .fabric)
-        cylinder(wound, radius: 0.036, height: 0.016, .amber, rotation: simd_quatf(angle: -0.13, axis: [0, 0, 1]))
+        cylinder(wound, radius: 0.036, height: 0.016, .amber, rotation: simd_quatf(angle: -0.36, axis: [0, 0, 1]))
         for side: Float in [-1, 1] {
             box([wound.x, 0.069, side * 0.2], [0.042, 0.009, 0.072], .gold, radius: 0.004)
         }

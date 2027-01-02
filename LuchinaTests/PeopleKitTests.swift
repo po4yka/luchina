@@ -104,6 +104,8 @@ import Testing
         try #require(start.people.count == 2 && end.people.count == 2)
         #expect(start.people[0].joints.position("wrist_L") == end.people[0].joints.position("wrist_L"))
         let wound = try #require(end.parts.first { $0.tint == .amber }).center
+        let elbow = start.people[0].joints.position("lowerarm01_L"), wrist = start.people[0].joints.position("wrist_L")
+        #expect(wound.y - simd_mix(elbow, wrist, V3(repeating: (wound.x - elbow.x) / (wrist.x - elbow.x))).y > 0.082)
         let helper = end.people[1], hand = helper.person.pose.right
         let palm = helper.joints.position("wrist_R") + (hand.fingers * 0.08 + hand.palm * 0.022) * helper.person.scale
         #expect(simd_distance(palm, wound) < 0.03)
