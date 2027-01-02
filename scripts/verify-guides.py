@@ -179,17 +179,18 @@ def plain(place, value):
         raise ValueError(f"{place} has wrong markup. {error}: {value}") from error
 
 
-def check_markup(guide, step, text):
-    """Compare the languages. The first block is the first action, and a marked text places each picture."""
+def check_markup(guide, step, text, regional=False):
+    """Compare the languages. The first block is the first action. A marked text places each picture, and a regional text can leave it out."""
     name = guide["id"]
     read = {language: FORMAT["read"](value) for language, value in text.items()}
     require(read["en"].structure == read["ru"].structure, f"{name} has different markup in the languages: {text['en']}")
     first = read["en"].structure[0][0]
     require(first[0] not in {"picture", "table"} and first[:2] not in {("callout", "TIP"), ("callout", "NOTE")},
             f"{name} needs the first action before other blocks: {text['en']}")
-    require("speech" in step or all(block[0] != "table" for block in read["en"].structure[0]), f"{name} has a table without speech")
+    require("speech" in step and not regional or all(block[0] != "table" for block in read["en"].structure[0]), f"{name} has a table without speech")
     names = [image["name"] for image in pictures(step)]
-    require(sorted(read["en"].pictures) == sorted(names) or not FORMAT["is_marked"](text["en"]),
+    placed = read["en"].pictures
+    require(not FORMAT["is_marked"](text["en"]) or sorted(placed) == sorted(names) or regional and len(set(placed)) == len(placed) and set(placed) <= set(names),
             f"{name} must show each picture of the step one time: {text['en']}")
 
 
@@ -500,7 +501,7 @@ def check_guide(guide, stem, resources=RESOURCES):
                 require(re.fullmatch(r"[A-Z]{2}", code) and isinstance(variant, dict) and set(variant) == {"text", "support"}
                         and isinstance(variant["support"], list) and variant["support"], f"{name} has a wrong regional step")
                 check_text(guide, variant["text"], used, marked=True)
-                check_markup(guide, step, variant["text"])
+                check_markup(guide, step, variant["text"], regional=True)
                 support = support + variant["support"]
         for item in support:
             require(set(item) == {"source", "passage"} and item["passage"].strip() and item["source"] in guide["sources"],

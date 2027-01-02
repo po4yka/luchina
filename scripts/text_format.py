@@ -99,7 +99,7 @@ def read_callout(lines, marks, symbols):
 
 
 def read_table(lines, marks, symbols):
-    require(all(line.startswith("| ") and line.endswith(" |") for line in lines), "Start each table row with '| ' and end it with ' |'")
+    require(all(line.startswith("|") and line.endswith("|") for line in lines), "Start and end each table row with '|'")
     rows = [[cell.strip() for cell in line[1:-1].split("|")] for line in lines]
     columns = len(rows[0])
     require(2 <= columns <= 4, "A table needs 2 to 4 columns")

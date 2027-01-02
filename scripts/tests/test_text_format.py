@@ -133,6 +133,19 @@ class GuideTests(unittest.TestCase):
                     self.check()
                 self.guide = json.loads(saved)
 
+    def test_a_regional_text_has_no_table_and_can_leave_out_a_picture(self):
+        step = {"speech": {}, "illustrations": [{"name": "Water"}]}
+
+        def check(text):
+            verifier["check_markup"](self.guide, step, {"en": text, "ru": text}, regional=True)
+
+        check("**Leave** now.")
+        check("Leave now.\n\n![](Water)")
+        for message, text in (("table without speech", "Leave.\n\n| a | b |\n| --- | --- |\n| c | d |"), ("each picture", "Leave.\n\n![](Other)"),
+                              ("each picture", "Leave.\n\n![](Water)\n\n![](Water)")):
+            with self.subTest(text), self.assertRaisesRegex(ValueError, message):
+                check(text)
+
     def test_a_guide_with_markup_needs_current_checks_by_two_vendors(self):
         def check(formatting, guide=self.guide):
             verifier["check_formatting"]({"formatting": formatting}, guide, "code")
