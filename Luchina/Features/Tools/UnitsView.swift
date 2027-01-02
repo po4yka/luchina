@@ -41,7 +41,6 @@ struct UnitsView: View {
                     ForEach(quantity.units, id: \.self) { Text(title($0)).tag($0) }
                 }
                 .accessibilityIdentifier("units.unit")
-                // The decimal pad has no minus sign for temperatures.
                 EntryField(title: app.text("Value", table: "Units"), prompt: "1", text: $text, keyboard: .numbersAndPunctuation, fieldID: "units.value")
             }
             Section {
@@ -66,7 +65,6 @@ struct UnitsView: View {
     }
 
     static func format(_ value: Double, locale: Locale) -> String {
-        // Adding zero removes the sign of a negative zero.
         (value + 0).formatted(.number.precision(.significantDigits(1 ... 6)).locale(locale))
     }
 

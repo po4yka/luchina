@@ -1,20 +1,17 @@
 import AVFoundation
 import SwiftUI
 
-/// Plays one click for each beat. The audio hardware clock keeps the rate.
 @SoundActor final class RhythmSound {
     private(set) var engine = AVAudioEngine()
     private var player = AVAudioPlayerNode()
 
     nonisolated init() { engine.attach(player) }
 
-    /// After a reset of the audio services, iOS cannot use the earlier objects again.
     func reset() {
         (engine, player) = (AVAudioEngine(), AVAudioPlayerNode())
         engine.attach(player)
     }
 
-    /// One beat: a short tone, then silence. The player repeats this buffer.
     nonisolated static func beat(rate: Double, format: AVAudioFormat) -> AVAudioPCMBuffer? {
         let frames = AVAudioFrameCount((format.sampleRate * 60 / rate).rounded())
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames),
@@ -28,13 +25,10 @@ import SwiftUI
         return buffer
     }
 
-    /// `start` uses the clock of `CACurrentMediaTime()`.
     func play(rate: Double, start: TimeInterval) throws {
         let session = AVAudioSession.sharedInstance()
-        // Playback ignores silent mode. Ducking also makes the session mixable.
         try session.setCategory(.playback, options: .duckOthers)
         try session.setActive(true)
-        // The user can stop the rhythm while the session starts.
         try Task.checkCancellation()
         player.stop()
         engine.stop()
@@ -43,7 +37,6 @@ import SwiftUI
         try engine.connectNode(player, to: engine.mainMixerNode, format: format)
         try engine.start()
         player.scheduleBuffer(beat, at: nil, options: .loops)
-        // Join the visible beat, also after an interruption.
         let period = 60 / rate
         let earliest = CACurrentMediaTime() + 0.05
         let next = start + max(0, ((earliest - start) / period).rounded(.up)) * period
@@ -55,12 +48,10 @@ import SwiftUI
         engine.stop()
         let session = AVAudioSession.sharedInstance()
         try? session.setActive(false, options: .notifyOthersOnDeactivation)
-        // Guide speech must obey silent mode again.
         try? session.setCategory(.soloAmbient)
     }
 }
 
-/// Runs the visible beat. The beat never waits for the sound and continues without it.
 @MainActor @Observable final class Rhythm {
     private(set) var started: Date?
     private(set) var isSilent = false
@@ -123,13 +114,11 @@ import SwiftUI
         }
     }
 
-    /// The audio services of iOS started again. The next start also needs new audio objects, so this runs without a rhythm too.
     func renewSound() {
         Task { @SoundActor [reset] in reset() }
         resumeSound()
     }
 
-    /// The system stopped the sound, for example for a call.
     func loseSound() {
         guard started != nil else { return }
         attempt?.cancel()
@@ -137,7 +126,6 @@ import SwiftUI
         isSilent = true
     }
 
-    /// The heart is bright in the first half of each beat.
     nonisolated static func isBeat(_ date: Date, from start: Date, rate: Double) -> Bool {
         Int((date.timeIntervalSince(start) * rate / 30).rounded()).isMultiple(of: 2)
     }
@@ -166,7 +154,6 @@ struct RhythmControl: View {
             Button {
                 if rhythm.started == nil { rhythm.start(rate: rate) } else { rhythm.stop() }
             } label: {
-                // A list clips a label with large text.
                 HStack {
                     Image(systemName: rhythm.started == nil ? "metronome.fill" : "stop.fill").accessibilityHidden(true)
                     Text(rhythm.started == nil ? app.text("Start the rhythm", table: "Guides") : app.text("Stop the rhythm", table: "Guides"))
@@ -179,14 +166,12 @@ struct RhythmControl: View {
         }
         .buttonStyle(.borderless)
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.didBecomeInactiveNotification).receive(on: RunLoop.main)) {
-            // The app also stops its own session.
             let context = $0.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
             if context?.source == .system { rhythm.loseSound() }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.resumptionRecommendationNotification).receive(on: RunLoop.main)) { _ in
             rhythm.resumeSound()
         }
-        // The engine stops when headphones connect or disconnect.
         .onReceive(NotificationCenter.default.publisher(for: .AVAudioEngineConfigurationChange).receive(on: RunLoop.main)) { _ in
             rhythm.resumeSound()
         }

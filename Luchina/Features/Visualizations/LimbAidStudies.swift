@@ -7,7 +7,6 @@ private let band = SceneProfile([
 ], hollow: true)
 
 extension SceneDrawing {
-    /// The location is schematic. No change of colour implies that bleeding has stopped.
     mutating func bleedContact(_ t: Float) {
         restingArm()
         handOnArm(t, dressing: false)
@@ -18,7 +17,6 @@ extension SceneDrawing {
         handOnArm(t, dressing: true)
     }
 
-    /// Show the two clearances in an exploded view. The arm never turns to free a strap.
     mutating func clearWrist(_ t: Float) {
         restingArm()
         let release = phase(t, 0, 0.32)
@@ -48,7 +46,6 @@ extension SceneDrawing {
         ball(ring + [0, 0.022, 0], [0.022, 0.014, 0.021], .brass)
     }
 
-    /// Bring the supports in from the sides. Preserve the knee and ankle positions.
     mutating func legSupport(_ t: Float) {
         box([0, 0.033, 0], [1.995, 0.066, 1.636], .slate, radius: 0.032)
         contact([0, 0, 0], width: 2.31, depth: 1.94)
@@ -86,7 +83,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// A supported forearm and five individual fingers. The ring lane stays straight.
     mutating func restingArm() {
         box([-0.069, 0.032, 0], [1.251, 0.064, 0.698], .slate, radius: 0.025)
         contact([-0.069, 0, 0], width: 1.49, depth: 0.854)
@@ -117,7 +113,6 @@ private extension SceneDrawing {
     mutating func handOnArm(_ t: Float, dressing: Bool) {
         let center = V3(-0.229, 0.254, 0)
         cylinder(center, radius: 0.036, height: 0.009, .amber)
-        // The side tabs remain visible when the palm covers the contact point.
         for side: Float in [-1, 1] {
             box([center.x, 0.069, side * 0.162], [0.042, 0.009, 0.072], .gold, radius: 0.004)
         }
@@ -130,7 +125,6 @@ private extension SceneDrawing {
                 box(cloth + [0.075 * side, 0, 0], [0.01, 0.036, 0.174], .sky, radius: 0.004)
             }
         }
-        // With a dressing, the palm rests on the skin beside the cloth and never on the wound.
         let target = dressing ? V3(-0.069, 0.2615, 0) : center + [0, 0.0385, 0]
         let palm = target + V3(0.115, 0.217, 0) * (1 - press)
         let wrist = palm + V3(0, 0, -0.049)

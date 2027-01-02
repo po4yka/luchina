@@ -264,7 +264,6 @@ import Testing
                 let call = parts.contains { $0.tint == .sky && $0.size == [0.487, 0.023, 0.753] }
                 let heads = parts.filter { $0.tint == .skin }
                 #expect(heads.count == 2)
-                // The door frame is at z 0.096.
                 if call { #expect(heads.allSatisfy { $0.center.z > 0.15 }) }
                 called = called || call
             }

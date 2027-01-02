@@ -1,6 +1,5 @@
 import Foundation
 
-/// Identifies the file of a background task. The system keeps this text while the app does not run.
 struct PackageTask: Codable, Sendable {
     let id: String
     let version: Int
@@ -22,12 +21,10 @@ struct PackageTask: Codable, Sendable {
     var description: String? { (try? JSONEncoder().encode(self)).map { String(decoding: $0, as: UTF8.self) } }
 }
 
-/// Receives the files. The system deletes a file after `didFinishDownloadingTo`, so this type moves it immediately.
 final class PackageTransfers: NSObject, URLSessionDownloadDelegate {
     enum Event: Sendable {
         case progress(PackageTask, Int64)
         case finished(PackageTask)
-        /// Without an error, the system stopped the task because the user closed the app.
         case failed(PackageTask, PackageError?)
         case delivered(String)
     }
@@ -73,8 +70,6 @@ final class PackageTransfers: NSObject, URLSessionDownloadDelegate {
     func urlSession(_: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
         guard let error = error as NSError?, let file = PackageTask(task) else { return }
         let isCancelled = error.domain == NSURLErrorDomain && error.code == NSURLErrorCancelled
-        // The app itself also cancels tasks. Only a stop by the system has a reason.
-        // `PackageStore` saves the data of its own stop. A second write here could keep a folder that a cancel deletes.
         if isCancelled, error.userInfo[NSURLErrorBackgroundTaskCancelledReasonKey] == nil { return }
         if let data = error.userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
             folder.saveResume(data, id: file.id, version: file.version, path: file.path)

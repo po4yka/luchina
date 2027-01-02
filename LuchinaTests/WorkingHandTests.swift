@@ -78,7 +78,6 @@ import Testing
             #expect(tips.count == 5)
             let view = SceneViewpoint.overview(.protectEye)
             let right = simd_normalize(simd_cross([0, 1, 0], view.direction))
-            // A gap in depth must also be visible in the initial projection.
             #expect(tips.allSatisfy { simd_dot($0.center - end, right) > 0.06 })
         }
     }

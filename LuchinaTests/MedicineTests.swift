@@ -185,7 +185,6 @@ private let english = AppLocale(language: .english, region: "001")
     let backup = try PlanBackup(plan)
     #expect(backup.file.range(of: photo.jpeg) == nil)
     #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan == plan)
-    // A saved photo opens without a check of all pixels, but its type and size are still checked.
     #expect(LabelRecognition.validImage(photo.jpeg, isStored: true))
     #expect(!LabelRecognition.validImage(Data([1, 2]), isStored: true))
     #expect(try !LabelRecognition.validImage(labelImage(), isStored: true))

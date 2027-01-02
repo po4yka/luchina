@@ -1,27 +1,21 @@
 use crate::collection::DayRange;
 use crate::units::{MARGIN, ValueRange, whole};
 
-/// Weights in grams. The user weighs the same canister before and after the test.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct BoilTest {
     pub before: f64,
     pub after: f64,
     pub boils: f64,
-    /// The smallest difference that the scale shows.
     pub step: f64,
-    /// More wind or colder air than in the test, or snow to melt.
     pub harsher: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Enum)]
 pub enum BoilUse {
-    /// The difference is too near the error of the scale.
     TooSmall,
-    /// Grams of fuel for one boil. The high end includes a margin.
     Measured { grams: ValueRange },
 }
 
-/// Whole boils and days, rounded down.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct BoilSupply {
     pub grams: ValueRange,
@@ -29,14 +23,11 @@ pub struct BoilSupply {
     pub days: Option<DayRange>,
 }
 
-/// MSR, a stove manufacturer: wind, cold and snow can require 3 to 4 times as much fuel.
 const HARSH: f64 = 4.;
 const MAX_WEIGHT: f64 = 100_000.;
 const MAX_BOILS: f64 = 1_000.;
-/// Ten steps limit the error of the difference to 20 percent.
 const MIN_STEPS: f64 = 10.;
 
-/// Each of the two weights can be wrong by one step of the scale.
 #[uniffi::export]
 pub fn boil_use(test: BoilTest) -> Option<BoilUse> {
     let weight = |value: f64| value > 0. && value <= MAX_WEIGHT;
@@ -61,8 +52,6 @@ pub fn boil_use(test: BoilTest) -> Option<BoilUse> {
     })
 }
 
-/// The fuel in the tested canister is its weight after the test without the empty weight.
-/// The spare fuel is the net weight of other canisters, and zero is a known value.
 #[uniffi::export]
 pub fn boil_supply(
     test: BoilTest,
@@ -119,11 +108,9 @@ mod tests {
 
     #[test]
     fn a_measured_use_with_the_error_of_the_scale() {
-        // 40 g for 4 boils is 10 g for one. The scale can be wrong by 2 g in total.
         let one = grams(TEST);
         assert!((one.low - 9.5).abs() < 1e-9);
         assert!((one.high - 10.5 * 4. / 3.).abs() < 1e-9);
-        // Wind and cold change only the high end.
         let harsh = grams(BoilTest {
             harsher: true,
             ..TEST
@@ -134,10 +121,8 @@ mod tests {
 
     #[test]
     fn boils_and_days_round_down() {
-        // 340 g on the scale with an empty weight of 150 g leaves 190 g.
         let supply = boil_supply(TEST, 150., 230., Some(3.)).unwrap();
         assert_eq!((supply.grams.low, supply.grams.high), (419., 421.));
-        // 419 / 14 = 29.9 and 421 / 9.5 = 44.3.
         assert_eq!(supply.boils, DayRange { low: 29, high: 44 });
         assert_eq!(supply.days, Some(DayRange { low: 9, high: 14 }));
         assert_eq!(boil_supply(TEST, 150., 230., None).unwrap().days, None);

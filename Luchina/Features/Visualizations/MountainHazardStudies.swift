@@ -20,8 +20,6 @@ private extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// Footfalls are in terrain coordinates. One boot is planted while the other advances.
-    /// The two ends of the path lie on one plane, which also supplies the angle of each sole.
     mutating func hiker(_ a: V3, to b: V3? = nil, progress: Float = 0, size s: Float = 0.8,
                         facing: Float = 0, coat: SceneTint = .amber, squat: Float = 0,
                         phone: Float? = nil, point: Float = 0, helmet: Bool = false) {
@@ -146,10 +144,7 @@ private extension SceneDrawing {
     }
 }
 
-// MARK: - Avalanche
-
 private extension SceneDrawing {
-    /// Positive Z is downhill. The snow layer lies on a separate rock bed.
     mutating func releaseBowl(_ t: Float, slide: Bool) {
         alpineBase(.porcelain)
         let angle: Float = 0.646
@@ -213,7 +208,6 @@ extension SceneDrawing {
 
     mutating func snowRunout(_ t: Float) {
         releaseBowl(t, slide: true)
-        // Continue the two edges of the exposed area onto the flat valley floor.
         for side: Float in [-1, 1] {
             rod([1.09 * side, 1.058, -1.385], [1.275 * side, 0.016, 0], radius: 0.022, .amber)
             rod([1.275 * side, 0.016, 0], [1.455 * side, 0.016, 1.42], radius: 0.022, .amber)
@@ -232,7 +226,6 @@ extension SceneDrawing {
         contact([-0.777, 0, -1.31 + 2.556 * p], width: 0.391, depth: 0.465)
         group(visible: !alternate) { d in
             d.hiker([0.831, 0, -1.31], to: [0.831, 0, 1.246], progress: p, coat: .blue, helmet: true)
-            // Separate inset. The distance in the guide cannot be read from this cutaway.
             d.box([-3.427, -0.118, -0.76], [1.234, 0.236, 1.349], .porcelain, radius: 0.091)
             d.hiker([-3.427, 0, -0.76], size: 1.054, facing: 0.24, phone: phase(t, 0, 0.26), helmet: true)
             d.signalArcs([-3.266, 0.948, -0.626], strength: phase(t, 0.18, 0.42))
@@ -284,7 +277,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// Supine patient. The infant has a rounder skull, shorter limbs and a narrower chest.
     mutating func snowPatient(infant: Bool) {
         let crown: Float = infant ? 0.504 : 0.416
         let chest: Float = infant ? 0.685 : 1.155
@@ -328,7 +320,6 @@ extension SceneDrawing {
             let x = -1.88 + Float(i) * 0.618
             ball([x, 0.099, 1.092], [0.949, 0.504, 0.752], .silver)
         }
-        // The helper leans from the near hip. The head turns sideways, clear of the face.
         let lean = phase(t, 0.03, 0.86)
         let hip = V3(-1.094, 0.441, -1.093)
         let angle: Float = 0.235 + (alternate ? 0.995 : 1.078) * lean
@@ -383,7 +374,6 @@ extension SceneDrawing {
 
     mutating func shovelRamp(_ t: Float) {
         alpineBase(.silver)
-        // A cutaway along the fall line. The roof above the head never moves.
         box([0, 0.127, -0.542], [4.458, 0.254, 1.727], .porcelain, radius: 0.041)
         box([-1.614, 0.584, -0.542], [1.196, 0.681, 1.72], .porcelain, radius: 0.041)
         box([-1.376, 0.985, -0.539], [1.697, 0.174, 1.72], .porcelain, radius: 0.042)
@@ -418,10 +408,7 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Landslides and debris flows
-
 private extension SceneDrawing {
-    /// The front advances down a fixed channel. The coarse particles ride in the front.
     mutating func debrisTongue(_ x: Float, from a: Float, to b: Float, y: Float = 0,
                                grade: Float = 0, water: Bool = false) {
         let length = (b - a) * sqrt(1 + grade * grade)
@@ -583,7 +570,6 @@ extension SceneDrawing {
     }
 
     mutating func slideWitness(_ t: Float, alternate: Bool) {
-        // Both possible second events cross the deposit. The witness and responder remain outside.
         alpineBase(.sand)
         box([-0.991, 0.058, 0], [1.637, 0.116, 2.966], .clay, radius: 0.05)
         for i in 0 ..< 12 {
@@ -628,8 +614,6 @@ extension SceneDrawing {
             }
         }
         alpineCabin(shift + [0.782, 0, -0.68], s: 1.086)
-        // The section has no room for 10 metres between a person and the torn wires.
-        // The phone stands between the post and the cabin, so neither hides its screen.
         let phone = V3(-0.7, 0.38, -0.89)
         box(phone, [0.36, 0.66, 0.084], .ink, radius: 0.038)
         box(phone + [0, 0, 0.047], [0.31, 0.57, 0.016], .sky)
@@ -646,8 +630,6 @@ extension SceneDrawing {
         }
     }
 }
-
-// MARK: - Lightning
 
 private extension SceneDrawing {
     mutating func thunderCloud(_ p: V3, flash: Float) {
@@ -672,7 +654,6 @@ extension SceneDrawing {
         thunderCloud([-1.37, 1.723, -0.847], flash: t)
         let p = phase(t, 0, 0.697)
         group(visible: !alternate) { d in
-            // Open front and side reveal the entrance, wiring and water supply.
             d.box([1.246, 0.766, -0.851], [1.883, 1.532, 0.086], .porcelain)
             d.box([2.147, 0.766, 0.053], [0.081, 1.532, 1.809], .porcelain)
             d.box([1.246, 1.573, 0.053], [2.019, 0.095, 1.93], .slate, radius: 0.044)
@@ -748,7 +729,6 @@ extension SceneDrawing {
 
     mutating func thunderBoat(_ t: Float, alternate: Bool) {
         alpineBase(.sand, y: -1.012)
-        // An open section at the bow keeps the anchor and line visible below the waterline.
         box([0, -0.509, -1.474], [4.474, 1.006, 0.094], .water, radius: 0.032)
         box([0, -0.048, -0.899], [4.474, 0.096, 1.242], .water, radius: 0.032)
         box([-0.349, -0.021, 0.617], [3.776, 0.042, 1.79], .glass, radius: 0.017)
@@ -770,7 +750,6 @@ extension SceneDrawing {
             let angle = simd_quatf(angle: side * 0.743, axis: alpineUp)
             box(deck + [1.657, 0.117, side * 0.251], [0.728, 0.369, 0.096], .silver, radius: 0.04, rotation: angle)
         }
-        // Only the small open boat drops anchor.
         let bow = deck + [1.882, 0.261, 0]
         let depth: Float = alternate ? 0 : phase(t, 0.023, 0.581)
         let hook = V3(1.921, 0.115 - 0.986 * depth + lift * (1 - depth), 0)
@@ -821,10 +800,7 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Altitude
-
 private extension SceneDrawing {
-    /// The bracket and the track use the same two elevations. Its length excludes horizontal travel.
     mutating func mountainTrack(_ travel: Float, blocked: Bool = false, ascending: Bool = false, call: Float? = nil) {
         alpineBase(.sand, y: -0.101)
         let slope: Float = 0.397
@@ -870,7 +846,6 @@ private extension SceneDrawing {
         hiker(routeStart, to: routeEnd, progress: p, size: 0.896, phone: call)
     }
 
-    /// Separate dial for elapsed time. The marked arc runs from six to ten hours after arrival.
     mutating func highDial(_ p: V3, turns: Float, markOnset: Bool) {
         let q = simd_quatf(angle: .pi / 2, axis: alpineX)
         cylinder(p, radius: 0.614, height: 0.104, .graphite, rotation: q)
@@ -888,7 +863,6 @@ private extension SceneDrawing {
                 rod(dial(Float(i) * 0.5, 0.519), dial(Float(i + 1) * 0.5, 0.519), radius: 0.033, .amber)
             }
         } else {
-            // The filled rim retains evidence of elapsed time after two revolutions.
             for i in 0 ..< 24 {
                 group(visible: turns * 12 >= Float(i + 1)) { d in
                     d.rod(dial(Float(i) * 0.5, 0.509), dial(Float(i + 1) * 0.5, 0.509), radius: 0.031, .blue)
@@ -903,7 +877,6 @@ private extension SceneDrawing {
 extension SceneDrawing {
     mutating func urgentDrop(_ t: Float, alternate: Bool) {
         mountainTrack(phase(t, 0, 0.951), blocked: alternate, call: phase(t, 0, 0.293))
-        // The request for help remains visible even when the route is blocked.
         let root = V3(1.636, 2.496, 0.451)
         box(root, [0.515, 0.173, 0.083], .teal, radius: 0.03)
         box(root, [0.173, 0.515, 0.083], .teal, radius: 0.03)
@@ -958,7 +931,6 @@ extension SceneDrawing {
 
     mutating func overnightProfile(_ t: Float) {
         alpineBase(.sand)
-        // The first nights share a low camp. The last pair share a rest level.
         let nights: [Float] = [0.14, 0.14, 0.14, 0.568, 0.944, 1.272, 1.272]
         for (i, h) in nights.enumerated() {
             let x = Float(i - 3) * 0.609

@@ -30,7 +30,6 @@ extension Belonging.Condition {
 }
 
 extension AppLocale {
-    /// The code stays visible, because many currencies have the same symbol.
     func price(_ price: Belonging.Price) -> String {
         price.amount.formatted(.number.precision(.fractionLength(0 ... 3)).locale(locale)) + " " + price.currency
     }
@@ -41,13 +40,11 @@ extension AppLocale {
 }
 
 extension Binding where Value == String {
-    /// A longer text loses its end, also when the user pastes it.
     func limited(_ count: Int) -> Binding<String> {
         Binding(get: { wrappedValue }, set: { wrappedValue = String($0.prefix(count)) })
     }
 }
 
-/// What a sheet edits. A new room or thing has a fresh ID.
 private enum RecordEdit: Identifiable {
     case room(RecordedRoom), thing(Belonging)
 
@@ -78,7 +75,6 @@ struct ThingLabel: View {
     }
 }
 
-/// Shows why a change outside a form was not saved.
 struct SaveFailure: ViewModifier {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -93,7 +89,6 @@ struct SaveFailure: ViewModifier {
     }
 }
 
-/// The record of rooms and valuable things.
 struct BelongingsView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -185,7 +180,6 @@ struct BelongingsView: View {
     }
 }
 
-/// One room with its general photos and its things.
 struct RoomRecordView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session

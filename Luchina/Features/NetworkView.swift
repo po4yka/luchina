@@ -70,7 +70,6 @@ extension SiteResult {
     }
 }
 
-/// One observation with its evidence. The row opens to show the details.
 private struct Observation: View {
     @Environment(\.appLocale) private var app
     let title: String
@@ -112,7 +111,6 @@ struct NetworkView: View {
     @State private var failed = false
 
     var body: some View {
-        // A report of the user becomes old while the screen is open.
         TimelineView(.everyMinute) { tick in content(at: max(tick.date, .now)) }
             .navigationTitle(app.text("Communication"))
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -215,7 +213,6 @@ struct NetworkView: View {
         }
     }
 
-    /// No value if the evidence of a site is missing.
     private func state(_ values: [Bool?]) -> Bool? { values.contains(false) ? false : values.isEmpty || values.contains(nil) ? nil : true }
 
     private func list(_ sites: [SiteCheck], _ stage: KeyPath<ProbeStages, Bool?>) -> String {
@@ -265,7 +262,6 @@ struct NetworkView: View {
 
     private func reportRow(_ service: ReportedService, at date: Date) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            // An old report leaves the selection empty, so the user can give the same answer again.
             Picker(question(service), selection: Binding(get: { services.works(service, at: date) }, set: { failed = !services.set(service, works: $0) })) {
                 Text(app.text("Unknown")).tag(nil as Bool?)
                 Text(app.text("Yes")).tag(true as Bool?)

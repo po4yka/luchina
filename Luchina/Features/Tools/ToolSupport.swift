@@ -11,7 +11,6 @@ private struct KeepsAwake: ViewModifier {
         content
             .onChange(of: active) {
                 KeepAwake.set(active, for: owner)
-                // Without Auto-Lock, an open plan would stay open on an unattended iPhone.
                 if active { session.lock() }
             }
             .onDisappear { KeepAwake.set(false, for: owner) }
@@ -19,12 +18,10 @@ private struct KeepsAwake: ViewModifier {
 }
 
 extension View {
-    /// Holds off Auto-Lock, which would stop the tool, and locks the private plan.
     func keepsAwake(while active: Bool) -> some View {
         modifier(KeepsAwake(active: active))
     }
 
-    /// Stops the hardware when the user leaves the screen or the app.
     func runsWhileVisible(start: @escaping () -> Void = {}, stop: @escaping () -> Void) -> some View {
         onAppear(perform: start)
             .onDisappear(perform: stop)
@@ -32,7 +29,6 @@ extension View {
     }
 }
 
-/// A large action. A Label in a form clips large text and hides its symbol on the filled button.
 struct LargeActionLabel: View {
     let title: String
     let symbol: String
@@ -51,7 +47,6 @@ struct LargeActionLabel: View {
 
 extension AppLocale {
     func decimal(_ value: Double, fraction: ClosedRange<Int> = 0 ... 0) -> String {
-        // Adding zero removes the sign of a value that rounds to zero.
         let scale = pow(10, Double(fraction.upperBound))
         return ((value * scale).rounded() / scale + 0).formatted(.number.grouping(.never).precision(.fractionLength(fraction)).locale(locale))
     }

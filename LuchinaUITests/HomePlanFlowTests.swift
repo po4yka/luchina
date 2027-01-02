@@ -100,7 +100,6 @@ final class HomePlanFlowTests: XCTestCase {
         XCTAssertTrue(rooms.element(boundBy: 2).disappears())
     }
 
-    /// The simulator has no LiDAR, so this also checks an iPhone without it.
     func testScanWithoutLiDARLeadsToTheDrawing() {
         open()
         tap(app.buttons["home.scan"])
@@ -128,7 +127,6 @@ final class HomePlanFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["home.paper"].exists)
     }
 
-    /// A lock keeps Settings and the urgent guides above it. A private screen must not open there.
     func testUrgentGuideAboveSettingsHasNoLinkToThePlan() throws {
         open(home: false)
         app.navigationBars.buttons["Settings"].tap()

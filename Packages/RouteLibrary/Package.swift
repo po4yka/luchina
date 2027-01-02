@@ -1,7 +1,6 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// The released binary of valhalla-mobile 0.6.6 (MIT). The package of that project needs the complete Git history of Valhalla (1.2 GB).
 let package = Package(
     name: "RouteLibrary",
     platforms: [.iOS(.v18)],

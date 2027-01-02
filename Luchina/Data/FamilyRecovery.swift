@@ -1,19 +1,16 @@
 import CryptoKit
 import Foundation
 
-/// The random code that opens the family copies of one plan. The owner keeps it on paper.
 struct RecoveryCode: Codable, Equatable {
     private static let info = Data("Luchina.recovery.1".utf8)
     private let bytes: Data
     let created: Date
 
     init(at date: Date = .now) {
-        // CryptoKit has no function for random bytes, but each new key has them.
         bytes = SymmetricKey(size: .bits128).withUnsafeBytes { Data($0) }
         created = date
     }
 
-    /// Case, spaces and hyphens have no effect.
     init?(_ text: String, at date: Date = .now) {
         let digits = Array(text.filter { !$0.isWhitespace && $0 != "-" })
         guard digits.count == 32, digits.allSatisfy(\.isHexDigit) else { return nil }
@@ -35,20 +32,15 @@ struct RecoveryCode: Codable, Equatable {
     func opensSameCopies(as other: RecoveryCode) -> Bool { bytes == other.bytes }
 }
 
-/// A sealed copy of a plan on this iPhone. The file is in a separate row.
 struct KeptCopy: Identifiable, Codable, Equatable {
-    /// The row. The other iPhone does not select it.
     let id: UUID
     let copy: UUID
-    /// The iPhone that sent it.
     let device: UUID
-    /// The person whose plan it is.
     let person: String
     let created: Date
     let received: Date
     let size: Int
     let digest: Data
-    /// The helper gave it back, and I can open it with my code.
     let mine: Bool
 
     var valid: Bool {
@@ -56,25 +48,18 @@ struct KeptCopy: Identifiable, Codable, Equatable {
     }
 }
 
-/// A family iPhone that confirmed a copy of my plan.
 struct RecoveryHelper: Identifiable, Codable, Equatable {
-    /// The device ID.
     let id: UUID
     let person: String
-    /// The state of the plan in the copy.
     let created: Date
     let documents: Bool
-    /// A later code does not open this copy.
     let code: Date
-    /// The copy has the record of belongings. No value for a copy from an earlier version.
     var belongings: Bool?
 }
 
-/// Recovery with family iPhones. A backup or a copy does not contain it.
 struct FamilyRecovery: Codable, Equatable {
     var code: RecoveryCode?
     var helpers: [RecoveryHelper] = []
-    /// The trusted iPhones whose copies this iPhone keeps.
     var accepts: Set<UUID> = []
     var kept: [KeptCopy] = []
 
@@ -86,7 +71,6 @@ struct FamilyRecovery: Codable, Equatable {
 
 extension Household {
     var recoveryValid: Bool {
-        // A row belongs to one record only.
         recovery?.valid != false && files.count == sealedRecords.count + (recovery?.kept ?? []).count
     }
 
@@ -96,11 +80,9 @@ extension Household {
         recovery = value
     }
 
-    /// The plan of a family copy on the new iPhone. The person takes the place of the lost iPhone.
     func recovered(over current: Household, code: RecoveryCode, created: Date? = nil, at date: Date = .now) -> Household {
         let (lost, owner) = (thisDevice, me)
         var plan = restored(over: current, at: date)
-        // The helper knows this iPhone by the device ID from before the recovery. Its keys are new, so they can stay.
         if let exchange = current.exchange, exchange.device == current.thisDevice, !devices.contains(where: { $0.id == current.thisDevice }), let owner {
             let unused = plan.thisDevice
             plan.devices.removeAll { $0.id == unused }
@@ -110,7 +92,6 @@ extension Household {
             plan.devices.append(device)
             plan.thisDevice = device.id
             plan.exchange = exchange
-            // The other plan can name a person who is not in this one.
             for peer in exchange.active where peer.member == owner || !members.contains(where: { $0.id == peer.member }) { plan.removePeer(peer.id, at: date) }
         }
         let source = current.recovery?.kept.first { $0.mine && $0.created.milliseconds == created?.milliseconds }
@@ -123,7 +104,6 @@ extension Household {
         plan.changeRecovery { recovery in
             recovery.code = code
             recovery.kept.removeAll(where: \.mine)
-            // The helper still has the copy that it gave back.
             recovery.helpers = source.flatMap { copy in
                 exchange?.peer(copy.device).map {
                     [RecoveryHelper(id: $0.id, person: $0.person, created: copy.created, documents: documents != nil, code: code.created, belongings: belongings != nil)]
@@ -133,8 +113,6 @@ extension Household {
         return plan
     }
 }
-
-// MARK: Packets
 
 struct CopyOffer: Codable, Equatable {
     enum Purpose: String, Codable { case keep, giveBack }
@@ -153,7 +131,6 @@ struct CopyOffer: Codable, Equatable {
 }
 
 enum CopyRefusal: String, Codable {
-    /// The user of the other iPhone did not turn on copies, or does not wait for one.
     case notWanted
     case older, damaged, notSaved
 }
@@ -165,7 +142,6 @@ enum CopyMessage: Codable, Equatable {
     case refused(copy: UUID, CopyRefusal)
 }
 
-/// The packets of a copy. The live connection encrypts them.
 enum CopyPacket {
     private struct Envelope: Codable {
         let sender: UUID

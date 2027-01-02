@@ -1,30 +1,23 @@
-//! Rules for a manual connectivity check. They describe what the check observed and never name a cause.
-
-/// A user report describes the current state for this time.
 const REPORT_SECONDS: i64 = 2 * 3600;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum NetworkPath {
     Available,
     Missing,
-    /// For example a satellite link. The check sends no request.
     UltraConstrained,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum SignInCheck {
     Expected,
-    /// Another page or a redirect came back from a page with a known text.
     Different,
     NoAnswer,
 }
 
-/// `expected` is true if the page has its known text.
 #[uniffi::export]
 pub fn sign_in_check(status: Option<u16>, expected: bool) -> SignInCheck {
     match status {
         Some(200) if expected => SignInCheck::Expected,
-        // 511 tells a client that this network needs a sign-in.
         Some(200..=399 | 511) => SignInCheck::Different,
         _ => SignInCheck::NoAnswer,
     }
@@ -40,18 +33,15 @@ pub enum ProbeFailure {
     Other,
 }
 
-/// The three stages come from the measurements of iOS, which can be absent.
 #[derive(Clone, Copy, Debug, Default, uniffi::Record)]
 pub struct ProbeEvidence {
     pub status: Option<u16>,
     pub failure: Option<ProbeFailure>,
-    /// The search for the address started and did not end.
     pub lookup_pending: bool,
     pub name_found: bool,
     pub secured: bool,
 }
 
-/// No value if the check did not reach the stage or cannot know its result.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct ProbeStages {
     pub name: Option<bool>,
@@ -77,7 +67,6 @@ pub fn probe_stages(evidence: ProbeEvidence) -> ProbeStages {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum SiteResult {
     Responded,
-    /// A secure answer with an error status, or an answer that the check cannot use.
     ErrorAnswer,
     NameNotFound,
     NoConnection,
@@ -90,7 +79,6 @@ pub enum SiteResult {
 #[uniffi::export]
 pub fn site_result(evidence: ProbeEvidence) -> SiteResult {
     match (evidence.failure, evidence.status) {
-        // The check does not follow a redirect. The redirect itself is an answer from the site.
         (None, Some(200..=399)) => SiteResult::Responded,
         (None, Some(_)) => SiteResult::ErrorAnswer,
         (Some(ProbeFailure::Name), _) => SiteResult::NameNotFound,
@@ -122,7 +110,6 @@ pub fn diagnose(path: NetworkPath, sign_in: SignInCheck, sites: Vec<SiteResult>)
         NetworkPath::UltraConstrained => return Connectivity::Inconclusive,
         NetworkPath::Available => {}
     }
-    // One site cannot separate a problem of the site from a problem of the connection.
     if sites.len() < 2 {
         return Connectivity::Inconclusive;
     }
@@ -139,7 +126,6 @@ pub fn diagnose(path: NetworkPath, sign_in: SignInCheck, sites: Vec<SiteResult>)
     if all(SiteResult::Offline) {
         return Connectivity::NoPath;
     }
-    // The known page came back, so the connection works at least in part and the failures need another check.
     let silent = sign_in == SignInCheck::NoAnswer;
     if all(SiteResult::NameNotFound) && silent {
         return Connectivity::NamesFail;
@@ -162,7 +148,6 @@ pub fn diagnose(path: NetworkPath, sign_in: SignInCheck, sites: Vec<SiteResult>)
     Connectivity::Inconclusive
 }
 
-/// A report from the future means that the clock changed, so its age is unknown.
 #[uniffi::export]
 pub fn report_is_current(age_seconds: i64) -> bool {
     (0..=REPORT_SECONDS).contains(&age_seconds)
@@ -178,12 +163,10 @@ pub enum NextStep {
     TryAnotherNetwork,
     CheckClock,
     FollowPlan,
-    /// The user reported that calls and SMS do not work.
     OnlyPlan,
     Repeat,
 }
 
-/// `calls` and `sms` contain only current reports.
 #[uniffi::export]
 pub fn next_step(result: Connectivity, calls: Option<bool>, sms: Option<bool>) -> NextStep {
     let phone = calls == Some(true) || sms == Some(true);
@@ -314,24 +297,20 @@ mod tests {
     #[test]
     fn a_restricted_router_is_not_reported_as_an_outage() {
         use SiteResult::*;
-        // The router shows its own page and breaks or drops all secure connections.
         for result in [NotSecure, TooSlow, NameNotFound, NoConnection] {
             assert_eq!(
                 diagnose(Available, Different, vec![result; 4]),
                 Connectivity::SignInPossible
             );
         }
-        // It permits one site before the sign-in.
         assert_eq!(
             diagnose(Available, Different, vec![Responded, TooSlow]),
             Connectivity::SignInPossible
         );
-        // After the sign-in the changed page alone has no effect.
         assert_eq!(
             diagnose(Available, Different, vec![Responded; 4]),
             Connectivity::AllRespond
         );
-        // It answers for names only.
         assert_eq!(
             diagnose(Available, NoAnswer, vec![NoConnection; 4]),
             Connectivity::NoneRespond

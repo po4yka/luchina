@@ -91,7 +91,6 @@ struct DocumentsView: View {
                     Button(app.text("Choose a PDF file", table: "Documents"), systemImage: "doc.badge.plus") { importing = true }
                         .accessibilityIdentifier("documents.pdf")
                     #if DEBUG && targetEnvironment(simulator)
-                    // The system pickers are outside the app, so the interface tests use a synthetic page.
                     if Vault.usesTestStore {
                         Button("Synthetic page") { load("Synthetic") { try await .images([Self.synthetic]) } }.accessibilityIdentifier("documents.synthetic")
                     }
@@ -203,7 +202,6 @@ struct DocumentEditor: View {
                     Picker(app.text("Belongs to", table: "Documents"), selection: $document.person) {
                         Text(app.text("Not set")).tag(UUID?.none)
                         let known = plan.members.map(\.id) + plan.pets.map(\.id)
-                        // A person who left the plan stays on the document until the user changes it.
                         ForEach(known + [document.person].compactMap(\.self).filter { !known.contains($0) }, id: \.self) { Text(plan.name(of: $0, app)).tag(Optional($0)) }
                     }
                 }
@@ -220,7 +218,6 @@ struct DocumentEditor: View {
                 Text(app.text("The app shows a reminder in the review list 60 days before this date.", table: "Documents"))
             }
         }
-        // A swipe must not lose the scanned pages.
         .interactiveDismissDisabled(pdf != nil)
     }
 
@@ -281,7 +278,6 @@ struct DocumentView: View {
                         }
                 }
             }
-            // The tab bar covers the bottom toolbar.
             .toolbarVisibility(.hidden, for: .tabBar)
             .sheet(isPresented: $editing) { DocumentEditor(document) }
             .sheet(isPresented: $sharing) { ShareDocumentsView(selected: [id]) }
@@ -291,7 +287,6 @@ struct DocumentView: View {
     }
 }
 
-/// The user selects the documents and confirms. Only then open copies leave the encrypted plan.
 struct ShareDocumentsView: View {
     private struct Files: Identifiable {
         let id = UUID()
@@ -348,13 +343,11 @@ struct ShareDocumentsView: View {
     }
 }
 
-/// The open copies are in the temporary folder. `removeSharedFiles` deletes them after the share sheet and at each lock.
 func writeSharedFiles(_ items: [FamilyDocument], in folder: URL = FileManager.default.temporaryDirectory, read: (UUID) throws -> Data) throws -> [URL] {
     var names: Set<String> = []
     return try items.map { item in
         let base = String(item.name.trimmed.map { "/\\:".contains($0) || $0.isNewline ? "-" : $0 }.prefix(60)).trimmingCharacters(in: ["."])
         var name = base.isEmpty ? "Document" : base
-        // A file name has at most 255 bytes.
         while name.utf8.count > 200 { name.removeLast() }
         while !names.insert(name.lowercased()).inserted { name += "-2" }
         let url = folder.appending(path: name + ".pdf", directoryHint: .notDirectory)
@@ -370,7 +363,6 @@ private struct ShareSheet: UIViewControllerRepresentable {
 }
 
 private struct DocumentCamera: UIViewControllerRepresentable {
-    /// No value after a cancel or an error.
     let finish: ([Data]?) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(finish: finish) }
@@ -388,7 +380,6 @@ private struct DocumentCamera: UIViewControllerRepresentable {
         init(finish: @escaping ([Data]?) -> Void) { self.finish = finish }
 
         func documentCameraViewController(_: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
-            // One page at a time, because the images are large.
             finish((0 ..< scan.pageCount).compactMap { index in autoreleasepool { scan.imageOfPage(at: index).jpegData(compressionQuality: 0.8) } })
         }
 

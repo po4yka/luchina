@@ -5,8 +5,6 @@ private let surfaceUp = V3(0, 1, 0)
 private let acrossStream = V3(0, 0, 1)
 
 extension SceneDrawing {
-    /// In the river sections the bed is at zero, the banks run along X,
-    /// and the current travels towards positive X. A clear section exposes the feet.
     mutating func channel(_ t: Float, level: Float = 0.56, width: Float = 3.7, depth: Float = 2.75,
                           speed: Float = 1, inspection: Bool = false) {
         box([0, -0.093, 0], [width, 0.186, depth], .sand, radius: 0.062)
@@ -25,7 +23,6 @@ extension SceneDrawing {
                 box(bank + [0, 0.496, 0], [width, 0.062, 0.803], .sage, radius: 0.03)
             }
         }
-        // Tracer spacing follows the flow. The fastest lane is in the middle.
         for i in -2 ... 2 {
             let lane = Float(i) * 0.188
             let travel = speed * (1 - 2.4 * lane * lane)
@@ -128,7 +125,6 @@ extension SceneDrawing {
             riverReach(model, side, target, direction: [-side * reach, reach - 1, 0], palm: [0, 0, -1],
                        flex: phase(t, 0.304, 0.49))
         }
-        // Loose outer layer, already off. Both boots remain on the wearer.
         for i in 0 ... 2 {
             box([0.987, 0.06 + Float(i) * 0.085, 0], [0.619, 0.113, 0.496], .teal, radius: 0.052)
         }
@@ -160,7 +156,6 @@ extension SceneDrawing {
             let cue: Float = side < 0 ? 0.976 * phase(t, 0.075, 0.331) : 0
             riverReach(parent, side, hand + V3(0.174 * side * cue, cue, 0.22 * cue),
                        direction: [side * 0.364, 2 * cue - 1, 0], palm: [0, 0, -1])
-            // The adult grips the back of the jacket, clear of the child's neck.
             let start = parent.at(-side * 0.353, -0.05, -0.118)
             let target = child + V3(0.189 * side, 0.356, -0.139)
             riverReach(parent, -side, start + (target - start) * reach,
@@ -201,8 +196,6 @@ extension SceneDrawing {
         riverTorso(model, gaze: 0.248)
         let lift = 0.168 * (1 - plant) + 0.145 * sin(.pi * move)
         let tip = V3(-1.228, lift, 0.326 + 0.255 * plant + 0.221 * move)
-        // The tip is ahead (+Z) and upstream (−X). Equal vertical and
-        // horizontal spans give a 45° incline without overstretching the arms.
         let upstream = simd_normalize(V3(-1, 0, 0.285))
         let axis = simd_normalize(surfaceUp - upstream)
         rod(tip, tip + axis * 2.689, radius: 0.024, .wood)
@@ -301,9 +294,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// In this plan, surf travels towards the beach at positive Z. The middle
-    /// band flows in the opposite direction. Removing the dark patch does not
-    /// change the current, the flags, or the position of the observers.
     mutating func breakerField(_ t: Float, dark: Bool = true) {
         contact([0, -0.255, 0], width: 5.82, depth: 5.09)
         box([0, -0.13, -0.594], [4.934, 0.248, 3.143], .water, radius: 0.078)
@@ -364,7 +354,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// A section through floating bodies. The reference is a short post outside the flow.
     mutating func offshore(_ t: Float, depth: Float = 1.648) {
         box([0, -depth - 0.06, 0], [3.754, 0.12, 3.614], .water, radius: 0.055)
         contact([0, -depth - 0.121, 0], width: 4.368, depth: 4.371)
@@ -468,8 +457,6 @@ extension SceneDrawing {
 
     mutating func ripBreakers(_ t: Float, alternate: Bool) {
         breakerField(t, dark: !alternate)
-        // A gap in the breakers is a possible clue. Offshore drift continues
-        // even where white water hides the strip.
         for row in 0 ... 3 {
             let z = -1.901 + Float(row) * 0.683 + t * 0.574
             group(visible: alternate) { d in
@@ -495,8 +482,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// For the coast section X increases inland. The rise at each foot is
-    /// calculated from the same slope that defines the path surface.
     mutating func coastSection(_ t: Float, retreat: Float = 0) {
         contact([0, -0.42, 0], width: 6.155, depth: 3.84)
         box([0, -0.31, 0], [5.52, 0.211, 3.261], .sand, radius: 0.084)
@@ -632,9 +617,7 @@ extension SceneDrawing {
         }
         damagedHome([-0.744, 0, -0.499], fall: phase(t, 0.283, 0.591))
         downedLine([0.473, 0, -0.8])
-        // The marks show the route, because the person is small at this distance.
         for n in 0 ... 9 { box([-0.919 + 0.2 * Float(n), 0.004, 1.66], [0.1, 0.012, 0.05], .teal) }
-        // At this size, 10 metres from the wire is 1.58.
         currentWalker([-0.919, 0, 1.66], yaw: .pi / 2, travel: 1.8, t: t, size: 0.34)
     }
 
@@ -661,7 +644,6 @@ extension SceneDrawing {
             let shoulder = model.shoulder(side)
             recoveryArm(shoulder, wrist, pole: [side * 0.657, 0.833, -0.273], model.shirt)
             ball(wrist + [0, -0.001, 0.048], [0.134, 0.064, 0.136], .skin)
-            // Roll the fingertips onto the bark. Each chord stays outside the cylinder.
             for lane in -1 ... 2 {
                 let x = Float(lane) * 0.029 - 0.015
                 var joint = wrist + V3(x, -0.014, 0.096)
@@ -725,7 +707,6 @@ extension SceneDrawing {
             box(p, [0.561, 0.144, 0.177], n.isMultiple(of: 2) ? .wood : .clay,
                 radius: 0.032, rotation: simd_quatf(angle: 0.495 + Float(n), axis: surfaceUp))
         }
-        // At this size, 10 metres from the wire is 2.32.
         currentWalker([-1.749, 0.568, -0.435], yaw: .pi / 2, travel: 0, t: 0, size: 0.5, signal: 0.28 * cut)
         let phone = V3(-1.45, 0.949, 1.15)
         box(phone, [0.717, 1.206, 0.085], .ink, radius: 0.041)

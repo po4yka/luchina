@@ -19,7 +19,6 @@ final class LeavingFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["leaving.unlock"].exists)
         XCTAssertFalse(app.buttons["leaving.track"].exists)
         capture("Leaving, on the way, locked")
-        // The steps stay in each mode until the user finishes them.
         app.navigationBars.buttons.firstMatch.tap()
         tap(app.buttons["now.mode"])
         app.buttons["Normal mode"].tap()

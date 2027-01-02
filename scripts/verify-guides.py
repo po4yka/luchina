@@ -11,11 +11,9 @@ from urllib.parse import urlsplit
 
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
-# The content code of a guide covers the text around the steps in these languages. Each other language has its own review record,
-# so a new language does not change the codes. The same list is in GuideReview in GuideLibrary.swift.
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
-VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
-APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
+VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}
+APP_GUIDES = {"meeting-point", "share-status"}
 UNITS = {"version", "second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "millilitre", "drop", "percent", "count",
          "day", "week", "month", "degree", "celsius", "fahrenheit", "foot", "yard", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 TRANSLATIONS = RESOURCES / "GuideTranslations"
@@ -221,7 +219,6 @@ def check_references(guides, withdrawn=frozenset(), *, codes=None):
             for link in links:
                 target, _, anchor = link.partition("#")
                 require(target in guides and target != name, f"{name} links to an unknown card or itself: {link}")
-                # A format 1 link keeps quick close until the reader returns.
                 require(guide.get("format", 1) == 1 or not guide.get("discreet") and not guides[target].get("discreet"),
                         f"{name} has an invalid guide link to {target}")
                 require(not anchor or any(s.get("anchor") == anchor for s in guides[target]["steps"]),
@@ -240,7 +237,6 @@ def check_references(guides, withdrawn=frozenset(), *, codes=None):
             texts.extend(item["label"] for field in ("choices", "shortcuts", "entries") for item in step.get(field, []))
             if index == 0:
                 texts.extend([guide["scope"] or {}, guide.get("callWarning", {})])
-            # Format 2 buttons disappear if a target is withdrawn. Prose still needs a visible target.
             required = targets.copy() if guide.get("format", 1) == 1 else set()
             for language in LANGUAGES:
                 titles = {other["title"][language]: key for key, other in guides.items()}
@@ -453,7 +449,6 @@ def main():
         if name in reviews:
             review = load(folder / "Reviews" / f"{name}.json")
             check_review(review, guide, code)
-            # The code of the file alone: a change of the interface text must not hide a change of the guide.
             check_vendors(name, review["checks"], code, gaps, hashlib.sha256((folder / f"{name}.json").read_bytes()).hexdigest())
         print(f"{name} version {guide['version']}, content {code}")
     added = {path.name for path in TRANSLATIONS.iterdir() if path.is_dir()} - set(INTERFACE_LANGUAGES)
@@ -461,7 +456,6 @@ def main():
     require(records == added, f"Languages and records of the text around the steps differ: {sorted(records ^ added)}")
     for language in sorted(added):
         check_around(language, load(AROUND_REVIEWS / f"{language}.json"), around_code(language, around(language)))
-    # ShelterTests.swift compares this code with the current text of the card.
     shelter = load(RESOURCES / "ShelterReview.json")
     check_vendors("shelter", shelter["reviews"], shelter["content"], gaps, shelter["content"])
     print(f"{len(gaps)} texts still need checks by models from two vendors")

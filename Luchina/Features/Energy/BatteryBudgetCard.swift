@@ -1,7 +1,6 @@
 import SwiftUI
 
 extension AppLocale {
-    /// Hours without a false precision. A short time uses steps of ten minutes.
     func remaining(_ estimate: BatteryEstimate) -> String {
         if estimate.longestMinutes < 120 {
             return text("about \(String(estimate.shortestMinutes / 10 * 10))–\(String((estimate.longestMinutes + 9) / 10 * 10)) min", table: "Energy")
@@ -12,7 +11,6 @@ extension AppLocale {
     func percent(_ value: some BinaryInteger) -> String { (Double(value) / 100).formatted(.percent.precision(.fractionLength(0)).grouping(.never).locale(locale)) }
 }
 
-/// The battery on Now. It has no private data and works with a locked plan.
 struct BatteryBudgetCard: View {
     @Environment(\.appLocale) private var app
     @State private var store = EnergyStore.shared
@@ -31,7 +29,6 @@ struct BatteryBudgetCard: View {
 
     private func detail(at date: Date) -> String {
         guard let level = store.level else { return app.text("No data") }
-        // The records have no meaning for a phone that is on a charger now.
         guard level.onBattery else { return app.text("Connected to power", table: "Energy") }
         let time = store.record.estimate(at: date).map { app.text("Time left: \(app.remaining($0))", table: "Energy") }
             ?? app.text("Time left: not enough readings", table: "Energy")

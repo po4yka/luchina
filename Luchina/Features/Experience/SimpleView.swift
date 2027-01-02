@@ -5,18 +5,13 @@ struct CallTarget: Identifiable, Equatable {
     let name: String
     let phone: String
 
-    /// iOS asks before each call from a link. A wrong number is worse than no link, so text that is not clear gives none.
     var url: URL? {
-        // The marks for the text direction are invisible and come with a number from Contacts.
         let visible = String(String.UnicodeScalarView(phone.unicodeScalars.filter { !$0.properties.isBidiControl }))
-        // A comma or a word for an extension ends the number. Other text can be a second number or a code of the network.
         let pattern = /(\+?)([0-9 ().\-‐‑–\u{A0}\u{202F}]+?)( *[,;].*| *(?:ext|x|доб)\.? *[0-9]+)?/.ignoresCase()
         guard let match = visible.trimmingCharacters(in: .whitespacesAndNewlines).wholeMatch(of: pattern) else { return nil }
         let isInternational = !match.1.isEmpty
         let digits = match.2.filter(\.isNumber)
-        // Some countries keep the zero in "+44 (0)20", others do not.
         if isInternational, digits.hasPrefix("0") || match.2.contains("(0)") { return nil }
-        // More digits are two numbers. Fewer digits are a part of a number.
         let length = isInternational ? 7 ... 15 : digits.hasPrefix("00") ? 9 ... 17 : digits.hasPrefix("0") ? 5 ... 12 : 5 ... 11
         guard length.contains(digits.count), match.3 == nil || digits.count >= 7 else { return nil }
         return URL(string: "tel:" + match.1 + digits)
@@ -24,7 +19,6 @@ struct CallTarget: Identifiable, Equatable {
 }
 
 extension Household {
-    /// Members and trusted contacts with a phone number, also if the app cannot read it.
     func callable(_ app: AppLocale) -> [CallTarget] {
         let people = members.filter { $0.id != me }.map { CallTarget(id: $0.id, name: name(of: $0.id, app), phone: $0.phone) }
         let others = contacts.map { CallTarget(id: $0.id, name: $0.name.isEmpty ? $0.phone : $0.name, phone: $0.phone) }
@@ -62,7 +56,6 @@ struct TrustedCallView: View {
     }
 }
 
-/// The rows of the simple view below the status buttons.
 struct SimpleSections: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -75,7 +68,6 @@ struct SimpleSections: View {
                 .accessibilityIdentifier("simple.call")
             NavigationLink { PointsScreen() } label: { row(session.household?.firstPoint?.name ?? app.text("Meeting point"), "flag.fill", .blue) }
                 .accessibilityIdentifier("simple.point")
-            // The rhythm for CPR hides the tabs, so the guides open above them.
             Button { urgent = true } label: { row(app.text("Urgent guides", table: "Experience"), "cross.case.fill", .red) }
                 .buttonStyle(.plain).accessibilityIdentifier("simple.urgent")
                 .urgentGuides(isPresented: $urgent)

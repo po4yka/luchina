@@ -3,24 +3,20 @@ import Foundation
 import ImageIO
 import UIKit
 
-/// The record of one photo. The sealed JPEG is in a separate row, so the plan opens without the photos.
 struct BelongingPhoto: SealedRecord, Identifiable, Codable, Equatable {
     enum Role: String, Codable, CaseIterable { case before, after, receipt }
 
     enum Problem: Error { case unreadable, tooMany, noSpace }
 
-    /// The label recognition accepts the same number of pixels.
     static let maxPixels = LabelRecognition.maxPixels
     static let sizeLimit = 500 * 1024
     static let countLimit = 500
     static let totalLimit = 150 * 1024 * 1024
-    /// For one role of one room or thing. A form keeps its new photos in memory.
     static let groupLimit = 12
 
     let id: UUID
     let role: Role
     let size: Int
-    /// The date in the photo file. The app cannot check it. No value if the file has none.
     let taken: Date?
     let added: Date
     let key: Data
@@ -29,7 +25,6 @@ struct BelongingPhoto: SealedRecord, Identifiable, Codable, Equatable {
         id = UUID()
         self.role = role
         size = photo.jpeg.count
-        // A date in the future is a wrong clock.
         taken = photo.taken.flatMap { $0 <= date.addingTimeInterval(86400) ? $0 : nil }
         added = date
         key = SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
@@ -38,12 +33,10 @@ struct BelongingPhoto: SealedRecord, Identifiable, Codable, Equatable {
     var valid: Bool { (1 ... Self.sizeLimit).contains(size) && key.count == 32 }
 }
 
-/// A small JPEG without the metadata of the original. Only the date stays, as a separate value.
 struct PreparedPhoto: Equatable {
     let jpeg: Data
     let taken: Date?
 
-    /// `taken` replaces the date in the file. The camera of the app gives an image without a date.
     @concurrent static func make(_ data: Data, taken: Date? = nil) async throws -> PreparedPhoto {
         guard data.count <= 64 * 1024 * 1024, let source = CGImageSourceCreateWithData(data as CFData, nil) else { throw BelongingPhoto.Problem.unreadable }
         for pixels in [BelongingPhoto.maxPixels, 1200, 800] {
@@ -69,7 +62,6 @@ struct PreparedPhoto: Equatable {
         return format.date(from: text)
     }
 
-    /// A smaller image for a list, a comparison or the PDF.
     @concurrent static func thumbnail(_ jpeg: Data, pixels: Int) async -> UIImage? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: pixels,
@@ -83,14 +75,12 @@ struct RecordedRoom: Identifiable, Codable, Equatable {
     private(set) var id = UUID()
     var name = ""
     var photos: [BelongingPhoto] = []
-    /// The scanned or drawn room of the household. Each iPhone can keep the record without it.
     var plan: UUID?
 
     var valid: Bool { !name.trimmed.isEmpty && name.count <= Belonging.nameLimit && photos.allSatisfy { $0.role != .receipt } }
 }
 
 struct Belonging: Identifiable, Codable, Equatable {
-    /// The user selects it. The app does not judge damage.
     enum Condition: String, Codable, CaseIterable { case unknown, undamaged, damaged, lost }
 
     struct Price: Codable, Equatable {
@@ -108,12 +98,10 @@ struct Belonging: Identifiable, Codable, Equatable {
     var room: UUID?
     var serial = ""
     var purchased: ExpirationDay?
-    /// No value is not zero.
     var price: Price?
     var note = ""
     var photos: [BelongingPhoto] = []
     var condition = Condition.unknown
-    /// What the user saw after the event.
     var damage = ""
 
     var valid: Bool {
@@ -122,7 +110,6 @@ struct Belonging: Identifiable, Codable, Equatable {
     }
 }
 
-/// The photos and conditions after one event.
 struct RecordedEvent: Codable, Equatable {
     var name = ""
     var day: ExpirationDay
@@ -130,16 +117,13 @@ struct RecordedEvent: Codable, Equatable {
     var valid: Bool { name.count <= Belonging.nameLimit }
 }
 
-/// Rooms and valuable things for an insurer. Supplies are in `Inventory`.
 struct BelongingsRecord: Codable, Equatable {
     static let roomLimit = 100
     static let thingLimit = 1000
 
     var rooms: [RecordedRoom] = []
     var things: [Belonging] = []
-    /// No value before the user starts a comparison.
     var event: RecordedEvent?
-    /// The user saw the advice to keep a copy in another place.
     var copyAdviceSeen = false
 
     var photos: [BelongingPhoto] { rooms.flatMap(\.photos) + things.flatMap(\.photos) }
@@ -165,13 +149,11 @@ struct BelongingsRecord: Codable, Equatable {
         if let index = things.firstIndex(where: { $0.id == thing.id }) { things[index] = thing } else { things.append(thing) }
     }
 
-    /// The things stay in the record without a room.
     mutating func removeRoom(_ id: UUID) {
         rooms.removeAll { $0.id == id }
         for index in things.indices where things[index].room == id { things[index].room = nil }
     }
 
-    /// Removes the photos after the event and the conditions. The record from before the event stays.
     mutating func removeComparison() {
         event = nil
         for index in rooms.indices { rooms[index].photos.removeAll { $0.role == .after } }
@@ -183,10 +165,8 @@ struct BelongingsRecord: Codable, Equatable {
     }
 }
 
-/// The sums of the prices that the user entered. Different currencies stay separate.
 struct BelongingTotals: Equatable {
     let sums: [Belonging.Price]
-    /// Things without a price. They are not in a sum.
     let unpriced: Int
 
     init(_ things: [Belonging]) {
@@ -197,15 +177,12 @@ struct BelongingTotals: Equatable {
     }
 }
 
-/// Text from a photo that can be a serial number. The user compares it with the thing.
 enum SerialNumber {
-    // The label in the languages of the interface.
     private nonisolated(unsafe) static let label = try! Regex(
         #"(?i)(?:\bs\s*/\s*n\b|\bsn\b|serial(?:\s*(?:no|number|nr))?\b|serien-?\s*(?:nr|nummer)|(?:num[eé]ro|número|n[°ºo])\.?\s*(?:de|di)\s*s[eé]rie|numer seryjny|nr seryjny|серийный\s*(?:номер|№)|серійний\s*(?:номер|№)|зав(?:одской|одський)?\.?\s*№|სერიული\s*ნომერი"# + own + #")[\s.:#№]*(.*)"#,
         as: (Substring, Substring).self
     )
 
-    /// The longest label first, so that "nr. serie" does not leave "serie" in the number.
     private static let own = LanguageWords.bundled.values.flatMap(\.serialNumber).sorted { ($0.count, $0) > ($1.count, $1) }.map { label in
         "|" + label.split(separator: " ").map { NSRegularExpression.escapedPattern(for: String($0)) }.joined(separator: #"\s*"#)
     }.joined()
@@ -236,7 +213,6 @@ enum SerialNumber {
 }
 
 extension Household {
-    /// Saves the rooms of one scan and adds each one to the record.
     mutating func recordRooms(_ scanned: [ScannedRoom], name: (ScannedRoom) -> String) {
         for room in scanned {
             saveRoom(room)
@@ -245,7 +221,6 @@ extension Household {
             recorded.plan = room.id
             changeBelongings { $0.save(recorded) }
         }
-        // Each room also gets its place on the home plan.
         updateHome { _ in }
     }
 

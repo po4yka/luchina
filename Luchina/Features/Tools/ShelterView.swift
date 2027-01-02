@@ -11,7 +11,6 @@ extension Tool {
     )
 }
 
-/// Records the time while the app is in use. Thus a restart adds as little as possible from the iPhone clock.
 struct ShelterUpkeep: ViewModifier {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
@@ -62,7 +61,6 @@ struct ShelterView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .onChange(of: phase) {
-            // The user can allow notifications in Settings and return.
             guard phase == .active, remindersFailed else { return }
             Task { if await !InventoryReminders.accessDenied() { remindersFailed = false } }
         }
@@ -192,7 +190,6 @@ struct ShelterView: View {
     }
 
     static func duration(_ elapsed: TimeInterval, _ app: AppLocale) -> String {
-        // Complete minutes only, so the text never shows more time than has passed.
         Duration.seconds((elapsed / 60).rounded(.down) * 60)
             .formatted(.units(allowed: [.hours, .minutes], width: .wide).locale(app.currentLocale))
     }
@@ -210,7 +207,6 @@ struct ShelterView: View {
 
     private func save(_ value: ShelterTimer?) {
         stored = value?.data
-        // Wait for the previous change. Otherwise a stopped timer could still add its reminder.
         let previous = refreshing
         previous?.cancel()
         refreshing = Task {
@@ -239,7 +235,6 @@ struct ShelterView: View {
     }
 
     private func update(notifies: Bool) {
-        // The timer can stop while the system asks for permission.
         guard var value = timer?.advanced() else { return }
         value.notifies = notifies
         save(value)

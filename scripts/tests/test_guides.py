@@ -36,13 +36,11 @@ class GuideTests(unittest.TestCase):
             verifier["check_review"](review, self.guide, code)
 
     def test_each_search_resource_has_unique_keys(self):
-        # A repeated ID hides one language's phrases when the app decodes the dictionary.
         for name in ("GuidePhrases.json", "SearchTerms.json"):
             with self.subTest(resource=name):
                 verifier["load"](GUIDES.parent / name)
 
     def test_search_phrases_cover_every_guide_and_call(self):
-        # Catch a missing subject before the simulator builds the answer index.
         terms = verifier["load"](GUIDES.parent / "SearchTerms.json")
         expected = {path.stem for path in GUIDES.glob("*.json")} | {key for key in terms if key.startswith("call.")}
         phrases = verifier["load"](GUIDES.parent / "GuidePhrases.json")
@@ -196,7 +194,6 @@ class GuideTests(unittest.TestCase):
         source = guides["intruder-at-home"]
         self.assertIn("silent-help", source["steps"][0]["links"])
         self.assertTrue(source["discreet"] and guides["silent-help"]["discreet"])
-        # Only the first step of each card is relevant to this link.
         for guide in guides.values():
             guide["steps"] = guide["steps"][:1]
         verifier["check_references"](guides)
@@ -280,7 +277,6 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
             verifier["check_references"](guides, codes=codes)
         step["links"].pop()
-        # Check the source before a different guide can reject its own link to it.
         source = guides["recovery-position"]
         source["discreet"] = True
         with self.assertRaisesRegex(ValueError, "duplicate or discreet destination"):
@@ -398,8 +394,6 @@ class GuideTests(unittest.TestCase):
             verifier["check_guide"](guide, "safer-water")
 
     def test_water_and_hygiene_units_and_sources(self):
-        # A quote can contain more than one number or unit. A valid source ID alone
-        # does not distinguish drinking water from container cleaning.
         cdc = "https://www.cdc.gov/"
         height = cdc + "cryptosporidium/prevention/"
         safe = cdc + "water-emergency/about/index.html"
@@ -524,7 +518,6 @@ class GuideTests(unittest.TestCase):
                     some = number % 10 in (2, 3, 4) and number % 100 not in (12, 13, 14)
                     place = f"{path.stem}: {before} {number} {word}"
                     if before == "в пределах":
-                        # This preposition requires the genitive plural even for 2–4 hours.
                         self.assertIn(word, (few if one else many).split("|"), place)
                     elif word in few.split("|"):
                         self.assertTrue(one or some, place)
@@ -612,7 +605,6 @@ class GuideTests(unittest.TestCase):
     def test_optional_buttons_require_known_public_destinations(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("home-fire-plan", "home-fire")}
         guide = guides["home-fire-plan"]
-        # No target is required to understand the instruction. A hidden target gives no button.
         guides["home-fire"]["steps"] = [{"text": {"en": "Test", "ru": "Проверка"}}]
         verifier["check_references"](guides, set(guides) - {"home-fire-plan"} - verifier["APP_GUIDES"])
         for target in ("missing", "home-fire-plan", "home-fire"):

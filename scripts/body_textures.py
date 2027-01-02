@@ -10,13 +10,9 @@ import zlib
 import numpy as np
 
 SKIN, CLOTH = 1024, 1024
-# Open skin is darker than white, so that nails can be paler than it. SceneBody.openSkin in the app has the same values.
 OPEN = np.array([0.97, 0.90, 0.86])
-# The tints of the app for skin and hair. Brows and the short crop use their ratio, so they keep the color of the hair.
 TINTS = {"skin": 0xF4C9B0, "helperSkin": 0xE6B08D, "grayHair": 0xA4A2A0, "chestnut": 0x7A5238, "darkHair": 0x4A352B}
 ANGLES = [0, 25, 45, 60, 75, 100, 130, 180]
-# `edge` is the hairline in meters above the eyes for the angles in ANGLES, from the face to the nape. `crop` is the lower end of
-# the short hair that is painted on the skin below it. `cap` is the thickness of the hair and `lock` the height of each lock.
 STYLES = {
     "grey": {"edge": [0.076, 0.082, 0.066, 0.050, 0.036, 0.030, 0.002, -0.034],
              "crop": [0.069, 0.075, 0.056, 0.016, 0.000, 0.022, -0.034, -0.060], "cap": 0.0055, "lock": 0.0035},
@@ -29,7 +25,6 @@ STYLES = {
     "infant": {"edge": [0.074, 0.074, 0.066, 0.052, 0.036, 0.022, -0.004, -0.030],
                "crop": [0.064, 0.064, 0.056, 0.036, 0.016, 0.008, -0.022, -0.050], "cap": 0.0040, "lock": 0.0022},
 }
-# The place and the radius of the front of an eye in the skin picture. The rim is EYE_REACH degrees from the middle of the pupil.
 EYE, EYE_REACH = (0.455, 0.953, 0.040), 62
 
 
@@ -70,7 +65,6 @@ class Noise:
         return out
 
 
-# Pictures
 
 def save(path, picture, jpeg):
     """Write rows from the top. A value of 1 is white."""
@@ -153,14 +147,12 @@ class Canvas:
             nonlocal border
             step = np.roll(place, -1, axis) - np.roll(place, 1, axis)
             size = np.linalg.norm(step, axis=2)
-            # Neighbors in the picture can be far apart on the body, where two islands touch.
             known = np.roll(self.filled, -1, axis) & np.roll(self.filled, 1, axis) & (size > 1e-6)
             near = size < 4 * np.median(size[known])
             border = border | known & ~near
             known &= near
             return np.where(known, (np.roll(height, -1, axis) - np.roll(height, 1, axis)) / np.where(known, size, 1), 0)
         across, along = slope(1), slope(0)
-        # The directions of the picture turn at the border of an island, so the surface is flat there. Else it shows as a dotted line.
         flat = border.astype(float)
         for _ in range(4):
             wider = np.max([np.roll(flat, shift, axis) for shift in (-1, 1) for axis in (0, 1)], 0)
@@ -170,9 +162,7 @@ class Canvas:
         return self.spread(np.where(self.filled[..., None], normal, [0, 0, 1])) * 0.5 + 0.5
 
 
-# The layout
 
-# The corner and the scale of each island of the source texture map.
 PLACES = {"head": (0.004, 0.004, 1.4), "hand": (0.508, 0.004, 2.5), "body": (0.508, 0.478, 0.6),
           "eye": (0.010, 0.946, 3.6), "ball": (0.215, 0.950, 0.2), "other eye": (0.230, 0.946, 3.6), "inside": (0.090, 0.946, 0.2), "foot": (0.150, 0.946, 0.2)}
 
@@ -232,11 +222,9 @@ class Layout:
                 self.uvs[f] = local * scale + [x, y]
                 if s.is_eye[s.faces[f]].all():
                     self.uvs[f] = eye_place(body, s.faces[f])
-                # The clothes of an infant cover the feet. They get a small plain place, so that its normals are defined.
                 self.cloth[f] = local * {"body": 1, "foot": 0.02}.get(kind, 0) / 0.85 + 0.004
 
 
-# Skin
 
 def cavity(body):
     """How far each point is inside a hollow: 0 on open skin, 1 in a deep fold."""
@@ -274,7 +262,6 @@ def skin(body, layout, masks, folder, person, name, faces):
     values = np.concatenate([body.points, body.normal, hollow[:, None]], 1)
     corners, data = [], []
     for f, face in enumerate(s.faces):
-        # The left hand uses the picture of the right hand.
         if layout.kind[f] in ("foot", "eye", "other eye", "ball") or layout.kind[f] == "hand" and body.points[face, 0].mean() > 0:
             continue
         for t in range(1, len(face) - 1):
@@ -292,7 +279,6 @@ def skin(body, layout, masks, folder, person, name, faces):
     color *= 1 + 0.018 * speckle(p * 55 / k)[..., None] + 0.012 * speckle(p * 160 / k)[..., None]
     color = blend(color, color * [0.82, 0.62, 0.58], np.where(trunk, 0.25, 0.7) * hollow)
 
-    # Warm places, where the blood is near the surface.
     warm = np.zeros(height.shape)
     for finger in "12345":
         for joint, reach in (("2", 0.010), ("3", 0.008)) if finger != "1" else (("2", 0.011), ("3", 0.010)):
@@ -308,7 +294,6 @@ def skin(body, layout, masks, folder, person, name, faces):
     color, height = faces.paint(body, layout, name, p, n, head, color, height)
     color[inside] = np.where(p[inside][:, 1:2] > body.at("eye.L")[1] - 0.03 * body.face, [0.80, 0.56, 0.52], [0.42, 0.20, 0.19])
 
-    # Nails: a pink plate, a pale edge and a groove around it.
     nail = sample(masks["nails"], place_old) * hand
     plate = ramp(nail, 0.35, 0.65)
     color = blend(color, [1.0, 0.955, 0.965], 0.9 * plate)
@@ -323,7 +308,6 @@ def skin(body, layout, masks, folder, person, name, faces):
     color = blend(color, color * [0.93, 0.78, 0.77], 0.6 * rim)
     height += k * (0.0005 * plate - 0.0003 * rim)
 
-    # Creases across the finger joints.
     for finger in "12345":
         for a, b in (("1", "2"), ("2", "3")):
             start, joint = body.at(f"finger{finger}-{a}.R"), body.at(f"finger{finger}-{b}.R")
@@ -334,7 +318,6 @@ def skin(body, layout, masks, folder, person, name, faces):
             color = blend(color, color * [0.93, 0.80, 0.78], 0.5 * close * lines.clip(0, 1))
             height -= 0.00035 * k * close * lines
 
-    # Knuckles and tendons on the back of the hand.
     wrist = body.at("wrist.R")
     back = unit(np.cross(body.at("finger2-1.R") - wrist, body.at("finger5-1.R") - wrist))
     if back[1] + 0.5 * -back[0] < 0:
@@ -347,18 +330,15 @@ def skin(body, layout, masks, folder, person, name, faces):
         way = knuckle - wrist
         share = np.clip(((p - wrist) @ way) / (way @ way), 0, 1)
         away = np.linalg.norm(p - wrist - share[..., None] * way, axis=2) / k
-        # The tendons lie below the skin of the back, about a centimeter above the joint line.
         away = np.sqrt(np.maximum(away**2 - 0.011**2, 0))
         tendon = np.exp(-((away / 0.0055) ** 2)) * ramp(share, 0.25, 0.55) * (1 - ramp(share, 0.85, 1.0)) * top
         height += 0.0002 * k * tendon
         color = blend(color, color * [1.0, 0.93, 0.92], 0.5 * bump)
 
-    # Short hair at the sides and the back, and a soft hairline that fades into the skin.
     line = scalp(p, body, style)
     ragged = line + 0.0030 * strands(p * [420, 60, 420] / k) + 0.0015 * strands(p * [900, 200, 900] / k)
     around = np.degrees(np.arctan2(abs(p[..., 0]), p[..., 2] - body.head_middle))
     wide = np.interp(around, ANGLES, np.subtract(style["edge"], style["crop"]))
-    # The paint is full at the edge of the long hair, so the hair grows out of it without a border.
     fade = (ragged / wide).clip(0, 1) ** 1.2 * head
     crop = strands(p * [420, 210, 420] / k)
     crop_color = OPEN * hair * 0.80
@@ -389,7 +369,6 @@ def scalp(p, body, style):
     return x[..., 1] / k - np.interp(around, ANGLES, style["crop"])
 
 
-# Cloth
 
 def cloth(body, layout, hems, folder):
     """Folds, seams and hems of the shirt and the trousers. `hems` has points along the open edges of each piece."""
@@ -419,7 +398,6 @@ def cloth(body, layout, hems, folder):
     trunk = (1 - arm) * ramp(q[..., 1], hip - 0.02, hip + 0.03)
     legs = (1 - arm) * (1 - ramp(q[..., 1], hip - 0.02, hip + 0.03))
     fold = np.zeros(q.shape[:2])
-    # The shirt is pulled from below the arm and collects at the waist.
     pit = at["upperarm01.L"] + [-0.025, -0.075, 0]
     spoke, reach = np.arctan2(x[..., 1] - pit[1], pit[0] - x[..., 0]), np.linalg.norm((x - pit)[..., :2], axis=2)
     spoke = spoke + 0.9 * bend[..., 2] + 0.35 * np.sign(q[..., 0])
@@ -428,11 +406,9 @@ def cloth(body, layout, hems, folder):
     fold += 0.0040 * trunk * low * ridge((q + 0.035 * bend) * [5, 21, 5] + np.stack([0 * q[..., 0], 5 * x[..., 0], 0 * q[..., 0]], 2))
     fold += 0.0016 * trunk * ridge((q + 0.05 * bend) * [13, 5, 13] + 5)
     fold += 0.0030 * arm * ridge(np.stack([along * 24 + 3.2 * q[..., 2] * 8 + 1.2 * bend[..., 1], q[..., 2] * 7, q[..., 0] * 3], 2))
-    # The trousers fold at the hip, behind the knee and above the shoe.
     bent = np.exp(-(((q[..., 1] - knee[1]) / 0.075) ** 2))
     stack = 1 - ramp(q[..., 1], ankle + 0.03, ankle + 0.16)
     top = ramp(q[..., 1], hip - 0.17, hip - 0.04)
-    # The corrective shapes add the folds of a bent knee. The rest pose has only a soft trace.
     fold += 0.0018 * legs * bent * ridge((q + 0.03 * bend) * [8, 27, 8] + np.stack([0 * x[..., 0], 9 * q[..., 2], 0 * x[..., 0]], 2))
     fold += 0.0058 * legs * stack * ridge((q + 0.025 * bend) * [9, 25, 9] + 3)
     fold += 0.0022 * legs * top * ridge(np.stack([(x[..., 0] * 0.7 + (q[..., 1] - hip) * 1.0) * 19 + bend[..., 0], x[..., 2] * 6, 0 * x[..., 0]], 2))
@@ -442,12 +418,10 @@ def cloth(body, layout, hems, folder):
     for name, points in hems.items():
         chosen = canvas.filled.copy()
         if name == "Trousers":
-            # The shirt and the trousers share the picture at the waist. The seam of the shirt is the waistband of the trousers.
             points = points[points[:, 1] / k < knee[1]]
             if not len(points):
                 continue
         for sparse in (True, False):
-            # Most of the cloth is far from a hem, so measure it to every tenth point first.
             away = nearest(p[chosen], points[::10] if sparse else points) / k
             if sparse:
                 chosen[chosen] = away < 0.035
@@ -461,7 +435,6 @@ def cloth(body, layout, hems, folder):
     save(folder / "cloth_bumps", canvas.bumps(height, np.where(canvas.filled[..., None], p, 0))[::-1], jpeg=92)
 
 
-# Hair
 
 class Hair:
     """A smooth cap with large tapered locks on it. The hairline is painted on the skin, so it has no hard border."""
@@ -495,7 +468,6 @@ class Hair:
             hit = (v >= -1e-6) & (w >= -1e-6) & (v + w <= 1 + 1e-6)
             out[start:start + 256] = np.where(hit, (ac * q).sum(1)[None] / det, 0).max(1)
         out = out.reshape(a.shape)
-        # An ear is a narrow bump on the side of the head. Cut each bump that is narrower than 40 degrees.
         shifts = range(-10, 11)
         low = np.min([np.roll(out[:-1], s, 0) for s in shifts], 0)
         flat = np.max([np.roll(low, s, 0) for s in shifts], 0)
@@ -532,7 +504,6 @@ class Hair:
         for i in range(n - 1):
             for j in range(m - 1):
                 quad = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
-                # A closed surface ends where it starts, so that the shading has no seam.
                 self.faces.append([self.count + a * m + (b % (m - 1) if wrap else b) for a, b in quad])
                 self.uvs.append(np.array([uv[a, b] for a, b in quad]))
         self.count += n * m
@@ -541,7 +512,6 @@ class Hair:
         """The thickness of the cap. `share` goes from 0 at the top to 1 at the hairline."""
         front = ramp(way[..., 2], 0.1, 0.7) * ramp(way[..., 1], 0.2, 0.6)
         full = self.style["cap"] * (1 + {"tousled": 0.7, "child": 0.25}.get(self.name, 0.1) * front - 0.35 * ramp(-way[..., 2], 0.2, 0.9))
-        # Thin at the edge, but always outside the skin.
         return 0.0014 + full * (1 - share.clip(0, 1) ** (1.6 if self.name == "bun" else 3))
 
     def cap(self):
@@ -598,7 +568,6 @@ class Hair:
                 along = start + (stop - start) * s
                 turns = turn + twist * (along - stop)
                 way = self.away(crown, turns, along * np.interp(turns, *self.reach(crown), period=2 * np.pi))
-                # The hairline has a notch at the ear. A lock that crosses it ends there.
                 over = self.share(way) > 1.01
                 if not over.any():
                     break
@@ -679,7 +648,6 @@ class Hair:
         self.add(ball(turn, rise), uv, wrap=True)
         s = np.linspace(0, 1, 16)
         for i in range(7):
-            # The locks wind around the bun and end in its middle.
             path = ball(2 * np.pi * i / 7 + 2.6 * s, -0.5 + 1.95 * s, 0.98)
             self.lock(path, unit(path - middle), 0.0150 * self.k * np.sin(np.pi * (0.1 + 0.86 * s)) ** 0.7,
                       0.0055 * self.k * np.sin(np.pi * (0.08 + 0.86 * s)), 0.035 * self.k)

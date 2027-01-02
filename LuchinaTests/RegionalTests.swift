@@ -38,7 +38,6 @@ private let others = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".components(separatedB
         case "KZ": #expect(numbers == ["112", "101", "102", "103"])
         default: #expect(numbers == ["112"])
         }
-        // The countries of the European Union have one profile, so the search is the same.
         if country == eu[0] || !eu.contains(country) {
             let search = GuideSearch(app, library: .bundled)
             for number in numbers {
@@ -155,7 +154,6 @@ func `invalid helplines reject the catalog`(old: String, new: String) {
         let app = AppLocale(language: .english, region: code == "eu" ? "DE" : code == "world" ? "001" : code)
         for line in profile.helplines ?? [] {
             #expect(!profile.contacts.contains { $0.number == line.digits })
-            // The emergency call guide must not offer the number.
             #expect(Guide.catalog(app).first?.steps.contains { $0.text.contains(line.number) } == false)
         }
     }

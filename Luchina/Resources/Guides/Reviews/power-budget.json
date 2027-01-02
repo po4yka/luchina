@@ -1,5 +1,5 @@
 {
-  "content": "cfc70dad6e4583a5",
+  "content": "74fb86945538b935",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -203,6 +203,22 @@
           "resolution": "The daily Wh sum divided by hours per day is the average load for a repeated schedule. Subtract reserve from actual charge and apply manual efficiency. POWER.md gives the equation and a test case. Front-loaded use can exhaust the battery much earlier."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "74fb86945538b935",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "74fb86945538b935",
+      "findings": []
     }
   ],
   "decision": null

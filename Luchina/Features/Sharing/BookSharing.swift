@@ -1,7 +1,6 @@
 import Network
 import SwiftUI
 
-/// Offers the permitted books and the bulletins to all iPhones on the same network, from Start to Stop or to the background.
 @Observable @MainActor
 final class BookSharing {
     enum State: Equatable {
@@ -9,18 +8,14 @@ final class BookSharing {
         case failed(refused: Bool)
     }
 
-    /// Why the app stopped the sharing without the user.
     enum Interruption: Equatable { case background, network, content }
 
-    /// What shows that this iPhone is still in the same network.
     struct NetworkMark: Equatable, Sendable {
         var connected: Bool
         var gateways: Set<String>
 
-        /// Many routers use the same link-local address, so it proves nothing if there is another one.
         var routable: Set<String> { gateways.filter { !$0.lowercased().hasPrefix("fe80") } }
 
-        /// A second address of the same router can appear later.
         func isSame(as other: Self) -> Bool {
             let (mine, others) = routable.isEmpty || other.routable.isEmpty ? (gateways, other.gateways) : (routable, other.routable)
             return connected == other.connected && (mine.isEmpty || others.isEmpty || !mine.isDisjoint(with: others))
@@ -30,11 +25,9 @@ final class BookSharing {
     static let shared = BookSharing()
 
     private(set) var state = State.off
-    /// The random name on both screens. It does not identify this iPhone.
     private(set) var name = ""
     private(set) var list = PublicList(books: [], bulletins: [])
     private(set) var connections = 0
-    /// The user must see that the sharing ended.
     var interruption: Interruption?
     @ObservationIgnored private var server: ShareServer?
     @ObservationIgnored private var background: Task<Void, Never>?
@@ -56,7 +49,6 @@ final class BookSharing {
         guard !isOn, let (source, list) = try? ShareSource.open(books: books, bulletins: bulletins), !list.books.isEmpty || !list.bulletins.isEmpty else { return }
         interruption = nil
         self.list = list
-        // No characters that look like others.
         name = String((0 ..< 5).map { _ in "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".randomElement() ?? "A" })
         state = .starting
         KeepAwake.set(true, for: self)
@@ -77,7 +69,6 @@ final class BookSharing {
     private func handle(_ event: ShareServer.Event) {
         switch event {
         case .ready: state = .on
-        // The listener can report a lost network before the path does.
         case .failed where state == .on: interrupt(.network)
         case let .failed(refused):
             stop()
@@ -88,7 +79,6 @@ final class BookSharing {
         }
     }
 
-    /// The user chose the people of this network, not of the next one.
     private func watchNetwork() {
         let monitor = NWPathMonitor(requiredInterfaceType: .wifi)
         monitor.pathUpdateHandler = { [weak self] path in
@@ -105,7 +95,6 @@ final class BookSharing {
         if network?.routable.isEmpty != false { network = mark }
     }
 
-    /// Stops if an offered item changed or is gone. A new item does not change the offer.
     func check(books: [InstalledPackage], bulletins: [BulletinStore.Item]) {
         guard isOn, let now = try? ShareSource.open(books: books, bulletins: bulletins).list else { return }
         if !list.books.allSatisfy(now.books.contains) || !list.bulletins.allSatisfy({ item in bulletins.contains { $0.id == item.id && $0.bulletin.version == item.version } }) {
@@ -133,7 +122,6 @@ final class BookSharing {
     }
 }
 
-/// Gets books and bulletins from one iPhone nearby.
 @Observable @MainActor
 final class BookReceiver {
     struct Offer: Identifiable, Equatable {
@@ -151,10 +139,8 @@ final class BookReceiver {
     private(set) var loading = false
     private(set) var offers: [Offer] = []
     private(set) var bulletins: [Data] = []
-    /// Entries without a correct signature, without the permission or for a later app.
     private(set) var refused = 0
     private(set) var problem: Problem?
-    /// The selected iPhone did not answer. Only another selection changes this.
     private(set) var unreachable = false
     private(set) var searching = false
     @ObservationIgnored private let packages: PackageStore
@@ -188,7 +174,6 @@ final class BookReceiver {
         KeepAwake.set(false, for: self)
     }
 
-    /// Reads the list of the selected iPhone and checks each signature.
     func open(_ host: ShareHost) {
         work?.cancel()
         client?.close()
@@ -243,7 +228,6 @@ final class BookReceiver {
         offers[index].state = state
     }
 
-    /// The books of one iPhone arrive one after the other. A broken connection starts again from the last byte.
     func get(_ id: String, app: AppLocale) {
         guard let host, let offer = offers.first(where: { $0.id == id }), offer.state != .waiting else { return }
         if case .receiving = offer.state { return }

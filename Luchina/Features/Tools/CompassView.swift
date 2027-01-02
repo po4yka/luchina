@@ -12,13 +12,11 @@ extension Tool {
     )
 }
 
-/// The direction of the top of the screen, clockwise from north.
 struct Bearing: Equatable {
     let degrees: Double
     let isTrue: Bool
     let accuracy: Double
 
-    /// Core Location reports a negative value if a heading or its accuracy is invalid.
     init?(trueHeading: Double, magneticHeading: Double, accuracy: Double) {
         guard accuracy >= 0, magneticHeading >= 0 else { return nil }
         isTrue = trueHeading >= 0
@@ -28,7 +26,6 @@ struct Bearing: Equatable {
 
     var isPoor: Bool { accuracy > 20 }
 
-    /// 0 is north, 1 is northeast and 7 is northwest.
     var sector: Int { Int((degrees / 45).rounded()) % 8 }
 }
 
@@ -55,11 +52,8 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
         let manager = CLLocationManager()
         self.manager = manager
         manager.desiredAccuracy = kCLLocationAccuracyBest
-        // The screen can rotate. By default, Core Location measures from the top of an upright iPhone.
         manager.headingBody = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
-        // The system calls locationManagerDidChangeAuthorization after this assignment.
         manager.delegate = self
-        // A magnetic heading needs no permission.
         manager.startUpdatingHeading()
     }
 
@@ -92,7 +86,6 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let last = locations.last(where: { $0.horizontalAccuracy >= 0 }) else { return }
         location = last
-        // Low power mode reduces the accuracy after the first good position. The updates continue, because the screen must not show an old position as the present one, and true north needs them.
         if !ProcessInfo.processInfo.isLowPowerModeEnabled {
             if manager.desiredAccuracy != kCLLocationAccuracyBest { manager.desiredAccuracy = kCLLocationAccuracyBest }
         } else if last.horizontalAccuracy <= 50, last.timestamp.timeIntervalSinceNow > -15 {
@@ -101,8 +94,6 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
-        // Core Location continues to look for a position, and the screen shows that it waits.
-        // After a magnetic failure, the last direction is not valid.
         if (error as? CLError)?.code == .headingFailure { bearing = nil }
     }
 
@@ -169,13 +160,11 @@ struct CompassView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .runsWhileVisible(start: sensor.start, stop: sensor.stop)
-        // The search for a position continues without a direction.
         .keepsAwake(while: sensor.isRunning)
     }
 }
 
 extension AppLocale {
-    /// 0 is north, 1 is northeast and 7 is northwest.
     func direction(_ sector: Int) -> String {
         switch sector {
         case 1: text("Northeast", table: "Compass")

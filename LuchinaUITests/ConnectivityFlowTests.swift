@@ -1,6 +1,5 @@
 import XCTest
 
-/// The plan stays locked in all tests. The network check uses only the server in the test process.
 @MainActor
 final class ConnectivityFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -32,7 +31,6 @@ final class ConnectivityFlowTests: XCTestCase {
 
     func testNetworkCheckStartsWithATapAndKeepsTheReport() throws {
         let server = try PackageServer()
-        // No request gets an answer, so the next step depends on the report of the user.
         for path in ["/signin", "/one", "/two"] { server.answer(path, "") }
         launch(["-probeServer", "\"\(server.address)\""])
         tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Communication'")).firstMatch)
@@ -47,7 +45,6 @@ final class ConnectivityFlowTests: XCTestCase {
         XCTAssertTrue(yes.appears(timeout: 5))
         yes.tap()
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Your report: Yes'")).firstMatch.appears(timeout: 5))
-        // The next step uses the report immediately.
         let step = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'You reported that calls or SMS work'")).firstMatch
         for _ in 0 ..< 6 where !step.exists { app.swipeDown() }
         XCTAssertTrue(step.appears(timeout: 5))

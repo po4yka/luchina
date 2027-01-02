@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The state after an event. The user compares the photos and selects each condition.
 struct ComparisonView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -145,7 +144,6 @@ private struct ComparisonEditor: View {
             }
             if case .thing = target {
                 Section {
-                    // A menu fits also with large text.
                     Picker(app.text("Condition", table: "Belongings"), selection: $draft.condition) {
                         ForEach(Belonging.Condition.allCases, id: \.self) { Text($0.title(app)).tag($0) }
                     }.accessibilityIdentifier("comparison.condition")
@@ -176,7 +174,6 @@ private struct ComparisonEditor: View {
     }
 }
 
-/// One side of the comparison. The user selects the photo of each side separately.
 private struct PhotoColumn: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session

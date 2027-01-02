@@ -5,7 +5,6 @@ private let careUp = V3(0, 1, 0)
 private let careRight = V3(1, 0, 0)
 private let careFront = V3(0, 0, 1)
 
-// These marks sit on a model, never on a live call screen. No end of a line indicates a reply.
 private extension SceneDrawing {
     mutating func careCross(_ p: V3, size: Float, _ color: SceneTint, upright: Bool = false) {
         let turn = simd_quatf(angle: upright ? -.pi / 2 : 0, axis: careRight)
@@ -67,8 +66,6 @@ private extension SceneDrawing {
     }
 }
 
-// MARK: - Nosebleed
-
 extension SceneDrawing {
     mutating func noseTransport(_ t: Float, alternate: Bool) {
         let travel = 1.42 * phase(t, 0.08, 0.97)
@@ -115,7 +112,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Local Z goes through the nostrils. The distal pads close across X while the bridge stays clear.
     mutating func noseContact(_ t: Float) {
         let pitch = simd_quatf(angle: 0.173, axis: careRight)
         let head = V3(0, 0.36, 0)
@@ -133,20 +129,15 @@ extension SceneDrawing {
         ball(point([0, -0.078, 0.154]), [0.057, 0.031, 0.024], .ink, rotation: pitch)
         let approach = 1 - phase(t, 0.025, 0.47)
         let opening = 1 - phase(t, 0.43, 0.75)
-        // The pads press the soft part of the nose, so the gap is less than its width.
         let pads = point([0, -0.03, 0.182 + 0.117 * approach])
-        // The person's own hand comes from below. Its palm is toward the face. It turns to the nose as it arrives.
         let drop = simd_quatf(angle: 0.85 + 0.42 * approach, axis: careRight)
-        // The hand leans with the forearm, so that the wrist does not bend far to the thumb.
         let frame = simd_quatf(angle: 0.21, axis: careFront) * drop * simd_quatf(simd_float3x3(columns: (careFront, careUp, -careRight)))
         let hand = HandAction.pinch(gap: 0.046, open: opening)
         workingHand(at: pads, hand, rotation: frame, side: -1, scale: 0.204, sleeve: false)
         let wrist = pads + frame.act(WorkingHand(hand, side: -1, scale: 0.204).base + [0.59 * 0.204, 0, 0])
         let shoulder = V3(AdultFigure.shoulder, 0.02, -0.13)
         recoveryArmLinks(shoulder, recoveryElbow(shoulder, wrist, [0.2, -1, 0.2]), wrist, .teal)
-        // Cover the end of the forearm where the wrist bends.
         ball(wrist, [0.114, 0.114, 0.114], .skin)
-        // The other sleeve is cut, as on the trainers.
         turned([-AdultFigure.shoulder, 0, -0.13], [0.147, 0.18, 0.211], .knuckle, .teal)
     }
 
@@ -160,7 +151,6 @@ extension SceneDrawing {
         rod([stop, 0.081, 0.228], [stop, 0.081, 0.732], radius: 0.044, .graphite)
         box([stop + length / 2, 0.049, 0.473], [length, 0.056, 0.17], .gold, radius: 0.023)
         cylinder([stop + length, 0.089, 0.473], radius: 0.127, height: 0.093, .amber)
-        // Static objects behind one restriction bar. No example performs a prohibited action.
         let cup = V3(-0.91, 0.226, -0.48)
         cylinder(cup, radius: 0.211, height: 0.439, .porcelain)
         cylinder(cup + careUp * 0.22, radius: 0.168, height: 0.012, .leather)
@@ -210,10 +200,7 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Snake bite
-
 private extension SceneDrawing {
-    /// The two examples use the same bend, colour bands and ground position.
     mutating func stillSnake(_ base: V3, scale s: Float = 1) {
         func curve(_ i: Int) -> V3 {
             let u = Float(i) / 26
@@ -269,7 +256,6 @@ extension SceneDrawing {
         careCross([1.24, 0.529, -0.421], size: 0.429, .porcelain)
         box([1.24, 0.172, -0.059], [0.294, 0.341, 0.043], .sky, radius: 0.015)
         for x: Float in [0.947, 1.533] { box([x, 0.29, -0.059], [0.179, 0.132, 0.041], .blue) }
-        // The ambulance leaves the hospital after the call. The bitten person does not travel to it.
         let van = V3(1.24, 0, 0.3 + 0.46 * phase(t, 0.62, 0.958))
         box(van + [0, 0.274, -0.055], [0.394, 0.348, 0.46], .porcelain, radius: 0.034)
         box(van + [0, 0.201, 0.224], [0.378, 0.203, 0.17], .porcelain, radius: 0.041)
@@ -283,14 +269,12 @@ extension SceneDrawing {
             }
         }
         contact([van.x, 0, van.z], width: 0.55, depth: 0.79)
-        // The hospital and phone are visible at the first frame. No symptoms or delay are required.
         for f: Float in [-1, 1] {
             let p = V3(-0.91, 0.054, 0.504)
             rod(p + [-0.126, 0, f * 0.117], p + [0.075, 0, 0], radius: 0.038, .amber)
         }
     }
 
-    /// The person lies still. A breathing movement and the rails show what stays supported.
     mutating func snakeSupport(_ t: Float) {
         floorSlab(width: 3.319, depth: 2.441)
         let pose = simd_quatf(simd_float3x3(columns: (-careFront, -careRight, careUp)))
@@ -325,8 +309,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Two loose halves move apart in the gap between the pads. They can lift only
-    /// after both lower ends have cleared the supported wrist.
     mutating func snakeClasp(_ t: Float) {
         floorSlab(width: 2.998, depth: 1.942)
         let wrist = V3(0.471, 0.461, 0)
@@ -413,12 +395,9 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Tick bite
-
 extension SceneDrawing {
     mutating func tickAllergy(_ t: Float, alternate: Bool) {
         floorSlab(width: 3.58, depth: 2.122)
-        // Each example has the call option from the start. The other sign is not a prerequisite.
         careSheet([-0.78, 0.124, 0.01], width: 1.333, depth: 1.686)
         carePhone([0.992, 0, 0.008], scale: 1.064, progress: phase(t, 0, 0.913))
         let center = V3(-0.783, 0.129, -0.073)
@@ -435,7 +414,6 @@ extension SceneDrawing {
                 for side: Float in [-1, 1] {
                     d.rod(branch + [0, 0.105, 0], branch + [side * 0.075, 0.084, 0.13], radius: 0.024, .sky)
                 }
-                // Trace the outer lung contours. Keep the full airway clear of moving objects.
                 func outline(_ index: Int) -> V3 {
                     let a = Float(index) * .pi / 12
                     return branch + rotation.act([0.187 * cos(a), 0.022, 0.352 * sin(a)])
@@ -448,8 +426,6 @@ extension SceneDrawing {
             }
         }
         group(visible: alternate) { d in
-            // The child is already limp. Keep the head tilted and arms loose on the illustration.
-            // No shake, lift or response test is implied by playback.
             let neck = center + [0, 0.182, 0.057]
             let tilt = simd_quatf(angle: 0.593, axis: careUp)
             let head = neck + tilt.act([0, 0.054, -0.306])
@@ -475,7 +451,6 @@ extension SceneDrawing {
     }
 
     mutating func tickTips(_ t: Float) {
-        // Share the exact joint and jaw geometry with the next step. Stop before the lift.
         tickLift(0.33 * t)
         let gap = 0.122 * (1 - phase(0.33 * t, 0.06, 0.33))
         for side: Float in [-1, 1] {
@@ -551,7 +526,6 @@ extension SceneDrawing {
                 }
             }
         }
-        // Two sample appearances share a position on the observation strip. Neither predicts a diagnosis.
         let arrival = phase(t, 0.096, 0.942)
         box([0.277, 0.025, 0.664], [2.931, 0.042, 0.128], .slate)
         box([-0.064, 0.053, 0.66], [0.912, 0.035, 0.076], .sky)
@@ -578,7 +552,6 @@ extension SceneDrawing {
     mutating func tickInspection(_ t: Float) {
         floorSlab(width: 4.947, depth: 1.117)
         let slide = phase(t, 0.014, 0.429)
-        // A second, unfastened garment layer moves away from a clothed adult.
         let adult = V3(-0.762, 1.206, 0)
         let neutral = trailHeading(0)
         recoveryTorso(adult, neutral, .teal)
@@ -634,7 +607,6 @@ extension SceneDrawing {
         let hem = 1.336 - travel * 0.604
         cylinder(foot + careUp * (hem + 0.432), radius: 0.251, height: 0.864, .sand)
         cylinder(foot + careUp * (hem + 0.031), radius: 0.261, height: 0.062, .brass)
-        // A fixed front cutaway shows the hem passing inside the opening.
         for j in 0 ..< 21 {
             let a = 0.733 + Float(j) * (2 * .pi - 1.466) / 20
             let frame = trailHeading(a)
@@ -659,8 +631,6 @@ extension SceneDrawing {
         }
     }
 }
-
-// MARK: - Missing child
 
 private extension SceneDrawing {
     mutating func searchPool(_ p: V3) {
@@ -754,7 +724,6 @@ extension SceneDrawing {
             d.rod([-0.031, 0.421, 0.225], [-0.031 + span, 0.421, 0.225], radius: 0.028, .gold)
             d.ball([-0.031 + span, 0.421, 0.225], V3(repeating: 0.119), .amber)
         }
-        // The staff member adds a contact plane even when hidden. Keep the same support for the car.
         group(visible: alternate) { $0.trailWalker([-0.611, 0, -0.354], 1.475, .teal, look: 0.681 * t) }
     }
 
@@ -775,7 +744,6 @@ extension SceneDrawing {
         for j in 0 ..< 24 { rod(ring(j), ring(j + 1), radius: 0.026, .brass) }
         rod(lens + [-0.239, 0, 0.219], lens + [-0.51, 0, 0.481], radius: 0.057, .graphite)
         carePhone([0.968, 0, 0.02], scale: 1.17, progress: phase(t, 0, 0.95))
-        // The phone is present throughout, independent of the lens position.
         let r = 0.373 + 0.29 * phase(t, 0.072, 0.85)
         for f: Float in [-1, 1] {
             rod([0.968 + f * r, 0.056, 0.581], [0.968 + f * r, 0.056, -0.435], radius: 0.018, .gold)

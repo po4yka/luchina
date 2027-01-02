@@ -21,7 +21,6 @@ struct FunctionEntry: TimelineEntry {
     let target: PublicFunction
 }
 
-/// The widget has no data of the user. It shows only the selected function, so it never needs a new timeline.
 struct FunctionProvider: AppIntentTimelineProvider {
     func placeholder(in _: Context) -> FunctionEntry { FunctionEntry(date: .now, target: .urgent) }
     func snapshot(for configuration: FunctionWidgetConfiguration, in _: Context) async -> FunctionEntry { FunctionEntry(date: .now, target: configuration.target) }
@@ -72,7 +71,6 @@ struct FunctionControlConfiguration: ControlConfigurationIntent {
     @Parameter(title: LocalizedStringResource("Function", table: "System"), default: .urgent) var target: PublicFunction
 }
 
-/// A control for Control Center, the lock screen and the Action button.
 struct FunctionControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(kind: "function.control", intent: FunctionControlConfiguration.self) { configuration in

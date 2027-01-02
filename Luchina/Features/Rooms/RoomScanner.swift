@@ -60,13 +60,11 @@ extension ScannedRoom.Item.Kind {
         case .fireplace: self = .fireplace
         case .television: self = .television
         case .stairs: self = .stairs
-        // A box without a better name.
         @unknown default: self = .storage
         }
     }
 }
 
-/// The state of a walk through one or more rooms. It has no camera, so tests can run it.
 @Observable @MainActor
 final class RoomScan {
     enum Problem: Equatable, Sendable {
@@ -87,9 +85,7 @@ final class RoomScan {
     }
 
     private(set) var stage = Stage.waiting
-    /// A new camera session starts for each value. Its rooms have no known position to the earlier rooms.
     private(set) var session = 0
-    /// One list of rooms for each camera session.
     private var walks: [[RoomParts]] = [[]]
     private var current: RoomParts?
 
@@ -98,7 +94,6 @@ final class RoomScan {
         set { current?.use = newValue }
     }
 
-    /// The finished rooms and the room on the screen.
     var rooms: [ScannedRoom] {
         var walks = walks
         if let current { walks[walks.count - 1].append(current) }
@@ -107,7 +102,6 @@ final class RoomScan {
 
     var preview: ScannedRoom? { current.flatMap { ScannedRoom.rooms(from: [$0]).first } }
 
-    /// Without LiDAR there is no question about the camera.
     func open(supported: Bool, access: () async -> Bool) async {
         guard stage == .waiting else { return }
         guard supported else { return stage = .unsupported }
@@ -128,7 +122,6 @@ final class RoomScan {
         stage = .failed(problem)
     }
 
-    /// The urgent guides cover the scanner, so the camera stops. The finished rooms stay.
     func interrupt() {
         guard [.scanning, .processing, .found].contains(stage) else { return }
         if let current { walks[walks.count - 1].append(current) }
@@ -136,7 +129,6 @@ final class RoomScan {
         stage = .failed(.other)
     }
 
-    /// Keeps the room and continues in the same space.
     func nextRoom() {
         guard stage == .found, let current else { return }
         walks[walks.count - 1].append(current)
@@ -144,7 +136,6 @@ final class RoomScan {
         stage = .scanning
     }
 
-    /// Drops the room on the screen. After a failure the camera session starts again.
     func again() {
         current = nil
         if case .failed = stage {
@@ -155,8 +146,6 @@ final class RoomScan {
     }
 }
 
-/// Scans one or more rooms with LiDAR. Show it as a full-screen cover over an unlocked plan.
-/// `finish` saves the rooms and returns false if it could not. `draw` offers a manual way if the iPhone or the user does not allow a scan.
 struct RoomScanner: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -164,13 +153,11 @@ struct RoomScanner: View {
     @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session
     var draw: (() -> Void)?
-    /// The number of rooms that the plan can still keep.
     var limit = ScannedRoom.countLimit
     let finish: ([ScannedRoom]) -> Bool
     @State private var scan = RoomScan()
     @State private var notSaved = false
 
-    /// RoomPlan needs LiDAR.
     static var isSupported: Bool { RoomCaptureSession.isSupported }
 
     var body: some View {
@@ -214,7 +201,6 @@ struct RoomScanner: View {
         case let .failed(problem):
             message(app.text("The scan did not finish", table: "Rooms"), "exclamationmark.triangle.fill", text(problem)) {
                 if scan.rooms.count < limit { Button(app.text("Scan again", table: "Rooms")) { scan.again() }.buttonStyle(.borderedProminent) }
-                // The drawing closes the scanner, so it must not take the place of finished rooms.
                 if scan.rooms.isEmpty { drawButton } else { saveButton }
             }
         case .scanning, .processing, .found:
@@ -222,7 +208,6 @@ struct RoomScanner: View {
                 .ignoresSafeArea(edges: .horizontal)
                 .accessibilityLabel(app.text("Camera with the room outline", table: "Rooms"))
                 .safeAreaInset(edge: .bottom) {
-                    // With the largest text, the buttons can need more than one screen.
                     ViewThatFits(in: .vertical) {
                         controls
                         ScrollView { controls }
@@ -308,7 +293,6 @@ extension ScannedRoom {
         name.trimmed.isEmpty ? use?.title(app) ?? app.text("Room", table: "Rooms") : name
     }
 
-    /// The size and the number of doors and windows.
     func summary(_ app: AppLocale) -> String {
         let area = area.formatted(.number.precision(.fractionLength(0 ... 1)).locale(app.locale))
         return [app.text("Area: \(area) m²", table: "Rooms"), app.text("Doors: \(surfaces.count { $0.kind == .door })", table: "Rooms"),
@@ -364,10 +348,8 @@ extension ScannedRoom.Item.Kind {
     }
 }
 
-/// The camera view of RoomPlan. No image leaves it: the app gets only the measured parts.
 private struct RoomCamera: UIViewRepresentable {
     let scan: RoomScan
-    /// The view updates when it changes.
     let stage: RoomScan.Stage
 
     func makeCoordinator() -> Coordinator { Coordinator(scan) }
@@ -383,7 +365,6 @@ private struct RoomCamera: UIViewRepresentable {
         let running = stage == .scanning
         guard running != context.coordinator.running else { return }
         context.coordinator.running = running
-        // The camera session continues between rooms, so all rooms of one walk have the same origin.
         if running { view.captureSession.run(configuration: RoomCaptureSession.Configuration()) } else { view.captureSession.stop(pauseARSession: false) }
     }
 
@@ -412,7 +393,6 @@ private struct RoomCamera: UIViewRepresentable {
 
     struct Failure: Error { let problem: RoomScan.Problem }
 
-    /// RoomPlan does not promise a thread for these calls. The delegate protocol needs `NSCoding`, but nothing encodes this object.
     @objc(LuchinaRoomReceiver) final class Receiver: NSObject, RoomCaptureViewDelegate, Sendable {
         private let report: @Sendable (Result<RoomParts, Failure>) -> Void
 

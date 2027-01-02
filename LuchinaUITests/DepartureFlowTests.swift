@@ -35,7 +35,6 @@ final class DepartureFlowTests: XCTestCase {
         text(id).typeText(value)
     }
 
-    /// Selects an option of a picker that opens a list. The first option is “Not selected”.
     private func select(_ index: Int, in id: String) {
         find(text(id))
         text(id).tap()
@@ -59,11 +58,9 @@ final class DepartureFlowTests: XCTestCase {
         select(1, in: "departure.limit")
         find(text("departure.excludesHeight"))
         capture("time")
-        // The present time of the runner decides if the departure is in time.
         find(text("departure.latest"))
         XCTAssertFalse(text("departure.turnaround").exists)
         capture("sunset")
-        // The present time is not an entered time.
         for _ in 0 ..< 3 { app.swipeDown() }
         select(3, in: "departure.limit")
         find(text("departure.noDeadline"))
@@ -80,10 +77,7 @@ final class DepartureFlowTests: XCTestCase {
             select(1, in: "departure.limit")
             find(text("departure.denied"))
             capture("\(locale) denied")
-            // The limit is above the permission message. The next search scrolls down.
             let limit = text("departure.limit")
-            // XCTest can report a button under the status bar as hittable. A tap there
-            // scrolls the form to the top instead of opening the picker.
             let top = app.navigationBars.firstMatch.frame.maxY
             for _ in 0 ..< 8 {
                 if limit.exists && limit.frame.midY > top { break }

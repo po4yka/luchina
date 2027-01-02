@@ -11,7 +11,6 @@ extension Tool {
 }
 
 struct StormView: View {
-    /// The core rejects a longer delay.
     private static let limit = Duration.seconds(120)
 
     @Environment(\.appLocale) private var app
@@ -80,7 +79,6 @@ struct StormView: View {
                     }
                 }
             }
-            // With large text, the result is below the screen.
             .onChange(of: delay) { _, new in if new != nil { proxy.scrollTo("distance") } }
         }
         .navigationTitle(app.text("Distance to a storm", table: "Storm"))

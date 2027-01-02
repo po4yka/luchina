@@ -56,7 +56,6 @@ import Testing
 
     @Test func theListenerAcceptsSilenceWithoutMovingCloser() {
         let pause = parts(.listeningPause, 0.5, true)
-        // The amber cuffs stay visible even with no speech.
         func speechBars(_ pose: [Part]) -> Int {
             pose.filter { $0.tint == .amber && $0.shape == .ball && $0.size.x == 0.035 }.count
         }
@@ -86,7 +85,6 @@ import Testing
         func count(_ t: Float, later: Bool) -> Int {
             parts(.secondLine, t, later).filter { $0.size.x == 1.24 }.count
         }
-        // The clock on the right has a hand in the same color as the first call.
         func callBars(_ t: Float, later: Bool) -> Int {
             parts(.secondLine, t, later).filter {
                 $0.center.x < 0 && $0.tint == .clay && $0.size.x == 0.069

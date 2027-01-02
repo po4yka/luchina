@@ -25,7 +25,6 @@ import Testing
                 #expect(abs(b.x - (onOtherSide ? -1.36 : 1.16)) < 0.001)
             }
             if frame == 0 || frame == 80 { #expect(simd_distance(a, b) < 0.001) }
-            // The detour costs time. The direct way is complete before the second crossing starts.
             if frame == 40 { #expect(a.z < -0.48 && b.z > 1) }
         }
         #expect(crossings == 2)
@@ -39,7 +38,6 @@ import Testing
             let driver = try #require(points(d, .amber, V3(0.241, 0.31, 0.191) * 0.9).first)
             #expect(abs(screen.x - rear.x - 2.212) < 0.0001)
             #expect(abs(driver.x - rear.x - 1.461) < 0.0001)
-            // No handset symbol is left in this scene.
             #expect(!d.parts.contains { $0.visible && $0.tint == .amber && abs($0.size.x - 0.098 * 0.574) < 0.0001 })
         }
     }

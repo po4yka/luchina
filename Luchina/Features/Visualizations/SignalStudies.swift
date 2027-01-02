@@ -83,7 +83,6 @@ extension SceneDrawing {
         for i in -4 ..< 4 { rod(point(i), point(i + 1), radius: 0.029, tint) }
     }
 
-    /// A spare sheet unfolds along its long edge. Clothing that keeps a person warm stays on.
     mutating func brightCloth(_ p: V3, spread: Float) {
         box(p + up * 0.017, [0.48, 0.034, 0.86], .clay, radius: 0.012)
         let hinge = p + V3(0.24, 0.037, 0)
@@ -290,7 +289,6 @@ extension SceneDrawing {
         }
     }
 
-    // A timeline, never a flashing light, sound generator or real-time timer.
     mutating func signalCadence(_ t: Float, alternate: Bool) {
         campPlot(.slate, width: 4.69)
         group(visible: !alternate) { d in

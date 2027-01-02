@@ -14,8 +14,6 @@ private extension SceneProfile {
     ])
 }
 
-/// A motion diagram. The bands indicate the volume of the chest. The limb endpoints
-/// come from the clothed figure. They do not depend on the dimensions of the meshes.
 extension SceneDrawing {
     private mutating func shaft(_ a: V3, _ b: V3, _ width: Float) {
         let link = b - a
@@ -93,8 +91,6 @@ extension SceneDrawing {
         shaft(shoulder, elbow, 0.081)
         ball(shoulder, V3(repeating: 0.128), .amber)
         ball(elbow, V3(repeating: 0.095), .amber)
-        // Keep the radius on the thumb side of the wrist as the palm turns down.
-        // Offset the middle of the radius so it can pass around the ulna.
         let forearm = wrist - elbow
         let axis = simd_normalize(forearm)
         let radial = simd_normalize(thumbSide - axis * simd_dot(thumbSide, axis))

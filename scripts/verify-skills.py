@@ -75,7 +75,6 @@ def check_source(name, entry):
 
 
 def check_skill(folder, entry, files):
-    # The project uses single-line name and description fields in YAML frontmatter.
     text = (folder / "SKILL.md").read_text(encoding="utf-8")
     header, separator, body = text[4:].partition("\n---\n")
     if not text.startswith("---\n") or not separator or not body.strip():

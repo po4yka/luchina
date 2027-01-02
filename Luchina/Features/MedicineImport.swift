@@ -52,22 +52,18 @@ enum CameraAccess {
     case ready, refused, missing
 
     @MainActor static var current: CameraAccess {
-        // The simulator reports a source type for a camera that it does not have.
         guard UIImagePickerController.isSourceTypeAvailable(.camera), AVCaptureDevice.default(for: .video) != nil else { return .missing }
         return [.denied, .restricted].contains(AVCaptureDevice.authorizationStatus(for: .video)) ? .refused : .ready
     }
 }
 
-/// The two sources of a package photo. Use it as rows of a form.
 struct PackagePhotoButtons: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @Environment(\.scenePhase) private var phase
     @Environment(\.openURL) private var openURL
     let photoID: String
-    /// Explains why the camera does not work before the user tries it.
     var showsAccess = false
-    /// Opens the camera without another tap.
     var startsCamera = false
     let load: (PhotoInput.Source) -> Void
     @State private var selection: PhotosPickerItem?
@@ -84,7 +80,6 @@ struct PackagePhotoButtons: View {
                 .task {
                     guard startsCamera, !started else { return }
                     started = true
-                    // SwiftUI can ignore the camera while the form still moves in.
                     try? await Task.sleep(for: .milliseconds(500))
                     guard !Task.isCancelled else { return }
                     await scan()
@@ -139,7 +134,6 @@ struct PackagePhotoButtons: View {
     }
 }
 
-/// The simulator has no camera. A UI test gives the path of a synthetic label.
 enum LabelStandIn {
     static var photo: Data? {
         #if DEBUG && targetEnvironment(simulator)
@@ -226,7 +220,6 @@ private struct LabelReview: View {
                 photo = prepared
                 candidates = try await LabelRecognition.candidates(prepared)
             } catch {
-                // Manual entry and an explicitly selected image remain available without OCR.
                 candidates = []
             }
         }
@@ -241,7 +234,6 @@ struct MedicineImage: View {
     private static let height = 160.0
 
     var body: some View {
-        // The place stays the same while the photo opens. Each letter in the editor draws this view again, so the photo opens one time.
         Group {
             if let image { Image(decorative: image, scale: 1).resizable().scaledToFit() } else { Color.clear }
         }
@@ -250,7 +242,6 @@ struct MedicineImage: View {
         .accessibilityElement()
         .accessibilityAddTraits(.isImage)
         .accessibilityLabel(app.text("Label photos")).privacySensitive()
-        // A narrow photo can be three times as high as wide.
         .task(id: photo.id) {
             let opened = await LabelRecognition.image(photo.jpeg, size: Int(Self.height * scale * 3))
             if !Task.isCancelled { image = opened }
@@ -298,7 +289,6 @@ struct PhotoViewer: View {
     }
 }
 
-/// Takes one photo with the camera of iOS. The app gets the photo in memory.
 struct PackageCamera: UIViewControllerRepresentable {
     let finish: (Result<Data?, any Error>) -> Void
 

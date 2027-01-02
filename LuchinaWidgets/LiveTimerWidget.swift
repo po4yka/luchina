@@ -2,7 +2,6 @@ import ActivityKit
 import SwiftUI
 import WidgetKit
 
-/// The timer of a tool on the lock screen and in the Dynamic Island.
 struct LiveTimerWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: LiveTimerAttributes.self) { context in
@@ -25,7 +24,6 @@ struct LiveTimerWidget: Widget {
     }
 }
 
-/// The parts of a timer. After the end, no part shows a running time.
 @MainActor
 struct LiveTimerFace {
     let state: LiveTimerAttributes.ContentState
@@ -73,7 +71,6 @@ struct LiveTimerView: View {
             if let note = state.note { Text(verbatim: note).font(.footnote).foregroundStyle(.secondary) }
         }
         .minimumScaleFactor(0.6)
-        // iOS cuts a view that is higher than 160 points.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .environment(\.locale, Locale(identifier: state.locale))
         .environment(\.timeZone, state.timeZone)

@@ -3,32 +3,26 @@ import AVFoundation
 import RealityKit
 import SwiftUI
 
-/// Measures the distance between two points that the user puts on the container. It keeps no image and no map of the room.
 @MainActor @Observable
 final class PointMeasurer: NSObject, @MainActor ARSessionDelegate {
     enum Status: CaseIterable {
         case starting, ready, tooFast, unclear, interrupted, denied, unsupported, failed
-        /// The camera cannot be used now. The screen then shows the reason and not the camera.
         var isBlocked: Bool { [.denied, .unsupported, .failed].contains(self) }
     }
 
     private(set) var status = Status.starting
     private(set) var first: SIMD3<Float>?
     private(set) var second: SIMD3<Float>?
-    /// The surface point in the middle of the screen.
     var aim: SIMD3<Float>?
     private(set) var view: ARView?
     @ObservationIgnored private var isWanted = false
     @ObservationIgnored private var lastAim = TimeInterval.zero
     @ObservationIgnored private let marks = AnchorEntity(world: .zero)
 
-    /// Uses only the vertical part of the distance. A straight line along a curved or slanted wall is longer than the height.
     var isVertical = false
 
-    /// The distance to the second point, or to the middle of the screen before the user puts that point.
     var centimetres: Double? {
         guard let first, let end = second ?? aim else { return nil }
-        // The y axis of ARKit follows gravity.
         if isVertical { return Double(abs(first.y - end.y)) * 100 }
         return Double(simd_distance(first, end)) * 100
     }
@@ -56,7 +50,6 @@ final class PointMeasurer: NSObject, @MainActor ARSessionDelegate {
         guard ARWorldTrackingConfiguration.isSupported else { status = .unsupported; return }
         Task {
             let allowed = await AVCaptureDevice.requestAccess(for: .video)
-            // The user can leave the screen before the answer.
             guard isWanted else { return }
             guard allowed else { status = .denied; return }
             let view = view ?? ARView(frame: .zero, cameraMode: .ar, automaticallyConfigureSession: false)
@@ -89,7 +82,6 @@ final class PointMeasurer: NSObject, @MainActor ARSessionDelegate {
     }
 
     func update(_ next: Status) {
-        // After an interruption the iPhone can be in a different place, so an old point is wrong.
         if next == .interrupted || next == .failed { aim = nil; reset() }
         status = next
     }
@@ -98,7 +90,6 @@ final class PointMeasurer: NSObject, @MainActor ARSessionDelegate {
         let configuration = ARWorldTrackingConfiguration()
         configuration.worldAlignment = .gravity
         configuration.planeDetection = [.horizontal, .vertical]
-        // LiDAR adds real depth to surfaces without details. The measurement also works without it.
         if ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh) { configuration.sceneReconstruction = .mesh }
         aim = nil
         reset()
@@ -148,7 +139,6 @@ private struct CameraPicture: UIViewRepresentable {
     func updateUIView(_: ARView, context _: Context) {}
 }
 
-/// Asks for two points for each size and gives the confirmed values to the form.
 struct ContainerCamera: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -195,7 +185,6 @@ struct ContainerCamera: View {
             let layout = wide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             layout {
                 picture.frame(minHeight: wide ? nil : proxy.size.height * 0.35)
-                // The text scrolls only if it does not fit, so the picture is as large as possible.
                 panel.frame(maxWidth: wide ? proxy.size.width / 2 : .infinity).layoutPriority(1)
             }
         }

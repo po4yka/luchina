@@ -6,7 +6,6 @@ private let east = V3(1, 0, 0)
 private let south = V3(0, 0, 1)
 
 extension SceneDrawing {
-    // At landscape scale, turn the head and trunk above planted boots.
     func trailHeading(_ a: Float) -> simd_quatf { simd_quatf(angle: a, axis: skyward) }
 
     mutating func trailWalker(_ p: V3, _ h: Float, _ tint: SceneTint, yaw: Float = 0, look: Float = 0) {
@@ -43,7 +42,6 @@ extension SceneDrawing {
             d.ball([-0.21, 0.19, 0.18], [0.57, 0.61, 0.72], .graphite)
             d.ball([0.98, 0, 0.16], [2.17, 0.072, 1.93], .sand)
         }
-        // The layer spreads from the boots. The traveler's position never changes.
         let w = 0.44 + 1.16 * phase(t, 0.1, 0.54)
         box(p + [0, 0.034, 0], [w, 0.068, w * 0.82], .teal, radius: 0.02)
         trailWalker(p + [0, 0.068, 0], 1.39, .blue, look: alternate ? 0 : -0.55 * (1 - t))
@@ -108,8 +106,6 @@ extension SceneDrawing {
         }
     }
 
-    // Solve in the vertical section through the drop. Acceleration on the fly is the
-    // projection of gravity along its slope. Keep the outgoing velocity at the eave.
     func flyDrop(_ time: Float, hit: Float) -> SIMD2<Float> {
         let slope: Float = 0.75
         let y = 1.73 - slope * hit
@@ -143,7 +139,6 @@ extension SceneDrawing {
                 rod(hem, peg, radius: 0.016, .gold)
                 cylinder(peg, radius: 0.034, height: 0.145, .slate)
             }
-            // Each lane has a different contact point and a single, continuous path.
             for i in 0 ..< 9 {
                 let f = Float(i)
                 let hit = 0.19 + Float(i % 3) * 0.3
@@ -167,7 +162,6 @@ extension SceneDrawing {
             box([s * 1.646, 0.529, 0.355], [0.711, 1.058, 1.974], .porcelain, radius: 0.093)
             ball([s * 1.62, 0.973 + dig * 0.122, 0.32], [0.724, 0.32 + dig * 0.37, 1.68], .silver)
         }
-        // The cut advances from the near face to the back. The roof and trunk carry no moving parts.
         for i in 0 ..< 8 {
             let h = 1.007 - 0.934 * phase(dig, Float(i) * 0.084, 0.41 + Float(i) * 0.084)
             box([0, 0.5 * h, 1.216 - Float(i) * 0.245], [2.624, h, 0.25], .silver, radius: 0.018)

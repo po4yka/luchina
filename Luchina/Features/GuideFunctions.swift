@@ -1,10 +1,8 @@
 import SwiftUI
 
-/// A function of the app that does the action of a guide step.
 enum GuideFunction: String, CaseIterable {
     case exchange, sharing, contactTimes, communication, satellite
 
-    /// The zero-based steps that describe the function. `GuideFunctionTests` compares them with the bundled guides.
     static let steps: [String: [Int: [GuideFunction]]] = [
         "trusted-iphones": [1: [.exchange], 2: [.exchange], 3: [.exchange], 4: [.exchange], 5: [.exchange], 6: [.exchange], 7: [.exchange]],
         "nearby-messengers": [3: [.exchange]],
@@ -39,11 +37,9 @@ enum GuideFunction: String, CaseIterable {
     }
 
     func detail(_ app: AppLocale) -> String {
-        // This function sends only books and bulletins, not the files of the step.
         self == .sharing ? app.text("Give books and bulletins to other iPhones without internet", table: "Sharing") : app.text("Open in Luchina", table: "Experience")
     }
 
-    /// The Family tab shows these functions, because it locks and covers private screens. Knowledge does not.
     var isPrivate: Bool {
         switch self {
         case .exchange, .contactTimes, .communication: true
@@ -63,7 +59,6 @@ enum GuideFunction: String, CaseIterable {
 }
 
 extension EnvironmentValues {
-    /// Opens a private function in the Family tab. Without a value, such as in Urgent or above another screen, a guide has no links to functions.
     @Entry var openFunction: ((GuideFunction) -> Void)?
 }
 
@@ -78,7 +73,6 @@ struct GuideFunctionLinks: View {
             ForEach(GuideFunction.steps[guide]?[step] ?? [], id: \.self) { function in
                 Group {
                     if function.isPrivate {
-                        // The tint makes the detail text too light.
                         Button { open(function) } label: { label(function) }.tint(.primary)
                     } else {
                         NavigationLink { function.screen(app) } label: { label(function) }

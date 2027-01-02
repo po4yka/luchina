@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-/// The skeleton of a skinned person. The rest pose faces positive Z with the soles at Y = 0.
-/// The file comes from the generator of the model, so that the app and the mesh use the same joints.
 struct BodyRig {
     private struct File: Decodable {
         struct Joint: Decodable {
@@ -20,7 +18,6 @@ struct BodyRig {
         let shapes: [String: Shape]
     }
 
-    /// A shape of the mesh that keeps the volume of a bent joint. The curve gives its weight for an angle in degrees.
     struct Shape {
         let joint: Int
         let axis: V3
@@ -38,9 +35,7 @@ struct BodyRig {
 
     let names: [String]
     let parents: [Int]
-    /// The transform of each joint relative to its parent at rest.
     let local: [(translation: V3, rotation: simd_quatf)]
-    /// The position and turn of each joint in the space of the model at rest.
     let rest: [(position: V3, rotation: simd_quatf)]
     let shapes: [String: Shape]
     private let index: [String: Int]
@@ -83,7 +78,6 @@ struct BodyRig {
 
     func position(_ name: String) -> V3 { rest[joint(name)].position }
 
-    /// The directions of the hand at rest.
     func palm(_ side: BodyPose.Side) -> (fingers: V3, normal: V3) {
         let s = side.suffix
         let fingers = simd_normalize(position("finger3-1" + s) - position("wrist" + s))
@@ -91,7 +85,6 @@ struct BodyRig {
         return (fingers, simd_normalize(simd_cross(across, fingers)) * side.sign)
     }
 
-    /// The bundled people, or nothing if a file is missing or damaged. An example then has no story.
     static let bundled: (adult: BodyRig, child: BodyRig, infant: BodyRig)? = {
         func load(_ name: String) -> BodyRig? {
             Bundle.main.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }.flatMap { try? BodyRig(json: $0) }
@@ -100,7 +93,6 @@ struct BodyRig {
         return (adult, child, infant)
     }()
 
-    /// Only a story and its people use these models, and there is no story without them.
     private static var people: (adult: BodyRig, child: BodyRig, infant: BodyRig) {
         guard let bundled else { preconditionFailure("A story started without the body models") }
         return bundled
@@ -109,63 +101,47 @@ struct BodyRig {
     static var child: BodyRig { people.child }
     static var infant: BodyRig { people.infant }
 
-    /// The size of the trunk and the limbs, as a part of the adult.
     var scale: Float { position("neck01").y / 1.457 }
 }
 
-/// A pose by its contacts. State where the hands and feet are. The joints between them follow.
 struct BodyPose {
     static let level = simd_quatf(real: 1, imag: .zero)
 
     enum Side: CaseIterable {
         case left, right
         var suffix: String { self == .left ? "_L" : "_R" }
-        /// The left side of a person who faces positive Z is at positive X.
         var sign: Float { self == .left ? 1 : -1 }
     }
 
     struct Hand {
-        /// The center of the wrist in the scene.
         var wrist: V3
-        /// The direction from the wrist to the middle knuckle.
         var fingers: V3
-        /// The direction out of the palm.
         var palm: V3
-        /// The elbow bends to this side.
         var elbow: V3
-        /// The bend of the thumb and the four fingers in radians for each joint. Zero is the open hand at rest.
         var curl: SIMD8<Float> = .zero
-        /// The angle between adjacent fingers, added to the rest pose.
         var spread: Float = 0
-        /// The turn of the thumb from its place before the palm to the side of the index finger.
         var thumb: Float = 0
-        /// At 1 the shoulder blade moves back until the elbow is straight. The movement is at most 4 cm.
         var firm: Float = 0
     }
 
     struct Foot {
         var ankle: V3
         var turn = level
-        /// The knee bends to this side.
         var knee: V3
         var toes: Float = 0
     }
 
-    /// The point between the hip joints.
     var hips: V3
     var pelvis = level
     var chest = level
     var head = level
-    /// The angle in radians that the neck leans back from the line between the chest and the head.
     var nod: Float = 0
     var left: Hand
     var right: Hand
     var leftFoot: Foot
     var rightFoot: Foot
-    /// The point that the eyes look at. Without it, they look straight ahead.
     var gaze: V3?
 
-    /// The same pose after a turn about the origin and a shift.
     func placed(_ turn: simd_quatf, _ shift: V3) -> Self {
         func hand(_ hand: Hand) -> Hand {
             var hand = hand
@@ -180,7 +156,6 @@ struct BodyPose {
                     left: hand(left), right: hand(right), leftFoot: foot(leftFoot), rightFoot: foot(rightFoot), gaze: gaze.map { turn.act($0) + shift })
     }
 
-    /// The mirror image: the left side does what the right side did. The body has the same shape on both sides.
     var mirrored: Self {
         func flip(_ v: V3) -> V3 { [-v.x, v.y, v.z] }
         func hand(_ hand: Hand) -> Hand {
@@ -193,7 +168,6 @@ struct BodyPose {
                     left: hand(right), right: hand(left), leftFoot: foot(rightFoot), rightFoot: foot(leftFoot), gaze: gaze.map(flip))
     }
 
-    /// The pose between two poses. A foot or hand with the same place in both does not slide.
     static func mix(_ a: Self, _ b: Self, _ t: Float) -> Self {
         Self(hips: simd_mix(a.hips, b.hips, V3(repeating: t)), pelvis: simd_slerp(a.pelvis, b.pelvis, t),
              chest: simd_slerp(a.chest, b.chest, t), head: simd_slerp(a.head, b.head, t),
@@ -202,14 +176,11 @@ struct BodyPose {
              gaze: a.gaze.flatMap { from in b.gaze.map { simd_mix(from, $0, V3(repeating: t)) } })
     }
 
-    /// Take the hips, the trunk and the legs on the way from one pose to another.
-    /// A kneeling person moves one knee after the other. A foot that stands elsewhere leaves the floor on the way.
     mutating func walk(_ a: Self, _ b: Self, _ t: Float) {
         hips = simd_mix(a.hips, b.hips, V3(repeating: t))
         (pelvis, chest) = (simd_slerp(a.pelvis, b.pelvis, t), simd_slerp(a.chest, b.chest, t))
         (leftFoot, rightFoot) = (.mix(a.leftFoot, b.leftFoot, t), .mix(a.rightFoot, b.rightFoot, t))
         guard t > 0, t < 1 else { return }
-        // Only a person who is near the floor at both ends can kneel there. The test saves the solution of the legs.
         let low = [a, b].allSatisfy { $0.hips.y < 0.62 }
         let rig = BodyRig.adult, from = BodyJoints(a, rig: rig, legsOnly: true), to = BodyJoints(b, rig: rig, legsOnly: true)
         let knees = Side.allCases.map { (from.position("lowerleg01" + $0.suffix), to.position("lowerleg01" + $0.suffix)) }
@@ -224,16 +195,13 @@ struct BodyPose {
         }
     }
 
-    /// The knee that carries the weight stays on its place, while the other side of the pelvis and its knee go up a little.
     private mutating func kneel(_ a: Self, _ b: Self, _ t: Float, knees: [(V3, V3)]) {
         let rig = BodyRig.adult, moves = knees.map { simd_distance($0.0, $0.1) > 0.02 }
-        // The knee that is in front on the way goes first.
         let first = simd_dot(knees[0].0 - knees[1].0, knees[0].1 - knees[0].0) >= 0 ? 0 : 1
         var places: [V3] = [], ankles: [V3] = []
         for (index, side) in Side.allCases.enumerated() {
             let u = moves[0] && moves[1] ? min(1, max(0, index == first ? 2 * t : 2 * t - 1)) : t
             let rise = moves[index] ? 0.03 * sin(.pi * u) : 0
-            // The knee goes to its new place only while it is up.
             let across = moves[index] ? simd_smoothstep(0.22, 0.78, u) : u
             let knee = simd_mix(knees[index].0, knees[index].1, V3(repeating: across)) + [0, rise, 0]
             let start = a[foot: side], end = b[foot: side]
@@ -243,15 +211,12 @@ struct BodyPose {
             ankles.append(knee + simd_normalize(shin) * simd_distance(start.ankle, knees[index].0))
             pelvis = simd_quatf(angle: side.sign * rise / 0.2, axis: pelvis.act([0, 0, 1])) * pelvis
         }
-        // The pelvis turns with the line between the knees, so the hips do not swing to a side.
         func heading(_ left: V3, _ right: V3) -> Float { atan2(right.z - left.z, left.x - right.x) }
         let turn = heading(places[0], places[1]) - simd_mix(heading(knees[0].0, knees[1].0), heading(knees[0].1, knees[1].1), t)
-        // The hip joints are nearer to each other than the knees, so the turn of the pelvis is larger.
         pelvis = simd_quatf(angle: 1.3 * atan2(sin(turn), cos(turn)), axis: [0, 1, 0]) * pelvis
         let rest = Side.allCases.map { rig.position("upperleg01" + $0.suffix) }, middle = (rest[0] + rest[1]) / 2
         let joints = rest.map { pelvis.act($0 - middle) }
         let thighs = [0, 1].map { simd_distance(a.hips + a.pelvis.act(rest[$0] - middle), knees[$0].0) }
-        // Move the hips by the smallest distance that puts both knees one thigh away.
         for _ in 0 ..< 8 {
             var system = simd_float3x3(diagonal: V3(repeating: 0.0005)), error = V3.zero
             for index in [0, 1] {
@@ -267,7 +232,6 @@ struct BodyPose {
         }
     }
 
-    /// A hand on its way does not go farther from the shoulder than the arm is long.
     mutating func keepHandsInReach() {
         let rig = BodyRig.adult, joints = BodyJoints(self, rig: rig)
         for side in Side.allCases {
@@ -290,13 +254,11 @@ struct BodyPose {
 }
 
 extension simd_quatf {
-    /// The same turn after a reflection in the plane X = 0.
     var mirrored: simd_quatf { simd_quatf(ix: imag.x, iy: -imag.y, iz: -imag.z, r: real) }
 }
 
 extension BodyPose.Hand {
     static func mix(_ a: Self, _ b: Self, _ t: Float) -> Self {
-        // Turn the whole hand. Separate directions could become parallel on the way.
         let from = BodyJoints.frame(a.fingers, a.palm), to = BodyJoints.frame(b.fingers, b.palm)
         let turn = simd_slerp(from, to, t)
         return Self(wrist: simd_mix(a.wrist, b.wrist, V3(repeating: t)), fingers: turn.act([1, 0, 0]), palm: turn.act([0, 1, 0]),
@@ -306,7 +268,6 @@ extension BodyPose.Hand {
 }
 
 extension BodyPose.Foot {
-    /// Raise a foot that turns on the way, so that the toes and the heel stay above the floor at zero.
     mutating func clearFloor() {
         let lowest = [V3(0, -0.055, 0.17), V3(0, -0.07, 0.10), V3(0, -0.07, -0.05), V3(0, 0.02, 0.12)].map { turn.act($0).y }.min() ?? 0
         ankle.y += max(0, -ankle.y - lowest)
@@ -318,14 +279,11 @@ extension BodyPose.Foot {
     }
 }
 
-/// The solved joints. `positions` and `turns` are in the scene. `local` goes to the skinned mesh.
 struct BodyJoints {
     private(set) var positions: [V3]
-    /// The turn of each joint from its rest pose.
     private(set) var turns: [simd_quatf]
     private let rig: BodyRig
 
-    /// With `legsOnly`, the trunk, the arms and the head stay at rest. Use it to find a knee.
     init(_ pose: BodyPose, rig: BodyRig, legsOnly: Bool = false) {
         self.rig = rig
         positions = rig.rest.map(\.position)
@@ -339,7 +297,6 @@ struct BodyJoints {
             for side in BodyPose.Side.allCases { leg(side == .left ? pose.leftFoot : pose.rightFoot, side) }
             return
         }
-        // Each vertebra takes a part of the turn between the pelvis and the chest.
         for (step, name) in ["spine05", "spine04", "spine03", "spine02", "spine01"].enumerated() {
             set(name, simd_slerp(pose.pelvis, pose.chest, Float(step + 1) / 5))
         }
@@ -357,14 +314,12 @@ struct BodyJoints {
     }
 
     func position(_ name: String) -> V3 { positions[rig.joint(name)] }
-    /// The place in the scene of a point that moves with a joint. Give the point in the rest pose of the model.
     func point(_ name: String, _ rest: V3) -> V3 {
         let index = rig.joint(name)
         return positions[index] + turns[index].act(rest - rig.rest[index].position)
     }
     func turn(_ name: String) -> simd_quatf { turns[rig.joint(name)] }
 
-    /// The transforms relative to the parents, in the order of the skeleton.
     var local: [(translation: V3, rotation: simd_quatf)] {
         rig.names.indices.map { index in
             let own = turns[index] * rig.rest[index].rotation
@@ -374,7 +329,6 @@ struct BodyJoints {
         }
     }
 
-    /// Set the turn of a joint and place it on its parent.
     private mutating func set(_ name: String, _ turn: simd_quatf) {
         let index = rig.joint(name)
         turns[index] = turn
@@ -389,17 +343,14 @@ struct BodyJoints {
 
     private mutating func follow(_ name: String) { set(name, turns[rig.parents[rig.joint(name)]]) }
 
-    /// Joints without a rule keep the turn of the parent. Parents come before children in the file.
     private mutating func follow() {
         for index in rig.names.indices { place(index) }
     }
 
-    /// The eyes turn to a point, not farther than a person does without the head.
     private mutating func look(at point: V3) {
         let head = turn("head")
         for name in ["eye_L", "eye_R"] {
             var local = head.inverse.act(simd_normalize(point - position(name)))
-            // Lower than this, the lower lid would hide the iris.
             local.y = max(local.y, -0.26 * simd_length(V3(local.x, 0, local.z)))
             local = simd_normalize(local)
             let full = simd_quatf(from: [0, 0, 1], to: local)
@@ -409,7 +360,6 @@ struct BodyJoints {
 
     private mutating func arm(_ hand: BodyPose.Hand, _ side: BodyPose.Side) {
         let s = side.suffix, chest = turn("spine01")
-        // The shoulder girdle goes a little with the arm. A straight reach needs it.
         set("clavicle" + s, chest)
         set("shoulder01" + s, chest)
         set("upperarm01" + s, chest)
@@ -448,26 +398,22 @@ struct BodyJoints {
         }
     }
 
-    /// The turn from the rest pose that gives the hand this direction.
     private func palmTurn(_ hand: BodyPose.Hand, _ side: BodyPose.Side) -> simd_quatf {
         let rest = rig.palm(side)
         return Self.frame(hand.fingers, hand.palm) * Self.frame(rest.fingers, rest.normal).inverse
     }
 
-    /// The first axis is exact. The second one is only as near as possible.
     static func frame(_ first: V3, _ second: V3) -> simd_quatf {
         let x = simd_normalize(first), z = simd_normalize(simd_cross(x, second))
         return simd_quatf(simd_float3x3(columns: (x, simd_cross(z, x), z)))
     }
 
-    /// Bend a chain of two bones. Each bone has a middle joint that takes a part of the twist.
     private mutating func limb(_ names: [String], to goal: V3, bend: V3, end: simd_quatf) {
         let rest = names.map { rig.position($0) }
         let upper = simd_distance(rest[0], rest[2]), lower = simd_distance(rest[2], rest[4])
         let restUpper = simd_normalize(rest[2] - rest[0]), restLower = simd_normalize(rest[4] - rest[2])
         let hinge = simd_cross(restUpper, restLower)
         var target = goal
-        // The joints of one bone are not exactly on a line. Correct the small error that the twist makes.
         for _ in 0 ..< 4 {
             place(rig.joint(names[0]))
             let start = position(names[0]), path = target - start
@@ -504,7 +450,6 @@ struct BodyJoints {
                 let name = "finger\(finger)-\(joint)" + s
                 let bend: simd_quatf
                 if finger == 1 {
-                    // The thumb goes across the palm. Its bend axis is at a right angle to the other fingers.
                     let along = simd_normalize(rig.position("finger1-3" + s) - rig.position("finger1-1" + s))
                     let across = simd_normalize(rig.position("finger5-1" + s) - rig.position("finger2-1" + s))
                     let axis = simd_normalize(simd_cross(along, simd_normalize(rest.normal * 0.55 + across)))

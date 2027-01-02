@@ -1,12 +1,10 @@
 import Network
 import SwiftUI
 
-/// The size of the optional packages that the user plans for. `docs/SPECIFICATION.md` has the budgets.
 enum StorageLevel: String, CaseIterable, Identifiable {
     case essential, personal, prepared, extended, expedition
     var id: Self { self }
 
-    /// The upper limit of the budget. The last level has no limit, so this is the start of its open range.
     var bytes: Int64 {
         switch self {
         case .essential: 500_000_000
@@ -17,7 +15,6 @@ enum StorageLevel: String, CaseIterable, Identifiable {
         }
     }
 
-    /// The free storage for the rest of the budget and for the work of iOS.
     @MainActor static func need(_ level: Self?, used: Int64) -> Int64 { max(0, (level?.bytes ?? 0) - used) + PackageStore.reserve }
 
     func title(_ app: AppLocale) -> String {
@@ -44,7 +41,6 @@ enum StorageLevel: String, CaseIterable, Identifiable {
 enum PreparationStep: CaseIterable {
     case household, contact, point, size, secondPhone, rehearsal
 
-    /// `nil` if the plan is locked, because the app then does not know.
     func isDone(plan: Household?, level: StorageLevel?, rehearsal: Date?) -> Bool? {
         switch self {
         case .household: plan.map { $0.members.count > 1 }
@@ -79,7 +75,6 @@ enum PreparationStep: CaseIterable {
     }
 }
 
-/// The optional setup. The user can do the steps in any order and leave at any time.
 struct PreparationView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -174,7 +169,6 @@ enum RehearsalStep: String, CaseIterable {
 
     static func steps(hasMap: Bool) -> [Self] { allCases.filter { $0 != .map || hasMap } }
 
-    /// The rehearsal is complete only if iOS reports no connection and the user did each step.
     static func canFinish(_ done: Set<String>, hasMap: Bool, offline: Bool?) -> Bool {
         offline == true && steps(hasMap: hasMap).allSatisfy { done.contains($0.rawValue) }
     }
@@ -230,7 +224,6 @@ struct RehearsalView: View {
             }
         }
         .publicMarksAlert($failed)
-        // This reads the state of the connection. It sends nothing.
         .task { for await path in NWPathMonitor() { offline = path.status != .satisfied } }
         .navigationTitle(app.text("Rehearsal", table: "Experience"))
         .navigationBarTitleDisplayMode(.inline)

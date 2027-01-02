@@ -69,7 +69,6 @@ struct SupplyScannerTests {
         #expect(scanner.label.quantities.map(\.amount) == [1.5])
         #expect(scanner.label.dates.map(\.meaning) == [.production, .expiry])
         #expect(scanner.label.dates.last?.readings.count == 2)
-        // The medicine import uses the same text and codes.
         let candidates = try await LabelRecognition.candidates(photo)
         #expect(candidates.contains { $0.isCode && $0.value == SyntheticLabel.code })
         #expect(candidates.contains { !$0.isCode && $0.value == "Test water" })
@@ -97,7 +96,6 @@ struct SupplyScannerTests {
         scanner.finish(LabelReading(codes: [SyntheticLabel.code, "https://example.com"], lines: [LabelLine(text: "Front")]))
         scanner.finish(LabelReading(codes: [SyntheticLabel.code], lines: [LabelLine(text: "EXP 03.04.2027")]))
         #expect(scanner.code == SyntheticLabel.code && scanner.texts == ["Front", "EXP 03.04.2027"])
-        // Two products in one form have no common name.
         scanner.finish(LabelReading(codes: ["96385074"]))
         #expect(scanner.code == nil && scanner.codes.count == 2)
         scanner.reset()

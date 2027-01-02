@@ -44,7 +44,6 @@ import XCTest
             type("1500", into: "water.altitude", in: app)
             XCTAssertTrue(app.reach(element("water.boilDiffers", in: app)), locale)
             attach(app, "Water-boil-\(locale)")
-            // The unit tests check that the other countries have no such row.
             if ["ru-RU", "uk-UA"].contains(locale) {
                 XCTAssertTrue(app.reach(element("water.national", in: app)), locale)
                 attach(app, "Water-national-\(locale)")
@@ -74,7 +73,6 @@ import XCTest
         attach(app, "Water-wait")
         let unknown = app.switches["water.percentUnknown"]
         for _ in 0 ..< 12 where !(unknown.exists && unknown.isHittable) { app.swipeDown() }
-        // Only the top of the label can be above the keyboard. Reach the switch itself.
         XCTAssertTrue(app.reach(unknown))
         let control = unknown.switches.firstMatch
         if control.exists { control.tap() } else { unknown.flip() }

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Reads one book. The app saves neither the pages nor the search text.
 struct BookView: View {
     private enum Phase {
         case opening, damaged
@@ -9,9 +8,7 @@ struct BookView: View {
 
     @Environment(\.appLocale) private var app
     let package: InstalledPackage
-    /// The page to show first. Without it, the book opens at its first page.
     var page: String?
-    /// The text on this page to show first.
     var passage: String?
     @State private var phase = Phase.opening
     @State private var opened: URL?
@@ -38,7 +35,6 @@ struct BookView: View {
         .navigationTitle(package.manifest.title(app))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        // An update deletes the files of the earlier edition, also while the book is open.
         .task(id: package.folder) {
             let folder = package.folder
             guard opened != folder else { return }
@@ -61,7 +57,6 @@ struct BookView: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 Label(app.text("Not reviewed by Luchina. Never use it to calculate a dose.", table: "Books"), systemImage: "info.circle")
                     .font(.footnote)
-                    // The page needs the space more than this line.
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal).padding(.vertical, 6)
@@ -82,7 +77,6 @@ struct BookView: View {
                     Button(app.text("About this book", table: "Books"), systemImage: "info.circle") { showInfo = true }.accessibilityIdentifier("book.info")
                 }
             }
-            // The bar of the reader is at the same place.
             .toolbarVisibility(.hidden, for: .tabBar)
             .onChange(of: textSize) { browser.setTextSize(Int(textSize)) }
             .task(id: words) { await search(reader) }
@@ -157,7 +151,6 @@ struct BookView: View {
         let words = words
         (hits, isSlow) = (nil, false)
         guard !words.isEmpty, (try? await Task.sleep(for: .milliseconds(250))) != nil else { return }
-        // Not a child task: a damaged index can keep the library busy forever, and nothing can stop it.
         Task {
             if let found = await reader.search(words), words == self.words { hits = found }
         }
@@ -165,7 +158,6 @@ struct BookView: View {
     }
 }
 
-/// The origin of a book. Shown before the download and in the reader.
 struct BookFacts: View {
     @Environment(\.appLocale) private var app
     let book: PackageManifest
@@ -175,12 +167,10 @@ struct BookFacts: View {
         LabeledContent(app.text("Published", table: "Packages"), value: book.published)
         LabeledContent(app.text("Language"), value: (book.languages ?? []).map(app.bookLanguage).joined(separator: ", "))
         LabeledContent(app.text("License", table: "Packages"), value: book.license)
-        // Plain text: the app opens no address of a book.
         LabeledContent(app.text("Source", table: "Packages")) { Text(verbatim: book.attribution + "\n" + book.source.absoluteString).textSelection(.enabled) }
     }
 }
 
-/// A text that the license requires beside the book. It stays in its original language.
 private struct BookTextView: View {
     @Environment(\.appLocale) private var app
     let name: String

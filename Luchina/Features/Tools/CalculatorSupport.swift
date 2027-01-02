@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The units of a calculator. The format region selects the first value.
 enum CalculatorUnits: Hashable {
     case metric, us
 
@@ -13,14 +12,12 @@ enum CalculatorUnits: Hashable {
     var temperature: MeasureUnit { self == .us ? .fahrenheit : .celsius }
 }
 
-/// The result of entered text. A blank field is missing and never zero.
 enum CalculatorResult<Value> {
     case missing, invalid
     case value(Value)
 
     var value: Value? { if case let .value(value) = self { value } else { nil } }
 
-    /// An empty optional field is a missing value and not an error.
     static func optional(_ text: String, locale: Locale) -> CalculatorResult<Double?> where Value == Double? {
         if text.isBlank { return .value(nil) }
         return text.number(in: locale).map { .value($0) } ?? .invalid
@@ -42,8 +39,6 @@ private extension String {
 enum Rounding { case down, up }
 
 extension AppLocale {
-    /// The symbol follows the interface language. The format region can have another language.
-    /// The formatter gives the name of a unit alone in place of the symbol, so the text of a value is necessary.
     func symbol(_ unit: MeasureUnit) -> String {
         let formatter = MeasurementFormatter()
         formatter.locale = Locale(identifier: language.rawValue)
@@ -55,14 +50,12 @@ extension AppLocale {
 
     func title(_ text: String, _ unit: MeasureUnit) -> String { "\(text), \(symbol(unit))" }
 
-    /// Rounds only to the side that the caller selects, so the text never shows a better result than the core.
     func rounded(_ value: Double, _ side: Rounding, digits: Int = 0) -> String {
         let scale = pow(10, Double(digits))
         let value = side == .down ? (value * scale + 1e-6).rounded(.down) : (value * scale - 1e-6).rounded(.up)
         return decimal(value / scale, fraction: 0 ... digits)
     }
 
-    /// Converts an SI value of the core to the selected unit.
     func amount(_ value: Double, _ unit: MeasureUnit, from base: MeasureUnit, _ side: Rounding, digits: Int = 0) -> String {
         "\(rounded(convert(value: value, from: base, to: unit) ?? 0, side, digits: digits)) \(symbol(unit))"
     }
@@ -73,7 +66,6 @@ extension AppLocale {
         return "\(low == high ? low : "\(low)–\(high)") \(symbol(unit))"
     }
 
-    /// Whole days or boils. A result below one is not the same as zero.
     func count(_ range: DayRange, isZero: Bool) -> String {
         if isZero { return decimal(0) }
         if range.high == 0 { return text("Less than 1", table: "Calculators") }
@@ -110,7 +102,6 @@ struct CalculatorUnitsPicker: View {
     @Environment(\.appLocale) private var app
     @Binding var units: CalculatorUnits
     let id: String
-    /// Clears the values that have a unit, because the same digits then describe another size.
     let clear: () -> Void
 
     var body: some View {
@@ -129,7 +120,6 @@ struct CalculatorUnitsPicker: View {
     }
 }
 
-/// Shows the value, or the reason why there is none.
 struct CalculatorOutput<Value, Content: View>: View {
     @Environment(\.appLocale) private var app
     let result: CalculatorResult<Value>
@@ -151,7 +141,6 @@ struct CalculatorOutput<Value, Content: View>: View {
     }
 }
 
-/// One result line. At large text sizes the value goes below its name.
 struct CalculatorRow: View {
     let title: String
     let value: String
@@ -173,7 +162,6 @@ struct CalculatorRow: View {
     }
 }
 
-/// The guides and the sources at the end of a calculator.
 struct CalculatorReferences: View {
     @Environment(\.appLocale) private var app
     let id: String
@@ -225,7 +213,6 @@ struct CalculatorField: View {
     let prompt: String
     @Binding var text: String
     let id: String
-    /// The decimal pad has no minus sign for temperatures.
     var signed = false
 
     var body: some View {

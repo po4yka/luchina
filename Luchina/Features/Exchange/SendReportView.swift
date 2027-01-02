@@ -1,7 +1,6 @@
 import MessageUI
 import SwiftUI
 
-/// Sends one saved report after a confirmation, and shows what happened to it.
 struct SendReportView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -70,7 +69,6 @@ struct SendReportView: View {
     }
 }
 
-/// The user selects the recipient and the language. The system composer sends the text only after a confirmation.
 private struct SMSSection: View {
     private struct Recipient: Hashable {
         let id: UUID
@@ -121,7 +119,6 @@ private struct SMSSection: View {
 }
 
 extension AppLocale {
-    /// Text for a person who reads another language.
     func with(_ language: AppLanguage) -> Self {
         guard language != self.language else { return self }
         var value = self

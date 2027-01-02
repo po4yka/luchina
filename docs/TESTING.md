@@ -20,6 +20,7 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
 | `safety` | Digital safety, first aid and personal safety in each interface language | The same |
 | `communication` | The paper communication log in all 28 interface languages and a second region for Russian | The same |
+| `emergency` | Communication, evacuation, gas leaks, food emergencies, injuries and first aid links in search | The same |
 | `search` | All other `SearchFlowTests` | The same |
 | `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
 | `plan` | Inventory, exchange and recovery | The same |
@@ -30,13 +31,38 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `experience` | `ExperienceFlowTests` and `LeavingFlowTests` | The same |
 | `gallery` | Gallery controls, pose comparisons and model sources | The same |
 | `scenes` | All other `VisualizationFlowTests` | The same |
-| `flows` | All other interface test classes, including `PackageFlowTests` | The same |
+| `library` | `BookFlowTests` and `PackageFlowTests` | The same |
+| `flows` | All other interface test classes | The same |
 
 Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the four parts `unit`, `guide-search`, `guide-withdrawals` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
 
 Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because the default pull request jobs run only five interface tests. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
-In a simulator on a virtual machine, such as a CI machine, the people in 3D scenes stand still in their rest pose. The virtual GPU of this machine stops for about 7 seconds when it bends the mesh of a person. The kernel then reports `GPU Timeout Error`. After two reports, macOS stops `SimMetalHost`, the process that draws for the simulator, and the app stops with it. We measured the adult CPR scene on a CI machine on 2027-01-01 and 2027-01-02, with a new start of the simulator for each run. All 17 runs with meshes that bend had a GPU timeout, also without shadows, without pictures on the surfaces, with a plain material, only with the skeleton or only with the shapes. The 4 runs without people or with people that do not bend had no timeout. This is a workaround for the CI machine: we do not know the fault in its virtual GPU. On a Mac, the same scene draws 60 frames per second. Thus CI does not show the poses of people. Unit tests check the poses, and you must check the picture in a simulator on a Mac or on an iPhone.
+In a simulator on a virtual machine, such as a CI machine, the people in 3D scenes stand still in their rest pose. The virtual GPU of this machine stops for about 7 seconds when it bends the mesh of a person. The kernel then reports `GPU Timeout Error`. After two reports, macOS stops `SimMetalHost`, the process that draws for the simulator, and the app stops with it. We measured the adult CPR scene on a CI machine on 2027-01-01 and 2027-01-02, with a new start of the simulator for each run. All 17 runs with meshes that bend had a GPU timeout, also without shadows, without pictures on the surfaces, with a plain material, only with the skeleton or only with the shapes. The 4 runs without people or with people that do not bend had no timeout. This is a workaround for the CI machine: we do not know the fault in its virtual GPU. On a Mac, the same scene draws 60 frames per second. Thus CI does not show the poses of people. Unit tests check the poses, and you must check the picture in a simulator on a Mac or on an iPhone. [Issue 293](https://github.com/po4yka/luchina/issues/293) tracks this runner fault. Each job starts a new simulator. CI runs the tests once. A new crash report that identifies this simulator adds a diagnostic to the failed job. It cannot change the exit status. For each interface test, CI also requires a passing result in the result bundle of that run. Check the uploaded bundle before you report a runner fault.
+
+### Code comments
+
+Run `python3 -B scripts/verify-comments.py --base origin/main` before a pull request.
+Use `--list` for the inventory. The default base is `HEAD` for local edits.
+Set `COMMENT_BASE` for `./scripts/check.sh`. CI compares with the first parent of
+the pull request merge or the previous tip on a push. A missing base fails the check.
+
+Each file can retain only the same or fewer occurrences of each exact comment.
+Removing one cannot pay for another. When a deletion reaches the base branch,
+the next change cannot restore it. The check includes non-ignored new files.
+It covers Swift, Rust, native code, Python, shell, YAML and TOML. It skips the
+vendor tree and imported skill code. It checks local changes to LiteRT-LM
+against the existing copy. Keep the upstream licenses and code intact.
+
+Interpreter lines and the Swift package tools version are instructions. Keep
+the existing inline Python dependency metadata and the import lint directive.
+Python docstrings can supply command help. The scanner treats them and quoted
+data as strings. Review embedded code manually, including JavaScript in Swift.
+The [fridge review](fridge-review.json) covers the full Rust file and its string
+catalog. Remove its remaining comments with the next review of those inputs.
+Use [delete-comment](../.agents/skills/delete-comment/SKILL.md) for each finding.
+See the [core and build](adr/0001-core-and-build.md), [app and data](adr/0002-app-and-data.md),
+[features](adr/0003-feature-decisions.md) and [tests](adr/0004-test-decisions.md) records.
 
 ### 3D guide coverage
 
@@ -237,10 +263,12 @@ Other core tests check invalid coordinates and dates, the poles, ±180° and cal
 [Sky tests](../LuchinaTests/SkyTests.swift) check the local day on a change of the clock, the polar states, the time zone warning, the chart and the names. [Sky flow tests](../LuchinaUITests/SkyFlowTests.swift) open the screens with the plan locked.
 
 - In airplane mode with the plan locked, open each tool in Now → Tools. Refuse each permission and check the explanation. Then allow it in the iPhone settings and check the tool again.
+- In [Spoken announcements](SPEECH.md#spoken-announcements), record a test announcement with and without a speech package. Check the draft before Stop and the complete text after Stop. Play the sound. Try a call, a headset change, Urgent and a lock. Deny microphone access and import a local stereo M4A file offline. Check the 10-minute limit, low storage, silence, a damaged file, another language and deletion after a restart. Check file protection and backup exclusion on the iPhone.
 - Start the whistle with silent mode on. Check the warning before the first use, the loudness and the stop button. Receive a call, start music in another app, connect headphones, go back and press the side button. The sound must stop each time and must not start again. Then start the whistle with wired headphones connected, and again with Bluetooth headphones. Keep the headphones off your ears. The sound must not start, and the app must show how to disconnect them. Follow the message and start the whistle again. iOS must not ask for the microphone. Repeat with Morse code, light and sound. Compare the light and the sound, and decode the signal with an independent decoder.
 - Compare the compass with a reference compass in portrait and landscape, near metal and after the figure eight. Compare the coordinates with a known point. Check the time of the position outdoors and indoors.
 - At night in airplane mode, open Sun, Moon and stars. Compare the chart, the list and the direction of north with the sky and a reference compass. Check the red display outdoors, with the largest text and with VoiceOver. By day, compare the direction from the shadow with the reference compass. Repeat with location access off.
 - In airplane mode with silent mode on, open Phrasebook. Play a phrase in each language that has a voice, also with headphones. For a language without a voice, check the message. Install a voice in the iPhone settings and check the card again. Let VoiceOver read a phrase.
+- With the plan locked and the languages installed, turn on airplane mode. Translate a sample fire warning in the text field, in both directions of a conversation, on a printed notice and in a saved recording. Check that the original and the translation stay visible. Check the warning about possible errors with large text and VoiceOver. Use synthetic audio and text only.
 - In airplane mode with the plan locked, open Read a notice. Take a photo of a printed notice, a letter with small print, a sign from an angle and a Georgian notice. Compare the text, the dates and the numbers with the paper. Play the text. Translate a notice in an installed language. Tap Call and cancel the question of iOS. Refuse the camera in the iPhone settings and check the message. Look at the app switcher.
 - Compare the pressure with a nearby weather station and the altitude with a known height. Keep the screen open for more than 10 minutes, then come back an hour later. The change must show only the recorded period.
 - Measure an object of known height and a surface of known angle. The known height must be inside the range. Check the angle with and without a case.

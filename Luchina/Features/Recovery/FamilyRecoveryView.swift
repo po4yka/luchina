@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The recovery code, the copies of my plan on family iPhones and the copies that this iPhone keeps.
 struct FamilyRecoveryView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -12,7 +11,6 @@ struct FamilyRecoveryView: View {
     @State private var preparing: UUID?
     @State private var failed = false
     @State private var giving: KeptCopy?
-    /// The new iPhone that gets a kept copy back.
     @State private var target: UUID?
     @State private var deleting: KeptCopy?
     @State private var exported: BackupDocument?
@@ -229,7 +227,6 @@ private struct CodeSheet: View {
     }
 }
 
-/// The new iPhone gets the copy from the helper and opens it with the code.
 struct GetPlanView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss

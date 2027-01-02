@@ -16,7 +16,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LANGUAGES = "en ru de fr es it pl uk ka".split()
-# The first match wins. The app has a title for each kind.
 KINDS = [
     ("hospital", {("amenity", "hospital")}),
     ("clinic", {("amenity", "clinic"), ("amenity", "doctors"), ("healthcare", "hospital"), ("healthcare", "clinic"), ("healthcare", "doctor"), ("healthcare", "centre")}),
@@ -30,17 +29,13 @@ KINDS = [
 ]
 WATER = {"water_well": "well", "spring": "spring"}
 DUPLICATE_METERS = 200
-# The app refuses a longer list: PlaceIndex.countLimit.
 MAX_PLACES = 250_000
 MAX_BLOB = 32 << 20
-# The app refuses an archive with a larger packed tile, and it unpacks a tile without a limit.
 MAX_TILE = 2 << 20
 MAX_UNPACKED_TILE = 8 << 20
-# The library of the app reads these values from the metadata and not from the header.
 REFUSED_METADATA = {"tiles", "bounds", "center", "minzoom", "maxzoom", "scheme", "encoding"}
 
 
-# MARK: OpenStreetMap PBF, https://wiki.openstreetmap.org/wiki/PBF_Format
 
 def varint(data, i):
     value = shift = 0
@@ -201,7 +196,6 @@ def read_nodes(job, wanted):
     return places, positions
 
 
-# MARK: PMTiles, https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md
 
 def unpack(data, limit):
     stream = zlib.decompressobj(31)
@@ -239,7 +233,6 @@ def check_tiles(path):
                     unpack(read(tiles + start, size), MAX_UNPACKED_TILE)
     return metadata.get("planetiler:osm:osmosisreplicationtime", "")[:10] or "an unknown date"
 
-# MARK: Places
 
 def distance(a, b):
     """Meters between two near points."""
@@ -249,11 +242,9 @@ def distance(a, b):
 
 def entry(prefix, number, tags, point):
     kind = kind_of(tags)
-    # A hospital point without a name can be a first-aid post, so its type is uncertain.
     if kind == "hospital" and prefix == "n" and not tags.get("name", "").strip() and tags.get("emergency") != "yes":
         kind = "clinic"
     result = {"id": f"{prefix}{number}", "kind": kind, "lon": round(point[0], 6), "lat": round(point[1], 6)}
-    # The position of an outline is its middle and not the entrance.
     if prefix != "n":
         result["area"] = True
     if name := tags.get("name", "").strip():
@@ -294,7 +285,6 @@ def extract(command, tries=5, pause=30):
 
 def build_places(path, box):
     with ProcessPoolExecutor() as pool:
-        # A chunk has one copy of the wanted objects. One copy for each block of a large country never ends.
         return find_places(path, box, lambda work, *lists: pool.map(work, *lists, chunksize=len(lists[0]) // (4 * os.cpu_count()) + 1))
 
 
@@ -381,7 +371,6 @@ def main():
     places = build_places(options.osm, box)
     if len(places["places"]) > MAX_PLACES:
         raise SystemExit(f"The app accepts {MAX_PLACES} places at most, and this area has {len(places['places'])}")
-    # A failed run leaves no output folder.
     work = options.output.with_name(options.output.name + ".part")
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)

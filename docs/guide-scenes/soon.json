@@ -1,7 +1,7 @@
 {
   "animal-bite": {
     "version": 4,
-    "content": "1c677f69db5a6ae2",
+    "content": "f12188f97dc10a48",
     "steps": [
       ["hand", "A clean cloth covers the wound under steady hand pressure on the heavy bleeding branch. The bleeding guide stays visible.", "Pause at first contact and verify that the cloth lies between the hand and wound before the linked sequence."],
       ["decision", "Get emergency care now for a deep or large wound, continuing bleeding or loss of a body part.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -18,7 +18,7 @@
   },
   "broken-bone": {
     "version": 4,
-    "content": "552bac5ff463a72a",
+    "content": "2fe20ba7f9058dfc",
     "steps": [
       ["decision", "The listed signs reveal emergency care options. A serious accident or possible head, neck or back injury brings up the emergency call. The figure stays still unless danger appears.", "Text first. The place of the injury and the signs decide. Find where to press during heavy bleeding."],
       ["decision", "Call an ambulance for severe pain, deformity, colour change, numbness, tingling or a serious cut.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -33,7 +33,7 @@
   },
   "burns": {
     "version": 4,
-    "content": "5e42992f13ea940f",
+    "content": "243f79d26e71f991",
     "steps": [
       ["decision", "Show the timer with its indication and the full text.", "Text first. Check the time against the value table and keep the stop condition visible."],
       ["body", "A loose cuff moves away as water continues to flow.", "Keep any adhered material in place."],
@@ -48,7 +48,7 @@
   },
   "car-in-snow": {
     "version": 1,
-    "content": "e23fc68f5f73b10c",
+    "content": "9ebafde931c24c56",
     "steps": [
       ["terrain", "Occupants stay buckled while safe. Suspected carbon monoxide exposure requires immediate exit to fresh air and a call for help.", "Text first. Possible carbon monoxide changes the safe place. Find the order of exit, engine and call."],
       ["communication", "With phone service, a location marker moves beside the emergency call control and a listening symbol.", "Text first. The operator needs a location. Find the next instruction after it."],
@@ -65,7 +65,7 @@
   },
   "child-dehydration": {
     "version": 1,
-    "content": "7b7b9c4ba2853883",
+    "content": "3db347c3e91b59be",
     "steps": [
       ["decision", "Breathing and urine output", "Text first. Distinguish no urine from reduced output."],
       ["decision", "Other emergency signs", "Text first. Find the infant fever reference before home care."],
@@ -84,7 +84,7 @@
   },
   "child-fever": {
     "version": 1,
-    "content": "02b7db353a46b9ef",
+    "content": "d824ec74f03fc8b2",
     "steps": [
       ["body", "Breathing effort", "Look for the moving chest marker. Keep the emergency action available without waiting for a count."],
       ["decision", "Infant fever thresholds", "Text first. Compare the age bands and the upper boundary. Suspected fever still needs advice."],
@@ -103,7 +103,7 @@
   },
   "evacuation": {
     "version": 1,
-    "content": "da54aa6358d063d9",
+    "content": "ea9c97dec29ae505",
     "steps": [
       ["decision", "A shelter order keeps the group inside. An evacuation order opens the official route.", "Text first. The order selects shelter or departure. Find the action that must not delay an evacuation."],
       ["terrain", "People leave by the safe route. Pets already with them can leave too.", "Text first. Safety decides who can help. Find what to tell rescuers."],
@@ -119,7 +119,7 @@
   },
   "eye-injury": {
     "version": 4,
-    "content": "d9987a42ae208489",
+    "content": "64d602223c07298c",
     "steps": [
       ["body", "The chemical branch starts with a gentle flow of clean water over an open eye. Hot water stays blocked and the guide interval remains visible.", "Turn to the side to see the open eyelids and continuous stream. Compare the water source options without shortening the interval."],
       ["pair", "For chemicals that can burn, the emergency call appears after rinsing starts. A helper calls if present. Rinsing continues until medical handover and the container stays in view.", "Compare the solo and helper views. Identify who places the call while the rinse and the handover sequence remain visible."],
@@ -132,7 +132,7 @@
   },
   "family-separated": {
     "version": 1,
-    "content": "68a63d655b79aaf3",
+    "content": "23d08f90fa295ca6",
     "steps": [
       ["decision", "Safety before contact", "Text first. Identify the immediate danger and evacuation instructions before attempts to reunite."],
       ["decision", "An order to shelter", "Text first. Check that a search does not take anyone out of shelter."],
@@ -144,7 +144,7 @@
   },
   "family-tracing": {
     "version": 1,
-    "content": "1762f2a54f901607",
+    "content": "65d22cf4864b58fe",
     "steps": [
       ["decision", "Immediate danger or a missing person at risk", "Text first. Find emergency help or police before the tracing service."],
       ["communication", "A person asks the local Red Cross or Red Crescent office about tracing.", "Text first. The office and the service have names. Find who can make the request."],
@@ -156,7 +156,7 @@
   },
   "food-after-power-cut": {
     "version": 3,
-    "content": "5dae7fbb21ac4783",
+    "content": "9fd64ae1fcc36a98",
     "steps": [
       ["decision", "Call the emergency number now for suspected botulism, double or blurred vision, drooping eyelids, trouble moving the eyes, speaking, swallowing or breathing, muscle weakness, paralysis or a limp child. Do not drive yourself. If a baby has a weak or changed cry, feeds poorly or is unusually sleepy, suspect botulism and call now. Do not wait for other signs.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Never taste food to test it. Discard food with unusual colour, smell or texture and ready-to-eat food touched by raw meat, poultry or seafood juices. If unsure, discard.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
@@ -172,7 +172,7 @@
   },
   "fridge-without-power": {
     "version": 3,
-    "content": "fd616f836a703226",
+    "content": "d258b281e03ce035",
     "steps": [
       ["equipment", "Keep the door closed to retain cold air.", "Rotate to the hinge side and check the door seals against the cabinet without passing through it."],
       ["decision", "With the doors shut, allow up to 4 hours for the fridge. The freezer holds the cold for about 48 hours if full or 24 hours if half full.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -189,7 +189,7 @@
   },
   "frostbite": {
     "version": 3,
-    "content": "6674cef2489387c9",
+    "content": "980adfdc5ebefd1c",
     "steps": [
       ["decision", "Shivering, confusion, slurred speech, drowsiness or slow breathing brings the hypothermia guide to the front. A separate baby view shows a cold, floppy, quiet or sleepy baby.", "Text first. Signs in the whole body come before the skin. Find the signs in a baby."],
       ["decision", "Hard frozen skin, swelling with numbness or blisters each reveal emergency and hospital options. Other frostbite still leads to a doctor.", "Text first. The signs select emergency care. A picture of skin can suggest a diagnosis."],
@@ -206,7 +206,7 @@
   },
   "hygiene-without-water": {
     "version": 1,
-    "content": "bce6a3e312bbef6e",
+    "content": "e98b138bc95a10bf",
     "steps": [
       ["hand", "Drinking water stays separate. A daily sequence shows washing before cooking and eating, after toilet use and nappy changes, and before and after wound or sick care.", "Trace the care sequence in both directions and identify the two wash points. Compare them with the point before cooking."],
       ["hand", "Soapy hands turn to show the backs, finger spaces and nails. Rinsing follows the guide timer.", "Rotate the hands during rubbing to inspect the backs, finger gaps and nail edges before the rinse starts."],
@@ -223,7 +223,7 @@
   },
   "infant-feeding": {
     "version": 1,
-    "content": "8f58350b4c89a6fa",
+    "content": "01b6877e0d844860",
     "steps": [
       ["decision", "Radiation exposure", "Text first. Find shelter and distinguish exposure outdoors from staying inside."],
       ["decision", "Unsafe water", "Text first. Identify contamination for which boiling cannot help."],
@@ -246,7 +246,7 @@
   },
   "light-and-heat-without-power": {
     "version": 3,
-    "content": "04b67c1e24214032",
+    "content": "dd724fdc2ec51f26",
     "steps": [
       ["decision", "If a carbon monoxide alarm sounds, you suspect exposure or anyone feels ill near a fuel appliance, everyone must get outside into fresh air away from exhaust now.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Use battery or wind-up lights, not candles. Where medical oxygen is in use, only battery lights: no flame.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -264,7 +264,7 @@
   },
   "missed-check-in": {
     "version": 1,
-    "content": "46d12d59a1dcaa64",
+    "content": "78ea7e71ff9e7834",
     "steps": [
       ["decision", "Concern for a missing person", "Text first. Check that a report about danger or a missing child comes before any routine checks."],
       ["communication", "Two clocks show the agreed contact time in different zones.", "Text first. The agreed time and its zone decide. Find what a missed call cannot tell."],
@@ -275,7 +275,7 @@
   },
   "missing-relative": {
     "version": 1,
-    "content": "9d561e8c4e89ee2e",
+    "content": "332743942a652fa0",
     "steps": [
       ["communication", "A missing child or a person at immediate risk brings emergency contacts forward.", "Text first. Age, ability and danger select the contact. Find what not to wait for."],
       ["terrain", "A search route stops at the danger boundary. A possible location marker moves to the rescuers' map.", "Text first. The operator needs facts in an order. Find the places not to enter."],
@@ -288,7 +288,7 @@
   },
   "no-running-water": {
     "version": 1,
-    "content": "bb036701bf16d4be",
+    "content": "cc7eccded664f3a7",
     "steps": [
       ["decision", "Check local water warnings first. Ask the supplier when water will return, where to collect safe water and whether to close your main inlet valve.", "Text first. Identify the limit on the proposed water source or use before continuing."],
       ["decision", "Reserve bottled or known safe water for drinking, meals, hands, teeth and dishes. Do not use it for flushing. Continue breastfeeding. For babies who take formula, prefer ready-to-feed liquid formula. Never add water to it.", "Text first. Identify the limit on the proposed water source or use before continuing."],
@@ -306,7 +306,7 @@
   },
   "older-fall": {
     "version": 5,
-    "content": "90d89b3c8591129f",
+    "content": "c10b407430ab992b",
     "steps": [
       ["decision", "Response and breathing", "Text first. Distinguish gasping from normal breathing and locate the emergency action."],
       ["decision", "Severe bleeding", "Text first. Check the exception for a fracture before applying pressure."],
@@ -323,7 +323,7 @@
   },
   "overloaded-networks": {
     "version": 1,
-    "content": "4968d80be13a5837",
+    "content": "b7d0b89c238fef74",
     "steps": [
       ["communication", "The call path is reserved for danger. The family contact view switches to a message draft when there is no danger.", "Text first. Danger decides on a call. Find the rule for a chemical emergency."],
       ["communication", "A monitored phone stays idle. A safer device can be used to ask for help.", "Text first. A model cannot show who watches a device. Find the conditions for another device and account."],
@@ -335,7 +335,7 @@
   },
   "power-cut": {
     "version": 3,
-    "content": "6c67d3fbca76eeea",
+    "content": "1fb5f53442242713",
     "steps": [
       ["decision", "Fire, smoke, suspected gas or carbon monoxide, a carbon monoxide alarm or sudden dizziness near a fuel appliance? Get out without a lift. Stay out. For gas avoid switches and phones inside. Call emergency services outside. Report missing people. If trapped by fire close the door and call now. If life depends on power call immediately from safety.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "Stay at least 10 metres from fallen wires and anything touching them. On foot nearby, shuffle away with feet together on the ground. Never drive through water with fallen wires. In a car, drive clear if safe, otherwise stay inside. Only if forced out by danger, jump clear, never touching car and ground together. Land feet together and shuffle away. Warn others. Call emergency services and the utility.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
@@ -354,7 +354,7 @@
   },
   "school-reunification": {
     "version": 1,
-    "content": "762f87e9e3ef7aa9",
+    "content": "f2bc8ce4575fe51d",
     "steps": [
       ["decision", "A child may be missing", "Text first. Find the police report before the collection arrangements."],
       ["terrain", "A route leads to the entrance that school staff selected.", "Text first. The school gives the time and the entrance. Find what to do without ID."],
@@ -366,7 +366,7 @@
   },
   "sewage-spill": {
     "version": 1,
-    "content": "43a08e507b4be4f7",
+    "content": "f0994c47992c2d2c",
     "steps": [
       ["decision", "Leave the danger area immediately. Stay away from water, wet wiring and appliances. Keep others and pets out. If you suspect a gas leak, avoid switches and sparks. Call emergency services from outside. Do not return until cleared. Keep heating, ventilation and air conditioning off until specialists check and clean them.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
       ["decision", "Once safe, spit out any sewage. Rinse your mouth with bottled water and spit again. Gently rinse splashed eyes with safe water. Immediately wash exposed skin and wounds with soap and safe water. Remove wet or contaminated clothing. Wash hands with soap and safe water before and after applying waterproof dressings.", "Text first. Identify the safety boundaries before the next cleanup action before continuing."],
@@ -387,7 +387,7 @@
   },
   "stuck-in-lift": {
     "version": 2,
-    "content": "85c374680c4b4f5d",
+    "content": "76f98b4bd60118ae",
     "steps": [
       ["hand", "A fingertip presses the alarm or call button. A waiting indicator appears without an automatic answer.", "Pause after button contact. Distinguish the waiting state from an actual answer and check that the figure stays inside."],
       ["decision", "Report smoke or water entering the lift immediately. Keep low in smoke. Follow the dispatcher and rescuers. Do not climb out between floors.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -400,7 +400,7 @@
   },
   "tap-water-notice": {
     "version": 1,
-    "content": "5b8b7ae7143ed65f",
+    "content": "1f3c7dadddab4fa9",
     "steps": [
       ["decision", "Check the full local warning. Follow only the matching instructions until officials lift it. Do not use water or ice from connected appliances, including the fridge.", "Text first. Identify which restriction applies before choosing an action before continuing."],
       ["decision", "Unknown warning. Do not use or touch tap water, even after boiling. Use bottled water for everything. Ask your water supplier which warning applies.", "Text first. Identify which restriction applies before choosing an action before continuing."],
@@ -415,7 +415,7 @@
   },
   "toilet-without-water": {
     "version": 1,
-    "content": "b5f925ef0ba3f0bc",
+    "content": "256b40004b2ca275",
     "steps": [
       ["decision", "If a drain is blocked, sewage backs up, the toilet overflows or you are unsure, stop using drains. Do not flush. Avoid sewage. Keep children and pets away. Never use electrical equipment in standing water. Call a plumber.", "Text first. Identify whether the sewer can accept waste before continuing."],
       ["decision", "Only if the water supply alone is off and drains work, use collected rainwater to flush if local rules allow. Never drink it. It can carry germs.", "Text first. Identify whether the sewer can accept waste before continuing."],
@@ -430,7 +430,7 @@
   },
   "wildfire-smoke": {
     "version": 1,
-    "content": "266ac45b0439ec37",
+    "content": "13f52c7e7e4c2d78",
     "steps": [
       ["decision", "Indoor shelter depends on immediate safety.", "Text first. Check that a fire threat or an order to leave takes priority over staying indoors."],
       ["home", "A purifier runs in a closed room. An evacuation order changes the route immediately.", "Switch the order at the same time position. The exit stays clear of the purifier and outdoor smoke."],
@@ -442,7 +442,7 @@
   },
   "distress-signals": {
     "version": 1,
-    "content": "80abd5d5f0d2d116",
+    "content": "717cd86b187e070d",
     "steps": [
       ["communication", "After leaving immediate danger, a person attempts an emergency call even without service from their own network. A list beside the call shows position, problem, injuries, group size and phone number.", "Remove the usual network. Verify that the call remains available without a connection guarantee. The list must not delay the attempt or use a real position."],
       ["communication", "Emergency text requires a local service that accepts the sender. The Georgia example requires prior registration for deaf or hard-of-hearing users. A draft includes the incident and location.", "Change the region and eligibility separately. A sent message gives no proof of receipt. Other ways to get help stay available."],
@@ -455,7 +455,7 @@
   },
   "emergency-shelter": {
     "version": 1,
-    "content": "f0a3f899aee5d0f0",
+    "content": "69d8248d2a6ab3fe",
     "steps": [
       ["terrain", "Heat leads to shade and the heat card. In cold, rain or wind, a nearby dry sheltered place is the goal before dark. At a safe spot, the person conserves energy, adds layers and insulates the ground.", "Switch between heat and cold. Inspect shade in one case and the layer between the person and the ground in the other. No distant search appears."],
       ["home", "A shelter cutaway excludes fire and fuel-burning equipment even with an open entrance. Exhaust stays away from openings. A cooling barbecue remains outside because gas release can continue for hours.", "Open the entrance fully. Trace the exhaust away from it. Extinguish the visible flame and check that the barbecue still stays outside."],
@@ -469,7 +469,7 @@
   },
   "intimate-image-threats": {
     "version": 4,
-    "content": "6bffa7f6ecf0f13c",
+    "content": "333fa9ff6d7e6ee5",
     "steps": [
       ["communication", "Keep immediate help, reassurance and trusted support together.", "Text first. Do not simulate demands, calls or images."],
       ["equipment", "Compare a phone the person can check with a different phone for seeking help.", "Switch the viewing angle to see that only the second device carries the help prompt. Neither screen reveals a query or promises anonymity."],
@@ -483,7 +483,7 @@
   },
   "lost-outdoors": {
     "version": 1,
-    "content": "3c35cfcdf441f1ac",
+    "content": "c88c1295af2cbd44",
     "steps": [
       ["terrain", "The group stops, clears immediate danger, stays together and surveys the surroundings before moving. The view gives no indication that a search has started.", "Compare a safe stop with an exposed position. Check that the group moves together only as needed for safety and that no imaginary search team appears."],
       ["communication", "The emergency call remains available without the person's own network. The dispatcher can request name, number, current or last known position, group size, ages and injuries. The group stays unless in immediate danger.", "Remove the current position. Check the last known location without a guessed fix. Force a move for safety and check the updated report when contact is possible."],
@@ -497,7 +497,7 @@
   },
   "mercury-spill": {
     "version": 2,
-    "content": "71561921c53a3a68",
+    "content": "9e02514c6ddc5331",
     "steps": [
       ["home", "Everyone avoids the beads. Air moves outside. The amount check prevents cleanup when the quantity is large or uncertain.", "Trace each exit around the spill. Check which doors connect to other rooms and which lead outside."],
       ["decision", "A floor plan marks vacuuming, sweeping and tracking as spread hazards. A drain and potentially contaminated clothing remain isolated from the disposal and walking paths.", "Find all four prohibited routes without playing a cleanup attempt. Check that footwear has no path to another room."],
@@ -512,7 +512,7 @@
   },
   "nosebleed": {
     "version": 4,
-    "content": "b65a90f3e8a8dcd0",
+    "content": "7abeddf03d3c3a25",
     "steps": [
       ["body", "A seated figure bends forwards from the hips. The head follows with a small additional forward tilt. The mouth opens while both feet stay planted.", "Check the profile from the side. The chin moves forwards and down, the pelvis stays on the seat and the head never tips back."],
       ["hand", "Show two finger pads meeting the soft part just above the nostrils while the mouth stays open. Leave the hold interval to the guide.", "Check the side and front views. Distinguish the contact from the hard bridge. No release is triggered by the end of a short loop."],
@@ -523,7 +523,7 @@
   },
   "tick-bite": {
     "version": 4,
-    "content": "18ce779e40653006",
+    "content": "4121736a94f11a8b",
     "steps": [
       ["decision", "Group the emergency signs by breathing, swelling, colour and responsiveness. Keep the auto-injector, the call and the allergy card in reach.", "Any one urgent sign must reveal help. No skin colour, rash or set of combined symptoms is required."],
       ["decision", "Choose removal advice by exposure location.", "Text first. Keep Australian advice separate from Moscow and the US or UK route."],
@@ -537,7 +537,7 @@
   },
   "minor-wound": {
     "version": 3,
-    "content": "ed3463046490a507",
+    "content": "765a70973e1a7997",
     "steps": [
       ["decision", "If nothing is stuck in the cut, press a clean cloth on it to stop the bleeding.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -548,7 +548,7 @@
   },
   "puncture-wound": {
     "version": 3,
-    "content": "19a90b01b725eb6b",
+    "content": "32fd7406bae93d40",
     "steps": [
       ["decision", "Get emergency help for uncontrolled bleeding, a deep or very large cut, loss of feeling or movement, or a stuck object.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Seek prompt medical assessment for a puncture or contamination with soil or saliva.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -559,7 +559,7 @@
   },
   "wound-infection": {
     "version": 3,
-    "content": "88c0f2cedd8e8913",
+    "content": "d9086b683a651700",
     "steps": [
       ["decision", "Call an ambulance for possible shock.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get urgent medical advice for increasing pain, redness, swelling, pus, fever or feeling ill.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -569,7 +569,7 @@
   },
   "sprain": {
     "version": 3,
-    "content": "def21291dabd3e89",
+    "content": "15523fb4dc64b7a9",
     "steps": [
       ["decision", "Get emergency care for a crack at injury, an odd angle, numbness, tingling, blue or grey skin or a cold limb.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Seek urgent advice for severe or increasing pain, swelling or bruising, stiffness, trouble walking or bearing weight on the injured part, very high temperature or chills.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -579,7 +579,7 @@
   },
   "rib-injury": {
     "version": 3,
-    "content": "b4b2785795aa719c",
+    "content": "b592b555970a4565",
     "steps": [
       ["decision", "Call an ambulance after a serious accident or for difficulty breathing, increasing chest pain, belly or shoulder pain or coughing up blood.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Watch response and breathing. Turn onto the side only if breathing is normal and the airway needs it, with head, neck and body aligned.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -588,7 +588,7 @@
   },
   "tooth-injury": {
     "version": 3,
-    "content": "f39480fcda16a9ea",
+    "content": "76c5366cd07b3ca1",
     "steps": [
       ["decision", "Hold a knocked-out tooth only by the white crown.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Two finger pads hold the white crown of a permanent tooth. The root stays free.", "Rotate the tooth. Check that no pad touches the root from any side."],
@@ -598,7 +598,7 @@
   },
   "face-injury": {
     "version": 3,
-    "content": "cfd32caafdffc87b",
+    "content": "aa31ce131916a42e",
     "steps": [
       ["decision", "Call emergency services for breathing difficulty, bleeding that will not stop, a deep wound, clear nasal fluid, collapse, vomiting, double vision or neck pain with tingling arms.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get immediate hospital care for purple swelling inside the nose or a suspected jaw fracture.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -607,7 +607,7 @@
   },
   "sunburn": {
     "version": 3,
-    "content": "adb3543b6a0abd47",
+    "content": "899ca7eaadfff23d",
     "steps": [
       ["decision", "Get out of the sun.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Get urgent advice for a baby or young child, blisters, swelling, high temperature, chills, dizziness, nausea, severe tiredness, headache or cramps.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -617,7 +617,7 @@
   },
   "splinter": {
     "version": 3,
-    "content": "aae8a8ef783676aa",
+    "content": "42bead8fd2fdae48",
     "steps": [
       ["decision", "For a hook or shard in the eye seek emergency care now.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["decision", "Only for a tiny surface splinter you can grasp, away from the eye and not glass or a hook, wash your hands with soap and water.", "Text first. Keep the conditions and exceptions in the reviewed step."],
@@ -626,7 +626,7 @@
   },
   "finger-injury": {
     "version": 3,
-    "content": "aa3d820b47d21d23",
+    "content": "cf5f9b33d8a59645",
     "steps": [
       ["decision", "Get emergency help for a severed tip, heavy bleeding, a crooked, blue or numb finger, or visible bone.", "Text first. Keep the conditions and exceptions in the reviewed step."],
       ["equipment", "Show the ring clearing the supported finger before swelling.", "Text first. Several wound checks follow the removal of a ring. Find when to loosen a bandage and when not to."],
@@ -635,7 +635,7 @@
   },
   "after-fire": {
     "version": 1,
-    "content": "e520447e8110b96c",
+    "content": "341b4a36a1f72808",
     "steps": [
       ["terrain", "A cutaway below the return barrier shows pockets of heat.", "Remove the barrier and wait until the visible smoke clears. Check for heat below ground."],
       ["decision", "Gas odour on return and disconnected utilities.", "Text first. Check that leaving takes priority over reopening an account or restoring service."],
@@ -645,7 +645,7 @@
   },
   "algae-water": {
     "version": 1,
-    "content": "973803385f09f0a5",
+    "content": "aee1f3e14f1a3d11",
     "steps": [
       ["decision", "Stay out of the water and keep children and animals away. Avoid water with an unusual colour, surface scum, a bad smell or dead fish nearby.", "Text first. Identify the exposure route and the action for people or animals before continuing."],
       ["decision", "If you touched the water, rinse immediately with clean, safe water. If you feel ill, seek medical help promptly and mention the possible bloom.", "Text first. Identify the exposure route and the action for people or animals before continuing."],
@@ -656,7 +656,7 @@
   },
   "assisted-hygiene": {
     "version": 1,
-    "content": "914346e56f1be403",
+    "content": "83dc4b4c58c261a6",
     "steps": [
       ["decision", "Ask how the person wants you to help. Get their agreement and explain each action. Let them wash themselves as far as they safely can.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
       ["decision", "If you cannot move the person safely, ask for help before lifting or turning them. Keep the room warm and ensure privacy.", "Text first. Identify the consent, comfort or safety check for this action before continuing."],
@@ -670,7 +670,7 @@
   },
   "chemical-water": {
     "version": 1,
-    "content": "a3073d9253082436",
+    "content": "7cde86d51bc76864",
     "steps": [
       ["decision", "Stop using the water. Keep people and pets away from it. If someone may have swallowed, touched or breathed in a harmful chemical, call emergency services now.", "Text first. Identify the stop condition and the route to official advice before continuing."],
       ["decision", "Check breathing. If unresponsive and not breathing normally, start CPR. If unconscious but breathing normally, place them on their side and keep checking breathing. Do not induce vomiting or give food or drink. Follow the emergency operator and “Poisoning”.", "Text first. Identify the stop condition and the route to official advice before continuing."],
@@ -681,7 +681,7 @@
   },
   "diaper-change": {
     "version": 1,
-    "content": "29a2f92323bd5994",
+    "content": "cbe526fe206c9fc1",
     "steps": [
       ["decision", "Before you put the child down, prepare a clean nappy, wipes, spare clothes and a waterproof bag. Cover the changing surface with a disposable liner if available.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
       ["decision", "Keep a hand on the child. Open the nappy and wipe the child from front to back with disposable wipes or a clean damp cloth.", "Text first. Identify the separation of clean items from the dirty surface before continuing."],
@@ -695,7 +695,7 @@
   },
   "dishwashing": {
     "version": 1,
-    "content": "314dc29aca575213",
+    "content": "536a66bb7e88b5cf",
     "steps": [
       ["decision", "Check the local water notice. If water use is banned or the warning is unclear, do not touch tap water or run the dishwasher. Use disposable dishes or bottled water.", "Text first. Identify the type of water warning and permitted washing method before continuing."],
       ["decision", "For a “do not drink” notice, follow the specific rules for dishes. Unless the authorities permit tap water for washing dishes, use bottled water. Boiling cannot remove harmful chemicals.", "Text first. Identify the type of water warning and permitted washing method before continuing."],
@@ -707,7 +707,7 @@
   },
   "emergency-laundry": {
     "version": 1,
-    "content": "f9f2611727f09625",
+    "content": "647d7b55407b9ea9",
     "steps": [
       ["decision", "Never operate electrical equipment while standing in water. Do not reconnect a flooded washer or dryer. Have a qualified technician remove, dry and inspect the motor, wiring and insulation first. If sewage backs up, stop using the washer and drains. Do not use tap water under a do-not-use or unknown notice.", "Text first. Identify the permitted water use and type of soiling before continuing."],
       ["decision", "Check the local notice before washing. A boil water notice usually allows normal laundry. If told not to drink the water, check with the water supplier whether you can wash clothes.", "Text first. Identify the permitted water use and type of soiling before continuing."],
@@ -722,7 +722,7 @@
   },
   "flood-mould": {
     "version": 1,
-    "content": "aeb3fc359184e2e2",
+    "content": "73ccc90fe3f7d7bd",
     "steps": [
       ["decision", "Suspect a gas leak? Leave immediately. Avoid switches and sparks. Call emergency services from outside. Stay out until cleared. Do not enter a damaged home until an inspector confirms entry is safe. Stay out of standing water.", "Text first. Identify when to stay out and who can enter before continuing."],
       ["decision", "Standing water, or wiring or appliances that got wet or are near water? Switch off the main power only if safe from a dry place. Never cross water to do this. Otherwise call an electrician. Restore power only after an electrician confirms it is safe.", "Text first. Identify when to stay out and who can enter before continuing."],
@@ -739,7 +739,7 @@
   },
   "flooded-well": {
     "version": 1,
-    "content": "7e5d1e7d8dbc2b2d",
+    "content": "1b54079b240a1a82",
     "steps": [
       ["decision", "Stop using this water. Warn everyone who uses the well. Use bottled water until a laboratory confirms that the well water is safe.", "Text first. Identify the clearance required before using the well before continuing."],
       ["decision", "If fuel or toxic chemicals may have entered the well, tell the local health service. Boiling and disinfection cannot make this water safe.", "Text first. Identify the clearance required before using the well before continuing."],
@@ -754,7 +754,7 @@
   },
   "handwashing-station": {
     "version": 1,
-    "content": "4af9d2abf25f55b3",
+    "content": "1431def12ad39096",
     "steps": [
       ["decision", "Use a drinking water container with a tap that stays open. Wash and rinse the container, lid and tap. Before filling it, follow the card “Clean a water container” to sanitize, drain and air-dry it.", "Text first. Identify the clean water path and the waste water path before continuing."],
       ["equipment", "The tap opens above a second container.", "Watch the stream enter the waste bucket. Check the air gap below the spout."],
@@ -765,7 +765,7 @@
   },
   "heater-water": {
     "version": 1,
-    "content": "c9cb0a246538bbf3",
+    "content": "b6a1bde369cb323c",
     "steps": [
       ["decision", "Suspect a gas leak or smell gas? Do not touch switches or make sparks. Leave immediately, call for help from safety and wait for clearance to return. Prefer stored drinking water. If there is a warning or the tank may be contaminated, leave it closed.", "Text first. Identify the heater type and safe stopping condition before continuing."],
       ["decision", "Draining can spread Legionella in droplets. Do not take part if you are 50 years or older, smoke, have a weakened immune system, chronic lung disease or another underlying illness. Ask a plumber.", "Text first. Identify the heater type and safe stopping condition before continuing."],
@@ -779,7 +779,7 @@
   },
   "household-diarrhoea": {
     "version": 1,
-    "content": "62457beaa38653f3",
+    "content": "cceb69df42b7b546",
     "steps": [
       ["decision", "Before cleaning, check the other danger signs in the linked guide for the person’s age. Seek urgent help for dehydration, blood in stools, inability to keep fluids down, concerns about a baby, stopped feeds or fewer wet nappies.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
       ["decision", "With diarrhoea or vomiting, avoid preparing food for others if possible. If you may have norovirus, do not handle food for others or care for them while sick and for at least 48 hours after symptoms stop.", "Text first. Identify the exposure risk and hygiene precaution before continuing."],
@@ -793,7 +793,7 @@
   },
   "menstrual-hygiene": {
     "version": 1,
-    "content": "0ac8e76db6e588c1",
+    "content": "5a6d403be887ad80",
     "steps": [
       ["decision", "Pack period products, soap, hand sanitizer and clean underwear. For supplies or a clean, safe and private place to change, ask shelter staff or someone you trust.", "Text first. Identify the type of product and conditions for use before continuing."],
       ["decision", "Before and after product changes or toilet use, wash hands with soap and clean running water. If unavailable and hands have no visible dirt or grease, rub hand sanitizer with at least 60 percent alcohol over all hand surfaces until dry.", "Text first. Identify the type of product and conditions for use before continuing."],
@@ -807,7 +807,7 @@
   },
   "safer-water": {
     "version": 1,
-    "content": "2108ca112066dc3a",
+    "content": "4692ddb21d1fd0ae",
     "steps": [
       ["decision", "Stop if you suspect fuel, toxic chemicals, radioactive material or an algal bloom. Do not use that water. Boiling, disinfection and ordinary filters cannot make it safe. Ask health officials for another source.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
       ["decision", "Follow local warnings. Prefer bottled or known safe water. Never use heating system water. In a flood area, have private well water tested before use. If the well flooded, have it disinfected first. Wait for results that confirm safety.", "Text first. Identify the hazard exclusion and limits of this treatment before continuing."],
@@ -828,7 +828,7 @@
   },
   "septic-failure": {
     "version": 1,
-    "content": "17e4c633feb16e23",
+    "content": "93306ce99b617ce8",
     "steps": [
       ["decision", "If sewage comes back up or the system fails, stop using drains. Do not flush toilets or run the shower, washing machine or dishwasher. Use a temporary toilet or a working toilet on a separate system.", "Text first. Identify the restriction on using or servicing the system before continuing."],
       ["decision", "Avoid contact with sewage indoors and outside. Keep people and pets away from sewage and standing water. Do not touch electrical parts of the system until they are dry and clean.", "Text first. Identify the restriction on using or servicing the system before continuing."],
@@ -839,7 +839,7 @@
   },
   "sewer-backup": {
     "version": 1,
-    "content": "cd56d4ed3d293e65",
+    "content": "1a0bf9da3c105df0",
     "steps": [
       ["decision", "Leave the danger area. Keep others and pets away from water and wet appliances. If you suspect a gas leak, avoid switches and sparks. Call the gas service from outside. Stay out until cleared. Stop using drains. Do not flush, run taps, shower, run a washer or dishwasher, or plug the drain.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
       ["decision", "Once safe, spit out any sewage. Rinse your mouth with bottled water and spit again. Gently rinse splashed eyes with safe water. Immediately wash exposed skin and wounds with soap and safe water. Remove wet or contaminated clothing. Wash hands with soap and safe water before and after applying waterproof dressings.", "Text first. Identify the restriction on drain use and safe escalation before continuing."],
@@ -852,7 +852,7 @@
   },
   "shelter-hygiene": {
     "version": 1,
-    "content": "43254c7aacbef3f1",
+    "content": "55987e6010906588",
     "steps": [
       ["decision", "If you feel ill or have been near someone who is ill, tell shelter staff. Ask where to wash and use the toilet. Tell staff if you need help.", "Text first. Identify the action to take in a shared space before continuing."],
       ["decision", "Only drink water supplied by the shelter or marked safe to drink. Eat food from safe sources. If possible, do not share food, drinks, bedding, towels or other personal items. Wear a well-fitting mask for extra protection.", "Text first. Identify the action to take in a shared space before continuing."],
@@ -864,7 +864,7 @@
   },
   "washing-without-shower": {
     "version": 1,
-    "content": "dda2c0b52c7c5e19",
+    "content": "080ab3cf899bac7e",
     "steps": [
       ["decision", "Check what water local officials allow for washing. Never wash in floodwater or water that may contain sewage, animal waste or toxic chemicals.", "Text first. Identify the order of cleaning and the safe water requirement before continuing."],
       ["decision", "Find a warm, private place. Prepare a basin with comfortably warm safe water, soap, clean washcloths, a towel and clean clothes.", "Text first. Identify the order of cleaning and the safe water requirement before continuing."],
@@ -875,7 +875,7 @@
   },
   "waste-storage": {
     "version": 1,
-    "content": "b37dfa0767feffd2",
+    "content": "1b836135d473081f",
     "steps": [
       ["decision", "Ask the local waste service about collection points. Keep streets and emergency access routes clear. Do not let loose rubbish build up around your home.", "Text first. Identify the waste category and where it can go before continuing."],
       ["decision", "Separate food scraps and used hygiene products from dry rubbish. Seal used nappies in bags. Do not bury them.", "Text first. Identify the waste category and where it can go before continuing."],
@@ -887,7 +887,7 @@
   },
   "water-restored": {
     "version": 1,
-    "content": "32556ea1d807619e",
+    "content": "b2a6991acb587615",
     "steps": [
       ["decision", "Water flowing again does not end a warning. Confirm with the supplier that restrictions have ended at your address. Until then follow the local warning.", "Text first. Identify the supplier clearance required for this action before continuing."],
       ["decision", "For possible chemical contamination, follow only the recovery instructions for that incident. Do not start flushing or use appliances until officials tell you it is safe.", "Text first. Identify the supplier clearance required for this action before continuing."],
@@ -899,7 +899,7 @@
   },
   "water-transport": {
     "version": 1,
-    "content": "6b41259902e23428",
+    "content": "726560f95c5750d6",
     "steps": [
       ["decision", "Ask your supplier where to collect water. Confirm it is drinking water and check whether it needs treatment. Never assume water is safe because it looks clear.", "Text first. Identify the protection of the clean water supply before continuing."],
       ["decision", "Use a sturdy food-grade container with a handle, narrow opening and tight lid. Never use one that held chemicals, fuel or bleach.", "Text first. Identify the protection of the clean water supply before continuing."],
@@ -910,7 +910,7 @@
   },
   "water-uses": {
     "version": 1,
-    "content": "9866d62f4cfb600d",
+    "content": "2669009ef3c069e6",
     "steps": [
       ["decision", "Check the local warning. During any warning, avoid water and ice from appliances connected to the supply. If the notice says “do not use” or is unclear, avoid all tap water contact. Use commercial bottled water for everything.", "Text first. Identify which use of water is permitted before continuing."],
       ["decision", "If fuel, toxic chemicals, radioactivity or an algal bloom is possible, avoid that source. Do not try to make it safe by boiling or disinfection. Ask local health officials.", "Text first. Identify which use of water is permitted before continuing."],
@@ -924,7 +924,7 @@
   },
   "report-coordinates": {
     "version": 1,
-    "content": "a6c93ca9fba60fd7",
+    "content": "fd629bc16243348b",
     "steps": [
       ["communication", "A position marker and a separate destination pin share a map.", "Rotate the map and compare the two locations. The marker cannot establish the accuracy of a fix."],
       ["decision", "Read the coordinates exactly as shown, including the direction letters or signs.", "Text first. Say whose position this is. If it is an earlier fix, give the time and say where you went next."],
@@ -934,7 +934,7 @@
   },
   "wilderness-no-signal": {
     "version": 1,
-    "content": "a2ae7dd52f023525",
+    "content": "cdc6e4a9e01b81ab",
     "steps": [
       ["communication", "Get away from danger.", "Text first. Give first aid if needed. Ask someone else to call while you help. Try the emergency number even if your own network is unavailable. Where supported, a compatible phone may use another network. An emergency call over a cellular network needs coverage."],
       ["communication", "Two phones in one group have separate reception indicators.", "Switch to the case with no reception. Neither view confirms a call."],
@@ -944,7 +944,7 @@
   },
   "await-rescue": {
     "version": 1,
-    "content": "9652feabede27dd9",
+    "content": "d4809180b9f5ec4a",
     "steps": [
       ["communication", "Check for immediate danger first.", "Text first. Stay where you are if safe. If you have to move to safety, report the new location as soon as possible. Check for injuries and give first aid."],
       ["terrain", "A bright marker stays close to a shelter.", "Compare its position with the shelter from the ground and from above. Do not infer that searchers saw it."],
@@ -954,7 +954,7 @@
   },
   "forest-night": {
     "version": 1,
-    "content": "9cac8c132877325b",
+    "content": "f5a2d409778e77bf",
     "steps": [
       ["terrain", "A dry terrace stands above a drainage channel.", "Check the slope from the side and the distance from the low ground. The scene cannot certify a campsite."],
       ["decision", "Keep the group together.", "Text first. If you hear thunder, get into a safe building or enclosed hard-top vehicle if you can reach one safely. Stay inside for at least 30 minutes after the last thunder. If you cannot reach shelter, no place outdoors is safe. Avoid open fields, hilltops and ridges. Spread out, stay near a group of lower trees and away from tall isolated trees and water. A tent offers no protection. Use “Lightning”. If lost, use “Lost outdoors”. Make your shelter easy to see."],
@@ -965,7 +965,7 @@
   },
   "out-of-water": {
     "version": 1,
-    "content": "102abce763b01100",
+    "content": "f0fc206262c15815",
     "steps": [
       ["terrain", "The group stops together out of direct sun.", "Compare positions with the shaded area. The pause does not demonstrate recovery."],
       ["communication", "For suspected heatstroke, call immediately.", "Text first. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke”."],
@@ -977,7 +977,7 @@
   },
   "exposed-heat": {
     "version": 1,
-    "content": "c64433d2a64677d7",
+    "content": "197fc22d92da00ac",
     "steps": [
       ["equipment", "An overhead cover gives shade. An extra layer lies separately.", "Look under the cover. Distinguish spare clothing from the shelter. The study does not show treatment for heatstroke."],
       ["communication", "For suspected heatstroke, call immediately.", "Text first. Cool at once with cool wet cloths or wet the skin. Stay with the person. Give nothing to drink, even if they are sweating. Use the card “Heatstroke”."],
@@ -988,7 +988,7 @@
   },
   "wet-clothes": {
     "version": 1,
-    "content": "5542fb2e392db8f3",
+    "content": "e898d18d54a2f2cd",
     "steps": [
       ["equipment", "A cover and a pack separate the hiker from rain and cold ground.", "Check the order of protection and the space between the ground and the hiker. The diagram does not show removal of clothing."],
       ["communication", "Shivering, clumsiness, slurred speech, confusion or drowsiness can mean hypothermia.", "Text first. Call the emergency number immediately if you suspect it. If a cold person stops shivering and becomes drowsy, this is an emergency. Use “Hypothermia”."],
@@ -999,7 +999,7 @@
   },
   "wild-animals": {
     "version": 1,
-    "content": "6054d68a72b7264a",
+    "content": "f9defa32ced829ff",
     "steps": [
       ["terrain", "The group keeps an exit open for an animal.", "Check the open corridor from above. The people do not block the animal between them."],
       ["communication", "If a moose notices you, speak softly and move away slowly.", "Text first. Ears pressed back and raised hair on its neck signal danger. If it looks ready to charge or is already charging, take cover behind a tree or vehicle or run away. If knocked down, curl up, shield your head with your arms and stay still until the moose is well away."],
@@ -1010,7 +1010,7 @@
   },
   "panic-attack": {
     "version": 1,
-    "content": "326a428d00e23487",
+    "content": "05cd7bc9238e23ac",
     "steps": [
       ["decision", "Breathing and chest symptoms can require a call.", "Text first. Keep the urgent signs above all calming suggestions."],
       ["decision", "Pain location and associated signs affect the call decision.", "Text first. Read each alternative without requiring all signs."],
@@ -1023,7 +1023,7 @@
   },
   "frightened-child": {
     "version": 1,
-    "content": "bc47195338cd1d6e",
+    "content": "710d4481cf6200be",
     "steps": [
       ["communication", "The adult explains the next move to safety.", "Text first. Use words without an invented evacuation route."],
       ["communication", "A child can join the adult in calm breathing.", "Text first. Avoid a required breathing pace."],
@@ -1034,7 +1034,7 @@
   },
   "crisis-anxiety": {
     "version": 1,
-    "content": "653bca6d02f98474",
+    "content": "1ed97099abb32d2f",
     "steps": [
       ["decision", "Current danger comes before calming actions.", "Text first. Check the path to a call if safety is uncertain."],
       ["decision", "The reader notices the immediate surroundings.", "Text first. Do not fix a pace or prescribe a number of objects."],
@@ -1045,7 +1045,7 @@
   },
   "bereavement": {
     "version": 1,
-    "content": "7592f78b822a05f1",
+    "content": "44a708d04456acfa",
     "steps": [
       ["decision", "Different grief responses are possible.", "Text first. Keep the call visible when personal safety is at risk."],
       ["decision", "The reader chooses a manageable task.", "Text first. Avoid a mandatory checklist."],
@@ -1056,7 +1056,7 @@
   },
   "acute-distress": {
     "version": 1,
-    "content": "7cf36a74131e5298",
+    "content": "f046ecb44f1fd9a8",
     "steps": [
       ["decision", "The helper checks safety and urgent needs first.", "Text first. Find the call before the conversation."],
       ["communication", "The helper introduces themselves and asks permission.", "Text first. Allow the person to decline."],
@@ -1067,7 +1067,7 @@
   },
   "after-disaster-support": {
     "version": 1,
-    "content": "c08edc8c79447c67",
+    "content": "1201ad493b546dd3",
     "steps": [
       ["decision", "An initial check identifies safety and immediate needs.", "Text first. Keep the examples optional."],
       ["communication", "The helper offers a specific task.", "Text first. Verify agreement before the task starts."],
@@ -1078,7 +1078,7 @@
   },
   "local-outage": {
     "version": 1,
-    "content": "90a81daab0e1f61c",
+    "content": "906b596ac11bd83f",
     "steps": [
       ["decision", "For smoke, fire or suspected gas, leave without a lift. Stay out. For gas avoid switches and phones inside. Call emergency services outside. Report anyone missing. If trapped by fire close the door and call now. Stay away from hot or sparking panels. Never touch electrical equipment in a thunderstorm. Without smoke, fire or gas, for sparks or burning smells switch off mains now only if safe and dry. Otherwise keep away and ask an electrician to isolate power urgently.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "If life depends on a medical device and power fails, call emergency services immediately, even on backup. Check from safety whether common areas and nearby homes have power. Ask a neighbour. Check any outage notice from your electricity company.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -1088,7 +1088,7 @@
   },
   "power-restored": {
     "version": 1,
-    "content": "c554c50789599efc",
+    "content": "8b78fb48052eb697",
     "steps": [
       ["decision", "Smoke, fire or suspected gas? Leave without a lift. Avoid switches and phones inside for gas. Call emergency services outside, report missing people and stay out. Trapped by fire? Close the door and call now. For frayed wires, sparks or burning smells without smoke, fire or gas, switch off mains only if safe and dry. In a storm or at a hot, wet, noisy or sparking panel, stay back. Call emergency services for danger, an electrician for isolation.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
       ["decision", "If life support is at risk, call emergency services immediately, even on backup. Never connect a wet or damaged device, battery or cord. After flooding wait for professional clearance before reconnecting. Check medical device settings when safe.", "Text first. Check the immediate action before following a link. Hide links to withdrawn guides."],
@@ -1098,7 +1098,7 @@
   },
   "cold-medicines": {
     "version": 1,
-    "content": "7155820191803e0a",
+    "content": "0b3dbd0006c59335",
     "steps": [
       ["decision", "If missing a medicine could put a life at risk, seek urgent medical help before skipping it or throwing it away. Call emergency services for immediate danger.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Keep the fridge closed. Record the outage time and temperature if known. Before an outage, ask a pharmacist how long each product can stay warm and how to replace it. Keep a copy of each label handy. Arrange alternative refrigeration before the product gets too warm. Protect medicines from freezing as the label requires.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -1108,7 +1108,7 @@
   },
   "insulin-outage": {
     "version": 1,
-    "content": "5b20144e773950d9",
+    "content": "745279cdee54d16c",
     "steps": [
       ["decision", "If life depends on the pump and its power fails, even on backup, call emergency services now. For any pump failure or lack of usable insulin, get urgent medical help. Monitor blood glucose closely. Get medical advice before changing products or doses. If you cannot reach your doctor, keep monitoring closely and seek care as soon as possible. Check meters and refill pumps in good light. Use your prescribed backup plan if the pump fails.", "Text first. Keep the action and its conditions together when this step opens on its own."],
       ["decision", "Check the label for the time and temperature limits. Count total time outside the fridge before and after opening. Track the limit after opening separately, even in the fridge. For diluted insulin or insulin taken out of the original vial, discard within 2 weeks of dilution or withdrawal, sooner if required. Pump limits follow below.", "Text first. Keep the action and its conditions together when this step opens on its own."],
@@ -1119,7 +1119,7 @@
   },
   "care-interrupted": {
     "version": 1,
-    "content": "2fb4ee8a38193af5",
+    "content": "01e7f7041f9ed328",
     "steps": [
       ["decision", "Loss of essential care", "Text first. Find emergency help before looking for a replacement carer."],
       ["supplies", "The person and a helper check the essentials at the bedside.", "Text first. The needs come from a care plan. Find who can explain them."],
@@ -1128,7 +1128,7 @@
   },
   "child-separated": {
     "version": 1,
-    "content": "cd737e595a46edee",
+    "content": "234bc3f86c47b0ca",
     "steps": [
       ["home", "The child stays in the safe building by a fixed landmark.", "Text first. The danger selects exit or waiting. Find the two actions to avoid."],
       ["communication", "A worker with a name badge stays in public view.", "Text first. The helpers depend on the shop. Find what to ask them for."],
@@ -1137,7 +1137,7 @@
   },
   "cup-feeding": {
     "version": 1,
-    "content": "c49d44ee3feb0630",
+    "content": "a60fee32e166e60e",
     "steps": [
       ["decision", "Hand hygiene before feeding", "Text first. Identify the safe water requirement and the warning against pouring."],
       ["supplies", "Milk stops at two thirds of the height of a small cup.", "Turn the cup to the side. Compare the level of the milk with the free space above it."],
@@ -1148,7 +1148,7 @@
   },
   "dementia-evacuation": {
     "version": 1,
-    "content": "457bd516766d37e4",
+    "content": "9bc948fa8a4367a8",
     "steps": [
       ["decision", "Sudden change in behaviour", "Text first. Find the emergency call before travel planning."],
       ["terrain", "The person and helper take the early exit together.", "Text first. The support depends on the person. Find the ban on even a short absence."],
@@ -1157,7 +1157,7 @@
   },
   "expressed-milk": {
     "version": 1,
-    "content": "e2738f9c8eddf417",
+    "content": "31d919d53e1ed2ae",
     "steps": [
       ["home", "The refrigerator and freezer stay closed when power stops.", "Text first. Time, temperature and ice crystals decide. The refrigerator card shows a closed door."],
       ["supplies", "Clean hands and clean containers stay apart from used items.", "Text first. The available water and soap decide. Find the action if the pump cannot be cleaned."],
@@ -1167,7 +1167,7 @@
   },
   "medicine-shortage": {
     "version": 1,
-    "content": "a8d30c97687e48a6",
+    "content": "9fbcf6c402cc6d7b",
     "steps": [
       ["decision", "Life at risk after interrupted treatment", "Text first. Find the emergency route before a refill request."],
       ["communication", "A label and prescription go to the pharmacist.", "Text first. The facts for the pharmacist are a list. Find what to mention about allergies."],
@@ -1178,7 +1178,7 @@
   },
   "pet-evacuate": {
     "version": 1,
-    "content": "4214686bfb0c4cf0",
+    "content": "931987a285925217",
     "steps": [
       ["decision", "Fire in a building", "Text first. Find the instruction to stay out and tell responders."],
       ["equipment", "An animal moves to a carrier or a lead before departure.", "Text first. Safety and time decide. Find the animal that must not stay behind on a chain."],
@@ -1188,7 +1188,7 @@
   },
   "pet-lost": {
     "version": 1,
-    "content": "c6bb9e9515514e9d",
+    "content": "47d2306597d5a691",
     "steps": [
       ["decision", "Unsafe return to the last location", "Text first. Find the ban on re-entry during a fire."],
       ["communication", "A recent photograph accompanies a report to local animal services.", "Text first. The places and facts are a list. Find all three services."],
@@ -1197,7 +1197,7 @@
   },
   "pet-return": {
     "version": 1,
-    "content": "1d635e676fd4b629",
+    "content": "697df3ea435727fd",
     "steps": [
       ["equipment", "The animal stays secured as the surroundings change.", "Text first. The reason is a change of smells and landmarks. Find the two ways to secure the pet."],
       ["terrain", "The route stops before a fallen line and debris.", "Text first. The hazards depend on the place. Find who gets the report about a fallen line."],
@@ -1206,7 +1206,7 @@
   },
   "pet-shelter": {
     "version": 1,
-    "content": "140fefc102734ac0",
+    "content": "a455c46c4924bcfc",
     "steps": [
       ["home", "An interior room closes around a secure pet area.", "Text first. The room is different in each home. Find what to remove and what to block."],
       ["communication", "Staff identify a permitted area and an alternative.", "Text first. Shelter staff give the rule. Find the two other places to contact."],
@@ -1215,7 +1215,7 @@
   },
   "pet-supplies": {
     "version": 1,
-    "content": "44e71f8a0747c3ee",
+    "content": "082b2903ce1382cc",
     "steps": [
       ["decision", "Essential medicine or a special diet", "Text first. Find veterinary advice before a substitution."],
       ["supplies", "A clean water bowl stays out of the flooded area.", "Text first. Contaminated water can look clean. Find the water to use."],
@@ -1224,7 +1224,7 @@
   },
   "after-assault": {
     "version": 2,
-    "content": "e006208bbbd011a1",
+    "content": "5027c091b133e0f0",
     "steps": [
       ["decision", "Continuing danger or a serious injury needs an emergency call.", "Text first. Separate an open chest wound and a stuck object from other heavy bleeding."],
       ["decision", "Medical care is necessary even without visible injuries.", "Text first. Find what to tell the clinician and what to ask them to record."],
@@ -1237,7 +1237,7 @@
   },
   "after-flood": {
     "version": 1,
-    "content": "3da267f3b7d9221f",
+    "content": "fa8e63a95a3e6e22",
     "steps": [
       ["home", "Official clearance and an inspection come before entry. Mould is likely after days closed.", "Text first. Find who must stay out and what to wear before entry."],
       ["decision", "Entry takes place in daylight with a torch.", "Text first. Find the reason not to step into water in the home."],
@@ -1255,7 +1255,7 @@
   },
   "after-sexual-assault": {
     "version": 3,
-    "content": "996ddc95d52dc267",
+    "content": "3d1ddd7b163fad6d",
     "steps": [
       ["decision", "Safety, emergency signs and breathing come first.", "Text first. Find the abnormal breaths that lead to CPR and the limit for an open chest wound."],
       ["decision", "A recent assault needs care at a centre or an emergency department now.", "Text first. Find the conditions on washing and the restriction on driving."],
@@ -1270,7 +1270,7 @@
   },
   "dehydration": {
     "version": 1,
-    "content": "bc49973d365b40d8",
+    "content": "ed666bc6e614babb",
     "steps": [
       ["decision", "Poor alertness, hard breathing or a change of skin needs an emergency call.", "Text first. Find the extra signs that count with dehydration and where to check dark skin."],
       ["decision", "Blood, green vomit, a stiff neck or possible poison needs an emergency call.", "Text first. Find the colour that applies to a child and the limit on driving."],
@@ -1289,7 +1289,7 @@
   },
   "extreme-cold": {
     "version": 1,
-    "content": "be85a26211f81149",
+    "content": "5a7e859baee54286",
     "steps": [
       ["decision", "Trips outside stay short.", "Text first. Find the two actions for blowing snow."],
       ["decision", "Hypothermia and frostbite need different cards.", "Text first. Find the priority of CPR and the actions to avoid on frozen skin."],
@@ -1309,7 +1309,7 @@
   },
   "food-after-flood": {
     "version": 1,
-    "content": "6692fefcb4d6d6be",
+    "content": "1e683db4d3aea646",
     "steps": [
       ["decision", "Signs of botulism need an emergency call.", "Text first. Find the signs in the eyes and in a child."],
       ["supplies", "Possible contact with floodwater is sufficient to discard food.", "Text first. Find the only possible exceptions and the ban on tasting."],
@@ -1328,7 +1328,7 @@
   },
   "hot-weather": {
     "version": 1,
-    "content": "ccaafe9724b57888",
+    "content": "89b313c09931c478",
     "steps": [
       ["decision", "Nobody stays in a parked car.", "Text first. Find the limit on a short time."],
       ["decision", "Heatstroke and abnormal breathing need an emergency call.", "Text first. Separate CPR, cooling and the signs that do not wait for the rest interval."],
@@ -1348,7 +1348,7 @@
   },
   "spiked-drink": {
     "version": 3,
-    "content": "ff654cf679827050",
+    "content": "0984b815876d5964",
     "steps": [
       ["decision", "Extreme drowsiness, slow breathing or deterioration needs an emergency call.", "Text first. Find the breaths that lead to CPR and the exception for an injury."],
       ["terrain", "The drink stays behind as the person goes to staff or a trusted person.", "Follow both ways to help. No further sip occurs and nobody leaves with a stranger."],
@@ -1363,7 +1363,7 @@
   },
   "unsafe-cans": {
     "version": 1,
-    "content": "db4a7d6bf9d169f0",
+    "content": "b397145456640a4e",
     "steps": [
       ["body", "Drooping eyelids, double vision or weakness needs an emergency call.", "Select one sign. The call does not wait for a second sign."],
       ["decision", "Botulinum toxin has no look, smell or taste.", "Text first. Find the question for responders and the ban on opening a pack."],
@@ -1376,7 +1376,7 @@
   },
   "after-leaving": {
     "version": 1,
-    "content": "bd4e8a7fafdd4f6a",
+    "content": "6ac39d0d3a8a1a06",
     "steps": [
       ["decision", "A former partner finds or threatens the person who left.", "Text first. Find where to go first and which kind of meeting to avoid."],
       ["communication", "A trusted person, the school and the workplace know the safety arrangements.", "Text first. Find what others must not share and which child arrangement to check."],
@@ -1386,7 +1386,7 @@
   },
   "after-leaving-abuse": {
     "version": 1,
-    "content": "1860785180f9ed55",
+    "content": "26d3a33897efca4d",
     "steps": [
       ["communication", "Abuse continues or gets worse after the relationship ends.", "Text first. Find when to call emergency services and when trusted neighbours must call police."],
       ["communication", "A controlling person may monitor the usual phone or computer.", "Text first. Find which device to prefer and why an emergency call must not wait for it."],
@@ -1401,7 +1401,7 @@
   },
   "after-violence-support": {
     "version": 1,
-    "content": "cc51fbb1fc13e41e",
+    "content": "7182bc067d7005c8",
     "steps": [
       ["decision", "Danger, an overdose, serious self-harm or a mental health crisis needs action now.", "Text first. Find the conditions for emergency services and for urgent medical help."],
       ["decision", "An assault happened recently and care may be time-sensitive.", "Text first. Find where to go now after a sexual assault and which card to open."],
@@ -1414,7 +1414,7 @@
   },
   "assault-medical-follow-up": {
     "version": 1,
-    "content": "1487aa025e7ace10",
+    "content": "81d97128a54e162d",
     "steps": [
       ["decision", "Preventive care after a recent assault was missed or is uncertain.", "Text first. Find which missed prevention needs care now instead of a routine visit."],
       ["decision", "Test results are due after the medical visit.", "Text first. Find what to ask the clinic and what to do if symptoms appear."],
@@ -1427,7 +1427,7 @@
   },
   "caregiver-abuse": {
     "version": 1,
-    "content": "3484f2e49032aa3e",
+    "content": "ff9c93bef1afd9b8",
     "steps": [
       ["communication", "A person who depends on a carer is in immediate danger.", "Text first. Find what to say in the call and who can call instead."],
       ["communication", "A controlling person may monitor the usual phone or computer.", "Text first. Find which device to prefer and why an emergency call must not wait for it."],
@@ -1441,7 +1441,7 @@
   },
   "child-blackmail": {
     "version": 1,
-    "content": "458b52d3d6ffde3f",
+    "content": "0cf02c3cd13e9ac3",
     "steps": [
       ["decision", "A child tells an adult about online blackmail.", "Text first. Find when to get emergency help and what the adult must not do."],
       ["decision", "The blackmailer demands money, images or a reply.", "Text first. Find what not to ask the child for and the question about contact in real life."],
@@ -1453,7 +1453,7 @@
   },
   "financial-abuse": {
     "version": 1,
-    "content": "54c58018da82b339",
+    "content": "8936c9f1989e7865",
     "steps": [
       ["decision", "A person in immediate danger has no money or documents at hand.", "Text first. Find what must not delay a safe departure."],
       ["communication", "A controlling person may monitor the usual phone or computer.", "Text first. Find which device to prefer and why an emergency call must not wait for it."],
@@ -1467,7 +1467,7 @@
   },
   "forced-labour": {
     "version": 3,
-    "content": "58a7b61cd9ba77b8",
+    "content": "cc66d0ceedf770eb",
     "steps": [
       ["communication", "A person in immediate danger may be exposed by a call and may not know the address.", "Text first. Find the alternative to a direct call and the rule for witnesses."],
       ["home", "Violence is likely inside a building.", "Text first. Find the places to avoid, the condition for moving, and what children do not have to do."],
@@ -1485,7 +1485,7 @@
   },
   "intimate-images-shared": {
     "version": 1,
-    "content": "dfbb77b75f05b50d",
+    "content": "7bd2baa7c2d9666b",
     "steps": [
       ["decision", "Someone shared private images and the affected person may be at risk.", "Text first. Find the two conditions for an emergency call and the statement about blame."],
       ["equipment", "The phone in use may be watched or may hear a conversation.", "Text first. Find what quick close cannot hide and which accounts to avoid on another device."],
@@ -1500,7 +1500,7 @@
   },
   "partner-stalking": {
     "version": 1,
-    "content": "6889902260f20666",
+    "content": "c9f9198c122ba8e3",
     "steps": [
       ["decision", "Someone follows the person now or creates immediate danger.", "Text first. Find where not to go and what to tell the police."],
       ["communication", "A controlling person may monitor the usual phone or computer.", "Text first. Find which device to prefer and why an emergency call must not wait for it."],
@@ -1515,7 +1515,7 @@
   },
   "reproductive-coercion": {
     "version": 1,
-    "content": "9a166c678c6f1a01",
+    "content": "33ac3b1c6d00c58c",
     "steps": [
       ["communication", "A person in immediate danger has calls or searches checked.", "Text first. Find the alternative phone and what must not be delayed."],
       ["decision", "Unprotected sex may have exposed the person to infection or pregnancy.", "Text first. Find what to ask for now and where to go after sexual assault."],
@@ -1527,7 +1527,7 @@
   },
   "stalking": {
     "version": 1,
-    "content": "4e1289a22dd69dc7",
+    "content": "f92adabdd7b18556",
     "steps": [
       ["decision", "Someone follows the person now.", "Text first. Find where to go and the condition for an emergency call."],
       ["communication", "The police and trusted people learn about the stalking.", "Text first. Find what the report must not wait for and what others must not reveal."],
@@ -1537,7 +1537,7 @@
   },
   "after-storm": {
     "version": 1,
-    "content": "30a9338ad8fe3e96",
+    "content": "ef50babab729c5f4",
     "steps": [
       ["decision", "Officials have not yet permitted a return to the damaged neighbourhood.", "Text first. Find the permission to wait for and the hazards to avoid on the way."],
       ["home", "A building may have gas, fire damage or water around it.", "Text first. Find each sign that means stay out and the clearance needed before entry."],
@@ -1549,7 +1549,7 @@
   },
   "black-ice": {
     "version": 1,
-    "content": "7ff23eb1c09a90d4",
+    "content": "e4bc3d3b2f35f62f",
     "steps": [
       ["decision", "A driver or pedestrian must move on a slippery surface.", "Text first. Find the first choice for drivers and the type of path for pedestrians."],
       ["decision", "Clear ice looks like a wet road.", "Text first. Find the place that freezes early and the weather changes that need special care."],
@@ -1559,7 +1559,7 @@
   },
   "dense-fog": {
     "version": 1,
-    "content": "46b1d6e028a3a7c6",
+    "content": "150ae4df8747beec",
     "steps": [
       ["equipment", "Fog reduces what a driver can see.", "Text first. Find which lights to use and the condition for fog lights."],
       ["equipment", "High beams cause glare in fog.", "Text first. Find the lights to avoid and the guide for staying in the lane."],
@@ -1569,7 +1569,7 @@
   },
   "drought": {
     "version": 1,
-    "content": "40b74fd31bc617b2",
+    "content": "ecc417505fbb1163",
     "steps": [
       ["decision", "Local water restrictions or quality notices may apply.", "Text first. Find the notices to check and the rule for private well users."],
       ["supplies", "The water supply may be contaminated.", "Text first. Find the uses that need safe water and the contamination that boiling cannot remove."],
@@ -1579,7 +1579,7 @@
   },
   "evacuation-abroad": {
     "version": 1,
-    "content": "22288b797ceb7085",
+    "content": "8b711d29574205d1",
     "steps": [
       ["decision", "Local officials order shelter or evacuation in another country.", "Text first. Find which route to take and why consular help must not delay departure."],
       ["communication", "A traveller needs urgent help abroad.", "Text first. Find whom to call, what to say and which number to keep written down."],
@@ -1592,7 +1592,7 @@
   },
   "evacuation-by-car": {
     "version": 1,
-    "content": "24e9e40e6cea99e2",
+    "content": "1233b7460638d372",
     "steps": [
       ["decision", "A driver plans to leave by the current official route.", "Text first. Find the two tasks that must not delay an urgent evacuation."],
       ["decision", "The car is flooded or may not have enough range.", "Text first. Find the electric car ban and the action if the car cannot reach safety."],
@@ -1603,7 +1603,7 @@
   },
   "evacuation-no-car": {
     "version": 1,
-    "content": "7ac7d45280eba41a",
+    "content": "7262842c733bb65e",
     "steps": [
       ["communication", "A person without a car is in danger and cannot leave.", "Text first. Find the immediate call and the two details to give."],
       ["decision", "An evacuation order applies to a person on foot.", "Text first. Find the condition for walking and the action if walking is not possible."],
@@ -1615,7 +1615,7 @@
   },
   "evacuation-route-blocked": {
     "version": 1,
-    "content": "941b4fe56df293a8",
+    "content": "35aa6595cd3113f1",
     "steps": [
       ["decision", "A barrier or hazard blocks the planned route.", "Text first. Find the barrier ban and the condition for turning back."],
       ["communication", "Moving water traps a group.", "Text first. Find where to go and the three details for emergency services."],
@@ -1626,7 +1626,7 @@
   },
   "evacuation-shelter": {
     "version": 1,
-    "content": "1b25b7514e1e6527",
+    "content": "09c348d25790d84b",
     "steps": [
       ["communication", "A person needs rescue, medical help or an open shelter.", "Text first. Find the call for urgent help and the source for open shelters."],
       ["communication", "A person arrives at an evacuation shelter.", "Text first. Find the registration question and the needs to report right away."],
@@ -1638,7 +1638,7 @@
   },
   "evacuation-with-infant": {
     "version": 1,
-    "content": "6722812711a1ae50",
+    "content": "8c0e03ad577e11b2",
     "steps": [
       ["decision", "An evacuation order applies to a person with a baby.", "Text first. Find the route to follow and the task that must not delay departure."],
       ["supplies", "Baby supplies may be within easy reach.", "Text first. Find the supplies to take and the condition that limits collection."],
@@ -1653,7 +1653,7 @@
   },
   "food-after-fire": {
     "version": 1,
-    "content": "7bfa29e5b37786ac",
+    "content": "533aac7f7f015120",
     "steps": [
       ["communication", "A person may have contacted or swallowed a harmful chemical or inhaled smoke.", "Text first. Find the immediate call and the things never to give or cause."],
       ["decision", "A person becomes unresponsive after a toxic exposure.", "Text first. Find the different actions for abnormal breathing and for normal breathing."],
@@ -1666,7 +1666,7 @@
   },
   "food-poisoning": {
     "version": 1,
-    "content": "d70aad3cba09b24b",
+    "content": "880a8d3eca35f36e",
     "steps": [
       ["communication", "A person shows possible signs of botulism.", "Text first. Find the signs that need an immediate call and the extra signs in a baby."],
       ["communication", "A person has severe signs or may have eaten a toxic item.", "Text first. Find the different calls for symptoms and for other wild mushroom or berry cases."],
@@ -1681,7 +1681,7 @@
   },
   "hail": {
     "version": 1,
-    "content": "90b4f4abb307aa6d",
+    "content": "ca589e884a82618c",
     "steps": [
       ["decision", "Hail approaches or starts to fall.", "Text first. Find the different actions on foot, indoors and in a vehicle."],
       ["decision", "A person looks for cover from hail.", "Text first. Find the two places to avoid and the condition for closing curtains."],
@@ -1691,7 +1691,7 @@
   },
   "heat-and-smoke": {
     "version": 1,
-    "content": "22f55c5c0602a231",
+    "content": "813a7f10d7868ec8",
     "steps": [
       ["decision", "A home is hot while smoke is outside.", "Text first. Find when to stay, when to leave and what to keep clear."],
       ["equipment", "A single-hose portable air conditioner can draw outdoor smoke inside.", "Text first. The step does not describe the air path. Find the appliances that can draw smoke inside."],
@@ -1701,7 +1701,7 @@
   },
   "ice-storm": {
     "version": 1,
-    "content": "97aeff6e9a22fc9c",
+    "content": "3f71e72ecf451726",
     "steps": [
       ["decision", "Ice builds up on roads, trees and wires.", "Text first. Find the preferred place to stay and the travel to avoid."],
       ["communication", "A fallen wire or damaged tree is nearby.", "Text first. Find what to assume about wires and whom to tell from safety."],
@@ -1713,7 +1713,7 @@
   },
   "kitchen-cleaning": {
     "version": 1,
-    "content": "26e779974ee4afdd",
+    "content": "cb7be9d7d7936827",
     "steps": [
       ["decision", "The cleaning water may contain toxic or radioactive material.", "Text first. Find the treatments that cannot make it safe and whose advice to follow."],
       ["equipment", "A flooded kitchen needs protection and sorting before cleanup.", "Text first. Find the protective items and the flooded items to discard."],
@@ -1726,7 +1726,7 @@
   },
   "leftovers": {
     "version": 1,
-    "content": "d793cae43f740a09",
+    "content": "9c5e412eda217808",
     "steps": [
       ["supplies", "Food moves from a deep pot into small shallow containers.", "Compare the depth of the food in the pot with its depth in each container."],
       ["decision", "Perishable food stayed out of the fridge.", "Text first. Find the usual time limit and the shorter limit for hot air."],
@@ -1738,7 +1738,7 @@
   },
   "return-home": {
     "version": 1,
-    "content": "69a2f545e97d6b61",
+    "content": "0fa72645c8e90221",
     "steps": [
       ["decision", "The area may be open while the house remains unsafe.", "Text first. Find the permission needed and both places for the route check."],
       ["supplies", "Water and power may still be off at home.", "Text first. Find the preferred time of day and what to bring."],
@@ -1752,7 +1752,7 @@
   },
   "thawed-food": {
     "version": 1,
-    "content": "1cfc218eedc5e451",
+    "content": "0a49453342874353",
     "steps": [
       ["decision", "Power returns after food in a freezer may have thawed.", "Text first. Find why new ice crystals do not always permit keeping food."],
       ["decision", "Ice cream, frozen yoghurt or damaged food remains in the freezer.", "Text first. Find the foods to discard even with crystals and the signs of spoilage."],
@@ -1764,7 +1764,7 @@
   },
   "volcanic-ash": {
     "version": 1,
-    "content": "29caeb1478bca4a8",
+    "content": "abcb4258b9d4c665",
     "steps": [
       ["home", "Ash falls outside the home.", "Text first. Find when to evacuate, what to seal and the condition for closing dampers."],
       ["supplies", "Ash can reach drinking water and food.", "Text first. Find what to cover and the outdoor task not to do during ashfall."],
@@ -1774,7 +1774,7 @@
   },
   "account-access": {
     "version": 1,
-    "content": "6f70df6691f5f90d",
+    "content": "1c7db445337aa03d",
     "steps": [
       ["decision", "An unexpected sign-in request arrives and someone may retaliate.", "Text first. Find what to decline, what never to share and when to plan first."],
       ["decision", "A search, block or access change may alert the other person.", "Text first. Find when to plan with a support service or police before any change."],
@@ -1789,7 +1789,7 @@
   },
   "after-trauma": {
     "version": 1,
-    "content": "bc986b8831a2f252",
+    "content": "8d0f57c047ac583a",
     "steps": [
       ["decision", "A person checks for danger and injuries after a frightening event.", "Text first. Find the two conditions for emergency help and the action for injuries."],
       ["decision", "Fear, numbness, anger or memories come and go.", "Text first. Find that there is no need to retell the event now."],
@@ -1799,7 +1799,7 @@
   },
   "alert-updates": {
     "version": 1,
-    "content": "487d214fa82ca60e",
+    "content": "5747123199358e92",
     "steps": [
       ["decision", "The street is quieter or the warning level is lower.", "Text first. Find why these signs do not prove a safe return and what must not wait."],
       ["decision", "A new notice from the responsible authority may replace an earlier one.", "Text first. Find the area, times and earlier notice that the reader must match."],
@@ -1809,7 +1809,7 @@
   },
   "bank-fraud": {
     "version": 1,
-    "content": "50c5a62638ff90af",
+    "content": "7d76078866c49e2b",
     "steps": [
       ["decision", "A scammer has a code, bank details or a payment.", "Text first. Find whom to contact first for a bank matter and for another service's code."],
       ["decision", "A suspicious charge needs a report and a refund request.", "Text first. Find which providers to contact, what to keep and the uncertainty about recovery."],
@@ -1820,7 +1820,7 @@
   },
   "car-tracking": {
     "version": 1,
-    "content": "e9812de4f11b0244",
+    "content": "ca4bbc47877d274e",
     "steps": [
       ["decision", "A driver suspects tracking while the car moves.", "Text first. Find what not to do while driving and which address to avoid."],
       ["decision", "Another person may watch this phone or hear through a microphone.", "Text first. Find the conditions for a safer device and what quick close cannot hide."],
@@ -1833,7 +1833,7 @@
   },
   "conflicting-reports": {
     "version": 1,
-    "content": "a5ab0d6dcefd12e2",
+    "content": "ebaf3694730d9a25",
     "steps": [
       ["decision", "A neighbour says that the danger has passed during an official order.", "Text first. Find which instruction to follow and the ban on going out to check."],
       ["decision", "Two reports describe a different street or a later stage.", "Text first. Find the four details to compare and the need to read exceptions."],
@@ -1843,7 +1843,7 @@
   },
   "digital-evidence": {
     "version": 1,
-    "content": "48e7c8566ddbd076",
+    "content": "2219aa07f5bf55b4",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "Another person may watch this phone or hear through a microphone.", "Text first. Find the conditions for a safer device and what quick close cannot hide."],
@@ -1857,7 +1857,7 @@
   },
   "disaster-scams": {
     "version": 1,
-    "content": "e193035fe398e82a",
+    "content": "dea0f23f26aafe06",
     "steps": [
       ["decision", "Someone asks for payment to release aid.", "Text first. Find the exception for urgent safety instructions and what never to disclose."],
       ["decision", "A visitor wears a uniform, badge or logo.", "Text first. Find why this is not proof and where the agency number must come from."],
@@ -1869,7 +1869,7 @@
   },
   "doxing": {
     "version": 1,
-    "content": "453a2543e6e51126",
+    "content": "2038616331e544f5",
     "steps": [
       ["decision", "An online post creates an immediate risk at an address.", "Text first. Find what comes first and whom to warn if it is safe."],
       ["decision", "The post is still online and the device may be monitored.", "Text first. Find what to record before a report and what not to repost."],
@@ -1878,7 +1878,7 @@
   },
   "doxxing": {
     "version": 1,
-    "content": "9975240c700b214b",
+    "content": "7db547bfe247b333",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "The phone may be watched and payment details may be exposed.", "Text first. Find the limit of quick close and the immediate call for payment details."],
@@ -1893,7 +1893,7 @@
   },
   "email-access": {
     "version": 1,
-    "content": "d1e504a5f0dcac9c",
+    "content": "60c4a00ee5d6ba17",
     "steps": [
       ["decision", "Someone may control the mailbox or the usual device.", "Text first. Find when a safety plan comes first and which links to avoid."],
       ["decision", "Suspicious sessions, devices and mail rules are still visible.", "Text first. Find the two conditions for a private note and when paper is safer."],
@@ -1906,7 +1906,7 @@
   },
   "fainting": {
     "version": 1,
-    "content": "eb1340d5a6b85b1a",
+    "content": "6d95a365da820c98",
     "steps": [
       ["decision", "A person does not respond after a faint, perhaps with jerking.", "Text first. Find when to check breathing, when to start CPR and the injury exception."],
       ["decision", "A faint comes with a warning sign or affects a young child.", "Text first. Find the rule for a child after full recovery and the signs for an ambulance."],
@@ -1915,7 +1915,7 @@
   },
   "heat-exhaustion": {
     "version": 1,
-    "content": "1e23a35a5183ecaa",
+    "content": "ba79cb21152182d6",
     "steps": [
       ["decision", "Heat illness may be heatstroke or may stop normal breathing.", "Text first. Find the emergency signs, the ban on drinks and the limit for active cooling."],
       ["decision", "Heat exhaustion occurs without emergency signs.", "Text first. Find when water is permitted, when the count starts and when waiting must stop."],
@@ -1925,7 +1925,7 @@
   },
   "hidden-camera": {
     "version": 1,
-    "content": "9480e1a299c12b82",
+    "content": "71ba1730268ab573",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "Another person may watch this phone or hear through a microphone.", "Text first. Find the conditions for a safer device and what quick close cannot hide."],
@@ -1936,7 +1936,7 @@
   },
   "hidden-tracker": {
     "version": 2,
-    "content": "7bd79578e7447af5",
+    "content": "e5a1686049629ae9",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "An unseen tracker could reveal the route.", "Text first. Find the places to avoid and where to go if unsafe."],
@@ -1955,7 +1955,7 @@
   },
   "impersonation": {
     "version": 1,
-    "content": "e817a2afb72e3d77",
+    "content": "49dc456cf7651d4f",
     "steps": [
       ["decision", "Contacts receive requests from a false or stolen profile.", "Text first. Find when to plan first and what people who paid must do."],
       ["communication", "Contacts may get false requests in the user's name.", "Text first. Find the route for the warning and the two kinds of request to ignore."],
@@ -1966,7 +1966,7 @@
   },
   "known-passcode": {
     "version": 1,
-    "content": "10069f349385bdfd",
+    "content": "6011cc305f2c4eb7",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "Another person may watch this phone or hear through a microphone.", "Text first. Find the conditions for a safer device and what quick close cannot hide."],
@@ -1981,7 +1981,7 @@
   },
   "location-sharing": {
     "version": 1,
-    "content": "5bcf5ea34341212a",
+    "content": "1ded590588a169ea",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "Another person may watch this phone or hear through a microphone.", "Text first. Find the conditions for a safer device and what quick close cannot hide."],
@@ -1997,7 +1997,7 @@
   },
   "lost-phone": {
     "version": 1,
-    "content": "25dad7dbda9d33a6",
+    "content": "7c60e131e4947476",
     "steps": [
       ["decision", "The map shows a missing phone in an unfamiliar place.", "Text first. Find the ban on personal retrieval and whom to ask for help."],
       ["decision", "Another device opens Find My for the lost iPhone.", "Text first. Find the theft exception for contact details and the action if Find My was off."],
@@ -2009,7 +2009,7 @@
   },
   "message-relay": {
     "version": 1,
-    "content": "054fe5c9d3fad054",
+    "content": "31882c48758f7ac1",
     "steps": [
       ["decision", "A message needs another person because direct contact fails.", "Text first. Find the different routes for urgent help and for a family update."],
       ["communication", "The messenger receives a written message with agreed limits.", "Text first. Find the time details to include and the location details to omit."],
@@ -2019,7 +2019,7 @@
   },
   "messenger-access": {
     "version": 1,
-    "content": "083e411f866d085a",
+    "content": "e8c00f5a3eb377c6",
     "steps": [
       ["decision", "Someone else uses the WhatsApp account.", "Text first. Find why recovery comes before a report and when to plan first."],
       ["decision", "A search, block or access change may alert the other person.", "Text first. Find when to plan with a support service or police before any change."],
@@ -2036,7 +2036,7 @@
   },
   "no-communication": {
     "version": 1,
-    "content": "266f584a9d711cab",
+    "content": "4eca687fdb2d582d",
     "steps": [
       ["decision", "No mobile operator has coverage during an emergency.", "Text first. Find what comes before communication and the alternatives to a mobile call."],
       ["communication", "A text has no confirmed arrival.", "Text first. Find what not to assume and the two sources of local instructions."],
@@ -2048,7 +2048,7 @@
   },
   "offline-communication": {
     "version": 1,
-    "content": "704ab372d7957364",
+    "content": "4fcea572d688246f",
     "steps": [
       ["decision", "Urgent help is necessary, but the usual carrier has no signal.", "Text first. Find the order of other options and the condition for travel to help."],
       ["communication", "Only texts or only calls work.", "Text first. Find which to try first and what a missing reply means."],
@@ -2060,7 +2060,7 @@
   },
   "phone-surveillance": {
     "version": 2,
-    "content": "5ad9b098f5cdae46",
+    "content": "645fa919ecd303b8",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "Another person may watch this phone or hear through a microphone.", "Text first. Find the conditions for a safer device and what quick close cannot hide."],
@@ -2085,7 +2085,7 @@
   },
   "phone-unavailable": {
     "version": 1,
-    "content": "9fe34bc0a49462ab",
+    "content": "d69c724510872c40",
     "steps": [
       ["decision", "An emergency occurs while the user's phone does not work.", "Text first. Find what comes before the call and the first detail to give."],
       ["supplies", "A power bank is available for a flat phone.", "Text first. Find the safety condition and when entry to a damaged building is permitted."],
@@ -2096,7 +2096,7 @@
   },
   "safe-location-sharing": {
     "version": 1,
-    "content": "7d65eaeee98fa5ef",
+    "content": "56cea5c20650c521",
     "steps": [
       ["decision", "A monitored phone may reveal an emergency call.", "Text first. Find when to use a safer phone and which details to give first."],
       ["decision", "Messages on this phone or account may be unsafe.", "Text first. Find the conditions for another device and the links to old accounts to avoid."],
@@ -2107,7 +2107,7 @@
   },
   "short-message": {
     "version": 1,
-    "content": "ceefb2bbf23973e0",
+    "content": "8687cee7daa798de",
     "steps": [
       ["decision", "A person chooses between an emergency call and a family update.", "Text first. Find the options after a failed call and what not to wait for."],
       ["communication", "A short radio update follows emergency traffic.", "Text first. Find the order of message details and the condition for a location."],
@@ -2117,7 +2117,7 @@
   },
   "sim-takeover": {
     "version": 1,
-    "content": "ab01491691afbdd7",
+    "content": "8c0fc869fbfb52cb",
     "steps": [
       ["decision", "The phone line may have moved to another SIM.", "Text first. Find how to reach the carrier and what never to give a caller."],
       ["decision", "Unfamiliar payments or bank alerts appear.", "Text first. Find why the bank call comes before line recovery and how to treat SMS codes."],
@@ -2128,7 +2128,7 @@
   },
   "smart-home-access": {
     "version": 1,
-    "content": "e520d635a1fb968b",
+    "content": "b1a42c74edb22b9d",
     "steps": [
       ["decision", "The user is in danger now while evidence may still exist.", "Text first. Find which phone to use, where to go and what must not delay the call."],
       ["decision", "Another person may watch this phone or hear through a microphone.", "Text first. Find the conditions for a safer device and what quick close cannot hide."],
@@ -2140,7 +2140,7 @@
   },
   "stolen-phone": {
     "version": 1,
-    "content": "3334e76590e5273e",
+    "content": "6fde9476b8099e0d",
     "steps": [
       ["decision", "A theft has just happened, or the person is hurt or unsafe.", "Text first. Find the banned pursuit and the conditions for an emergency call."],
       ["decision", "A trusted device can lock the stolen phone remotely.", "Text first. Find the contact detail rule and the action if Find My was off."],
@@ -2150,7 +2150,7 @@
   },
   "suspicious-link": {
     "version": 1,
-    "content": "0788fad01cb6a64d",
+    "content": "4c21a69abd8e2beb",
     "steps": [
       ["decision", "A scammer may have remote access after a link opens.", "Text first. Find the first action and the number not to call."],
       ["decision", "The user gave bank details or sent money.", "Text first. Find what to ask the provider and the options without internet."],
@@ -2161,7 +2161,7 @@
   },
   "verify-alert": {
     "version": 1,
-    "content": "c205841cff2a988b",
+    "content": "b4925ec5b0fe44c2",
     "steps": [
       ["decision", "An urgent instruction arrives before its source is checked.", "Text first. Find which action must not wait for a check or a screenshot."],
       ["decision", "The original notice gives the facts behind a repost.", "Text first. Find the questions to answer and why the repost time can mislead."],
@@ -2171,7 +2171,7 @@
   },
   "verify-contact": {
     "version": 1,
-    "content": "97d8db394b716e21",
+    "content": "bba3520ca4eb3370",
     "steps": [
       ["decision", "An urgent request for money may come from a false relative.", "Text first. Find what emergency help must not wait for and what never to give."],
       ["decision", "The caller has a familiar voice or knows family facts.", "Text first. Find why these are not proof and which clues not to supply."],
@@ -2184,11 +2184,11 @@
   },
   "gas-appliance-fault": {
     "version": 1,
-    "content": "45748b27d84109c4",
+    "content": "207b6375fe55c07f",
     "steps": [
-      ["decision", "For a gas smell, an alarm or illness, leave now.", "Text first. Preserve conditions and exceptions when reading this step alone."],
+      ["decision", "For a gas smell, an alarm or illness, leave now.", "Text first. Find the signs that need an exit now and when to add a call to the gas emergency service."],
       ["equipment", "The marker points to soot on the wall beside the flue. No control moves.", "Check the start, middle and end. Compare the highlighted part with the step from both sides."],
-      ["decision", "For a suspected fault without signs of immediate danger, switch the appliance off if safe.", "Text first. Preserve conditions and exceptions when reading this step alone."]
+      ["decision", "For a suspected fault without signs of immediate danger, switch the appliance off if safe.", "Text first. Find the condition for switching the appliance off. It does not apply after an alarm, a gas smell or illness."]
     ]
   }
 }

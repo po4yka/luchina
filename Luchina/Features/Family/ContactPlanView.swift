@@ -32,7 +32,6 @@ extension AppLocale {
             .filter(window.weekdays.contains).map { names[$0 - 1] }.joined(separator: ", ")
     }
 
-    /// The same contact time in another zone, with each clock change of the next year.
     func localTimes(_ window: ContactWindow, in zone: TimeZone, from date: Date) -> [String] {
         window.localTimes(in: zone, from: date).enumerated().map { index, value in
             var time = clock(hour: value.hour, minute: value.minute)
@@ -47,7 +46,6 @@ extension AppLocale {
 }
 
 extension Household {
-    /// Other zones of the members who expect this contact.
     func otherZones(for window: ContactWindow, selected: Set<UUID>? = nil) -> [TimeZone] {
         var zones: [TimeZone] = []
         for member in members where expects(member.id, in: window) && selected?.contains(member.id) != false {
@@ -139,7 +137,6 @@ struct ContactClock: View {
     @Environment(\.appLocale) private var app
     @Binding var draft: ContactWindow
 
-    /// The picker edits a clock time without a zone.
     private var time: Binding<Date> {
         Binding {
             Date(timeIntervalSinceReferenceDate: Double(draft.hour * 3600 + draft.minute * 60))

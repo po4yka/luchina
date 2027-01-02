@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Fills `MapStyle.json`. The style uses the Protomaps schema and has no address of a server.
 enum MapStyle {
     private static let light = [
         "background": "#dfe5ea", "earth": "#f4f2ec", "built": "#eae6dd", "green": "#d3e6c6", "bare": "#e6e3dc", "hospital": "#f7dcdc", "water": "#9ccbe8",
@@ -13,11 +12,9 @@ enum MapStyle {
         "border": "#9d8bb5", "text": "#f2f2f7", "quiet": "#b4b4bd", "waterText": "#8ec5ea", "halo": "#101418", "accent": "#5aa9ff",
     ]
 
-    /// - Parameter glyphs: `nil` makes a map without text.
     static func json(tiles: URL, glyphs: String?, images: URL? = nil, language: AppLanguage, isDark: Bool) throws -> String {
         guard let url = Bundle.main.url(forResource: "MapStyle", withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
         var text = try String(contentsOf: url, encoding: .utf8)
-        // The dark streets have too little contrast on the images.
         var values = (isDark && images == nil ? dark : light).mapValues { "\"\($0)\"" }
         values["tiles"] = try quoted("pmtiles://" + tiles.absoluteString)
         values["glyphs"] = try quoted(glyphs ?? "")
@@ -28,7 +25,6 @@ enum MapStyle {
         return glyphs == nil ? try withoutText(text) : text
     }
 
-    /// The images cover the colors of the ground. Streets, buildings and names stay on top, because an image of 10 m does not show them.
     private static func withImages(_ text: String, _ tiles: URL) throws -> String {
         guard var style = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any],
               var sources = style["sources"] as? [String: Any], var layers = style["layers"] as? [[String: Any]],
@@ -36,7 +32,6 @@ enum MapStyle {
               let runways = layers.firstIndex(where: { $0["id"] as? String == "runways" }),
               let paths = layers.firstIndex(where: { $0["id"] as? String == "paths" }) else { throw CocoaError(.fileReadCorruptFile) }
         sources["images"] = ["type": "raster", "url": "pmtiles://" + tiles.absoluteString, "tileSize": 512]
-        // The ground of an airport would cover its image.
         layers[runways]["filter"] = ["in", ["get", "kind"], ["literal", ["runway", "taxiway"]]]
         var casing = layers[paths]
         casing["id"] = "paths-casing"
@@ -47,7 +42,6 @@ enum MapStyle {
         return try String(decoding: JSONSerialization.data(withJSONObject: style, options: .withoutEscapingSlashes), as: UTF8.self)
     }
 
-    /// The library shows no icon of a symbol if its letters are missing.
     private static func withoutText(_ text: String) throws -> String {
         var style = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any] ?? [:]
         style["glyphs"] = nil
@@ -107,7 +101,6 @@ extension PlaceKind {
         }
     }
 
-    /// The name of one place without its own name.
     func single(_ app: AppLocale) -> String {
         switch self {
         case .hospital: app.text("Hospital", table: "Maps")

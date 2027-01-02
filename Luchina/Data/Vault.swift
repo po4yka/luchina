@@ -10,7 +10,6 @@ final class EncryptedPlan {
     init(payload: Data) { self.payload = payload }
 }
 
-/// One sealed document, photo or family copy. The record with its ID is in the plan.
 @Model
 final class StoredFile {
     var id: UUID
@@ -31,7 +30,6 @@ struct Vault {
     let key: SymmetricKey
 
     #if DEBUG && targetEnvironment(simulator)
-    // A UI test gets a separate process-local database. No disk store or Keychain access.
     static let usesTestStore = ProcessInfo.processInfo.arguments.contains("-isolatedInventoryTests")
     private static let testStore = Result {
         let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
@@ -44,7 +42,6 @@ struct Vault {
         context.autosaveEnabled = false
         let vault = Vault(context: context, key: key)
         if ProcessInfo.processInfo.arguments.contains("-trustedPeer"), try context.fetchCount(FetchDescriptor<EncryptedPlan>()) == 0 {
-            // A synthetic iPhone that is never near.
             var plan = Household()
             var member = Member()
             member.name = "Ben"
@@ -134,7 +131,6 @@ struct Vault {
     }
 
     func file(_ id: UUID) throws -> Data {
-        // A separate context, so that large files do not stay in memory.
         var search = FetchDescriptor<StoredFile>(predicate: #Predicate { $0.id == id })
         search.fetchLimit = 1
         guard let row = try ModelContext(context.container).fetch(search).first else { throw VaultError.corrupted }
@@ -150,7 +146,6 @@ struct Vault {
         for (id, payload) in files { context.insert(StoredFile(id: id, payload: payload)) }
     }
 
-    /// Saves the plan and its files in one transaction.
     func write(_ household: Household, files: [UUID: Data] = [:], removing: Set<UUID> = [], reserve: Int = 0) throws {
         guard household.valid else { throw VaultError.corrupted }
         let data = try JSONEncoder().encode(PlanSnapshot(plan: household))
@@ -178,15 +173,12 @@ final class Session {
     private(set) var opening = false
     var error: String.LocalizationValue?
     var reminderFailed = false
-    /// No value means that the alarms are off or not checked yet.
     var contactAlarms: ContactAlarms.State?
-    /// Private screens stay covered until the session is locked.
     private(set) var hidden = false
-    /// The urgent guides are open. A lock can remove the screen below them and close them, so it waits.
     var urgent = false { didSet { leaveGuide() } }
-    /// The open public guide. It has no private data and stays after the lock. A discreet guide must not open again, so its place is not kept.
     var guide: OpenGuide? { didSet { if guide?.guide.discreet == true { guide = nil } } }
     private var generation = 0
+    private(set) var backupRevision = UUID()
 
     func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {
         guard !opening, household == nil else { return }
@@ -196,12 +188,10 @@ final class Session {
         let request = generation
         do {
             let store = try await open(app)
-            // The change from the locked screen to the plan would close the urgent guides.
             guard request == generation, !urgent else { return }
             let plan = try store.read()
             household = plan
             vault = store
-            // Nothing runs while the plan is locked, so old envelopes go now. A plan without them stays as it is.
             var current = plan.exchange
             current?.pruneRelay(at: .now)
             if current != plan.exchange { update { $0.exchange = current } }
@@ -215,14 +205,13 @@ final class Session {
         }
     }
 
-    /// Covers the plan without closing the screens above it.
     func hide() { hidden = true }
 
-    /// Locks a hidden plan after the last public screen above it closes.
     func leaveGuide() { if hidden, !urgent { lock() } }
 
     func lock() {
         generation += 1
+        backupRevision = UUID()
         hidden = false
         urgent = false
         household = nil
@@ -230,20 +219,16 @@ final class Session {
         error = nil
     }
 
-    /// Opens the recorded tracks. There is no key while the plan is locked.
     var trackKey: Curve25519.KeyAgreement.PrivateKey? { vault?.trackKey }
 
-    /// The sealed bytes of a document, a photo or a family copy.
     func file(_ id: UUID) throws -> Data {
         guard let vault else { throw VaultError.keyUnavailable }
         return try vault.file(id)
     }
 
-    /// The sealed files that a backup of this plan needs.
     func files(of plan: Household) async throws -> [UUID: Data] {
         var files: [UUID: Data] = [:]
         for record in plan.sealedRecords {
-            // A plan can have hundreds of files. The interface and the lock must work between them.
             await Task.yield()
             try Task.checkCancellation()
             files[record.id] = try file(record.id)
@@ -251,8 +236,19 @@ final class Session {
         return files
     }
 
-    /// `reserve` keeps space for the changes of the user when another iPhone sends data.
-    /// `files` has the content of each new record. The files of removed records are deleted.
+    func recordBackup(_ revision: UUID, at date: Date) -> Bool {
+        guard var plan = household, let vault else { return false }
+        plan.lastBackup = .init(date: date, changed: revision != backupRevision)
+        do {
+            try vault.write(plan)
+            household = plan
+            return true
+        } catch {
+            self.error = "Changes were not saved. Check available storage and try again."
+            return false
+        }
+    }
+
     @discardableResult
     func update(reserve: Int = 0, files: [UUID: Data] = [:], _ edit: (inout Household) throws -> Void) -> Bool {
         guard let household, let vault else { return false }
@@ -264,7 +260,11 @@ final class Session {
             next.removePeers(after: household)
             next.stopSharedLocations()
             guard next.files.subtracting(household.files).isSubset(of: files.keys), next.files.isSuperset(of: files.keys) else { throw VaultError.corrupted }
+            let changed = next.backupContents != household.backupContents || next.sealedRecords.contains { files[$0.id] != nil }
+            next.lastBackup = household.lastBackup
+            if changed { next.lastBackup?.changed = true }
             try vault.write(next, files: files, removing: household.files.subtracting(next.files), reserve: reserve)
+            if changed { backupRevision = UUID() }
             self.household = next
             return true
         } catch VaultError.tooLarge {

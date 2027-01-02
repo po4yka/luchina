@@ -1,6 +1,5 @@
 import Foundation
 
-/// The order of each list is independent of the selected language.
 enum GuideGrouping: String, CaseIterable, Identifiable {
     case topic, place, person, stage, resources, evacuationFamily
     var id: Self { self }
@@ -99,10 +98,7 @@ enum GuideGroup: String, CaseIterable, Identifiable {
     }
 }
 
-/// Index only the public catalog supplied by the caller. Keep the regional call above the browser.
-/// A new guide from a package can arrive before this version of the app knows its subject.
 struct GuideTopics {
-    // Keep one main topic per guide. The digital collection also includes guides from the violence and personal safety topics.
     private var digital: [Guide] = []
 
     func collection(_ group: GuideGroup) -> [Guide] { group == .digital ? digital : self[group] }
@@ -110,7 +106,6 @@ struct GuideTopics {
     private var safety: [String: Guide] = [:]
     private var rows: [GuideGroup: [Guide]] = [:]
 
-    /// This collection crosses topics. Only visible guides can create a section.
     struct IncidentSection: Identifiable {
         let id: String
         let guides: [Guide]
@@ -151,7 +146,6 @@ struct GuideTopics {
 
     subscript(group: GuideGroup) -> [Guide] { rows[group] ?? [] }
 
-    // A related guide keeps its primary topic. Never look up an ID outside the supplied catalog.
     func safetyGuides(in section: SafetySection) -> [Guide] {
         section.ids.compactMap { safety[$0] }
     }
@@ -166,7 +160,6 @@ struct GuideTopics {
 
     static let fireIDs = Set(membership.compactMap { $0.value.contains(.fire) ? $0.key : nil })
 
-    /// Each guide has one topic. The sinking car guide also appears under water and ice safety.
     static let membership: [String: Set<GuideGroup>] = [
         "abdominal-injury": [.injuries],
         "abdominal-pain": [.health, .adult, .child],
@@ -668,7 +661,6 @@ struct GuideTopics {
     ]
 }
 
-/// Communication guides share the topic but do not have a digital safety section.
 enum DigitalSection: String, CaseIterable, Decodable {
     case tracking, accounts, threats, fraud, protection, communication
 
@@ -739,7 +731,6 @@ enum SafetySection: String, CaseIterable, Identifiable {
     }
 }
 
-/// Shortcuts repeat selected guides. Each guide also has one place in the five sections.
 enum WaterSection: CaseIterable, Identifiable {
     case situations, supplyLoss, storage, hygiene, sanitation, recovery
     var id: Self { self }
@@ -772,7 +763,6 @@ enum WaterSection: CaseIterable, Identifiable {
     }
 }
 
-/// Filter the visible catalog so a hidden or withdrawn card cannot create a row or heading.
 enum FoodGuideSection: CaseIterable {
     case illness, incident, storage, cooking, supply
 
@@ -799,7 +789,6 @@ enum FoodGuideSection: CaseIterable {
     }
 }
 
-/// A guide has one primary topic, but a hiker can also need first aid or a weather warning.
 enum OutdoorTopic: String, CaseIterable, Identifiable {
     case urgent, lost, shelter, supplies, fire, weather, mountains, water, wildlife, injury, preparation
 
@@ -857,15 +846,12 @@ enum OutdoorTopic: String, CaseIterable, Identifiable {
     }
 }
 
-/// The order follows the role of the reader and the stage of danger.
-/// The guides about a collection of files share their name with a building.
 enum LibraryTopics {
     static let ids: Set = ["offline-library", "shared-offline-library"]
     private static let names = ["librar", "libar", "libra", "библи"]
     private static let files = ["offline", "kiwix", "zim", "hotspot", "wikipedia", "encyclop", "download", "internet", "manual",
                                 "офла", "оффла", "википед", "энциклоп", "скача", "интернет", "инструкц", "сервер", "server"]
 
-    /// "When was the library built?" is not about saved files.
     static func isBuilding(_ text: String) -> Bool {
         let words = text.foldedForSearch.split { !$0.isLetter }
         let has = { (stems: [String]) in words.contains { word in stems.contains { word.hasPrefix($0) } } }
@@ -910,7 +896,6 @@ extension GuideTopics {
     ]
 }
 
-/// Keep the first actions for swimmers separate from those for witnesses.
 enum WaterSafetySection: CaseIterable, Identifiable {
     case selfRescue, witness, after, vehicles, prevention
     var id: Self { self }
