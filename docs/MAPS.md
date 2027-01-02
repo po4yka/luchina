@@ -80,7 +80,9 @@ The script leaves out places with the access `private` or `no` and places that a
 | Romania, zoom 0–15, outline | 739 MB | 3.5 MB | 35,816 |
 | Russia, Central, zoom 0–15, outline | 2.0 GB | 10 MB | 94,853 |
 | Russia, North Caucasus, zoom 0–15, outline | 303 MB | 1.3 MB | 12,703 |
+| Russia, Northwest, zoom 0–15, outline | 2.5 GB | 4.6 MB | 41,717 |
 | Russia, South, zoom 0–15, outline | 712 MB | 3.6 MB | 32,292 |
+| Russia, Ural, zoom 0–15, outline | 1.4 GB | 3.2 MB | 29,095 |
 | Russia, Volga, zoom 0–15, outline | 2.2 GB | 7.2 MB | 65,728 |
 | Tajikistan, zoom 0–15, outline | 125 MB | 0.5 MB | 5,083 |
 | Turkmenistan, zoom 0–15, outline | 83 MB | 0.3 MB | 2,375 |
@@ -252,7 +254,9 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Romania | 41 | 19 GB | 22,034 | 455 MB |
 | Russia, Central | 111 | 50 GB | 86,232 | 1.1 GB |
 | Russia, North Caucasus | 36 | 17 GB | 15,709 | 310 MB |
+| Russia, Northwest | 278 | 126 GB | 438,662 | 3.9 GB |
 | Russia, South | 79 | 36 GB | 42,965 | 610 MB |
+| Russia, Ural | 251 | 120 GB | 350,181 | 4.2 GB |
 | Russia, Volga | 174 | 77 GB | 142,594 | 1.7 GB |
 | Slovakia | 15 | 7.3 GB | 5,039 | 111 MB |
 | Slovenia | 7 | 3.4 GB | 2,022 | 56 MB |
@@ -264,7 +268,7 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 
 These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France, Italy or Ukraine. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia, Denmark, Georgia, Italy, Romania, the South of Russia, Spain, Turkmenistan and Ukraine.
 
-Russia is too large for one package, so each package contains one federal district. The map and the images of a district have the same outline.
+Russia is too large for one package, so each package contains one federal district. The map and the images of a district have the same outline, but the images of Northwest and Ural stop at 70 degrees north. The `north` key in `scripts/image-countries.json` sets this limit. The maps of these two districts are complete.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
