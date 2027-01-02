@@ -177,7 +177,7 @@ final class Session {
     private(set) var hidden = false
     var urgent = false { didSet { leaveGuide() } }
     var guide: OpenGuide? { didSet { if guide?.guide.discreet == true { guide = nil } } }
-    private var generation = 0
+    private(set) var generation = 0
     private(set) var backupRevision = UUID()
 
     func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {

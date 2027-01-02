@@ -1,6 +1,6 @@
 # ADR 0005. Separate updates from public sources from the network check
 
-**Accepted.** This record covers the rules for external alerts, news, measurements and observations. No such feature is in the app yet.
+**Accepted.** This record covers the rules for external alerts, news, measurements and observations. The first feature is [official warnings](../PUBLIC_SOURCES.md).
 
 ## Context
 
@@ -18,6 +18,11 @@ The planned Situation Monitor has a different purpose. During an outage, a conne
 - Keep the parser, the removal of duplicates and the alert rules in Rust. Keep transport and background tasks in Swift.
 - Keep external messages separate from signed [bulletins](../SHARING.md#bulletins). The Luchina signature shows the Luchina publisher. It cannot confirm a message of another organization.
 - Keep the limits on generated text. An invented statement about an emergency can cause more harm than a missing summary.
+
+- Read Atom and CAP with a small parser in [Rust](../../Core/src/alerts/xml.rs) and add no dependency. It reads only elements, attributes, text, comments and the standard entities, and it refuses document type declarations. Property tests give it damaged input. Foundation's `XMLParser` would put the parser of untrusted data outside the Rust core and its tests.
+- Save a message after its end for 7 days, and save an `Update` or `Cancel` at least as long as the messages that it refers to. Without it, the original would look current again.
+- Keep a warning that is missing from a newer list until its end, and say that it is missing. A feed without a message is not a cancellation.
+- Count damaged messages and show the number. To refuse the complete list would hide the valid warnings, and to say nothing would look like no danger.
 
 ## Rejected alternatives
 
