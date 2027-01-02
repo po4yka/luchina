@@ -226,12 +226,13 @@ struct ReadinessView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @State private var voices: Set<String>?
+    @State private var shown = Date.now
 
     var body: some View {
         TimelineView(.everyMinute) { tick in
             List {
                 Section {
-                    ForEach(ReadinessFacts.current(plan: session.household, voices: voices, app: app).lines(app, at: tick.date)) { line in
+                    ForEach(ReadinessFacts.current(plan: session.household, voices: voices, app: app).lines(app, at: max(tick.date, shown))) { line in
                         row(line)
                     }
                 } footer: {
@@ -246,6 +247,7 @@ struct ReadinessView: View {
             }
         }
         .task { voices = await ReadinessFacts.installedVoices() }
+        .onAppear { shown = .now }
         .navigationTitle(app.text("Readiness", table: "Experience"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }

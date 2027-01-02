@@ -137,9 +137,10 @@ The backup screen has two separate actions. **Choose a file to check** compares 
 
 - The check reads the complete file, opens the plan with the key and authenticates each document and photo. It does not keep the opened files in memory.
 - The result shows the state date of the copy, the format of the file, the format of the plan and the number of records for each category: the same, only on this iPhone, only in the copy, older in the copy or different. "Older" appears only for records that have their own date: meeting points, supplies, batches and checklists. All fields without their own category are compared together as other data of the plan.
-- The comparison ignores the identity of the iPhones, the restore date and the revision number, because a restore always changes them.
+- The comparison ignores the identity of the iPhones, the restore date and the revision number, because a restore always changes them. It also ignores the closed advice about a copy of the belongings.
 - After a successful check, the app keeps the date and the SHA-256 value of the encrypted file in the app preferences. An export keeps the SHA-256 value of the saved file in the same way. The readiness check shows the file as checked only if the two values are equal. A check of another file does not replace the record of a checked newest file.
 - A file from an earlier app version or from another iPhone has no saved value. The app then says that it cannot confirm that the file is the newest one.
+- The readiness check reads the saved dates again each time it opens, because a check changes no observed data.
 - A lock, a cancellation or an exit from the screen discards the result and records nothing. An incorrect key or a damaged file also records nothing.
 - The check proves that this file opens now with this key. It does not prove that the file stays available.
 

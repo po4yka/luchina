@@ -41,7 +41,8 @@ struct BackupCheckSection: View {
         } header: {
             Text(app.text("Comparison with the plan on this iPhone", table: "Recovery"))
         } footer: {
-            Text(app.text("A backup never contains communication tools, trusted iPhones, recovery codes and kept copies, the medical card, recorded tracks, app settings or downloaded packages.", table: "Recovery"))
+            Text(app.text("A backup never contains communication tools, trusted iPhones, recovery codes and kept copies, the medical card, recorded tracks, app settings or downloaded packages.", table: "Recovery") + " " +
+                app.text("Spoken announcements, received files and other records that open without the plan are not in a backup either.", table: "Recovery"))
         }
     }
 }
