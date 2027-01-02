@@ -22,7 +22,6 @@ extension SceneDrawing {
         fingers(wrist: wrist, forward: direction, palm: palm, side: side, flex: 0.23)
     }
 
-    /// Move the shoulder towards a hand that the straight arm cannot reach.
     func reachingShoulder(_ shoulder: V3, _ wrist: V3) -> V3 {
         let travel = wrist - shoulder
         let distance = simd_length(travel)
@@ -52,7 +51,6 @@ extension SceneDrawing {
         func point(_ y: Float, _ z: Float = 0) -> V3 { hip + frame.act([0, y, z]) }
         ball(hip, [0.515, 0.302, 0.368], .graphite, rotation: pelvis ?? frame)
         turned(point(0.036), [0.517, 0.085, 0.366], .knuckle, .ink, rotation: frame)
-        // Keep the back against its support as the front of the jacket moves with the ribs.
         let rise = 0.054 * breath
         turned(point(0.364, rise / 2), [AdultFigure.jacket, 0.773, 0.419 + rise], .jacket, tint, rotation: frame)
         turned(point(0.729), [0.274, 0.061, 0.261], .knuckle, .fabric, rotation: frame)

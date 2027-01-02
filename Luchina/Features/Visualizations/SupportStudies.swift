@@ -19,7 +19,6 @@ private extension SceneDrawing {
         ball(p + V3(0, 0.645, -0.021) * s, [0.317, 0.154, 0.309] * s, .leather)
     }
 
-    // The line measures the part of a path under review. It never acknowledges a message.
     mutating func supportLink(_ from: V3, _ to: V3, _ portion: Float, tint: SceneTint = .teal) {
         let end = from + (to - from) * max(0.002, portion)
         rod(from, to, radius: 0.023, .slate)
@@ -101,7 +100,6 @@ extension SceneDrawing {
         directoryPerson([-0.65, 0, 0.24], .teal, scale: 1.47)
         directoryPerson([-0.035, 0, 0.39], .amber, scale: 0.89)
         requestCloud([-0.39, 1.426, 0.36], value: phase(t, 0.06, 0.54))
-        // Both examples stop at the request. No lift, response or permission is shown.
         group(visible: alternate) { d in
             let p = V3(0.839, 0.26, -0.17)
             d.box(p, [0.916, 0.526, 0.334], .porcelain, radius: 0.063)
@@ -158,7 +156,6 @@ extension SceneDrawing {
         box([-1.153, 0.385, -1.357], [0.831, 0.766, 0.083], .wood)
         box([1.094, 0.462, -1.352], [0.983, 0.405, 0.078], .sky)
         box([1.094, 0.462, -1.301], [0.063, 0.409, 0.046], .slate)
-        // The person is already on the floor. Only the inspection marks move.
         let frame = simd_quatf(angle: -.pi / 2, axis: up) * simd_quatf(angle: .pi / 2, axis: east)
         let hip = V3(0.067, 0.211, 0.107)
         recoveryTorso(hip, frame, .teal)
@@ -222,7 +219,6 @@ extension SceneDrawing {
             box(base + east * (s * 0.93) + up * 0.25, [0.078, 0.5, 1.657], .leather)
             box(base + front * (s * 0.79) + up * 0.25, [1.792, 0.5, 0.078], .leather)
         }
-        // A folded garment and a notebook share the translation only after landing.
         let drop = 1 - phase(t, 0.064, 0.353)
         for i in 0 ... 2 {
             box(base + [-0.374, 0.184 + Float(i) * 0.108 + drop * 1.235, 0],
@@ -235,7 +231,6 @@ extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    // The bottom of each phone stays on the desk. A second device is optional.
     mutating func secondLine(_ t: Float, alternate: Bool) {
         supportSurface(4.59, 2.912)
         let a = V3(-1.328, 0, 0)
@@ -246,7 +241,6 @@ extension SceneDrawing {
         let end: Float = alternate ? 0.46 : 0.99
         group(visible: t < end) { d in
             d.receiver(a + up * 0.227, .clay)
-            // The first caller is still on the line while the check runs on the other device.
             for i in -3 ... 3 {
                 let x = Float(i) * 0.103
                 let length = 0.049 + abs(sin(4 * .pi * t + Float(i))) * 0.26
@@ -317,7 +311,6 @@ extension SceneDrawing {
                 }
             }
         }
-        // Independent recorder. The phone feature, where available, notifies both ends.
         box([0, 0.169, 0.225], [0.816, 0.339, 1.501], .graphite, radius: 0.088)
         box([0, 0.362, -0.047], [0.658, 0.061, 0.421], .sky, radius: 0.027)
         for x: Float in [-0.199, 0.199] {
@@ -340,7 +333,6 @@ extension SceneDrawing {
         helpShield([0.395, 0, -0.035])
         supportLink([-1.44, 0.036, 0.562], [-1.44, 0.036, -0.696], phase(t, 0.019, 0.371))
         supportLink([-1.44, 0.036, 0.562], [0.395, 0.036, -0.035], phase(t, 0.446, 0.947), tint: .blue)
-        // No path enters the wider address book.
         box([1.446, 0.073, 0], [1.219, 0.145, 2.818], .fabric, radius: 0.046)
         for i in -1 ... 1 {
             let p = V3(1.247, 0.151, 0.841 * Float(i))
@@ -388,7 +380,6 @@ extension SceneDrawing {
         helpHouse(home, roof: .sage)
         box(service + up * 0.237, [1.125, 0.478, 0.781], .porcelain, radius: 0.05)
         reportItem(.injury, service + up * 0.477)
-        // The service is an independent option, even at the start of the review.
         for (i, p) in [friend, home, service].enumerated() {
             let start = 0.02 + Float(i) * 0.282
             let active = alternate ? i == 2 : i != 2
@@ -398,7 +389,6 @@ extension SceneDrawing {
 
     mutating func lateSymptoms(_ t: Float, alternate: Bool) {
         supportSurface(4.445, 2.664)
-        // No duration has a safe colour or a countdown. The help sign moves with the symptom.
         helpClock([-1.55, 0, -0.678], sweep: 3.74, r: 0.398)
         for i in 1 ... 3 {
             let p = V3(-1.55 + Float(i) * 1.032, 0, -0.662)
@@ -456,7 +446,6 @@ extension SceneDrawing {
         let pause = phase(t, 0.018, 0.372) - phase(t, 0.548, 0.937)
         let x: Float = -1.131 + (alternate ? 1.314 * pause : 0)
         directoryPerson([x, 0, 0.637], .amber)
-        // A possible contact, not a delivery trail.
         supportLink([x, 0.041, 0.624], [1.269, 0.041, -0.47], 1)
         let r = 0.334 + 0.312 * phase(t, 0.091, 0.865)
         for s: Float in [-1, 1] { trailSound([1.269, 0.053, -0.47], radius: r, side: s, tint: .teal) }
@@ -465,7 +454,6 @@ extension SceneDrawing {
     mutating func imageFingerprint(_ t: Float) {
         supportSurface(4.977, 3.204)
         trailPhone([-1.592, 0, 0])
-        // The tile is opaque and never leaves the screen. Only a symbolic pattern travels.
         box([-1.59, 0.285, -0.184], [0.915, 0.114, 0.958], .ink, radius: 0.052)
         let f = phase(t, 0.195, 0.846)
         let c = V3(-1.594 + f * 3.177, 0.391 + 0.428 * sin(.pi * f) - 0.117 * f, -0.184 - 0.589 * f)

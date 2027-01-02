@@ -24,7 +24,6 @@ import Testing
             for point in [shop, street] {
                 #expect(point.x + 0.165 < 1.26 && point.y == origin.y)
             }
-            // Check full disc clearance at both jambs as the marker crosses the threshold.
             if abs(shop.z + 0.529) < 0.207 {
                 #expect(shop.x - 0.165 > -0.8985 && shop.x + 0.165 < -0.2215)
             }
@@ -81,7 +80,6 @@ import Testing
             #expect(bottom > -0.0001)
             if frame == 0 { #expect(abs(bottom) < 0.0001) }
             if frame == 80 { #expect(abs(bottom - 0.054) < 0.0001) }
-            // All lateral travel must finish above the rim.
             if shirt.center.x > -0.927 && shirt.center.x < 0.8829 {
                 #expect(bottom > 1.308)
             }

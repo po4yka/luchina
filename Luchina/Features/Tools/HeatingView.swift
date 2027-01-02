@@ -22,7 +22,6 @@ struct HeatingForm {
 
     mutating func clearTemperatures() { (measured, expected) = ("", "") }
 
-    /// The two temperatures are optional, but one of them alone is a missing value.
     func estimate(_ units: CalculatorUnits, locale: Locale) -> CalculatorResult<HeatingEstimate> {
         let weather: HeatingWeather?
         switch CalculatorResult<HeatingWeather>.read([measured, expected], locale: locale, { values in

@@ -5,16 +5,12 @@ import Foundation
 import LiteRTLM
 import UIKit
 
-/// Compares the meaning of a question with the texts of the guides. `docs/ANSWERS.md` describes the package.
 actor MeaningModel {
     static let file = "model.litertlm"
     static let vectorFile = "vectors.bin"
-    /// The first numbers of a vector are the most important ones. More numbers gave no better result.
     private static let size = 256
-    /// The first bytes of the hash of the text, then one byte for each number.
     private static let keySize = 8
 
-    /// The model needs these words, see the description of the authors. A phrase is a question of a user.
     static func question(_ text: String) -> String { "task: search result | query: " + text.trimmed }
     static func document(_ text: String) -> String { "title: none | text: " + text.trimmed }
 
@@ -22,9 +18,7 @@ actor MeaningModel {
     private let texts: [GuideMeaningText]
     private var vectors: [Float] = []
 
-    /// The package has the values of the guides. A new text of the app is not in an older package, so the iPhone calculates its value one time and keeps it next to the signed files.
     init(_ model: URL, vectors file: URL?, cache: URL, texts: [GuideMeaningText] = GuideMeaningText.bundled) async throws {
-        // The log of the library must not contain a text of the user.
         litert_lm_set_min_log_level(kLiteRtLmLogSeveritySilent)
         try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
         self.texts = texts
@@ -37,7 +31,6 @@ actor MeaningModel {
             var new = 0
             for (index, key) in keys.enumerated() where known[key] == nil {
                 try Task.checkCancellation()
-                // Many new texts can need some minutes. The words find the guides until then.
                 guard !ProcessInfo.processInfo.isLowPowerModeEnabled, ProcessInfo.processInfo.thermalState.rawValue < ProcessInfo.ThermalState.serious.rawValue else { throw CancellationError() }
                 known[key] = Self.pack(try await vector(texts[index].text))
                 new += 1
@@ -45,7 +38,6 @@ actor MeaningModel {
             }
             if new > 0 { try? Self.write(keys, known, to: saved) }
         } catch {
-            // The next start continues.
             try? Self.write(keys, known, to: saved)
             await engine.close()
             throw error
@@ -55,7 +47,6 @@ actor MeaningModel {
 
     func close() async { await engine.close() }
 
-    /// What the texts near the question tell about its guide and about danger.
     func near(_ question: String) async throws -> QuestionMeaning? {
         try Task.checkCancellation()
         let asked = try await vector(Self.question(question))
@@ -64,7 +55,6 @@ actor MeaningModel {
         return questionMeaning(texts: zip(texts, values).map { TextMeaning(id: $0.id, score: $1, danger: $0.danger) })
     }
 
-    /// How near each passage is to the question, from -1 to 1.
     func near(_ question: String, passages: [String]) async throws -> [Float] {
         try Task.checkCancellation()
         let asked = try await vector(Self.question(question))
@@ -105,11 +95,9 @@ actor MeaningModel {
     }
 }
 
-/// Keeps the model open while the screen for questions is open. The app is complete without it, so an error has no message.
 @MainActor
 final class MeaningHost {
     private var model: (folder: URL, value: Task<MeaningModel, any Error>)?
-    /// The last model that closes. Two models must not be in memory at the same time.
     private var closing: Task<Void, Never>?
     private var observer: (any NSObjectProtocol)?
 
@@ -128,7 +116,6 @@ final class MeaningHost {
         guard let package, let url = package.url(MeaningModel.file) else { return release() }
         guard model?.folder != package.folder else { return }
         release()
-        // Next to the signed files, so the removal of this version also removes the cache.
         let closing = closing
         model = (package.folder, Task.detached(priority: .userInitiated) {
             await closing?.value
@@ -137,16 +124,13 @@ final class MeaningHost {
         })
     }
 
-    /// Nothing without the package or after an error.
     func values(_ question: String) async -> QuestionMeaning? { await use { try await $0.near(question) } ?? nil }
 
-    /// Empty without the package or after an error.
     func values(_ question: String, passages: [String]) async -> [Float] { await use { try await $0.near(question, passages: passages) } ?? [] }
 
     private func use<Value: Sendable>(_ work: @Sendable (MeaningModel) async throws -> Value) async -> Value? {
         guard let current = model else { return nil }
         do { return try await work(current.value.value) } catch {
-            // The next question can try again.
             if !Task.isCancelled, model?.value == current.value { release() }
             return nil
         }

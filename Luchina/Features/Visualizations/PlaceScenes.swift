@@ -25,7 +25,6 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// A folding model reveals the rooms. The furniture stays fixed as the section moves.
     mutating func apartment(_ t: Float) {
         let fold = easedPhase(t, start: 0, end: 0.66)
         let cut = easedPhase(t, start: 0.43, end: 1)
@@ -39,7 +38,6 @@ extension SceneDrawing {
         box([-0.37, 0.82, -0.48], [0.08, 1.27, 1.24], .porcelain)
         box([-0.37, 0.82, 0.94], [0.08, 1.27, 0.32], .porcelain)
         interiorDoor(easedPhase(t, start: 0.57, end: 1))
-        // A contrasting cap keeps the section planes distinct from door openings.
         let height = 1.42 - 1.31 * cut
         let edge: SceneTint = cut > 0 ? .amber : .slate
         for x: Float in [-1.85, 1.85] {
@@ -54,7 +52,6 @@ extension SceneDrawing {
         livingRoom()
     }
 
-    /// Wait until the roof clears the opening. Only the leaf swings into the living room.
     private mutating func interiorDoor(_ opening: Float) {
         let pivot = V3(-0.342, 0.728, 0.18)
         let swing = simd_quatf(angle: 1.46 * opening, axis: [0, 1, 0])
@@ -77,7 +74,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Cut the facade at the same height as its wall. Keep hidden details inside the wall.
     private mutating func facade(height: Float) {
         for side in [false, true] {
             let turn = simd_quatf(angle: side ? .pi / 2 : 0, axis: [0, 1, 0])
@@ -109,7 +105,6 @@ extension SceneDrawing {
         return x * x * (3 - 2 * x)
     }
 
-    /// Each pair of panels shares a ridge. Changing the angle keeps the hinges together.
     private mutating func foldingRoof(_ fold: Float) {
         let angle = 1.37 * fold
         let run = 0.315 * cos(angle)
@@ -190,7 +185,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Two local landmarks on a fictional block. The pins change emphasis in place.
     mutating func meeting(_ t: Float) {
         contact([0, -0.002, 0], width: 4.89, depth: 3.21)
         box([0, 0.089, 0], [4.03, 0.178, 2.6], .slate, radius: 0.088)
@@ -205,7 +199,6 @@ extension SceneDrawing {
         for i in 0 ..< 5 {
             box([-0.24 + Float(i) * 0.12, 0.181, 0.411], [0.064, 0.006, 0.32], .porcelain)
         }
-        // The raised pin and the edge of its own landmark share the same emphasis.
         let primary = 1 - easedPhase(t, start: 0.54, end: 1)
         let alternate = easedPhase(t, start: 0, end: 0.46)
         clockTower(emphasis: primary)
@@ -218,7 +211,6 @@ extension SceneDrawing {
         for x: Float in [-1.34, -1.129, -0.918] {
             ball([x, 0.345, 1.09], [0.261, 0.24, 0.219], .sage)
         }
-        // Let the reader see both points together in the middle position.
         marker(at: [-0.537, 0.236, 0.426], alternate: false, lift: primary)
         marker(at: [1.732, 0.236, 0.731], alternate: true, lift: alternate)
     }
@@ -343,7 +335,6 @@ extension SceneDrawing {
         } else {
             ball(top, [d, d, 0.196], color, rotation: tilt)
         }
-        // The one and two raised dots are still legible without the accent color.
         for x: Float in alternate ? [-0.068, 0.068] : [0] {
             ball(top + tilt.act([x, 0, 0.102]), [0.105, 0.105, 0.05], .porcelain, rotation: tilt)
         }

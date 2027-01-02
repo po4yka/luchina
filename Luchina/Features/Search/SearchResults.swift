@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The screen of a result. The content is a part of the value, because the row can disappear while the screen is open.
 enum SearchTarget: Hashable, Identifiable {
     case guide(Guide)
     case record(PlanRecord.Target)
@@ -35,18 +34,15 @@ struct SearchTargetView: View {
         case let .place(package, place): FoundPlace(package: current(package), place: place)
         case let .page(package, hit): BookView(package: current(package), page: hit.path)
         case let .step(guide, step):
-            // Later steps can depend on an earlier warning about retaliation.
             GuideView(place: OpenGuide(guide: guide, step: guide.digitalSection == nil ? step : 0))
         case let .passage(package, hit, text): BookView(package: current(package), page: hit.path, passage: text)
         case let .question(text): AnswersView(question: text)
         }
     }
 
-    /// An update deletes the files of the earlier edition.
     private func current(_ package: InstalledPackage) -> InstalledPackage { PackageStore.shared.installed[package.id] ?? package }
 }
 
-/// Records and the map can show private data on more screens than the first one. A separate stack puts one cover above all of them.
 struct SearchCover: View {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
@@ -63,19 +59,15 @@ struct SearchCover: View {
                     }
                 }
         }
-        // The Family tab is below this cover.
         .environment(\.openFunction, nil)
         .overlay { if session.hidden || phase != .active { PrivacyCover() } }
-        // A screen above the record, such as a PDF, keeps its data after a lock.
         .onChange(of: session.household == nil) { _, locked in if locked, case .record = target { dismiss() } }
     }
 }
 
-/// The results below the guides. Each section names its source. Books are last, because nobody reviewed them.
 struct SearchResults: View {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
-    // Setup has no session.
     @Environment(Session.self) private var session: Session?
     let words: String
     let sources: SearchSources
@@ -92,7 +84,6 @@ struct SearchResults: View {
 
     @ViewBuilder private func plan(_ session: Session) -> some View {
         if let plan = session.searchable {
-            // The app switcher keeps an image of an inactive screen.
             let records = phase == .active ? PlanRecord.find(words, in: plan, app) : []
             if !records.isEmpty {
                 Section(app.text("Your plan", table: "Search")) {
@@ -181,7 +172,6 @@ struct SearchResults: View {
     }
 }
 
-/// The map of the place with its details above, as in the map tab. The map screen also finds the routes.
 private struct FoundPlace: View {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
@@ -193,7 +183,6 @@ private struct FoundPlace: View {
 
     init(package: InstalledPackage, place: Place) {
         (self.package, self.place) = (package, place)
-        // The map tab keeps its area and its route. Two of these screens can be open, so each map has its own saved selection.
         _model = State(initialValue: MapModel(settings: UserDefaults(suiteName: "search-" + package.id) ?? .standard))
     }
 

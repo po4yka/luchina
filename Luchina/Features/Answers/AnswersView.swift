@@ -1,29 +1,23 @@
 import SwiftUI
 
-/// Answers a question with passages of guides and books. A generated text is an addition on request. `docs/ANSWERS.md` describes the limits.
 struct AnswersView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var scenePhase
-    // Setup has no session.
     @Environment(Session.self) private var session: Session?
     var store = PackageStore.shared
     @State var question = ""
     @State private var finder = AnswerFinder()
     @State private var host = AnswerModelHost()
     @State private var meaning = MeaningHost()
-    /// A guide of the result covers this screen, and then the model must be closed.
     @State private var isVisible = false
     @State private var speech = SpeechInput()
     @State private var writing: Writing?
     @State private var asking: Task<Void, Never>?
-    /// The question of the result on the screen.
     @State private var asked: String?
     @State private var showsUrgent = false
-    /// The number of the question, because two urgent questions in sequence are two results.
     @State private var number = 0
     @FocusState private var isEditing: Bool
 
-    /// The text belongs to one result.
     private enum Writing {
         case running
         case done(GeneratedAnswer)
@@ -35,9 +29,7 @@ struct AnswersView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            // With large text, the question and its note fill the screen. The user must see the help without a scroll.
             list.onChange(of: finder.result?.isUrgent == true ? number : 0) {
-                // An optional identity compiles, but it is not equal to the identity of a row.
                 if $1 > 0, let result = finder.result { proxy.scrollTo(result.help(app.resources.contacts), anchor: .bottom) }
             }
         }
@@ -52,16 +44,13 @@ struct AnswersView: View {
                     .submitLabel(.search)
                     .onSubmit(ask)
                     .onChange(of: question) {
-                        // A field with several lines gives a line feed for the Return key.
                         let isReturn = question.contains("\n")
                         if isReturn { question = question.replacing("\n", with: " ").trimmed }
-                        // The app uses only this part, so the user must see where it ends.
                         if question.count > BookReader.queryLimit { question = String(question.prefix(BookReader.queryLimit)) }
                         if isReturn { ask() }
                         if let asked, asked != question.trimmed { clear() }
                     }
                     .accessibilityIdentifier("answers.question")
-                // The user checks the text and starts the search.
                 SpeechRows(store: store, input: speech, language: app.language.rawValue, starts: { isEditing = false; stopWriting() }) { question = $0 }
                 Button(app.text("Find an answer", table: "Answers"), systemImage: "text.magnifyingglass", action: ask)
                     .disabled(question.trimmed.isEmpty)
@@ -94,17 +83,14 @@ struct AnswersView: View {
             finder.prepareSubjects(for: app)
             prepare()
             if finder.result == nil, !question.trimmed.isEmpty { ask() } }
-        // The books can need some seconds, so the urgent part has its own announcement for each question.
         .onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { announce(app.text("Do this first", table: "Answers")) } }
         .urgentGuides(isPresented: $showsUrgent)
         .onDisappear {
             stopWriting()
             isVisible = false
             meaning.release()
-            // The task of the screen asks again when the user returns.
             if finder.isSearching { clear() }
         }
-        // A signed update can withdraw a guide or remove a book of the result.
         .onChange(of: store.guideRevision) { askAgain() }
         .onChange(of: store.installed) { prepare(); askAgain() }
     }
@@ -124,7 +110,6 @@ struct AnswersView: View {
         host.release()
     }
 
-    /// The same question with the new guides and books. The user can still write another one.
     private func askAgain() {
         guard asked != nil else { return }
         let wasEditing = isEditing
@@ -132,7 +117,6 @@ struct AnswersView: View {
         isEditing = wasEditing
     }
 
-    /// The model opens before the first question, so that the question does not wait for it.
     private func prepare() {
         let isUseful = isVisible && scenePhase != .background && GuidePhrases.bundled[app.language.rawValue] != nil
         meaning.prepare(isUseful ? packages.first { $0.manifest.type == .search } : nil)
@@ -172,7 +156,6 @@ struct AnswersView: View {
         }
     }
 
-    /// A question in other words can be an emergency that the app does not find.
     private func danger(_ guides: [Guide], isUrgent: Bool) -> some View {
         Section(isUrgent ? app.text("Urgent guides", table: "Experience") : app.text("In danger now?", table: "Answers")) {
             ForEach(guides, id: \.id) { guide in
@@ -190,8 +173,6 @@ struct AnswersView: View {
                     symbol: "hand.raised", color: .orange)
             .accessibilityIdentifier("answers.review")
     }
-
-    // MARK: Passages
 
     @ViewBuilder private func passages(_ result: AnswerFinder.Result) -> some View {
         if !result.isEnough {
@@ -237,8 +218,6 @@ struct AnswersView: View {
             }
         }
     }
-
-    // MARK: Generated text
 
     @ViewBuilder private func generated(_ result: AnswerFinder.Result) -> some View {
         if let model {
@@ -299,7 +278,6 @@ struct AnswersView: View {
         Text(text).foregroundStyle(.secondary).accessibilityIdentifier(id)
     }
 
-    /// Also before a recording: the models for speech and for text do not have to share the memory.
     private func stopWriting() {
         if case .running = writing { asking?.cancel(); writing = nil }
         host.release()
@@ -307,7 +285,6 @@ struct AnswersView: View {
 
     private func write(_ result: AnswerFinder.Result, _ model: InstalledPackage) {
         writing = .running
-        // The search is complete, and a language model needs the memory.
         meaning.release()
         asking = Task {
             let evidence = result.evidence
@@ -319,7 +296,6 @@ struct AnswersView: View {
                 announce(answer.statements.isEmpty ? app.text("The model found no answer that the passages support. Read the passages below.", table: "Answers")
                     : app.text("Generated text", table: "Answers"))
             } catch {
-                // The user stopped it or asked again.
                 guard !Task.isCancelled, case .running = writing else { return }
                 writing = .failed(error)
                 announce(app.text("The language model stopped. The passages below still work.", table: "Answers"))
@@ -335,9 +311,7 @@ private struct PassageRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            // A step of a guide must not lose its condition.
             if case let .step(guide, _) = passage.target, guide.digitalSection != nil {
-                // A later action can be dangerous without the safety plan in the first steps.
                 Text(guide.title)
             } else {
                 Text(passage.spoken).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
@@ -353,7 +327,6 @@ private struct PassageRow: View {
 }
 
 extension AnswerPassage {
-    /// The source as the user sees it.
     func origin(_ app: AppLocale) -> String {
         switch target {
         case let .step(guide, index):

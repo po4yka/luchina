@@ -1,12 +1,8 @@
 import Foundation
 
-/// A pose where the example rests, with a caption for what to look at.
 struct SceneKeyPose {
-    /// The position in the motion of the scene, from 0 to 1.
     let position: Float
-    /// Seconds of motion from the previous pose.
     let travel: Float
-    /// Seconds at rest before the motion continues.
     let hold: Float
     let caption: String.LocalizationValue
 
@@ -23,7 +19,6 @@ struct SceneKeyPose {
 }
 
 extension VisualScene {
-    /// The scene must be at rest in each of these poses. Both variants of a comparison use the same times.
     func keyPoses(alternate: Bool = false) -> [SceneKeyPose]? {
         if let story { return story.keyPoses }
         return switch self {
@@ -78,11 +73,8 @@ extension VisualScene {
         }
     }
 
-    /// The same poses with the time to read each caption. A quiet reader needs about a second for 20 characters, and a translation can be longer.
-    /// The first and the last pose have no time limit.
     func keyPoses(readIn app: AppLocale) -> [SceneKeyPose]? {
         guard let poses = keyPoses() else { return nil }
-        // Both variants of a comparison use the same times.
         let others = comparison == nil ? poses : keyPoses(alternate: true) ?? poses
         return zip(poses, others).map { pose, other in
             guard pose.position > 0, pose.position < 1 else { return pose }
@@ -92,7 +84,6 @@ extension VisualScene {
     }
 }
 
-/// `progress` is the fraction of the playing time. The poses convert it into the position of the scene.
 struct ScenePlayback {
     private let poses: [SceneKeyPose]
     private let duration: Float
@@ -105,7 +96,6 @@ struct ScenePlayback {
         duration = self.poses.reduce(0) { $0 + $1.travel + $1.hold }
     }
 
-    /// The index of the pose at rest, or of the pose that comes next during a motion.
     var step: Int { poses.indices.first { progress <= departure($0) } ?? poses.count - 1 }
 
     var position: Float {

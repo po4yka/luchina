@@ -1,6 +1,5 @@
 import Foundation
 
-/// Private working notes. These are independent of family check-ins, agreement revisions and the relay.
 struct CommunicationBook: Codable, Equatable {
     var log: [ContactEntry] = []
     var alerts: [AlertEntry] = []
@@ -24,7 +23,6 @@ struct CommunicationBook: Codable, Equatable {
         }
     }
 
-    /// Save before showing Messages. An interruption must not offer the same draft for a blind retry.
     mutating func begin(_ draft: ContactEntry, at date: Date) throws {
         guard draft.state == .queued, let index = log.firstIndex(of: draft) else { throw VaultError.corrupted }
         log[index].state = .review

@@ -8,7 +8,6 @@ import Testing
         var form = HygieneWaterForm(people: "2", flush: "6", flushes: "3", washingStock: "24")
         let budget = try #require(form.budget(.metric, locale: app.locale).value)
         #expect(budget.washingDays == DayRange(low: 2, high: 6))
-        // An empty stock is unknown, and zero is an empty tank.
         #expect(budget.toiletDays == nil)
         form.toiletStock = "0"
         #expect(form.budget(.metric, locale: app.locale).value?.toiletDays == DayRange(low: 0, high: 0))

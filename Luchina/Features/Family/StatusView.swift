@@ -6,13 +6,11 @@ extension CheckIn {
             .filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
-    /// My own text is in the first person.
     func title(in plan: Household, _ app: AppLocale) -> String {
         member == nil || member == plan.me ? kind.title(app) : kind.memberTitle(app)
     }
 }
 
-/// Never shows an old report as the state now.
 struct ReportLabel: View {
     @Environment(\.appLocale) private var app
     let plan: Household
@@ -186,7 +184,6 @@ struct ReportView: View {
     }
 }
 
-/// A report that reached the user by phone, message or in person.
 private struct ReportEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -242,7 +239,7 @@ struct CheckInEditor: View {
     @Environment(Session.self) private var session
     let kind: StatusKind
     var onSave: (UUID) -> Void = { _ in }
-    @State private var place = ""
+    @State var place = ""
     @State private var location: GeoPoint?
     @State private var owner: UUID?
 
@@ -252,7 +249,6 @@ struct CheckInEditor: View {
             let saved = session.update { plan in
                 if plan.me == nil, let owner { plan.setOwner(owner) }
                 var entry = CheckIn(kind: kind, place: place, created: .now, member: plan.me, author: plan.me, device: plan.thisDevice)
-                // The consent can change while this screen is open.
                 if plan.sharesMyLocation { entry.location = location }
                 plan.history.append(entry)
                 report = entry.id

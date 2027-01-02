@@ -4,8 +4,6 @@ import simd
 private let surfaceUp = V3(0, 1, 0)
 private let acrossBank = V3(1, 0, 0)
 
-// MARK: - Cold water and flotation
-
 extension SceneDrawing {
     mutating func coldGasp(_ t: Float) {
         rescueWater(-1.58, 1.58, depth: 2.92, ice: false, t: t)
@@ -51,13 +49,11 @@ extension SceneDrawing {
     mutating func coldLanding(_ t: Float, alternate: Bool) {
         let edge: Float = alternate ? -2.1 : -0.96
         rescueBank(ice: false, edge: edge, width: 2.79 + edge, depth: 2.51)
-        // The far side of the bank stays fixed when the water covers more ground.
         for i in -2 ... 2 {
             let root = V3(-2.51, 0.18, -0.72 + 0.087 * Float(i))
             rod(root, root + [0.092 * Float(i), 0.438 - 0.059 * abs(Float(i)), 0], radius: 0.033, .sage)
         }
         rescueWater(edge, 2.07, depth: 2.51, ice: false, t: t)
-        // Breathing is already calm in both examples. Only the near bank is attainable.
         let swim = alternate ? 0 : phase(t, 0.13, 0.93)
         let stroke = sin(swim * 4 * .pi)
         let chest = V3(0.22 - 0.69 * swim, 0.034 + 0.015 * stroke, 0)
@@ -85,7 +81,6 @@ extension SceneDrawing {
                 let body = RescuePose(chest, yaw: -0.13 * lane, pitch: -0.19, gaze: -0.14,
                                       coat: lane == 0 ? .teal : .blue)
                 d.rescueTorso(body, breathing: 0.28 * sin(.pi * t))
-                // The tuck applies only in a life jacket. The panels end above the drawn-up thighs.
                 for side: Float in [-1, 1] {
                     let panel = body.point(side * 0.137, -0.12, 0.196)
                     d.box(panel, [0.262, 0.46, 0.13], .amber, radius: 0.055, rotation: body.frame)
@@ -131,7 +126,6 @@ extension SceneDrawing {
             rescueArm(body, side, wrist: wrist, pole: [side, -1, -0.13],
                       along: body.frame.act([-side, 0.27, 0]), palm: body.frame.act([0, 0, -1]), curl: 0.58)
         }
-        // Two qualitative thermometers have no numerical scale. Only the air reading varies.
         for air in [false, true] {
             let bottom = V3(1.037, air ? 1.357 : -0.43, 0.041)
             let high: Float = air ? (alternate ? 0.332 : 0.68) : 0.214
@@ -167,7 +161,6 @@ extension SceneDrawing {
         rescueRipple(chest, 0.37 + 0.43 * gasp, radius: 0.541)
         if ice {
             rescueVoice(body.mouth, direction: [1, 0.27, 0.41], progress: call)
-            // A transparent patch shows pockets between the coat layers, not air escaping.
             let patch = body.point(-0.169, -0.236, 0.17 + 0.05 * gasp)
             box(patch, [0.243, 0.498, 0.088], .glass, radius: 0.04, rotation: body.frame)
             for i in 0 ... 3 {
@@ -197,7 +190,6 @@ extension SceneDrawing {
             let wrist = body.point(side * reach, -0.491 + spread * 0.465 + 0.154 * sweep, -0.031)
             rescueArm(body, side, wrist: wrist, pole: body.frame.act([side, -1, -0.24]),
                       along: body.frame.act([side, 0.391 * sweep, 0.13 * sweep]), palm: -surfaceUp)
-            // Both variants of the shore call share a mesh for each ripple.
             group(visible: scull && spread > 0.54) { d in
                 d.rescueRipple(ankle, abs(sweep), radius: 0.175)
                 d.rescueRipple(wrist, abs(sweep), radius: 0.196)
@@ -206,14 +198,11 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Rescue from firm ground
-
 extension SceneDrawing {
     mutating func iceBeacon(_ t: Float) { callFromBank(t, ice: true, pet: false) }
     mutating func petFromShore(_ t: Float) { callFromBank(t, ice: true, pet: true) }
     mutating func bankBeacon(_ t: Float) { callFromBank(t, ice: false, pet: false) }
 
-    /// The caller stays on land. The person in the water settles before moving.
     mutating func iceVoice(_ t: Float, alternate: Bool) {
         rescueBank(ice: true, edge: -3.02, width: 1.47)
         callerOnLand(phase(t, 0, 0.23), ice: true)
@@ -359,8 +348,6 @@ private extension SceneDrawing {
         rescueRipple(chest, pull, radius: 0.443)
     }
 
-    /// The flight is ballistic. A second movement takes up the sag before
-    /// the person's chest starts to travel. The line has no knot on the body.
     mutating func rescueThrow(_ t: Float, ice: Bool, ring: Bool) {
         bankSection(t, ice: ice)
         let wind = phase(t, 0, 0.16)
@@ -445,8 +432,6 @@ private extension SceneDrawing {
         let chest = V3(-0.212, 0.014 + 0.017 * sin(7 * t), 0)
         let body = RescuePose(chest, yaw: .pi / 2, pitch: -1.436)
         rescueTorso(body, breathing: 0.41 * coldBreath(t))
-        // The float supports the shoulders while the face remains clear. Its
-        // vertical motion follows the swimmer, independent of the caller.
         let support = body.point(0, -0.08, -0.278)
         box(support, [0.386, 0.196, 1.236], .amber, radius: 0.088)
         for side: Float in [-1, 1] {
@@ -470,7 +455,6 @@ private extension SceneDrawing {
         }
         rescueRipple(chest, t, radius: 0.394)
         if ice {
-            // A reply can arrive, but it is not another pair of hands.
             rescueVoice(helper.head + [0, 0, 0.225], direction: [-1, 0.48, 0], progress: phase(t, 0.6, 0.91))
         } else {
             let gait = FootTravel(phase(t, 0.036, 0.968), distance: 1.286, count: 3)
@@ -478,8 +462,6 @@ private extension SceneDrawing {
         }
     }
 }
-
-// MARK: - Self-rescue on ice
 
 extension SceneDrawing {
     mutating func iceCollar(_ t: Float) {
@@ -509,8 +491,6 @@ extension SceneDrawing {
         let body = RescuePose(chest, yaw: -0.123 - 1.448 * turn, pitch: pitch, gaze: -0.09 + 0.593 * kick)
         group(visible: !floating) { $0.rescueTorso(body, breathing: breath) }
         for side: Float in [-1, 1] {
-            // The two lip fragments start under the palms. After the break they
-            // sink to the waterline, rotate away and never support the torso.
             let piece = V3(-0.281 - 0.052 * clear, 0.051 - 0.073 * breakOff, side * (0.341 + 0.64 * clear))
             let tilt = simd_quatf(angle: side * 0.337 * clear, axis: surfaceUp)
             box(piece, [0.562, 0.156, 0.681], .porcelain, radius: 0.024, rotation: tilt)
@@ -558,7 +538,6 @@ extension SceneDrawing {
             rescueArm(body, side, wrist: wrist, pole: frame.act([0.15 * side, 0, -1]),
                       along: frame.act([0, -1, 0]), palm: frame.act([-side, 0, 0]))
         }
-        // Transfer the shadow from the jacket to the lower shoulder, then to the back.
         let supportX = center.x - 0.154 * sin(2 * angle)
         contact([supportX, 0.13, 0.264], width: 0.989 - 0.486 * tilt, depth: 1.301, strength: 0.61)
         contact([supportX, 0.13, -0.647], width: 0.74 - 0.211 * tilt, depth: 1.57, strength: 0.42)
@@ -581,8 +560,6 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Dry cover and observation after rescue
-
 private extension SceneDrawing {
     mutating func shelteredCare(_ t: Float, observer: Bool, hospital: Bool, absent: Bool) {
         let air = absent ? 0 : 0.581 * (1 - cos(11 * t))
@@ -604,7 +581,6 @@ private extension SceneDrawing {
         }
         contact([0.131, 0.147, 0.334], width: 2.889, depth: 1.013, strength: 0.61)
         if observer {
-            // The helper looks at the chest throughout. There is no lift or transfer demonstration.
             let gaze = 0.68 + 0.218 * phase(t, 0.051, 0.238)
             let frame = simd_quatf(angle: 0.623, axis: acrossBank)
             let helper = RescuePose([-0.434, 1.278, -0.484], frame: frame,
@@ -619,7 +595,6 @@ private extension SceneDrawing {
                 contact([knee.x, floor, knee.z], width: 0.369, depth: 0.46)
                 let watch = phase(t, 0.02, 0.231)
                 let rest = helper.point(0.33 * side, -0.4, 0.169 + 0.224 * watch)
-                // Each hand follows one edge. The fingers stay clear of the face.
                 let wipe = absent ? 0 : phase(t, 0.311, 0.433) - phase(t, 0.658, 0.796)
                 let hand = cloth + [side * 0.094 - 0.061, 0.112, -0.409]
                 let wrist = rest + (hand - rest) * wipe
@@ -632,8 +607,6 @@ private extension SceneDrawing {
             rescueVoice(p, direction: [0.14, 1, 0], progress: phase(t, 0.063, 0.242))
         }
         group(visible: !absent) { d in
-            // Separate wet outerwear leaves a clothed figure visible. The cloth
-            // crosses the trunk, then a dry blanket settles from the chest down.
             let lift = sin(change * .pi)
             let coat = V3(-0.356 + 1.943 * change, 0.635 + 0.479 * lift - 0.475 * change, 0.32 + 0.752 * change)
             d.box(coat, [0.703, 0.116, 0.604], .blue, radius: 0.055)
@@ -671,7 +644,6 @@ private extension SceneDrawing {
             box(emblem, [0.109, size, 0.041], .teal, radius: 0.019)
             for side: Float in [-1, 1] {
                 box(p + [0.347 * side, -0.106, 0.345], [0.161, 0.177, 0.033], .sky, radius: 0.014)
-                // Only referral symbols. The guide selects age and explains CPR.
                 group(visible: absent && t > 0.22) { d in
                     let card = V3(-1.486 + side * 0.268, 0.695 + 0.29 * phase(t, 0.22, 0.52), -0.573)
                     d.box(card, [0.478, 0.759, 0.062], .porcelain, radius: 0.029)

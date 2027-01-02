@@ -33,7 +33,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
     return session
 }
 
-/// Adds a document with its file.
 @MainActor private func add(_ name: String, to session: Session) throws -> FamilyDocument {
     let pdf = try DocumentPDF(page(name))
     let item = document(name, pdf)
@@ -41,7 +40,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
     return item
 }
 
-/// Both iPhones scan the codes of the other one.
 @MainActor private func trust(_ host: Session, _ guest: Session, as member: UUID) throws {
     var (first, second) = try (#require(host.household), #require(guest.household))
     if second.me == nil { second.setOwner(second.members[0].id) }
@@ -56,7 +54,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
     #expect(host.update { $0 = first } && guest.update { $0 = second })
 }
 
-/// Ann has the plan and Ben has the family iPhone.
 @MainActor private final class Family {
     let ann: Session
     let ben: Session
@@ -75,7 +72,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         member.name = "Ben"
         plan.members.append(member)
         ann = try await open(plan)
-        // Ben has the shared plan, so both plans have the same members.
         var shared = Household()
         shared.members = plan.members
         shared.setOwner(member.id)
@@ -95,7 +91,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
 
     var kept: KeptCopy? { ben.household?.recovery?.kept.first }
 
-    /// The new iPhone of Ann. Ben removes the lost one and trusts the new one.
     func newIPhone() async throws -> (Session, CopyExchange) {
         let new = try await open(Household())
         let (lost, member) = (annDevice, ann.household!.me!)
@@ -110,7 +105,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
     }
 }
 
-/// Carries the packets of one connection. `change` can damage a packet and `limit` breaks the connection.
 @MainActor private func move(_ from: CopyExchange, _ sender: UUID, to: CopyExchange, _ receiver: UUID, at date: Date = start, limit: Int = .max,
                              change: (Data) -> Data = { $0 }) throws {
     var packet = from.offer(for: receiver)?.packet
@@ -141,7 +135,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         #expect(plan.city == "Synthetic city" && plan.members == family.ann.household?.members && plan.me == family.ann.household?.me)
         #expect(plan.devices.first { $0.id == lost }?.replaced != nil && plan.thisDevice != lost)
         #expect(try item.open(new.file(item.id)) == item.open(family.ann.file(item.id)))
-        // The copy is not necessary any more, and the trust with the helper stays.
         #expect(plan.recovery?.kept.isEmpty == true && fails(try new.file(copy.id)))
         #expect(plan.recovery?.helpers.map(\.person) == ["Ben"] && plan.recovery?.helpers.first?.created == start)
         #expect(plan.devices.allSatisfy { device in device.successor.map { next in plan.devices.contains { $0.id == next } } ?? true })
@@ -153,7 +146,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         try await family.send()
         let file = try family.ben.file(#require(family.kept).id)
         for value in ["Synthetic city", "Ann", "Ben", "members"] { #expect(file.range(of: Data(value.utf8)) == nil) }
-        // The helper has the plan of the thief, the copy and all keys of this iPhone, but not the code.
         let known = try JSONEncoder().encode(PlanSnapshot(plan: #require(family.ben.household)))
         let code = family.code.key.withUnsafeBytes { Data($0) }
         #expect(known.range(of: Data(code.base64EncodedString().utf8)) == nil)
@@ -174,7 +166,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         let offer = try #require(family.helper.offer(for: family.annDevice))
         family.sender.waitsForMine = true
         #expect(throws: ExchangeError.removedDevice) { try family.sender.answer(offer.packet, from: device) }
-        // The owner still sees who can have a copy.
         #expect(family.ann.household?.recovery?.helpers.map(\.id) == [device])
     }
 
@@ -209,7 +200,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         #expect(family.sender.states[family.benDevice] == .refused(.older) && family.kept == newest)
         let content = try PlanBackup.open(family.ben.file(newest.id), code: family.code.text)
         #expect(content.plan.city == "Later city" && content.created == newest.created)
-        // A copy from the future would block all later copies.
         try await family.sender.prepare(for: family.benDevice, documents: true, app: english, at: start.addingTimeInterval(864_000))
         try move(family.sender, family.annDevice, to: family.helper, family.benDevice, at: start)
         #expect(family.kept == newest)
@@ -222,11 +212,9 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         let (new, exchange) = try await family.newIPhone()
         let before = new.household
         exchange.waitsForMine = true
-        // Ben sends a copy that Ann did not make.
         let file = try other.ben.file(#require(other.kept).id)
         #expect(fails(try PlanBackup.open(file, code: family.code.text)))
         #expect(new.household == before)
-        // A later wrong copy from another trusted iPhone does not remove the correct one.
         try family.giveBack(to: new, exchange)
         let right = try #require(new.household?.recovery?.kept.first)
         var plan = Household()
@@ -241,7 +229,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         try second.giveBack(wrong, to: new.household!.thisDevice)
         try move(second, third.household!.thisDevice, to: exchange, new.household!.thisDevice)
         #expect(new.household?.recovery?.kept.map(\.person) == ["Ann", "Cid"] && (try? new.file(right.id)) != nil)
-        // The iPhone of another family is unknown.
         try other.helper.giveBack(#require(other.kept), to: other.annDevice)
         let offer = try #require(other.helper.offer(for: other.annDevice))
         #expect(throws: ExchangeError.unknownDevice) { try exchange.answer(offer.packet, from: other.benDevice) }
@@ -276,7 +263,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         }
         #expect(family.sender.states[family.benDevice] == .refused(.damaged) && family.kept == earlier)
         #expect(family.ann.household?.recovery?.helpers.map(\.created) == [start])
-        // A changed control packet has no valid signature.
         try await family.sender.prepare(for: family.benDevice, documents: true, app: english, at: start.addingTimeInterval(60))
         #expect(throws: ExchangeError.self) {
             try move(family.sender, family.annDevice, to: family.helper, family.benDevice) { Data($0.dropLast()) + [$0.last! ^ 1] }
@@ -297,11 +283,9 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         try move(family.sender, family.annDevice, to: family.helper, family.benDevice, limit: 3)
         let part = try #require(family.helper.arriving[family.annDevice])
         #expect(part > 0.3 && part < 1 && family.kept == nil)
-        // Without a connection, no screen shows a running transfer.
         family.helper.pause()
         family.sender.pause()
         #expect(family.helper.arriving.isEmpty && family.sender.states[family.benDevice] == .waiting)
-        // The next connection asks only for the missing parts.
         var parts = 0
         try move(family.sender, family.annDevice, to: family.helper, family.benDevice) { parts += $0.starts(with: Data("LUC2".utf8)) ? 1 : 0; return $0 }
         #expect(parts == 2 && family.kept != nil)
@@ -320,7 +304,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         _ = try add("Synthetic policy", to: family.ann)
         try await family.send()
         let content = try PlanBackup.open(family.ben.file(#require(family.kept).id), code: family.code.text)
-        // The new iPhone already has its own plan.
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
@@ -340,7 +323,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         session.lock()
         let after = try store(writable: true)
         #expect(try after.read() == before && own.open(after.file(own.id)).isEmpty == false)
-        // A copy without one of its files does not start the replacement.
         let short = PlanBackup.Content(plan: content.plan, files: [:], created: content.created, code: content.code)
         await first.unlock(english) { _ in try store(writable: true) }
         #expect(!first.restore(short) && first.household == before)
@@ -366,7 +348,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         a.start()
         b.start()
         let end = ContinuousClock.now + .seconds(20)
-        // The connection breaks once and the transfer continues.
         left.budget = 400
         while left.budget > 0, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(20)) }
         #expect(family.kept == nil)
@@ -380,7 +361,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         #expect(a.copies.states.isEmpty)
     }
 
-    /// Each iPhone calls the other one, so two connections offer the same copy. The one that ends can be the one that carries it.
     @Test(arguments: [true, false]) func `two connections to one iPhone carry one copy`(_ endsFirst: Bool) async throws {
         let family = try await Family()
         #expect(family.ann.update { $0.windowNote = String(repeating: "Synthetic ", count: 15000) })
@@ -398,7 +378,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         (endsFirst ? left : right).links.forEach { $0.close() }
         while a.copies.states[family.benDevice] != .stored, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(20)) }
         #expect(a.copies.states[family.benDevice] == .stored && b.copies.arriving.isEmpty)
-        // The other connection finished the copy without a new call.
         #expect(left.links.count == 2 && right.links.count == 2)
         #expect(family.ben.household?.recovery?.kept.count == 1 && family.ben.household?.files.count == 1)
         #expect(try PlanBackup.open(family.ben.file(#require(family.kept).id), code: family.code.text).plan.windowNote == family.ann.household?.windowNote)
@@ -471,7 +450,6 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         let backup = try PlanBackup(#require(family.ben.household))
         let opened = try PlanBackup.open(backup.file, code: backup.recoveryCode).plan
         #expect(opened.recovery == nil && opened.exchange == nil)
-        // A restore on the helper keeps the copies of the others.
         #expect(family.ben.restore(PlanBackup.Content(plan: opened, files: [:], created: nil)))
         #expect(family.kept != nil && family.ben.household?.recovery?.accepts.isEmpty == true)
     }
@@ -480,6 +458,40 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
 private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? value()) == nil }
 
 @Suite @MainActor struct DocumentTests {
+    @Test func backupTracksTheWholeSnapshot() async throws {
+        let session = try await open(Household())
+        func save() throws {
+            #expect(session.recordBackup(session.backupRevision, at: start))
+            let current = try #require(session.household)
+            let data = try JSONEncoder().encode(PlanSnapshot(plan: current))
+            #expect(try JSONDecoder().decode(PlanSnapshot.self, from: data).plan.lastBackup == .init(date: start))
+        }
+        try save()
+        let revision = session.backupRevision
+        let water = StockItem(name: "Spring", group: .water, unit: .litre)
+        #expect(session.update { $0.inventory.batches.append(Batch(item: water, place: "Shelf", expires: nil, amount: 5)) })
+        #expect(session.household?.lastBackup?.changed == true)
+        #expect(session.recordBackup(revision, at: start - 3600))
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        #expect(session.update { $0.medicines.append(Medicine(name: "Label A")) })
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        let item = try add("Policy", to: session)
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        let plan = try #require(session.household)
+        let backup = try PlanBackup(plan, files: await session.files(of: plan))
+        #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan.lastBackup == nil)
+        #expect(try session.update(files: [item.id: session.file(item.id)]) { _ in })
+        #expect(session.household?.lastBackup?.changed == true)
+        try save()
+        #expect(session.update { $0.documents?.removeAll() })
+        #expect(session.household?.lastBackup?.changed == true)
+        session.lock()
+        #expect(!session.recordBackup(revision, at: start))
+    }
+
     @Test func `each document has its own key and its own row`() async throws {
         let session = try await open(Household())
         let (first, second) = try (add("One", to: session), add("Two", to: session))
@@ -489,7 +501,6 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         #expect(PDFDocument(data: try first.open(files[first.id]!))?.string?.contains("One") == true)
         #expect(session.update { $0.documents?.removeFirst() })
         #expect(fails(try session.file(first.id)) && (try? session.file(second.id)) != nil)
-        // A record without its file, or a file without a record, is not saved.
         let saved = session.household
         let lone = try document("Lone", DocumentPDF(page()))
         #expect(!session.update { $0.documents?.append(lone) } && !session.update(files: [UUID(): Data([1])]) { $0.city = "Lost" })
@@ -675,7 +686,6 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: file)
         store.load()
         #expect(store.card == nil && store.damaged)
-        // The next start of the app can read it again.
         try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file)
         store.load()
         #expect(store.card == card && !store.damaged)
@@ -705,7 +715,6 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         let text = try #require(paper.codeText)
         #expect(text.contains("Aunt") && text.contains("0555 0101") && text.contains("Gate"))
         for value in ["Private friend", "Hidden", "41.7"] { #expect(!text.contains(value)) }
-        // A camera reads the same text from the paper.
         let document = try #require(PDFDocument(data: paper.pdf()))
         let messages = try (0 ..< document.pageCount).flatMap { index -> [String] in
             let image = try #require(document.page(at: index)).thumbnail(of: CGSize(width: 1800, height: 2600), for: .mediaBox)

@@ -10,7 +10,6 @@ private func bytes(_ count: Int, _ seed: UInt8 = 1) -> Data {
 
 private let part = "tiles/a.bin"
 
-/// Each test has its own folder, settings and server.
 @MainActor private final class Fixture {
     let root = URL.temporaryDirectory.appending(path: "packages-\(UUID().uuidString.lowercased())")
     let settings: UserDefaults
@@ -38,7 +37,6 @@ private let part = "tiles/a.bin"
         return PackageStore(folder: folder, settings: settings, space: free, configuration: { background ? .background(withIdentifier: $0) : .default })
     }
 
-    /// The state that a new start of the app finds.
     func restart() {
         store.disconnect()
         store = Self.store(folder, settings)
@@ -53,7 +51,6 @@ private let part = "tiles/a.bin"
         #expect(store.transfers[package.id] == nil)
     }
 
-    /// A cancelled task stays in the list of its session for a moment.
     func runningTasks() async -> [URLSessionTask] { await store.tasks().filter { ![.canceling, .completed].contains($0.state) } }
 
     func content(_ id: String = "map.test", _ path: String = part) throws -> Data {
@@ -69,7 +66,6 @@ private let part = "tiles/a.bin"
         }
     }
 
-    /// iOS reports the progress of a background session rarely, so the server must continue to send until the report.
     func feed(_ paths: [String], until total: Int64, location: SourceLocation = #_sourceLocation) async throws {
         try await wait(location: location) {
             sent += 10_000
@@ -132,12 +128,10 @@ private let part = "tiles/a.bin"
         changed.append(UInt8(ascii: " "))
         #expect(throws: PackageError.untrusted) { try SignedPackage(manifest: changed, signature: signed.signature).open(keys: keys, app: "0.6.0") }
         #expect(throws: PackageError.untrusted) { try SignedPackage(manifest: signed.manifest, signature: Data()).open(keys: keys, app: "0.6.0") }
-        // The state of a version without a production key.
         #expect(throws: PackageError.untrusted) { try signed.open(keys: [], app: "0.6.0") }
         #expect(!PackageTrust(keys: [], server: URL(string: "https://example.com")).canDownload)
         #expect(PackageTrust(server: URL(string: "https://example.com")).keys.allSatisfy { (try? Curve25519.Signing.PublicKey(rawRepresentation: $0)) != nil })
         #expect(PackageTrust().canDownload && PackageTrust().keys.count == PackageTrust.keys.count && PackageTrust.server?.scheme == "https")
-        // A change of the key accepts both keys.
         let next = Curve25519.Signing.PrivateKey()
         #expect(throws: Never.self) { try signed.open(keys: [next.publicKey.rawRepresentation] + keys, app: "0.6.0") }
     }
@@ -214,7 +208,6 @@ private let part = "tiles/a.bin"
         test.server.publish(TestPackage(id: "speech.ka-hy", type: "speech", files: files, changes: ["languages": ["ka", "hy"]]))
         test.server.publish(TestPackage(id: "speech.pl", type: "speech", files: files, changes: ["languages": ["pl"]]))
         #expect(SpeechModels.hasRows(for: "ka", in: test.store) && !SpeechModels.hasRows(for: "ar", in: test.store))
-        // No model exists for the other languages, and the screen tells this.
         #expect(AppLanguage.allCases.filter { SpeechModels.languages.contains($0.rawValue) }.map(\.rawValue)
             == ["en", "ru", "de", "fr", "es", "it", "pl", "uk", "ka", "pt", "cs", "hy"])
         #expect(SpeechModels.offer(for: "ka", in: test.store) == nil && test.server.requests.isEmpty)
@@ -236,7 +229,6 @@ private let part = "tiles/a.bin"
         test.store.start("map.test")
         try await test.fails(.damaged)
         #expect(try test.content() == bytes(1000))
-        // Another size and a missing file.
         for (data, error) in [(bytes(2000), PackageError.damaged), (bytes(10), .damaged), (nil, .server)] as [(Data?, PackageError)] {
             test.server.set("/map.test/2/\(part)", data)
             await test.store.start("map.test").value
@@ -312,7 +304,6 @@ private let part = "tiles/a.bin"
         test.store.start("map.test")
         try await test.fails(.damaged)
         #expect(try test.content() == bytes(100))
-        // The owner publishes a corrected version.
         try await test.install(TestPackage(version: 3, files: [part: bytes(200)]))
     }
 
@@ -374,7 +365,6 @@ private let part = "tiles/a.bin"
             try test.folder.receive(file, id: "map.test", version: 2, path: path)
         }
 
-        // During the download. The app was closed, so the user continues it.
         _ = try test.folder.stage(signed, for: "map.test")
         try place(part)
         test.restart()
@@ -382,19 +372,16 @@ private let part = "tiles/a.bin"
         #expect(test.store.transfers["map.test"]?.total == 200)
         #expect(try test.content() == bytes(100))
 
-        // Before the check of the files.
         try place("b.bin")
         test.restart()
         try await test.wait { test.store.installed["map.test"]?.manifest.version == 2 }
 
-        // Between the rename and the removal of the earlier version.
         let installed = test.root.appending(path: "Installed/map.test")
         try FileManager.default.copyItem(at: installed.appending(path: "2"), to: installed.appending(path: "1"))
         test.restart()
         #expect(try test.content() == bytes(200))
         #expect(try FileManager.default.contentsOfDirectory(atPath: installed.path) == ["2"])
 
-        // An unreadable package stays until the user removes it.
         try Data().write(to: installed.appending(path: "2/package.json"))
         test.restart()
         #expect(test.store.installed.isEmpty && test.store.unreadable == ["map.test"])
@@ -430,7 +417,6 @@ private let part = "tiles/a.bin"
         await test.store.remove("guides").value
         test.restart()
         #expect(guides(test)["meeting-point"] == nil)
-        // An unreadable list must not show a guide that it can withdraw.
         for url in test.folder.withdrawalLists { try Data("{".utf8).write(to: url) }
         #expect(guides(test).isEmpty)
     }
@@ -440,12 +426,10 @@ private let part = "tiles/a.bin"
         try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [2])]))
         try await test.install(TestPackage(id: "guides", version: 2, type: "guides", files: ["withdrawals.json": list("share-status", [2])]))
         #expect(guides(test)["meeting-point"] == nil && guides(test)["share-status"] == nil)
-        // A later list without these entries, after the removal of the package.
         await test.store.remove("guides").value
         test.server.set("/catalog.json", nil)
         try await test.install(TestPackage(id: "guides", version: 3, type: "guides", files: ["withdrawals.json": list("other", [1])]))
         #expect(guides(test)["meeting-point"] == nil && guides(test)["share-status"] == nil)
-        // An invalid list stops the update.
         test.server.publish(TestPackage(id: "guides", version: 4, type: "guides", files: ["withdrawals.json": Data("{}".utf8)]))
         await test.store.checkForPackages()
         test.store.start("guides")
@@ -466,7 +450,6 @@ private let part = "tiles/a.bin"
             "withdrawals.json": list("meeting-point", [2]), "Guides/meeting-point.json": corrected,
         ]))
         #expect(guides(test)["meeting-point"] == 3)
-        // The app checks the hash of a guide file each time.
         try Data("{}".utf8).write(to: #require(test.store.installed["guides"]?.url("Guides/meeting-point.json")))
         #expect(guides(test)["meeting-point"] == nil)
     }
@@ -478,11 +461,9 @@ private let part = "tiles/a.bin"
         let test = try Fixture()
         let tiles = try sample(good, "pmtiles")
         try await test.install(TestPackage(type: type, files: [path: tiles]))
-        // The signature and the hashes are correct, but the tiles have the other type or no file.
         for (version, files) in [(2, [path: try sample(bad, "pmtiles")]), (3, ["other.pmtiles": tiles])] {
             test.server.publish(TestPackage(version: version, type: type, files: files))
             await test.store.checkForPackages()
-            // Without the wait, the failure of the version before ends the test too early.
             await test.store.start("map.test").value
             try await test.fails(.invalid)
             #expect(test.store.transfers["map.test"]?.manifest.version == version)
@@ -502,7 +483,6 @@ private let part = "tiles/a.bin"
         await test.store.removeUnreadable("map.test").value
         #expect(test.store.unreadable.isEmpty)
         #expect(try test.content() == bytes(100))
-        // The app ended before it wrote the description.
         try FileManager.default.createDirectory(at: staged, withIntermediateDirectories: true)
         test.restart()
         #expect(test.store.unreadable.isEmpty && !FileManager.default.fileExists(atPath: staged.path))
@@ -526,12 +506,10 @@ private let part = "tiles/a.bin"
         let app = AppLocale(language: .english, region: "001")
         let guide = try #require(Guide.catalog(app).first { $0.id == "meeting-point" })
         let place = OpenGuide(guide: guide, step: guide.steps.count - 1)
-        // The view reads the steps from the place and not from the library.
         #expect(place.guide.steps.map(\.text) == guide.steps.map(\.text) && place.id == guide.id)
     }
 }
 
-/// Each test repeats a defect that the review of the package manager found or examined.
 @Suite(.serialized) @MainActor struct PackageReviewTests {
     private func signed(_ package: TestPackage) throws -> SignedPackage {
         try JSONDecoder().decode(SignedPackage.self, from: JSONEncoder().encode(package.signed()))
@@ -543,7 +521,6 @@ private let part = "tiles/a.bin"
         GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, packages: test?.folder)
     }
 
-    /// The packages of these tests withdraw only `meeting-point`.
     private func remaining() -> Set<String> {
         Set(library(nil).guides.map(\.id)).subtracting(["meeting-point"])
     }
@@ -567,7 +544,6 @@ private let part = "tiles/a.bin"
         #expect(StartScreen(identifier: saved.identifier, isReadable: saved.isReadable) == .waiting)
         center.post(name: event, object: nil)
         #expect(StartScreen(identifier: saved.identifier, isReadable: saved.isReadable) == (value.isEmpty ? .setup : .main(app)))
-        // A normal start does not wait.
         #expect(SavedSelection(isReadable: true, center: center, settings: settings).isReadable)
     }
 
@@ -582,7 +558,6 @@ private let part = "tiles/a.bin"
         await test.store.start("map.test").value
         #expect(test.store.transfers["map.test"]?.state == .failed(.notNewer))
         #expect(test.store.installed.isEmpty)
-        // The same version can return.
         try await test.install(TestPackage(version: 2, files: [part: bytes(100)]))
     }
 
@@ -629,7 +604,6 @@ private let part = "tiles/a.bin"
         try await test.wait { test.store.installed["guides"]?.manifest.version == 2 }
     }
 
-    /// iOS transfers these files in another process, as in the app.
     @Test func `a background download moves between the sessions with its received part`() async throws {
         let test = try Fixture(background: true)
         let path = "/map.test/1/\(part)"
@@ -641,11 +615,9 @@ private let part = "tiles/a.bin"
         for (cellular, received) in [(true, 1_000_000), (false, 2_000_000)] as [(Bool, Int64)] {
             try await test.feed([path], until: received)
             test.store.setCellular(cellular)
-            // The last call for this package ends after the move.
             await test.store.start("map.test").value
             let tasks = await test.runningTasks()
             #expect(tasks.count == 1)
-            // The limit of the Wi-Fi session is in its configuration. A resumed request must not keep it in the other session.
             for request in tasks.flatMap({ [$0.originalRequest, $0.currentRequest] }).compactMap(\.self) where cellular {
                 #expect(request.allowsCellularAccess && request.allowsExpensiveNetworkAccess && request.allowsConstrainedNetworkAccess)
             }
@@ -653,13 +625,11 @@ private let part = "tiles/a.bin"
         test.server.hold(path, nil)
         try await test.wait { !test.store.installed.isEmpty }
         #expect(try test.content() == data)
-        // Each new request asks only for the rest of the file, so no received part loads again. The check asks for the last byte.
         let starts = test.server.requests.filter { $0.path == path }.map { $0.range ?? 0 }.filter { $0 != data.count - 1 }
         #expect(starts.first == 0 && starts.count >= 3 && starts.dropFirst().allSatisfy { $0 > 0 } && starts == starts.sorted(), "\(starts)")
         #expect(starts.last ?? 0 >= 1_000_000, "\(starts)")
     }
 
-    /// The system can drop the incomplete file of a transfer. This occurred with a map of 5 GB after 3.5 GB.
     @Test(arguments: ["", "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"])
     func `a bad connection keeps the received parts`(answer: String) async throws {
         let test = try Fixture(background: true)
@@ -672,12 +642,10 @@ private let part = "tiles/a.bin"
         try await test.feed([path], until: 3_000_000)
         await test.store.pause("map.test").value
 
-        // The server is there, but it sends no file.
         test.server.answer(path, answer)
         let earlier = test.server.requests.count
         test.store.start("map.test")
         try await test.wait { test.server.requests.count > earlier }
-        // A pause does not wait for the answer.
         let begin = ContinuousClock.now
         await test.store.pause("map.test").value
         #expect(ContinuousClock.now - begin < .seconds(5))
@@ -723,7 +691,6 @@ private let part = "tiles/a.bin"
     let groups = PackageGroup.all(all, app)
     #expect(groups.map(\.regions) == [["GE"], [], ["AM"], ["CY"]])
     #expect(Set(groups[0].manifests.map(\.id)) == ["images.georgia", "map.georgia"])
-    // The names of the test packages are only in English, so this search finds the name of the region.
     #expect(all.filter { $0.matches(" армен ", AppLocale(language: .russian, region: "GE")) }.map(\.id) == ["map.armenia"])
     #expect(all.filter { $0.matches("", app) }.count == all.count)
     #expect(!all.contains { $0.matches("France", app) })

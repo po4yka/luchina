@@ -1,6 +1,5 @@
 import Foundation
 
-/// Holds the start of a power cut and the answers about the doors. It does not read the private plan.
 struct PowerCut: Codable, Equatable {
     static let key = "powerCut"
 
@@ -31,19 +30,14 @@ struct PowerCut: Codable, Equatable {
     var fill = Fill.unknown
     var fridgeDoor = Door.unknown
     var freezerDoor = Door.unknown
-    /// The length of the power cut after the power is back.
     private(set) var duration: TimeInterval?
-    /// The iPhone restarted or its clock changed after the entry of the start.
     private var clockChanged = false
-    /// The same doubt when the user entered the end. A later clock change has no effect on the length.
     private var endedInDoubt = false
-    /// The time since the start, also after the power is back.
     private var elapsed: TimeInterval
     private var date: Date
     private var uptime: TimeInterval
     private var boot: String?
 
-    /// Returns nil for a start in the future.
     init?(start: Date, at reading: ClockReading = .now) {
         guard start <= reading.date else { return nil }
         elapsed = reading.date.timeIntervalSince(start)
@@ -60,21 +54,16 @@ struct PowerCut: Codable, Equatable {
     var data: Data? { try? JSONEncoder().encode(self) }
     var start: Date { date.addingTimeInterval(-elapsed) }
     var end: Date? { duration.map(start.addingTimeInterval) }
-    /// The time without power.
     var length: TimeInterval { duration ?? elapsed }
 
-    /// Without a restart, a change of the iPhone clock does not change the elapsed time.
-    /// After a restart, the longer possible time is the more careful one.
     func advanced(to reading: ClockReading = .now) -> Self {
         var value = self
         let clock = reading.date.timeIntervalSince(date)
         if let boot, boot == reading.boot, reading.uptime >= uptime {
             let passed = reading.uptime - uptime
             value.elapsed += passed
-            // iOS makes small corrections of the clock.
             if abs(clock - passed) > 120 { value.clockChanged = true }
         } else {
-            // The uptime after a known restart is a part of the time that passed.
             let restarted = (boot != nil && reading.boot != nil) || reading.uptime < uptime
             value.elapsed += max(0, clock, restarted ? reading.uptime : reading.uptime - uptime)
             value.clockChanged = true
@@ -85,7 +74,6 @@ struct PowerCut: Codable, Equatable {
         return value
     }
 
-    /// Returns nil for a start in the future or after the end. Keeps the answers and the time when the power came back.
     func moved(to start: Date, at reading: ClockReading = .now) -> Self? {
         guard var value = Self(start: start, at: reading) else { return nil }
         value.fill = fill
@@ -98,7 +86,6 @@ struct PowerCut: Codable, Equatable {
         return value
     }
 
-    /// Returns nil for a time before the start or in the future. No time means that the power is still off.
     func ended(at end: Date?, reading: ClockReading = .now) -> Self? {
         var value = advanced(to: reading)
         guard let end else { value.duration = nil; value.endedInDoubt = false; return value }
@@ -115,11 +102,8 @@ struct PowerCut: Codable, Equatable {
         return value
     }
 
-    /// The time is doubtful until the user confirms or changes the start.
     var needsCheck: Bool { duration == nil ? clockChanged : endedInDoubt }
 
-    /// The fridge limit for the lock screen. Without a known time there is no timer.
-    /// The limits for a freezer are longer than iOS shows a timer.
     func liveTimer(_ app: AppLocale) -> LiveTimerAttributes.ContentState? {
         guard duration == nil, let fridge, fridge.doubts.isEmpty else { return nil }
         return .init(start: start, end: .init(label: app.text("Limit if the door stayed closed", table: "Fridge"), date: start.addingTimeInterval(fridge.limit)),

@@ -17,7 +17,24 @@ For a talk with another person, use the [conversation](TRANSLATION.md#conversati
 
 The urgent screen, the emergency cards and the fields for medicines have no speech input. The app never listens without a tap.
 
+## Spoken announcements
+
+Open **Tools → Spoken announcements**. Select the language that you hear. This selection is independent of the interface and the region. The five packages below cover 13 languages. The app does not detect the language. Download the package before a trip if possible.
+
+- Tap **Record** and allow the microphone. Tap **Stop recording** to save. The app stops after 10 minutes. It stops the microphone and keeps the audio received so far if you leave the screen, open Urgent or receive a call. Wait for the recording to appear before you lock the phone.
+- Tap **Import audio** to select a file that iOS can decode, for example WAV or M4A. Select a local file for offline use. A file provider can need a connection to get a remote file. The app refuses files longer than 10 minutes. Cancel an import to discard the new copy. The original file does not change.
+- With an installed package, the screen shows the latest words during recording and import. These words can change. The model can omit words or whole phrases, even in a clear recording. Check the complete text against the saved sound, especially numbers, names and places. The app cannot establish that the announcement is authentic.
+- Without the package, save the audio now. Open **Recordings**, select the recording, download the package and tap **Transcribe**. You can also select a different language and try again. A successful transcription replaces the old text. An error or empty result keeps it.
+- Use **Play** to hear the recording. If the announcement is in a different language, tap **Translate** to read it in the interface language. The app also translates emergency messages. The original stays visible. The [translation](TRANSLATION.md) can contain errors. Check names, numbers and instructions against the recording.
+- **Delete recording and text** removes the local copy after confirmation. The files are outside the family plan and remain accessible when the plan is locked. See [Security](SECURITY.md).
+
+[AnnouncementAudio](../Luchina/Features/Speech/AnnouncementAudio.swift) converts input to mono at the sample rate of TinyASR. Each recording has one WAV file with 16-bit samples and a separate record with its date, language, duration and text. Ten minutes use about 19 MB. The app publishes the directory only after it closes the audio file and writes the record.
+
+[LiveSpeech](../Core/src/speech.rs) owns a channel to one worker. The worker keeps the model and the session that borrows it on the same thread. It accepts one chunk at a time. A partial result replaces only the draft. A commit adds words to the confirmed text. The final result excludes the draft. Closing the channel releases the session and model. An error in the worker leaves the audio available.
+
 ## Recording
+
+These rules apply to the **Speak** button in text fields.
 
 1. The user taps "Speak". The first time, iOS asks for access to the microphone.
 2. The app records until the user taps "Stop and write the text", but at most one minute. The sound is only in memory.

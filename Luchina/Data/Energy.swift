@@ -1,6 +1,5 @@
 import UIKit
 
-/// A capacity as the label shows it.
 struct Capacity: Codable, Equatable {
     enum Unit: String, Codable, CaseIterable { case milliampHours, wattHours }
 
@@ -28,19 +27,15 @@ struct EnergyRecord: Codable, Equatable {
         let time: Date
         let percent: Int
         let onBattery: Bool
-        /// The start of the system in seconds since 1970. A restart or a clock change gives another value.
         var started: Int64 = 0
-        /// The app did not run before this reading, so the level before it is unknown.
         var resumed = false
     }
 
     private(set) var readings: [Reading] = []
     var banks: [PowerBank] = []
-    /// The battery of this iPhone. iOS does not give its capacity to an app.
     var phone: Capacity?
     var days = 3
 
-    /// Readings from the future remain after a clock change and would break the order.
     mutating func add(_ reading: Reading) {
         let oldest = reading.time.addingTimeInterval(Double(-Self.dayLimit * 86400))
         readings.removeAll { $0.time > reading.time || $0.time < oldest }
@@ -54,7 +49,6 @@ struct EnergyRecord: Codable, Equatable {
         }, now: Int64(date.timeIntervalSince1970))
     }
 
-    /// No value without the capacity of this iPhone.
     var external: PercentRange? {
         guard !banks.isEmpty, let phone else { return nil }
         return externalCharge(batteries: banks.map { ExternalBattery(wattHours: $0.capacity.wattHours, percent: UInt8(clamping: $0.percent)) },
@@ -66,7 +60,6 @@ struct EnergyRecord: Codable, Equatable {
     }
 }
 
-/// Records the battery level while the app is open. Nothing runs in the background.
 @Observable @MainActor
 final class EnergyStore {
     static let shared = EnergyStore()
@@ -77,7 +70,6 @@ final class EnergyStore {
     }
 
     private(set) var record = EnergyRecord()
-    /// The file exists and is not readable. The app does not replace it until the user deletes it.
     private(set) var damaged = false
     private(set) var level: Level?
     private(set) var lowPower: Bool
@@ -86,9 +78,7 @@ final class EnergyStore {
     @ObservationIgnored private let isLowPower: () -> Bool
     @ObservationIgnored private let stopOptionalWork: @MainActor () -> Void
     @ObservationIgnored private var observers: [any NSObjectProtocol] = []
-    /// The next reading follows a time without a record.
     @ObservationIgnored private var resumed = true
-    /// iOS can run the app for a short time in the background. A reading from that time would hide the gap.
     @ObservationIgnored private var inBackground = UIApplication.shared.applicationState == .background
 
     init(file: LocalFile<EnergyRecord> = LocalFile("Energy"), read: @escaping @MainActor () -> Level? = EnergyStore.device,
@@ -118,7 +108,6 @@ final class EnergyStore {
 
     static func device() -> Level? {
         #if DEBUG && targetEnvironment(simulator)
-        // A simulator has no battery.
         let simulated = UserDefaults.standard.integer(forKey: "simulateBattery")
         if simulated > 0 { return Level(percent: simulated, onBattery: true) }
         #endif
@@ -128,7 +117,6 @@ final class EnergyStore {
         return Level(percent: Int((device.batteryLevel * 100).rounded()), onBattery: device.batteryState == .unplugged)
     }
 
-    /// The raw clock also counts the time in sleep and does not follow changes of the date.
     private static var systemStart: Int64 {
         Int64(Date.now.timeIntervalSince1970) - Int64(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) / 1_000_000_000)
     }
@@ -149,7 +137,6 @@ final class EnergyStore {
         checkPower()
     }
 
-    /// The last reading of this run. A later level does not belong to it.
     func enterBackground(at date: Date = .now) {
         capture(at: date)
         resumed = true
@@ -160,14 +147,12 @@ final class EnergyStore {
         level = read()
         guard let level, !damaged, !inBackground else { return }
         let last = record.readings.last
-        // The same level again adds nothing, except at the limits of a time without a record.
         if !resumed, let last, last.percent == level.percent, last.onBattery == level.onBattery, date.timeIntervalSince(last.time) < 60 { return }
         if update({ $0.add(.init(time: date, percent: level.percent, onBattery: level.onBattery, started: Self.systemStart, resumed: resumed)) }) { resumed = false }
     }
 
     func checkPower() {
         let now = isLowPower()
-        // A download that the user starts later in this mode continues.
         if now, !lowPower { stopOptionalWork() }
         lowPower = now
     }
@@ -184,7 +169,6 @@ final class EnergyStore {
         } catch { return false }
     }
 
-    /// Deletes the history, the external batteries and the settings.
     func delete() -> Bool {
         do {
             try file.delete()

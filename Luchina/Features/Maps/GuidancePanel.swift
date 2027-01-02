@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The present state of the guidance, of the way back and of the recording. The map shows it above its buttons.
 struct GuidancePanel: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -25,7 +24,6 @@ struct GuidancePanel: View {
                 warning(app.text("The track cannot be saved. Free some storage, and start again.", table: "Navigation"), "externaldrive.badge.exclamationmark").accessibilityIdentifier("track.notSaved")
             }
         }
-        // The map needs space above the panel. The list of the steps has the full text size.
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
@@ -129,7 +127,6 @@ private struct DrivePanel: View {
 
     private var detail: String? {
         if drive.guide.hasArrived {
-            // The road ends before the place.
             return drive.guide.route.endGap >= 20 ? app.text("The route ends \(app.distance(drive.guide.route.endGap)) before the place.", table: "Maps") : nil
         }
         if drive.guide.follower.isOff {
@@ -155,7 +152,6 @@ private struct BackPanel: View {
                     Text(title).font(.headline)
                     if !guide.hasArrived {
                         if let way { Text(way).font(.subheadline) }
-                        // The line has no way in a gap, so the distance to it tells nothing.
                         if let deviation = guide.deviation, !guide.isInGap {
                             Text(app.text("\(app.distance(deviation)) from the track", table: "Navigation")).font(.subheadline)
                                 .foregroundStyle(guide.isOff ? .orange : .secondary)
@@ -188,7 +184,6 @@ private struct BackPanel: View {
     }
 }
 
-/// Points to the track if the iPhone has a compass. Without it, north is at the top, as on the map.
 private struct Arrow: View {
     let bearing: Double?
     let heading: Double?
@@ -213,7 +208,6 @@ struct RecordingRow: View {
         Button(action: open) {
             Label {
                 VStack(alignment: .leading, spacing: 2) {
-                    // The plan can be locked. Then the row tells only that the app reads the position.
                     Text(app.text("A track is recorded", table: "Navigation") + (navigator.recorded == nil ? "" : " · " + app.distance(recording.meters))).font(.subheadline.weight(.semibold))
                     if navigator.savesPower { Text(app.text("Low Power Mode: the track has fewer points.", table: "Navigation")).font(.caption).foregroundStyle(.secondary) }
                 }
@@ -226,7 +220,6 @@ struct RecordingRow: View {
     }
 }
 
-/// All steps of the guidance. The next one has a mark.
 struct StepsView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss

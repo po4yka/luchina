@@ -2,11 +2,9 @@ import MapLibre
 import SwiftUI
 import Synchronization
 
-/// Refuses each request of the map library. The map reads only files, so a request is an error in the style or in the library.
 final class ClosedMapNetwork: URLProtocol {
     static let refused = Mutex(0)
 
-    /// The library copies this configuration when it creates its session, so call this function before the first map.
     @MainActor static func install() { _ = installed }
 
     @MainActor private static let installed: Void = {
@@ -26,7 +24,6 @@ final class ClosedMapNetwork: URLProtocol {
     override func stopLoading() {}
 }
 
-/// A named meeting point of the unlocked plan.
 struct MapPin: Equatable {
     let name: String
     let coordinate: CLLocationCoordinate2D
@@ -35,7 +32,6 @@ struct MapPin: Equatable {
         a.name == b.name && a.coordinate.latitude == b.coordinate.latitude && a.coordinate.longitude == b.coordinate.longitude
     }
 
-    /// The plan shows its points only while it is unlocked.
     @MainActor static func visible(in session: Session) -> [MapPin] {
         session.hidden ? [] : session.household?.points.compactMap(MapPin.init) ?? []
     }
@@ -50,7 +46,6 @@ struct MapPin: Equatable {
     }
 }
 
-/// Gives the library the places of one tile at a time. All places of a large country at once need 1 GB of memory.
 nonisolated final class PlaceTiles: NSObject, MLNComputedShapeSourceDataSource, Sendable {
     private let places: PlaceIndex
     private let language: AppLanguage
@@ -78,9 +73,7 @@ struct MapCanvas: UIViewRepresentable {
     let pins: [MapPin]
     let destination: Destination?
     let line: [CLLocationCoordinate2D]
-    /// The live position during a guidance or a recording.
     var live: Fix?
-    /// The parts of a track.
     var track: [[CLLocationCoordinate2D]] = []
     let onSelect: (Place) -> Void
 
@@ -88,25 +81,20 @@ struct MapCanvas: UIViewRepresentable {
 
     func makeUIView(context: Context) -> MLNMapView {
         ClosedMapNetwork.install()
-        // Without a style, the library asks its server for the default one.
         let map = MLNMapView(frame: CGRect(x: 0, y: 0, width: 320, height: 480), styleJSON: context.coordinator.style(self))
         map.logoView.isHidden = true
-        // The screen always shows the attribution as text. The button of the library opens web pages.
         map.attributionButton.isHidden = true
         map.showsScale = true
         map.allowsTilting = false
         let header = area.header
         map.minimumZoomLevel = Double(min(header.zooms.lowerBound, 19))
         map.maximumZoomLevel = 19
-        // The view has no size yet, so the library cannot fit the area.
         map.setCenter(model.center ?? header.center, zoomLevel: model.zoom ?? header.zoomToFit(width: 320, height: 480), animated: false)
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tap))
         for other in map.gestureRecognizers ?? [] where (other as? UITapGestureRecognizer)?.numberOfTapsRequired == 2 { tap.require(toFail: other) }
         map.addGestureRecognizer(tap)
         map.addGestureRecognizer(UILongPressGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.hold)))
-        // Each camera change above calls the delegate, which would store the start of the library as the last position.
         map.delegate = context.coordinator
-        // The library can read the style before it has a delegate.
         if let style = map.style { context.coordinator.mapView(map, didFinishLoading: style) }
         return map
     }
@@ -125,7 +113,6 @@ struct MapCanvas: UIViewRepresentable {
         private var view: MapCanvas
         private var look: Look
         private var command: MapModel.Command?
-        /// The source of the library has only a weak reference.
         private var placeTiles: PlaceTiles?
         private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?, destination: Destination?, line: [CLLocationCoordinate2D],
                             marked: CLLocationCoordinate2D?, live: Fix?, track: [[CLLocationCoordinate2D]])?
@@ -168,7 +155,6 @@ struct MapCanvas: UIViewRepresentable {
                 case let .fit(line):
                     map.setVisibleCoordinates(line, count: UInt(line.count), edgePadding: .init(top: 60, left: 40, bottom: 60, right: 80), animated: !UIAccessibility.isReduceMotionEnabled)
                 case .area:
-                    // An animation would show the earlier position.
                     let header = next.area.header
                     map.setCenter(header.center, zoomLevel: header.zoomToFit(width: map.bounds.width, height: map.bounds.height), animated: false)
                 case let .zoom(steps): map.setZoomLevel(map.zoomLevel + steps, animated: !UIAccessibility.isReduceMotionEnabled)
@@ -176,14 +162,11 @@ struct MapCanvas: UIViewRepresentable {
             }
         }
 
-        // MARK: Drawing
-
         func mapView(_ map: MLNMapView, didFinishLoading style: MLNStyle) {
             for kind in PlaceKind.allCases { style.setImage(Self.icon(kind.symbol, kind.color), forName: kind.rawValue) }
             style.setImage(Self.icon("flag.fill", .systemBlue), forName: "meeting-point")
             style.setImage(Self.icon("house.fill", .systemBlue), forName: "address")
             style.setImage(Self.icon("flag.checkered", .black), forName: "route-end")
-            // This function can run twice for one style, and the library stops the app if a source is there already.
             if style.source(withIdentifier: "places") == nil {
                 let tiles = PlaceTiles(places: view.area.places, language: view.app.language)
                 placeTiles = tiles
@@ -236,7 +219,6 @@ struct MapCanvas: UIViewRepresentable {
 
         private static func same(_ a: [[CLLocationCoordinate2D]], _ b: [[CLLocationCoordinate2D]]) -> Bool { a.elementsEqual(b) { same($0, $1) } }
 
-        /// The recorded parts are solid lines. A straight dashed line connects them.
         private static func shapes(_ track: [[CLLocationCoordinate2D]]) -> [MLNShape] {
             let parts = track.filter { !$0.isEmpty }
             let gaps = zip(parts, parts.dropFirst()).map { [$0[$0.count - 1], $1[0]] }
@@ -257,7 +239,6 @@ struct MapCanvas: UIViewRepresentable {
                 return [point]
             case let .device(place):
                 point.coordinate = .init(latitude: place.latitude, longitude: place.longitude)
-                // One degree of latitude has about 111 km.
                 let height = place.accuracy / 111_320
                 let width = height / max(0.01, cos(place.latitude * .pi / 180))
                 var ring = (0 ... 48).map { step -> CLLocationCoordinate2D in
@@ -286,12 +267,8 @@ struct MapCanvas: UIViewRepresentable {
 
         func mapViewDidFailLoadingMap(_ map: MLNMapView, withError error: any Error) { if isCurrent { view.model.drawingFailed = true } }
 
-        /// The view of an earlier area can still send events.
         private var isCurrent: Bool { view.area.id == view.model.area?.id }
 
-        // MARK: Actions
-
-        /// The user moved the map, so the live position does not pull it back.
         func mapView(_ map: MLNMapView, regionWillChangeWith reason: MLNCameraChangeReason, animated: Bool) {
             if isCurrent, reason.contains(.gesturePan) { view.model.follows = false }
         }

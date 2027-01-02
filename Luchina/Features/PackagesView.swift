@@ -1,7 +1,6 @@
 import Network
 import SwiftUI
 
-/// Public packages. This screen shows no private data and works with a locked plan.
 struct PackagesView: View {
     @Environment(\.appLocale) private var app
     var store = PackageStore.shared
@@ -24,7 +23,6 @@ struct PackagesView: View {
                         .accessibilityIdentifier("packages.closed")
                 }
             }
-            // A row and not an overlay, because large text would cover the actions.
             if store.trust.canDownload, store.check == .none, store.installed.isEmpty, store.transfers.isEmpty, store.unreadable.isEmpty {
                 Section {
                     ContentUnavailableView(app.text("No packages", table: "Packages"), systemImage: "shippingbox",
@@ -145,7 +143,6 @@ struct PackagesView: View {
     }
 }
 
-/// The progress and the actions of one download.
 struct TransferRows: View {
     @Environment(\.appLocale) private var app
     let store: PackageStore
@@ -180,7 +177,6 @@ struct TransferRows: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("transfer.\(id)")
         .task {
-            // Only observes the state of the connection. It sends nothing.
             for await next in NWPathMonitor() { path = next }
         }
         switch transfer.state {
@@ -299,7 +295,6 @@ extension PackageManifest {
     }
 }
 
-/// The packages of the same countries. The map and the images of a country belong together.
 struct PackageGroup: Identifiable {
     let regions: [String]
     let manifests: [PackageManifest]
@@ -310,7 +305,6 @@ struct PackageGroup: Identifiable {
         regions.isEmpty ? app.text("For all countries", table: "Packages") : regions.map(app.regionName).joined(separator: ", ")
     }
 
-    /// The country of the user is first, then the packages for all countries, and then the other countries by name.
     static func all(_ manifests: [PackageManifest], _ app: AppLocale) -> [Self] {
         func rank(_ group: Self) -> Int { group.regions.contains(app.region) ? 0 : group.regions.isEmpty ? 1 : 2 }
         return Dictionary(grouping: manifests) { ($0.regions ?? []).sorted() }.map { Self(regions: $0, manifests: $1) }

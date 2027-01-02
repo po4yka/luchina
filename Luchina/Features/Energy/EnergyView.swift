@@ -13,7 +13,6 @@ struct EnergyView: View {
 
     var body: some View {
         TimelineView(.everyMinute) { tick in
-            // A reading can be newer than the last minute.
             let date = max(tick.date, .now)
             Form {
                 if store.damaged {
@@ -131,7 +130,6 @@ struct EnergyView: View {
             } else {
                 Chart(lines) { line in
                     ForEach(line.readings, id: \.time) { reading in
-                        // A line connects only readings of one run of the app.
                         LineMark(x: .value(app.text("Time", table: "Energy"), reading.time), y: .value(app.text("Battery level", table: "Energy"), reading.percent),
                                  series: .value("", line.id))
                         PointMark(x: .value(app.text("Time", table: "Energy"), reading.time), y: .value(app.text("Battery level", table: "Energy"), reading.percent))
@@ -197,7 +195,6 @@ struct HistoryLine: Identifiable {
 }
 
 extension EnergyRecord {
-    /// One line for each run of the app, so the chart shows no value for a time without a record.
     var lines: [HistoryLine] {
         readings.reduce(into: []) { lines, reading in
             if reading.resumed || lines.isEmpty { lines.append(HistoryLine(id: lines.count, readings: [])) }
@@ -206,13 +203,11 @@ extension EnergyRecord {
     }
 }
 
-/// The private `Editor` closes with a locked plan. These values are available without the plan.
 private struct CapacityEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     let title: String
     let capacity: Capacity?
-    /// No value for the battery of the iPhone, because iOS gives its level.
     let percent: Int?
     let remove: (() -> Bool)?
     let save: (Capacity, Int?) -> Bool
@@ -225,7 +220,6 @@ private struct CapacityEditor: View {
     private var value: Capacity? {
         guard let number = amount.number(in: app.locale), number > 0 else { return nil }
         let value = Capacity(amount: number, unit: unit)
-        // The limits of the calculation.
         return (percent == nil ? 1 ... 100 : 0.1 ... 100_000).contains(value.wattHours) ? value : nil
     }
 
@@ -254,7 +248,6 @@ private struct CapacityEditor: View {
                         : app.text("Read the capacity on the label. Enter the charge that the battery shows.", table: "Energy"))
                 }
                 if let remove {
-                    // `RemoveButton` asks about the family plan. These values are easy to enter again.
                     Section {
                         Button(app.text("Remove"), role: .destructive) { if remove() { dismiss() } else { failed = true } }.accessibilityIdentifier("item.remove")
                     }

@@ -58,7 +58,6 @@ private func closed(at hours: Double = 0) throws -> PowerCut {
         let confirmed = changed.confirmed(at: reading(3 + shift, uptime: 3))
         #expect(!confirmed.needsCheck && confirmed.fridge?.status == .within && confirmed.fridge?.left == hour)
     }
-    // iOS corrects the clock by a small step.
     #expect(!cut.advanced(to: reading(2 + 1 / 60, uptime: 2)).needsCheck)
 }
 
@@ -66,10 +65,8 @@ private func closed(at hours: Double = 0) throws -> PowerCut {
     let cut = try closed().advanced(to: reading(1))
     let restarted = cut.advanced(to: reading(3, uptime: 0.5, boot: "b"))
     #expect(restarted.length == 3 * hour && restarted.needsCheck)
-    // The clock moved back, so only the time after the restart is certain.
     let back = cut.advanced(to: reading(-50, uptime: 2, boot: "b"))
     #expect(back.length == 3 * hour + 500 && back.needsCheck)
-    // Without a boot identifier, a restart is not certain.
     let unknown = try #require(PowerCut(start: start, at: reading(0, boot: nil)))
     #expect(unknown.advanced(to: reading(1, uptime: 5, boot: nil)).length == 5 * hour)
     #expect(unknown.advanced(to: reading(5, uptime: 1, boot: nil)).length == 5 * hour)
@@ -93,7 +90,6 @@ private func closed(at hours: Double = 0) throws -> PowerCut {
     let ended = try #require(cut.ended(at: start + 3 * hour, reading: reading(5)))
     let later = ended.advanced(to: reading(100))
     #expect(later.length == 3 * hour && later.end == start + 3 * hour && later.fridge?.status == .within)
-    // A later clock change does not change the length of a finished power cut.
     #expect(ended.advanced(to: reading(100, uptime: 6)).fridge?.status == .within)
     #expect(cut.ended(at: start - 1, reading: reading(5)) == nil)
     #expect(cut.ended(at: start + 6 * hour, reading: reading(5)) == nil)
@@ -108,7 +104,6 @@ private func closed(at hours: Double = 0) throws -> PowerCut {
     #expect(doubtful.ended(at: doubtful.start + hour, reading: reading(30, uptime: 1))?.fridge?.status == .doubtful)
 }
 
-/// The guides and the calculator must give the same limits.
 @Test func `the limits agree with the food guides`() throws {
     func values(_ id: String) throws -> [String: Double] {
         let data = try #require(GuideLibrary.bundledFiles[id])
@@ -122,7 +117,6 @@ private func closed(at hours: Double = 0) throws -> PowerCut {
     let half = try #require(freezerColdTime(elapsed: 0, fill: .half, door: .closed, timeKnown: true)).limit / hour
     #expect(outage["fridge"] == fridge && after["fridge"] == fridge)
     #expect(outage["full"] == full && outage["half"] == half)
-    // The text of the tool uses these numbers. The guides show degrees Celsius only, so the source confirms the value in Fahrenheit.
     #expect(outage["cold"] == 4 && after["cold"] == 4 && after["warm"] == 2)
     for id in ["fridge-without-power", "food-after-power-cut"] {
         let data = try #require(GuideLibrary.bundledFiles[id])

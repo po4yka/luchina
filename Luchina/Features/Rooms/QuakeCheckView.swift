@@ -19,7 +19,6 @@ extension QuakeCheck.Mark {
 }
 
 extension QuakeTopic {
-    /// What to do. The sources of each line are in docs/EARTHQUAKE_CHECK.md.
     func advice(_ app: AppLocale) -> String {
         switch self {
         case .tall: app.text("Fix tall furniture to the wall", table: "Quake")
@@ -55,7 +54,6 @@ extension QuakeTopic {
         }
     }
 
-    /// A line of the check without a scan.
     func question(_ app: AppLocale) -> String {
         switch self {
         case .tall: app.text("Tall cupboard, wardrobe or shelves", table: "Quake")
@@ -72,7 +70,6 @@ extension QuakeTopic {
 }
 
 extension QuakeFinding {
-    /// The measured sizes, so that the user can find the furniture.
     func measure(_ app: AppLocale) -> String? {
         switch measure {
         case let .size(width, top): app.text("The furniture is about \(app.length(width)) wide. Its top is about \(app.length(top)) above the floor.", table: "Quake")
@@ -82,7 +79,6 @@ extension QuakeFinding {
     }
 }
 
-/// The limits of the check. Each screen of the check shows them.
 struct QuakeLimitNote: View {
     @Environment(\.appLocale) private var app
 
@@ -94,7 +90,6 @@ struct QuakeLimitNote: View {
     }
 }
 
-/// The rooms that the user can check.
 struct QuakeRoomsView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -151,7 +146,6 @@ struct QuakeRoomsView: View {
     }
 }
 
-/// The check of a scanned room or a room without a scan.
 struct QuakeRoomView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -190,7 +184,6 @@ struct QuakeRoomView: View {
     }
 }
 
-/// Adds or changes a room without a scan.
 private struct QuakeRoomEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -220,7 +213,6 @@ private struct QuakeRoomEditor: View {
     }
 }
 
-/// The questions of the check without LiDAR.
 private struct QuakeAnswerRows: View {
     @Environment(\.appLocale) private var app
     let scanned: Bool
@@ -244,14 +236,12 @@ private struct QuakeAnswerRows: View {
     }
 }
 
-/// The checklist of one room. `room` has a value only for a scanned room.
 private struct QuakeCheckView: View {
     @Environment(\.appLocale) private var app
     let name: String
     let check: QuakeCheck
     let room: ScannedRoom?
     var manual: QuakeRoom?
-    /// Saves a change and returns false if the save failed.
     let update: ((inout QuakeCheck) -> Void) -> Bool
     @State private var failed = false
     @State private var answering = false
@@ -270,7 +260,6 @@ private struct QuakeCheckView: View {
             if room?.source == .scan || !found.isEmpty {
                 Section {
                     ForEach(found) { row($0) }
-                    // The limits below are most important when the rules find nothing.
                     if found.isEmpty { Text(app.text("The app selected nothing in this scan. Look around the room yourself.", table: "Quake")).accessibilityIdentifier("quake.nothing") }
                 } header: {
                     Text(app.text("Found in the scan", table: "Quake"))
@@ -351,7 +340,6 @@ private struct QuakeCheckView: View {
     }
 }
 
-/// Adds what the scan missed.
 private struct QuakeAnswersEditor: View {
     @Environment(\.appLocale) private var app
     @State var answers: Set<QuakeTopic>
@@ -379,7 +367,6 @@ private struct QuakeItemEditor: View {
 }
 
 extension AppLocale {
-    /// A length in a room. The number format follows the region.
     func length(_ meters: Double) -> String {
         Measurement(value: meters, unit: UnitLength.meters)
             .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1))).locale(locale))

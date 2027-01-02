@@ -9,8 +9,8 @@ from pathlib import Path
 
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
-KINDS = {"now", "prepare", "pack", "regular"}  # The same list is in Checklists.swift.
-BUY = {"fuel", "hygiene", "baby", "pets", "equipment", "other"}  # The supplies calculate the other groups.
+KINDS = {"now", "prepare", "pack", "regular"}
+BUY = {"fuel", "hygiene", "baby", "pets", "equipment", "other"}
 FACTS = {"contact", "point"}
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "NVIDIA", "OpenAI", "xAI"}
 

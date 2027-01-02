@@ -27,9 +27,7 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// Three examples from the bag guide. The cutaway leaves the tops of the items visible.
     mutating func backpack(_ t: Float) {
-        // The front and back have different heights. The bag is open at the top.
         contact([0, 0, 0.035], width: 2.58, depth: 1.68)
         turned([0, 0.189, 0], [2.08, 0.368, 1.24], .packBase, .leather)
         box([0, 0.805, -0.39], [1.79, 1.37, 0.21], .teal, radius: 0.103)
@@ -52,7 +50,6 @@ extension SceneDrawing {
         let opening = min(1, min(t / 0.16, (1 - t) / 0.16))
         openFront(opening * opening * (3 - 2 * opening))
 
-        // First move each item above its compartment. Only then lower it through the opening.
         let bottle = packingPosition(t, start: 0, side: -1)
         let radio = packingPosition(t, start: 0.3, side: 0)
         let torch = packingPosition(t, start: 0.6, side: 1)
@@ -91,7 +88,6 @@ extension SceneDrawing {
         box([x, 0.51, -0.849], [0.144, 0.054, 0.032], .rubber, radius: 0.014)
     }
 
-    /// Fold the front down along the bottom seam to expose the three compartments.
     private mutating func openFront(_ opening: Float) {
         let seam = V3(0, 0.26, 0.478)
         let fold = simd_quatf(angle: 0.79 * opening, axis: [1, 0, 0])
@@ -141,7 +137,6 @@ extension SceneDrawing {
         }
         cylinder(p + [-0.18, 0.816, 0], radius: 0.068, height: 0.08, .rubber)
         cylinder(p + [0.19, 0.811, 0], radius: 0.048, height: 0.075, .graphite)
-        // The thin section retracts first. Both sections are down before the radio descends.
         let outer = 0.035 + 0.126 * min(1, 2 * (1 - stow))
         let inner = 0.024 + 0.124 * max(0, 1 - 2 * stow)
         let shaft = p + [0.19, 0.845, 0]

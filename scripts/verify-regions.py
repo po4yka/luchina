@@ -12,14 +12,12 @@ RESOURCES = ROOT / "Resources"
 GUIDES = {"en", "ru"}
 LANGUAGES = GUIDES | {"de", "fr", "es", "it", "pl", "uk", "ka", "ro", "pt", "el", "hu", "cs", "uz", "kk", "lt", "lv", "et", "sv", "da", "fi", "sl", "hy", "az", "ky", "tg", "tk"}
 EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
-# The lists of Apple for each satellite function. `docs/COUNTRY_SUPPORT.md` records the review.
 SATELLITE = {
     "sos": "AD AT AU BE BL CA CH DE ES FR GB GP IE IM IS IT JP LU MF MQ MX NL NO NZ PM PR PT US VI".split(),
     "messages": "CA JP MX US".split(),
     "roadside": "AU GB PR US".split(),
 }
 OTHER = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".split()
-# Each number and audience needs a source review. `docs/COUNTRY_SUPPORT.md` records it.
 HELPLINES = {
     "eu": {"116 000": ["missingChild"]},
     "AT": {"0800 222 555": ["women"]},
@@ -130,7 +128,6 @@ def check_regions(catalog):
             date.fromisoformat(help_text["checked"])
         else:
             require("silentHelp" not in profile, "Check local emergency app instructions before adding a region")
-        # Each check sends one request to each site, so keep the number small.
         probes = profile["probes"]
         require(1 <= len(set(probes)) == len(probes) <= 2, f"{code} needs one or two different sites")
         for host in probes:
@@ -140,7 +137,6 @@ def check_regions(catalog):
         require(source.scheme == "https" and source.hostname, f"{code} needs an HTTPS source")
         require(set(profile["instructions"]) == GUIDES, f"{code} has missing guide translations")
         contacts = profile["contacts"]
-        # Keep the service association independent of the translated text.
         expected_contacts = {
             "AZ": {"rescue": "112"},
             "BY": {"fire": "101", "police": "102", "ambulance": "103"},
@@ -154,7 +150,6 @@ def check_regions(catalog):
         for contact in contacts:
             require(re.fullmatch(r"[0-9]{2,6}", contact["number"]), f"{code} has unsafe digits")
         helplines = profile.get("helplines", [])
-        # A line of the common EU profile can belong to one country.
         reviewed = {}
         for line in helplines:
             for owner in line.get("countries", [code]):
@@ -174,7 +169,7 @@ def check_regions(catalog):
             listed = set(re.findall(r"\b[0-9]+\b", " ".join(steps)))
             require(numbers <= listed, f"{code}/{language} omits a call target")
             if code == "TM":
-                listed -= {"01", "02", "03"}  # Landlines appear only in the instructions.
+                listed -= {"01", "02", "03"}
             require(numbers == listed, f"{code}/{language} lists an unexpected number")
 
 
@@ -182,13 +177,11 @@ PLACEHOLDER = re.compile(r"%(?:(\d+)\$)?((?:\.\d+)?(?:ll|l)?[@dufF])")
 
 
 def placeholders(value):
-    # A translation can use positions such as %2$@ to change the word order.
     return {int(position or index): kind for index, (position, kind) in
             enumerate(PLACEHOLDER.findall(value.replace("%%", "")), 1)}
 
 
 def check_strings(root=ROOT):
-    # AppLocale.text uses manual catalog entries. Check literal calls with Swift interpolations.
     def normalize(value):
         value = re.sub(r"\\\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", "%", value)
         return PLACEHOLDER.sub("%", value)

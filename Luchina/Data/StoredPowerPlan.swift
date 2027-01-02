@@ -1,6 +1,5 @@
 import Foundation
 
-/// Kept in the encrypted household only. A locked session gets a new, empty worksheet.
 struct StoredPowerPlan: Codable, Equatable {
     struct Appliance: Codable, Equatable, Identifiable {
         var id = UUID()

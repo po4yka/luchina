@@ -12,7 +12,6 @@ extension Tool {
     )
 }
 
-/// Measures the angle between the long edge of the iPhone and the horizon.
 @MainActor @Observable
 final class TiltSensor {
     private(set) var degrees: Double?
@@ -20,7 +19,6 @@ final class TiltSensor {
 
     static let isAvailable = SensorSimulation.mode != nil || CMMotionManager().isDeviceMotionAvailable
 
-    /// Gravity is −1 g along the long edge when the iPhone stands upright. The angle is positive if the top points up.
     nonisolated static func degrees(gravityY: Double) -> Double {
         asin(max(-1, min(1, -gravityY))) * 180 / .pi
     }
@@ -31,7 +29,6 @@ final class TiltSensor {
         manager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
             let angle = motion.map { Self.degrees(gravityY: $0.gravity.y) }
             MainActor.assumeIsolated {
-                // An update can arrive after stop().
                 guard let self, self.manager.isDeviceMotionActive else { return }
                 self.degrees = angle
             }
@@ -79,7 +76,6 @@ struct MeasureView: View {
             Text(angle(sensor.degrees.map(abs))).font(.largeTitle.bold().monospacedDigit())
                 .accessibilityIdentifier("measure.slope")
             if let degrees = sensor.degrees {
-                // The core gives no value above 80°, which is 567 %.
                 LabeledContent(app.text("Rise per horizontal distance", table: "Measure"),
                                value: slopePercent(degrees: degrees).map { app.decimal($0) + " %" } ?? "> 567 %")
             }

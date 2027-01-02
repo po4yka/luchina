@@ -35,6 +35,8 @@ Reply in Russian unless the user requests another language. See [README.md](READ
 - On a fresh checkout or after Rust changes, run `./scripts/build-core.sh` before
   you generate or build the Xcode project. It creates the Swift bindings and the
   static XCFramework in `.build/`. Keep generated bindings and binaries out of Git.
+- Keep new code free of comments. Put non-obvious decisions in [ADRs](docs/adr/0001-core-and-build.md).
+  See the [comment check](docs/TESTING.md#code-comments) for scope and required directives.
 
 ## Project skills
 
@@ -53,6 +55,7 @@ in effect when an upstream example uses different settings.
 | Review SwiftData, key access and recovery, or visible data exposure | `swiftdata-pro`, `secure-local-storage`, `ios-privacy` |
 | Check offline behavior, manual probes and supply estimates | `offline-first`, `readiness-domain` |
 | Review urgent navigation and verify card content | `emergency-ux`, `safety-critical-content` |
+| Audit or remove comments and record decisions | `delete-comment` |
 | Turn an architecture rule into a regression test | `fitness-functions` |
 
 ### 3D scenes

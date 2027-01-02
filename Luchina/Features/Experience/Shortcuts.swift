@@ -1,9 +1,7 @@
 import SwiftUI
 
-/// A public function that opens directly from Now, also with a locked plan.
 enum Shortcut: String, CaseIterable, Identifiable {
     case light, compass, water, hospital, phrases, fridge, departure
-    /// The timers on the lock screen also open the last two. They have no button on Now.
     static let onNow: [Self] = [.light, .compass, .water, .hospital, .phrases]
     var id: Self { self }
 
@@ -50,9 +48,6 @@ enum Shortcut: String, CaseIterable, Identifiable {
         }
     }
 
-    /// - Parameters:
-    ///   - package: the map that opens next. The app reads its places only after it opens.
-    ///   - area: the open map. It shows if the area has a place of this kind.
     @MainActor func isAvailable(package: InstalledPackage?, area: SavedArea?) -> Bool {
         if let tool { return tool.isAvailable() }
         guard let package else { return false }
@@ -72,7 +67,6 @@ struct ShortcutSection: View {
     let open: (Shortcut) -> Void
 
     var body: some View {
-        // A map that did not open has no places to show.
         let package = if case .failed = map.state { nil as InstalledPackage? } else { map.selected(in: PackageStore.shared.savedMaps) }
         let available = Shortcut.onNow.filter { $0.isAvailable(package: package, area: map.area) }
         Section(app.text("Quick access", table: "Experience")) {

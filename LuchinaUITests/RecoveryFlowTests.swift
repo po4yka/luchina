@@ -1,6 +1,5 @@
 import XCTest
 
-/// Documents, the recovery code and the medical card with synthetic data.
 @MainActor
 final class RecoveryFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -40,7 +39,6 @@ final class RecoveryFlowTests: XCTestCase {
         XCTAssertTrue(any("documents.item").appears(timeout: 2) || scrollUp(to: any("documents.item")))
     }
 
-    /// With large text, the new document is above the visible part of the list.
     private func scrollUp(to element: XCUIElement) -> Bool {
         for _ in 0 ..< 6 where !element.exists { app.swipeDown() }
         return element.exists
@@ -65,7 +63,6 @@ final class RecoveryFlowTests: XCTestCase {
         capture("confirm")
     }
 
-    /// Locks the app and proves that the plan is closed.
     private func lock(_ closed: XCUIElement...) {
         app.sendToBackground()
         app.activate()
@@ -160,7 +157,6 @@ final class RecoveryFlowTests: XCTestCase {
         tap(any("card.on.confirm"))
         XCTAssertTrue(any("card.off").appears())
         closeSettings()
-        // The plan was never unlocked.
         tap(any("now.card"))
         XCTAssertTrue(any("card.allergies").appears())
         XCTAssertFalse(any("card.blood").exists)
@@ -184,7 +180,6 @@ final class RecoveryFlowTests: XCTestCase {
 
     private func closeSettings() {
         app.navigationBars["Medical card"].buttons.element(boundBy: 0).tap()
-        // Cancel closes the settings, because no choice changed.
         XCTAssertTrue(app.navigationBars["Settings"].appears())
         app.navigationBars["Settings"].buttons.element(boundBy: 0).tap()
     }

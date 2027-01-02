@@ -1,11 +1,9 @@
 import simd
 
-/// Studies of roads, water and terrain. They have no distance scale.
 private let axisX = V3(1, 0, 0), axisY = V3(0, 1, 0), axisZ = V3(0, 0, 1)
 
 private func turn(_ angle: Float, _ axis: V3) -> simd_quatf { simd_quatf(angle: angle, axis: axis) }
 
-/// Find a position on a line with several parts. Each part takes time in proportion to its length.
 private func along(_ path: [V3], _ value: Float) -> (place: V3, yaw: Float) {
     let lengths = zip(path, path.dropFirst()).map { simd_distance($0, $1) }
     var rest = max(0, min(1, value)) * lengths.reduce(0, +)
@@ -20,7 +18,6 @@ private func along(_ path: [V3], _ value: Float) -> (place: V3, yaw: Float) {
 }
 
 extension SceneDrawing {
-    /// A car without people. Its front faces positive X before the turn.
     private mutating func plainCar(_ p: V3, yaw: Float = 0, scale s: Float = 1, _ tint: SceneTint) {
         placed(turn(yaw, axisY), at: p) { d in
             d.box([0, 0.33 * s, 0], V3(1.7, 0.34, 0.8) * s, tint, radius: 0.09 * s)
@@ -67,7 +64,6 @@ extension SceneDrawing {
     mutating func snowTailpipe(_ t: Float) {
         contact([0, -0.105, 0], width: 4.84, depth: 3.68)
         box([0, -0.05, 0], [4, 0.1, 2.9], .still, radius: 0.04)
-        // The backs of the two cars face the reader.
         for side: Float in [-1, 1] {
             let x = side * 0.95
             plainCar([x, 0, -0.35], yaw: .pi / 2, scale: 1.1, .blue)
@@ -80,7 +76,6 @@ extension SceneDrawing {
             box([x - 0.33, 0.07, 0.8], [0.66, 0.17, 0.62], .porcelain, radius: 0.08)
             ball([x - 0.36, 0.14, 0.78], [0.56, 0.16, 0.5], .porcelain)
         }
-        // Snow stays on the left pipe. On the right, each part of the snow goes to the side.
         for side: Float in [-1, 1] {
             for i in 0 ..< 6 {
                 let n = Float(i), row = Float(i / 2), start = V3(side * 0.95 + 0.16 + 0.2 * Float(i % 2), 0.07 + 0.1 * row, 0.82 - 0.03 * row)
@@ -95,7 +90,6 @@ extension SceneDrawing {
 
     mutating func closedBridge(_ t: Float) {
         contact([0, -0.605, -0.1], width: 4.84, depth: 4.93)
-        // The river runs along X between two banks. The road runs along Z.
         box([0, -0.3, 1], [4, 0.6, 1.7], .sage)
         box([0, -0.3, -1.62], [4, 0.6, 0.86], .sage)
         box([0, -0.54, -0.52], [4, 0.12, 1.34], .leather)
@@ -113,14 +107,12 @@ extension SceneDrawing {
             for i in 0 ..< 5 { box([side * 0.55, 0.15, -1.16 + 0.32 * Float(i)], [0.04, 0.26, 0.04], .aluminum) }
         }
         for i in 0 ..< 3 { box([0, 0.03, 0.75 + 0.42 * Float(i)], [0.05, 0.01, 0.22], .bone) }
-        // The barrier is wider than the road.
         roadBarrier([0, 0.024, 0.42], width: 1.6)
         plainCar([0.27, 0.024, 1.38], yaw: .pi / 2, scale: 0.5, .teal)
     }
 
     mutating func hiddenWashout(_ t: Float) {
         contact([0, -0.765, 0], width: 5.08, depth: 3.12)
-        // The road goes down into a low place. Banks on each side hide the hole until the water goes down.
         for z: Float in [-0.98, 0.98] { box([0, -0.31, z], [4.2, 0.9, 0.5], .sage) }
         for x: Float in [-1.68, 1.68] {
             box([x, -0.2, 0], [0.84, 0.5, 1.46], .leather)
@@ -129,7 +121,6 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             box([side * 0.98, -0.1, 0], [0.62, 0.05, 1.1], .graphite, rotation: turn(side * 0.48, axisZ))
             box([side * 0.98, -0.25, 0], [0.62, 0.2, 1.46], .leather, rotation: turn(side * 0.48, axisZ))
-            // Broken edges of the road at the hole
             for i in 0 ..< 4 {
                 let n = Float(i)
                 box([side * (0.6 - 0.09 * Float(i % 2)), -0.25, -0.41 + 0.27 * n], [0.3, 0.06, 0.26], .graphite, rotation: turn(0.14 * (n - 1.5), axisY))
@@ -149,20 +140,17 @@ extension SceneDrawing {
         box([0, 0.01, -0.75], [4.6, 0.02, 1.8], .graphite)
         for i in 0 ..< 7 { box([-2.04 + 0.68 * Float(i), 0.024, -0.92], [0.34, 0.01, 0.045], .bone) }
         box([0, 0.024, -0.3], [4.6, 0.01, 0.045], .bone)
-        // Traffic moves along positive X. It approaches the stopped car from behind.
         for i in 0 ..< 3 {
             let x = (Float(i) * 1.35 + t * 7.1).truncatingRemainder(dividingBy: 4.05) - 2.02
             plainCar([x, 0.02, i == 1 ? -1.28 : -0.62], scale: 0.42, i == 1 ? .clay : .silver)
         }
         box([-1.02, 0.03, -0.06], [1.5, 0.012, 0.36], .amber)
         plainCar([0.25, 0.02, -0.06], scale: 0.42, .blue)
-        // The barrier has an opening in front of the car.
         for (a, b) in [(Float(-2.25), Float(0.55)), (1.05, 2.25)] {
             box([(a + b) / 2, 0.24, 0.42], [b - a, 0.12, 0.05], .aluminum)
             let count = Int((b - a) / 0.38)
             for i in 0 ... count { box([a + 0.04 + (b - a - 0.08) * Float(i) / Float(count), 0.13, 0.45], [0.05, 0.26, 0.05], .graphite) }
         }
-        // Each person leaves on the side away from the traffic and goes behind the barrier.
         for i in 0 ..< 3 {
             let n = Float(i)
             let path: [V3] = [[0.13 + 0.14 * n, 0.02, 0.22], [0.8, 0.02, 0.24], [0.8, 0.02, 0.66], [1.2 + 0.34 * n, 0.02, 1.4]]
@@ -175,7 +163,6 @@ extension SceneDrawing {
         box([0, -0.06, 0], [4, 0.12, 3.6], .sage)
         turned([0, 0.72, -1.15], [2.3, 1.44, 1.3], SceneProfile([[0, 1], [0.2, 0.76], [0.5, 0.48], [0.8, 0.26], [1, 0.18]]), .slate)
         ball([0, 1.44, -1.15], [0.34, 0.06, 0.2], .clay)
-        // High ground stands on each side of the valley floor.
         for side: Float in [-1, 1] {
             box([side * 1.42, 0.3, 0.55], [1.1, 0.6, 2.4], .sage, radius: 0.16)
             box([side * 0.84, 0.13, 0.55], [0.42, 0.34, 2.36], .sand, radius: 0.1, rotation: turn(side * 0.5, axisZ))
@@ -188,7 +175,6 @@ extension SceneDrawing {
         box([0, 0.01, 0.55], [1.14, 0.02, 2.4], .sand)
         smallHouse([1.46, 0.6, 1.1], .blue)
         pawn([1.05, 0.6, 1.36], .gold, scale: 0.6)
-        // Mud starts on the slope and follows only the valley floor.
         let path: [V3] = [[0, 1.1, -0.93], [0.03, 0.66, -0.74], [-0.05, 0.28, -0.52], [0.06, 0.05, -0.2], [-0.1, 0.05, 0.4], [0.12, 0.05, 1], [0, 0.05, 1.55]]
         let front = phase(t, 0.05, 0.95)
         for i in 0 ..< 18 {
@@ -223,7 +209,6 @@ extension SceneDrawing {
         rod(goal, goal + [0, 0.72, 0], radius: 0.025, .aluminum)
         box(goal + [0.19, 0.6, 0], [0.36, 0.24, 0.025], .teal)
         cylinder(goal + [0, 0.012, 0], radius: 0.3, height: 0.024, .porcelain)
-        // A tree closes the main route. The two other routes stay open.
         let fall = phase(t, 0.06, 0.24)
         placed(turn(-1.45 * fall * fall, axisX), at: [0, 0.07, 0.42]) { d in
             d.rod(.zero, [0, 0.42, 0], radius: 0.045, .wood)

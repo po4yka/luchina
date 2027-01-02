@@ -21,7 +21,6 @@ private func planProgress(_ t: Float, from start: Float, to end: Float) -> Float
 }
 
 extension SceneDrawing {
-    /// The three symbols land on one plan. No reading comes from the device or the household.
     mutating func checkInTime(_ t: Float) {
         contact([0, -0.002, 0], width: 4.37, depth: 2.73)
         box([0, 0.063, 0], [3.69, 0.126, 2.1], .leather, radius: 0.061)
@@ -32,7 +31,6 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             cylinder([side * 0.422, 0.266, -0.925], radius: 0.033, height: 0.02, .brass)
         }
-        // Write each field as the corresponding object settles onto the board.
         for (index, start) in [Float(0.225), 0.56, 0.89].enumerated() {
             let left = Float(index - 1) * 1.095 - 0.376
             let ink = planProgress(t, from: start, to: start + 0.11)
@@ -61,7 +59,6 @@ extension SceneDrawing {
             box(position, [0.022, 0.015, i.isMultiple(of: 3) ? 0.092 : 0.046], .ink,
                 radius: 0.007, rotation: tilt * turn)
         }
-        // The two hands share a gear ratio of 12 to 1. The example stops at the chosen time.
         let minutes = -10 + 18 * p
         let minute = minutes * .pi / 30
         let hour = (10 + minutes / 60) * .pi / 6
@@ -92,7 +89,6 @@ extension SceneDrawing {
             turned(center, size, .globeCircle, i == 0 ? .amber : .sky, rotation: turn)
         }
         ball(center + tilt.act([0, 0.415, 0]), V3(repeating: 0.081), .brass)
-        // The raised location on the selected meridian rotates with the globe.
         let pin = (tilt * spin).act(V3(0, 0.158, 0.395))
         rod(center + pin * 0.92, center + pin, radius: 0.07, .porcelain)
         ball(center + pin, V3(repeating: 0.105), .amber)
@@ -116,7 +112,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Pass out the top sheet first. Each person has the same waiting and decision symbols.
     mutating func planCopies(_ t: Float) {
         contact([0, -0.002, 0], width: 4.75, depth: 3.67)
         box([0, 0.07, 0], [3.93, 0.14, 2.737], .wood, radius: 0.069)
@@ -127,7 +122,6 @@ extension SceneDrawing {
             cylinder(seat + [0, 0.043, 0], radius: 0.385, height: 0.086, .aluminum)
             cylinder(seat + [0, 0.093, 0], radius: 0.341, height: 0.041, .graphite)
             box(seat + [0, 0.012, 0.411], [0.328, 0.024, 0.115], member.shirt, radius: 0.011)
-            // The outer readers follow their own sheet. The center sheet appears under the last copy.
             let time = member == .sender ? 2 * t : 2 * t - 1
             let travel = planProgress(time, from: 0.16, to: 0.84)
             let arrival = member == .recipient ? travel : planProgress(time, from: 0.67, to: 1)
@@ -138,7 +132,6 @@ extension SceneDrawing {
         }
         planSheet([0, 0.237, 0.427], roll: 0)
         for side: Float in [-1, 1] {
-            // Raise each copy before moving it sideways. Lower it only after it clears the stack.
             let time = side < 0 ? 2 * t : 2 * t - 1
             let lift = planProgress(time, from: 0, to: 0.33)
             let travel = planProgress(time, from: 0.16, to: 0.84)
@@ -182,7 +175,6 @@ extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    /// Fictional readers. The reliefs on the phones use the same clothes and hair as the table models.
     enum PlanMember: CaseIterable {
         case sender, recipient, companion
 
@@ -208,7 +200,6 @@ extension SceneDrawing {
         participant(member, at: center, size: V3(scale, scale, 0.35 * scale), plane: plane)
     }
 
-    /// The neck is the origin. The shoulders stay on the base as the head turns.
     private mutating func participant(_ member: PlanMember, at center: V3, size: V3 = V3(repeating: 1),
                                       plane: simd_quatf = simd_quatf(real: 1, imag: .zero),
                                       look: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
@@ -221,7 +212,6 @@ extension SceneDrawing {
         ball(point([0, -0.067, 0]), size * [0.332, 0.116, 0.313], .fabric, rotation: plane)
         ball(point([0, -0.016, 0]), size * [0.201, 0.245, 0.204], .skin, rotation: plane)
         turned(face(.zero), size * [0.345, 0.407, 0.365], .portraitFace, .skin, rotation: pose)
-        // Cover the crown up to the fringe, including when a reader looks down at a copy.
         ball(face([0, 0.096, -0.03]), size * [0.39, 0.318, 0.409], hair, rotation: pose)
         switch member {
         case .sender:

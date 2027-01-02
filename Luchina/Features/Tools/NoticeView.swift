@@ -13,7 +13,6 @@ extension Tool {
     )
 }
 
-/// Holds one photo and its text in memory. The app removes both with the screen. `docs/NOTICES.md` describes the limits.
 @Observable @MainActor
 final class NoticeReader {
     enum State: Equatable { case idle, reading, done(NoticeResult), badPhoto }
@@ -21,13 +20,11 @@ final class NoticeReader {
 
     private(set) var state = State.idle
     private(set) var photo: CGImage?
-    /// Changes with each photo.
     private(set) var number = 0
     @ObservationIgnored private let recognize: @Sendable (CGImage) async throws -> NoticeResult
 
     init(recognize: @escaping @Sendable (CGImage) async throws -> NoticeResult = NoticeRecognition.read) { self.recognize = recognize }
 
-    /// Vision can need a minute. The photo must not stay in memory after the user left.
     func cancel() {
         guard state == .reading else { return }
         number += 1
@@ -39,7 +36,6 @@ final class NoticeReader {
         (state, photo) = (.badPhoto, nil)
     }
 
-    /// A slow result for an earlier photo does not replace the result for this one.
     func read(_ load: () async throws -> Data) async {
         number += 1
         let number = number
@@ -57,7 +53,6 @@ final class NoticeReader {
     }
 }
 
-/// The language, the voice and the translation of one notice. The list keeps it, because a row loses its state when it scrolls away.
 @Observable @MainActor
 final class NoticeDetails {
     let text: NoticeText
@@ -76,7 +71,6 @@ final class NoticeDetails {
         language = text.language ?? ""
     }
 
-    /// The list appears again after the choice of a language, so the same language changes nothing.
     func prepare(for app: AppLocale, speaker: PhraseSpeaker) async {
         guard prepared != language else { return }
         speaker.stop()
@@ -91,8 +85,7 @@ final class NoticeDetails {
 
     func findVoice() async {
         let language = language
-        // The voice service can take minutes to answer. The screen must work during this time.
-        let found = await Task.detached { PhraseSpeaker.voice(for: language) }.value
+        let found = await PhraseSpeaker.voice(for: language)
         guard language == self.language, !Task.isCancelled else { return }
         (voice, isVoiceKnown) = (found, true)
     }
@@ -100,7 +93,6 @@ final class NoticeDetails {
     func stopTranslation() {
         work?.cancel()
         translator.stop()
-        // An incomplete translation must not look complete.
         if isTranslating { (translations, isTranslating) = ([], false) }
     }
 
@@ -122,17 +114,13 @@ final class NoticeDetails {
     private func translate(_ text: String, app: AppLocale) async -> Translator.Output {
         var results: [String] = []
         for part in Self.parts(text) {
-            await translator.translate(part, from: language, to: app.language.rawValue, app: app)
+            await translator.translate(part, from: language, to: app.language.rawValue)
             guard !Task.isCancelled, case let .done(result) = translator.output else { return translator.output }
             results.append(result)
         }
-        let result = results.joined(separator: " ")
-        // The app does not know the words for a danger in each language, but it knows them in the language of the translation.
-        let isUrgent = await Task.detached(priority: .userInitiated) { SubjectCheck(app).namesDanger(result) }.value
-        return isUrgent ? .urgent : .done(result)
+        return .done(results.joined(separator: " "))
     }
 
-    /// The translator takes a short text. The parts end at the end of a sentence, if possible.
     static func parts(_ text: String, limit: Int = Translator.limit) -> [String] {
         var sentences: [String] = []
         text.enumerateSubstrings(in: text.startIndex..., options: .bySentences) { sentence, _, _, _ in
@@ -154,7 +142,6 @@ final class NoticeDetails {
 struct NoticeView: View {
     private enum Focus { case result }
 
-    /// The guides about a notice or a warning that the user must read. None of them is urgent.
     static let guides: Set = ["tap-water-notice", "evacuation-abroad", "accessible-alerts"]
 
     @Environment(\.appLocale) private var app
@@ -216,12 +203,10 @@ struct NoticeView: View {
         .onDisappear {
             if reader.state == .reading { work?.cancel(); reader.cancel() }
         }
-        // These belong to the list and not to its sections, because a section also disappears when the list scrolls.
         .task(id: "\(reader.number) \(details?.language ?? "")") { await details?.prepare(for: app, speaker: speaker) }
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification).receive(on: DispatchQueue.main)) { _ in
             Task { await details?.findVoice() }
         }
-        // iOS shows its own question before the download.
         .translationTask(details?.translator.download) { session in
             await details?.translator.finishDownload { try await session.prepareTranslation() }
         }
@@ -237,7 +222,6 @@ struct NoticeView: View {
             details?.stopTranslation()
             if case let .done(.text(text)) = state { details = NoticeDetails(text) } else { details = nil }
             guard state != .idle, state != .reading else { return }
-            // VoiceOver cannot move to a row before the list shows it.
             Task {
                 try? await Task.sleep(for: .milliseconds(500))
                 focus = .result
@@ -266,7 +250,6 @@ struct NoticeView: View {
         work = Task { await reader.read(load) }
     }
 
-    /// The camera and the photo library, also for the next notice.
     @ViewBuilder private var source: some View {
         Section {
             if hasCamera {
@@ -351,7 +334,6 @@ struct NoticeView: View {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// Draws a synthetic notice, because the simulator has no camera. The recognition is real.
 enum NoticeStandIn {
     static let refused = "refused"
     static var text: String? { UserDefaults.standard.string(forKey: "noticeStandIn") }
@@ -369,7 +351,6 @@ enum NoticeStandIn {
 }
 #endif
 
-/// The text, the speech, the found values and the translation of one notice.
 private struct NoticeContent: View {
     @Environment(\.appLocale) private var app
     @Bindable var details: NoticeDetails
@@ -378,12 +359,11 @@ private struct NoticeContent: View {
 
     private var text: NoticeText { details.text }
     private var language: String { details.language }
-    private var translator: Translator { details.translator }
 
     var body: some View {
         words
         facts
-        if !language.isEmpty, language != app.language.rawValue { translation }
+        if !language.isEmpty, language != app.language.rawValue { NoticeTranslation(details: details) }
     }
 
     private var words: some View {
@@ -497,8 +477,28 @@ private struct NoticeContent: View {
         .accessibilityIdentifier("notice.fact.\(fact.kind)")
     }
 
-    /// Only the function of iOS translates, on the iPhone. Without the languages, the user sees the original.
-    private var translation: some View {
+    private func spoken(_ value: String, _ language: String) -> AttributedString {
+        language.isEmpty ? AttributedString(value) : TranslatedText.spoken(value, language: language)
+    }
+
+    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+
+    private static func languages(with found: String?, app: AppLocale) async -> [String] {
+        let codes = await Task.detached { RecognizedLanguages.codes }.value
+        func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+        return Set(codes + [found].compactMap(\.self)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
+    }
+}
+
+struct NoticeTranslation: View {
+    @Environment(\.appLocale) private var app
+    let details: NoticeDetails
+
+    private var language: String { details.language }
+    private var translator: Translator { details.translator }
+    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+
+    var body: some View {
         Section {
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
@@ -514,21 +514,23 @@ private struct NoticeContent: View {
                 }
                 if translator.downloadFailed { Text(app.text("The download did not work.", table: "Notice")) }
             case .ready:
-                Label(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation"), systemImage: "exclamationmark.triangle")
+                Label(app.translationWarning, systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("notice.machine")
-                Text(app.text("The app can fail to notice a danger in the text. Do not rely on this translation in an emergency.", table: "Notice")).accessibilityIdentifier("notice.danger")
                 if details.translations.isEmpty, !details.isTranslating {
                     Button(app.text("Translate", table: "Translation"), systemImage: "translate") {
                         details.startTranslation(app: app) {
-                            AccessibilityNotification.Announcement(app.text("The translation is ready. It is a machine translation.", table: "Notice")).post()
+                            let message = app.text("The translation is ready.", table: "Notice")
+                            AccessibilityNotification.Announcement(message + " " + app.translationWarning).post()
                         }
                     }
                     .accessibilityIdentifier("notice.translate")
                 }
                 ForEach(details.translations.indices, id: \.self) { index in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(spoken(text.blocks[index].text, language)).font(.subheadline).foregroundStyle(.secondary)
-                            .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                        if !details.text.isAnnouncement {
+                            Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
+                                .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                        }
                         translated(details.translations[index])
                     }
                     .accessibilityElement(children: .combine)
@@ -544,29 +546,11 @@ private struct NoticeContent: View {
     @ViewBuilder private func translated(_ output: Translator.Output) -> some View {
         switch output {
         case let .done(result): Text(result).font(.title3).textSelection(.enabled)
-        // An error in an urgent text is dangerous, see `docs/TRANSLATION.md`.
-        case .urgent:
-            Label(app.text("Not translated, because this part is about a danger and an error could harm you. Show the original to a person who reads this language.", table: "Notice"),
-                  systemImage: "exclamationmark.octagon.fill").foregroundStyle(.red)
         case .none, .working, .failed: Text(app.text("The translation of this part did not work.", table: "Notice"))
         }
     }
-
-    private func spoken(_ value: String, _ language: String) -> AttributedString {
-        language.isEmpty ? AttributedString(value) : TranslatedText.spoken(value, language: language)
-    }
-
-    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
-
-    /// The languages that iOS reads from a photo.
-    private static func languages(with found: String?, app: AppLocale) async -> [String] {
-        let codes = await Task.detached { RecognizedLanguages.codes }.value
-        func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
-        return Set(codes + [found].compactMap(\.self)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
-    }
 }
 
-/// The original at full size. Small print needs a zoom.
 private struct NoticePhoto: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss

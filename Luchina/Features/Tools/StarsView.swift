@@ -1,9 +1,7 @@
 import SwiftUI
 
-/// Shows the part of the sky in front of the user. Left and right on the chart agree with left and right outside.
 struct SkyChart: View {
     nonisolated static let width = 120.0
-    /// The figures help to find Polaris, Cassiopeia and the Southern Cross.
     static let figures: [[String]] = [
         ["Alkaid", "Mizar", "Alioth", "Megrez", "Phecda", "Merak", "Dubhe", "Megrez"],
         ["Caph", "Schedar", "Navi", "Ruchbah", "Segin"],
@@ -12,15 +10,12 @@ struct SkyChart: View {
     ]
 
     let objects: [SkyObject]
-    /// The azimuth in the middle of the chart.
     let facing: Double
     let name: (SkyObject) -> String
     let sector: (Int) -> String
 
-    /// From 0 to 1 in each direction, or nothing for an object at the side or behind the user.
     nonisolated static func point(azimuth: Double, altitude: Double, facing: Double) -> CGPoint? {
         let turn = (azimuth - facing + 540).truncatingRemainder(dividingBy: 360) - 180
-        // Near the zenith, a large difference in azimuth is a small distance on the sky.
         let x = turn * cos(altitude * .pi / 180) / width + 0.5
         guard abs(turn) <= 90, (0 ... 1).contains(x) else { return nil }
         return CGPoint(x: x, y: 1 - altitude / 90)
@@ -28,7 +23,6 @@ struct SkyChart: View {
 
     var body: some View {
         Canvas { context, size in
-            // Keep space for the directions below the horizon.
             let sky = CGSize(width: size.width, height: size.height - 24)
             func place(_ azimuth: Double, _ altitude: Double) -> CGPoint? {
                 Self.point(azimuth: azimuth, altitude: altitude, facing: facing).map { CGPoint(x: $0.x * sky.width, y: $0.y * sky.height) }
@@ -62,7 +56,6 @@ struct SkyChart: View {
                 let x = min(max(point.x, extent.width / 2), size.width - extent.width / 2)
                 let y = point.y + radius + extent.height / 2 > sky.height ? point.y - radius - extent.height / 2 : point.y + radius + extent.height / 2
                 let frame = CGRect(x: x - extent.width / 2, y: y - extent.height / 2, width: extent.width, height: extent.height)
-                // The list below the chart has every name.
                 guard !used.contains(where: frame.intersects) else { continue }
                 used.append(frame)
                 context.draw(label, at: CGPoint(x: x, y: y))
@@ -74,7 +67,6 @@ struct SkyChart: View {
 }
 
 struct StarsView: View {
-    /// The reason why the chart does not follow the iPhone.
     enum Compass: Equatable {
         case follows(Double), missing, inaccurate, magnetic, elsewhere
 
@@ -88,7 +80,6 @@ struct StarsView: View {
     @Environment(\.appLocale) private var app
     let place: SkyPlace
     let zone: TimeZone
-    /// Nothing means the time now.
     let selected: Date?
     @State private var sensor = CompassSensor()
     @State private var red: Bool?
@@ -103,7 +94,6 @@ struct StarsView: View {
                 if let sky { content(sky, date, red) }
             }
             .foregroundStyle(.primary)
-            // Red light keeps the eyes adapted to the dark.
             .colorMultiply(red ? Color(red: 1, green: 0.25, blue: 0.2) : .white)
             .scrollContentBackground(red ? .hidden : .automatic)
             .background(red ? Color.black : .clear)
@@ -207,7 +197,6 @@ struct StarsView: View {
 
     private func instruction(_ north: NorthReference) -> String {
         let isSun = north.object.kind == .sun
-        // The shadow points away from the Sun.
         let turn = isSun ? (north.turn > 0 ? north.turn - 180 : north.turn + 180) : north.turn
         let start = isSun
             ? app.text("Turn your back to the Sun, so that your shadow is in front of you.", table: "Sky")

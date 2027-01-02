@@ -1,43 +1,34 @@
 import CryptoKit
 import Foundation
 
-/// The requests between two iPhones that move files. Books are public. Other files go only through an encrypted connection with a trusted iPhone.
 enum ShareRequest: Codable, Equatable, Sendable {
     case list
     case read(item: String, path: String, from: Int64, count: Int)
 
     static let sizeLimit = 4096
-    /// The largest range of one request.
     static let blockSize = 4 << 20
 }
 
 enum ShareReply {
     static let refused = Data([0])
-    /// The first byte of a list and of each part of a file.
     static let list: UInt8 = 1
     static let part: UInt8 = 2
     static let partSize = 128 * 1024
 }
 
 enum ShareError: String, Error, Codable {
-    /// The connection ended. The received part stays.
     case interrupted
-    /// The other iPhone refused the request or sent an incorrect answer.
     case refused, damaged
     case noSpace, storage, notPermitted, noNetwork
-    /// The sender cannot read its file, for example after the removal of a drive.
     case unreadable
-    /// The sender offers another file than before.
     case changed
 }
 
-/// The complete set of files that a server can send. A request only selects from it and never makes a path.
 struct ShareSource: Sendable {
     struct File: Sendable {
         let url: URL
         let size: Int64
 
-        /// No value if the file is gone, not readable or shorter than before.
         func read(from: Int64, count: Int, with handle: FileHandle) -> Data? {
             guard (try? handle.seek(toOffset: UInt64(from))) != nil, let data = try? handle.read(upToCount: count), data.count == count else { return nil }
             return data
@@ -52,19 +43,16 @@ struct ShareSource: Sendable {
         self.files = files
     }
 
-    /// No value for an unknown name or for a range that is not completely in the file.
     func file(_ item: String, _ path: String, from: Int64, count: Int) -> File? {
         guard let file = files[item]?[path], (1 ... ShareRequest.blockSize).contains(count), from >= 0, from <= file.size, Int64(count) <= file.size - from else { return nil }
         return file
     }
 }
 
-/// What an iPhone offers to all iPhones on the same network. It has no name of a person or a device.
 struct PublicList: Codable, Equatable, Sendable {
     struct Entry: Codable, Equatable, Sendable {
         let id: String
         let version: Int
-        /// The size of the signed description.
         let size: Int64
     }
 
@@ -85,7 +73,6 @@ struct PublicList: Codable, Equatable, Sendable {
 }
 
 extension ShareSource {
-    /// Takes only books whose signed description permits a copy, and only bulletins that did not expire.
     static func open(books: [InstalledPackage], bulletins: [BulletinStore.Item]) throws -> (source: ShareSource, list: PublicList) {
         var files: [String: [String: File]] = [:]
         var entries: [PublicList.Entry] = []
@@ -93,7 +80,6 @@ extension ShareSource {
             let description = book.folder.appending(path: PublicList.description)
             guard let size = try? description.resourceValues(forKeys: [.fileSizeKey]).fileSize else { continue }
             var parts = [PublicList.description: File(url: description, size: Int64(size))]
-            // A manifest path is below `Files`, so it cannot hide the description.
             for file in book.manifest.files { if let url = book.url(file.path) { parts["Files/" + file.path] = File(url: url, size: file.size) } }
             files["book." + book.id] = parts
             entries.append(.init(id: book.id, version: book.manifest.version, size: Int64(size)))
@@ -110,11 +96,9 @@ extension ShareSource {
 }
 
 extension PackageManifest {
-    /// A missing value means no.
     var canBeShared: Bool { type == .book && redistribution == true }
 }
 
-/// One file for one trusted iPhone. The hash is its ID, so an interrupted transfer continues also after a new start.
 struct FileOffer: Codable, Equatable, Identifiable, Sendable {
     static let nameLimit = 120
     let name: String
@@ -126,20 +110,17 @@ struct FileOffer: Codable, Equatable, Identifiable, Sendable {
         (1 ... 1_000_000_000_000).contains(size) && sha256.wholeMatch(of: /[0-9a-f]{64}/) != nil && name == Self.safeName(name)
     }
 
-    /// The name goes to the file dialog of the other iPhone. It must not contain a path or hidden characters.
     static func safeName(_ text: String) -> String {
         let bad = CharacterSet.controlCharacters.union(.illegalCharacters).union(.newlines).union(CharacterSet(charactersIn: "/\\:\u{202A}\u{202B}\u{202C}\u{202D}\u{202E}\u{2066}\u{2067}\u{2068}\u{2069}\u{200E}\u{200F}"))
         var name = String(String.UnicodeScalarView(text.unicodeScalars.filter { !bad.contains($0) })).trimmingCharacters(in: .whitespaces)
         while name.hasPrefix(".") { name.removeFirst() }
         while name.count > nameLimit || name.utf8.count > 240 {
-            // Keep the end, because it has the file type.
             name.remove(at: name.index(name.startIndex, offsetBy: name.count / 2))
         }
         return name.trimmingCharacters(in: .whitespaces).isEmpty ? "file" : name.trimmingCharacters(in: .whitespaces)
     }
 }
 
-/// Files from trusted iPhones. They are too large for the encrypted plan. iOS protects them while the iPhone is locked.
 struct ReceivedFiles: Sendable {
     struct Item: Codable, Equatable, Identifiable, Sendable {
         let offer: FileOffer
@@ -155,7 +136,6 @@ struct ReceivedFiles: Sendable {
     private func folder(_ id: String) -> URL { root.appending(path: id, directoryHint: .isDirectory) }
     private func note(_ id: String) -> URL { folder(id).appending(path: "info.json") }
     func part(_ offer: FileOffer) -> URL { folder(offer.id).appending(path: "part") }
-    /// The complete file with its name for the file dialog.
     func file(_ offer: FileOffer) -> URL { folder(offer.id).appending(path: "File/" + offer.name) }
 
     private func size(_ url: URL) -> Int64? {
@@ -182,7 +162,6 @@ struct ReceivedFiles: Sendable {
         try JSONEncoder().encode(Item(offer: offer, device: device, date: date)).write(to: note(offer.id), options: [.atomic, .completeFileProtection])
     }
 
-    /// Checks the complete content. Damaged data is deleted, because a second attempt cannot repair it.
     func finish(_ offer: FileOffer) throws {
         let part = part(offer)
         guard try packageHash(part) == (offer.size, offer.sha256) else {

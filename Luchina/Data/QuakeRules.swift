@@ -1,10 +1,8 @@
 import Foundation
 import simd
 
-/// A rectangle on the floor in metres.
 struct FloorRectangle: Equatable {
     let center: SIMD2<Double>
-    /// The direction of the width.
     let axis: SIMD2<Double>
     let width: Double
     let depth: Double
@@ -31,7 +29,6 @@ struct FloorRectangle: Equatable {
         return [center + across + along, center - across + along, center - across - along, center + across - along]
     }
 
-    /// The shortest distance between two rectangles. It is zero if they touch.
     func distance(to other: Self) -> Double {
         let mine = corners, theirs = other.corners
         if Self.overlap(mine, theirs, axes: [axis, SIMD2(-axis.y, axis.x), other.axis, SIMD2(-other.axis.y, other.axis.x)]) { return 0 }
@@ -60,23 +57,16 @@ struct FloorRectangle: Equatable {
     }
 }
 
-/// These limits select the things to look at. They have no source and are not safety limits.
-/// A thing outside a limit is not safe because of that.
 enum QuakeLimits {
-    /// The top of the furniture above the floor. A cupboard that hangs on the wall counts too.
     static let tall = 1.2
     static let window = 1.0
-    /// Furniture can also move or tip to the side.
     static let side = 0.5
 }
 
-/// One thing that a rule found in a scanned room.
 struct QuakeFinding: Equatable, Identifiable {
-    /// The sizes for the reason in the list.
     enum Measure: Equatable { case size(width: Double, top: Double), gap(Double), none }
 
     let topic: QuakeTopic
-    /// The furniture in the scan.
     let items: [UUID]
     let measure: Measure
 
@@ -84,13 +74,11 @@ struct QuakeFinding: Equatable, Identifiable {
 }
 
 extension ScannedRoom {
-    /// The things to look at. An empty list does not mean that the room is safe.
     var quakeFindings: [QuakeFinding] {
         let tall = items.filter { [.storage, .refrigerator].contains($0.kind) && $0.top >= QuakeLimits.tall }
         let windows = surfaces.filter { $0.kind == .window }
         let exits = surfaces.filter { [.door, .opening].contains($0.kind) }
         let beds = items.filter { $0.kind == .bed }
-        // Chairs move often, so all seats together give one line.
         let seats = items.filter { [.sofa, .chair].contains($0.kind) }
 
         func one(_ topic: QuakeTopic, _ item: Item) -> QuakeFinding { QuakeFinding(topic: topic, items: [item.id], measure: item.quakeSize) }
@@ -128,8 +116,6 @@ private extension ScannedRoom.Surface {
 private extension ScannedRoom.Item {
     var floor: FloorRectangle { FloorRectangle(center: center, angle: angle, width: width, depth: depth) }
 
-    /// The floor that furniture can cover if it falls forward or back, with a margin at its sides.
-    /// The scan does not say which side is the front.
     var quakeReach: FloorRectangle { floor.expanded(width: QuakeLimits.side, depth: height) }
 
     var top: Double { elevation + height / 2 }

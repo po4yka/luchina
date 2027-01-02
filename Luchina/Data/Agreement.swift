@@ -1,12 +1,10 @@
 import Foundation
 
-/// The parts of the plan that the user can take separately. People and contact times refer to each other.
 enum PlanPart: String, CaseIterable, Identifiable {
     case people, contacts, points, rules
     var id: Self { self }
 }
 
-/// The shared part of the plan. It has no supplies, medicines, reports, devices or keys.
 struct Agreement: Codable, Equatable {
     let revision: PlanRevision
     let city: String
@@ -22,7 +20,6 @@ struct Agreement: Codable, Equatable {
     init(_ plan: Household) {
         revision = plan.revision
         city = plan.city
-        // Consent to share a location is a choice on the iPhone of that person. Each home counts its own supplies.
         members = plan.members.map { member in
             var member = member
             member.sharesLocation = false
@@ -32,7 +29,6 @@ struct Agreement: Codable, Equatable {
         pets = plan.pets
         groups = plan.groups
         contacts = plan.contacts
-        // Each iPhone sets these dates locally.
         windows = plan.windows.map { window in
             var window = window
             window.agreed = .distantPast
@@ -47,7 +43,6 @@ struct Agreement: Codable, Equatable {
 
     var line: PlanLine { revision.line }
 
-    /// A repeated save of the same point changes only its date.
     private var undatedPoints: [MeetingPoint] {
         points.map { point in var point = point; point.updated = .distantPast; return point }
     }
@@ -65,7 +60,6 @@ struct Agreement: Codable, Equatable {
 
     func matches(_ other: Agreement) -> Bool { PlanPart.allCases.allSatisfy { matches(other, in: $0) } }
 
-    /// Checks data from another iPhone in the same way as a saved plan.
     var valid: Bool {
         var plan = Household()
         let part = Set(PlanPart.allCases)
@@ -76,7 +70,6 @@ struct Agreement: Codable, Equatable {
             revision.date?.plausible != false && points.allSatisfy(\.updated.plausible)
     }
 
-    /// A new installation has one member without a name and no plan.
     var isBlank: Bool {
         guard members.count == 1, let first = members.first else { return false }
         var empty = Member()
@@ -87,7 +80,6 @@ struct Agreement: Codable, Equatable {
 }
 
 extension PlanRevision {
-    /// The number is only for display. The ID identifies the version.
     static let last = 1_000_000
 
     var line: PlanLine { PlanLine(id: id.data, ancestors: (ancestors ?? []).map(\.data)) }
@@ -103,7 +95,6 @@ extension Household {
         return relation == .conflict && Agreement(self).isBlank ? .newer : relation
     }
 
-    /// The plans that still need a decision.
     var openOffers: [PlanOffer] {
         (exchange?.offers ?? []).filter { [.newer, .conflict].contains(relation(to: $0.agreement)) }
     }
@@ -116,7 +107,6 @@ extension Household {
             exchange?.offers.append(offer)
             return
         }
-        // Two people made the same change. Both iPhones select the same version without a question.
         let lines = [revision.line, offer.agreement.line]
         let old = revision
         if offer.agreement.revision.id.uuidString < revision.id.uuidString { revision = offer.agreement.revision }
@@ -125,7 +115,6 @@ extension Household {
         moveConfirmations(from: old.id)
     }
 
-    /// The text is the same, so a confirmation stays valid.
     private mutating func moveConfirmations(from old: UUID) {
         confirmations = confirmations.map { item in
             item.revision == old
@@ -134,13 +123,11 @@ extension Household {
         }
     }
 
-    /// The person who uses this iPhone must be in the plan. The offered plan can have another ID for this person.
     func canTakePeople(from offer: PlanOffer) -> Bool {
         let people = offer.agreement.members.map(\.id)
         return me.map(people.contains) == true || exchange?.peer(offer.peer).map { people.contains($0.knowsMeAs) } == true
     }
 
-    /// Takes the selected parts. The plan that remains replaces both earlier plans.
     mutating func resolve(_ offer: PlanOffer, taking parts: Set<PlanPart>, at date: Date = .now) throws {
         guard openOffers.contains(offer) else { throw ExchangeError.planReplaced }
         let other = offer.agreement
@@ -164,7 +151,6 @@ extension Household {
         exchange?.offers.removeAll { $0.id == offer.id }
     }
 
-    /// Keeps the values that belong to this iPhone.
     fileprivate mutating func take(_ other: Agreement, _ parts: Set<PlanPart>, at date: Date = .now) {
         if parts.contains(.people) {
             let sharing = Set(members.filter(\.sharesLocation).map(\.id))
@@ -176,7 +162,6 @@ extension Household {
             var people = other.members
             for index in people.indices {
                 people[index].sharesLocation = sharing.contains(people[index].id)
-                // A new person counts until the user changes it here. A person who is left out would make the supplies look larger.
                 people[index].sharesSupplies = !apart.contains(people[index].id)
             }
             if !people.contains(where: \.sharesSupplies), !people.isEmpty { people[people.firstIndex { $0.id == me } ?? 0].sharesSupplies = true }
@@ -185,7 +170,6 @@ extension Household {
             groups = other.groups
             windows = other.windows.map { window in
                 var window = window
-                // A new schedule starts now, as in the editor. Its earlier times are not missed contacts.
                 window.agreed = known[window.id].flatMap { window.hasSameSchedule(as: $0) ? $0.agreed : nil } ?? date
                 window.joined = known[window.id]?.joined ?? [:]
                 window.missed = known[window.id]?.missed ?? [:]
@@ -198,7 +182,6 @@ extension Household {
         if parts.contains(.rules) { rules = other.rules }
     }
 
-    /// The same person can have another ID in the plan of the person who sent the invitation.
     mutating func replaceMember(_ old: UUID, with new: UUID) {
         for index in history.indices { history[index].replaceMember(old, with: new) }
         inventory.individual = inventory.individual.mapValues { use in

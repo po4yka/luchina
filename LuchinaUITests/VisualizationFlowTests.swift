@@ -12,13 +12,11 @@ import XCTest
 
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons[id].firstMatch
-        // A full swipe can skip a group before the list creates its row.
         let isGroup = id.hasPrefix("scene.") && id.hasSuffix("Studies")
         XCTAssertTrue(app.reach(button, shortDrags: isGroup), id, file: file, line: line)
         button.tap()
     }
 
-    /// The list of guides is too long to scroll to one guide.
     private func openGuide(_ id: String, search query: String, file: StaticString = #filePath, line: UInt = #line) {
         app.openTab(4, file: file, line: line)
         let field = app.searchFields.firstMatch, card = app.descendants(matching: .any)["guide.\(id)"].firstMatch
@@ -26,14 +24,11 @@ import XCTest
         field.tap()
         field.typeText(query + "\n")
         XCTAssertTrue(card.appears(), id, file: file, line: line)
-        // At large text sizes, a full swipe moves the first result from behind the tab bar to behind the search field.
         for _ in 0 ..< 6 where card.frame.midY > app.frame.height * 0.7 { app.dragUp() }
         card.tap()
     }
 
-    /// The search can stop with the top of the model behind the bar. The model and the controls must fit on the screen together.
     private func showTopOfModel() {
-        // The distance depends on where the search for the last control stopped.
         for _ in 0 ..< 4 where !app.buttons["scene.viewpoint"].isHittable {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(
                 forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)),
@@ -115,7 +110,6 @@ import XCTest
             joints.flip()
             XCTAssertTrue(joints.shows("0"))
             XCTAssertEqual(play.label, "Replay")
-            // The four-second replay can end while XCTest locates the switch on a busy runner.
             let slow = app.descendants(matching: .any)["scene.slow"].firstMatch
             XCTAssertTrue(slow.isHittable)
             slow.tap()
@@ -130,7 +124,6 @@ import XCTest
 
     #if DEBUG
     private func checkSource(_ position: String, file: StaticString = #filePath, line: UInt = #line) {
-        // A swipe from the middle of a small iPhone starts on the thumb of the slider, and then the page does not move.
         app.dragUp()
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source), file: file, line: line)
@@ -166,7 +159,6 @@ import XCTest
         launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
-        // On a small iPhone, a full swipe moves this row from behind the tab bar to behind the navigation bar.
         let row = app.buttons["scene.handStudies"]
         for _ in 0 ..< 12 where !row.exists || row.frame.maxY > app.frame.height * 0.8 { app.dragUp() }
         tap("scene.handStudies")
@@ -196,7 +188,6 @@ import XCTest
         XCTAssertTrue(app.buttons["scene.play"].firstMatch.appears())
         XCTAssertTrue(close.becomesHittable(timeout: 6))
         close.tap()
-        // The list creates "Tools" only after a scroll.
         XCTAssertTrue(app.navigationBars["Сейчас"].appears())
         XCTAssertFalse(close.exists || app.buttons["scene.sharedTraces"].firstMatch.exists)
     }
@@ -589,9 +580,7 @@ import XCTest
         next.tap(); next.tap()
         tap("scene.disclosure.childAirway")
         let step = app.buttons["scene.next"], view = app.buttons["scene.viewpoint"].firstMatch
-        // A tap on the status bar goes to the start of the list, so the model goes off screen.
         let top = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.midX, dy: 8))
-        // The first time, the model still loads.
         for load in [true, false] {
             if !load { step.tap(); step.tap() }
             top.tap()
@@ -603,7 +592,6 @@ import XCTest
         capture("model-returns")
     }
 
-    /// The background is a pale gradient. People and the mat are much darker.
     private func showsModel() throws -> Bool {
         let surface = app.descendants(matching: .any)["scene.surface"].firstMatch
         let end = Date(timeIntervalSinceNow: 4)

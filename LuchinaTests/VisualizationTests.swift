@@ -244,7 +244,6 @@ import Testing
             #expect(diagram.filter { $0.tint == .bone && $0.shape == .ball }.count == 8)
             #expect(diagram.filter { $0.tint == .teal }.count == 5)
             #expect(diagram.filter { $0.tint == .amber }.count == 14)
-            // Exclude the four metacarpals covered by the palm. The thumb has its own mobile base.
             let moving = bones.indices.filter { $0 >= 16 || $0 % 4 != 0 }.map { bones[$0] }
             #expect(zip(surface, moving).allSatisfy { skin, link in
                 skin.center == link.center && skin.rotation.vector == link.rotation.vector && skin.size.y == link.size.y
@@ -399,10 +398,8 @@ import Testing
                         let tangent = simd_dot(radial, bone.rotation.act([0, 1, 0]))
                         return abs(simd_length(radial) - radius) < tolerance && abs(tangent) < tolerance
                     }
-                    // Four fingers with three contact surfaces per hand throughout the load transfer.
                     if holding || shared {
                         #expect(touching.count == 12)
-                        // The thumb closes on top of the rail, opposite the palm.
                         let opposed = thumbs.filter { thumb in
                             let delta = thumb.center - rail.center
                             return delta.z * side > 0 && abs(delta.z) < rail.size.y / 2

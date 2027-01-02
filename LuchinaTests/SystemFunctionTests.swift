@@ -12,7 +12,6 @@ struct SystemFunctionTests {
                      "luchina-function:/light#x", "luchina-function:/" + String(repeating: "light/", count: 50000) + "light"] {
             #expect(PublicFunction(url: URL(string: text)!) == nil, "\(text.prefix(60))")
         }
-        // The app registers no scheme, so only its own widgets can send a link.
         #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleURLTypes") == nil)
     }
 
@@ -59,7 +58,6 @@ struct SystemFunctionTests {
         for key in ["CFBundleShortVersionString", "CFBundleVersion"] {
             #expect(widget.infoDictionary?[key] as? String == Bundle.main.infoDictionary?[key] as? String)
         }
-        // Each language must be in both bundles, because the system reads the names without the app.
         #expect(Set(Bundle.main.localizations).isSubset(of: widget.localizations))
     }
 }

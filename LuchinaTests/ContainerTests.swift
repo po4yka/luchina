@@ -80,7 +80,6 @@ private func box(_ length: String = "40", _ width: String = "30", _ height: Stri
         plan.inventory.batches.append(Batch(item: WaterUse.other.item(app), place: "", expires: nil, amount: 200))
         #expect(plan.valid)
         #expect(plan.report(at: .now).known == before.known)
-        // Other water alone is not an estimate of zero days.
         plan.inventory.batches.removeFirst()
         #expect(plan.report(at: .now).missing.contains(.water))
     }
@@ -90,7 +89,6 @@ private func box(_ length: String = "40", _ width: String = "30", _ height: Stri
 @Test @MainActor func `two points give a distance`() throws {
     let measurer = PointMeasurer()
     measurer.aim = [0, 0, -1]
-    // Without good tracking, no point is possible.
     #expect(!measurer.canPlace)
     measurer.place()
     #expect(measurer.first == nil)
@@ -112,7 +110,6 @@ private func box(_ length: String = "40", _ width: String = "30", _ height: Stri
 }
 
 @Test @MainActor func `a height ignores the horizontal part of the distance`() throws {
-    // Half the depth of a lying barrel of 100 cm: the line along the wall is 70.7 cm long.
     let measurer = PointMeasurer()
     measurer.update(.ready)
     measurer.aim = [0, -1, -1]
@@ -147,7 +144,6 @@ private func box(_ length: String = "40", _ width: String = "30", _ height: Stri
         let app = AppLocale(language: language, region: "001")
         #expect(Set(PointMeasurer.Status.allCases.map { $0.text(app) }).count == PointMeasurer.Status.allCases.count)
     }
-    // A simulator cannot track the world.
     let measurer = PointMeasurer()
     measurer.start()
     #expect(measurer.status == .unsupported)

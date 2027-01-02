@@ -3,7 +3,6 @@ import simd
 
 private let upAxis = V3(0, 1, 0)
 
-/// Each foot has its own landing positions. The first and last steps bring the feet together.
 struct FootTravel {
     let left, right: SIMD2<Float>
     let advance: Float
@@ -13,7 +12,6 @@ struct FootTravel {
         let step = min(Int(beat), count)
         let fraction = beat - Float(step)
         let stride = distance / Float(count)
-        // The pelvis continues forward when support changes. Only the landing foot stops.
         if step == 0 {
             advance = 0.5 * fraction * fraction * stride
         } else if step == count {
@@ -41,7 +39,6 @@ enum Carry {
 extension SceneDrawing {
     mutating func exitRehearsal(_ t: Float) {
         threshold()
-        // The small stagger keeps the three paths distinct in the overview.
         for lane: Float in [-1, 0, 1] {
             let helper = lane != 0
             let shirt: SceneTint = helper ? (lane > 0 ? .teal : .clay) : .blue
@@ -53,13 +50,11 @@ extension SceneDrawing {
 
     mutating func quietCorner(_ t: Float) {
         floorSlab(width: 5.42, depth: 3.42)
-        // The gap between the two wall sections marks the exit. The side wall is cut down.
         box([-2.53, 1.295, -1.56], [0.19, 2.59, 0.13], .slate, radius: 0.02)
         box([1.021, 1.295, -1.56], [3.19, 2.59, 0.13], .porcelain, radius: 0.024)
         box([-1.498, 2.527, -1.56], [1.878, 0.137, 0.15], .slate, radius: 0.018)
         box([-1.498, 0.003, -1.447], [1.878, 0.006, 0.27], .amber)
         box([2.555, 0.373, 0], [0.12, 0.746, 3.01], .silver, radius: 0.018)
-        // The fabric screen and mat identify the same resting place from every angle.
         for i in 0 ..< 9 {
             box([0.571 + Float(i) * 0.216, 1.295, -1.457], [0.211, 2.47, 0.09], .sage, radius: 0.042)
         }
@@ -89,7 +84,6 @@ extension SceneDrawing {
         let paws = t < 0.123 ? route : walk
         let offset: Float = t < 0.123 ? 0 : 0.433
         let collar = dog(at: start + V3(offset, 0, 0), gait: paws)
-        // The leash follows the two moving anchors. Shorter separation gives the line more slack.
         let slack = sqrt(max(0.001, 1.09 - simd_distance_squared(handle, collar))) * 0.35
         var previous = handle
         for i in 1 ... 8 {
@@ -112,12 +106,10 @@ extension SceneDrawing {
         walker(at: [-1.155, 0, -0.119], gait: stand, shirt: .blue, glance: -0.624 * offer,
                pitch: 0.087 + 0.658 * offer, carry: .offer(offer))
         walker(at: [1.13, 0, 0.013], gait: stand, shirt: .teal, facing: -1)
-        // The question originates with the speaker. No signal travels back from the neighbour.
         let cue = phase(t, 0, 0.13) - phase(t, 0.42, 0.595)
         group(visible: cue > 0.001) { drawing in
             drawing.question(at: [-0.42, 2.22 + cue * 0.124, 0.013])
         }
-        // Leave the water with the speaker. An offer does not imply delivery.
         let jug = V3(-0.475, 0.657, 0.528)
         box([jug.x, 0.185, jug.z], [0.71, 0.37, 0.639], .slate, radius: 0.065)
         contact([jug.x, 0.37, jug.z], width: 0.614, depth: 0.515)
@@ -146,7 +138,6 @@ extension SceneDrawing {
         floorSlab(width: 5.48, depth: 3.956)
         box([-1.38, 0.001, 0], [2.57, 0.002, 3.771], .wood)
         box([0, 0.002, 0], [0.185, 0.004, 3.575], .brass)
-        // Cut the near jamb down to the threshold so it cannot hide the feet.
         box([0, 0.122, 1.758], [0.21, 0.244, 0.21], .slate, radius: 0.023)
         box([0, 1.308, -1.758], [0.21, 2.616, 0.21], .slate, radius: 0.023)
         box([-0.887, 1.234, -1.758], [1.625, 2.468, 0.088], .porcelain, radius: 0.034)
@@ -164,8 +155,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The horizontal half-span lowers the pelvis as the feet separate. Solve each knee
-    /// from the two segment lengths. The swing of an arm opposes its leg.
     @discardableResult
     mutating func walker(at origin: V3, gait: FootTravel, shirt: SceneTint, facing: Float = 1,
                          glance: Float = 0, pitch: Float = 0.085, carry: Carry = .free, older: Bool = false) -> V3 {
@@ -211,7 +200,6 @@ extension SceneDrawing {
                 grip = true
                 upper = side < 0 ? -0.017 : 0.168
                 lower = side < 0 ? 0.122 : 0.866
-                // Move the carrying arm out until the inner wall clears the moving knee.
                 spread = side < 0 ? 0.902 : 0.242
             case .leash, .cane:
                 if side > 0 {
@@ -316,7 +304,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Opposite paws share a gait phase. The elbow bends back and the hind knee bends forwards.
     mutating func dog(at origin: V3, gait: FootTravel, stands: Bool = true) -> V3 {
         let body = origin + V3(gait.advance, 0.474, 0)
         ball(body, [0.843, 0.379, 0.332], .sand)

@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-/// Water is at y = 0. A body afloat rotates about the shoulder line. On land,
-/// the same frame comes from the two legs, so the feet stay on their supports.
 struct RescuePose {
     let chest: V3
     let frame, look: simd_quatf
@@ -37,8 +35,6 @@ extension SceneDrawing {
         ball(body.mouth, [0.063, 0.011 + 0.045 * speaking, 0.019], .ink, rotation: body.look)
     }
 
-    /// Hip abduction takes place about the forward axis. Knee and ankle flexion
-    /// are then relative to the thigh and shin, including during a full roll.
     @discardableResult
     mutating func rescueLeg(_ body: RescuePose, _ side: Float, flex: Float = 0, bend: Float = 0,
                             spread: Float = 0, foot: Float = 0) -> V3 {
@@ -58,7 +54,6 @@ extension SceneDrawing {
         return ankle
     }
 
-    /// The wrist stops at full extension. The pole vector selects the elbow side.
     mutating func rescueArm(_ body: RescuePose, _ side: Float, wrist target: V3, pole: V3,
                             along: V3, palm: V3, curl: Float = 0.08) {
         let shoulder = body.point(side * AdultFigure.shoulder, 0, 0)
@@ -70,7 +65,6 @@ extension SceneDrawing {
         fingers(wrist: wrist, forward: forward, palm: normal, side: side, flex: curl)
     }
 
-    /// Align the finger curl axis with the implement before closing the grip.
     mutating func rescueGrip(_ body: RescuePose, _ side: Float, on target: V3, axis: V3,
                              palm: V3, pole: V3, curl: Float) {
         let line = simd_normalize(axis)
@@ -80,8 +74,6 @@ extension SceneDrawing {
         rescueArm(body, side, wrist: wrist, pole: pole, along: forward, palm: normal, curl: curl)
     }
 
-    /// The opening has no bottom plane. The translucent skin and the far section
-    /// leave the submerged legs visible in both the profile and the plan view.
     mutating func rescueWater(_ left: Float, _ right: Float, depth: Float, ice: Bool, t: Float) {
         let half = depth / 2
         let x = (left + right) / 2
@@ -113,8 +105,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Crests propagate from the point of displacement. No ripple follows a
-    /// released object through the air or appears at the feet on dry ground.
     mutating func rescueRipple(_ center: V3, _ amount: Float, radius: Float) {
         let extent = radius * (0.51 + 0.49 * amount)
         for i in 0 ..< 8 {
@@ -138,7 +128,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Planted feet and a low centre of mass for the helper on the bank.
     mutating func shoreHelper(_ x: Float, lean: Float, low: Bool, gaze: Float = 0.46,
                               voice: Float = 0, floor: Float = 0.18) -> RescuePose {
         let helper = Mannequin(x: x, yaw: .pi / 2, shirt: .blue, shin: low ? 0.66 : 0.036,

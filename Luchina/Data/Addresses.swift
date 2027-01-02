@@ -3,12 +3,8 @@ import Foundation
 import SQLite3
 import Synchronization
 
-// `docs/MAPS.md` describes `addresses.sqlite`. `scripts/build-addresses.py` makes it.
-
-/// A street or a settlement from OpenStreetMap with the house numbers in it.
 struct Street: Identifiable, Equatable, Sendable {
     let id: Int
-    /// A settlement and not a street. Its houses can have numbers without a street.
     let isPlace: Bool
     let name: String
     let names: [String: String]
@@ -35,7 +31,6 @@ struct House: Identifiable, Equatable, Sendable {
 }
 
 extension String {
-    /// The words without case and accents. `fold` in `scripts/build-addresses.py` must give the same words.
     var addressWords: [String] {
         var text = String.UnicodeScalarView()
         for letter in decomposedStringWithCompatibilityMapping.lowercased().decomposedStringWithCompatibilityMapping.unicodeScalars {
@@ -57,13 +52,10 @@ extension String {
     ]
 }
 
-/// The streets of one area. The file stays on the disk, because a large country has more than one million streets.
 final class AddressIndex: Sendable {
     struct Hit: Identifiable, Equatable, Sendable {
         let street: Street
-        /// The house that the user looks for.
         let house: House?
-        /// The number that the user looks for, if the street has no such house in the data.
         let missing: String?
         let meters: Double
         var id: Int { street.id }
@@ -74,18 +66,14 @@ final class AddressIndex: Sendable {
     private static let format: Int32 = 1
     static let hitLimit = 50
     private static let wordLimit = 8
-    /// Only the nearest streets are read from the file.
     private static let readLimit = 300
 
-    /// The date of the OpenStreetMap data.
     let date: String
     let streetCount: Int
     let houseCount: Int
-    /// Latitude and longitude of each street in units of 0.00001 degrees.
     private let positions: [Int32]
     private let base: Mutex<Base>
 
-    /// The library must not change the file or run a function from it.
     private final class Base {
         let handle: OpaquePointer
 
@@ -104,7 +92,6 @@ final class AddressIndex: Sendable {
 
         deinit { sqlite3_close_v2(handle) }
 
-        /// Reads rows until `read` returns false. A damaged file throws.
         func rows(_ query: String, _ values: [any Sendable] = [], _ read: (OpaquePointer) throws -> Bool) throws {
             var statement: OpaquePointer?
             guard sqlite3_prepare_v2(handle, query, -1, &statement, nil) == SQLITE_OK, let statement else { throw PackageError.invalid }
@@ -146,22 +133,16 @@ final class AddressIndex: Sendable {
         }
         guard let facts, facts.streets > 0, facts.positions.count == facts.streets * 2 else { throw PackageError.invalid }
         (date, streetCount, houseCount, positions) = (facts.date, facts.streets, facts.houses, facts.positions)
-        // A missing table is an error now and not in the first search.
         try base.rows("SELECT s.place, s.names, s.code, s.count, s.houses, t.name, t.names FROM streets s LEFT JOIN towns t ON t.id = s.town LIMIT 1") { _ in false }
-        // The index keeps no text, so it answers only a search.
         try base.rows("SELECT rowid FROM words WHERE words MATCH 'a' LIMIT 1") { _ in false }
         self.base = Mutex(base)
     }
 
-    // MARK: Search
-
-    /// The nearest streets first. Each word of the search must start a word of the street, its town or its postal code. One word can be a house number.
     func find(_ search: String, from origin: CLLocationCoordinate2D, limit: Int = hitLimit) throws -> [Hit] {
         let parts = search.prefix(200).split { $0.isWhitespace || $0 == "," || $0 == ";" }.map(String.init)
         var hits: [Hit] = []
         for (number, words) in Self.readings(parts) where !words.isEmpty {
             for hit in try find(words, number, from: origin, limit: limit) {
-                // A street with the number comes before the same street without it.
                 if let index = hits.firstIndex(where: { $0.id == hit.id }) {
                     if hits[index].house == nil, hit.house != nil || hits[index].missing == nil && hit.missing != nil { hits[index] = hit }
                 } else { hits.append(hit) }
@@ -172,7 +153,6 @@ final class AddressIndex: Sendable {
         return Array(hits.sorted { order($0) < order($1) }.prefix(limit))
     }
 
-    /// `Main 12 a` can be the house 12a. `17. Juni` and a postal code are words, so the search also reads each text without a house number.
     static func readings(_ parts: [String]) -> [(number: String?, words: [String])] {
         var result: [(String?, [String])] = []
         for (index, part) in parts.enumerated() where part.contains(where: \.isNumber) {
@@ -184,7 +164,6 @@ final class AddressIndex: Sendable {
             }
             result.append((part, rest.flatMap(\.addressWords)))
         }
-        // The last number is the house in most countries, and the first one is the house in the others.
         return result + [(nil, parts.flatMap(\.addressWords))]
     }
 
@@ -194,7 +173,6 @@ final class AddressIndex: Sendable {
     }
 
     private func find(_ words: [String], _ number: String?, from origin: CLLocationCoordinate2D, limit: Int) throws -> [Hit] {
-        // The words have only letters and digits, so they cannot change the query.
         let query = Set(words.prefix(Self.wordLimit)).sorted().map { "\"\($0)\"*" }.joined(separator: " AND ")
         let width = cos(origin.latitude * .pi / 180)
         return try base.withLock { base in
@@ -226,7 +204,6 @@ final class AddressIndex: Sendable {
         func key(_ text: String) -> String { text.addressWords.joined(separator: " ").replacing(/([0-9]) ([^0-9])/) { "\($0.1)\($0.2)" } }
         let wanted = key(number)
         if let house = houses.first(where: { key($0.number) == wanted }) { return house }
-        // One building can have the numbers 12-14.
         guard let value = Int(number) else { return nil }
         return houses.first { house in
             let ends = house.number.split(separator: "-").map { Int($0.trimmingCharacters(in: .whitespaces)) }
@@ -234,8 +211,6 @@ final class AddressIndex: Sendable {
             return (low ... high).contains(value) && (value - low).isMultiple(of: (high - low).isMultiple(of: 2) ? 2 : 1)
         }
     }
-
-    // MARK: Rows
 
     private func coordinate(_ id: Int) -> CLLocationCoordinate2D? {
         guard (1 ... streetCount).contains(id) else { return nil }
@@ -264,7 +239,6 @@ final class AddressIndex: Sendable {
         return houses
     }
 
-    /// Each house has the length of its number, the number and the step from the house before it.
     static func houses(_ data: Data, from start: CLLocationCoordinate2D) throws -> [House] {
         var bytes = ArraySlice(data)
         func number() throws -> Int {

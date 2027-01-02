@@ -1,7 +1,6 @@
 import Foundation
 import simd
 
-// All three examples use fictional objects. No status, recipient or delivery state enters the model.
 extension SceneDrawing {
     mutating func localStatus(_ t: Float) {
         let slide = progress(t, from: 0, to: 0.42)
@@ -21,7 +20,6 @@ extension SceneDrawing {
         }
         box([x, 0.263, 0.161], [0.537, 0.032, 0.027], .porcelain, radius: 0.012)
 
-        // First align with the empty slot, then lower the tile into it. The shackle stays open.
         let slot = V3(x, 1.979, 0.164)
         box(slot, [1.253, 0.699, 0.024], .sky, radius: 0.011)
         box(slot + [0, 0, 0.016], [1.184, 0.627, 0.018], .fabric, radius: 0.008)
@@ -59,7 +57,6 @@ extension SceneDrawing {
     }
 
     mutating func messageDraft(_ t: Float) {
-        // The message stays in the desktop tray. There is no send or success transition.
         let paper = progress(t, from: 0.3, to: 0.61)
         let recipient = progress(t, from: 0.62, to: 0.97)
         let x: Float = -0.29
@@ -76,7 +73,6 @@ extension SceneDrawing {
             let review = progress(t, from: start, to: start + 0.14)
             box(page + [width * 0.5 - 0.696, y, 0.068], [width, 0.062, 0.049],
                 i == 0 ? .teal : .slate, radius: 0.022)
-            // The review line follows the text before the recipient is attached.
             let length = 0.04 + (width - 0.04) * review
             box(page + [length / 2 - 0.696, y - 0.053, 0.061], [length, 0.023, 0.017], .gold, radius: 0.007)
         }
@@ -86,7 +82,6 @@ extension SceneDrawing {
         ball(tag + [-0.479, 0, 0.08], [0.392, 0.392, 0.022], .bone)
         portrait(.recipient, at: tag + [-0.479, -0.013, 0.092], scale: 0.404)
         box(tag + [0.128, 0, 0.099], [0.759, 0.069, 0.048], .porcelain, radius: 0.022)
-        // Raised diagonal seams give the envelope a readable silhouette from the side.
         box([x, 0.819, -0.223], [2.112, 1.058, 0.128], .fabric, radius: 0.059)
         box([x, 0.791, 0.129], [2.119, 1, 0.17], .blue, radius: 0.076)
         for side: Float in [-1, 1] {
@@ -98,7 +93,6 @@ extension SceneDrawing {
         }
     }
 
-    /// Both paths start with the same outgoing message. Only the second path has an incoming message.
     mutating func awaitReply(_ t: Float, withReply: Bool) {
         let spacing: Float = 1.28
         for side: Float in [-1, 1] {
@@ -116,7 +110,6 @@ extension SceneDrawing {
             box([x, 0.242, 0.151], [0.363, 0.027, 0.02], .slate, radius: 0.009)
             ball([x, 1.695, 0.146], [0.428, 0.428, 0.019], .silver)
             portrait(side < 0 ? .sender : .recipient, at: [x, 1.683, 0.157], scale: 0.44)
-            // Matching corner marks leave the two empty message positions visible.
             for y: Float in [0.551, 1.166] {
                 for sign: Float in [-1, 1] {
                     let edge = x + 0.395 * sign
@@ -131,7 +124,6 @@ extension SceneDrawing {
 
         let outward = progress(t, from: 0, to: 0.48)
         let back = progress(t, from: 0.64, to: 0.99)
-        // Do not put the outgoing message on the recipient's phone when receipt is unknown.
         let stop: Float = withReply ? spacing : 0
         let x = -spacing + (spacing + stop) * outward
         let lift = withReply ? sin(.pi * outward) : sin(.pi * outward / 2)
@@ -163,7 +155,6 @@ extension SceneDrawing {
     }
 
     private mutating func message(at p: V3, incoming: Bool, scale s: Float = 1, composition: Float = 1) {
-        // A folded envelope travels out. A speech bubble with a tail travels back.
         let color: SceneTint = incoming ? .teal : .blue
         box(p, V3(0.724, 0.371, 0.155) * s, color, radius: incoming ? 0.013 : 0.04)
         if incoming {

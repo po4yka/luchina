@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// One line of a mode on Now. `docs/SPECIFICATION.md` has the table of the modes.
 enum Priority: CaseIterable {
     case readiness, expiring, updates
     case nextDay, battery, downloads, cash, confirmation, threats
@@ -8,7 +7,6 @@ enum Priority: CaseIterable {
     case water, food, medicines, guides
     case gathering, people, route, documents, things
 
-    /// A private line is visible only with an unlocked plan.
     var isPrivate: Bool {
         switch self {
         case .readiness, .updates, .battery, .downloads, .channels, .guides, .things, .threats: false
@@ -89,7 +87,6 @@ extension Mode {
         }
     }
 
-    /// The guides that apply to the mode. A withdrawn guide is not in the library, so it does not show here.
     var guides: [String] {
         switch self {
         case .blackout: OutageGroup.allCases.flatMap(\.ids)
@@ -105,30 +102,23 @@ extension Mode {
         return catalog.filter { selection.contains($0.id) }
     }
 
-    /// The result of a check that the user started. This is only a suggestion: the user changes the mode.
-    /// An outage or an evacuation is more important than the network.
     func suggestsOffline(_ conclusion: Connectivity?) -> Bool {
         guard self == .normal || self == .preparing, let conclusion else { return false }
         return [.noPath, .noneRespond, .namesFail].contains(conclusion)
     }
 }
 
-/// The place on Now that a shortcut or another screen opens.
 enum NowDestination: Hashable {
     case shortcut(Shortcut), readiness, preparation
 }
 
-/// The state of Now that stays after a lock. It contains no part of the plan.
 @Observable @MainActor
 final class NowState {
     var destination: NowDestination?
-    /// The mode whose suggested action the user declined.
     var declinedAction: Mode?
-    /// The time of the network check whose suggestion the user declined.
     var declinedCheck: Date?
 }
 
-/// A private screen that opens from a public one. After a lock it asks to unlock and shows no old content.
 struct PlanGate<Content: View>: View {
     @Environment(Session.self) private var session
     @ViewBuilder let content: (Household) -> Content
@@ -142,7 +132,6 @@ struct PlanGate<Content: View>: View {
     }
 }
 
-/// The meeting points outside the map.
 struct PointsScreen: View {
     @Environment(\.appLocale) private var app
 
@@ -156,11 +145,46 @@ struct PointsScreen: View {
 }
 
 extension Household {
-    /// The place where the family meets first.
     var firstPoint: MeetingPoint? { points.first { $0.kind == .primary } ?? points.first }
 }
 
-/// The lines of the selected mode.
+struct OtherTabLabel: View {
+    let label: DetailLabel
+
+    var body: some View {
+        HStack {
+            label
+            Image(systemName: "arrow.up.forward").font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
+        }.contentShape(.rect)
+    }
+}
+
+struct MeetingRouteRow: View {
+    @Environment(\.appLocale) private var app
+    let plan: Household
+    let map: MapModel
+    @Binding var tab: SectionTab
+    let identifier: String
+
+    var body: some View {
+        let title = app.text("Route", table: "Experience")
+        let point = plan.firstPoint
+        if let point, let latitude = point.latitude, let longitude = point.longitude {
+            if PackageStore.shared.savedMaps.isEmpty {
+                DetailLabel(title: title, detail: app.text("No saved map", table: "Maps"), symbol: "map", color: .secondary)
+            } else {
+                Button {
+                    map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true, isMeetingPoint: true))
+                    tab = .map
+                } label: { OtherTabLabel(label: DetailLabel(title: title, detail: point.name, symbol: "arrow.triangle.turn.up.right.diamond.fill")) }
+                    .buttonStyle(.plain).accessibilityIdentifier(identifier)
+            }
+        } else {
+            DetailLabel(title: title, detail: point == nil ? app.text("Set a meeting point") : app.text("No coordinates"), symbol: "map", color: .secondary)
+        }
+    }
+}
+
 struct ModeSection: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -172,6 +196,7 @@ struct ModeSection: View {
     private var store: PackageStore { .shared }
 
     private var hidden: [Priority] { session.household == nil ? mode.priorities.filter(\.isPrivate) : [] }
+    @State private var prepared: GuideSelection?
 
     var body: some View {
         Section {
@@ -204,18 +229,19 @@ struct ModeSection: View {
         case .channels:
             link(item, network.detail(app), "antenna.radiowaves.left.and.right") { NetworkView() }
         case .guides:
-            let _ = store.guideRevision
-            let catalog = Guide.catalog(app)
+            let selection = GuideSelection(app: app, revision: store.guideRevision)
+            let catalog = prepared == selection ? Guide.catalog(app) : Guide.ready(app)
+            if catalog == nil { GuidesLoading { prepared = selection }.id(selection) }
             if mode == .blackout {
                 ForEach(OutageGroup.allCases, id: \.self) { group in
-                    let cards = group.visible(in: catalog)
+                    let cards = group.visible(in: catalog ?? [])
                     if !cards.isEmpty {
                         Text(group.title(app)).font(.headline).accessibilityAddTraits(.isHeader)
                         ForEach(cards) { card in guideRow(card) }
                     }
                 }
             } else {
-                ForEach(mode.availableGuides(in: catalog)) { card in guideRow(card) }
+                ForEach(mode.availableGuides(in: catalog ?? [])) { card in guideRow(card) }
             }
         case .things: ChecklistLink(id: ChecklistCatalog.leavingHome, identifier: "now.things")
         case .threats: ForEach(ChecklistCatalog.threats, id: \.self) { ChecklistLink(id: $0, identifier: "now.checklist.\($0)") }
@@ -277,28 +303,10 @@ struct ModeSection: View {
             NavigationLink { PlanGate { _ in MedicineCabinet(outage: true) } } label: {
                 DetailLabel(title: item.title(app), detail: count == 0 ? app.text("No items") : String(count), symbol: "pills")
             }.accessibilityIdentifier("cabinet.outage")
-        case .route: route(item, plan)
+        case .route: MeetingRouteRow(plan: plan, map: map, tab: $tab, identifier: "now.route")
         case .documents:
             link(item, app.text("Saved — \((plan.documents ?? []).count)", table: "Experience"), "doc.on.doc") { PlanGate { _ in DocumentsView() } }
         case .readiness, .battery, .downloads, .channels, .guides, .things, .threats: EmptyView()
-        }
-    }
-
-    @ViewBuilder private func route(_ item: Priority, _ plan: Household) -> some View {
-        let point = plan.firstPoint
-        if let point, let latitude = point.latitude, let longitude = point.longitude {
-            if store.savedMaps.isEmpty {
-                DetailLabel(title: item.title(app), detail: app.text("No saved map", table: "Maps"), symbol: "map", color: .secondary)
-            } else {
-                // The map finds and draws the route, so it also shows the screen of the route.
-                Button {
-                    map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true, isMeetingPoint: true))
-                    tab = .map
-                } label: { otherTab(DetailLabel(title: item.title(app), detail: point.name, symbol: "arrow.triangle.turn.up.right.diamond.fill")) }
-                    .buttonStyle(.plain).accessibilityIdentifier("now.route")
-            }
-        } else {
-            DetailLabel(title: item.title(app), detail: point == nil ? app.text("Set a meeting point") : app.text("No coordinates"), symbol: "map", color: .secondary)
         }
     }
 
@@ -306,16 +314,9 @@ struct ModeSection: View {
         let value = plan.report(at: date).known.first { $0.resource == kind.resource }
         let entry = plan.stocks[kind]
         return Button { tab = .stocks } label: {
-            otherTab(DetailLabel(title: kind.title(app), detail: value.map { app.days(Int($0.days)) + (entry.map { " · " + app.text("Updated \($0.updated.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "") }
+            OtherTabLabel(label: DetailLabel(title: kind.title(app), detail: value.map { app.days(Int($0.days)) + (entry.map { " · " + app.text("Updated \($0.updated.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "") }
                 ?? plan.missingEstimate(kind, app), symbol: kind.icon, color: kind.color))
         }.buttonStyle(.plain).accessibilityIdentifier("now.supply.\(kind.rawValue)")
-    }
-
-    private func otherTab(_ label: DetailLabel) -> some View {
-        HStack {
-            label
-            Image(systemName: "arrow.up.forward").font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
-        }.contentShape(.rect)
     }
 
     private func link(_ item: Priority, _ detail: String, _ symbol: String, @ViewBuilder _ screen: () -> some View) -> some View {
@@ -333,13 +334,11 @@ struct ModeSection: View {
 }
 
 extension Household {
-    /// Tells why a category has no estimate. An entered category is not "not set".
     func missingEstimate(_ kind: Category, _ app: AppLocale) -> String {
         guard stocks[kind] != nil else { return app.text("Not set") }
         return hasBatches(kind) ? app.text("Check daily use") : app.text("Add batch")
     }
 
-    /// Supplies, medicines and documents that need a look.
     func attentionCount(at date: Date, app: AppLocale) -> Int {
         reviewCategories(at: date).count + inventory.batches.count { $0.attention(at: date, interval: inventory.reviewDays, app: app) != nil }
             + medicines.count { !$0.warnings(at: date, app: app).isEmpty } + (documents ?? []).count { $0.needsRenewal(at: date) }

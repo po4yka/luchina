@@ -3,7 +3,6 @@ import Foundation
 import Network
 import Synchronization
 
-/// Builds and signs synthetic packages with a temporary key.
 struct TestPackage {
     static let key = Curve25519.Signing.PrivateKey()
     static var publicKey: String { key.publicKey.rawRepresentation.base64EncodedString() }
@@ -12,7 +11,6 @@ struct TestPackage {
     var version = 1
     var type = "document"
     var files: [String: Data]
-    /// Replaces or adds fields of the manifest.
     var changes: [String: any Sendable] = [:]
 
     var manifest: Data {
@@ -34,7 +32,6 @@ struct TestPackage {
     }
 }
 
-/// A small HTTP server with byte ranges. A test can hold, change or remove a file.
 final class PackageServer: Sendable {
     struct Request: Equatable {
         let path: String
@@ -78,12 +75,9 @@ final class PackageServer: Sendable {
 
     var address: String { "http://127.0.0.1:\(listener.port?.rawValue ?? 0)" }
     var requests: [Request] { state.withLock { $0.requests } }
-    /// Also counts a connection without a request.
     var connections: Int { state.withLock { $0.connections } }
-    /// Files that the server sent to the last byte.
     var sent: Set<String> { state.withLock { $0.sent } }
 
-    /// Publishes the files and replaces the entry in the catalog.
     func publish(_ package: TestPackage, as id: String? = nil, key: Curve25519.Signing.PrivateKey = TestPackage.key) {
         state.withLock {
             $0.catalog[id ?? package.id] = package.signed(key)
@@ -94,20 +88,16 @@ final class PackageServer: Sendable {
 
     func set(_ path: String, _ data: Data?) { state.withLock { $0.files[path] = data } }
 
-    /// Sends only this number of bytes until the hold is nil.
     func hold(_ path: String, _ bytes: Int?) { state.withLock { $0.holds[path] = bytes } }
 
-    /// Sends this complete HTTP answer. An empty text keeps the connection open without an answer.
     func answer(_ path: String, _ text: String?) { state.withLock { $0.answers[path] = text } }
 
-    /// The last request for this path with its headers.
     func head(_ path: String) -> String? { state.withLock { $0.heads[path] } }
 
     private func receive(_ connection: NWConnection, _ earlier: Data) {
         connection.receive(minimumIncompleteLength: 1, maximumLength: 1 << 16) { [self] data, _, done, error in
             let all = earlier + (data ?? Data())
             if all.first == 0x16 {
-                // A client that starts TLS gets text, which is not a valid handshake.
                 send(connection, Data("HTTP/1.1 400 Bad Request\r\n\r\n".utf8), last: true)
             } else if all.range(of: Data("\r\n\r\n".utf8)) != nil {
                 answer(connection, String(decoding: all, as: UTF8.self))
@@ -155,7 +145,6 @@ final class PackageServer: Sendable {
     }
 
     private func body(_ connection: NWConnection, _ path: String, _ data: Data, _ from: Int) {
-        // A request for the last byte is only the check that the server answers.
         let hold = from == data.count - 1 ? nil : state.withLock { $0.holds[path] }
         let end = min(data.count, from + (1 << 16), hold ?? data.count)
         guard end > from else {

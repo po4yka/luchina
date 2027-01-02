@@ -14,7 +14,6 @@ extension Tool {
 struct SkyPlace: Equatable {
     let latitude: Double
     let longitude: Double
-    /// False for coordinates that the user entered.
     let isHere: Bool
 
     init?(latitude: Double?, longitude: Double?, isHere: Bool = false) {
@@ -24,13 +23,11 @@ struct SkyPlace: Equatable {
         self.isHere = isHere
     }
 
-    /// The local time follows the Sun within a few hours in every time zone.
     func suggestsAnotherZone(_ zone: TimeZone, at date: Date) -> Bool {
         let hours = Double(zone.secondsFromGMT(for: date)) / 3600 - longitude / 15
         return abs(hours - 24 * (hours / 24).rounded()) > 3.5
     }
 
-    /// The local day has 23 or 25 hours when the clock changes.
     func sun(at date: Date, zone: TimeZone) -> SunDay? {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
@@ -43,7 +40,6 @@ struct SkyPlace: Equatable {
 enum MoonName: Int, CaseIterable {
     case new, waxingCrescent, firstQuarter, waxingGibbous, full, waningGibbous, lastQuarter, waningCrescent
 
-    /// A principal phase has its name for about half a day before and after the exact time.
     init(angle: Double) {
         let quarter = (angle / 90).rounded()
         let index = abs(angle - quarter * 90) <= 6 ? Int(quarter) * 2 : Int(angle / 90) * 2 + 1
@@ -87,7 +83,6 @@ struct SkyView: View {
     @State private var usesNow = true
     @State private var selected = Date.now
 
-    /// The core accepts the years 1900 to 2099. One day at each end is free for the limits of the local day.
     private static let dates = Date(timeIntervalSince1970: -2_208_902_400) ... Date(timeIntervalSince1970: 4_102_358_400)
 
     private var zone: TimeZone { zoneName.flatMap(TimeZone.init(identifier:)) ?? .current }
@@ -131,7 +126,6 @@ struct SkyView: View {
         Section {
             Toggle(app.text("Enter coordinates", table: "Sky"), isOn: $entersPlace).accessibilityIdentifier("sky.manual")
             if entersPlace {
-                // The decimal pad has no minus sign.
                 EntryField(title: app.text("Latitude"), prompt: app.decimal(41.7, fraction: 1 ... 1), text: $latitude,
                            keyboard: .numbersAndPunctuation, fieldID: "sky.latitude")
                 EntryField(title: app.text("Longitude"), prompt: app.decimal(44.8, fraction: 1 ... 1), text: $longitude,
@@ -218,7 +212,6 @@ struct SkyView: View {
             Label {
                 Text(name.title(app))
             } icon: {
-                // South of the equator, the other side of the disc is lit.
                 Image(systemName: name.symbol).rotationEffect(.degrees(south ? 180 : 0))
             }.accessibilityIdentifier("sky.moon")
             LabeledContent(app.text("Lit part", table: "Sky"),
@@ -228,7 +221,6 @@ struct SkyView: View {
         }
     }
 
-    /// The time in the zone of the place. It includes the date if the date is not the day of `reference`.
     private func clock(_ time: Double, _ reference: Date?) -> String {
         Self.clock(Date(timeIntervalSince1970: time), reference, zone, app.locale)
     }
@@ -244,7 +236,6 @@ struct SkyView: View {
     }
 
     private func duration(_ seconds: Double) -> String {
-        // A shorter value is safer than a longer value.
         Duration.seconds((seconds / 60).rounded(.down) * 60)
             .formatted(.units(allowed: [.hours, .minutes], width: .abbreviated, zeroValueUnits: .show(length: 1)).locale(app.locale))
     }

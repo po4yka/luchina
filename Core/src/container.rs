@@ -1,6 +1,5 @@
 use std::f64::consts::PI;
 
-/// All sizes are in centimetres.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Enum)]
 pub enum ContainerShape {
     Box {
@@ -12,12 +11,10 @@ pub enum ContainerShape {
         diameter: f64,
         height: f64,
     },
-    /// A cylinder on its side. The water level is not proportional to the volume.
     LyingCylinder {
         diameter: f64,
         length: f64,
     },
-    /// A round container with different diameters at the bottom and at the top.
     Tapered {
         bottom: f64,
         top: f64,
@@ -25,7 +22,6 @@ pub enum ContainerShape {
     },
 }
 
-/// Rounded litres. The low end is rounded down and the high end is rounded up.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct VolumeRange {
     pub litres: f64,
@@ -43,7 +39,6 @@ const MAX_SIZE: f64 = 1000.;
 const MAX_ERROR: f64 = 10.;
 
 impl ContainerShape {
-    /// The horizontal sizes and the largest possible water level.
     fn sizes(self) -> ([f64; 2], f64) {
         match self {
             Self::Box {
@@ -52,7 +47,6 @@ impl ContainerShape {
                 height,
             } => ([length, width], height),
             Self::Cylinder { diameter, height } => ([diameter, diameter], height),
-            // The first size is the only horizontal one. The second value is not used.
             Self::LyingCylinder { diameter, length } => ([length, length], diameter),
             Self::Tapered {
                 bottom,
@@ -62,7 +56,6 @@ impl ContainerShape {
         }
     }
 
-    /// Litres below `level` for the kind of this shape and the given sizes.
     fn litres(self, [a, b]: [f64; 2], height: f64, level: f64) -> f64 {
         let level = level.clamp(0., height);
         if height <= 0. {
@@ -86,7 +79,6 @@ impl ContainerShape {
         cubic / 1000.
     }
 
-    /// `level` has no value for a full container. Then the level has the same error as the height.
     fn range(self, level: Option<f64>, error: f64) -> VolumeRange {
         let (sides, height) = self.sizes();
         let at = |shift: f64, height: f64| {
@@ -94,7 +86,6 @@ impl ContainerShape {
             let level = level.map_or(height, |level| level + shift);
             self.litres(sides, height, level)
         };
-        // With a known water level, a taller container that widens to the top holds less below it.
         let heights = [(height - error).max(0.), height + error];
         let low = heights.map(|height| at(-error, height));
         let high = heights.map(|height| at(error, height));
@@ -102,14 +93,12 @@ impl ContainerShape {
     }
 }
 
-/// Two significant digits of the estimate, but at least 0.01 L. The values are exact thousandths.
 fn rounded(litres: f64, low: f64, high: f64) -> VolumeRange {
     let step = if litres > 0. {
         10f64.powf(litres.log10().floor() - 1.).max(0.01)
     } else {
         0.01
     };
-    // Without the tolerance, an exact 5.4 can become 5.3 or 5.5.
     let exact = |steps: f64| (steps * step * 1000.).round() / 1000.;
     VolumeRange {
         litres: exact((litres / step).round()),
@@ -118,9 +107,6 @@ fn rounded(litres: f64, low: f64, high: f64) -> VolumeRange {
     }
 }
 
-/// `water` is the height of the water above the lowest inside point. No value means a full container.
-/// `error` is the assumed error of each size. The range has the smallest and
-/// the largest volume that such errors can give.
 #[uniffi::export]
 pub fn container_volume(
     shape: ContainerShape,
@@ -174,14 +160,12 @@ mod tests {
             height: 90.,
         };
         assert!((exact(barrel, 90.) - 254.469).abs() < 1e-3);
-        // A bucket: 28 cm at the top, 20 cm at the bottom, 25 cm high.
         let bucket = ContainerShape::Tapered {
             bottom: 20.,
             top: 28.,
             height: 25.,
         };
         assert!((exact(bucket, 25.) - 11.4145).abs() < 1e-3);
-        // The same diameters give a cylinder.
         let straight = ContainerShape::Tapered {
             bottom: 60.,
             top: 60.,
@@ -197,7 +181,6 @@ mod tests {
             top: 40.,
             height: 30.,
         };
-        // At 15 cm the diameter is 30 cm.
         assert!((exact(bucket, 15.) - 7.461).abs() < 1e-3);
         assert!(exact(bucket, 15.) < exact(bucket, 30.) * 0.4);
         let narrow = ContainerShape::Tapered {
@@ -213,7 +196,6 @@ mod tests {
         };
         assert!((exact(tank, 100.) - 1570.796).abs() < 1e-3);
         assert!((exact(tank, 50.) - 785.398).abs() < 1e-3);
-        // A quarter of the height has 19.55 % of the volume.
         assert!((exact(tank, 25.) / exact(tank, 100.) - 0.1955).abs() < 1e-4);
         assert!((exact(tank, 25.) + exact(tank, 75.) - exact(tank, 100.)).abs() < 1e-9);
         assert_eq!(exact(tank, 0.), 0.);
@@ -222,14 +204,12 @@ mod tests {
     #[test]
     fn range_follows_from_the_error_of_each_size() {
         let result = container_volume(BOX, None, 1.).unwrap();
-        // 39 × 29 × 49 = 55.4 L and 41 × 31 × 51 = 64.8 L.
         assert_eq!(result.full, range(60., 55., 65.));
         assert_eq!(result.water, result.full);
         assert_eq!(
             container_volume(BOX, None, 0.).unwrap().full,
             range(60., 60., 60.)
         );
-        // 39 × 29 × 19 = 21.5 L and 41 × 31 × 21 = 26.7 L.
         let part = container_volume(BOX, Some(20.), 1.).unwrap();
         assert_eq!(part.water, range(24., 21., 27.));
         assert_eq!(part.full, result.full);
@@ -291,7 +271,6 @@ mod tests {
         assert_eq!(rounded(254.4, 247.9, 261.1), range(250., 240., 270.));
         assert_eq!(rounded(0.456, 0.401, 0.5), range(0.46, 0.4, 0.5));
         assert_eq!(rounded(0.001, 0., 0.004), range(0., 0., 0.01));
-        // Each value must be valid as a quantity in the supplies.
         for tenth in 1..2000 {
             let litres = f64::from(tenth) * 0.0537;
             let result = rounded(litres, litres * 0.9, litres * 1.1);
@@ -309,7 +288,6 @@ mod tests {
             container_volume(BOX, Some(0.), 1.).unwrap().water,
             range(0., 0., 0.)
         );
-        // The error is larger than the size, so the low end is zero and not negative.
         let cup = ContainerShape::Cylinder {
             diameter: 8.,
             height: 9.,

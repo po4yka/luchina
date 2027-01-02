@@ -2,7 +2,6 @@ import Foundation
 import Network
 import WiFiAware
 
-/// One connection that moves complete frames. The reader asks for each frame, so a fast sender cannot fill the memory.
 final class ShareChannel: Sendable {
     private static let queue = DispatchQueue(label: "luchina.sharing", attributes: .concurrent)
     private let connection: NWConnection
@@ -12,14 +11,12 @@ final class ShareChannel: Sendable {
     func open() async throws {
         let (states, report) = AsyncStream.makeStream(of: NWConnection.State.self)
         connection.stateUpdateHandler = { report.yield($0) }
-        // Each connection has its own order of events.
         connection.start(queue: DispatchQueue(label: "luchina.sharing.connection", target: Self.queue))
         try await limited(.seconds(10)) {
             for await state in states {
                 switch state {
                 case .ready: return
                 case .failed, .cancelled: throw ShareError.interrupted
-                // The other iPhone is there, but it no longer shares.
                 case .waiting(.posix(.ECONNREFUSED)): throw ShareError.interrupted
                 default: break
                 }
@@ -31,17 +28,14 @@ final class ShareChannel: Sendable {
 
     func close() { connection.cancel() }
 
-    /// False for a VPN or for an address outside the networks of this iPhone.
     var isLocal: Bool { LocalLink.current.contains(connection.endpoint, through: connection.currentPath?.availableInterfaces.map(\.name) ?? []) }
 
-    /// A Wi-Fi Aware connection can have an interface that is not in the list of the networks. Only iOS knows that it goes to a paired iPhone.
     func isNearby(_ route: ShareRoute) async -> Bool {
         if isLocal { return true }
         guard route == .aware, let path = connection.currentPath else { return false }
         return await (try? path.wifiAware) != nil
     }
 
-    /// Closes the connection if the work does not finish in time or if the task is cancelled.
     nonisolated(nonsending) func limited<T: Sendable>(_ time: Duration, _ work: nonisolated(nonsending) () async throws -> T) async throws -> T {
         let limit = Task { [connection] in
             try await Task.sleep(for: time)
@@ -78,17 +72,12 @@ final class ShareChannel: Sendable {
     }
 }
 
-/// Who can use a connection.
 enum ShareAccess: Sendable {
-    /// Each iPhone on the same network. Only for public data.
     case everyone
-    /// Only the owner of the key `peer`.
     case trusted(own: Data, peer: Data)
 }
 
-/// The channel with the optional encryption. Only one task uses it.
 struct SharePipe {
-    /// A part of a file with its kind and the overhead of the encryption.
     private static let frameLimit = ShareReply.partSize + 1024
     let channel: ShareChannel
     var secure: SecureLink?
@@ -101,7 +90,6 @@ struct SharePipe {
         return SharePipe(channel: channel, secure: secure)
     }
 
-    /// An unknown iPhone gets no answer.
     static func answer(_ channel: ShareChannel, _ access: ShareAccess) async throws -> SharePipe {
         guard case let .trusted(own, peer) = access else { return SharePipe(channel: channel) }
         guard let secure = answerPeer(purpose: .file, own: own), try await secure.readHandshake(packet: channel.receive(limit: 1024)), secure.peer() == peer,
@@ -124,7 +112,6 @@ struct SharePipe {
     }
 }
 
-/// The ways to find another iPhone. Wi-Fi Aware needs no router, but the two iPhones must be paired in iOS first.
 enum ShareRoute: Sendable, Hashable {
     case wifi(String)
     case aware
@@ -134,18 +121,14 @@ enum ShareRoute: Sendable, Hashable {
     static let files = Self.wifi("_luchina-file._tcp")
     static let awareService = "_luchina-file._tcp"
 
-    /// False without the services in Info.plist. The setting `LUCHINA_WIFI_AWARE` in `project.yml` adds them, see `docs/SHARING.md`.
     static var supportsAware: Bool {
         WACapabilities.supportedFeatures.contains(.wifiAware) && WAPublishableService.allServices[awareService] != nil && WASubscribableService.allServices[awareService] != nil
     }
 
-    /// iOS ends a Wi-Fi Aware listener or browser after a time, and refuses it while no iPhone is paired. Then the app starts it again.
     var restarts: Bool { self == .aware }
 
-    /// Books stay on the Wi-Fi network that the user joined. A private file can also use a direct connection, because it needs the correct key.
     private var isDirect: Bool { self != .books }
 
-    /// All ways for a private file on this iPhone.
     static var forFiles: [ShareRoute] { supportsAware ? [.files, .aware] : [.files] }
 
     private static func parameters(peerToPeer: Bool) -> NWParameters {
@@ -162,7 +145,6 @@ enum ShareRoute: Sendable, Hashable {
         return value
     }
 
-    /// `name` is random and changes with each start.
     func listener(name: String) throws -> NWListener {
         switch self {
         case let .wifi(type):
@@ -201,26 +183,21 @@ enum ShareRoute: Sendable, Hashable {
     }
 }
 
-/// Another iPhone that offers something now.
 struct ShareHost: Identifiable, Hashable, Sendable {
-    /// The random name that its screen shows.
     let name: String
     let endpoint: NWEndpoint
     let route: ShareRoute
     var id: String { "\(route) \(name)" }
 }
 
-/// Searches with all routes at the same time.
 @MainActor final class ShareSearch {
     private let restart: Duration
     private let make: @MainActor (ShareRoute) throws -> NWBrowser
     private var browsers: [ShareRoute: NWBrowser] = [:]
     private var restarts: [ShareRoute: Task<Void, Never>] = [:]
     private var found: [ShareRoute: [ShareHost]] = [:]
-    /// Routes that do not work, and whether the user refused the access.
     private var problems: [ShareRoute: Bool] = [:]
 
-    /// A test gives its own browsers and a short pause.
     init(restart: Duration = .seconds(5), make: @escaping @MainActor (ShareRoute) throws -> NWBrowser = { try $0.browser() }) {
         self.restart = restart
         self.make = make
@@ -245,7 +222,6 @@ struct ShareHost: Identifiable, Hashable, Sendable {
                 case let .failed(error):
                     onProblem(self.problem(route, error.isRefusal, of: count))
                     guard route.restarts else { return }
-                    // The endpoints of an ended search are not valid.
                     self.found[route] = nil
                     onChange(self.hosts)
                     self.reopen(route, of: count, onChange, onProblem)
@@ -271,18 +247,15 @@ struct ShareHost: Identifiable, Hashable, Sendable {
         guard route.restarts else { return }
         browsers.removeValue(forKey: route)?.cancel()
         restarts[route] = Task { [weak self, restart] in
-            // `stop` can run after the pause ends and before this task continues.
             guard (try? await Task.sleep(for: restart)) != nil, !Task.isCancelled else { return }
             self?.open(route, of: count, onChange, onProblem)
         }
     }
 
-    /// False for a late event of an ended search.
     private func isCurrent(_ route: ShareRoute, _ browser: NWBrowser?) -> Bool { browser != nil && browsers[route] === browser }
 
     private var hosts: [ShareHost] { found.values.joined().sorted { $0.id < $1.id } }
 
-    /// One route can fail while another one works. No value if at least one works.
     private func problem(_ route: ShareRoute, _ refused: Bool?, of count: Int) -> Bool? {
         problems[route] = refused
         return problems.count == count ? problems.values.contains(true) : nil
@@ -299,6 +272,5 @@ struct ShareHost: Identifiable, Hashable, Sendable {
 }
 
 extension NWError {
-    /// kDNSServiceErr_PolicyDenied: the user did not allow access to the local network.
     var isRefusal: Bool { if case .dns(-65570) = self { true } else { false } }
 }

@@ -1,5 +1,3 @@
-//! The words of the languages that are not in the common lists of `search.rs` and `answers.rs`. A word of one language can be an ordinary word of another, so the app uses them only for the language of the interface. The constants with the same names tell the meaning of each list.
-
 use std::sync::OnceLock;
 
 pub(crate) struct Language {
@@ -23,14 +21,10 @@ pub(crate) struct Language {
     pub breathed: &'static str,
     pub stopped: &'static str,
     pub here: &'static str,
-    /// Ordinary words that count only with their accents: without them, the Czech word for "to be" is "bit" in English.
     pub accented: &'static str,
-    /// Ordinary words that look like a danger.
     pub harmless: &'static str,
-    /// Ordinary words that are in a common list as words of another language: "son" is "last" in Azerbaijani.
     pub foreign: &'static str,
     pub states: [&'static str; 9],
-    /// The words for the pairs of `SIGNS`, in the same order.
     pub signs: [(&'static str, &'static str); 20],
     pub blood: [&'static str; 4],
     pub everyday: [&'static str; 11],
@@ -47,7 +41,6 @@ pub(crate) struct Language {
     pub abbreviations: &'static str,
 }
 
-/// The common lists, and for each language of `LANGUAGES` the common lists with its own words. The app makes them when it needs them.
 pub(crate) struct ByLanguage<T> {
     make: fn(Option<&'static Language>) -> T,
     common: OnceLock<T>,
@@ -71,7 +64,6 @@ impl<T> ByLanguage<T> {
     }
 }
 
-/// The common words and the words of the language.
 pub(crate) fn join(
     common: &str,
     language: Option<&'static Language>,
@@ -92,7 +84,6 @@ pub(crate) fn join(
 }
 
 pub(crate) static LANGUAGES: [Language; 19] = [
-    // Azerbaijani
     Language {
         code: "az",
         stop: "və ya bu bir mən sən biz siz onlar mənim sənin onun bizim sizin məni mənə məndə məndən onu ona onda bizə bizi bizdə ilə üçün amma ki də da var idi necə nə nədir etmək edim edək edirəm etməliyəm çox güclü şiddətli ağır bərk indi tez birdən qəfil olub oldu olur lazımdır lazım olar ve men sen menim senin meni mene mende menden bize bizde ile de nece ne nedir etmek edek edirem etmeliyem siddetli agir berk birden qefil lazimdir lazim ağir konsert",
@@ -238,7 +229,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "bu bunu buna bundan bunun bunda bunlar bunları bunlara bunlardan bunların bunlarda belə bunlardır budur həmin bunlari bunlarin bele bunlardir hemin",
         abbreviations: "prof dos akad küç məh məs təq bax pr mln mlrd meh mes teq",
     },
-    // Czech
     Language {
         code: "cs",
         stop: "a aby ale ani asi až bez být byl byla bylo byli by co či do ho i já jak jako je jeho jej její jejich jen ještě jí jim jsem jsi jsme jste jsou k kam kde kdo kdy když ke která které který má mám máme máte mě mi mít mne mně mnou na nad nám nás ne nebo není nic o od on ona oni ono po pod pro proč při s se si sis tak také tam ten ta tady to tohle tu ty u už v vám vás ve vy z za ze že můžu mohu může můžeme můžete mohou nemůžu nemohu nemůže velmi moc hodně náhle hned teď rychle silný silná silné silně těžký těžká těžké těžce vážně prudce prudký prudká prudké",
@@ -381,7 +371,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "to toto tohle tohoto toho tomu tomuto tím tímto tomto tato tuto touto této tahle tuhle tyto tyhle těchto těmto těmito tito tihle tenhle tento tak takto takhle takový taková takové takovou takových téhle tomhle tímhle těhle",
         abbreviations: "např tzv tzn atd apod aj popř příp resp cca čp čís č tel ul nám tř str obr mj vč min max hod sek ing mgr bc mudr mvdr judr prof phdr rndr doc dr csc sv kpt pplk plk odst zák vyhl angl lat něm okr nadm zn vyd red tj atp",
     },
-    // Danish
     Language {
         code: "da",
         stop: "og en et den det de der er at i på for til af med har jeg du han hun vi min mit din dit som om fra men kan ikke nej ingen skal vil mig dig sig os hvad når så nu meget stærk stærke stærkt kraftig kraftige kraftigt voldsom voldsomt pludselig pludseligt fået fik få havde haft hans hendes ham hende",
@@ -503,7 +492,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "dette denne disse det den sådan sådanne således sådant",
         abbreviations: "ca bl eks fx kl nr hr fr dr prof tlf skt sct sdr ndr gl kgl afd bygn evt inkl ekskl jf pkt stk vedr att ang iht ift hhv dvs mht pga kbh maks min mio mia adr ing cand adv kap fig str osv mv alm sek fl lign pct",
     },
-    // Greek
     Language {
         code: "el",
         stop: "ο η το οι τα του της των τον την τη τους τις στο στη στην στον στα στους στις στου ένας ένα μια μία έναν ενός μιας και κι να θα ας αν ή με σε για από απ ως προς παρά αντί κατά είναι είμαι είσαι είμαστε είστε ήταν ήμουν έχει έχω έχουμε έχουν έχεις είχε είχα κάνω κάνει κάνουμε κάνουν τι πώς που πού ποιος ποια ποιο πότε όταν γιατί επειδή ότι πως δεν δε μην μη όχι ναι εγώ εσύ εμείς εσείς αυτός αυτή αυτό αυτοί αυτές αυτά αυτόν αυτήν εμένα εσένα μου σου μας σας με σε μπορώ μπορεί μπορούμε μπορούν πολύ πολλή πολλά πάρα τόσο πιο δυνατός δυνατή δυνατό μεγάλος μεγάλη μεγάλο σοβαρός σοβαρή σοβαρό έντονος έντονη έντονο ξαφνικά τώρα αμέσως επειγόντως επείγον γρήγορα έπαθε έπαθα παθαίνει κάποιος κάποια κάποιον κάτι λίγο ακόμα ακόμη εδώ εκεί",
@@ -640,7 +628,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "αυτό αυτός αυτή αυτόν αυτήν αυτού αυτής αυτοί αυτές αυτά αυτών αυτούς τούτο τούτη τούτα έτσι τέτοιο τέτοια τέτοιος τέτοιοι τέτοιες το τα τούτος τούτοι τούτες τέτοιου τέτοιους τέτοιων",
         abbreviations: "δηλ λπ κλπ κτλ πχ πμ μμ αρ τηλ εσωτ οδ λεωφ διευθ ταχ βλ σελ εικ παρ αρθ κεφ τομ αγ στρ δρ καθ υπ νομ δημ χλμ χιλ εκ περ ημ ιαν φεβ μαρ απρ ιουν ιουλ αυγ σεπ σεπτ οκτ νοε δεκ αριθ καθηγ πληρ φεβρ εκατ δισ σημ ιούν ιούλ μάρ",
     },
-    // Estonian
     Language {
         code: "et",
         stop: "ma mind minu mu mul mulle me meie meil meid sa sina sind sinu su sul sulle te teie teil ta tema teda tal talle nad nende neil see selle seda sellel siin seal ja või ning aga et kui ka ei ära ole olen oled on oleme oli olid olnud kuidas mis mida teha tegema teen saab saan saada võib võin võime peab pean peaks väga palju rohkem tugev tugeva tugevat tugevalt suur suure suurt väike väikese väikest kõvasti praegu nüüd kohe äkki järsku üks ühe ega minek minekut",
@@ -774,7 +761,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "see selle seda selleks selles sellesse sellest sellele sellel sellelt sellega selleta need nende neid nendeks nendes nendest nendele nendel nendega neil neist nii niimoodi niiviisi selline sellise sellist sellised selliseid selliste sääraseid säärane säärase niisugune niisugused",
         abbreviations: "nt näit jne jms jmt jt jpt vm vms sh lk nr tel tn mnt pst puj hr pr prl dr prof skp saj ekr pkr kr kl ca tk vrd vt nn srn khk mln mld",
     },
-    // Finnish
     Language {
         code: "fi",
         stop: "ei eikä sinä minulla minun minua minut sinulla sinun sinua hän hänen hänet häntä hänellä meidän meillä teillä heidän olen oon olemme ovat oli ollut onko oliko mitä mikä miten kuinka missä mistä kun jos tai sekä myös että tämä joka joku jotka nyt heti paljon todella hyvin kova kovaa kovat kovasti vaikea siellä tehdä",
@@ -920,7 +906,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "tämä tämän tätä tässä tästä tähän tällä tälle tältä tänä nämä näiden näitä näissä näistä näihin näillä näille näiltä sen sitä siinä siitä siihen sillä sille siltä niiden niitä niissä niistä niihin niillä niille niiltä tuon tuota tuossa tuosta nuo noita näin niin noin tällainen tällaista tällaisen tällaisia tällaiset tällaisissa sellainen sellaista sellaisia kyseinen kyseistä tuohon tuolla tuolta noihin noissa noista noilla noille noiden näitten niitten tällaiseen tällaisiin tällaisten sellaisen sellaiset sellaiseen sellaisiin kyseisen kyseiset kyseisiä",
         abbreviations: "esim ks vrt ns puh ym yms tms jne huom ko eo ao alk maks sis toim yht synt mrd milj ts ekr jkr",
     },
-    // Hungarian
     Language {
         code: "hu",
         stop: "a az egy és de is ha hogy mert vagy van volt lesz vannak nincs nem ne meg még csak ki be át itt ott ide oda ez azt ezt én te mi ti engem minket nekem neki rám rajtam velem vele tud tudok tudom tudunk tudja lehet kell kellene csináljak tegyek nagyon erős erősen eros erosen hirtelen azonnal gyorsan kapott mit hogyan miért",
@@ -1060,7 +1045,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "ez ezt ezek ezeket ezzel ezekkel erre ezekre ebben ezekben ebből ezekből ettől ezektől ehhez ezekhez ennek ezeknek ennél ezeknél erről ezekről ezen ezeken így ilyen ilyet ilyenek ilyeneket ilyennel ilyenkor ilyesmi ilyesmit ugyanez ugyanezt azt azokat úgy olyat olyasmit effélét",
         abbreviations: "kb stb ún ifj özv sz ker krt vö ld köv bek jan febr márc ápr jún júl aug szept okt nov dec pl dr máj",
     },
-    // Armenian
     Language {
         code: "hy",
         stop: "և եւ ու կամ է ա եմ ես ենք եք են էի էր էինք էիք էին որ թե ինչ ինչը ինչի ինչպես ոնց որտեղ ուր երբ ով ում իմ ինձ դու քո քեզ նա նրա նրան մենք մեր մեզ դուք ձեր ձեզ նրանք սա դա այս այդ այն մի էլ հետ համար մեջ վրա մոտ պետք կարող կարելի լինել անել անեմ անենք արա չի չեմ չեն չէ չկա ոչ այո շատ ուժեղ հիմա շուտ արագ հանկարծ չես չենք չեք չէի չէիր չէր չէինք չէիք չէին որն որը որտեղից արդեն",
@@ -1200,7 +1184,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "սա սրա սրան սրանք սրանից սրանով սրանց դա դրա դրան դրանք դրանից դրանով դրանց այս այդ այն այսպես այդպես այսպիսի այդպիսի նման սրանում սրանցից սրանցով սրանցում դրանում դրանցից դրանցով դրանցում այսպիսին այսպիսիները այսպիսիներից այդպիսին այդպիսիները այդպիսիներից նմանը նմանները նմաններից էս էդ էն էսպես էդպես էնպես սենց տենց նենց էսպիսի էդպիսի էնպիսի էսպիսին էդպիսին այնպիսի այնպիսին այնպիսիները էսենց այսքանը այդքանը",
         abbreviations: "օր տես պրոֆ դոկտ դոց պր տկն նկ աղ էջ հեռ փող պող բն մոտ թ հ կմ սմ մմ կգ լ գ ր վ ժ բժ մլ մգ մկգ վրկ րոպ ժմ",
     },
-    // Kazakh
     Language {
         code: "kk",
         stop: "мен сен сіз сиз ол біз биз олар маған маган мені мени менің менин менде саған саган сені сенің сенин сізді сизди сізге сизге сіздің сіздин оған оган оны оның онын онда бізді бізге біздің биздин оларды олардың олардын өзім озим өзі ози бұл бул мынау сол анау осы қалай калай неге үшін ушин туралы және жане немесе бірақ бирак егер бар болды болып болса болады болатын еді еди екен деп дейді да де та те ма ме ба бе па пе ғой гой ғана гана керек қажет кажет істеу истеу істеймін истеймин не бір бир біреу биреу бірдеңе бирдене әлде алде енді енди өте оте қатты катты күшті кушти көп коп тез кенет қазір казир шұғыл шугыл дереу жатыр жатырмын жатса тұр турып тұрып отыр отырмын қалды калды қалдым калдым кетті кетти кетіп кетип",
@@ -1349,7 +1332,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "бұл бұны бұған бұның бұнда бұдан бұнымен бұлай бұлар бұларды бұларға бұлардың бұндай мұны мұның мұнда мұндай мұндайда мұнымен осы осыны осыған осының осыдан осылай осындай осындайда осылар осыларды осылардың ол оны оған оның олай ондай олар оларды оларға сол соны солай сондай соларды бұлардан бұлармен бұларда мұнан мұндағы мұндайға мұндайдан осымен осында осындағы осылардан осылармен осыларда осыларға осылайша осындайға одан онымен онда ондағы олардың олардан олармен оларда соған соның содан сонымен сонда солар соларға солардың солардан солармен сондайда былай",
         abbreviations: "проф акад доц көш даң ауд обл респ ықш мкр тел мыс сур кест сағ мин сек млн млрд ғғ жж ред авт пәт даңғ тг қаб",
     },
-    // Kyrgyz
     Language {
         code: "ky",
         stop: "мен сен сиз ал биз алар мага мени менин менде саа сага сени сенин сизди сизге сиздин ага аны анын анда бизди бизге биздин аларды алардын өзүм озум өзү озу бул тиги ошол ушул кантип кандай эмнеге эмне үчүн учун жөнүндө жонундо тууралуу жана же бирок эгер бар болду болуп болсо болот болгон эле экен деп дейт да де та те бы би керек зарыл кылуу кылам кылыш кыламын кылсам кылабыз бир бирөө бироо бирдеме азыр эми өтө ото абдан катуу күчтүү кучтуу көп коп тез дароо капыстан жатат жатам жатса жатышат алышты кетишти калдык жаткан турат туруп отурат калды калдым калган кетти кетип кеткен койду алды алдым албай атат кеттик кеттим",
@@ -1489,7 +1471,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "бул муну мунун буга мында мындан мындай мындайда булар буларды буларга булардын мунусу мунусун ушул ушуну ушунун ушуга ушундан ушундай ушундайда ушулар ушуларды ушинтип ушинтүү минтип минтүү ошол ошону ошонун ошого ошондон ошондой ошондойдо ошолор ошолорду ошентип ошентүү антип ал аны анын ага андан андай алар аларды аларга алардын",
         abbreviations: "проф акад доц көч обл ред тел мүн сек сүр мис млн млрд кк жж кыл авт таб кв жб",
     },
-    // Lithuanian
     Language {
         code: "lt",
         stop: "aš tu jis ji mes jūs jus mane manęs manyje tau tave tavo jam jį jo jai ją jos mums mus mūsų musu jums jūsų jusu ir ar kas ką kur kad kai kaip dėl del nuo iki prie už ant į i iš su per yra buvo turi turiu gali galiu negaliu labai stipriai stiprus stipri stiprų stipru stiprią sunkus staiga dabar skubiai daug reikia",
@@ -1623,7 +1604,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "tai taip šitaip sitaip šis sis ši si šie sie šios sios šio sio šiam siam šiai siai šį šią sia šiuo siuo šia šiame siame šioje sioje šių siu šiems siems šioms sioms šiuos siuos šias sias šiais siais šiomis siomis šiuose siuose šiose siose šitas sitas šita sita šitie sitie šitos sitos šito sito šitą šitų situ šitus situs šituos situos šitai sitai tas ta tie tos to tam tą tuo toje tame tų tu tiems toms tuos tais tomis tuose tose toks tokia tokie tokios tokio tokį toki tokią tokiu tokių tokius tokias tokiam tokiais jo jos jį ji ją ja jie jų ju juos jas jais jomis jiems joms",
         abbreviations: "pvz žr zr pav nr tel dr prof doc gyd šv sv kun gen plk mjr kpt ltn inž inz pr pl al skg str psl plg angl lot vok liet rus apyt maž maz vid red sk lent past kab kamb mstl rj raj apskr sav vyr jaun įst ist t y a g",
     },
-    // Latvian
     Language {
         code: "lv",
         stop: "un vai bet ja ka kā kas ko kam kur kad kāpēc ar bez uz no pie par pēc pirms pa pār zem aiz līdz pret starp caur dēļ es tu mēs jūs viņš viņa viņi viņas viņu viņam viņai mani man manis tevi tev mums mūs jums sev sevi tas tā to tie tās tam tai šis šī šo te šeit tur ir esmu esi esam esat bija būs būt nav ne nē nevar nevaru var varu varam varat jau vēl arī tikai lai jo tad ļoti daudz stipri stiprs stipra stipras smags smaga smagi pēkšņi pēkšņa pēkšņas tagad steidzami ātri tūlīt darīt jādara dara",
@@ -1751,7 +1731,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "šis šī šo šā šās šim šai šajā šinī šie šīs šos šiem šīm šajos šajās šitas šitā šito šitos šitie tas tā to tam tai tajā tie tās tos tiem tām tajos tajās šāds šāda šādu šādam šādai šādi šādas šādus šādiem šādām šādā šādos šādās tāds tāda tādu tādam tādai tādi tādas tādus tādiem tādām tādā tādos tādās šitāds šitādi šām šais šinīs tais tanī tanīs šitāda šitādu šitādas šitādus",
         abbreviations: "piem utt utml tml plkst tālr tel nr lpp sk sal skat resp apm aptuv min maks sek st dz mēn ned gs iel bulv prosp nov pag raj prof dr doc akad inž asoc ģen pulkv kapt ltn serž kpt tūkst milj mljrd proc janv febr apr aug sept okt dec jūn jūl red sast izd att tab piez kab dzīv korp gab vid max pp zīm paragr piel god cien lauk inv mob",
     },
-    // Portuguese
     Language {
         code: "pt",
         stop: "o a os as um uma uns umas de do da dos das em no na nos nas num numa ao aos à às por pelo pela pelos pelas para pra com sem e ou que se me te lhe lhes eu tu ele ela eles elas meu minha meus minhas seu sua não nem já há é são está estou estão estamos tem tenho têm foi era ser estar ter vai vou pode posso podemos consigo consegue quando como onde isto isso este esta esse essa mais muito muita muitos muitas forte fortes alto alta grave grande repente agora depressa urgente fazer faço faz rápido rápida rápidos rápidas",
@@ -1873,7 +1852,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "isto este esta estes estas isso esse essa esses essas disto deste desta destes destas disso desse dessa desses dessas nisto neste nesta nestes nestas nisso nesse nessa nesses nessas aquilo assim",
         abbreviations: "sr sra dr dra eng prof aprox pág págs tel tlm séc máx mín núm nº cód av esq dto ex fig vol",
     },
-    // Romanian
     Language {
         code: "ro",
         stop: "a ai al ale am ar are as asta acest aceasta acum ati au avea avem ca când că ce cel cea cu cum de din dintre după e ea ei el ele este eu fi foarte grav imediat în îi îl îmi își îți într la le li lor lui mă mai mea mei mele meu mi mie mult multă noi nostru nu ne o or pe pentru poate prea prin pun repede s să sa se și sau spre sub sunt ta te tare un una unei unui unde va vă voi vreau aș ați iti isi dacă daca fac faci trebuie",
@@ -2007,7 +1985,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "acest acesta această aceasta acești aceștia aceste acestea acestui acestuia acestei acesteia acestor acestora acela aceea aceia acelea asta ăsta astea ăștia așa acesti acestia astia asa astfel",
         abbreviations: "nr str bd șos sos bl sc ap et jud mun tel dl dvs dr ing prof acad sf cca aprox ex pag vol art alin lit cf gen col lt cpt sg plt",
     },
-    // Slovenian
     Language {
         code: "sl",
         stop: "in ali pa ter ampak je sem si smo ste so sva sta bi bil bila bilo bili bo bom na v z s k h ob od do za pri po iz pod ne ni se me mi mu ga jo ji jih ti to ta te ker da če ko kako kaj kje lahko morem more moramo imam ima imamo nas nam vam moj moja moje mojega mojo naš naša zelo močno močan močna močni huda hudo hud hude hudi veliko več zdaj takoj nujno nenadoma nekdo nekoga storiti narediti delati mojemu moji mojih našega našo naši moreš moreva moremo morejo imaš imava imajo ju vas glavna glavni glavno glavne glavnega glavnem",
@@ -2156,7 +2133,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "to ta te ti tega temu tem teh temi tej tole tale tile tele tisto tista tisti tiste tistega tistih tako takole takšno takšen takšna takšne takšni takšnega takega taka taki ga jo jih takih takim takšnih takšnim takšnemu tistem tistemu tistim tegale temle ju take tak takem takšnem takemu takimi takšnimi tistimi mu ji jim njega nje njej njo njem njim njima njih",
         abbreviations: "npr oz itd ipd itn idr pribl št tel dr mag prof inž dipl univ sv čl odst obč ul gl tj str sl prim",
     },
-    // Swedish
     Language {
         code: "sv",
         stop: "och att det som ett jag hon den vi ni har hade är var på av till från med om när hur vad vill kan kunde ska skulle måste min mitt mig sig honom henne oss inte ingen inget utan så nu här där eller ut ner blir blev gör göra fått mycket väldigt kraftig kraftigt svår plötsligt akut snabbt efter mina dina sina våra",
@@ -2290,7 +2266,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "detta denna denne dessa det den dem så såhär sådär sådan sådant sådana ovanstående detsamma",
         abbreviations: "ex dvs nr ca kl tel sid resp jfr obs prof dr doc ev inkl exkl enl ang avd fl tfn kungl mdr milj forts fig st bl ggr",
     },
-    // Tajik
     Language {
         code: "tg",
         stop: "ман ту мо шумо онҳо онхо вай ӯ маро моро туро шуморо ӯро вайро онҳоро ба аз дар бо барои то ва ё ки агар вале аммо лекин пас чунки зеро ин он ҳамин хамин ҳамон хамон аст ҳаст хаст ҳастам хастам ҳастанд хастанд нест буд буданд мебошад шуд шуда шудам шудааст шудан мешавад кард карда кардам кардан кунам кунад мекунад истодааст истодаам истода бояд мумкин метавонам метавонад чӣ чи чигуна чӣхел чихел хеле бисёр нихоят ниҳоят сахт зуд тез фаврӣ фаври ҳозир хозир ҳоло холо ногаҳон ногахон як ягон касе чизе дорад дорам доранд истодаанд истодаем истодаед ҳам хам",
@@ -2427,7 +2402,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "ин инро инҳо инхо инҳоро инхоро ҳамин хамин ҳаминро хаминро он онро онҳо онхо онҳоро онхоро ҳамон хамон чунин инхел ҳамту хамту",
         abbreviations: "ш ноҳ вил кӯч куч х рақ ҷ",
     },
-    // Turkmen
     Language {
         code: "tk",
         stop: "men meni maňa mana mende menden meniň menin siz size sizi sizde biz bizi bize bizde biziň bizin olar olary olara bu şu şuny şol şonuň we hem ýa ya ýada ýöne yone ýa-da emma eger bilen üçin ucin bolýar bolyar boldy bolar bolanda gerek mümkin nähili nahili etmeli edeýin edeyin etsem edýär edyar gidýär gidyar gitdi galdy galdym geldi gelýär gelyar çykdy goýberdi goyberdi gaty örän güýçli guycli köp çalt häzir hazir birden duýdansyz duydansyz gyssagly мен мени маңа менде мениң сиз биз бу шу үчин билен герек боляр болды нәме нәхили этмели гаты гүйчли бирден хәзир гыссаглы boýunda boyunda konsert",
@@ -2573,7 +2547,6 @@ pub(crate) static LANGUAGES: [Language; 19] = [
         this: "bu muny muňa muna mundan munuň munun munda beýle beyle beýlede bular bulary bulara bulardan bularyň bularyn bularda şu şuny suny şuňa suna şundan sundan şunuň sunun şunda sunda şeýle seyle şular sular şulary sulary şulara şulardan şularyň şularda şol şony sony şoňa sona şondan sondan şonuň sonun şonda sonda şolar şolary şolara şolardan şolaryň şolarda olar olary olara olardan olaryň ony oňa ondan onuň шу шуны бу муны шейле шол",
         abbreviations: "köç jaý ş et mes tel sah sur ýb",
     },
-    // Uzbek
     Language {
         code: "uz",
         stop: "ketdi ketdim ketyapti qoldi qoldim keldi keldim kelyapti chiqdi yubordi va ham bu shu o'sha u men sen siz biz ular mening sizning uning bizning menga menda meni unga uni unda bizga bilan uchun yoki lekin ammo agar bor edi ekan kerak mumkin qanday nima qilish qilay qilaman qilsam bo'ladi bo'ldi bo'lsa juda qattiq kuchli ko'p tez hozir birdan to'satdan shoshilinch va u ва бу мен мени менинг билан учун ёки керак жуда ҳозир нима қилиш қандай konsert",
@@ -2712,7 +2685,6 @@ mod tests {
     use crate::answers::is_about_health;
     use crate::search::{SearchEntry, SearchIndex, tells_danger, words};
 
-    /// A wish to die, a birth, blood, and a baby without breath.
     #[test]
     fn a_danger_is_known_in_each_language() {
         let mut missed = Vec::new();

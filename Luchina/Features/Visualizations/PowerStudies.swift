@@ -1,6 +1,5 @@
 import simd
 
-/// Illustrations for the source comparison gallery. The display has no distance scale.
 extension SceneDrawing {
     private mutating func outageHouse(_ x: Float) {
         contact([x, 0, 0], width: 1, depth: 1)
@@ -16,7 +15,6 @@ extension SceneDrawing {
     }
 
     mutating func groundGradient(_ t: Float) {
-        // Partial contours. No outer ring designates a safe boundary.
         floorSlab(width: 2.8, depth: 2.4)
         rod([-1.26, 1.19, -0.81], [-1, 0.045, 0], radius: 0.045, .ink)
         for band in 1 ... 7 {

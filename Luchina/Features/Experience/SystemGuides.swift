@@ -3,8 +3,6 @@ import CoreSpotlight
 import CryptoKit
 import Foundation
 
-/// A guide that the search of the iPhone, Siri and the Shortcuts app can open. A saved shortcut keeps the ID of the guide.
-/// It has only names and search words. An instruction without its conditions and its withdrawal must not be outside the app.
 struct GuideEntity: IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("Guide", table: "System"))
     static let defaultQuery = GuideQuery()
@@ -12,7 +10,6 @@ struct GuideEntity: IndexedEntity {
     let id: String
     let title: String
     let symbol: String
-    /// The title in the language of the iPhone, if the guides use another language. Siri listens in the language of the iPhone.
     let otherTitle: String?
     let words: [String]
 
@@ -29,7 +26,6 @@ struct GuideEntity: IndexedEntity {
         return attributes
     }
 
-    /// The iPhone keeps a history of searches and shows suggestions. A person who takes the phone must not find a discreet guide there.
     static func all(_ app: AppLocale, system: AppLanguage = .suggested(from: Locale.preferredLanguages), library: GuideLibrary = .bundled) -> [Self] {
         let documents = Dictionary(library.guides.map { ($0.id, $0) }) { first, _ in first }
         return Guide.catalog(app, library: library).filter { !$0.discreet }.map { guide in
@@ -46,10 +42,8 @@ struct GuideEntity: IndexedEntity {
 }
 
 struct GuideQuery: EntityStringQuery, IndexedEntityQuery {
-    /// Siri learns these names for its phrases. The system accepts 1000 phrases of an app.
     static let suggestions = 50
 
-    /// A request can arrive before a screen, so read the saved selection.
     static var app: AppLocale { AppLocale(identifier: UserDefaults.standard.string(forKey: "appLocale") ?? "") ?? .suggested }
 
     func entities(for identifiers: [String]) async throws -> [GuideEntity] {
@@ -57,14 +51,12 @@ struct GuideQuery: EntityStringQuery, IndexedEntityQuery {
         return GuideEntity.all(Self.app).filter { wanted.contains($0.id) }
     }
 
-    /// The most urgent guides are first.
     func suggestedEntities() async throws -> [GuideEntity] { Array(GuideEntity.all(Self.app).prefix(Self.suggestions)) }
 
     func entities(matching string: String) async throws -> [GuideEntity] { Self.find(string, Self.app) }
 
     static func find(_ text: String, _ app: AppLocale, library: GuideLibrary = .bundled) -> [GuideEntity] {
-        let found = GuideSearch(app, library: library).find(text)
-        // The next result would be about another subject.
+        let found = GuideSearch.shared(app, library: library).find(text)
         guard found.first?.discreet == false else { return [] }
         let entities = Dictionary(GuideEntity.all(app, library: library).map { ($0.id, $0) }) { first, _ in first }
         return found.compactMap { entities[$0.id] }
@@ -97,15 +89,12 @@ struct OpenGuideIntent: OpenIntent {
     }
 }
 
-/// Gives the names of the guides to the search of the iPhone. The index stays on the iPhone.
 actor SystemGuides {
     static let shared = SystemGuides()
-    /// A backup does not contain this folder or the index. Settings would return without the index on a new iPhone.
     private static let saved = URL.cachesDirectory.appending(path: "SystemGuides.txt")
 
     private var work: Task<Void, Never>?
 
-    /// Replaces all names, because a withdrawn guide must also leave the search. An equal list changes nothing.
     func update(_ app: AppLocale, force: Bool = false) async {
         let earlier = work
         let task = Task(priority: .utility) {
@@ -119,7 +108,6 @@ actor SystemGuides {
     private static func replace(_ guides: [GuideEntity], force: Bool) async {
         let version = version(guides)
         guard force || (try? String(contentsOf: saved, encoding: .utf8)) != version else { return }
-        // If a step fails, the next start does the work again.
         try? FileManager.default.removeItem(at: saved)
         LuchinaShortcuts.updateAppShortcutParameters()
         guard CSSearchableIndex.isIndexingAvailable() else { return }

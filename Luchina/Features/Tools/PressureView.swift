@@ -12,13 +12,11 @@ extension Tool {
     )
 }
 
-/// Keeps one reading for each 10 minutes of the last 24 hours. The readings have no position.
 struct PressureLog {
     static let key = "pressureReadings"
     let defaults: UserDefaults
 
     func readings(at now: Date) -> [PressureReading] {
-        // A clock change can put a reading in the future.
         (defaults.array(forKey: Self.key) as? [[Double]] ?? []).compactMap { entry in
             guard entry.count == 2, (0 ... 86400).contains(now.timeIntervalSince1970 - entry[0]) else { return nil }
             return PressureReading(time: entry[0], hpa: entry[1])
@@ -70,7 +68,6 @@ final class PressureSensor {
         altimeter.startRelativeAltitudeUpdates(to: .main) { [weak self] data, _ in
             let hpa = data.map { $0.pressure.doubleValue * 10 }
             MainActor.assumeIsolated {
-                // An update can arrive after stop().
                 guard let self, self.altimeter != nil else { return }
                 if let hpa { self.record(hpa, at: .now) } else { self.fail() }
             }

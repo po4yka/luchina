@@ -17,7 +17,6 @@ struct RoomTests {
         #expect((living.size - FloorPoint(x: 5, y: 4)).length < 0.01 && (bedroom.size - FloorPoint(x: 3, y: 4)).length < 0.01)
         #expect((bedroom.origin - living.origin - FloorPoint(x: 5, y: 0)).length < 0.01)
         #expect(living.walls.count == 4 && living.openings.count == 3 && living.items.map(\.kind) == [.sofa, .storage, .television])
-        // The floor is below the start of the camera, but the heights start at the floor.
         let window = try #require(living.surfaces.first { $0.kind == .window })
         #expect(abs(window.elevation - 1.5) < 0.01 && window.wall == living.walls.first?.id)
         #expect((window.center - FloorPoint(x: 2, y: 0)).length < 0.01)
@@ -52,16 +51,13 @@ struct RoomTests {
         room.surfaces.append(ScannedRoom.opening(.window, on: room.walls[1], distance: 9, width: 1))
         #expect((room.openings[1].center - FloorPoint(x: 4, y: 2.5)).length < 0.001)
         let (door, window) = (room.openings[0].id, room.openings[1].id)
-        // The right wall moves, and a new corner on the left moves the start of the room.
         let shift = room.redraw([FloorPoint(x: -1, y: 0), FloorPoint(x: 3, y: 0), FloorPoint(x: 3, y: 3), FloorPoint(x: -1, y: 3)])
         #expect(shift == FloorPoint(x: -1, y: 0) && room.openings.map(\.id) == [door, window])
         #expect(room.openings[0].center == FloorPoint(x: 2, y: 0) && room.openings[0].wall == room.walls[0].id && room.valid)
         #expect(room.openings[1].center == FloorPoint(x: 4, y: 2.5) && room.openings[1].wall == room.walls[1].id)
-        // A new corner divides the wall below the door. The door goes to the nearest part.
         let corners = [FloorPoint(x: 0, y: 0), FloorPoint(x: 2, y: 0), FloorPoint(x: 4, y: 0), FloorPoint(x: 4, y: 3), FloorPoint(x: 0, y: 3)]
         _ = room.redraw(corners)
         #expect(room.openings.map(\.id) == [door, window] && room.valid && abs(room.openings[0].center.y) < 0.001)
-        // The right wall is now shorter than the window.
         _ = room.redraw([corners[0], corners[1], corners[2], FloorPoint(x: 4, y: 0.5), corners[4]])
         #expect(room.openings.map(\.id) == [door])
         var scanned = try #require(ScannedRoom.samples.first)
@@ -93,7 +89,6 @@ struct RoomTests {
         #expect(payload.range(of: Data(room.name.utf8)) == nil)
         let backup = try PlanBackup(plan)
         #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan.rooms == [room])
-        // An older app does not know the rooms, so it must not get them in an older envelope.
         let relabeled = try String(decoding: JSONEncoder().encode(PlanSnapshot(plan: plan)), as: UTF8.self).replacingOccurrences(of: #""version":8"#, with: #""version":7"#)
         #expect(throws: (any Error).self) { try JSONDecoder().decode(PlanSnapshot.self, from: Data(relabeled.utf8)) }
     }
@@ -165,7 +160,6 @@ struct RoomTests {
         scan.finishRoom()
         scan.receive(RoomParts.sampleWalk[1])
         #expect(scan.rooms.count == 2 && Set(scan.rooms.map(\.space)).count == 2)
-        // A late answer of the camera changes nothing.
         scan.fail(.other)
         #expect(scan.stage == .found)
     }

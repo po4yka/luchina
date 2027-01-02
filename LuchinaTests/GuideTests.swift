@@ -89,7 +89,6 @@ private func recordedContent(_ data: Data) throws -> String {
     }
 }
 
-/// `scripts/verify-guides.py` calculates the recorded code from the source files. The app must calculate the same code.
 @Test func `the app and the verifier use the same content code`() throws {
     let reviews = GuideLibrary.read("Guides/Reviews")
     #expect(Set(reviews.keys) == Set(GuideLibrary.bundledFiles.keys).subtracting(GuideLibrary.appGuides))
@@ -118,7 +117,6 @@ private func recordedContent(_ data: Data) throws -> String {
 func `every guide is in the list and in the search unless its version is withdrawn`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let shown = Set(Guide.catalog(app).map(\.id))
-    // Reuse one index per region. A new index for each text took more than two minutes.
     let search = GuideSearch(app)
     let worldwide = GuideSearch(AppLocale(language: language, region: AppLocale.worldwide))
     let withdrawn = try GuideWithdrawals.read(GuideLibrary.bundledWithdrawals)
@@ -127,7 +125,6 @@ func `every guide is in the list and in the search unless its version is withdra
         #expect(guide.medical)
         let isCurrent = !withdrawn.contains(id, guide.version)
         #expect(shown.contains(id) == isCurrent, "\(id)")
-        // The English source and the text on screen must both find the same guide.
         for queryLanguage in language == .english ? [language] : [language, .english] {
             let item = Guide(guide, queryLanguage, region: app.region)
             #expect(item.language == queryLanguage, "\(id)")
@@ -171,14 +168,12 @@ func `every guide is in the list and in the search unless its version is withdra
     #expect(throws: (any Error).self) { try guide("true") }
 }
 
-/// A change of the text for discreet guides must not cancel the checks of the other guides.
 @Test func `only a discreet guide includes the discreet text in its code`() throws {
     let changed = GuideReview.discreetInterface + Data("x".utf8)
     for (id, data) in GuideLibrary.bundledFiles {
         let isDiscreet = try GuideDocument.load(data, id: id, bundled: true).discreet == true
         #expect((GuideReview.content(data) != GuideReview.content(data, discreet: changed)) == isDiscreet, "\(id)")
     }
-    // The first 16 hexadecimal digits of SHA-256, as in `verify-guides.py`.
     for (file, expected) in [(#"{"discreet":true}"#, "80fdb7414cf2006a"), (#"{"discreet":false}"#, "2d18167492827145")] {
         #expect(GuideReview.content(Data(file.utf8), interface: Data("a".utf8), discreet: Data("b".utf8)) == expected)
     }
@@ -204,7 +199,6 @@ func `every guide is in the list and in the search unless its version is withdra
     #expect(!ids("[2]").contains("meeting-point"))
     #expect(ids("[2]").contains("share-status"))
     #expect(ids("[3]").contains("meeting-point"))
-    // An unreadable list must not show a guide that it can withdraw. The emergency call stays available.
     let library = GuideLibrary(files: files, withdrawals: Data("{".utf8))
     #expect(library.guides.isEmpty)
     #expect(Guide.catalog(AppLocale(language: .russian, region: "GE"), library: library).map(\.id) == ["emergency-call"])
@@ -234,16 +228,13 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     let app = AppLocale(language: language, region: "GE")
     let list = Guide.catalog(app, library: library).filter { $0.id != "emergency-call" }
     let urgent = list.prefix { $0.urgency == .immediate }.map(\.id)
-    // A new urgent guide needs a place in the order.
     #expect(urgent == GuideLibrary.urgentOrder)
     #expect(Set(list.map(\.id)) == Set(library.guides.map(\.id)))
     #expect(!list.dropFirst(urgent.count).contains { $0.urgency == .immediate })
     let found = Guide.matching(language == .russian ? "дыхание" : "breathing", in: app, library: library).filter { $0.urgency == .immediate && $0.id != "emergency-call" }.map(\.id)
-    // The best match is first, so the order of the list is not important here.
     #expect(found.count > 2)
 }
 
-/// These numbers come from the sources. Keep them separate from the guide files.
 @Test(arguments: [
     ("maternal-emergency", ["period": 1, "fever": 38, "drink": 8, "food": 24]),
     ("ketoacidosis", ["blood": 3, "urine": 2, "risk": 1.6, "min": 0.6, "max": 1.5, "again": 2]),
@@ -484,7 +475,6 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
     }
 }
 
-/// Returns the start of each click in frames.
 private func clicks(_ samples: UnsafeBufferPointer<Float>, offset: Int, last: inout Int, gap: Int) -> [Int] {
     var found: [Int] = []
     for (index, sample) in samples.enumerated() where abs(sample) > 0.05 {
@@ -544,8 +534,6 @@ private func beatDates(from start: Date) -> [Date] {
         .prefix { $0.timeIntervalSince(start) < 120 - 0.001 }
 }
 
-/// Runs only on request because it needs two minutes and an audio output:
-/// `TEST_RUNNER_MEASURE_RHYTHM=1 xcodebuild ... -only-testing:LuchinaTests test`
 @Test(.enabled(if: ProcessInfo.processInfo.environment["MEASURE_RHYTHM"] != nil))
 @SoundActor func `the live rhythm keeps its rate for two minutes`() async throws {
     let sound = RhythmSound()
@@ -610,14 +598,12 @@ private final class ClickRecorder: @unchecked Sendable {
     #expect(!session.hidden)
 }
 
-/// Replaces the audio hardware.
 @SoundActor private final class RhythmSpeaker {
     var plays: [TimeInterval] = []
     var fails = false
     var silenced = 0
     var sounding = false
     nonisolated let gate = DispatchSemaphore(value: 0)
-    /// The main actor reads this while the audio queue is blocked.
     nonisolated let slowStarts = Mutex(0)
     nonisolated init() {}
 
@@ -648,7 +634,6 @@ private final class ClickRecorder: @unchecked Sendable {
 
 @Test(.timeLimit(.minutes(1))) @MainActor func `a guide without a voice stays silent and clears the message on stop`() async {
     let reader = GuideReader()
-    // The language code zxx identifies content without a spoken language.
     await reader.read("Test", language: "zxx").value
     #expect(!reader.active)
     #expect(reader.voiceUnavailable)
@@ -673,7 +658,6 @@ private final class ClickRecorder: @unchecked Sendable {
     rhythm.start(rate: 110)
     rhythm.stop()
     #expect(rhythm.started == nil && ContinuousClock.now - begin < .milliseconds(500))
-    // Only the first start reached the audio before its stop.
     speaker.gate.signal()
     for _ in 0 ..< 100 where await speaker.silenced < 2 { try await Task.sleep(for: .milliseconds(20)) }
     #expect(await speaker.silenced == 2)
@@ -732,7 +716,6 @@ private final class ClickRecorder: @unchecked Sendable {
     rhythm.resumeSound()
     try await wait { !rhythm.isSilent }
     #expect(rhythm.started == started)
-    // The sound joins the first beat again, so it stays with the visible beat.
     let plays = await speaker.plays
     #expect(plays.count == 3 && Set(plays).count == 1)
     rhythm.stop()
@@ -748,7 +731,7 @@ func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
     #expect(guide.steps[0].spoken.hasPrefix(guide.steps[0].text))
     var reader = OpenGuide(guide: guide)
     #expect(!reader.canAdvance)
-    reader.advance(to: 6) // The second step of the vehicle path cannot bypass the choice.
+    reader.advance(to: 6)
     #expect(reader.step == 0)
     reader.advance(to: 5)
     #expect(!reader.canAdvance)
@@ -777,7 +760,6 @@ func incidentChoicesFollowOnlyTheSelectedPath(_ language: AppLanguage) throws {
     var steps = try #require(file["steps"] as? [[String: Any]])
     var choices = try #require(steps[0]["choices"] as? [[String: Any]])
     for invalid in [0, 1, 6, steps.count + 1] {
-        // Only this choice leads to the pedestrian path. Two choices lead to the emergency exit.
         choices[2]["step"] = invalid
         steps[0]["choices"] = choices
         file["steps"] = steps
@@ -1110,7 +1092,7 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
             var place = OpenGuide(guide: guide)
             place.advance(to: instruction)
             try #require(place.step == instruction)
-            for destination in [4, 5, 6] { // Wait inside, request rescue or report to the assembly point.
+            for destination in [4, 5, 6] {
                 place.advance(to: destination)
                 #expect(place.step == destination)
                 #expect(!place.canAdvance)
@@ -1132,7 +1114,6 @@ func warningComesBeforeEverySpokenInstruction(_ language: AppLanguage) throws {
     @Test(arguments: AppLanguage.allCases)
     func cookingEndsOnTheSelectedEmergencyPath(_ language: AppLanguage) throws {
         let guide = Guide(try load("cook-without-power"), language)
-        // Follow displayed step numbers. Neither an alarm nor a fire can lead back to cooking.
         for route in [[1, 11], [1, 10], [1, 9, 10], [1, 2, 3, 10], [1, 2, 3, 9, 10], [1, 2, 3, 4, 11],
                       [1, 2, 3, 4, 5, 6, 11], [1, 2, 3, 4, 5, 6, 7, 8]] {
             var place = OpenGuide(guide: guide)

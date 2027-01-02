@@ -16,7 +16,6 @@ extension MedicalCard.Field {
     }
 }
 
-/// The public view. It shows only the text of the user.
 struct MedicalCardView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
@@ -44,7 +43,6 @@ struct MedicalCardView: View {
     }
 }
 
-/// Entry on Now. It exists only while the card is on.
 struct MedicalCardLink: View {
     @Environment(\.appLocale) private var app
 
@@ -120,7 +118,6 @@ struct MedicalCardEditor: View {
         .navigationBarTitleDisplayMode(.inline)
         .overlay { if phase != .active { PrivacyCover() } }
         .onChange(of: phase) { _, next in
-            // Text that is not on the card is private. The settings stay open after a lock.
             if next == .background { draft = store.card ?? MedicalCard() }
         }
         .onAppear {
@@ -143,14 +140,12 @@ struct MedicalCardEditor: View {
         do {
             return try await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: app.text("Change the medical card", table: "MedicalCard"))
         } catch {
-            // Without a passcode, the iPhone cannot tell who the owner is.
             return (error as? LAError)?.code == .passcodeNotSet
         }
     }
 
     private func change(_ edit: @escaping () throws -> Void) {
         Task {
-            // Anyone can read the card. Only the owner can change it.
             guard await isOwner() else { return }
             do { try edit() } catch { failed = true }
         }

@@ -3,7 +3,6 @@ import PhotosUI
 import SwiftUI
 
 extension BelongingPhoto {
-    /// Says if the date comes from the photo or from this iPhone.
     func dateText(_ app: AppLocale) -> String {
         taken.map { app.text("Taken \(app.timestamp($0))", table: "Belongings") } ?? app.text("Added \(app.timestamp(added))", table: "Belongings")
     }
@@ -23,18 +22,15 @@ extension AppLocale {
     }
 }
 
-/// The photos of a form. New photos stay in memory until the user saves the form.
 struct PhotoDraft: Equatable {
     var photos: [BelongingPhoto]
     private(set) var fresh: [UUID: Data] = [:]
-    /// Imports that still run. The form cannot save before they end.
     var loading = 0
 
     init(_ photos: [BelongingPhoto]) { self.photos = photos }
 
     func photos(_ role: BelongingPhoto.Role) -> [BelongingPhoto] { photos.filter { $0.role == role } }
 
-    /// Checks all limits together with the saved photos of the other rooms and things.
     mutating func add(_ photo: PreparedPhoto, role: BelongingPhoto.Role, saved: BelongingsRecord, at date: Date = .now) throws {
         guard photos(role).count < BelongingPhoto.groupLimit else { throw BelongingPhoto.Problem.tooMany }
         let new = BelongingPhoto(photo, role: role, at: date)
@@ -55,7 +51,6 @@ struct PhotoDraft: Equatable {
     }
 }
 
-/// Opens one photo when it is visible and releases it after that.
 struct RecordImage: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -96,7 +91,6 @@ struct PhotoToShow: Identifiable {
     let label: String
 }
 
-/// Takes a photo or loads photos from the library, one after the other.
 struct PhotoSource: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -126,14 +120,12 @@ struct PhotoSource: View {
                 Label(app.text("Choose photo"), systemImage: "photo")
             }
             .accessibilityIdentifier(id + ".choose")
-            // A group applies a modifier to each of its rows, so one row has the sheet, the alert and the import.
             .onChange(of: selection) { _, items in
                 guard !items.isEmpty else { return }
                 selection = []
                 load {
                     for item in items {
                         guard session.household != nil else { return }
-                        // An unreadable photo gives the message of the form.
                         await add((try? item.loadTransferable(type: Data.self)) ?? Data(), nil)
                     }
                 }
@@ -151,7 +143,6 @@ struct PhotoSource: View {
             }
             .alert(app.text("Camera unavailable. Choose a photo or enter the details manually."), isPresented: $cameraError) { Button(app.text("OK")) {} }
             #if DEBUG && targetEnvironment(simulator)
-            // The system picker is outside the app, so the interface tests use a synthetic photo.
             if Vault.usesTestStore {
                 Button("Synthetic photo") { load { await add(Self.synthetic, nil) } }.accessibilityIdentifier(id + ".synthetic")
             }
@@ -184,7 +175,6 @@ struct PhotoSource: View {
     #endif
 }
 
-/// The photos of one role in a form.
 struct PhotoSection: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
