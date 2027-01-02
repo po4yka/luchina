@@ -236,6 +236,9 @@ extension SceneTint {
         case "notex":
             texture = nil
             surface.roughness = .init(scale: surface.roughness.scale, texture: nil)
+        case "even":
+            texture = texture ?? SurfaceMaps.white
+            surface.roughness.texture = surface.roughness.texture ?? SurfaceMaps.white.map { .init($0) }
         case "slots", "maps":
             texture = texture ?? SurfaceMaps.white
             if surface.roughness.texture == nil {
