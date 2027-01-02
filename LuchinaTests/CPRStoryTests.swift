@@ -227,6 +227,18 @@ import Testing
         }
     }
 
+    /// On a virtual machine, a mesh that bends stops the app.
+    @Test(arguments: [false, true]) @MainActor func aMeshThatDoesNotBendKeepsOnlyTheSurface(bare: Bool) async throws {
+        let source = try await SceneBody.load(.patient), full = try SceneBody.mesh(source, bareChest: bare)
+        let mesh = try SceneBody.mesh(source, bareChest: bare, bends: false), body = try SceneBody(source, mesh: mesh)
+        func parts(_ mesh: MeshResource) -> [MeshResource.Part] { mesh.contents.models.flatMap { Array($0.parts) } }
+        #expect(mesh.contents.skeletons.isEmpty && body.shapeNames.isEmpty)
+        #expect(parts(mesh).allSatisfy { $0.jointInfluences == nil && $0.skeletonID == nil && $0.blendShapeNames.isEmpty })
+        #expect(parts(mesh).map(\.materialIndex) == parts(full).map(\.materialIndex))
+        #expect(parts(mesh).map(\.positions.count) == parts(full).map(\.positions.count))
+        body.pose(SceneDrawing.Figure(ScenePerson(look: .patient, pose: CPRPoses.patient())))
+    }
+
     @Test(arguments: scenes) func theHighlightKeepsTheHelperApartFromThePatient(_ scene: VisualScene) {
         let acting = SceneLayout(scene).actingPeople, looks = Set(people(scene, 0).enumerated().filter { acting.contains($0.offset) }.map(\.element.person.look))
         #expect(looks.contains(.helper))

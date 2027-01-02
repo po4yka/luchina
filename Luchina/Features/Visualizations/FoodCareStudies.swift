@@ -113,8 +113,10 @@ extension SceneDrawing {
                 box(c + [0, 0.12, s * 0.46], [0.68, 0.22, 0.025], .glass)
             }
             let start = 0.1 + 0.26 * n, fill = phase(t, start + 0.1, start + 0.24)
+            // A thinner layer gets a smaller corner radius, and then each frame needs a new mesh.
+            let layer = max(0.01, 0.12 * fill)
             group(visible: fill > 0.01) { d in
-                d.box(c + [0, 0.036 + 0.06 * fill, 0], [0.63, 0.12 * fill, 0.88], .gold, radius: 0.004)
+                d.box(c + [0, 0.036 + layer / 2, 0], [0.63, layer, 0.88], .gold, radius: 0.004)
             }
             for k in 0 ..< 3 {
                 let move = phase(t, start + 0.02 * Float(k), start + 0.14 + 0.03 * Float(k))

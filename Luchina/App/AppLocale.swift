@@ -54,7 +54,7 @@ enum AppLanguage: String, CaseIterable, Codable {
     }
 }
 
-struct AppLocale: Equatable, Codable {
+struct AppLocale: Hashable, Codable {
     static let worldwide = "001"
     static let regions = Locale.Region.isoRegions.map(\.identifier).filter {
         $0.count == 2 && $0.allSatisfy(\.isLetter)

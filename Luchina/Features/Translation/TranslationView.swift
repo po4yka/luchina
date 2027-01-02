@@ -331,7 +331,7 @@ struct TranslatedText: View {
         .task(id: language) {
             voice = nil
             isVoiceKnown = false
-            let found = await Task.detached { [language] in PhraseSpeaker.voice(for: language) }.value
+            let found = await PhraseSpeaker.voice(for: language)
             guard !Task.isCancelled else { return }
             voice = found
             isVoiceKnown = true
