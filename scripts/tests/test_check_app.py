@@ -30,6 +30,10 @@ class CheckAppTests(unittest.TestCase):
             "GuideWithdrawalTests": "SearchTests.swift",
             "GuideTranslationTests": "GuideTranslationTests.swift",
             "AnswerFinderTests": "AnswerTests.swift",
+            "RegionalCoverageTests": "RegionalTests.swift",
+            "GuideTopicsTests": "GuideTopicsTests.swift",
+            "FireGuideTests": "GuideTests.swift",
+            "WeatherGuideTests": "GuideTests.swift",
         }
         for name, file in suites.items():
             source = (root / "LuchinaTests" / file).read_text()
@@ -56,9 +60,12 @@ class CheckAppTests(unittest.TestCase):
         self.assertEqual(self.selected("all"), self.tests)
         self.assertEqual(self.selected("unit"), {"LuchinaTests"})
         self.assertEqual(self.selected("guide-search"), {"LuchinaTests/GuideSearchTests"})
-        self.assertEqual(self.selected("guide-withdrawals"), {"LuchinaTests/GuideWithdrawalTests"})
+        self.assertEqual(self.selected("guide-withdrawals"), {
+            "LuchinaTests/GuideWithdrawalTests", "LuchinaTests/RegionalCoverageTests",
+        })
         self.assertEqual(self.selected("guide-content"), {
-            "LuchinaTests/GuideTranslationTests", "LuchinaTests/AnswerFinderTests",
+            "LuchinaTests/GuideTranslationTests", "LuchinaTests/AnswerFinderTests", "LuchinaTests/GuideTopicsTests",
+            "LuchinaTests/FireGuideTests", "LuchinaTests/WeatherGuideTests",
         })
         self.assertEqual(self.selected("fast"), self.selected("unit") | {
             "LuchinaUITests/AccessTests/testUrgentBeforeSetup",

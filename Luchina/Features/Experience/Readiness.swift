@@ -36,10 +36,8 @@ struct ReadinessLine: Identifiable, Equatable {
 
     /// Asks the system for all voices, which can take time.
     nonisolated static func installedVoices() async -> Set<String> {
-        await Task.detached {
-            Set(AVSpeechSynthesisVoice.speechVoices().filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
-                .compactMap { Locale.Language(identifier: $0.language).languageCode?.identifier })
-        }.value
+        Set(await VoiceActor.installed().filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
+            .compactMap { Locale.Language(identifier: $0.language).languageCode?.identifier })
     }
 
     static func current(plan: Household?, voices: Set<String>?, app: AppLocale) -> Self {
