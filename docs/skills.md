@@ -28,9 +28,9 @@ These files support development. They do not belong in the application target.
 | `delete-comment` | 1.0.0 | Luchina | [Remove comments and record decisions](../.agents/skills/delete-comment/SKILL.md) |
 | `ios-build-test` | 1.0.1 | Luchina | [Build the app and run selected tests](../.agents/skills/ios-build-test/SKILL.md) |
 | `ios-accessibility` | 1.0.1 | Luchina | [Check VoiceOver and accessible controls](../.agents/skills/ios-accessibility/SKILL.md) |
-| `ios-privacy` | 1.0.1 | Luchina | [Check what leaves the screen or device](../.agents/skills/ios-privacy/SKILL.md) |
+| `ios-privacy` | 1.1.0 | Luchina | [Check what leaves the screen or device](../.agents/skills/ios-privacy/SKILL.md) |
 | `ios-ui-stress-test` | 1.0.1 | Luchina | [Stress layout, inputs and state transitions](../.agents/skills/ios-ui-stress-test/SKILL.md) |
-| `offline-first` | 1.0.1 | Luchina | [Check offline access and manual network probes](../.agents/skills/offline-first/SKILL.md) |
+| `offline-first` | 1.1.0 | Luchina | [Check offline access and manual network probes](../.agents/skills/offline-first/SKILL.md) |
 | `emergency-ux` | 1.0.1 | Luchina | [Exercise the urgent path while locked](../.agents/skills/emergency-ux/SKILL.md) |
 | `safety-critical-content` | 1.1.3 | Luchina | [Verify the sources and wording of safety instructions](../.agents/skills/safety-critical-content/SKILL.md) |
 | `secure-local-storage` | 1.0.1 | Luchina | [Review encrypted storage and recovery](../.agents/skills/secure-local-storage/SKILL.md) |

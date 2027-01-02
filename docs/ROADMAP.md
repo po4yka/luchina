@@ -359,6 +359,62 @@ Georgia is the [pilot](TRAVEL.md). A Russian speaker in Georgia must be able to 
 
 Use the [package manager](PACKAGES.md) for signed data and models. Keep executable code in the app. Check download, pause, recovery, removal, changed versions, missing voices and low storage. The owner signs and publishes packages separately. Record package availability, simulator results and device evidence separately.
 
+## Situation awareness and household resilience
+
+These items come from the planning note of the owner of 2 January 2027 and a comparison with the code on the same day. No item is complete. The priorities and sizes (S, M, L) come from the note. A dash means that the note gives no value. The sizes are not time estimates. The external services in this section are candidates: their access, terms, coverage and licenses are not checked. Each feature that gets their data must follow the [rules for public sources](SPECIFICATION.md#public-sources) and [ADR 0005](adr/0005-public-sources.md).
+
+### Household tools
+
+| ID | Priority | Size | Work and acceptance | Already in the app |
+| --- | --- | --- | --- | --- |
+| LUC-103 | P1 | S/M | **Help card.** Open one screen with one tap. Show the location that the user confirmed, coordinates, a landmark, the floor and a short description of the situation. Show all in large text in the local language, with a text to dictate. Never delay a call or promise that help arrives. | Location after a tap, large translated text, phrasebook |
+| LUC-104 | P1 | S | **Geo Inspector.** Convert coordinates and full Plus Codes offline. Read them from text and QR codes, and show the point on a downloaded map. Refuse an ambiguous value. | Decimal coordinates, points on the map, QR camera |
+| LUC-105 | P1 | S | **Link and QR Inspector.** Examine a link without opening it. Show the actual domain, similar characters from other scripts, a match with a local list of official sites and visible warning signs. Offer a request for the domain registration (RDAP) only after a tap. Never say that a link is safe. | QR camera, guide about suspicious links |
+| LUC-106 | P1 | M | **What if?** Simulate a scenario, such as 72 hours without electricity, water and internet. Include dependencies: food that needs an electric appliance, energy for all devices, storage conditions of medicines and supplies in another place. Show the first limit, explain it and compare one improvement. Do not change real supplies. Do not show a safety score. Keep unknown values unknown. | Days per supply, first shortage, power plan and calculators, all separate |
+| LUC-107 | P1 | M | **Equipment passport.** Record the measured capacity of a power bank, the last test of a flashlight or radio, the used life of a water filter, and the test and replacement dates of a smoke alarm. Use the interval of the manufacturer. Show checked, unknown or service necessary. | Nominal power bank capacity, review date of an item, checklists |
+| LUC-108 | P1 | M | **Adaptive consumption.** Suggest a personal daily rate from the history of use. Do not count disposal, a move or spoilage as use. Change a rate only after confirmation. Give no suggestion if the history is too short, and none for medicines. | History that separates use and disposal |
+| LUC-109 | P1 | M | **Travel Ready.** Extend LUC-091 to one readiness screen for a country or region. Add local emergency numbers, offline guides and books, and document reading. Offer missing packages with their total size. Open each item without internet to verify it. | Checks of languages, speech, OCR, maps and routes |
+| LUC-110 | P1 | S/M | **Backup check.** Compare a verified copy with the current plan. Show its version, and missing and old data. Record the date of the last successful check. Never replace the plan during a check. | Check of the file and key without a change, date and contents of the copy |
+| LUC-111 | P1 | M | **Offline Pocketbook.** Export selected guides, checklists, the evacuation plan and contacts to one document or a set of PDF files for paper, a USB drive or another device. Include versions and sources. Include only what the user selects and no secret keys. | Separate PDF files for the family plan, checklists, home plan and belongings |
+| LUC-112 | P1 | M | **Incident Log.** After an event, keep one local timeline of contacts with services, request numbers, confirmed states, restoration times, family tasks, damage photos and receipts. Export selected data to a PDF after preview and editing. Never say that a return home is safe. | Contact log, one event with damage photos, receipts and a PDF |
+
+### Situation Monitor
+
+An offline center for public information, not a general RSS reader. Start without accounts and without a Luchina server. LUC-113 is the first step and a feature of its own. Use its results to decide on the other sources.
+
+| ID | Priority | Size | Work and acceptance |
+| --- | --- | --- | --- |
+| LUC-113 | P1 | M/L | **Official alerts.** Read Common Alerting Protocol (CAP) messages of authorized services from one verified EU country, with a manual update. Keep the last message with its source, time, area and period of validity. Apply changes and cancellations. Link it to a matching guide. Do not promise system emergency alerts. A public CAP feed for Georgia is not confirmed. |
+| LUC-114 | — | — | **Sources.** Add adapters for CAP, RSS and Atom, JSON, GeoJSON and, where no API exists, individually checked HTML pages. Group them in regional sets. Examine GDACS, USGS, MeteoAlarm and IODA, and NEA and Telasi for Georgia. Show a broken adapter as an error and not as an absence of news. |
+| LUC-115 | — | — | **Local analysis.** Convert each message to an event, time, place, source, urgency, validity, changes and cancellation. Remove duplicates, compare areas and check dates in Rust. Separate official urgent warnings, confirmed important events, unconfirmed signals and ordinary news by text and symbol, not only by color. Keep the original sources and their contradictions. |
+| LUC-116 | — | — | **Updates on a weak connection.** Get urgent warnings and cancellations first, then headlines and short texts, then permitted complete texts. Use small independent requests with ETag, If-Modified-Since or a cursor. Save each successful result immediately. Keep 7–30 days offline. Test a connection that stops after each step. |
+| LUC-117 | — | — | **Automatic updates and notifications.** After the two separate consents, update when a connection returns while the app is open, and when iOS gives background time. Use local notifications. Critical Alerts need a permission from Apple and are not part of this item. Test Low Power Mode, Low Data Mode and an app that the user closed. |
+| LUC-118 | — | — | **Exchange without internet.** Give compact updates to other Luchina iPhones through local sharing. Keep the time, origin and, if present, the signature of the publisher. Mark unverified data. Forward only content that permits it. Do not use the family relay of LUC-079. |
+
+### Verification and observation tools
+
+These tools help to check information and observe the situation. They do not collect data about people.
+
+| ID | Priority | Size | Work and acceptance |
+| --- | --- | --- | --- |
+| LUC-119 | P1 | M | **Claim Checker.** Extract claims, dates and places from a forwarded message or screenshot. Search for them in downloaded official sources and news. Show confirmed by a source, contradiction, no source found or old data, each with its passages. A model gives no verdict. Needs LUC-113 or LUC-114. Reuse the text recognition and facts of [notices](NOTICES.md). |
+| LUC-120 | P1 | M | **Media Inspector.** Show the metadata of a photo, video or document, and its Content Credentials (C2PA): integrity, signer and history of changes. Compare an image with saved material. Explain that a valid signature confirms the origin and not that the event is true. The C2PA library is a new production dependency and needs approval. |
+| LUC-121 | — | — | **AI image signs.** First show the declared origin from C2PA. Then evaluate a local detector on new generators, iPhone photos, screenshots, compressed and partly changed images. Show confirmed origin, probable signs or insufficient data. No signs never means that a photo is real. Add no detector to the app if the evaluation does not show reliable results. An online watermark check, such as SynthID, needs a separate decision, because it sends the image away. |
+| LUC-122 | P1 | M | **Network Observatory.** Compare the local network check with public measurements. Examine IODA, Cloudflare Radar, OONI and RIPE Atlas. Help to separate a local problem from a possible regional one. Never name a block or a shutdown as the cause from one anomaly. Do not start the network check automatically. |
+| LUC-123 | P1 | M/L | **Earth Observation.** Show the last received observations of fires, disasters and air quality as offline map layers. Examine NASA FIRMS, Copernicus EMS, OpenAQ and the air quality portal of Georgia. Show the time and limits of each observation. |
+| LUC-124 | P2 | L | **Risk Atlas.** Add verified map layers for floods, landslides, wildfires and official restrictions. Check if meeting points or routes cross them. Show the date and source. Start with one region that has reliable open data. An old map is not a forecast, and missing data does not mean safety. |
+| LUC-125 | P1 | M/L | **Mobility.** Extend the timetables of LUC-099 with official route changes and closed stations, roads and crossings. Check if they affect the evacuation routes. Examine GTFS Realtime in cities that have it. Offline, show the last known state with its date and do not promise that a route is open. |
+
+### Proposed order
+
+1. LUC-103, LUC-104 and LUC-105. They are small and work offline.
+2. LUC-107 and LUC-108, then LUC-106, which uses their data.
+3. LUC-109, LUC-110, LUC-111 and LUC-112. They extend existing features.
+4. LUC-113 with manual updates. Then decide on LUC-114 through LUC-118.
+5. LUC-119 and LUC-122 through LUC-125 when their sources are available. LUC-120 after the approval of the dependency, then the evaluation for LUC-121.
+
+Each merged item must be complete and visible in the release. Do not merge an adapter or a switch that has no working source.
+
 ## Interactive 3D examples
 
 Use the [design rules and ten examples](../DESIGN.md#interactive-3d-examples) and the [3D skills](skills.md#3d-scenes). Keep all essential instructions available offline without opening a model. Track the six phases separately from release dates.

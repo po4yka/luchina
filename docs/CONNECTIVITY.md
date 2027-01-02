@@ -4,7 +4,7 @@ This guide describes the network check, the user reports, the battery estimate a
 
 ## Network check
 
-The check starts only after a tap. It works with a locked plan. It does not change the mode, does not run again without a tap and does not run in the background. If the user cancels the check or leaves the screen, there is no result.
+The check starts only after a tap. [Updates from public sources](SPECIFICATION.md#public-sources) have separate rules and never start this check. The check works with a locked plan. It does not change the mode, does not run again without a tap and does not run in the background. If the user cancels the check or leaves the screen, there is no result.
 
 ### Requests
 
@@ -104,7 +104,7 @@ A review on 27 December 2026 looked at 15 of the hosts. It found no legal ban on
 - In the occupied territories of Ukraine, [people report phone checks and a filter for Ukrainian services](https://kyivindependent.com/russias-digital-crackdown-in-occupied-ukraine-is-further-cutting-families-off-from-each-other/). A request to `kpi.ua` or `www.nbuv.gov.ua` can show an interest in Ukraine. The app makes no history of the requests, but the network can see the names.
 - `iliauni.edu.ge` belongs to a university in a [public dispute about the state reform](https://www.timeshighereducation.com/node/742173). Its address can change, and its name is less neutral than the name of a library.
 
-For these reasons, the screen names each host before the user taps, and no request starts without a tap.
+For these reasons, the screen names each host before the user taps, and no request of the network check starts without a tap.
 
 ## Energy
 

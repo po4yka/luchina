@@ -105,8 +105,11 @@ Keep the selected skills and their references on the same revision.
   five categories have valid estimates. Use the household's estimate for medicines.
   Never calculate doses. Complete the [medical content review](docs/SPECIFICATION.md#medical-content-review)
   before adding medical instructions.
-- Run network probes only on user request. Distinguish an inconclusive check from
-  a failed connection. Two site checks cannot establish why connectivity is limited.
+- Run network probes only on user request. Updates from public sources are a separate
+  type of request: they can run automatically, but only after the user turns them on.
+  Follow the [rules for public sources](docs/SPECIFICATION.md#public-sources).
+- Distinguish an inconclusive check from a failed connection. Two site checks
+  cannot establish why connectivity is limited.
 - A saved check-in is local. Let the user choose the SMS recipient and confirm sending.
   Never imply delivery. Do not call emergency services or send real messages in tests.
 - Preserve the protections in [Vault.swift](Luchina/Data/Vault.swift). Keep the encrypted
