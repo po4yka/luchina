@@ -472,9 +472,12 @@ private extension Household {
     @Test func `another content with the same version ID is a conflict`() throws {
         var (ann, ben) = try shared()
         ben.points[0].name = "New place"
+        ann.confirm(ann.me!, source: .device)
         #expect(ann.revision.id == ben.revision.id)
         try send(&ben, &ann)
         #expect(ann.openOffers.map { ann.relation(to: $0.agreement) } == [.conflict])
+        try ann.resolve(#require(ann.openOffers.first), taking: Set(PlanPart.allCases), at: start)
+        #expect(ann.points[0].name == "New place" && ann.confirmation(of: ann.me!) == nil)
     }
 
     @Test func `a plan without me cannot replace the people`() throws {

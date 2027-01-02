@@ -134,6 +134,7 @@ extension Household {
         let result = Agreement(self)
         let lines = mine.isBlank ? [other.line] : [other.line, mine.line]
         if result.matches(other) {
+            if !result.matches(mine) { confirmations.removeAll { $0.revision == other.revision.id } }
             revision = other.revision
             if relation == .conflict { revision.ancestors = PlanRevision.ancestors(of: lines).filter { $0 != other.revision.id } }
         } else {
