@@ -1,3 +1,4 @@
+import RealityKit
 import simd
 @testable import Luchina
 import Testing
@@ -134,6 +135,32 @@ import Testing
             let pose = move.at(Float(step) / 20).pose
             #expect(simd_distance(pose.leftFoot.ankle, move.person.pose.leftFoot.ankle) < 0.001)
             #expect(pose.rightFoot.ankle.y + pose.rightFoot.turn.act(BodyPose.heel * ScenePerson.roomScale).y > -0.01)
+        }
+    }
+
+    @Test @MainActor func clothesHideTheHairAndTheArmsBelowThem() async throws {
+        let gear = try await SceneBody.load(file: "gear"), names = Set(ScenePerson.Gear.allCases.map(\.rawValue))
+        let all = try SceneBody(gear, mesh: SceneBody.mesh(gear, bareChest: false, only: names))
+        #expect(all.partNames == names)
+        for look in [ScenePerson.Look.patient, .second, .helper, .older] {
+            let source = try await SceneBody.load(look), bare = try SceneBody.mesh(source, bareChest: false)
+            func corners(_ mesh: MeshResource) -> Int {
+                mesh.contents.models.flatMap { $0.parts }.reduce(0) { $0 + ($1.triangleIndices?.count ?? 0) }
+            }
+            for worn: ScenePerson.Gear in [.hat, .jacket] {
+                let dressed = try SceneBody.mesh(source, bareChest: false, covered: SceneBody.covered(by: gear, [worn]))
+                #expect(corners(dressed) < corners(bare) && corners(dressed) > corners(bare) / 2, "\(look) \(worn)")
+            }
+            let pack = try SceneBody.mesh(source, bareChest: false, covered: SceneBody.covered(by: gear, [.backpack]))
+            #expect(corners(pack) == corners(bare))
+        }
+    }
+
+    @Test(arguments: pilots.map(\.0) + [.bleedContact]) @MainActor func everyPersonHasAModel(_ scene: VisualScene) async throws {
+        for person in people(scene, 0).map(\.person) {
+            let source = try await SceneBody.load(person.look)
+            let body = try SceneBody(source, mesh: SceneBody.mesh(source, bareChest: false, only: person.shown))
+            #expect(body.partNames.isSuperset(of: person.shown ?? ["Skin", "Hair", "Shirt"]), "\(person.look)")
         }
     }
 }
