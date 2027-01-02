@@ -198,10 +198,8 @@ struct ConversationView: View {
     private func findVoices() {
         voiceSearch = Task {
             // The voice service can take minutes to answer. The screen must work during this time.
-            voices = await Task.detached { [mine, theirs] in
-                let installed = AVSpeechSynthesisVoice.speechVoices()
-                return [mine, theirs].reduce(into: [:]) { $0[$1] = PhraseSpeaker.voice(for: $1, in: installed) }
-            }.value
+            let installed = await VoiceActor.installed()
+            voices = [mine, theirs].reduce(into: [:]) { $0[$1] = PhraseSpeaker.voice(for: $1, in: installed) }
             areVoicesKnown = true
         }
     }

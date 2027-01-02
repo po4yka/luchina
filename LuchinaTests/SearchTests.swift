@@ -1411,3 +1411,30 @@ private let withdrawn = GuideLibrary(files: GuideLibrary.bundledFiles.filter { G
         }
     }
 }
+
+@Test func sharedGuidesAreMadeOneTime() throws {
+    let russian = AppLocale(language: .russian, region: "RU"), english = AppLocale(language: .english, region: "GB")
+    let prepared = PreparedGuides<Int>()
+    var made = 0
+    func value(_ app: AppLocale, _ revision: Int?) -> Int { prepared.value(app, revision) { made += 1; return made } }
+    #expect(prepared.ready(russian, 0) == nil)
+    #expect(value(russian, 0) == 1 && value(russian, 0) == 1 && prepared.ready(russian, 0) == 1)
+    #expect(value(english, 0) == 2 && value(russian, 0) == 1)
+    // An update can withdraw a guide, so nothing from the earlier revision stays.
+    #expect(value(russian, 1) == 3 && prepared.ready(russian, 0) == nil && prepared.ready(english, 0) == nil)
+    // A late request for the earlier revision does not remove the current guides.
+    #expect(value(russian, 0) == 4 && prepared.ready(russian, 1) == 3)
+    made = 3
+    #expect(value(russian, nil) == 4 && value(russian, nil) == 5 && prepared.ready(russian, 1) == 3)
+}
+
+@Test func changedLibraryIsNotTheSharedOne() throws {
+    var library = GuideLibrary.bundled
+    #expect(library.revision != nil)
+    let app = AppLocale(language: .english, region: "GB")
+    #expect(Guide.catalog(app).contains { $0.id == "burns" })
+    library.guides.removeAll { $0.id == "burns" }
+    #expect(library.revision == nil && !Guide.catalog(app, library: library).contains { $0.id == "burns" })
+    #expect(Guide.catalog(app).contains { $0.id == "burns" })
+    #expect(SearchTerms.urgent.count == GuideLibrary.bundledDocuments.values.count { $0.urgency == .immediate })
+}

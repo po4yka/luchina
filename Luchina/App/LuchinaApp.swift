@@ -114,11 +114,6 @@ struct RootView: View {
     }
 }
 
-private struct SystemGuideSettings: Equatable {
-    let app: AppLocale
-    let revision: Int
-}
-
 private struct MainTabs: View {
     @Environment(\.appLocale) private var app
     let save: (AppLocale) -> Void
@@ -209,7 +204,11 @@ private struct MainTabs: View {
             let state = await ContactAlarms.refresh(plan, app: app, enabled: alarms, store: ContactAlarms.system)
             if !Task.isCancelled { session.contactAlarms = state }
         }
-        .task(id: SystemGuideSettings(app: app, revision: PackageStore.shared.guideRevision)) {
+        .task(id: GuideSelection(app: app, revision: PackageStore.shared.guideRevision)) {
+            // Urgent and the guides must open without a wait.
+            await GuideSearch.prepare(app)
+            // The iPhone search must not get the names of the earlier language after the current ones.
+            guard !Task.isCancelled else { return }
             #if DEBUG && targetEnvironment(simulator)
             if Vault.usesTestStore { return }
             #endif
@@ -268,6 +267,7 @@ private struct MainTabs: View {
                 PackageStore.shared.refresh()
                 MedicalCardStore.shared.load()
                 ChecklistStore.shared.load()
+                LeavingStore.shared.load()
                 // Let closeForRequest keep this step until the requested guide closes. Two sheets cannot open together.
                 if let place = interrupted, !replacesGuide(FunctionRequests.shared.next) {
                     interrupted = nil

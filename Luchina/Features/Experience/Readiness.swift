@@ -32,14 +32,12 @@ struct ReadinessLine: Identifiable, Equatable {
     var missing: [String] = []
 
     /// The files do not change while the app runs, and this check runs often.
-    private static let guideIDs = Set(GuideLibrary.bundledFiles.keys)
+    private static let guideIDs = GuideLibrary.names("Guides")
 
     /// Asks the system for all voices, which can take time.
     nonisolated static func installedVoices() async -> Set<String> {
-        await Task.detached {
-            Set(AVSpeechSynthesisVoice.speechVoices().filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
-                .compactMap { Locale.Language(identifier: $0.language).languageCode?.identifier })
-        }.value
+        Set(await VoiceActor.installed().filter { !$0.voiceTraits.contains(.isNoveltyVoice) }
+            .compactMap { Locale.Language(identifier: $0.language).languageCode?.identifier })
     }
 
     static func current(plan: Household?, voices: Set<String>?, app: AppLocale) -> Self {
@@ -101,7 +99,7 @@ struct ReadinessLine: Identifiable, Equatable {
         let lists = ChecklistCatalog.current()
         let due = plan.dueChecks(lists, at: date).count
         if due > 0 { return (app.text("Time to check again — \(due)", table: "Checklists"), .attention) }
-        guard let next = lists.filter({ !$0.isPublic }).compactMap({ plan.nextCheck($0.id) }).min() else {
+        guard let next = (lists + plan.ownLists).filter({ !$0.isPublic }).compactMap({ plan.nextCheck($0.id) }).min() else {
             return (app.text("No saved date of a check", table: "Checklists"), .info)
         }
         return (app.nextCheck(next), .good)

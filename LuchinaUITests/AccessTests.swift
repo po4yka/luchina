@@ -1072,8 +1072,10 @@ extension XCUIApplication {
 
     /// A large row can extend past both bars. Tap the middle of the part between them.
     func tapVisibleRow(_ row: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(reach(row, shortDrags: true), file: file, line: line)
         let top = navigationBars.firstMatch.frame.maxY
+        // XCTest reports a row behind the navigation bar as hittable, and `reach` only scrolls to later rows.
+        for _ in 0 ..< 8 where !(row.exists && row.frame.maxY > top + 44) { swipeDown() }
+        XCTAssertTrue(reach(row, shortDrags: true), file: file, line: line)
         let bottom = tabBars.firstMatch.frame.minY
         let bounds = row.frame
         let visible = bounds.intersection(CGRect(x: frame.minX, y: top, width: frame.width, height: bottom - top))
@@ -1084,12 +1086,14 @@ extension XCUIApplication {
     func dismissEditorKeyboard(file: StaticString = #filePath, line: UInt = #line) {
         // Drag the keyboard down from the form, above the fixed Urgent button.
         let keyboard = keyboards.firstMatch
-        if keyboard.exists {
+        // On some computers the keyboard hides while XCTest types. The first touch only shows it again.
+        for _ in 0 ..< 3 where keyboard.exists {
             let top = coordinate(withNormalizedOffset: .zero)
             top.withOffset(CGVector(dx: frame.midX, dy: keyboard.frame.minY * 0.65)).press(
                 forDuration: 0.05, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
-            XCTAssertTrue(keyboard.disappears(), file: file, line: line)
+            if keyboard.disappears(timeout: 3) { return }
         }
+        XCTAssertFalse(keyboard.exists, file: file, line: line)
     }
 
     /// The tabs are in the bar, so `reach` reports them as covered.

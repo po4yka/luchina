@@ -299,6 +299,8 @@ Status on 27 December 2026: the modes, the optional setup, the readiness check, 
 
 Status on 31 December 2026: the fridge and the departure tools can show a [timer on the lock screen](EXPERIENCE.md#timers-notifications-and-live-activities). The check on a physical iPhone is open.
 
+Status on 1 January 2027: [We are leaving](EXPERIENCE.md#leaving) connects the guides, the checklist, the meeting point, the route, the track and the status for an evacuation. A walk with a physical iPhone and a drill with the same steps are open.
+
 ## 1.0 — Release decision
 
 Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52 engineering weeks for one developer. This estimate excludes waiting for independent reviewers, content production and translations.

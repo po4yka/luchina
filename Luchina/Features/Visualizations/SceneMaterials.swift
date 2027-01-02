@@ -97,8 +97,28 @@ import UIKit
         return light
     }
 
+    private static var patch: UnlitMaterial?
+    private static var shade: UnlitMaterial.Program?
+
+    /// A black material with a soft edge. The engine loads the program for it without a stop of the screen.
+    static func shadow(_ falloff: TextureResource) async -> UnlitMaterial {
+        var program = shade
+        if program == nil {
+            var descriptor = UnlitMaterial.Program.Descriptor()
+            descriptor.blendMode = .alpha
+            program = await UnlitMaterial.Program(descriptor: descriptor)
+            shade = program
+        }
+        var material = program.map(UnlitMaterial.init(program:)) ?? UnlitMaterial()
+        material.color = .init(tint: .black)
+        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
+        material.writesDepth = false
+        return material
+    }
+
     /// A faint soft patch under the whole model, so that a mat or a board does not float.
-    static func floor() -> UnlitMaterial? {
+    static func floor() async -> UnlitMaterial? {
+        if let patch { return patch }
         let side = 128
         var bytes: [UInt8] = []
         bytes.reserveCapacity(side * side * 4)
@@ -115,12 +135,10 @@ import UIKit
               let image = CGImage(width: side, height: side, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: side * 4,
                                   space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
                                   provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent),
-              let falloff = try? TextureResource(image: image, options: .init(semantic: .scalar))
+              let falloff = try? await TextureResource(image: image, options: .init(semantic: .scalar))
         else { return nil }
-        var material = UnlitMaterial(color: .black)
-        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
-        material.writesDepth = false
-        return material
+        patch = await shadow(falloff)
+        return patch
     }
 
     private static func smooth(_ value: Float, _ low: Float, _ high: Float) -> Float {
@@ -233,11 +251,8 @@ extension SceneTint {
 }
 
 extension SceneDrawing.Contact {
-    @MainActor static func material() -> UnlitMaterial? {
+    @MainActor static func material() async -> UnlitMaterial? {
         guard let falloff = SurfaceMaps.penumbra else { return nil }
-        var material = UnlitMaterial(color: .black)
-        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
-        material.writesDepth = false
-        return material
+        return await SceneStudio.shadow(falloff)
     }
 }

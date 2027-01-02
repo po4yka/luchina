@@ -87,7 +87,6 @@ struct NowView: View {
     @AppStorage(PublicSettings.simpleView, store: PublicSettings.store) private var simple = false
     @AppStorage(PublicSettings.preparationHidden, store: PublicSettings.store) private var preparationHidden = false
     @State private var status: StatusKind?
-    @State private var saved: UUID?
     @State private var sending: CheckIn?
 
     var body: some View {
@@ -102,13 +101,7 @@ struct NowView: View {
             case .preparation: PreparationView()
             }
         }
-        .sheet(item: $status, onDismiss: {
-            // With a trusted iPhone, the next step after saving is to select the recipient.
-            defer { saved = nil }
-            guard let plan = session.household, plan.exchange?.active.isEmpty == false else { return }
-            sending = plan.history.first { $0.id == saved }
-        }) { kind in CheckInEditor(kind: kind) { saved = $0 } }
-        .sheet(item: $sending) { SendReportView(id: $0.id) }
+        .statusFlow(kind: $status, sending: $sending)
     }
 
     private func list(at date: Date) -> some View {
@@ -117,22 +110,13 @@ struct NowView: View {
                 modePicker
             }
             suggestion
+            // Started steps stay visible in each mode and in the simple view.
+            if mode == .evacuating || LeavingStore.shared.current != nil { Section { LeavingLink(tab: $tab, map: map) } }
 
             Section {
                 statusButton(.safe)
                 statusButton(.help)
-                if let plan = session.household, let latest = plan.latest(plan.myUpdates) {
-                    TimelineView(.everyMinute) { tick in
-                        let current = plan.state(latest, at: tick.date).kind != .unknown
-                        DetailLabel(title: current ? latest.kind.title(app) : app.text("Last report — \(latest.kind.title(app))", table: "Family"),
-                                    detail: latest.textDetails(app, at: tick.date), symbol: "clock")
-                    }
-                    ForEach(plan.exchange?.deliveries(of: latest.id) ?? []) { item in
-                        DeliveryLabel(item: item, prefix: plan.exchange?.peer(item.peer)?.person ?? "")
-                    }
-                    Button(app.text("Send the status", table: "Exchange"), systemImage: "paperplane") { sending = latest }
-                        .accessibilityIdentifier("now.send")
-                }
+                LatestReportRows(identifier: "now.send", sending: $sending)
             } header: {
                 Text(app.text("My status"))
             } footer: {

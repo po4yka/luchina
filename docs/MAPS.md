@@ -78,6 +78,10 @@ The script leaves out places with the access `private` or `no` and places that a
 | Denmark, zoom 0–15, outline | 601 MB | 1.1 MB | 11,872 |
 | Kyrgyzstan, zoom 0–15, outline | 194 MB | 0.8 MB | 8,373 |
 | Romania, zoom 0–15, outline | 739 MB | 3.5 MB | 35,816 |
+| Russia, Central, zoom 0–15, outline | 2.0 GB | 10 MB | 94,853 |
+| Russia, North Caucasus, zoom 0–15, outline | 303 MB | 1.3 MB | 12,703 |
+| Russia, South, zoom 0–15, outline | 712 MB | 3.6 MB | 32,292 |
+| Russia, Volga, zoom 0–15, outline | 2.2 GB | 7.2 MB | 65,728 |
 | Tajikistan, zoom 0–15, outline | 125 MB | 0.5 MB | 5,083 |
 | Turkmenistan, zoom 0–15, outline | 83 MB | 0.3 MB | 2,375 |
 | Uzbekistan, zoom 0–15, outline | 280 MB | 2.2 MB | 20,175 |
@@ -94,7 +98,7 @@ The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it kee
 
 `--regions` has the same country codes as `regions` in the manifest. Name each country in the area, for example `--regions TH,LA`. The script also writes `roads.json` next to `routes.tar`. Put both files in the package.
 
-The tool is the builder in [pyvalhalla 3.9.3](https://pypi.org/project/pyvalhalla/3.9.3/) (MIT, 26 MB). The script checks its SHA-256 `6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f` and downloads nothing. The tool is not in the app and not in the repository. It works without a network. Andorra takes about 16 seconds and gives 3.1 MB. The same input gives the same file.
+The tool is the builder in [pyvalhalla 3.9.3](https://pypi.org/project/pyvalhalla/3.9.3/) (MIT, 26 MB). The script checks its SHA-256 `6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f` and downloads nothing. The tool is not in the app and not in the repository. It works without a network. Andorra takes about 16 seconds and gives 3.1 MB. Georgia takes about 1.5 minutes and gives 128.7 MB. The same input gives the same file.
 
 The app uses the released binary of valhalla-mobile 0.6.6 (22.4 MB) through the local package [RouteLibrary](../Packages/RouteLibrary/Package.swift). Swift Package Manager checks its SHA-256. The package of that project needs the complete Git history of Valhalla (1.2 GB), so the app does not use it. The binary contains Valhalla 3.9.2. The five changes between 3.9.2 and 3.9.3 do not touch the tile format, and the library compares only the first number of the version.
 
@@ -133,6 +137,20 @@ The list of countries with traffic on the left side is in [Routes.swift](../Luch
 
 Sample routes in Malta and on the Isle of Man were calculated with both sides. Their roads and lengths are the same. With the wrong side, almost each roundabout had the exit number 2. With the left side, the numbers were 1, 2 and 3. Cars followed the one-way streets with both sides, and walks did not change. A test in the app uses the roads of Alderney: a car can use Victoria Street in one direction only.
 
+### Lines that routes must not cross
+
+Some lines on the map are closed to travel, and it can be dangerous to cross them. The roads in OpenStreetMap often continue over such a line. In the first road tiles of Georgia, two walks between towns near Gori went through South Ossetia for 82 km and 108 km.
+
+`LINES` in [build-routes.py](../scripts/build-routes.py) has the relations in OpenStreetMap for these lines, by the country code in `--regions`. The script cuts each road and ferry at the border of the relation and keeps the longest part on one side. The roads on the two sides stay, so a route in the region is possible, but no route goes over the line. The build stops if the file does not contain the complete border.
+
+| Country | Relations |
+| --- | --- |
+| Georgia | 1152717 (South Ossetia), 1152720 (Abkhazia) |
+
+The borders are the ones in OpenStreetMap. The line on the ground can be at a different place and can move. A route can thus go very near to the line, and the app does not show a warning for it. The list tells only where the script cuts the roads. It is not a statement about the status of a territory.
+
+Examine each country with a front line, a closed border or a closed region before you publish its road tiles. In Georgia, 440 trips with random ends near the two lines were calculated on foot and by car. Of these 880 requests, 197 gave a route, and no route crossed a line. This check is not done for the other countries, for example Ukraine, Moldova, Armenia, Azerbaijan and Cyprus.
+
 ### Address data
 
 Use [build-addresses.py](../scripts/build-addresses.py) with the same OpenStreetMap file and the same box or outline as the map:
@@ -150,13 +168,14 @@ The script needs only Python 3. It collects house numbers from points, buildings
 | Isle of Man | 2,232 | 6,720 | 0.2 MB | 2 s |
 | Bremen | 6,307 | 148,215 | 1.3 MB | 4 s |
 | Cyprus | 25,456 | 28,479 | 1.8 MB | 5 s |
+| Georgia | 28,239 | 136,373 | 5.5 MB | 12 s |
 | Synthetic data of the size of Germany | 1,440,000 | 20,160,000 | 167 MB | – |
 
 The last row is not real data. It repeats the structure of Bremen to measure the limits before the format was fixed. The file adds about 3 % to the map of Germany. On a Mac, the file opened in 5 ms. A search for one frequent street name with 12,190 results took 5 ms, and a search for one letter with 499,361 results took 0.18 s. An iPhone can need several times as long. The real file of Germany was not built.
 
 ### Packages that need a new version
 
-No published map has `routes.tar`, `roads.json` or `addresses.sqlite`. Tracks work with all published maps and without a map. Routes, guidance and the address search need a new version of all 32 published maps. For each map, run the commands for the [road tiles](#road-tiles) and the [address data](#address-data) with the OpenStreetMap file of the map, add the three files to its package, increase the version and [sign it](PACKAGES.md#create-a-key-and-sign). Cyprus and Malta need `--regions CY` and `--regions MT`. They are the published countries with traffic on the left side. A new version downloads the complete map again.
+No published map has `routes.tar`, `roads.json` or `addresses.sqlite`. Tracks work with all published maps and without a map. Routes, guidance and the address search need a new version of all 36 published maps. For each map, run the commands for the [road tiles](#road-tiles) and the [address data](#address-data) with the OpenStreetMap file of the map, add the three files to its package, increase the version and [sign it](PACKAGES.md#create-a-key-and-sign). Cyprus and Malta need `--regions CY` and `--regions MT`. They are the published countries with traffic on the left side. A new version downloads the complete map again.
 
 ## Satellite images
 
@@ -231,6 +250,10 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Netherlands | 17 | 7.7 GB | 6,710 | 113 MB |
 | Poland | 57 | 29 GB | 38,543 | 776 MB |
 | Romania | 41 | 19 GB | 22,034 | 455 MB |
+| Russia, Central | 111 | 50 GB | 86,232 | 1.1 GB |
+| Russia, North Caucasus | 36 | 17 GB | 15,709 | 310 MB |
+| Russia, South | 79 | 36 GB | 42,965 | 610 MB |
+| Russia, Volga | 174 | 77 GB | 142,594 | 1.7 GB |
 | Slovakia | 15 | 7.3 GB | 5,039 | 111 MB |
 | Slovenia | 7 | 3.4 GB | 2,022 | 56 MB |
 | Spain | 112 | 56 GB | 54,763 | 1.5 GB |
@@ -239,7 +262,9 @@ Select a quarter with few clouds and no snow: the third quarter in the north, th
 | Ukraine | 111 | 53 GB | 67,382 | 989 MB |
 | Uzbekistan | 87 | 45 GB | 36,833 | 974 MB |
 
-These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France, Italy or Ukraine. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia, Denmark, Georgia, Italy, Romania, Spain, Turkmenistan and Ukraine.
+These are the results of the third quarter of 2026. On one Mac, all steps took 12 minutes for Cyprus and about 3 hours for France, Italy or Ukraine. Less than 0.1% of the pixels of each archive have no data. The archives have no visible straight line on land. This was a check of small overview pictures of each country, not of all tiles. A weak straight line stays on the sea of France near Saint-Tropez, and slanted edges stay on the sea of Malta, Azerbaijan, Croatia, Denmark, Georgia, Italy, Romania, the South of Russia, Spain, Turkmenistan and Ukraine.
+
+Russia is too large for one package, so each package contains one federal district. The map and the images of a district have the same outline.
 
 Run the test of the scripts with `uv run --no-project --with rasterio==1.5.2 --with scipy==1.18.1 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio`, `scipy` or `pmtiles` is not installed there.
 
