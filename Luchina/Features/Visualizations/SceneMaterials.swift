@@ -232,7 +232,7 @@ extension SceneTint {
             surface.roughness = 0.61
         }
         switch SceneRenderer.variant {
-        case "nocoat": surface.clearcoat = 0
+        case "nocoat": surface.clearcoat = 0.0
         case "notex":
             texture = nil
             surface.roughness = .init(scale: surface.roughness.scale, texture: nil)

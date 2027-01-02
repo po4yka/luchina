@@ -44,7 +44,7 @@ jobs:
           xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64 > "$RUNNER_TEMP/simulator.log" 2>&1 &
           download=$!
           xcodebuild -downloadComponent MetalToolchain
-          ./scripts/check-app.sh build > "$RUNNER_TEMP/build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+          ./scripts/check-app.sh build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -20; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
           wait "$download" || tail -5 "$RUNNER_TEMP/simulator.log"
       - name: Repeat the test in a fresh simulator
         run: |
@@ -63,4 +63,13 @@ jobs:
             echo "== $round $variant exit $code gpu $(wc -l < "$RUNNER_TEMP/gpu.txt" | tr -d ' ') load $(sysctl -n vm.loadavg)"
             xcrun simctl spawn "$id" log show --start "$from" --style compact --predicate 'subsystem == "scene.meter"' | sed -nE 's/^[0-9-]+ ([0-9:.]+).*METER/\1/p' || true
             grep -E 'error: -' "$RUNNER_TEMP/test.log" | cut -c1-260 || true
+          done
+          for turn in 1 2 3; do
+            [ "$SECONDS" -lt 2700 ] || break
+            code=0
+            xcodebuild test-without-building -project Luchina.xcodeproj -scheme Luchina \
+              -destination "platform=iOS Simulator,id=$id" -derivedDataPath .build/DerivedData -parallel-testing-enabled NO \
+              -only-testing:LuchinaUITests/SearchFlowTests/testFindsPublicSourcesWithALockedPlan > "$RUNNER_TEMP/test.log" 2>&1 || code=$?
+            echo "== book $turn exit $code load $(sysctl -n vm.loadavg)"
+            grep -E 'Tap "search.page"|Waiting .*маяк|BOOK|error: -|(passed|failed) \(' "$RUNNER_TEMP/test.log" | cut -c1-400 || true
           done

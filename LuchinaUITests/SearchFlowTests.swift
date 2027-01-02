@@ -703,7 +703,11 @@ final class SearchFlowTests: XCTestCase {
         XCTAssertTrue(any("search.books.note").exists)
         capture("book")
         tap(any("search.page"))
-        XCTAssertTrue(app.webViews.staticTexts["Старый маяк"].firstMatch.appears(timeout: 10))
+        let tapped = Date()
+        let shown = app.webViews.staticTexts["Старый маяк"].firstMatch.appears(timeout: 60)
+        print("BOOK shown \(shown) after \(Date().timeIntervalSince(tapped))")
+        if !shown { print("BOOK tree " + app.debugDescription.replacingOccurrences(of: "\n", with: " | ")) }
+        XCTAssertTrue(shown)
         app.navigationBars.buttons.element(boundBy: 0).tap()
         search("meritxell")
         let place = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'search.place.'")).firstMatch
