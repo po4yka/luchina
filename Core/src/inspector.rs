@@ -43,15 +43,18 @@ const SHORTENERS: [&str; 32] = [
     "wa.link",
 ];
 
-const ACTIONS: [&str; 23] = [
+const ACTIONS: [&str; 26] = [
+    "bitcoin",
     "callto",
     "data",
+    "ethereum",
     "facetime",
     "facetime-audio",
     "geo",
     "intent",
     "itms-services",
     "javascript",
+    "lightning",
     "mailto",
     "market",
     "mms",
@@ -182,6 +185,12 @@ fn is_known(host: &str) -> bool {
     psl::List
         .suffix(host.as_bytes())
         .is_some_and(|suffix| suffix.is_known())
+}
+
+fn is_institutional(suffix: &str) -> bool {
+    suffix.split_once('.').is_some_and(|(kind, country)| {
+        ["edu", "gov", "int", "mil"].contains(&kind) && !country.contains('.')
+    })
 }
 
 fn letters(labels: &[&str]) -> Vec<String> {
@@ -355,6 +364,7 @@ fn site(scheme: Option<&str>, rest: &str, official: &[String]) -> Option<LinkSit
         names.push(LinkSign::Shortener);
     } else if let (Some(domain), Some(registered)) = (domain, &registered)
         && domain != registered
+        && !is_institutional(registered)
     {
         names.push(LinkSign::SharedHosting {
             service: registered.clone(),
@@ -444,7 +454,9 @@ fn found(text: &str, official: &[String]) -> Vec<LinkFinding> {
     let joined = text.replace(['\t', '\r', '\n'], "");
     let first = text.split_whitespace().next().unwrap_or_default();
     let mut findings: Vec<LinkFinding> = other_scheme(first)
-        .or_else(|| action(&joined))
+        .or_else(|| {
+            action(&joined).filter(|scheme| !scheme.ends_with("http") && !scheme.ends_with("https"))
+        })
         .map(|scheme| LinkFinding::OtherKind { scheme })
         .into_iter()
         .chain(undivided(&joined, official))
@@ -577,6 +589,9 @@ mod tests {
                 service: "github.io".into()
             }]
         );
+        for link in ["https://16.mchs.gov.ru", "https://pay.edu.ru/"] {
+            assert_eq!(only(link).signs, [], "{link}");
+        }
         let service = only("https://github.io/");
         assert_eq!(service.domain, None);
         assert_eq!(service.registered.as_deref(), Some("github.io"));
@@ -832,6 +847,13 @@ mod tests {
             ),
             ("java\nscript:alert(1)", vec!["javascript:"]),
             ("bit\ncoin:abc", vec!["bitcoin:"]),
+            (
+                "bit\ncoin:abc?x=https://112.gov.ge/",
+                vec!["bitcoin:", "112.gov.ge"],
+            ),
+            ("cus\ntom:abc", vec!["custom:"]),
+            ("Hello\nhttps://evil.com", vec!["evil.com"]),
+            ("Hi\nLink:\nhttps://evil.com", vec!["evil.com"]),
             (
                 "https://112.gov.ge/ sip:+995900",
                 vec!["112.gov.ge", "sip:"],
