@@ -46,7 +46,6 @@ const HOT: &str = "boiling scalding hot_oil hot_water hot_soup hot_tea hot_coffe
 const SPILLED: &str = "tipped spilled spilt splashed over_himself over_herself over_myself over_her over_him over_my down_her down_his down_my all_over poured_over pulled_over";
 
 pub(super) const CASES: &[Case] = &[
-    // Animals first, because a person also eats chocolate.
     (
         "pet-poisoning",
         &[
@@ -74,7 +73,6 @@ pub(super) const CASES: &[Case] = &[
             &[HURT_LIMB, "car bike truck van balcony window"],
         ],
     ),
-    // Poisoning.
     (
         "swallowed-battery-magnet",
         &[
@@ -193,7 +191,6 @@ pub(super) const CASES: &[Case] = &[
         "poisoning",
         &[&[SWALLOWED], &["burning_mouth mouth_is_burning burnt_lips"]],
     ),
-    // Carbon monoxide.
     (
         "camping-carbon-monoxide",
         &[
@@ -222,7 +219,6 @@ pub(super) const CASES: &[Case] = &[
             ],
         ],
     ),
-    // Suicide.
     (
         "suicide-risk",
         &[
@@ -355,7 +351,6 @@ pub(super) const CASES: &[Case] = &[
             &["goodbye depressed hopeless sad pointless burden"],
         ],
     ),
-    // Breathing.
     (
         "allergic-reaction",
         &[&[SWOLLEN], &[AIRWAY], &[TRIGGER, WHEEZE]],
@@ -412,7 +407,6 @@ pub(super) const CASES: &[Case] = &[
             &["cough- sleepy drowsy breathing vomit- lethargic hours_ago earlier"],
         ],
     ),
-    // Illness.
     (
         "meningitis",
         &[
@@ -531,7 +525,6 @@ pub(super) const CASES: &[Case] = &[
             ],
         ],
     ),
-    // Injuries.
     ("amputation", &[&[CUT_OFF], &[DIGIT]]),
     (
         "severe-bleeding",
@@ -608,7 +601,6 @@ pub(super) const CASES: &[Case] = &[
             &[LIMB, "stomach belly thigh neck back"],
         ],
     ),
-    // Danger from people.
     (
         "missing-child",
         &[
@@ -671,7 +663,6 @@ pub(super) const CASES: &[Case] = &[
             ],
         ],
     ),
-    // Transport.
     (
         "aircraft-emergency",
         &[
@@ -729,7 +720,6 @@ pub(super) const CASES: &[Case] = &[
             &["boat sailboat yacht dinghy ship ferry kayak"],
         ],
     ),
-    // Fire, gas and nature.
     (
         "public-building-fire",
         &[

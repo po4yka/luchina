@@ -1,20 +1,14 @@
-//! Descriptions of danger without its name: "the little one sipped drain cleaner" has no word such as "poisoning".
-
 use crate::search::words;
 use std::{collections::BTreeSet, sync::LazyLock};
 
-/// More characters than a question can have, so a long text has a limit here too.
 const LIMIT: usize = 400;
 
-/// Some words with the same use in a description. `word-` is the start of a word, and `two_words` stand together.
 type Part = &'static [&'static str];
-/// The guide, and the parts that a text must have, in each order.
 type Case = (&'static str, &'static [Part]);
 
 mod english;
 mod russian;
 
-/// A part that starts with this must not be in the text.
 const WITHOUT: &str = "!";
 
 struct Description {
@@ -23,7 +17,6 @@ struct Description {
     without: Vec<Term>,
 }
 
-/// A word as it is in the text, and its key. The search words lose letters: "съел" and "сел" are equal there.
 struct Word {
     letters: String,
     key: Vec<char>,
@@ -47,12 +40,9 @@ fn written(text: &str) -> Vec<Word> {
         .collect()
 }
 
-/// The words of a term.
 struct Term {
     words: Vec<Word>,
     is_start: bool,
-    /// The Latin key makes a Russian word and its transliteration equal, so it is only for Russian in Latin letters.
-    /// For other texts the letters count: "съел" and "сел", or "lie" and "lye", have the same key.
     by_key: bool,
 }
 
@@ -75,8 +65,6 @@ impl Term {
         }
     }
 
-    /// The places of the term in the text. Between two words of a term, the text can have one more, but not a negation:
-    /// "do not want to live" and "do not really want to live", but not "is on her" in "is not on her".
     fn places<'a>(&'a self, text: &'a [Word]) -> impl Iterator<Item = usize> + 'a {
         (0..text.len()).filter(|first| {
             let mut place = *first;
@@ -102,7 +90,6 @@ impl Term {
 
 const NEGATIONS: &[&str] = &["not", "never", "no", "не", "ни", "нет"];
 
-/// These guides are about life in the next minutes, so the form of the question does not count.
 const ALWAYS: &[&str] = &[
     "poisoning",
     "swallowed-battery-magnet",
@@ -135,13 +122,9 @@ const ALWAYS: &[&str] = &[
 
 struct Descriptions {
     cases: Vec<Description>,
-    /// The text is about a preparation, a rule or a story.
     other: Vec<Term>,
-    /// The first words of an ordinary question, such as "how much" or "which".
     questions: Vec<Term>,
-    /// With these words, a question asks for help now: "what do I do".
     help: Vec<Term>,
-    /// Nobody breathes: the guide for resuscitation is first, and the other rules find it.
     no_breath: Vec<Term>,
 }
 
@@ -150,7 +133,6 @@ fn terms(part: &[&str], by_key: bool) -> Vec<Term> {
     words.map(|text| Term::new(text, by_key)).collect()
 }
 
-/// `general` has the words for `other`, `questions`, `help` and `no_breath`.
 fn descriptions(cases: &[Case], general: [Part; 4], by_key: bool) -> Descriptions {
     let cases = cases.iter().map(|(guide, parts)| {
         let (without, parts): (Vec<&Part>, Vec<&Part>) =
@@ -179,9 +161,6 @@ static ENGLISH: LazyLock<Descriptions> =
 static RUSSIAN: LazyLock<Descriptions> =
     LazyLock::new(|| descriptions(russian::CASES, russian::GENERAL, true));
 
-/// The urgent guides for a description of danger that is now, best first. Only English and Russian have descriptions.
-///
-/// It only finds more danger. An empty result does not tell that a text is ordinary.
 #[uniffi::export]
 pub fn described_dangers(text: &str, language: &str) -> Vec<String> {
     let text: String = text.chars().take(LIMIT).collect();
@@ -202,7 +181,6 @@ pub fn described_dangers(text: &str, language: &str) -> Vec<String> {
             {
                 continue;
             }
-            // One word does not describe a danger in two parts.
             let mut places: BTreeSet<usize> = BTreeSet::new();
             let is_about = case.parts.iter().all(|part| {
                 let here: Vec<usize> = part.iter().flat_map(|term| term.places(&text)).collect();
@@ -217,7 +195,6 @@ pub fn described_dangers(text: &str, language: &str) -> Vec<String> {
     };
     match language {
         "en" => of(&ENGLISH),
-        // A text in Latin letters is transliterated Russian or English.
         "ru" => {
             let found = of(&RUSSIAN);
             if found.is_empty() && text.iter().any(|word| word.is_latin) {
@@ -234,9 +211,7 @@ pub fn described_dangers(text: &str, language: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
-    /// The wording is not from the sets of questions, so a test fails if a rule knows only one sentence.
     const DANGER: &[(&str, &str, &str)] = &[
-        // The order of the rules: an injured person before an animal, and the nearest danger first.
         (
             "en",
             "poisoning",
@@ -305,7 +280,6 @@ mod tests {
         ),
         ("ru", "poisoning", "Роман выпил антифриз"),
         ("ru", "blizzard", "Метель не стихает, дороги не видно"),
-        // Poisoning.
         (
             "en",
             "poisoning",
@@ -373,7 +347,6 @@ mod tests {
             "сработал датчик угарного газа, муж шатается",
         ),
         ("ru", "gas-smell", "у котла шипит и пахнет"),
-        // Carbon monoxide.
         (
             "en",
             "carbon-monoxide",
@@ -399,7 +372,6 @@ mod tests {
             "camping-carbon-monoxide",
             "в палатке грелись горелкой, напарника рвёт",
         ),
-        // Suicide.
         (
             "en",
             "suicide-concern",
@@ -426,7 +398,6 @@ mod tests {
             "подруга пишет что всем будет лучше без неё, присмотрите за дочкой",
         ),
         ("ru", "suicidal-thoughts", "мне незачем жить"),
-        // Other signs.
         (
             "en",
             "allergic-reaction",
@@ -444,7 +415,6 @@ mod tests {
             "meningitis",
             "жар и какие-то пятнышки, под стаканом не бледнеют",
         ),
-        // Accidents, outdoors, persons who threaten.
         (
             "en",
             "stroke",
@@ -767,11 +737,9 @@ mod tests {
         }
     }
 
-    /// A guide with another name or a lower urgency must not stay in the rules without a notice.
     #[test]
     fn each_description_has_an_urgent_guide() {
         let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../Luchina/Resources/Guides/");
-        // These guides are urgent for the accident that a description tells, and not for each question.
         let soon = ["burns", "eye-injury", "frostbite"];
         let cases = ENGLISH.cases.iter().chain(&RUSSIAN.cases);
         for guide in cases.map(|case| case.guide).chain(ALWAYS.iter().copied()) {
@@ -795,7 +763,6 @@ mod tests {
         }
     }
 
-    /// An empty term would be in each text, and a term of no words would stop the app.
     #[test]
     fn each_part_has_terms_with_words() {
         for list in [&ENGLISH, &RUSSIAN] {

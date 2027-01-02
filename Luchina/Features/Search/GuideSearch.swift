@@ -689,7 +689,6 @@ struct GuideSearch: Sendable {
             if let match = guides[id], match.urgency == .immediate { return match }
         }
         if let id = WaterSearch.match(text), hidden.contains(id) || guides[id]?.urgency == .immediate { return exactGuide(id, text: text) }
-        // A description such as "she drank drain cleaner" tells the subject better than near letters do.
         if let id = describedDangers(text: text, language: language).first { return guides[id] ?? guides[SearchTerms.call] }
         if Self.animalQuery(text, language: language) { return animalResults(text).first { $0.urgency == .immediate } }
         if let match = scenario(text), match.danger { return guides[match.id] ?? guides[SearchTerms.call] }
@@ -808,7 +807,6 @@ struct SubjectCheck: Sendable {
     }
 
     func isUrgent(_ text: String) -> Bool {
-        // A description can go through several sentences, so this check reads the complete text. It knows the ordinary uses of its words, so a calm question does not remove its result.
         !describedDangers(text: text, language: language).isEmpty
             || !isCalm(text: text) && parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
     }

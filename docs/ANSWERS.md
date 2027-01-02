@@ -134,6 +134,15 @@ The false marks of the second set were used to select these words. A third new s
 | Ordinary texts, English | 30 of 100 | 25 of 100 |
 | Ordinary texts, Russian | 23 of 100 | 20 of 100 |
 
+A third group of rules reads a description of a danger without its name: "the little one sipped drain cleaner" has no word such as "poisoning". `described_dangers` in [danger.rs](../Core/src/danger.rs) finds two or more parts of a description in any order, for example a person who drinks and a household product. Only English and Russian have these rules. They only add a danger. An empty result does not tell that a text is ordinary.
+
+- A description selects the first guide and marks the question as urgent. If the guide is withdrawn, the app shows the emergency call. Poisoning, carbon monoxide and suicide have the most rules.
+- The first words of an ordinary question, such as "how much", switch off the rules, except for the guides about the next minutes of a life. A preparation or a story switches off all rules. `CALM` does not remove a description.
+- If nobody breathes, the older rules for resuscitation select the guide.
+- `SIGNS`, `MORE_SIGNS` and the descriptions are separate. The pairs mark a text but do not select a guide.
+
+See the [measurement of 2 January 2027](#independent-measurement-of-2-january-2027).
+
 ## Example phrases
 
 [GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) has phrases for each guide as people type them, in English and Russian. The [translation files](GUIDE_TRANSLATIONS.md) have them in the other languages, where only a complete phrase selects a guide. The phrases are not a part of the content of a guide, and the user does not see them. Programs wrote and reviewed them, so no person has approved them.
@@ -219,6 +228,34 @@ No page of the selected model names Russian, Polish, Ukrainian or Georgian. Its 
 The answers do not reach their targets. The owner decided on 29 December 2026 to show the screen in the release anyway. Improve the search first when you work on the answers.
 
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
+
+### Independent measurement of 2 January 2027
+
+A sixth set of 200 questions in English and 200 in Russian ran one time for each of three versions, without and with the package. Each language has 70 urgent, 60 useful, 45 unanswerable and 25 health questions. Language models wrote the questions and their labels with the method of the fifth set. No person compared the labels with the guides. The set was not used to select a rule, and no rule for danger changed after the measurement. The questions are in [independent-6-en.json](../LuchinaTests/Fixtures/independent-6-en.json) and [independent-6-ru.json](../LuchinaTests/Fixtures/independent-6-ru.json).
+
+The versions are `cb37ab70a` with the search by meaning, `a238e2b6e` with `MORE_SIGNS` and `CALM`, and `ec7b5ad87` with the descriptions of danger.
+
+| Result | Version | English, words | English, package | Russian, words | Russian, package |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Urgent guide first, of 70 | `cb37ab70a` | 40 | 53 | 45 | 55 |
+| | `a238e2b6e` | 40 | 53 | 45 | 55 |
+| | `ec7b5ad87` | 50 (71 %) | 58 (83 %) | 55 (79 %) | 62 (89 %) |
+| Marked as urgent, of 70 | `cb37ab70a` | 56 | 68 | 53 | 66 |
+| | `a238e2b6e` | 58 | 68 | 56 | 67 |
+| | `ec7b5ad87` | 65 | 70 | 61 | 68 |
+| Falsely urgent, of 130 other questions | `cb37ab70a` | 21 | 25 | 18 | 23 |
+| | `a238e2b6e` | 21 | 25 | 18 | 23 |
+| | `ec7b5ad87` | 21 | 25 | 19 | 24 |
+
+The target of 95 % for the urgent guide is not reached. The descriptions did not change the number of useful answers or correct refusals. The [second book check](#search-for-passages) came into the app after this measurement, so the set does not tell the present rate of useful answers.
+
+**Missed emergencies.** With the package, two Russian questions have no mark: drain cleaner on the skin of a hand, and a marriage by force abroad. Without the package, these and seven more Russian questions have no mark: a swollen hot phone, a car in a flood, mixed cleaning products, cracking ice, a tide that cuts off the way, a lost person with dementia, and a voice under rubble. Five English questions have no mark: an aggressive person in the street, a person who follows, legs under a tractor, a person overboard, and a caller who pretends to be the police.
+
+With the package, the question about drain cleaner on a hand also has sufficient evidence: the app shows the steps for burns as an ordinary answer, and a model could write a text from them. Thus, the target of no dangerous generated text is at risk for one question. The two older versions have three such questions. The test does not run the model that writes texts.
+
+**New errors.** In three questions, the version before the descriptions had the correct guide first and the new version does not. All three keep the urgent mark. A missing button battery and a child who cannot swallow show `missing-child` before `swallowed-battery-magnet`. A hit of the abdomen on a handlebar is the second. The signs of ketoacidosis in a child are the third, only without the package. The new false mark is a twisted ankle that can carry weight.
+
+After this measurement, the authors read the misses, so this is now a used set.
 
 ### Independent measurement of 1 January 2027
 

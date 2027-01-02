@@ -72,7 +72,6 @@ pub(super) const CASES: &[Case] = &[
             ],
         ],
     ),
-    // Poisoning.
     (
         "swallowed-battery-magnet",
         &[
@@ -221,7 +220,6 @@ pub(super) const CASES: &[Case] = &[
             &["изо_рта пена_изо_рта пена_у_рта пеной_изо рот_обожж- рот_жжет губы_обожж-"],
         ],
     ),
-    // Carbon monoxide.
     (
         "camping-carbon-monoxide",
         &[
@@ -258,7 +256,6 @@ pub(super) const CASES: &[Case] = &[
             ],
         ],
     ),
-    // Suicide.
     (
         "severe-bleeding",
         &[
@@ -427,7 +424,6 @@ pub(super) const CASES: &[Case] = &[
             &["прощается попрощал- прощал- депресси- смысл- грустн- обуз- надоел-"],
         ],
     ),
-    // Breathing.
     (
         "allergic-reaction",
         &[&[SWOLLEN], &[AIRWAY], &[TRIGGER, WHEEZE]],
@@ -484,7 +480,6 @@ pub(super) const CASES: &[Case] = &[
             &["кашля- сонн- клюет_носом клюёт_носом вял- дыш- рвет рвёт рвота засыпает устал-"],
         ],
     ),
-    // Illness.
     (
         "meningitis",
         &[
@@ -579,7 +574,6 @@ pub(super) const CASES: &[Case] = &[
             ],
         ],
     ),
-    // Injuries.
     (
         "amputation",
         &[
@@ -643,7 +637,6 @@ pub(super) const CASES: &[Case] = &[
             &["ладон- рук- ног- живот- бедр- шее шею груд- плеч- бок"],
         ],
     ),
-    // Danger from people.
     (
         "missing-child",
         &[
@@ -707,7 +700,6 @@ pub(super) const CASES: &[Case] = &[
             &["снаряд- мину бомб- ракет- хвостовик- боеприпас- ржав- тротил- стабилизатор-"],
         ],
     ),
-    // Transport, fire and nature.
     (
         "rail-crossing",
         &[
