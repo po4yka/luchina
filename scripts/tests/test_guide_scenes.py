@@ -36,7 +36,6 @@ class GuideSceneTests(unittest.TestCase):
         self.assertNotEqual(ordinary, shared["content"](data))
         source = json.loads(data)
         guide = next(g["after-assault"] for g in self.groups.values() if "after-assault" in g)
-        # The bundled design can wait for a review after a text change. Only the code is under test here.
         guide.update(version=source["version"], content=shared["content"](data), steps=guide["steps"][:1] * len(source["steps"]))
         self.assertNotIn("after-assault", self.check()[2])
         guide["content"] = ordinary
@@ -80,7 +79,6 @@ class GuideSceneTests(unittest.TestCase):
         for group, count in (("pair", 83), ("body", 85), ("hand", 42)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
         self.assertEqual(len(studies), 538)
-        # Two object studies now share one step. Count and verify both studies.
         self.assertEqual(boards["objects"]["tick-bite/3"], "tickLift")
         self.assertNotIn("tick-bite/2", boards["objects"])
         self.assertNotIn("tickTips", boards["objects"].values())
@@ -98,7 +96,6 @@ class GuideSceneTests(unittest.TestCase):
         fire_studies = [s for s in studies.values() if s["guide"] in guides]
         self.assertEqual(len(fire_studies), 24)
         self.assertEqual(len({(s["guide"], s["step"]) for s in fire_studies}), 21)
-        # The power cut guide is outside Fire and smoke. Keep both of its cooking checks.
         guides.add("cook-without-power")
         self.assertFalse(guides.intersection(self.check()[2]))
         scenes = {name: f"{s['guide']}/{s['step']}" for name, s in studies.items() if s["guide"] in guides}
@@ -273,7 +270,6 @@ class GuideSceneTests(unittest.TestCase):
         self.assertNotIn("insideLatch", hidden)
         studies["insideLatch"]["content"] = "old"
         self.assertEqual(set(verifier["check_people"](self.groups, boards, studies)[2]), hidden | {"insideLatch"})
-        # A step can disappear from the guide. Only a hidden study can stay without a storyboard.
         del boards["objects"]["intruder-at-home/6"]
         verifier["check_people"](self.groups, boards, studies)
 

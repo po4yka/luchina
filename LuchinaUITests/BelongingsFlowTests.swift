@@ -1,6 +1,5 @@
 import XCTest
 
-/// The record of belongings with synthetic data.
 @MainActor
 final class BelongingsFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -28,7 +27,6 @@ final class BelongingsFlowTests: XCTestCase {
         element.tap()
     }
 
-    /// The element can be above the visible part of the list.
     private func tapAbove(_ element: XCUIElement) {
         for _ in 0 ..< 8 where !(element.exists && element.isHittable) { app.swipeDown() }
         tap(element)
@@ -56,7 +54,6 @@ final class BelongingsFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(any("record.photo.before"), shortDrags: true))
     }
 
-    /// One room and one thing in it, each with a synthetic photo.
     private func addRoomAndThing(_ locale: String = "en-001") {
         capture("empty-\(locale)")
         tap(any("record.addRoom"))
@@ -84,7 +81,6 @@ final class BelongingsFlowTests: XCTestCase {
         addRoomAndThing()
         tap(any("thing.readSerial"))
         tap(any("serial.synthetic"))
-        // The number is only a suggestion before the confirmation.
         XCTAssertTrue(any("serial.value").appears(timeout: 30))
         capture("serial")
         tap(any("serial.value"))
@@ -122,7 +118,6 @@ final class BelongingsFlowTests: XCTestCase {
         XCTAssertTrue(any("paper.page").appears(timeout: 20))
         XCTAssertTrue(any("paper.share").exists)
         capture("pdf")
-        // A lock closes the open PDF, and the record stays.
         app.sendToBackground()
         app.activate()
         XCTAssertTrue(app.tabBars.buttons.element(boundBy: 1).appears())
@@ -132,7 +127,6 @@ final class BelongingsFlowTests: XCTestCase {
         XCTAssertFalse(any("record.advice").exists)
     }
 
-    /// A room of the record can use a room that the household already has.
     func testRoomPlan() {
         launch(rooms: true)
         tap(any("record.addRoom"))
@@ -158,7 +152,6 @@ final class BelongingsFlowTests: XCTestCase {
         app.sendToBackground()
         app.activate()
         open()
-        // The user can delete the plan, and the room stays.
         tap(any("record.room"))
         tap(any("room.edit"))
         tap(any("room.deletePlan"))

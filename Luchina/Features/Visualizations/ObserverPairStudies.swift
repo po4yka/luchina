@@ -6,7 +6,6 @@ private let upAxis = V3(0, 1, 0)
 extension Mannequin {
     var headCenter: V3 { hip + torso.act([0, 0.786, 0]) + upAxis * 0.164 }
 
-    // The chair carries the pelvis. The soles and the seat do not move when the trunk turns.
     static func seated(_ x: Float, _ yaw: Float, _ lean: Float, _ gaze: Float) -> Self {
         Self(x: x, yaw: yaw, shirt: x < 0 ? .teal : .blue, shin: 0, thigh: .pi / 2,
              lean: lean, gaze: gaze)
@@ -49,8 +48,6 @@ extension SceneDrawing {
     }
 
     mutating func responseWatch(_ t: Float, alternate: Bool) {
-        // End the comparison at the first absent response and chest movement.
-        // Only the responsive example continues with another exchange.
         let time = alternate ? min(t, 0.5) : t
         let check = phase(time, 0.28, 0.46) - phase(time, 0.54, 0.68) + phase(time, 0.81, 1)
         let breath: Float = alternate ? 0 : phase(t, 0.18, 0.47) - phase(t, 0.5, 0.72) + phase(t, 0.8, 1)
@@ -71,7 +68,6 @@ extension SceneDrawing {
         let patient = Mannequin.seated(-0.9, 0.48, -0.07, 0.08)
         observerBody(patient, turn: 0.16)
         restingHands(patient)
-        // The cloth rests across the nape. The hand, handle and fan pivot together.
         let neck = patient.hip + patient.torso.act([0, 0.737, -0.045])
         box(neck, [0.48, 0.089, 0.209], .water, radius: 0.038, rotation: patient.torso)
         for sign: Float in [-1, 1] {
@@ -85,7 +81,6 @@ extension SceneDrawing {
         let pose = simd_quatf(angle: angle, axis: [0, 0, 1])
         let handle = helper.chest + helper.forward * 0.54 - helper.right * 0.173 - upAxis * 0.14
         let axis = pose.act(upAxis)
-        // The handle crosses the palm. The fingers curl around its axis.
         let grip = V3(0, 0, 1)
         let palm = pose.act([1, 0, 0])
         let wrist = handle - grip * 0.119 - palm * 0.038
@@ -133,7 +128,6 @@ extension SceneDrawing {
         observerBody(helper, turn: -0.47 + 0.12 * look)
         restingHands(helper)
         speech(helper, turn: -0.47, amount: syllable(t, 0.01) + (alternate ? 0 : syllable(t, 0.79)))
-        // A separate container identifies the context. It never enters either person's hands.
         cylinder([-1.44, 0.945, 0.53], radius: 0.106, height: 0.32, .glass)
         cylinder([-1.44, 0.955, 0.53], radius: 0.107, height: 0.135, .amber)
         cylinder([-1.44, 1.136, 0.53], radius: 0.081, height: 0.066, .blue)

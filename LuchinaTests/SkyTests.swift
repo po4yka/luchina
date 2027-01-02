@@ -8,7 +8,6 @@ private let berlinZone = TimeZone(identifier: "Europe/Berlin")!
 
 private func date(_ text: String) -> Date { try! Date(text, strategy: .iso8601) }
 
-/// The table of the U.S. Naval Observatory for 29 March 2026 has sunrise at 05:48 and sunset at 18:35 in UTC+1.
 @Test func `the times use the clock of the place on a day when the clock changes`() throws {
     let sun = try #require(berlin.sun(at: date("2026-03-29T10:00:00Z"), zone: berlinZone))
     let locale = Locale(identifier: "de-DE")
@@ -16,7 +15,6 @@ private func date(_ text: String) -> Date { try! Date(text, strategy: .iso8601) 
     #expect(sun.rises.map { SkyView.clock(Date(timeIntervalSince1970: $0), day, berlinZone, locale) } == ["06:48"])
     #expect(sun.sets.map { SkyView.clock(Date(timeIntervalSince1970: $0), day, berlinZone, locale) } == ["19:35"])
     #expect(sun.isUp)
-    // The day has 23 hours. Its last hour belongs to the same day, and the next hour does not.
     let last = try #require(berlin.sun(at: date("2026-03-29T21:30:00Z"), zone: berlinZone))
     let next = try #require(berlin.sun(at: date("2026-03-29T22:30:00Z"), zone: berlinZone))
     #expect(last.rises == sun.rises && next.rises != sun.rises)
@@ -38,7 +36,6 @@ private func date(_ text: String) -> Date { try! Date(text, strategy: .iso8601) 
     let now = date("2026-06-21T10:00:00Z")
     #expect(!berlin.suggestsAnotherZone(berlinZone, at: now))
     #expect(try berlin.suggestsAnotherZone(#require(TimeZone(identifier: "Asia/Tokyo")), at: now))
-    // Kiribati is west of the 180° line and has UTC+14. The west of China is about three hours behind its clock.
     #expect(try !#require(SkyPlace(latitude: 1.87, longitude: -157.4)).suggestsAnotherZone(#require(TimeZone(identifier: "Pacific/Kiritimati")), at: now))
     #expect(try !#require(SkyPlace(latitude: 39.47, longitude: 75.99)).suggestsAnotherZone(#require(TimeZone(identifier: "Asia/Shanghai")), at: now))
 }
@@ -52,7 +49,6 @@ private func date(_ text: String) -> Date { try! Date(text, strategy: .iso8601) 
 @Test func `the chart keeps left and right`() throws {
     let middle = try #require(SkyChart.point(azimuth: 0, altitude: 0, facing: 0))
     #expect(middle == CGPoint(x: 0.5, y: 1))
-    // East is on the right when the user looks north, also across 0°.
     #expect(try #require(SkyChart.point(azimuth: 30, altitude: 10, facing: 350)).x > 0.5)
     #expect(try #require(SkyChart.point(azimuth: 330, altitude: 10, facing: 10)).x < 0.5)
     #expect(SkyChart.point(azimuth: 180, altitude: 10, facing: 0) == nil)

@@ -15,7 +15,6 @@ private extension PackageManifest {
     var isManual: Bool { isBook && BookSet.isManual(id) }
 }
 
-/// The offline library. It has no private data and works with a locked plan. It is not a part of Urgent.
 struct BooksView: View {
     @Environment(\.appLocale) private var app
     var store = PackageStore.shared
@@ -64,7 +63,6 @@ struct BooksView: View {
                                     symbol: symbol)
                     }
                     .accessibilityIdentifier("book.\(package.id)")
-                    // Not the destructive role: the list would hide the row before the user confirms.
                     .swipeActions { Button(app.text("Remove"), systemImage: "trash") { removal = package.manifest }.tint(.red) }
                 }
             }
@@ -83,7 +81,6 @@ private struct ReferenceNotice: View {
     }
 }
 
-/// Suggests books for a language and a storage limit. The user changes the set before the download.
 struct BookSetView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -91,13 +88,11 @@ struct BookSetView: View {
     @State private var language: String?
     @State private var limit: Int64 = 5
     @State private var manuals = false
-    /// The change of the user applies only to the language that was visible.
     @State private var changed: (language: String, books: Set<String>)?
 
     private static let limits: [Int64] = [1, 2, 5, 10, 20, 50, 100]
 
     var body: some View {
-        // An update of an installed book is in Offline packages.
         let owned = store.installed.values.map(\.manifest).filter(\.isBook) + store.transfers.values.map(\.manifest).filter { $0.isBook && store.installed[$0.id] == nil }
         let books = store.available.filter { $0.isBook && store.installed[$0.id] == nil && store.transfers[$0.id] == nil }
         let languages = Set(books.flatMap { $0.languages ?? [] }).sorted { app.bookLanguage($0).localizedStandardCompare(app.bookLanguage($1)) == .orderedAscending }
@@ -108,7 +103,6 @@ struct BookSetView: View {
         let chosen = offers.filter { selected.contains($0.id) }
         let total = chosen.reduce(0) { $0 + $1.size }
         let used = owned.reduce(0) { $0 + $1.size }
-        // Active downloads need their space too.
         let pending = store.transfers.values.filter { $0.state == .downloading }.reduce(0) { $0 + max(0, $1.manifest.size - $1.total) }
         let fits = total + pending + PackageStore.reserve <= store.freeSpace
         List {
@@ -142,7 +136,6 @@ struct BookSetView: View {
                     Section {
                         Toggle(app.text("Software manuals", table: "Books"), isOn: Binding(get: { manuals }, set: {
                             manuals = $0
-                            // The books that the user selected stay.
                             if $0, let own = changed, own.language == current {
                                 changed = (current, BookSet.addManuals(to: own.books, from: all, owned: owned, limit: limit * 1_000_000_000))
                             }

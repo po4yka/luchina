@@ -1,6 +1,5 @@
 import Foundation
 
-/// One printed line. A larger height means larger print.
 struct LabelLine: Hashable {
     let text: String
     var height = 0.0
@@ -12,23 +11,19 @@ struct LabelReading: Equatable {
 
     var isEmpty: Bool { codes.isEmpty && lines.isEmpty }
 
-    /// Adds another side of the same package.
     mutating func add(_ other: LabelReading) {
         for code in other.codes where !codes.contains(code) { codes.append(code) }
         for line in other.lines where !lines.contains(where: { $0.text == line.text }) { lines.append(line) }
     }
 }
 
-/// A date as printed. The app does not select a reading or a meaning for the user.
 struct LabelDate: Hashable, Identifiable {
     enum Meaning { case expiry, production, unknown }
 
     let text: String
     let meaning: Meaning
     let readings: [ExpirationDay]
-    /// The label has no day. Each reading is the last day of its month.
     var wholeMonth = false
-    /// The parts can also be a day and a month without a year.
     var unsure = false
 
     var id: Self { self }
@@ -42,21 +37,18 @@ struct LabelQuantity: Hashable, Identifiable {
     var id: Self { self }
 }
 
-/// The number that identifies a product in every shop.
 enum ProductCode {
     static func normalized(_ payload: String) -> String? {
         let digits = payload.utf8.compactMap { (48 ... 57).contains($0) ? Int($0) - 48 : nil }
         guard digits.count == payload.utf8.count, var full = expanded(digits) else { return nil }
         while full.count > 13, full.first == 0 { full.removeFirst() }
         if full.count == 12 { full.insert(0, at: 0) }
-        // A shop gives these numbers to its own goods. The same number can be another product in another shop.
         let own = full.count == 8 ? [0, 2].contains(full[0]) : full.count == 13 && (full[0] == 2 || full[0] == 0 && [2, 4].contains(full[1]))
         return own ? nil : full.map(String.init).joined()
     }
 
     private static func expanded(_ digits: [Int]) -> [Int]? {
         if digits.count == 8, digits[0] == 0 {
-            // UPC-E leaves out zeros of a UPC-A number.
             let d = Array(digits[1 ... 6])
             let body = switch d[5] {
             case 0 ... 2: [d[0], d[1], d[5], 0, 0, 0, 0, d[2], d[3], d[4]]
@@ -75,7 +67,6 @@ enum ProductCode {
     }
 }
 
-/// Finds possible values in the text of a label. It works without a connection and never selects a value.
 struct SupplyLabel {
     let names: [String]
     let quantities: [LabelQuantity]
@@ -105,7 +96,6 @@ struct SupplyLabel {
     }
 }
 
-/// Splits one line into numbers, words and the marks between them.
 private struct LabelText {
     struct Token {
         enum Kind { case number, word, mark }
@@ -114,7 +104,6 @@ private struct LabelText {
         let range: Range<String.Index>
     }
 
-    /// A number or a month name, with the marks before it.
     struct Part {
         var number: String?
         var month: Int?
@@ -165,7 +154,6 @@ private struct LabelText {
             let trimmed = parts[index].gap.trimmed
             parts[index].gap = trimmed.isEmpty ? " " : ["–", "−", "—"].contains(trimmed) ? "-" : trimmed
         }
-        // The numbers of a time are not parts of a date.
         for index in parts.indices.dropFirst() where parts[index].gap == ":" {
             if parts[index].number != nil, let hour = parts[index - 1].number, hour.count <= 2 {
                 parts[index - 1].number = nil
@@ -180,7 +168,6 @@ private struct LabelText {
         var result: [(LabelDate, Range<String.Index>)] = []
         var index = 0
         var start = line.startIndex
-        // After "01.02.2026 MFD 01.02.2027 EXP" each word belongs to the date before it.
         var trailing = false
         while index < parts.count {
             let prefix = String(line[start ..< parts[index].range.lowerBound])
@@ -201,9 +188,7 @@ private struct LabelText {
         return tokens.indices.flatMap { index -> [LabelQuantity] in
             guard tokens[index].kind == .number, !dates.contains(where: { $0.overlaps(tokens[index].range) }), !isFraction(index),
                   let (value, next) = decimal(at: index), let (unit, scale, last) = unit(at: next) else { return [] }
-            // "2027 г." is a year.
             if labelled, unit == .kilogram, last == next || last == next + 1, let number = Int(tokens[index].text), (1990 ... 2099).contains(number) { return [] }
-            // "100 g" after "per" describes the food and not the package.
             if index > 0, tokens[index - 1].kind == .mark, tokens[index - 1].text.contains("/") { return [] }
             if index > 1, tokens[index - 1].text == ":", tokens[index - 2].kind == .number { return [] }
             if index > 1, tokens[index - 1].kind == .mark, LabelWords.per.contains(LabelWords.folded(tokens[index - 2].text)) { return [] }
@@ -216,7 +201,6 @@ private struct LabelText {
     }
 
     private func quantity(_ value: Decimal, _ unit: StockUnit, _ first: Int, _ last: Int) -> LabelQuantity? {
-        // Through whole thousandths, because a direct conversion of 0.330 is not exact.
         guard let thousandths = Int(exactly: NSDecimalNumber(decimal: value * 1000)), thousandths > 0 else { return nil }
         let amount = Double(thousandths) / 1000
         guard amount.isStockNumber else { return nil }
@@ -234,7 +218,6 @@ private struct LabelText {
             return Decimal(string: whole).map { ($0, index + 1) }
         }
         let fraction = tokens[index + 2].text
-        // "1.500" can be one and a half or one thousand five hundred.
         guard fraction.count < 3 || fraction.count == 3 && whole == "0" else { return nil }
         return Decimal(string: whole + "." + fraction, locale: Locale(identifier: "en_US_POSIX")).map { ($0, index + 3) }
     }
@@ -251,7 +234,6 @@ private struct LabelText {
             word = "wh"
             index += 2
         }
-        // "L2345" after a number is a lot.
         guard let (unit, scale) = LabelWords.units[word], index + 1 >= tokens.count || tokens[index + 1].kind != .number else { return nil }
         return (unit, scale, index)
     }
@@ -269,7 +251,6 @@ private struct LabelText {
     }
 }
 
-/// The calendar days that a group of numbers and month names can mean.
 private struct DateMatch {
     var days: [ExpirationDay] = []
     var count = 0
@@ -278,22 +259,18 @@ private struct DateMatch {
 
     private let year: Int
 
-    /// `monthFirst` is true for words that are usual on packages from the United States.
     init?(_ parts: [LabelText.Part], at index: Int, year: Int, labelled: Bool, monthFirst: Bool) {
         self.year = year
         func number(_ offset: Int) -> String? { index + offset < parts.count ? parts[index + offset].number : nil }
         func month(_ offset: Int) -> Int? { index + offset < parts.count ? parts[index + offset].month : nil }
-        /// Month names accept any usual mark on each side.
         func near(_ offset: Int) -> Bool { index + offset < parts.count && [" ", ".", "-", "/", ",", "'", "’"].contains(parts[index + offset].gap) }
 
         if let name = month(0) { afterMonth(name, near(1) ? number(1) : nil, near(1) && near(2) ? number(2) : nil, labelled) }
         else if let first = number(0) {
             if let name = month(1), near(1) {
                 let second = near(2) ? number(2) : nil
-                // In "5 MAR 12 2027" the first number is not part of the date.
                 if let second, second.count <= 2, near(3), number(3)?.count == 4 { return nil }
                 monthInside(first, name, second)
-                // The last number of "03 APR 14.35" can be a time.
                 if second?.count == 2, number(3) != nil { unsure = true }
             } else if let second = number(1) {
                 let mark = parts[index + 1].gap
@@ -319,7 +296,6 @@ private struct DateMatch {
             add(a, b, c)
         } else if a.count <= 2, c.count == 4 || c.count == 2 {
             add(c, b, a)
-            // Points usually separate the parts in countries that write the day first.
             if monthFirst { add(c, a, b) }
             if a.count == 2, c.count == 2, recent(a) { add(a, b, c) }
         }
@@ -345,7 +321,6 @@ private struct DateMatch {
         } else if b.count <= 2, let c, c.count == 4 || c.count == 2 {
             count = 3
             add(c, String(month), b)
-            // The last number of "MAR 27 14" can be a line code.
             if b.count == 2, c.count == 2, recent(b) {
                 unsure = true
                 addMonth(b, month)
@@ -378,7 +353,6 @@ private struct DateMatch {
         let split = digits.count - 4
         if split == 4 || recent(part(0 ..< 2)) { add(part(0 ..< split), part(split ..< split + 2), part(split + 2 ..< split + 4)) }
         guard digits.count == 6 else { return }
-        // "042027" can also be a month and a year.
         for (year, month) in [(part(2 ..< 6), part(0 ..< 2)), (part(0 ..< 4), part(4 ..< 6))] where year.hasPrefix("20") && recent(String(year.suffix(2))) {
             let known = days.count
             addMonth(year, Int(month))
@@ -386,7 +360,6 @@ private struct DateMatch {
         }
     }
 
-    /// The year of a package in use. It only removes readings with the year first and with a year alone.
     private func recent(_ text: String) -> Bool { Int(text).map { (year - 5 ... year + 30).contains(2000 + $0) } ?? false }
 
     private func full(_ text: String) -> Int? {
@@ -409,13 +382,11 @@ private struct DateMatch {
     }
 }
 
-/// Words on labels in the languages of the app. A star accepts any ending.
 private enum LabelWords {
     static func folded(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: Locale(identifier: "en_US_POSIX"))
     }
 
-    /// "2027 m. balandžio 3 d." in Lithuanian and "2027. gada 3. aprīlis" in Latvian.
     static let fillers: Set<String> = ["de", "del", "of", "th", "st", "nd", "rd", "er", "m", "men", "d", "gada"]
     static let per = Set("per na на pro je pour par por w в у ogni cada".split(separator: " ").map(String.init))
         .union(LanguageWords.labels.flatMap { folded($0.per).split(separator: " ").map(String.init) })
@@ -433,7 +404,6 @@ private enum LabelWords {
             [(label.millilitre, StockUnit.litre, Decimal(string: "0.001")!), (label.litre, .litre, 1), (label.gram, .kilogram, Decimal(string: "0.001")!),
              (label.kilogram, .kilogram, 1), (label.piece, .piece, 1), (label.serving, .serving, 1)]
         } + [("dkg dag", .kilogram, Decimal(string: "0.01")!)]
-        // The common words come last, so they win.
         return (own + groups).reduce(into: [:]) { table, group in
             for word in group.0.split(separator: " ") { table[folded(String(word))] = (group.1, group.2) }
         }
@@ -485,7 +455,6 @@ private enum LabelWords {
     ] + LanguageWords.labels.flatMap(\.production)
     private static let phrases = expiry.map { (folded($0), LabelDate.Meaning.expiry) } + production.map { (folded($0), .production) }
 
-    /// The only words that can stand between a phrase and its date. "Ab", "с" and "from" start a period, so they are not here.
     private static let connectors = Set("""
     date data datum дата end ende the on by day bis zum am do до конца кінця avant le la fin de du d preference antes del el mes preferentemente preferente
     entro il fine di preferibilmente przed koncem dnia მდე
@@ -499,7 +468,6 @@ private enum LabelWords {
         " " + folded(text).split { !$0.isLetter && !$0.isNumber }.joined(separator: " ") + " "
     }
 
-    /// The text after the last use of a phrase.
     private static func rest(_ words: String, after phrase: String) -> Substring? {
         guard phrase.hasSuffix("*") else { return words.range(of: " " + phrase + " ", options: .backwards).map { words[$0.upperBound...] } }
         return words.range(of: " " + phrase.dropLast(), options: .backwards).map { words[$0.upperBound...].drop { $0 != " " } }
@@ -517,7 +485,6 @@ private enum LabelWords {
         return american.contains { rest(words, after: $0) != nil }
     }
 
-    /// Gives a meaning only if nothing unknown stands between the phrase and the date. In "12 months from 01.02.2026" the user must decide.
     static func meaning(_ prefix: String) -> LabelDate.Meaning {
         let found = matches(prefix)
         let words = words(prefix)

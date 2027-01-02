@@ -41,21 +41,14 @@ spec.loader.exec_module(maps)
 read_outline = maps.read_outline
 
 SIDE = 512
-# A tile of 512 pixels has 7 m for each pixel at a latitude of 42 degrees. The images have 10 m.
 ZOOMS = range(5, 14)
 EDGE = math.pi * 6378137
-# The app refuses an archive with a larger tile.
 MAX_TILE = 2 << 20
-# The grid for the correction of the colors, in meters of the Web Mercator map.
 CELL = 4000
-# A correction becomes three times smaller at this number of cells from the edge of a mosaic.
 REACH = 8
-# A Copernicus mosaic has this number of rows and columns. Its first rows and its first columns come from the scenes of the
-# neighbors, which have a different correction of the haze. The scenes meet after this row and after one of these columns.
 MOSAIC = 10008
 TOP = 16
 LEFT = 962, 968
-# The number of pixels along such a line for one measurement.
 PART = 400
 
 
@@ -88,7 +81,6 @@ def cover(box, rings=None):
         left, top = last[0][1:]
         shape = last[-1][2] - top + 1, last[-1][1] - left + 1
         shapes = [{"type": "Polygon", "coordinates": [[place(*point, ZOOMS[-1]) for point in ring]]} for ring in rings]
-        # One pixel of this picture is one tile.
         touched = rasterize(shapes, shape, transform=Affine.translation(left, top), all_touched=True, dtype="uint8")
         last = [tile for tile in last if touched[tile[2] - top, tile[1] - left]]
     levels = [set(last)]
@@ -116,7 +108,6 @@ def steps(source):
         return numpy.where((before == empty) | (after == empty), numpy.nan, after.astype("float32") - before)
 
     def curve(changes, start):
-        # The median ignores the borders of fields and houses, because they have no common direction.
         parts = numpy.split(changes, range(PART, changes.shape[1], PART), axis=1)
         values = numpy.array([[numpy.median(known) if len(known := line[~numpy.isnan(line)]) >= 30 else numpy.nan for line in part] for part in parts]).T
         spots = start + numpy.arange(len(parts)) * PART + numpy.array([part.shape[1] / 2 for part in parts])
@@ -138,10 +129,7 @@ def steps(source):
     found = sorted(((numpy.abs(result[1]).mean(), line, result) for line, result in ((line, curve(columns[:, i], TOP)) for i, line in enumerate(LEFT))), key=lambda one: one[0])
     (noise, *_), (size, line, down) = found
     if size < 1.5 * noise:
-        # A mosaic at the edge of a UTM zone has no line, and both places have only the noise of the ground. In 135 mosaics, the
-        # largest value without a line was 1.46 and the smallest one with a line was 1.51.
         down = down[0], numpy.zeros_like(down[1])
-    # The first line crosses the second one, so the second one has a curve for each side.
     (left, before), (right, after) = curve(rows[:, :line], 0), curve(rows[:, line:], line)
     across = numpy.concatenate([left, [line - 0.5, line + 0.5], right]), numpy.concatenate([before, before[:, -1:], after[:, :1], after], axis=1)
     return line, down, across
@@ -150,7 +138,6 @@ def steps(source):
 def level(change, column, row):
     """The values that remove the lines of a mosaic. The column and the row are places in the mosaic, with a fraction."""
     line, (rows, down), (columns, across) = change
-    # The resampling mixes the two pixels at a line, so the change has the width of one pixel.
     left, top = numpy.clip(line + 0.5 - column, 0, 1), numpy.clip(TOP + 0.5 - row, 0, 1)
     if not left.any() and not top.any():
         return numpy.zeros((3,) + (1,) * column.ndim, "float32")
@@ -171,7 +158,6 @@ def differences(first, second, changes):
             columns, rows = round((right - left) / size), round((top - bottom) / size)
             if columns < 1 or rows < 1:
                 return {}
-            # Mosaics of one zone share a strip of 8 pixels. Other pairs can share a large area, and a part of its pixels is enough.
             step = max(1, min(columns, rows) // 400)
             columns, rows = max(1, columns // step), max(1, rows // step)
             grid = dict(crs=a.crs, transform=Affine(size * step, 0, left, 0, -size * step, top), width=columns, height=rows)
@@ -199,7 +185,6 @@ def differences(first, second, changes):
     cells, colors = cells[:, order], colors[:, order]
     starts = numpy.flatnonzero(numpy.any(numpy.diff(cells, axis=1, prepend=cells[:, :1] - 1), axis=0))
     parts = zip(starts, [*starts[1:], len(order)])
-    # The median ignores a cloud or a ship in one of the mosaics.
     return {tuple(cells[:, start].tolist()): numpy.median(colors[:, start:end], axis=1) for start, end in parts if end - start >= 30}
 
 
@@ -219,7 +204,6 @@ def corrections(sources, lines):
              if lines[i] and lines[j] and all(boxes[i][k] < boxes[j][k] + boxes[j][k + 2] and boxes[j][k] < boxes[i][k] + boxes[i][k + 2] for k in (0, 1))]
     with ThreadPoolExecutor() as pool:
         found = list(pool.map(lambda pair: differences(sources[pair[0]], sources[pair[1]], (lines[pair[0]], lines[pair[1]])), pairs))
-    # Each row of the equations: first cell - second cell = difference.
     near = [(a.ravel(), b.ravel()) for grid in numbers for a, b in ((grid[1:], grid[:-1]), (grid[:, 1:], grid[:, :-1]))]
     one, two = (numpy.concatenate(side) for side in zip(*near))
     edges = [(numbers[i][y - boxes[i][1], x - boxes[i][0]], numbers[j][y - boxes[j][1], x - boxes[j][0]], value)
@@ -229,7 +213,6 @@ def corrections(sources, lines):
         return [(left, bottom, numpy.zeros((3, height, width), "float32")) for left, bottom, width, height in boxes]
     first, second, value = numpy.array([edge[0] for edge in edges]), numpy.array([edge[1] for edge in edges]), numpy.array([edge[2] for edge in edges])
     one, two = numpy.concatenate([one, first]), numpy.concatenate([two, second])
-    # The agreement at the edge is more important than a flat correction.
     weight = numpy.concatenate([numpy.ones(len(one) - len(first)), numpy.full(len(first), 10.0)])
     own = numpy.arange(count)
     matrix = coo_array((numpy.concatenate([weight, weight, -weight, -weight, numpy.full(count, REACH ** -2.0)]),
@@ -259,7 +242,6 @@ def correction(change, west, north, side):
 
 def places(file, west, north, side):
     """The column and the row in a file for each pixel of a tile."""
-    # The map projection is almost straight in a tile, so a few exact points are enough.
     points = numpy.linspace(0, SIDE, 9)
     x, y = numpy.meshgrid(west + points * side / SIDE, north - points * side / SIDE)
     column, row = ~file.transform @ numpy.array(transform("EPSG:3857", file.crs, x.ravel(), y.ravel()))
@@ -301,7 +283,6 @@ def picture(sources, tile, white):
         seen |= new
         if seen.all():
             break
-    # A display is brighter than the reflectance of the ground, so the dark parts need more light.
     light = numpy.clip(color / white, 0, 1) ** (1 / 1.5) * 255
     return numpy.concatenate([light.round().astype("uint8"), seen[None] * numpy.uint8(255)])
 
@@ -341,7 +322,6 @@ def build(sources, box, output, white, quality, rings=None):
             return ready[tile]
         if zoom == ZOOMS[-1]:
             if not hasattr(local, "sources"):
-                # A dataset works in one thread only.
                 with lock:
                     local.sources = [open_source(*source) for source in zip(sources, changes, lines)]
             image = picture(local.sources, tile, white)
@@ -357,12 +337,10 @@ def build(sources, box, output, white, quality, rings=None):
         save = []
         return tile, make(tile, save), save
 
-    # On an exFAT disk the identity of an empty file changes at the first write, and SQLite then refuses this connection.
     with closing(sqlite3.connect(output)) as data:
         data.execute("CREATE TABLE metadata (name TEXT, value TEXT)")
     with closing(sqlite3.connect(output)) as data, data:
         data.execute("CREATE TABLE tiles (zoom_level INTEGER, tile_column INTEGER, tile_row INTEGER, tile_data BLOB)")
-        # The app refuses zoom levels in the metadata. The archive has them in its header.
         rows = dict(name="Luchina images", format="webp", type="baselayer", bounds=",".join(map(str, box)))
         data.executemany("INSERT INTO metadata VALUES (?, ?)", [(key, str(value)) for key, value in rows.items()])
 
@@ -379,7 +357,6 @@ def build(sources, box, output, white, quality, rings=None):
         for tile in sorted(wanted[0]):
             make(tile, save := [], ready)
             write(save)
-        # Without it, pmtiles reads the full table for each tile.
         data.execute("CREATE UNIQUE INDEX tile_index ON tiles (zoom_level, tile_column, tile_row)")
         count = data.execute("SELECT count(*) FROM tiles").fetchone()[0]
     return count, sum(missing) / (len(wanted[-1]) * SIDE * SIDE)
@@ -396,7 +373,6 @@ def main():
     options = parser.parse_args()
     if not shutil.which("pmtiles"):
         parser.error("Install pmtiles")
-    # Each thread opens each band of each source.
     _, most = resource.getrlimit(resource.RLIMIT_NOFILE)
     resource.setrlimit(resource.RLIMIT_NOFILE, (10240 if most == resource.RLIM_INFINITY else min(10240, most), most))
     warnings.simplefilter("ignore", NotGeoreferencedWarning)
@@ -404,13 +380,11 @@ def main():
     if target.exists():
         raise SystemExit(f"{target} exists")
     options.output.mkdir(parents=True, exist_ok=True)
-    # The table and the copy that pmtiles makes have the size of the archive, and the system disk can be too small for them.
     with tempfile.TemporaryDirectory(dir=options.output, ignore_cleanup_errors=True) as folder:
         table = Path(folder) / "images.mbtiles"
         count, missing = build(options.sources, options.box, table, options.white, options.quality, options.outline and read_outline(options.outline))
         if not count:
             raise SystemExit("The sources have no data in this box")
-        # The file gets its name only after the check.
         part = options.output / "part.pmtiles"
         part.unlink(missing_ok=True)
         for command in (["convert", table, part], ["verify", part]):

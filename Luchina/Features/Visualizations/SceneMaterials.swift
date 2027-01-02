@@ -1,7 +1,6 @@
 import RealityKit
 import UIKit
 
-/// Small, deterministic maps. Use the same resources for every pose and camera direction.
 @MainActor private enum SurfaceMaps {
     static let weave = texture { x, y in
         let warp = (x / 4 + y / 4).isMultiple(of: 2)
@@ -21,7 +20,6 @@ import UIKit
         return 0.91 + 0.09 * stripe / 28
     }
 
-    // Vary the width of the reflection as the viewer turns a machined surface.
     static let machining = texture(scalar: true) { x, y in
         let stroke = Float((y * 37 + y * y * 5 + x / 64) % 19)
         return 0.66 + 0.34 * stroke / 18
@@ -38,7 +36,6 @@ import UIKit
         let dy = (Float(y) - 63.5) / 63.5
         let radiusSquared = dx * dx + dy * dy
         let f = max(0, 1 - radiusSquared)
-        // A narrow core at the support and a broad, faint edge share one plane.
         return f * f * (0.42 + 0.58 * f * f * f * f)
     }
 
@@ -61,7 +58,6 @@ import UIKit
     }
 }
 
-/// Soft light from all sides, as in a photo studio. A fixed picture gives the same look on each iPhone and iOS version.
 @MainActor enum SceneStudio {
     private static var made: EnvironmentResource?
 
@@ -74,14 +70,11 @@ import UIKit
             let up = cos(.pi * (Float(y) + 0.5) / Float(height)), level = sqrt(1 - up * up)
             for x in 0 ..< width {
                 let turn = 2 * .pi * (Float(x) + 0.5) / Float(width)
-                // The picture runs from left to right with -Z in the middle, so the first quarter is -X.
                 let way = SIMD3(-level * sin(turn), up, level * cos(turn))
-                // A light ceiling, a gray floor, one large lamp in front that fills the shadows of the main light, and a cool one behind.
                 let room = 0.42 + 0.3 * smooth(up, -0.5, 0.9)
                 let lamp = 2.4 * smooth(simd_dot(way, simd_normalize([0.4, 0.8, 0.5])), 0.72, 0.95)
                 let back = 0.9 * smooth(simd_dot(way, simd_normalize([-0.7, 0.35, -0.7])), 0.7, 0.95)
                 let color = room * SIMD3(1, 0.99, 0.98) + lamp * SIMD3(1, 0.97, 0.93) + back * SIMD3(0.86, 0.94, 1)
-                // A bright room keeps the shadows light next to the weaker main light.
                 let lit = 1.12 * color
                 pixels += [lit.x, lit.y, lit.z, 1]
             }
@@ -97,15 +90,33 @@ import UIKit
         return light
     }
 
-    /// A faint soft patch under the whole model, so that a mat or a board does not float.
-    static func floor() -> UnlitMaterial? {
+    private static var patch: UnlitMaterial?
+    private static var shade: UnlitMaterial.Program?
+
+    /// A black material with a soft edge. The engine loads the program for it without a stop of the screen.
+    static func shadow(_ falloff: TextureResource) async -> UnlitMaterial {
+        var program = shade
+        if program == nil {
+            var descriptor = UnlitMaterial.Program.Descriptor()
+            descriptor.blendMode = .alpha
+            program = await UnlitMaterial.Program(descriptor: descriptor)
+            shade = program
+        }
+        var material = program.map(UnlitMaterial.init(program:)) ?? UnlitMaterial()
+        material.color = .init(tint: .black)
+        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
+        material.writesDepth = false
+        return material
+    }
+
+    static func floor() async -> UnlitMaterial? {
+        if let patch { return patch }
         let side = 128
         var bytes: [UInt8] = []
         bytes.reserveCapacity(side * side * 4)
         for y in 0 ..< side {
             for x in 0 ..< side {
                 let at = SIMD2(Float(x), Float(y)) / Float(side - 1) * 2 - 1
-                // A rounded square, so that the patch follows a rectangular mat or board.
                 let reach = pow(pow(at.x, 4) + pow(at.y, 4), 0.25)
                 let value = UInt8(255 * (1 - smooth(reach, 0.3, 1)))
                 bytes += [value, value, value, 255]
@@ -115,12 +126,10 @@ import UIKit
               let image = CGImage(width: side, height: side, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: side * 4,
                                   space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
                                   provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent),
-              let falloff = try? TextureResource(image: image, options: .init(semantic: .scalar))
+              let falloff = try? await TextureResource(image: image, options: .init(semantic: .scalar))
         else { return nil }
-        var material = UnlitMaterial(color: .black)
-        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
-        material.writesDepth = false
-        return material
+        patch = await shadow(falloff)
+        return patch
     }
 
     private static func smooth(_ value: Float, _ low: Float, _ high: Float) -> Float {
@@ -165,8 +174,6 @@ extension SceneTint {
         }
     }
 
-    /// Red, green and blue from 0 to 1. With Increase Contrast, pale parts become darker on the light background
-    /// and dark parts become lighter on the dark background. The hue and the order of the tints stay the same.
     func color(dark: Bool, contrast: Bool) -> SIMD3<Double> {
         let rgb = rgb(dark: dark)
         let color = SIMD3(Double(rgb >> 16), Double(rgb >> 8 & 255), Double(rgb & 255)) / 255
@@ -233,11 +240,8 @@ extension SceneTint {
 }
 
 extension SceneDrawing.Contact {
-    @MainActor static func material() -> UnlitMaterial? {
+    @MainActor static func material() async -> UnlitMaterial? {
         guard let falloff = SurfaceMaps.penumbra else { return nil }
-        var material = UnlitMaterial(color: .black)
-        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
-        material.writesDepth = false
-        return material
+        return await SceneStudio.shadow(falloff)
     }
 }

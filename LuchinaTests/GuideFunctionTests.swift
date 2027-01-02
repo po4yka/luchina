@@ -5,7 +5,6 @@ import Testing
 @MainActor @Suite struct GuideFunctionTests {
     private let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
 
-    /// A moved step must not leave a link beside another instruction.
     @Test func eachLinkIsBesideTheStepThatDescribesIt() throws {
         let words: [String: [Int: String]] = [
             "trusted-iphones": [1: "Trusted iPhones", 2: "Connect nearby", 3: "message", 4: "Show codes", 5: "carry", 6: "Large files", 7: "Remove this iPhone"],
@@ -33,7 +32,6 @@ import Testing
         }
     }
 
-    /// The guide names buttons. A new button text needs a new guide text.
     @Test(arguments: AppLanguage.allCases) func theGuideNamesTheButtonsOfTheApp(_ language: AppLanguage) throws {
         let app = AppLocale(language: language, region: "GE")
         let text = Guide(try #require(library.destination("trusted-iphones")), language).steps.map(\.text).joined(separator: " ")
@@ -42,7 +40,6 @@ import Testing
         for button in buttons { #expect(text.contains(button), "\(language) \(button)") }
     }
 
-    /// Knowledge has no privacy cover, so only the Family tab can show private data.
     @Test func privateFunctionsOpenOnlyInTheFamilyTab() {
         #expect(GuideFunction.allCases.filter(\.isPrivate) == [.exchange, .contactTimes, .communication])
         #expect(EnvironmentValues().openFunction == nil)

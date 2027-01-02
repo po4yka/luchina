@@ -1,4 +1,3 @@
-/// The range uses the assumed error of each input.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
 pub struct HeightEstimate {
     pub metres: f64,
@@ -9,11 +8,8 @@ pub struct HeightEstimate {
 const DISTANCE_ERROR: f64 = 0.05;
 const ANGLE_ERROR: f64 = 1.;
 
-/// Uses the horizontal distance and the angles from the horizon to the base and the top.
-/// The two angles cancel the height of the eyes.
 #[uniffi::export]
 pub fn object_height(distance: f64, base: f64, top: f64) -> Option<HeightEstimate> {
-    // A small angle error has a very large effect near the vertical.
     let angles = -80.0..=80.;
     if !(0.1..=10_000.).contains(&distance)
         || !angles.contains(&base)
@@ -41,7 +37,6 @@ pub fn object_height(distance: f64, base: f64, top: f64) -> Option<HeightEstimat
     })
 }
 
-/// Rise divided by horizontal distance, in percent. A nearly vertical surface has no useful value.
 #[uniffi::export]
 pub fn slope_percent(degrees: f64) -> Option<f64> {
     let degrees = degrees.abs();
@@ -57,11 +52,9 @@ mod tests {
         let level = object_height(20., 0., 45.).unwrap();
         assert!((level.metres - 20.).abs() < 1e-9);
         assert!((level.low - 18.016).abs() < 1e-3 && (level.high - 22.113).abs() < 1e-3);
-        // Eyes 1.6 m above the base of a 10 m object at 15 m.
         let base = (-1.6f64 / 15.).atan().to_degrees();
         let top = (8.4f64 / 15.).atan().to_degrees();
         assert!((object_height(15., base, top).unwrap().metres - 10.).abs() < 1e-9);
-        // The base can be above the horizon.
         assert!((object_height(10., 45., 60.).unwrap().metres - 7.3205).abs() < 1e-3);
     }
 

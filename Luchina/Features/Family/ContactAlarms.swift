@@ -2,11 +2,9 @@ import AlarmKit
 import CryptoKit
 import SwiftUI
 
-/// The part of the system alarms that the app uses. Tests replace it.
 @MainActor
 protocol AlarmStore {
     var isAllowed: Bool { get }
-    /// The alarms that did not start to sound yet.
     func waiting() throws -> Set<UUID>
     func add(_ alarm: ContactAlarm) async throws
     func cancel(_ id: UUID) throws
@@ -17,7 +15,6 @@ struct ContactAlarm: Equatable, Identifiable {
     let date: Date
     let title: String
 
-    /// The same time and text give the same ID, so a refresh changes only what is different.
     var id: UUID {
         let hash = Array(SHA256.hash(data: Data("\(Int(date.timeIntervalSince1970))|\(title)".utf8)))
         return UUID(uuid: (hash[0], hash[1], hash[2], hash[3], hash[4], hash[5], hash[6], hash[7],
@@ -25,19 +22,13 @@ struct ContactAlarm: Equatable, Identifiable {
     }
 }
 
-/// Alarms at the start of the agreed contact times.
-///
-/// A weekly alarm of iOS follows the time zone of the iPhone, but a contact time belongs to the agreed zone.
-/// Thus the app sets a limited number of exact moments and renews them each time the plan opens.
 @MainActor
 enum ContactAlarms {
     static let preference = "contactAlarms"
     static let limit = 20
 
     enum State: Equatable {
-        /// The time of the last alarm.
         case active(until: Date)
-        /// The plan has no contact time for the owner of this iPhone.
         case empty
         case failed
     }
@@ -64,13 +55,11 @@ enum ContactAlarms {
         return Array(dates.sorted().prefix(limit))
     }
 
-    /// The lock screen shows the title, so it has no data of the plan except the time.
     private static func alarm(_ date: Date, last: Bool, app: AppLocale) -> ContactAlarm {
         ContactAlarm(date: date, title: last ? app.text("Contact time. Open your plan in Luchina to set more alarms", table: "Family")
             : app.text("Contact time", table: "Family"))
     }
 
-    /// Two refreshes never overlap. No state means that the alarms are off.
     static func refresh(_ plan: Household, app: AppLocale, enabled: Bool, store: some AlarmStore) async -> State? {
         let previous = last
         let task = Task { () -> State? in
@@ -97,7 +86,6 @@ enum ContactAlarms {
                 while true {
                     do { try await store.add(item); break }
                     catch AlarmManager.AlarmError.maximumLimitReached {
-                        // The latest alarm gives its place to an earlier one.
                         guard let latest = wanted[(index + 1)...].last(where: { waiting.contains($0.id) }) else {
                             throw AlarmManager.AlarmError.maximumLimitReached
                         }
@@ -106,7 +94,6 @@ enum ContactAlarms {
                     }
                 }
             } catch {
-                // The alarms must not end without the request to open the plan.
                 for later in wanted[(index + 1)...] where waiting.contains(later.id) { try store.cancel(later.id) }
                 guard index > 0 else { return .failed }
                 let previous = wanted[index - 1]
@@ -126,7 +113,6 @@ enum ContactAlarms {
 }
 
 #if DEBUG && targetEnvironment(simulator)
-/// The simulator refuses AlarmKit without a question, because its alarm service cannot show the permission.
 private final class AlarmStandIn: AlarmStore {
     private var alarms: Set<UUID> = []
     var isAllowed: Bool { true }
@@ -137,7 +123,6 @@ private final class AlarmStandIn: AlarmStore {
 }
 #endif
 
-/// All system alarms of this app are contact alarms.
 struct SystemAlarms: AlarmStore {
     private struct Metadata: AlarmMetadata {}
 
@@ -148,7 +133,6 @@ struct SystemAlarms: AlarmStore {
     }
 
     func add(_ alarm: ContactAlarm) async throws {
-        // The text is already in the language of the app. iOS shows a key without a translation as it is.
         let title = LocalizedStringResource(String.LocalizationValue(stringLiteral: alarm.title))
         let attributes = AlarmAttributes<Metadata>(presentation: AlarmPresentation(alert: .init(title: title)), tintColor: .orange)
         _ = try await AlarmManager.shared.schedule(id: alarm.id, configuration: .alarm(schedule: .fixed(alarm.date), attributes: attributes))

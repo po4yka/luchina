@@ -12,7 +12,6 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// The wet trace records where the stream has landed. It cannot show the temperature.
     mutating func emberSoak(_ t: Float) {
         cylinder([0, -0.084, 0], radius: 1.8, height: 0.168, .sand)
         contact([0, -0.168, 0], width: 4.2, depth: 4.2)
@@ -25,7 +24,6 @@ extension SceneDrawing {
                 i.isMultiple(of: 2) ? .grayHair : .aluminum, radius: 0.09, rotation: turn)
         }
 
-        // The shovel stays at the pit. Stirring belongs to the next step.
         let blade = V3(1.466, 0.036, 0.375)
         box(blade, [0.351, 0.057, 0.442], .aluminum, radius: 0.026)
         ball(blade + [0, 0, 0.202], [0.349, 0.054, 0.225], .aluminum)
@@ -74,7 +72,6 @@ extension SceneDrawing {
         }
         rod(pail([-0.155, 0.44, -0.362]), pail([0.155, 0.44, -0.362]), radius: 0.042, .rubber)
 
-        // The stream leaves the actual rim, then falls faster as it approaches the coals.
         group(visible: t >= 0.14 && t <= 0.88) { d in
             func stream(_ u: Float) -> V3 {
                 lip + [0, (0.267 - lip.y) * u * u, 0.188 * u]
@@ -92,7 +89,6 @@ extension SceneDrawing {
         }
     }
 
-    /// The card pushes from behind. A separate bead stays in the floor seam after the pass.
     mutating func beadSweep(_ t: Float) {
         box([0, -0.134, 0], [3.64, 0.105, 2.028], .ink, radius: 0.045)
         contact([0, -0.187, 0], width: 4.25, depth: 2.6)
@@ -116,7 +112,6 @@ extension SceneDrawing {
         for (i, x) in positions.enumerated() {
             let z = -0.536 + 0.156 * Float(i)
             let r: Float = i.isMultiple(of: 2) ? 0.065 : 0.078
-            // The local normal to the leading face of the inclined card sets the contact offset.
             let tangent = r * (1 - sin(angle)) / cos(angle)
             let bead = V3(max(edge + tangent, x), r, z)
             ball(bead, V3(repeating: 2 * r), .silver)
@@ -153,12 +148,10 @@ extension SceneDrawing {
         }
     }
 
-    /// Three closures have distinct axes. The exterior air fan coasts to a stop.
     mutating func airIntakes(_ t: Float) {
         box([0, 0, -0.075], [3.79, 0.16, 1.682], .slate, radius: 0.052)
         contact([0, -0.08, -0.075], width: 4.21, depth: 2.21)
         box([-0.397, 1.217, -0.839], [2.707, 2.274, 0.112], .graphite, radius: 0.026)
-        // Leave actual openings in the wall, so an orbit can reveal both jambs.
         for x: Float in [-1.666, -0.515, 0.868] {
             box([x, 1.218, -0.09], [0.16, 2.276, 0.22], .porcelain, radius: 0.016)
         }
@@ -207,7 +200,6 @@ extension SceneDrawing {
         }
         cylinder(vent + [0, 0, 0.128], radius: 0.066, height: 0.061, .silver, rotation: axis)
 
-        // A cutaway exposes the damper edge and the spindle through its centre.
         box([1.355, 1.437, -0.396], [0.798, 2.714, 0.139], .ink, radius: 0.022)
         for side: Float in [-1, 1] {
             let x = 1.355 + 0.335 * side
@@ -225,7 +217,6 @@ extension SceneDrawing {
         box(spindle + [0, 0, 0.389], [0.312, 0.047, 0.049], .gold, radius: 0.019, rotation: pivot)
     }
 
-    /// Use a path marker to show the dry route in section. The attic has no access from the landing.
     mutating func floodFloors(_ t: Float) {
         box([0, -0.058, 0], [3.771, 0.116, 2.302], .slate, radius: 0.045)
         contact([0, -0.116, 0], width: 4.207, depth: 2.974)
@@ -234,7 +225,6 @@ extension SceneDrawing {
             box([side * 1.612, 1.294, 0], [0.122, 2.588, 1.274], .porcelain, radius: 0.018)
             let pitch = simd_quatf(angle: -0.413 * side, axis: hazardFront)
             box([side * 0.895, 3.035, 0], [1.99, 0.139, 1.598], .clay, radius: 0.024, rotation: pitch)
-            // The attic is closed on all sides. Keep its ceiling distinct from the route.
             box([side * 0.776, 3.018, 0], [0.097, 0.716, 1.22], .wood, radius: 0.019, rotation: pitch)
         }
         box([0, 2.624, 0], [3.391, 0.126, 1.405], .leather, radius: 0.021)
@@ -271,7 +261,6 @@ extension SceneDrawing {
             ball([x, level, z], [0.361, 0.019, 0.056], .sky)
         }
 
-        // Lift before translating across each riser. The marker rests on the last dry tread.
         var marker = foot
         for i in 0 ..< 7 {
             let start = 0.097 + 0.092 * Float(i)

@@ -5,8 +5,6 @@ private let venueUp = V3(0, 1, 0)
 private let venueX = V3(1, 0, 0)
 private let venueZ = V3(0, 0, 1)
 
-// The dots on each fictional plan mark equal distances, even across a bend.
-// The figures on these discs are map symbols. No route reads a location.
 private struct VenuePath {
     private let points: [V3]
     private let lengths: [Float]
@@ -144,7 +142,6 @@ extension SceneDrawing {
         let direct = VenuePath([start, [0.88, 0.035, -0.307], finish])
         let across = VenuePath([start, [-1.36, 0.035, -0.307], [-1.36, 0.035, 1.191],
                                 [1.16, 0.035, 1.191], finish])
-        // The walking pace is the same. The detour is twice as long, so it costs time.
         let p = venueTrail(alternate ? across : direct, t: phase(t, 0.02, alternate ? 0.96 : 0.49), dots: 27)
         venuePawn(p, .amber)
     }
@@ -234,10 +231,8 @@ extension SceneDrawing {
             box(p + [0, 1.455, s * 0.585], [1.982, 0.063, 0.082], .aluminum)
             box(p + [1.456, 0.596, s * 0.419], [0.062, 0.124, 0.268], .gold)
         }
-        // Roof removed for inspection. The latch at the rear closes after the glass rises.
         box(p + [-1.459, 0.656, 0], [0.083, 0.256, 0.441], .ink, radius: 0.03)
         box(p + [-1.521, 0.828 - 0.159 * close, 0], [0.053, 0.238, 0.177], .amber, radius: 0.018)
-        // The phone stays in a holder on the dashboard. The driver only speaks.
         venuePawn(p + [-0.06, 0.919, -0.25], .amber, 0.9)
         voiceRays(p + [0.02, 1.31, -0.25], phase(t, 0.05, 0.9), scale: 0.8)
         let phone = p + V3(0.72, 1.16, -0.25)
@@ -306,7 +301,6 @@ extension SceneDrawing {
         venueBase(2.33)
         contact([-1.123, 0, -0.307], width: 1.115, depth: 0.62)
         deskScreen([-1.123, 0, -0.307], color: .sky)
-        // A stack of page tiles recedes. A separate message bubble is still on the screen.
         let left = V3(-1.123, 0.956, -0.179)
         for sign: Float in [-1, 1] {
             let chat = left + [sign * 0.184, sign * 0.223, 0]
@@ -317,7 +311,6 @@ extension SceneDrawing {
                 ball(chat + [Float(i) * 0.147, 0, 0.024], [0.074, 0.074, 0.031], .porcelain)
             }
         }
-        // One entry stays at the top, because the history cannot be cleared completely.
         box(left + [0, 0.483, 0], [1.132, 0.16, 0.034], .porcelain, radius: 0.015)
         box(left + [0, 0.52, 0.022], [1.111, 0.07, 0.019], .amber)
         box(left + [-0.17, 0.444, 0.023], [0.725, 0.036, 0.016], .slate)
@@ -334,7 +327,6 @@ extension SceneDrawing {
             }
         }
         box([0, 0.015, 0], [0.043, 0.03, 1.928], .slate)
-        // The other device is an option for planning. Its blank screen cannot certify privacy.
         contact([1.124, 0, -0.307], width: 1.115, depth: 0.62, strength: alternate ? 0 : 0.35)
         contact([1.124, 0, 0], width: 1.353, depth: 2.257, strength: alternate ? 0.35 : 0)
         group(visible: !alternate) { $0.deskScreen([1.124, 0, -0.307], color: .sage) }
@@ -352,7 +344,6 @@ extension SceneDrawing {
         }
         let pos = V3(-1.481, 0, 0.626)
         venuePhone(pos, scale: 1.425)
-        // Slide an opaque screen over the first phone. No name or number is displayed.
         let slide = phase(t, 0.28, 0.928)
         box(pos + [0, 0.188, -1.368 + 1.368 * slide], [0.861, 0.078, 1.359], .slate, radius: 0.037)
         for sign: Float in [-1, 1] {
@@ -444,7 +435,6 @@ extension SceneDrawing {
                 box(tile + [-0.243, 0.164, 0.05], [0.162, 0.124, 0.02], .brass)
             }
         }
-        // This inspection tab scans the three categories without opening them.
         let seek = phase(t, 0.013, 0.944)
         box([-1.393 + 2.786 * seek, 0.031, 1.098], [0.839, 0.062, 0.113], .amber, radius: 0.026)
     }
@@ -498,7 +488,6 @@ extension SceneDrawing {
             box([s * 1.555, 0.109, -0.409], [1.287, 0.218, 0.169], .sage, radius: 0.08)
             venueLamp([s * 1.911, 0, 0.237])
         }
-        // The basin stays inside the square. The route goes around it, past the crowd.
         cylinder([0, 0.131, -0.565], radius: 0.587, height: 0.262, .silver)
         cylinder([0, 0.268, -0.565], radius: 0.492, height: 0.033, .water)
         cylinder([0, 0.459, -0.565], radius: 0.092, height: 0.373, .slate)
@@ -527,7 +516,6 @@ extension SceneDrawing {
         }
         venueReceiver([0.028, 0.169, -0.656], scale: 2.261, tilt: 0.592)
         venueHome([0.028, 0.042, 0.694], .clay)
-        // The clock hands have different targets. They do not display the device time.
         meetingClock([1.296, 0.042, -0.673], angle: 2.54 * phase(t, 0.16, 0.591), rim: .blue)
         meetingClock([1.296, 0.042, 0.673], angle: 4.19 * phase(t, 0.418, 0.953), rim: .teal)
     }
@@ -571,7 +559,6 @@ extension SceneDrawing {
                 $0.rod(top + delta * tail, top + delta * max(0.001, fall), radius: 0.042, .water)
             }
         }
-        // In the second view only the glass is present. Neither person takes it.
         venuePawn([1.784, 0, 0.052], .blue, 1.808)
         let attention = phase(t, 0.039, 0.875)
         for i in 0 ... 3 {
@@ -634,7 +621,6 @@ extension SceneDrawing {
         restingHands(other)
         observerBody(helper, turn: 0)
         restingHand(helper, side: 1)
-        // Derive the grip from the rigid phone frame. The screen faces the ear.
         let pitch = simd_quatf(angle: 0.821 - 1.661 * lift, axis: venueX)
         let frame = helper.facing * pitch * venueTurn(.pi / 2)
         let start = helper.hip + helper.forward * 0.468 - helper.right * 0.291 + venueUp * 0.329
@@ -713,7 +699,6 @@ extension SceneDrawing {
 
     mutating func roomOpenings(_ t: Float, alternate: Bool) {
         venueBase()
-        // Two storeys show the level of the window. Only the lower opening changes.
         let floor = V3(0, 0, -0.843)
         for x: Float in [-1.881, -0.084, 1.881] {
             box(floor + [x, 1.141, 0], [0.303, 2.282, 0.168], .sand, radius: 0.028)

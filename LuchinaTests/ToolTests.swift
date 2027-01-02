@@ -28,7 +28,6 @@ import Testing
     #expect(Array(recorder.waits.prefix(pulses.count * 2)) == (pulses + pulses).map(\.duration))
     #expect(Array(recorder.states.prefix(pulses.count * 2)) == (pulses + pulses).map(\.on))
 
-    // The fake wait ignores cancellation, as a wait that has just finished does.
     light.stop()
     let count = recorder.states.count
     for _ in 0 ..< 20 { await Task.yield() }
@@ -114,7 +113,6 @@ import Testing
     #expect(Set(Tool.all.map(\.id)).count == Tool.all.count)
     let locales = AppLanguage.allCases.map { AppLocale(language: $0, region: "001") }
     for tool in Tool.all {
-        // Some languages share a word such as Radio. A missing catalog gives one text for all languages.
         #expect(Set(locales.map(tool.title)).count > 1)
         #expect(Set(locales.map(tool.detail)).count > 1)
     }

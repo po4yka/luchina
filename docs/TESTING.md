@@ -11,8 +11,8 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
 | `guide-search` | All of `GuideSearchTests` | Each app run |
-| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages | Each app run |
-| `guide-content` | All of `AnswerFinderTests` and `GuideTranslationTests` | Each app run |
+| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages, and `RegionalCoverageTests` for each language in each country | Each app run |
+| `guide-content` | All of `AnswerFinderTests`, `GuideTranslationTests`, `GuideTopicsTests`, `FireGuideTests` and `WeatherGuideTests` | Each app run |
 | `fast` | All other unit tests and five interface tests for urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
 | `unit` | All other unit tests | A push to `main`, or a pull request with the label `full-ui` |
 | `urgent` | Weather, disaster shortcuts, urgent guides, startup and landscape instructions | The same |
@@ -20,6 +20,7 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `topics` | Topic names, outdoor guides and water safety in each interface language | The same |
 | `safety` | Digital safety, first aid and personal safety in each interface language | The same |
 | `communication` | The paper communication log in all 28 interface languages and a second region for Russian | The same |
+| `emergency` | Communication, evacuation, gas leaks, food emergencies, injuries and first aid links in search | The same |
 | `search` | All other `SearchFlowTests` | The same |
 | `maps` | `MapFlowTests`, `ConnectivityFlowTests` and `DiscreetFlowTests` | The same |
 | `plan` | Inventory, exchange and recovery | The same |
@@ -30,13 +31,38 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `experience` | `ExperienceFlowTests` and `LeavingFlowTests` | The same |
 | `gallery` | Gallery controls, pose comparisons and model sources | The same |
 | `scenes` | All other `VisualizationFlowTests` | The same |
-| `flows` | All other interface test classes, including `PackageFlowTests` | The same |
+| `library` | `BookFlowTests` and `PackageFlowTests` | The same |
+| `flows` | All other interface test classes | The same |
 
 Both matrices run every unit test once. Each job has a 75-minute limit that includes the build. Run the four parts `unit`, `guide-search`, `guide-withdrawals` and `guide-content` for all unit tests. The [matrix test](../scripts/tests/test_check_app.py) checks both sets of filters.
 
 Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because the default pull request jobs run only five interface tests. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
-The virtual GPU of a CI machine can stall for seconds. macOS then stops `SimMetalHost`, the process that draws for the simulator, and the app stops with it. This occurred in the `scenes` part on 2026-12-31 and 2027-01-01. The kernel reported `GPU Timeout Error` and `Deny submissions/ignore app[SimMetalHost] with 2 GPURestarts`. On a Mac, the longest GPU command of the same scenes took 5.5 ms, so a smaller scene does not prevent the crash. If the machine has a crash report of `SimMetalHost`, `check-app.sh` starts the simulator again, runs the interface tests that did not pass one more time and shows a warning with their names. This is a workaround, and it can hide a random failure of the app in the same run. A test that fails two times fails the job. The script does not repeat tests on a Mac of a developer, after other failures or in the parts with unit tests.
+In a simulator on a virtual machine, such as a CI machine, the people in 3D scenes stand still in their rest pose. The virtual GPU of this machine stops for about 7 seconds when it bends the mesh of a person. The kernel then reports `GPU Timeout Error`. After two reports, macOS stops `SimMetalHost`, the process that draws for the simulator, and the app stops with it. We measured the adult CPR scene on a CI machine on 2027-01-01 and 2027-01-02, with a new start of the simulator for each run. All 17 runs with meshes that bend had a GPU timeout, also without shadows, without pictures on the surfaces, with a plain material, only with the skeleton or only with the shapes. The 4 runs without people or with people that do not bend had no timeout. This is a workaround for the CI machine: we do not know the fault in its virtual GPU. On a Mac, the same scene draws 60 frames per second. Thus CI does not show the poses of people. Unit tests check the poses, and you must check the picture in a simulator on a Mac or on an iPhone. [Issue 293](https://github.com/po4yka/luchina/issues/293) tracks this runner fault. Each job starts a new simulator. CI runs the tests once. A new crash report that identifies this simulator adds a diagnostic to the failed job. It cannot change the exit status. For each interface test, CI also requires a passing result in the result bundle of that run. Check the uploaded bundle before you report a runner fault.
+
+### Code comments
+
+Run `python3 -B scripts/verify-comments.py --base origin/main` before a pull request.
+Use `--list` for the inventory. The default base is `HEAD` for local edits.
+Set `COMMENT_BASE` for `./scripts/check.sh`. CI compares with the first parent of
+the pull request merge or the previous tip on a push. A missing base fails the check.
+
+Each file can retain only the same or fewer occurrences of each exact comment.
+Removing one cannot pay for another. When a deletion reaches the base branch,
+the next change cannot restore it. The check includes non-ignored new files.
+It covers Swift, Rust, native code, Python, shell, YAML and TOML. It skips the
+vendor tree and imported skill code. It checks local changes to LiteRT-LM
+against the existing copy. Keep the upstream licenses and code intact.
+
+Interpreter lines and the Swift package tools version are instructions. Keep
+the existing inline Python dependency metadata and the import lint directive.
+Python docstrings can supply command help. The scanner treats them and quoted
+data as strings. Review embedded code manually, including JavaScript in Swift.
+The [fridge review](fridge-review.json) covers the full Rust file and its string
+catalog. Remove its remaining comments with the next review of those inputs.
+Use [delete-comment](../.agents/skills/delete-comment/SKILL.md) for each finding.
+See the [core and build](adr/0001-core-and-build.md), [app and data](adr/0002-app-and-data.md),
+[features](adr/0003-feature-decisions.md) and [tests](adr/0004-test-decisions.md) records.
 
 ### 3D guide coverage
 
@@ -99,7 +125,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Navigation tests](../LuchinaTests/NavigationTests.swift), [route tests](../LuchinaTests/RouteTests.swift) and the map UI tests | The address search with a real sample of Andorra la Vella and damaged files. The guidance and the way back with synthetic positions: turns, a wrong position, a deviation, a new route, a gap and the end. A track file with another key, an incomplete record and a changed byte. A recording during a lock and after a restart. Routes in Alderney with traffic on the left side. |
 | [Experience tests](../LuchinaTests/ExperienceTests.swift) and [experience UI tests](../LuchinaUITests/ExperienceFlowTests.swift) | The [modes, tour, readiness check and simple view](EXPERIENCE.md), and the public lines with a locked plan |
 | [Leaving tests](../LuchinaTests/LeavingTests.swift) and [leaving UI tests](../LuchinaUITests/LeavingFlowTests.swift) | The [steps for leaving](EXPERIENCE.md#leaving): the order, a correction, a restart, a full storage, a damaged file, all languages, a locked plan and large text |
-| [Checklist tests](../LuchinaTests/ChecklistTests.swift) and [checklist UI tests](../LuchinaUITests/ChecklistFlowTests.swift) | The [checklists](CHECKLISTS.md), withdrawn guides, the marks with a locked plan, the next check, the shopping list, the version of the plan and a damaged file |
+| [Checklist tests](../LuchinaTests/ChecklistTests.swift) and [checklist UI tests](../LuchinaUITests/ChecklistFlowTests.swift) | The [checklists](CHECKLISTS.md), withdrawn guides, the marks with a locked plan, the next check, the shopping list, the version of the plan, lists of the user, the paper, the marks of the rehearsal and the satellite screen, and a damaged file |
 | [Earthquake check tests](../LuchinaTests/QuakeTests.swift) | The geometry and rules with synthetic rooms, the list without a scan, marks after a new scan, own items and plans from earlier versions |
 | [Satellite tests](../LuchinaTests/SatelliteTests.swift) | The lists of countries, damaged data, the models, the steps for the selected countries and the readiness line |
 | [Phrasebook tests](../LuchinaTests/PhrasebookTests.swift) | Files and review records of 31 languages, suggested language, direction, fonts and voices |

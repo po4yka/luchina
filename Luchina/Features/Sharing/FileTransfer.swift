@@ -1,17 +1,14 @@
 import SwiftUI
 
-/// Moves one large file between two trusted iPhones. It runs only with an open plan, in the foreground and after a tap.
 @Observable @MainActor
 final class FileTransfer {
     enum State: Equatable {
         case off
-        /// The app calculates the hash of the file.
         case preparing(String)
         case offering(FileOffer, sent: Int64, connected: Bool)
         case searching
         case offered(FileOffer)
         case receiving(FileOffer, Int64)
-        /// The connection ended. The app searches for the other iPhone.
         case lost(FileOffer, Int64)
         case checking(FileOffer)
         case received(FileOffer)
@@ -21,7 +18,6 @@ final class FileTransfer {
     private(set) var state = State.off
     private(set) var peer: UUID?
     private(set) var items: [ReceivedFiles.Item] = []
-    /// No route works. True if the user refused the access.
     private(set) var networkProblem: Bool?
     let files: ReceivedFiles
     @ObservationIgnored private weak var session: Session?
@@ -49,7 +45,6 @@ final class FileTransfer {
 
     func refresh() { items = files.items() }
 
-    /// Ends all connections. A received part stays for the next start.
     func stop() {
         let server = server
         Task { await server?.stop() }
@@ -75,7 +70,6 @@ final class FileTransfer {
         refresh()
         self.peer = peer
         KeepAwake.set(true, for: self)
-        // A removed iPhone, a new user of this iPhone or a lock ends the transfer.
         watch = Task { [weak self] in
             while (try? await Task.sleep(for: .seconds(1))) != nil, let self {
                 if isRunning, access(to: peer) == nil { return stop() }
@@ -92,9 +86,6 @@ final class FileTransfer {
         state = .failed(reason)
     }
 
-    // MARK: Sending
-
-    /// `url` can be on an external drive. The app reads it there and makes no copy.
     func send(_ url: URL, to id: UUID) {
         guard let access = access(to: id) else { return }
         begin(id)
@@ -132,9 +123,6 @@ final class FileTransfer {
         return try packageHash(url)
     }
 
-    // MARK: Receiving
-
-    /// Searches for the selected iPhone and shows its file. Nothing arrives before `accept`.
     func receive(from id: UUID) {
         guard access(to: id) != nil else { return }
         begin(id)
@@ -154,7 +142,6 @@ final class FileTransfer {
         }
     }
 
-    /// The name of a found iPhone says nothing. Only the right one can answer the handshake.
     private func find(_ id: UUID, _ wanted: FileOffer? = nil) async throws -> FileOffer {
         while true {
             try Task.checkCancellation()
@@ -169,7 +156,6 @@ final class FileTransfer {
                     next.close()
                     continue
                 }
-                // Another name is not another file.
                 guard wanted == nil || wanted?.id == offer.id else {
                     next.close()
                     throw ShareError.changed
@@ -182,7 +168,6 @@ final class FileTransfer {
         }
     }
 
-    /// Continues after an interruption, also after a new start of the app.
     func accept() {
         guard case let .offered(offer) = state, let peer else { return }
         state = .receiving(offer, files.received(offer))
@@ -213,11 +198,9 @@ final class FileTransfer {
                     }
                 }
             } catch ShareError.interrupted {
-                // The search still runs, so the transfer continues as soon as the other iPhone is back.
                 client?.close()
                 client = nil
                 state = .lost(offer, files.received(offer))
-                // The other iPhone can close each connection at once.
                 try await Task.sleep(for: .seconds(1))
                 _ = try await find(peer, offer)
                 state = .receiving(offer, files.received(offer))

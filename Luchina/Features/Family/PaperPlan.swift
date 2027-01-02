@@ -12,13 +12,11 @@ enum PaperFormat: CaseIterable {
     }
 }
 
-/// Only selected values reach the document.
 struct PaperSelection: Equatable {
     var regions: Set<String>
     var members: Set<UUID>
     var contacts: Set<UUID>
     var points: Set<UUID>
-    /// The exact position is sensitive on paper.
     var coordinates = false
     var code = false
     var windows: Set<UUID>
@@ -49,7 +47,6 @@ struct PaperSelection: Equatable {
 @MainActor
 struct PaperPlan {
     static let page = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
-    /// 85.6 × 54 mm, the size of a bank card.
     static let card = CGSize(width: 242.6, height: 153.1)
 
     let plan: Household
@@ -130,8 +127,6 @@ struct PaperPlan {
         return blocks
     }
 
-    /// The text of the QR code: the selected contacts and meeting points, also readable without the app.
-    /// A longer text makes a code that a camera cannot read on a wallet card, so the last lines stay out.
     var codeText: String? { codeLines.text }
     var codeIsComplete: Bool { codeLines.complete }
     static let codeLimit = 600
@@ -198,7 +193,6 @@ struct PaperPlan {
         return result
     }
 
-    /// The text boxes of one sheet of A4 paper.
     private var boxes: [CGRect] {
         if format == .a4 { return [Self.page.insetBy(dx: 48, dy: 48)] }
         let left = (Self.page.width - Self.card.width * 2) / 2
@@ -215,7 +209,6 @@ struct PaperPlan {
         let inset: CGFloat = format == .a4 ? 0 : 10
         let settings = UIGraphicsPDFRendererFormat()
         settings.documentInfo = [kCGPDFContextTitle as String: documentTitle]
-        // The layout manager does not keep its text storage.
         return withExtendedLifetime(storage) { UIGraphicsPDFRenderer(bounds: Self.page, format: settings).pdfData { context in
             var drawn = 0
             repeat {
@@ -244,7 +237,6 @@ struct PaperPlan {
         } }
     }
 
-    /// The next empty place: below the text on A4, and the next card in the wallet format.
     private func draw(_ code: UIImage, after height: CGFloat, in box: CGRect, _ context: UIGraphicsPDFRendererContext) {
         let side: CGFloat = 130
         var place = CGRect(x: box.minX, y: box.minY + height + 16, width: side, height: side)

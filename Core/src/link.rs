@@ -1,6 +1,3 @@
-//! An encrypted connection between two devices that already trust each other (Noise IK).
-//! The caller moves the bytes and checks that it trusts `peer` before it answers.
-
 use std::sync::{Arc, Mutex, PoisonError};
 
 use snow::{Builder, HandshakeState, TransportState};
@@ -8,25 +5,19 @@ use snow::{Builder, HandshakeState, TransportState};
 const PATTERN: &str = "Noise_IK_25519_ChaChaPoly_SHA256";
 const MAX_PACKET: usize = 65535;
 const TAG: usize = 16;
-/// One event with its signature fits.
 const MAX_MESSAGE: usize = 192 * 1024;
-/// Each part has its length and its tag.
 const MAX_ENCRYPTED: usize =
     MAX_MESSAGE + MAX_MESSAGE.div_ceil(MAX_PACKET - TAG) * (size_of::<u16>() + TAG);
 
 enum State {
     Handshake(Box<HandshakeState>),
     Open(Box<TransportState>),
-    /// An error ends the connection. The keys are gone.
     Closed,
 }
 
-/// Both protocols use the same keys. The purpose is a part of the handshake, so nobody can lead a connection of one protocol to the other one.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum LinkPurpose {
-    /// The events, envelopes and copies of the family.
     Exchange,
-    /// One large file.
     File,
 }
 
@@ -60,7 +51,6 @@ fn link(purpose: LinkPurpose, own: &[u8], peer: Option<&[u8]>) -> Option<Arc<Sec
     )))))
 }
 
-/// Starts a connection. Only the owner of `peer` can read the first message.
 #[uniffi::export]
 pub fn call_peer(purpose: LinkPurpose, own: &[u8], peer: &[u8]) -> Option<Arc<SecureLink>> {
     link(purpose, own, Some(peer))
@@ -72,7 +62,6 @@ pub fn answer_peer(purpose: LinkPurpose, own: &[u8]) -> Option<Arc<SecureLink>> 
 }
 
 impl SecureLink {
-    /// Runs one operation. A failure closes the connection.
     fn run<T>(&self, work: impl FnOnce(State) -> Option<(State, T)>) -> Option<T> {
         let mut state = self.0.lock().unwrap_or_else(PoisonError::into_inner);
         let (next, value) = work(std::mem::replace(&mut *state, State::Closed))?;
@@ -103,14 +92,12 @@ impl SecureLink {
         })
     }
 
-    /// False if the message is damaged or belongs to another device.
     pub fn read_handshake(&self, packet: &[u8]) -> bool {
         self.run(|state| {
             let State::Handshake(mut state) = state else {
                 return None;
             };
             let mut payload = vec![0; packet.len()];
-            // No version of the app puts data in the handshake.
             let length = state.read_message(packet, &mut payload).ok()?;
             (length == 0).then_some(())?;
             Some((advance(state)?, ()))
@@ -118,7 +105,6 @@ impl SecureLink {
         .is_some()
     }
 
-    /// The key of the other device. The responder knows it after the first message.
     pub fn peer(&self) -> Option<Vec<u8>> {
         match &*self.0.lock().unwrap_or_else(PoisonError::into_inner) {
             State::Handshake(state) => state.get_remote_static().map(<[u8]>::to_vec),

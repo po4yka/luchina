@@ -1,4 +1,3 @@
-/// Environment and Climate Change Canada, levels of the wind chill index.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum ColdRisk {
     Low,
@@ -9,7 +8,6 @@ pub enum ColdRisk {
     Extreme,
 }
 
-/// US National Weather Service, levels of the heat index.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum HeatRisk {
     Caution,
@@ -18,39 +16,31 @@ pub enum HeatRisk {
     ExtremeDanger,
 }
 
-/// Degrees Celsius without rounding. The screen rounds to whole degrees, as the two services do.
 #[derive(Clone, Copy, Debug, PartialEq, uniffi::Enum)]
 pub enum FeltTemperature {
-    /// There is no level if the air or the index is above 0 °C.
-    Cold { value: f64, level: Option<ColdRisk> },
-    /// The index is for shade and light wind. Full sunshine can add up to 15 °F.
+    Cold {
+        value: f64,
+        level: Option<ColdRisk>,
+    },
     Heat {
         shade: f64,
         shade_level: Option<HeatRisk>,
         sun: f64,
         sun_level: Option<HeatRisk>,
     },
-    /// The index is above the highest value of the official chart.
     AboveChart,
-    /// The air is hotter than the limit of the app, so there is no value.
     TooHot,
-    /// Neither index applies.
     NoIndex,
 }
 
-/// 50 °F, the limit of the wind chill index in the US.
 const COLD_LIMIT: f64 = 10.;
-/// °F. The service uses its equation if the simple index is 80 or more.
 const HEAT_START: f64 = 80.;
-/// °F. The adjustment for dry air ends here. The service gives no limit of the equation, so this limit is ours.
 const HEAT_END: f64 = 112.;
-/// The highest value of the chart, °F.
 const CHART: f64 = 137.;
 const SUN: f64 = 15.;
 const MAX_WIND: f64 = 400.;
 
 fn cold_risk(value: f64) -> Option<ColdRisk> {
-    // The published examples round to the nearest degree, and the bands use whole degrees.
     match value.round() as i32 {
         1.. => None,
         -9..=0 => Some(ColdRisk::Low),
@@ -62,7 +52,6 @@ fn cold_risk(value: f64) -> Option<ColdRisk> {
     }
 }
 
-/// Local offices of the service publish different limits. These are the lower ones.
 fn heat_risk(fahrenheit: f64) -> Option<HeatRisk> {
     match fahrenheit.round() as i32 {
         ..80 => None,
@@ -82,12 +71,10 @@ fn wind_chill(air: f64, wind: f64) -> f64 {
     }
 }
 
-/// The index that selects the equation, °F and percent.
 fn simple_index(t: f64, r: f64) -> f64 {
     (0.5 * (t + 61. + (t - 68.) * 1.2 + r * 0.094) + t) / 2.
 }
 
-/// The algorithm of the US Weather Prediction Center, °F and percent.
 fn heat_index(t: f64, r: f64) -> f64 {
     let simple = simple_index(t, r);
     if simple < HEAT_START {
@@ -108,8 +95,6 @@ fn heat_index(t: f64, r: f64) -> f64 {
     index
 }
 
-/// Selects the index from the air temperature in °C. The wind is in km/h at 10 m, the humidity in percent.
-/// No value if the necessary wind or humidity is missing or a number is not possible.
 #[uniffi::export]
 pub fn felt_temperature(
     air: f64,
@@ -123,25 +108,21 @@ pub fn felt_temperature(
         return None;
     }
     let celsius = |fahrenheit: f64| (fahrenheit - 32.) * 5. / 9.;
-    // Binary fractions must not move a converted limit out of its range.
     let fahrenheit = ((air * 9. / 5. + 32.) * 1e6).round() / 1e6;
     if air <= COLD_LIMIT + 1e-6 {
         let wind = wind?;
-        // Above 0 °C, neither service defines the index for a light wind.
         if air > 0. && wind < 5. {
             return Some(FeltTemperature::NoIndex);
         }
         let value = wind_chill(air, wind).min(air);
         return Some(FeltTemperature::Cold {
             value,
-            // Canada defines its levels only for air at 0 °C or colder.
             level: cold_risk(value).filter(|_| air <= 0.),
         });
     }
     if fahrenheit > HEAT_END {
         return Some(FeltTemperature::TooHot);
     }
-    // Humid air slightly below 80 °F can also reach the index.
     if fahrenheit < HEAT_START && simple_index(fahrenheit, 100.) < HEAT_START {
         return Some(FeltTemperature::NoIndex);
     }
@@ -247,7 +228,6 @@ mod tests {
             felt_temperature(5., Some(3.), None),
             Some(FeltTemperature::NoIndex)
         );
-        // No level for air above 0 °C, also if the index is below it.
         let (value, level) = cold(1., 30.);
         assert!(value < -5. && level.is_none());
         assert_eq!(cold(0., 30.).1, Some(ColdRisk::Low));
@@ -288,10 +268,8 @@ mod tests {
 
     #[test]
     fn adjustments_for_dry_and_humid_air() {
-        // Dry air feels cooler than the thermometer shows, and the humid corner adds heat.
         assert!(heat(95., 5.).0 < 95.);
         assert!((heat(80., 100.).0 - 89.3).abs() < 0.1);
-        // The simple index at 79 °F and 100 percent is 80.15 °F, so the equation applies.
         assert_eq!(heat(79., 100.).1, Some(HeatRisk::Caution));
         assert_eq!(
             felt_temperature(celsius(79.), None, Some(50.)),

@@ -8,7 +8,6 @@ import Testing
 private let english = AppLocale(language: .english, region: "001")
 private func date(_ value: String) throws -> Date { try Date(value, strategy: .iso8601) }
 
-/// The exact field names of the earlier builds.
 func legacyPlan(version: Int, people: Int = 1, pets: Int = 0, contact: String = "", phone: String? = nil, window: String = "",
                 hours: Int = 6, fallback: String = "", fields: String = "") -> Data {
     let base = #"""
@@ -59,7 +58,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(plan.me == nil && plan.devices.count == 1)
         #expect(plan.members.allSatisfy { !$0.sharesLocation })
         #expect(plan.inventory.target == (version >= 3 ? 9 : 3))
-        // A label without a matching member stays text.
         #expect(plan.medicines.map(\.owner) == (version == 4 ? ["Person One"] : []) && plan.medicines.allSatisfy { $0.ownerID == nil })
         try vault.write(plan)
         #expect(try Vault(context: vault.context, key: vault.key).read() == plan)
@@ -154,7 +152,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         let current = Household()
         let restored = verified.restored(over: current)
         #expect(restored.valid && restored.thisDevice != verified.thisDevice && restored.thisDevice != current.thisDevice)
-        // The old backup does not name an iPhone, so only this iPhone is active.
         #expect(restored.me == nil && restored.devices.filter { $0.replaced == nil }.map(\.id) == [restored.thisDevice])
     }
 
@@ -194,7 +191,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
     @Test func `a restore after another branch leaves one active record of this iPhone`() {
         let first = Household()
         let second = first.restored(over: first)
-        // A return to the older backup forgets the second record. The newer backup still has it.
         let again = second.restored(over: first.restored(over: second))
         #expect(again.valid && again.me == first.me && again.devices.count { $0.replaced == nil } == 1)
     }
@@ -233,7 +229,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(plan.valid)
         #expect(plan.canRemove(second))
         plan.removeMember(second.id)
-        // The supply estimate needs one person. A member without household supplies can always go.
         #expect(!plan.canRemove(plan.members[0]) && plan.canRemove(Member(sharesSupplies: false)))
         plan.removeGroup(plan.groups[0].id)
         #expect(plan.valid && plan.confirmations.isEmpty && plan.pets[0].caregiver == nil && plan.windows[0].group == nil)
@@ -250,7 +245,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         plan.save(first)
         plan.save(Member(name: "Ann"))
         #expect(plan.medicines[0].ownerID == nil && plan.medicines[0].owner == "Ann")
-        // An empty name keeps the last label of a selected owner.
         plan.medicines[0].ownerID = first.id
         plan.save(first)
         first.name = ""
@@ -317,7 +311,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
 }
 
 @Suite struct ContactWindowTests {
-    /// 20:00 in Berlin. Berlin and New York change their clocks on different dates. Tbilisi never does.
     @Test(arguments: [
         ("2027-03-13T12:00:00Z", "2027-03-13T19:00:00Z", 14, 23),
         ("2027-03-14T12:00:00Z", "2027-03-14T19:00:00Z", 15, 23),
@@ -325,7 +318,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         ("2027-10-31T12:00:00Z", "2027-10-31T19:00:00Z", 15, 23),
         ("2027-11-07T12:00:00Z", "2027-11-07T19:00:00Z", 14, 23),
     ]) func `two zones agree on the next contact across clock changes`(_ now: String, _ expected: String, _ newYork: Int, _ tbilisi: Int) throws {
-        // Each person has a separate copy of the agreed values.
         let first = ContactWindow(hour: 20, zone: "Europe/Berlin")
         let second = ContactWindow(hour: 20, zone: "Europe/Berlin")
         let start = try #require(first.next(at: date(now))?.start)
@@ -349,7 +341,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(try window.next(startingAfter: autumn)?.start == date("2027-11-01T01:30:00Z"))
     }
 
-    /// The gap can reach midnight or last 30 minutes.
     @Test(arguments: [
         ("America/Nuuk", 23, 30, "2027-03-27T12:00:00Z", "2027-03-28T01:00:00Z", "2027-03-29T00:30:00Z"),
         ("Australia/Lord_Howe", 2, 0, "2027-10-02T12:00:00Z", "2027-10-02T15:30:00Z", "2027-10-03T15:00:00Z"),
@@ -363,7 +354,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
     }
 
     @Test func `weekdays belong to the agreed zone and an open window stays current`() throws {
-        // Sunday 23:30 in Los Angeles is Monday in Tbilisi.
         let window = ContactWindow(hour: 23, minute: 30, zone: "America/Los_Angeles", weekdays: [1], minutes: 60)
         let next = try #require(window.next(at: date("2027-01-06T00:00:00Z")))
         #expect(try next.start == date("2027-01-11T07:30:00Z"))
@@ -404,18 +394,15 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(try plan.dueRules(missed, at: date("2027-01-02T09:00:00Z")).map(\.action) == ["Call", "Go"])
         #expect(try plan.missedContact(far.id, at: date("2027-01-03T00:00:00Z")) == nil)
         #expect(try plan.missedContact(#require(plan.me), at: date("2027-01-03T00:00:00Z")) == nil)
-        // Nobody is missing while the user of this iPhone is unknown.
         var unknown = plan
         unknown.devices[0].owner = nil
         #expect(try unknown.missedContact(ben.id, at: date("2027-01-03T00:00:00Z")) == nil)
-        // Far joins on day 3 and is not late for days 1 and 2.
         var joined = plan
         joined.groups[0].members.append(far.id)
         try joined.updateExpectations(from: plan, at: date("2027-01-03T12:00:00Z"))
         #expect(try joined.missedContact(far.id, at: date("2027-01-03T20:29:00Z")) == nil)
         #expect(try joined.missedContact(far.id, at: date("2027-01-03T20:30:00Z")) != nil)
         #expect(try joined.missedContact(ben.id, at: date("2027-01-03T00:00:00Z"))?.ended == missed.ended)
-        // A record of lost contact is not contact. A report inside the window is.
         try plan.history.append(CheckIn(kind: .lost, place: "", created: date("2027-01-01T21:00:00Z"), member: ben.id))
         #expect(try plan.missedContact(ben.id, at: date("2027-01-01T22:00:00Z")) == missed)
         try plan.history.append(CheckIn(kind: .safe, place: "", created: date("2027-01-01T20:10:00Z"), member: ben.id))
@@ -431,7 +418,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         plan.windows = try [ContactWindow(hour: 20, zone: "GMT", agreed: date("2027-01-01T12:00:00Z"))]
         plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-01-01T\(time)Z"), member: ben.id)]
         #expect(try (plan.missedContact(ben.id, at: date("2027-01-01T20:30:00Z")) != nil) == isMissed)
-        // The next day needs a new report.
         #expect(try plan.missedContact(ben.id, at: date("2027-01-02T20:30:00Z")) != nil)
     }
 
@@ -441,12 +427,10 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         plan.save(ben)
         let agreed = try date("2027-01-01T12:00:00Z")
         plan.windows = [ContactWindow(hour: 20, zone: "GMT", agreed: agreed), ContactWindow(hour: 20, minute: 20, zone: "GMT", agreed: agreed)]
-        // This report is in the first contact time, but 20 minutes before the second.
         plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-01-01T20:00:00Z"), member: ben.id)]
         #expect(try plan.missedContact(ben.id, at: date("2027-01-01T20:50:00Z"))?.window.minute == 20)
         plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-01-01T20:05:00Z"), member: ben.id)]
         #expect(try plan.missedContact(ben.id, at: date("2027-01-01T20:50:00Z")) == nil)
-        // In Berlin the clock skips 02:30 on this day. The contact time starts at 03:00, which is 01:00 GMT.
         plan.windows = try [ContactWindow(hour: 2, minute: 30, zone: "Europe/Berlin", agreed: date("2027-03-27T12:00:00Z"))]
         for (time, isMissed) in [("00:44:00", true), ("00:46:00", false)] {
             plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-03-28T\(time)Z"), member: ben.id)]
@@ -482,7 +466,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         let longer = edit { $0.minutes = 45 }
         #expect(try longer.missedContact(ben.id, at: date("2027-01-01T20:44:00Z")) == nil)
         #expect(try longer.missedContact(ben.id, at: date("2027-01-01T20:45:00Z"))?.ended == date("2027-01-01T20:45:00Z"))
-        // The family moved the contact to a later time today.
         let later = edit { $0.hour = 22 }
         #expect(try later.missedContact(ben.id, at: date("2027-01-01T21:00:00Z")) == nil)
         #expect(try later.missedContact(ben.id, at: date("2027-01-01T22:30:00Z")) != nil)
@@ -516,19 +499,16 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         plan.updateExpectations(from: old, at: now)
         #expect(plan.missedContact(ben.id, at: now)?.time == missed.time)
         #expect(plan.state(of: ben.id, at: now).kind == .unknown)
-        // A second change keeps it too.
         var again = plan
         again.windows[0].hour = 21
         again.updateExpectations(from: plan, at: now)
         #expect(again.missedContact(ben.id, at: now)?.time == missed.time)
-        // A group without the person keeps it. A report from before the window does not end it.
         var moved = plan
         moved.groups = [FamilyGroup(name: "Me", members: [plan.members[0].id])]
         moved.windows[0].group = moved.groups[0].id
         moved.updateExpectations(from: plan, at: now)
         try moved.history.append(report(.safe, "2027-01-01T19:40:00Z", ben.id))
         #expect(moved.missedContact(ben.id, at: now)?.time == missed.time && moved.state(of: ben.id, at: now).kind == .unknown)
-        // It is not lost while the owner of this iPhone is unknown.
         var unknown = old
         unknown.devices[0].owner = nil
         var edited = unknown
@@ -590,7 +570,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         let ben = Member()
         plan.save(ben)
         let safe = try report(.safe, "2027-01-01T10:00:00Z", ben.id)
-        // The iPhone of Ben is three hours slow. It sent the request at 12:00.
         var help = try report(.help, "2027-01-01T09:00:00Z", ben.id, received: "2027-01-01T12:00:00Z")
         help.device = UUID()
         help.order = 7
@@ -599,7 +578,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
             plan.history = history
             #expect(plan.state(of: ben.id, at: now).kind == .help && plan.isCurrent(help, at: now) && !plan.isCurrent(safe, at: now))
         }
-        // One bundle brings two reports with the same receipt time.
         var moving = try report(.moving, "2027-01-01T08:50:00Z", ben.id, received: "2027-01-01T12:00:00Z")
         moving.device = help.device
         moving.order = 6
@@ -607,14 +585,11 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
             plan.history = history
             #expect(plan.state(of: ben.id, at: now).kind == .help)
         }
-        // A later loss of contact does not remove the request.
         plan.history = try [safe, help, CheckIn(kind: .lost, place: "", created: date("2027-01-01T12:20:00Z"), member: ben.id)]
         let lost = try plan.state(of: ben.id, at: date("2027-01-01T12:21:00Z"))
         #expect(lost.kind == .lost && lost.help?.id == help.id)
-        // A new report ends the request.
         plan.history = try [safe, help, report(.safe, "2027-01-01T12:30:00Z", ben.id)]
         #expect(try plan.state(of: ben.id, at: date("2027-01-01T12:31:00Z")).kind == .safe)
-        // The same iPhone already sent a later report, so its old request is not new.
         var later = try report(.safe, "2027-01-01T09:30:00Z", ben.id, received: "2027-01-01T11:00:00Z")
         later.device = help.device
         later.order = 8
@@ -631,7 +606,6 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
             report(.safe, "2027-01-01T10:00:00Z", ben.id, received: "2027-01-01T13:00:00Z"),
         ]
         #expect(plan.latest(of: ben.id)?.kind == .help)
-        // The sender's clock is one year ahead.
         plan.history = try [report(.safe, "2028-01-01T10:00:00Z", ben.id, received: "2027-01-01T13:00:00Z")]
         #expect(try plan.state(of: ben.id, at: date("2027-01-02T00:00:00Z")).kind == .unknown)
         plan.history = try [report(.safe, "2028-01-01T10:00:00Z", ben.id)]

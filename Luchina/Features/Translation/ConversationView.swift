@@ -1,7 +1,6 @@
 import AVFoundation
 import SwiftUI
 
-/// The sentences of two people. They are only in memory.
 @Observable @MainActor
 final class Conversation {
     struct Turn: Identifiable, Equatable {
@@ -12,21 +11,16 @@ final class Conversation {
         let target: String
     }
 
-    /// The newest is first.
     private(set) var turns: [Turn] = []
-    /// The last speech, while it has no translation. The speaker sees what the iPhone understood.
     private(set) var heard: (text: String, language: String)?
     let translator: Translator
 
     init(translator: Translator? = nil) { self.translator = translator ?? Translator() }
 
-    /// Returns `nil` if the text has no translation. `translator` has the reason.
     func add(_ text: String, from source: String, to target: String) async -> Turn? {
-        // The user can stop the sentence before this runs.
         guard !Task.isCancelled else { return nil }
         heard = (text, source)
         await translator.check(source, target)
-        // A cancelled sentence must not clear the next one.
         guard !Task.isCancelled else { return nil }
         await translator.translate(text, from: source, to: target)
         guard !Task.isCancelled, case let .done(translation) = translator.output else { return nil }
@@ -52,7 +46,6 @@ final class Conversation {
     }
 }
 
-/// Two people speak in turn. The iPhone writes the speech, translates it and reads it aloud. `docs/TRANSLATION.md` describes the limits.
 struct ConversationView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session: Session?
@@ -64,21 +57,17 @@ struct ConversationView: View {
     @State private var spoken: Int?
     @State private var voices: [String: AVSpeechSynthesisVoice] = [:]
     @State private var areVoicesKnown = false
-    // Each person has a button, but only one can use the microphone.
     @State private var myInput = SpeechInput()
     @State private var theirInput = SpeechInput()
     @State private var work: Task<Void, Never>?
     @State private var voiceSearch: Task<Void, Never>?
 
     private var isRecording: Bool { myInput.state != .idle || theirInput.state != .idle }
-    /// The row that the people must see now.
     private var latest: String? { conversation.heard != nil ? "heard" : conversation.turns.first.map { "turn \($0.id)" } }
 
     var body: some View {
-        // SwiftUI must see that the body reads this state. A read only in the content of the list does not update the rows.
         let content = list(voices: voices, areVoicesKnown: areVoicesKnown, spoken: speaker.isSpeaking ? spoken : nil)
         ScrollViewReader { proxy in
-            // With large text, the buttons fill the screen.
             content.onChange(of: latest) { if let latest, textSize.isAccessibilitySize { proxy.scrollTo(latest, anchor: .top) } }
         }
     }
@@ -93,7 +82,6 @@ struct ConversationView: View {
                 TurnRows(turn: turn, isNewest: turn == conversation.turns.first, isRecording: isRecording, isSpeaking: spoken == turn.id,
                          voice: voices[turn.target], isVoiceKnown: areVoicesKnown,
                          speak: { read(turn, $0) }, stop: speaker.stop)
-                // With large text, the list moves to the translation, so a label above it is not visible.
                 if textSize.isAccessibilitySize, turn == conversation.turns.first { warning }
             }
             Section {} footer: {
@@ -106,15 +94,12 @@ struct ConversationView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .speechInput(myInput, language: mine)
         .speechInput(theirInput, language: theirs)
-        // The urgent guides cover this screen.
         .onChange(of: session?.urgent) { if $1 == true { stop() } }
         .runsWhileVisible(start: findVoices, stop: stop)
         .onDisappear { if session?.urgent != true { conversation.delete() } }
-        // The user can install or remove a voice in the iPhone settings.
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification).receive(on: DispatchQueue.main)) { _ in findVoices() }
     }
 
-    /// The other person reads the buttons in their language, if the app has it.
     private func locale(_ code: String) -> AppLocale {
         var value = app
         if let language = AppLanguage(rawValue: code) { value.language = language }
@@ -122,7 +107,6 @@ struct ConversationView: View {
     }
 
     private func person(_ input: SpeechInput, other: SpeechInput, from source: String, to target: String) -> some View {
-        // The owner of the iPhone downloads the package and changes the settings.
         let isTheirs = SpeechModels.package(for: source, in: PackageStore.shared.installed.values) != nil && input.problem != .denied
         return Section(Locale(identifier: source).localizedString(forLanguageCode: source) ?? source) {
             SpeechRows(input: input, language: source, isConversation: true, starts: { other.cancel(); stop(); conversation.clear() }) { say($0, from: source, to: target) }
@@ -151,7 +135,6 @@ struct ConversationView: View {
         Text(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation")).accessibilityIdentifier("conversation.failed")
     }
 
-    /// Both people must know that no person checked the text.
     private var warning: some View {
         Section {
             Label {
@@ -170,7 +153,6 @@ struct ConversationView: View {
         work = Task {
             let turn = await conversation.add(text, from: source, to: target)
             guard !Task.isCancelled else { return }
-            // One message, because VoiceOver can lose the first of two. The voice of the app would speak at the same time.
             if UIAccessibility.isVoiceOverRunning {
                 let message = turn.map {
                     AttributedString(app.translationWarning + " ")
@@ -179,7 +161,6 @@ struct ConversationView: View {
                     ?? AttributedString(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation"))
                 AccessibilityNotification.Announcement(message).post()
             } else if let turn {
-                // The first sentence can be ready before the voices.
                 await voiceSearch?.value
                 if !Task.isCancelled, let voice = voices[target] { read(turn, voice) }
             }
@@ -193,16 +174,12 @@ struct ConversationView: View {
 
     private func findVoices() {
         voiceSearch = Task {
-            // The voice service can take minutes to answer. The screen must work during this time.
-            voices = await Task.detached { [mine, theirs] in
-                let installed = AVSpeechSynthesisVoice.speechVoices()
-                return [mine, theirs].reduce(into: [:]) { $0[$1] = PhraseSpeaker.voice(for: $1, in: installed) }
-            }.value
+            let installed = await VoiceActor.installed()
+            voices = [mine, theirs].reduce(into: [:]) { $0[$1] = PhraseSpeaker.voice(for: $1, in: installed) }
             areVoicesKnown = true
         }
     }
 
-    /// The microphone must not record the spoken translation.
     private func stop() {
         work?.cancel()
         conversation.stop()
@@ -210,7 +187,6 @@ struct ConversationView: View {
     }
 }
 
-/// The text of one person and its translation, which the other person reads.
 private struct TurnRows: View {
     @Environment(\.appLocale) private var app
     @ScaledMetric(relativeTo: .largeTitle) private var size = 34.0
@@ -233,8 +209,6 @@ private struct TurnRows: View {
                 line(turn.translation, turn.target).font(isNewest ? .system(size: size, weight: .bold) : .title3.bold()).accessibilityIdentifier("conversation.translation")
             }
             .id("turn \(turn.id)")
-            // Reserve the row while iOS finds voices. Inserting a button later can push
-            // the machine translation warning off the screen at large text sizes.
             if voice != nil || !isVoiceKnown {
                 Button(isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"),
                        systemImage: isVoiceKnown ? (isSpeaking ? "stop.fill" : "speaker.wave.2.fill") : "hourglass") {

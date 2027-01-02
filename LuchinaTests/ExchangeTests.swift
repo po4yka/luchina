@@ -15,7 +15,6 @@ private func plan(_ name: String) -> Household {
     return plan
 }
 
-/// Ann invites Ben. Ben has a new installation.
 private func family(_ guest: Household? = nil, at date: Date = start) throws -> (ann: Household, ben: Household) {
     var ann = plan("Ann")
     ann.city = "Test"
@@ -59,7 +58,6 @@ private extension Household {
         updateRevision(from: old, at: date)
     }
 
-    /// Moves the receipt and the waiting events in one direction.
     mutating func receive(from other: Household, at date: Date = start) throws {
         _ = try openBundle(other.bundle(for: thisDevice), at: date)
     }
@@ -88,7 +86,6 @@ private extension Household {
         var changed = try first.signed(keys)
         changed[changed.count - 1] ^= 1
         #expect(throws: ExchangeError.wrongSignature) { try Invitation.read(changed, at: start) }
-        // Another key cannot sign for the card.
         #expect(throws: ExchangeError.wrongSignature) { try Invitation.read(first.signed(ben.link.keys), at: start) }
         #expect(throws: ExchangeError.damaged) { try Invitation.read(Data("LUI1".utf8) + Data(count: 80), at: start) }
         #expect(try Invitation.read(Data("other".utf8), at: start) == nil)
@@ -157,7 +154,6 @@ private extension Household {
         #expect(report.received == start.addingTimeInterval(60) && report.acknowledgements.isEmpty)
         try ann.receive(from: ben)
         #expect(ann.link.outgoing[0].state == .received && ann.waiting.isEmpty && ann.link.outgoing[0].bytes == nil)
-        // Nothing takes the confirmation back.
         ann.exchange?.mark([event], .failed)
         ann.removePeer(ann.peer)
         #expect(ann.link.outgoing[0].state == .received)
@@ -200,7 +196,6 @@ private extension Household {
             #expect(throws: ExchangeError.self) { try ben.openBundle(Data(data)) }
         }
         #expect(throws: ExchangeError.unknownDevice) { try ben.ingest(packet, from: UUID()) }
-        // The sender cannot read or repeat its own event.
         #expect(throws: ExchangeError.notForThisDevice) { try ann.ingest(packet) }
         #expect(ben == saved)
     }
@@ -210,7 +205,6 @@ private extension Household {
         let own = ben.report(.safe)
         var record = CheckIn(kind: .lost, place: "", created: start, member: ann.members[1].id, author: ann.me, device: ann.thisDevice, source: .call)
         ann.history.append(record)
-        // This app does not send a report about Ben to Ben. Another version of the app can do it.
         #expect(throws: ExchangeError.damaged) { try ann.sendReport(record.id, to: ann.peer) }
         let right = ann.link.peers[0].member
         ann.exchange?.peers[0].member = UUID()
@@ -222,7 +216,6 @@ private extension Household {
         try ann.sendReport(own, to: ann.peer)
         let history = ben.history
         try ben.receive(from: ann)
-        // The report about Ben is refused. The other one gets a new ID and does not replace the report of Ben.
         #expect(Array(ben.history.prefix(1)) == history && ben.history.count == 2)
         #expect(ben.history[1].kind == .help && ben.history[1].id != own && ben.latest(of: ben.me!)?.id == own)
     }
@@ -236,7 +229,6 @@ private extension Household {
         try ben.receive(from: ann, at: start.addingTimeInterval(120))
         #expect(ben.history.map(\.id) == [new, old] && ben.latest(of: ann.me!)?.id == new)
         #expect(ben.state(of: ann.me!, at: start.addingTimeInterval(180)).kind == .help)
-        // There is no relay through another iPhone.
         #expect(throws: ExchangeError.damaged) { try ben.sendReport(new, to: ben.peer) }
     }
 
@@ -251,7 +243,6 @@ private extension Household {
 
     @Test func `the trust ends when another person starts to use this iPhone`() throws {
         var (ann, _) = try family()
-        // This status waits. It must not go out later as a status of the new user.
         try ann.sendReport(ann.report(.safe), to: ann.peer)
         let card = DeviceCard(device: ann.peer, keys: ann.link.peers[0].keys, person: "Ben")
         var eve = Member()
@@ -268,7 +259,6 @@ private extension Household {
         empty.devices[0].owner = nil
         empty.removePeers(after: ann)
         #expect(empty.exchange == nil && empty.valid)
-        // The same person with another ID keeps the trust.
         var renamed = ann
         renamed.replaceMember(ann.me!, with: UUID())
         renamed.removePeers(after: ann)
@@ -298,7 +288,6 @@ private extension Household {
         try ann.sendReport(ann.history[0].id, to: ann.peer)
         let packet = try #require(ann.waiting.first)
         #expect(throws: ExchangeError.damaged) { try ben.ingest(packet) }
-        // One character with thousands of bytes.
         let long = "e" + String(repeating: "\u{301}", count: 3000)
         #expect(long.count == 1)
         #expect(throws: ExchangeError.tooMuch) { try ann.sendMessage(long, to: ann.peer) }
@@ -353,13 +342,11 @@ private extension Household {
         for index in 0 ..< writer.frames() * 6 where result == nil {
             let frame = try #require(writer.nextFrame())
             if index % 3 == 0 { continue }
-            // The camera reads most frames more than once.
             result = reader.read(text: frame)?.data ?? reader.read(text: frame)?.data
         }
         #expect(writer.frames() > 3 && result == data)
         #expect(reader.read(text: "https://example.com") == nil)
         #expect(try ben.openBundle(#require(result)).sender == ann.thisDevice)
-        // Showing codes does not prove that anybody read them.
         #expect(ann.link.outgoing.map(\.state) == [.saved])
         var other = plan("Eve")
         try other.prepareExchange()
@@ -376,14 +363,12 @@ private extension Household {
 
     @Test func `a new time from another iPhone does not start as a missed contact`() throws {
         var (ann, ben) = try family()
-        // `start` is 08:00 GMT.
         ann.windows = [ContactWindow(hour: 20, zone: "GMT", agreed: start.addingTimeInterval(-9 * 86400))]
         try send(&ann, &ben)
         try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start.addingTimeInterval(-5 * 86400))
         let other = ann.members[0].id, agreed = ben.windows[0].agreed
         ben.history.append(CheckIn(kind: .safe, place: "", created: start.addingTimeInterval(-10 * 3600), member: other))
         #expect(ben.missedContact(other, at: start) == nil)
-        // A change of another value keeps the start of the window.
         ann.change { $0.city = "Another city" }
         try send(&ann, &ben)
         try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
@@ -394,7 +379,6 @@ private extension Household {
         try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
         ben.updateExpectations(from: old, at: start)
         #expect(ben.windows[0].hour == 6 && ben.missedContact(other, at: start) == nil)
-        // The first missed contact is the one of the next day.
         #expect(ben.missedContact(other, at: start.addingTimeInterval(86400)) != nil)
     }
 
@@ -414,14 +398,11 @@ private extension Household {
         #expect(ben.revision.id == ann.revision.id && ben.openOffers.isEmpty && ben.valid)
         #expect(ben.members.map(\.sharesLocation) == [false, true] && ben.inventory.target != 9)
         #expect(ann.link.outgoing.last?.state == .received)
-        // A saved offer cannot be used again.
         #expect(throws: ExchangeError.planReplaced) { try ben.resolve(offer, taking: Set(PlanPart.allCases)) }
-        // The user of the other iPhone can need the same plan again.
         try ann.sendPlan(to: ann.peer)
         #expect(ann.link.outgoing.last?.state == .saved)
     }
 
-    /// Both iPhones have the same plan.
     private func shared() throws -> (ann: Household, ben: Household) {
         var (ann, ben) = try family()
         try send(&ann, &ben)
@@ -449,7 +430,6 @@ private extension Household {
         #expect(ben.relation(to: offer.agreement) == .conflict && ben.city == "Test" && ben.points.count == 2)
         try ben.resolve(offer, taking: [.people], at: start)
         #expect(ben.city == "North" && ben.points.count == 2 && ben.openOffers.isEmpty)
-        // The decision reaches the other iPhone as a newer plan, not as another conflict.
         try send(&ben, &ann)
         let answer = try #require(ann.openOffers.first)
         #expect(ann.relation(to: answer.agreement) == .newer)
@@ -484,8 +464,6 @@ private extension Household {
     }
 }
 
-// MARK: Live connection
-
 @MainActor private func open(_ plan: Household) async throws -> Session {
     let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
     let vault = try Vault(context: ModelContext(ModelContainer(for: EncryptedPlan.self, configurations: config)), key: SymmetricKey(size: .bits256))
@@ -501,7 +479,6 @@ private extension Household {
     #expect(done())
 }
 
-/// Two Bluetooth connections without a radio. Each piece has 20 bytes and the queue of the system is often full.
 @MainActor final class TestCarrier: Carrier {
     let kind = CarrierKind.bluetooth
     var onState: (CarrierState) -> Void = { _ in }
@@ -509,11 +486,8 @@ private extension Household {
     var onAccept: (any PacketLink) -> Void = { _ in }
     weak var other: TestCarrier?
     var links: [AnswerLink] = []
-    /// The pieces that pass before the connection breaks.
     var budget = Int.max
-    /// The bytes that a person near the two iPhones can record.
     var traffic = Data()
-    /// The pieces from the side that was called.
     var answered = 0
 
     func start() {
@@ -541,7 +515,6 @@ private extension Household {
                 }
                 self.budget -= 1
                 self.traffic += piece
-                // The empty packet only ends the connection.
                 if target == 0, piece != Data(count: 4) { self.answered += 1 }
                 return ends[target].receive(piece) ? true : nil
             } size: { 20 }
@@ -552,11 +525,9 @@ private extension Household {
     }
 }
 
-/// One end of a connection that passes whole packets at once.
 @MainActor private final class DirectLink: PacketLink {
     private let stream = PacketStream()
     private var other: DirectLink?
-    /// Runs when a packet is here and nobody has read it.
     var arrived: () -> Void = {}
     var packets: AsyncStream<Data> { stream.packets }
 
@@ -655,7 +626,6 @@ private extension Household {
     @Test func `a stranger who knows my key gets no answer`() async throws {
         let (first, _) = try await sessions()
         let (other, _) = try await sessions()
-        // The stranger trusts the correct key of Ann, but Ann does not trust the stranger.
         var plan = try #require(other.household)
         let ann = try #require(first.household)
         let member = plan.members[1].id
@@ -716,7 +686,6 @@ private extension Household {
         a.flush()
         try await wait { stopped }
         try await Task.sleep(for: .milliseconds(100))
-        // A peer in this list holds off Auto-Lock.
         #expect(b.peers.values.map(\.self) == (restart ? [.searching] : []))
         #expect(second.household?.link.messages.contains { $0.text == "Late" } == false)
         a.stop()
@@ -762,7 +731,6 @@ private extension Household {
         var packets = stream.packets.makeAsyncIterator()
         for _ in 0 ..< 12 { #expect(await packets.next(isolation: #isolation) == packet) }
         #expect(isReady)
-        // The reader can wait first, and the end arrives after the last packet.
         let reader = Task { var packets = stream.packets.makeAsyncIterator(); return await packets.next(isolation: #isolation) }
         try await Task.sleep(for: .milliseconds(20))
         #expect(stream.add(FrameBuffer.frame(Data([1]))) && stream.add(FrameBuffer.frame(Data([2]))))
@@ -770,7 +738,6 @@ private extension Household {
         #expect(await reader.value == Data([1]))
         #expect(await packets.next(isolation: #isolation) == Data([2]))
         #expect(await packets.next(isolation: #isolation) == nil)
-        // Bluetooth cannot wait, so too much data ends the connection.
         let flooded = PacketStream()
         #expect((0 ..< 60).contains { _ in !flooded.add(FrameBuffer.frame(packet)) })
     }

@@ -18,13 +18,15 @@ spec.loader.exec_module(lost_tests)
 
 class CheckAppTests(unittest.TestCase):
     def setUp(self):
-        # Only these whole suites can move out of the unit target. The target itself
-        # represents all other tests, including new suites and top-level functions.
         suites = {
             "GuideSearchTests": "SearchTests.swift",
             "GuideWithdrawalTests": "SearchTests.swift",
             "GuideTranslationTests": "GuideTranslationTests.swift",
             "AnswerFinderTests": "AnswerTests.swift",
+            "RegionalCoverageTests": "RegionalTests.swift",
+            "GuideTopicsTests": "GuideTopicsTests.swift",
+            "FireGuideTests": "GuideTests.swift",
+            "WeatherGuideTests": "GuideTests.swift",
         }
         for name, file in suites.items():
             source = (root / "LuchinaTests" / file).read_text()
@@ -51,9 +53,12 @@ class CheckAppTests(unittest.TestCase):
         self.assertEqual(self.selected("all"), self.tests)
         self.assertEqual(self.selected("unit"), {"LuchinaTests"})
         self.assertEqual(self.selected("guide-search"), {"LuchinaTests/GuideSearchTests"})
-        self.assertEqual(self.selected("guide-withdrawals"), {"LuchinaTests/GuideWithdrawalTests"})
+        self.assertEqual(self.selected("guide-withdrawals"), {
+            "LuchinaTests/GuideWithdrawalTests", "LuchinaTests/RegionalCoverageTests",
+        })
         self.assertEqual(self.selected("guide-content"), {
-            "LuchinaTests/GuideTranslationTests", "LuchinaTests/AnswerFinderTests",
+            "LuchinaTests/GuideTranslationTests", "LuchinaTests/AnswerFinderTests", "LuchinaTests/GuideTopicsTests",
+            "LuchinaTests/FireGuideTests", "LuchinaTests/WeatherGuideTests",
         })
         self.assertEqual(self.selected("fast"), self.selected("unit") | {
             "LuchinaUITests/AccessTests/testUrgentBeforeSetup",
@@ -76,7 +81,6 @@ class CheckAppTests(unittest.TestCase):
         )
 
 
-# Xcode writes one result bundle for each run. RUNS has the exit code and the tests without a pass for each run.
 XCODEBUILD = """#!/usr/bin/env python3
 import json, os, sys, time
 from pathlib import Path
@@ -86,19 +90,19 @@ number = len(calls.read_text().splitlines()) if calls.exists() else 0
 with calls.open("a") as file: file.write(json.dumps(sys.argv[1:]) + "\\n")
 code, bad = json.loads(os.environ["RUNS"])[number]
 later = time.time() + 5
-bundle = Path(f".build/DerivedData/Logs/Test/{number}.xcresult")
+if os.environ.get("NO_BUNDLE"): sys.exit(code)
+bundle = Path(sys.argv[sys.argv.index("-resultBundlePath") + 1]) if "-resultBundlePath" in sys.argv else Path(f".build/DerivedData/Logs/Test/{number}.xcresult")
 bundle.mkdir(parents=True)
 tests = json.loads(os.environ["TESTS"]) if number == 0 else [a.split(":", 1)[1] for a in sys.argv if a.startswith("-only-testing:")]
 cases = [{"nodeType": "Test Case", "result": "Passed", "nodeIdentifierURL": "test://com.apple.xcode/Luchina/" + test}
          for test in tests if test not in bad]
-# A crash of the test runner leaves no result for its test.
 cases += [{"nodeType": "Test Case", "result": "Failed", "nodeIdentifierURL": "test://com.apple.xcode/Luchina/" + test} for test in bad[1:]]
 (bundle / "tests.json").write_text(json.dumps({"testNodes": [{"nodeType": "UI test bundle", "children": cases}]}))
 os.utime(bundle, (later, later))
 if os.environ.get("CRASH"):
     report = home / "Library/Logs/DiagnosticReports/SimMetalHost-1.ips"
     report.parent.mkdir(parents=True, exist_ok=True)
-    report.touch()
+    report.write_text(os.environ["CRASH"])
     os.utime(report, (later, later))
 sys.exit(code)
 """
@@ -108,7 +112,6 @@ if [[ "$1" == xcresulttool ]]; then cat "${@: -1}/tests.json"; else echo "$*" >>
 
 
 class LostGPUTests(unittest.TestCase):
-    """The repeat can hide a failure of the app, so check when it runs and which tests it has."""
 
     first = "LuchinaUITests/VisualizationFlowTests/testEachStepOpensItsOwnPausedModel"
     second = "LuchinaUITests/VisualizationFlowTests/testFirstAidModelBeforeSetup"
@@ -136,19 +139,29 @@ class LostGPUTests(unittest.TestCase):
         log = home / "simulator.log"
         return result, calls, log.read_text().splitlines() if log.exists() else []
 
-    def test_lost_tests_run_again_in_a_restarted_simulator(self):
-        result, calls, simulator = self.run_scenes([[65, [self.first, self.second]], [0, []]], CI="true", CRASH="1")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[1:], [[f"-only-testing:{self.first}", f"-only-testing:{self.second}"]])
-        self.assertEqual(simulator, ["simctl shutdown TEST-ID", "simctl bootstatus TEST-ID -b"])
-        self.assertIn(f"::warning::The simulator lost its GPU process. These tests run again: {self.first}, {self.second}", result.stdout)
+    def test_a_crash_cannot_hide_a_failure_or_a_missing_result(self):
+        for code in [65, 0]:
+            for missing in [[self.first], [self.first, self.second]]:
+                with self.subTest(code=code, missing=missing):
+                    result, calls, simulator = self.run_scenes([[code, missing], [0, []]], CI="true", CRASH="1")
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual((len(calls), simulator), (1, []))
+                    if code:
+                        self.assertEqual(result.returncode, code)
+                    else:
+                        for test in missing:
+                            self.assertIn(test, result.stderr)
 
-    def test_a_second_failure_fails_the_job(self):
-        for second in ([65, [self.first, self.second]], [0, [self.first]]):
-            with self.subTest(second=second):
-                result, calls, _ = self.run_scenes([[65, [self.first, self.second]], second], CI="true", CRASH="1")
-                self.assertNotEqual(result.returncode, 0)
-                self.assertEqual(len(calls), 2)
+    def test_missing_bundle_cannot_pass(self):
+        result, calls, simulator = self.run_scenes([[0, []]], CI="true", NO_BUNDLE="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual((len(calls), simulator), (1, []))
+
+    def test_only_a_report_for_this_device_is_diagnostic(self):
+        for device in ["TEST-ID", "OTHER-ID"]:
+            result, calls, _ = self.run_scenes([[65, [self.first]]], CI="true", CRASH=device)
+            self.assertEqual((result.returncode, len(calls)), (65, 1))
+            self.assertEqual("SimMetalHost stopped" in result.stdout, device == "TEST-ID")
 
     def test_other_failures_do_not_run_again(self):
         for name, part, env in (

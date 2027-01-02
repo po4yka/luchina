@@ -5,7 +5,6 @@ private let fireUp = V3(0, 1, 0)
 private let fireFront = V3(0, 0, 1)
 
 extension SceneDrawing {
-    /// A plan marker leaves through the clear opening. The hazard is always on the other side.
     private mutating func fireExit(_ t: Float) {
         heatBase(4.34, 2.52)
         for side: Float in [-1, 1] {
@@ -31,7 +30,6 @@ extension SceneDrawing {
         cylinder(pan + [0, 0.198, 0], radius: 0.366, height: 0.013, .brass)
         box(pan + [0, 0.145, 0.609], [0.135, 0.083, 0.498], .rubber, radius: 0.04)
         incidentFire(pan + [0, 0.204, 0], t)
-        // A crossed-out drop is away from the pan. No water or hand moves towards it.
         let drop = V3(-0.471, 1.111, -0.385)
         let profile = SceneProfile([[0, 0.08], [0.14, 0.8], [0.33, 1], [0.59, 0.75], [1, 0.02]])
         turned(drop, [0.286, 0.422, 0.286], profile, .water)
@@ -40,7 +38,6 @@ extension SceneDrawing {
 
     mutating func ovenClosed(_ t: Float) {
         fireExit(t)
-        // View through the front pane. The frame, glass and handle never rotate.
         let oven = V3(-1.259, 0, -0.342)
         box(oven + [0, 0.57, -0.38], [1.316, 1.14, 0.124], .graphite, radius: 0.033)
         for side: Float in [-1, 1] {
@@ -74,7 +71,6 @@ extension SceneDrawing {
         }
     }
 
-    /// This diagram starts just after the occupants get out. It has no distance scale.
     mutating func vehicleExit(_ t: Float) {
         heatBase(4.265, 3.61, .sage)
         box([0, 0.012, -1.12], [4.248, 0.024, 1.335], .slate)
@@ -130,7 +126,6 @@ extension SceneDrawing {
         box([0, 1.352, 0], [2.713, 1.733, 0.025], .glass)
     }
 
-    /// The outside damper turns on a fixed axle. The recirculation path is separate from the smoke.
     mutating func recirculation(_ t: Float) {
         heatBase(3.881, 2.741, .bone)
         let pivot = V3(-0.663, 0.406, 0)

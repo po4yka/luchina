@@ -1,9 +1,7 @@
 import Foundation
 
-/// One subject of the earthquake check. The raw value is in saved plans, so do not change it.
 enum QuakeTopic: String, Codable, CaseIterable, Identifiable {
     case tall, fridge, television, bedWindow, seatWindow, bedTall, seatTall, door
-    /// A scan does not see these, so they are always in the list.
     case pictures, shelves, hanging, waterHeater, walls
 
     var id: Self { self }
@@ -12,7 +10,6 @@ enum QuakeTopic: String, Codable, CaseIterable, Identifiable {
     static let unseen: [Self] = [.pictures, .shelves, .hanging, .waterHeater, .walls]
 }
 
-/// The checklist of one room. It has no result for the room as a whole, because it does not judge safety.
 struct QuakeCheck: Codable, Equatable {
     enum Mark: String, Codable, CaseIterable, Identifiable {
         case todo, done, notApplicable
@@ -36,12 +33,9 @@ struct QuakeCheck: Codable, Equatable {
     static let ownLimit = 50
     static let textLimit = 200
 
-    /// The things that the user says are in the room.
     var answers: Set<QuakeTopic> = [] {
-        // A later answer can be about other furniture, so its old mark must not return.
         didSet { for topic in oldValue.subtracting(answers) { marks[topic.rawValue] = nil } }
     }
-    /// An item without a mark is "to do". The key of a scan item has the ID of the furniture.
     private(set) var marks: [String: Mark] = [:]
     private(set) var own: [Own] = []
 
@@ -50,7 +44,6 @@ struct QuakeCheck: Codable, Equatable {
             own.allSatisfy { !$0.text.trimmed.isEmpty && $0.text.count <= Self.textLimit }
     }
 
-    /// The scan comes first. In a scanned room an answer is about a thing that the scan missed.
     func items(_ room: ScannedRoom?) -> [Item] {
         let found = room?.quakeFindings ?? []
         func item(_ id: String, _ topic: QuakeTopic?, _ origin: Item.Origin) -> Item {
@@ -62,7 +55,6 @@ struct QuakeCheck: Codable, Equatable {
             own.map { item($0.id.uuidString, nil, .own($0.text)) }
     }
 
-    /// Also removes the marks of furniture that a new scan replaced.
     mutating func set(_ mark: Mark, for id: String, room: ScannedRoom?) {
         let known = Set(items(room).map(\.id))
         guard known.contains(id) else { return }
@@ -82,7 +74,6 @@ struct QuakeCheck: Codable, Equatable {
     }
 }
 
-/// A room without a scan. The user answers what is in it.
 struct QuakeRoom: Identifiable, Codable, Equatable {
     static let countLimit = 60
     static let nameLimit = 100

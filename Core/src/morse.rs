@@ -1,4 +1,3 @@
-/// One light flash or tone. The caller selects the length of a unit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct MorsePulse {
     pub on: bool,
@@ -8,12 +7,10 @@ pub struct MorsePulse {
 #[derive(Debug, Default, PartialEq, Eq, uniffi::Record)]
 pub struct Morse {
     pub code: String,
-    /// Empty if the text has no characters to send or has an unsupported character.
     pub pulses: Vec<MorsePulse>,
     pub unsupported: Vec<String>,
 }
 
-// Rec. ITU-R M.1677-1 defines the characters. Phone keyboards insert the typographic variants.
 fn code(character: char) -> Option<&'static str> {
     Some(match character.to_ascii_uppercase() {
         'A' => ".-",
@@ -70,7 +67,6 @@ fn code(character: char) -> Option<&'static str> {
     })
 }
 
-/// Encodes text for a signal that repeats. The last gap has the length of a word gap.
 #[uniffi::export]
 pub fn morse(text: String) -> Morse {
     let mut result = Morse::default();
@@ -139,7 +135,6 @@ mod tests {
                 .enumerate()
                 .all(|(i, p)| p.on == (i % 2 == 0))
         );
-        // The standard word defines the speed and has 50 units with its gap.
         assert_eq!(units("PARIS").iter().sum::<u32>(), 50);
         assert_eq!(units(" PARIS \n PARIS ").iter().sum::<u32>(), 100);
     }

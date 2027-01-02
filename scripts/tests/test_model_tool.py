@@ -18,7 +18,6 @@ class ModelToolTests(unittest.TestCase):
         languages = {language for item in manifests for language in item["languages"]}
         names = set(manifests[0]["name"])
         self.assertEqual(len(names), 28)
-        # TinyASR has no model for these languages. The app tells the user that there is no speech recognition.
         without = {"az", "da", "el", "et", "fi", "hu", "kk", "ky", "lt", "lv", "ro", "sl", "sv", "tg", "tk", "uz"}
         self.assertEqual(names - languages, without)
 

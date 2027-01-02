@@ -2,7 +2,6 @@ import Foundation
 @testable import Luchina
 import Testing
 
-/// 15 June 2026.
 private let today = Date(timeIntervalSince1970: 1_781_524_800)
 
 private func label(_ lines: String...) -> SupplyLabel { SupplyLabel(lines.map { LabelLine(text: $0) }, today: today) }
@@ -71,17 +70,14 @@ struct SupplyLabelTests {
             #expect(date.readings == [day(2027, 4, 3), day(2027, 3, 4)], "\(line)")
             #expect(!date.clear)
         }
-        // Some countries print the year first.
         let short = try #require(date("EXP 26.03.27"))
         #expect(short.readings == [day(2027, 3, 26), day(2026, 3, 27)] && !short.clear)
-        // An old package must not become a new one because one reading is more usual.
         let old = try #require(date("EXP 27.03.15"))
         #expect(old.readings == [day(2015, 3, 27), day(2027, 3, 15)] && !old.clear)
         let named = try #require(date("EXP 26 MAR 27"))
         #expect(named.readings == [day(2027, 3, 26), day(2026, 3, 27)] && !named.clear)
         let compact = try #require(date("EXP 03042027"))
         #expect(compact.readings == [day(2027, 4, 3), day(2027, 3, 4)] && !compact.clear)
-        // Packages from the United States can print the month first with points.
         #expect(date("BEST BY 03.04.27")?.readings == [day(2027, 4, 3), day(2027, 3, 4)])
         let month = try #require(date("EXP 042027"))
         #expect(month.readings.contains(day(2027, 4, 30)) && month.unsure && !month.clear)
@@ -184,7 +180,6 @@ struct SupplyLabelTests {
     @Test func `only a product number identifies a product`() {
         #expect(ProductCode.normalized("4006381333931") == "4006381333931")
         #expect(ProductCode.normalized("4006381333932") == nil)
-        // The same package can give 12, 13 or 14 digits.
         #expect(ProductCode.normalized("036000291452") == "0036000291452")
         #expect(ProductCode.normalized("0036000291452") == "0036000291452")
         #expect(ProductCode.normalized("00036000291452") == "0036000291452")

@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-// The infant has a short neck, a rounded skull, a long trunk and short flexed limbs.
-// Local X runs from the head to the feet. The face points along local -Y.
 struct InfantPose {
     let origin: V3
     let frame: simd_quatf
@@ -33,18 +31,15 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
-    /// The head is already supported when the forearm settles onto the thigh.
     mutating func infantSupport(_ t: Float) {
         lapStudy(raised: 1 - phase(t, 0.04, 0.9), clearance: 0.236)
     }
 
-    /// Show one hand placement and release. There is no impact, count or simulated result.
     mutating func infantBack(_ t: Float) {
         let gap = 0.236 * (1 - phase(t, 0.04, 0.45)) + 0.142 * phase(t, 0.57, 0.95)
         lapStudy(raised: 0, clearance: gap)
     }
 
-    /// Both hands support the head through the turn. End with the thumbs at rest.
     mutating func infantTurn(_ t: Float) {
         let cradle = phase(t, 0.015, 0.19)
         lapStudy(raised: 0, clearance: 0.142 * (1 - cradle), cradle: cradle,
@@ -60,7 +55,6 @@ extension SceneDrawing {
         let look = baby.upright
         let head = p(-0.393, 0, 0)
         turned(head, [0.274, 0.32, 0.309], .infantHead, .skin, rotation: look)
-        // A small crown of hair leaves the shape of the skull visible.
         let hair = look * simd_quatf(angle: -0.38, axis: [1, 0, 0])
         turned(p(-0.499, 0.046, 0), [0.224, 0.122, 0.239], .hair, .leather, rotation: hair)
         ball(p(-0.506, -0.035, -0.021), [0.112, 0.067, 0.107], .leather, rotation: hair)
@@ -82,12 +76,10 @@ extension SceneDrawing {
             cylinder(p(x, -0.124 - breath, 0), radius: 0.012, height: 0.009, .porcelain, rotation: baby.frame)
         }
         for side: Float in [-1, 1] {
-            // Flexion leaves both the mid-back and the sternum in view.
             let shoulder = p(-0.161, 0, 0.133 * side)
             var elbow = resting ? p(-0.049, -0.107, 0.143 * side) : p(-0.148, -0.092, 0.26 * side)
             var wrist = resting ? p(-0.142, -0.182, 0.078 * side) : p(-0.277, -0.131, 0.231 * side)
             if relaxArms > 0 {
-                // Rotate both segments at constant length. The elbows open before the fists settle.
                 func swing(_ v: V3, towards local: V3, by amount: Float) -> V3 {
                     let target = baby.frame.act(simd_normalize(local))
                     let rotation = simd_quatf(from: simd_normalize(v), to: target)
@@ -127,7 +119,6 @@ extension SceneDrawing {
 }
 
 private extension SceneDrawing {
-    /// The lap has its own fixed frame. Both adult arms turn with the infant until the transfer.
     mutating func lapStudy(raised: Float, clearance: Float, cradle: Float = 0,
                            roll: Float = 0, transfer: Float = 0) {
         let tilt = simd_quatf(angle: 0.212, axis: [0, 0, 1])
@@ -149,14 +140,12 @@ private extension SceneDrawing {
             contact([knee.x, 0.001, knee.z], width: 0.522, depth: 0.496)
         }
         let lift = 0.181 * raised + 0.116 * sin(.pi * roll)
-        // Transfer weight as the palm leaves the head. Do not leave a gap above the lap.
         let settle = phase(transfer, 0.015, 0.34)
         let offset = V3(0, lift - 0.135 * settle, -0.365 * roll)
         let orientation = tilt * simd_quatf(angle: -.pi * roll, axis: [1, 0, 0])
         let baby = InfantPose(origin: lap + tilt.act(offset), frame: orientation)
         clothedInfant(baby)
         for side: Float in [-1, 1] {
-            // The amber arcs on the seams make the level between the shoulders visible.
             let a = baby.point(-0.156, 0.079, side * 0.112)
             let b = baby.point(-0.122, 0.105, side * 0.074)
             let c = baby.point(-0.092, 0.087, side * 0.104)
@@ -176,8 +165,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// The supporting hand cups the sides of the jaw. The other hand first touches the back,
-    /// then supports the occiput. The hands open out to the sides before closing on the chest.
     mutating func adultCradleHand(_ baby: InfantPose, side: Float, gap: Float, cradle: Float, transfer: Float) {
         let jaw = side > 0
         let hover = V3(0.28 * gap, gap, -0.57 * gap)
@@ -204,8 +191,6 @@ private extension SceneDrawing {
         rod(elbow - axis * 0.119, elbow - axis * 0.072, radius: 0.106, .fabric)
         ball(elbow + axis * 0.09, V3(repeating: 0.206), .blue)
 
-        // Move only the anchors in the palm frame. Solve the joint on the same side of
-        // the root-to-pad line throughout the transfer, including a reverse seek.
         func anchor(_ start: V3, _ end: V3) -> V3 {
             let target = closed.inverse.act(end - middle)
             return start + (target - start) * transfer
@@ -221,7 +206,6 @@ private extension SceneDrawing {
         }
         for i in 0 ..< 4 {
             let u = Float(i)
-            // The two palms face each other. Preserve the order of the four digits.
             let digit = jaw ? 3 - u : u
             let x = -0.019 + (digit - 1.5) * 0.037
             let lane = (u - 1.5) * 0.037
@@ -239,7 +223,6 @@ private extension SceneDrawing {
             limb(knuckle, end, width: 0.035, overlap: 0.022, profile: .knuckle, tint: .skin)
             ball(end, V3(repeating: 0.034), .skin)
         }
-        // Swing the thumb clear of the fingers before opposition.
         let thumbBase = jaw ? V3(0.046, 0.01, 0.005) : V3(-0.058, -0.019, -0.005)
         let thumbTip = jaw ? V3(0.113, 0.115, 0.083) : V3(-0.128, 0.105, 0.014)
         let a = anchor(thumbBase, [-0.036, -0.05, side * 0.173])

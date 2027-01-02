@@ -22,7 +22,6 @@ extension HomePlan.Mark.Kind {
     }
 }
 
-/// Draws the plan on the screen and on paper. It shows the entries of the user and adds no route.
 @MainActor
 struct HomeDrawing {
     struct Colors {
@@ -40,7 +39,6 @@ struct HomeDrawing {
         }
     }
 
-    /// One room with its place on the plan. A preview of a single room has numbers at its parts instead of a number in the middle.
     struct Room {
         let number: Int
         let room: ScannedRoom
@@ -51,7 +49,6 @@ struct HomeDrawing {
     var marks: [HomePlan.Mark] = []
     var colors: Colors
     var selected: UUID?
-    /// Numbers for the walls or the openings of a single room.
     var labels: [(point: FloorPoint, text: String, strong: Bool)] = []
     var showsNumbers = true
     var textSize: CGFloat = 15
@@ -74,7 +71,6 @@ struct HomeDrawing {
         showsNumbers = false
     }
 
-    /// The rooms with a margin for the arrows of the ways out.
     var bounds: CGRect {
         let boxes = rooms.map { $0.place.box(of: $0.room) }.map { CGRect(x: $0.start.x, y: $0.start.y, width: $0.end.x - $0.start.x, height: $0.end.y - $0.start.y) }
         guard let first = boxes.first else { return CGRect(x: 0, y: 0, width: 4, height: 3) }
@@ -104,7 +100,6 @@ struct HomeDrawing {
         defer { UIGraphicsPopContext() }
         context.setLineCap(.butt)
         for item in rooms { drawRoom(item, scale, context) }
-        // The ways and the text are above all walls, because two rooms can share a wall.
         for item in rooms { drawWays(item, scale, context) }
         if showsNumbers {
             for item in rooms { drawBadge("\(item.number)", at: scale.screen(item.place.point(item.room.middle, in: item.room)), strong: item.room.id == selected, context) }
@@ -139,7 +134,6 @@ struct HomeDrawing {
         }
         for wall in item.room.walls { line(wall, 4, colors.ink) }
         for part in item.room.openings {
-            // A gap in the wall. A window keeps two thin lines, and a door gets one.
             line(part, 6, colors.paper)
             switch part.kind {
             case .window:
@@ -193,14 +187,12 @@ struct HomeDrawing {
         guard let image = UIImage(systemName: kind.symbol, withConfiguration: configuration)?.withTintColor(colors.paper, renderingMode: .alwaysOriginal) else { return }
         let fit = min((side - 6) / image.size.width, (side - 6) / image.size.height)
         let size = CGSize(width: image.size.width * fit, height: image.size.height * fit)
-        // A PDF draws a tinted symbol as a filled rectangle, so the symbol goes there as pixels.
         let format = UIGraphicsImageRendererFormat()
         (format.scale, format.opaque) = (4, false)
         let pixels = UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
         pixels.draw(in: CGRect(x: point.x - size.width / 2, y: point.y - size.height / 2, width: size.width, height: size.height))
     }
 
-    /// A line of one metre in the lower left corner.
     private func drawMetre(_ scale: Scale, in rect: CGRect, _ context: CGContext) {
         let start = CGPoint(x: rect.minX + 10, y: rect.maxY - 8)
         let end = CGPoint(x: start.x + scale.factor, y: start.y)
@@ -216,13 +208,11 @@ struct HomeDrawing {
     }
 }
 
-/// The drawing in a list row. The text list next to it has the same data for VoiceOver.
 struct HomeCanvas: View {
     @Environment(\.appLocale) private var app
     @Environment(\.colorScheme) private var scheme
     @ScaledMetric(relativeTo: .body) private var textSize = 15.0
     let make: (HomeDrawing.Colors) -> HomeDrawing
-    /// A fixed area, so that the plan does not move below a finger.
     var bounds: CGRect?
 
     var body: some View {

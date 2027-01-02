@@ -1,7 +1,6 @@
 import CryptoKit
 import Foundation
 
-/// An official page that supports the card. `date` is the date of the page, not of our check. The ICRP page has no date.
 enum ShelterSource: CaseIterable {
     case ready, cdcInside, cdcFood, fema, icrp, epa, bfs, ssk, ssm, who
 
@@ -60,7 +59,6 @@ enum ShelterSource: CaseIterable {
     }
 }
 
-/// The translations are in the file `GuideTranslation.shelter`, in the order of `all`. Complete the content review in docs/SPECIFICATION.md before you change it.
 struct ShelterGuide {
     let english: String
     let russian: String
@@ -70,13 +68,11 @@ struct ShelterGuide {
         let language = app.guides.language
         if language == .russian { return russian }
         guard let index = Self.all.firstIndex(where: { $0.english == english }) else { return english }
-        return GuideTranslation.all(language.rawValue)[GuideTranslation.shelter]?.text["/\(index)"] ?? english
+        return GuideTranslation.file(GuideTranslation.shelter, language.rawValue)?.text["/\(index)"] ?? english
     }
 
     static let all = ShelterPeriod.allCases.map(period) + steps
 
-    /// Identifies the card, its sources, the period limits and the interface text in each language.
-    /// A review applies only to this content.
     static let digest: String = {
         let text = all.flatMap { [$0.english, $0.russian] + $0.sources.map(\.name) } +
             ShelterSource.allCases.flatMap { [$0.name, $0.country, $0.date ?? "", $0.url?.absoluteString ?? ""] } +
@@ -85,7 +81,6 @@ struct ShelterGuide {
         return SHA256.hash(data: Data(text.joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
     }()
 
-    /// Reads each entry of the compiled catalog, so a new or changed warning also changes the digest.
     static func interface(_ language: AppLanguage) -> [String] {
         let strings = Bundle.main.url(forResource: "Shelter", withExtension: "strings", subdirectory: nil, localization: language.rawValue)
             .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
@@ -186,7 +181,6 @@ struct ShelterGuide {
     ]
 }
 
-/// The review record of the card. A test compares `content` with the card and rejects an open finding.
 struct ShelterReview: Decodable {
     let content: String
     let checked: String

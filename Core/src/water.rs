@@ -1,18 +1,11 @@
-//! Emergency treatment of drinking water. `docs/WATER.md` gives the source of each value.
-
-/// The smallest and largest volumes in litres. The smallest row in the source tables is 1 litre.
-/// The largest row is 8 US gallons.
 const VOLUME: std::ops::RangeInclusive<f64> = 1. ..=30.;
 const LITRES_PER_US_GALLON: f64 = 3.785_411_784;
-/// The CDC limit is 6,500 feet, which its page also gives as 1,981 metres.
 const CDC_LIMIT_METRES: f64 = 6500. * 0.3048;
-/// The EPA page gives 5,000 feet and also 1,000 metres. The lower limit is the safe one.
 const EPA_LIMIT_METRES: f64 = 1000.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum WaterCondition {
     Clear,
-    /// Also coloured or very cold water. The sources double the dose for each of these.
     Cloudy,
 }
 
@@ -20,21 +13,16 @@ pub enum WaterCondition {
 pub enum BleachDose {
     Dose {
         drops: u32,
-        /// From the litre row and the gallon row of the CDC table, which are rounded differently.
         millilitres_low: f64,
         millilitres_high: f64,
         wait_minutes: u32,
     },
-    /// The label does not give the percentage of sodium hypochlorite.
     UnknownConcentration,
-    /// The sources give no dose for this percentage.
     UnsupportedConcentration,
     UnsupportedVolume,
     Invalid,
 }
 
-/// The dose of plain household bleach. The percentage is that of sodium hypochlorite on the label.
-/// Never interpolates between the concentrations in the sources.
 #[uniffi::export]
 pub fn bleach_dose(litres: f64, percent: Option<f64>, water: WaterCondition) -> BleachDose {
     if !(litres.is_finite() && litres > 0.) || percent.is_some_and(|p| !(p > 0. && p <= 100.)) {
@@ -43,7 +31,6 @@ pub fn bleach_dose(litres: f64, percent: Option<f64>, water: WaterCondition) -> 
     let Some(percent) = percent else {
         return BleachDose::UnknownConcentration;
     };
-    // Drops for 1 litre, then millilitres for 1 litre and for 1 US gallon.
     let (drops, litre, gallon) = if (5. ..=9.).contains(&percent) {
         (2., 0.1, 0.5)
     } else if percent == 1. {
@@ -59,7 +46,6 @@ pub fn bleach_dose(litres: f64, percent: Option<f64>, water: WaterCondition) -> 
         WaterCondition::Cloudy => litres * 2.,
     };
     BleachDose::Dose {
-        // Round up to a full drop. The margin removes the error of the binary fraction.
         drops: (amount * drops - 1e-6).ceil() as u32,
         millilitres_low: amount * litre,
         millilitres_high: amount * gallon / LITRES_PER_US_GALLON,
@@ -69,14 +55,10 @@ pub fn bleach_dose(litres: f64, percent: Option<f64>, water: WaterCondition) -> 
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct BoilingTime {
-    /// The CDC time, which the guide `safer-water` also uses.
     pub minutes: u32,
-    /// The longest time that CDC or EPA gives for this altitude.
     pub longest: u32,
 }
 
-/// The time at a rolling boil. For an unknown altitude, use the time that is sufficient at each altitude.
-/// Returns no value for an altitude outside 0 to 9,000 metres.
 #[uniffi::export]
 pub fn boiling_time(altitude_metres: Option<f64>) -> Option<BoilingTime> {
     let (minutes, longest) = match altitude_metres {
@@ -92,11 +74,9 @@ pub fn boiling_time(altitude_metres: Option<f64>) -> Option<BoilingTime> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct NationalBoilingTime {
     pub minutes: u32,
-    /// Is absent if the authority gives only a minimum.
     pub maximum: Option<u32>,
 }
 
-/// The longer time of a national authority, if a checked source gives one for the country.
 #[uniffi::export]
 pub fn national_boiling_time(country: String) -> Option<NationalBoilingTime> {
     let (minutes, maximum) = match country.as_str() {

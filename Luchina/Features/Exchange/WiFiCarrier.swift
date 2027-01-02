@@ -1,7 +1,6 @@
 import Foundation
 import Network
 
-/// Uses the local Wi-Fi network, or a direct connection between two iPhones without a router.
 @MainActor final class WiFiCarrier: Carrier {
     private static let service = "_luchina._tcp"
     let kind = CarrierKind.wifi
@@ -10,7 +9,6 @@ import Network
     var onAccept: (any PacketLink) -> Void = { _ in }
     private var listener: NWListener?
     private var browser: NWBrowser?
-    /// A new name for each start, so that a network cannot recognize the iPhone.
     private let name: String
 
     init(name: String = UUID().uuidString) { self.name = name }
@@ -19,7 +17,6 @@ import Network
         let tcp = NWProtocolTCP.Options()
         tcp.noDelay = true
         tcp.connectionTimeout = 10
-        // Without this, a connection to an iPhone that went away stays open.
         tcp.enableKeepalive = true
         tcp.keepaliveIdle = 5
         tcp.keepaliveInterval = 3
@@ -82,7 +79,6 @@ import Network
     }
 
     private func report(_ error: NWError) {
-        // kDNSServiceErr_PolicyDenied: the user did not allow access to the local network.
         if case .dns(-65570) = error { onState(.refused) } else { onState(.unavailable) }
     }
 
@@ -130,7 +126,6 @@ import Network
                 guard let self else { return }
                 if let data, !self.stream.add(data) { return self.close() }
                 if complete || error != nil { return self.close() }
-                // TCP makes the other iPhone wait.
                 self.stream.whenReady { [weak self] in self?.receive() }
             }
         }

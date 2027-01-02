@@ -1,5 +1,4 @@
 #!/bin/bash
-# Build the app and run all app tests. CI runs the "build" and "test" phases as separate steps.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 phase="${1:-all}"
@@ -9,22 +8,16 @@ run() {
 }
 case "$phase" in all | build | test | list) ;; *) echo "Use build, test, list or no argument" >&2; exit 64 ;; esac
 if [[ "$phase" == build || "$phase" == all ]]; then
-    # CI restores the core from a cache if its sources did not change.
     [[ -n "${CORE_IS_CACHED:-}" ]] || ./scripts/build-core.sh
     xcodegen generate
-    # A generic destination needs no simulator. The core has no x86_64 slice.
     run 'generic/platform=iOS Simulator' ARCHS=arm64 build-for-testing
 fi
 if [[ "$phase" != build ]]; then
-    # Both matrices run the same unit tests. Move the longest suites to separate
-    # jobs. Select the rest by target so new suites and standalone tests still run.
     guideSearch=(GuideSearchTests)
-    guideWithdrawals=(GuideWithdrawalTests)
-    guideContent=(AnswerFinderTests GuideTranslationTests)
+    guideWithdrawals=(GuideWithdrawalTests RegionalCoverageTests)
+    guideContent=(AnswerFinderTests GuideTranslationTests GuideTopicsTests FireGuideTests WeatherGuideTests)
     separate=("${guideSearch[@]}" "${guideWithdrawals[@]}" "${guideContent[@]}")
     remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
-    # The full run separates long language loops from their suites. The rest of each suite
-    # stays in one part. New interface test classes run in "flows" by default.
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
         InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
         ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport)
@@ -35,6 +28,11 @@ if [[ "$phase" != build ]]; then
     safety=(SearchFlowTests/testDigitalBrowserWithLargeText SearchFlowTests/testFirstAidInAllLanguages
         SearchFlowTests/testPersonalSafetyRoutes)
     communication=(SearchFlowTests/testCommunicationLogFromUrgentAccess)
+    emergency=(SearchFlowTests/testOfflineCommunicationFromUrgentAccess
+        SearchFlowTests/testEvacuationLinksWithLockedPlan SearchFlowTests/testGasLeakShowsOneWarningAndTheExitWithLargeText
+        SearchFlowTests/testFoodSearchAndRelatedEmergencyGuide SearchFlowTests/testInjuryStepsAndRelatedGuides
+        SearchFlowTests/testFirstAidBranches SearchFlowTests/testQuickCloseSurvivesAFirstAidLink)
+    library=(BookFlowTests PackageFlowTests)
     maps=(MapFlowTests ConnectivityFlowTests DiscreetFlowTests)
     plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
     home=(HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
@@ -67,9 +65,11 @@ if [[ "$phase" != build ]]; then
         access) tests=(-only-testing:LuchinaUITests/AccessTests "${urgent[@]/#/-skip-testing:LuchinaUITests/}") ;;
         topics) tests=("${topics[@]/#/-only-testing:LuchinaUITests/}") ;;
         safety) tests=("${safety[@]/#/-only-testing:LuchinaUITests/}") ;;
+        emergency) tests=("${emergency[@]/#/-only-testing:LuchinaUITests/}") ;;
+        library) tests=("${library[@]/#/-only-testing:LuchinaUITests/}") ;;
         search) tests=(-only-testing:LuchinaUITests/SearchFlowTests
             "${topics[@]/#/-skip-testing:LuchinaUITests/}" "${safety[@]/#/-skip-testing:LuchinaUITests/}"
-            "${communication[@]/#/-skip-testing:LuchinaUITests/}") ;;
+            "${communication[@]/#/-skip-testing:LuchinaUITests/}" "${emergency[@]/#/-skip-testing:LuchinaUITests/}") ;;
         communication) tests=("${communication[@]/#/-only-testing:LuchinaUITests/}") ;;
         maps) tests=("${maps[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
@@ -82,7 +82,7 @@ if [[ "$phase" != build ]]; then
         scenes) tests=("${scenes[@]/#/-only-testing:LuchinaUITests/}" "${gallery[@]/#/-skip-testing:LuchinaUITests/}") ;;
         flows) tests=(-only-testing:LuchinaUITests
             -skip-testing:LuchinaUITests/AccessTests -skip-testing:LuchinaUITests/SearchFlowTests
-            "${maps[@]/#/-skip-testing:LuchinaUITests/}"
+            "${library[@]/#/-skip-testing:LuchinaUITests/}" "${maps[@]/#/-skip-testing:LuchinaUITests/}"
             "${home[@]/#/-skip-testing:LuchinaUITests/}" "${tools[@]/#/-skip-testing:LuchinaUITests/}"
             "${family[@]/#/-skip-testing:LuchinaUITests/}" "${water[@]/#/-skip-testing:LuchinaUITests/}"
             "${experience[@]/#/-skip-testing:LuchinaUITests/}"
@@ -94,29 +94,28 @@ if [[ "$phase" != build ]]; then
         exit 0
     fi
     destination="${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}"
-    start=$(mktemp)
+    if [[ -z "${CI:-}" || "${tests[*]}" != *-only-testing:LuchinaUITests* ]]; then
+        run "$destination" -parallel-testing-enabled NO "${tests[@]}" test-without-building
+        exit 0
+    fi
+    logs=.build/DerivedData/Logs/Test
+    mkdir -p "$logs"
+    start=$(mktemp "$logs/run.XXXXXXXX")
+    bundle="$start.xcresult"
     code=0
-    run "$destination" -parallel-testing-enabled NO "${tests[@]}" test-without-building || code=$?
-    # shortcut: the virtual GPU of a CI machine can stall for seconds. macOS then stops SimMetalHost, the process that
-    # draws for the simulator, and the app stops too. The app cannot prevent this. Only after such a crash, run the
-    # interface tests that did not pass one more time. Remove this when the CI machines no longer stall.
-    crashes=$(find "$HOME/Library/Logs/DiagnosticReports" -name 'SimMetalHost-*.ips' -newer "$start" 2>/dev/null || true)
-    [[ $code != 0 && -n "${CI:-}" && -n "$crashes" && "${tests[*]}" != *:LuchinaTests* ]] || exit "$code"
-    lost() {
-        find .build/DerivedData/Logs/Test -maxdepth 1 -name '*.xcresult' -newer "$start" -print0 |
-            xargs -0 -n 1 xcrun xcresulttool get test-results tests --path |
-            jq -r '.. | objects | select(.nodeType == "Test Case" and (.result | IN("Passed", "Skipped", "Expected Failure")))
-                | .nodeIdentifierURL' | ./scripts/lost-tests.py "${tests[@]}"
-    }
-    missing=$(lost)
-    [[ -n "$missing" ]] || exit "$code"
-    echo "::warning::The simulator lost its GPU process. These tests run again: ${missing//$'\n'/, }"
-    # The processes of the simulator keep their lost connection to the GPU and crash later.
-    xcrun simctl shutdown "${destination##*id=}" || true
-    xcrun simctl bootstatus "${destination##*id=}" -b
-    again=()
-    while IFS= read -r test; do again+=("-only-testing:$test"); done <<< "$missing"
-    run "$destination" -parallel-testing-enabled NO "${again[@]}" test-without-building
-    missing=$(lost)
-    [[ -z "$missing" ]] || { echo "These tests have no result: $missing" >&2; exit 1; }
+    run "$destination" -resultBundlePath "$bundle" -parallel-testing-enabled NO "${tests[@]}" test-without-building || code=$?
+    if (( code != 0 )); then
+        device="${destination##*id=}"
+        if [[ "$device" != "$destination" && -d "$HOME/Library/Logs/DiagnosticReports" ]]; then
+            find "$HOME/Library/Logs/DiagnosticReports" -name 'SimMetalHost-*.ips' -newer "$start" \
+                -exec grep -Fl -- "$device" {} + | while read -r report; do
+                    echo "::warning::SimMetalHost stopped on $device during ${TEST_PART:-all}. See ${report##*/}"
+                done || true
+        fi
+        exit "$code"
+    fi
+    missing=$(xcrun xcresulttool get test-results tests --path "$bundle" |
+        jq -r '.. | objects | select(.nodeType == "Test Case" and .result == "Passed") | .nodeIdentifierURL' |
+        ./scripts/lost-tests.py "${tests[@]}")
+    [[ -z "$missing" ]] || { echo "These tests have no passing result: $missing" >&2; exit 1; }
 fi

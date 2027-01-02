@@ -44,7 +44,6 @@ private func noticeFactsInEachLanguage(_ notice: NoticeCase) {
     #expect(facts("Начало 28.01").map(\.kind) == [.date])
 }
 
-/// An account, a price and a chapter must not look like a phone number or a time.
 @Test(arguments: [
     "Цена 10.50 руб, пункт 3.2, ИНН 7701234567, счёт 40702810900000001234, длина 5.20 м",
     "IBAN DE89 3704 0044 0532 0130 00, Aktenzeichen 123-456-789, 10.50 €",
@@ -53,7 +52,6 @@ private func noticeFactsInEachLanguage(_ notice: NoticeCase) {
 ])
 func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
 
-/// The app must not call a number that it does not understand, and a short number has no button.
 @Test func aCallNeedsAClearNumber() {
     func call(_ text: String) -> String? { facts(text).first { $0.kind == .phone }?.call?.absoluteString }
     #expect(call("Call +49 30 5550142") == "tel:+49305550142")
@@ -65,7 +63,6 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
     #expect(facts("14 January 2027").allSatisfy { $0.call == nil })
 }
 
-/// A digit of the next line or of the opening hours must not become a part of a number to call.
 @Test func aCallTakesOnlyTheNumber() {
     func calls(_ lines: String...) -> [String] { NoticeFact.find(in: [NoticeBlock(lines: lines)]).compactMap { $0.call?.absoluteString } }
     #expect(calls("Infolinia 8.00-16.00").isEmpty)
@@ -88,7 +85,6 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
     #expect(values("Сбор: ул. 8 Марта, 12") == ["address ул. 8 Марта, 12"])
 }
 
-/// The iPhone also reads Arabic and Hindi.
 @Test func otherDigits() {
     #expect(facts("١٤/٠١/٢٠٢٧").map(\.kind) == [.date])
     #expect(facts("٢٠٢٧-٠١-١٤").map(\.kind) == [.date])
@@ -117,7 +113,6 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
     await details.prepare(for: app, speaker: PhraseSpeaker())
     await withCheckedContinuation { done in details.startTranslation(app: app) { done.resume() } }
     #expect(details.translations == [.done("The house is on fire"), .done("The office is open")])
-    // The list appears again after the choice of a language.
     await details.prepare(for: app, speaker: PhraseSpeaker())
     #expect(details.translations.count == 2)
     details.language = "de"
@@ -141,7 +136,6 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
         #expect(NoticeRecognition.result(paragraphs: [], regions: []) == .empty)
         #expect(NoticeRecognition.result(paragraphs: [], regions: [region]) == .unknownScript)
         #expect(NoticeRecognition.result(paragraphs: [[line("0000936o", 0.1, confidence: 0.53)]], regions: [region]) == .unknownScript)
-        // An unclear photo of a known script still shows its text.
         guard case let .text(text) = NoticeRecognition.result(paragraphs: [[line("Water", 0.5, confidence: 0.4)]], regions: [region]) else { Issue.record(); return }
         #expect(text.blocks == [NoticeBlock(lines: ["Water"], isUncertain: true)] && text.unreadParts == 0)
     }
@@ -152,7 +146,6 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
                     line("rąCwuqowy&r₴", 0.2, confidence: 0.32)]
         let regions = weak.map(\.box)
         #expect(NoticeRecognition.result(paragraphs: [weak], regions: regions) == .unknownScript)
-        // One borderline line must not make unrelated letters look like a notice.
         let borderline = [line(weak[0].text, 0.8, confidence: 0.55), weak[1], weak[2]]
         #expect(NoticeRecognition.result(paragraphs: [borderline], regions: regions) == .unknownScript)
         let readable = [line("Water supply notice", 0.8, confidence: 0.45),
@@ -178,7 +171,6 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
         #expect(text.facts.first { $0.text == "10:30" }?.line == "Park Road · 10:30")
     }
 
-    /// The screen and `docs/NOTICES.md` name these limits. If iOS learns Georgian, change them.
     @Test func theLimitsMatchThisVersionOfIOS() {
         let codes = Set(RecognizedLanguages.codes)
         #expect(codes.isSuperset(of: ["en", "ru", "uk", "de", "fr", "es", "it", "pl", "ar", "zh", "ja", "ko", "th", "hi"]))
@@ -191,7 +183,6 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
         #expect(NoticeText.language(of: "14:00") == nil)
     }
 
-    /// The recognition itself, with a drawn notice.
     @Test(arguments: [
         ("ОБЪЯВЛЕНИЕ|14 января 2027 года с 8:00 до 18:00 не будет воды.|Справки по телефону 8 (495) 555-01-42.", "ru"),
         ("Water supply notice|There is no water on 14 January 2027 from 08:00 to 18:00.|Information: 555-0142", "en"),

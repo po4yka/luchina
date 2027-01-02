@@ -11,13 +11,11 @@ extension Tool {
 }
 
 extension Departure {
-    /// Returns nil if it is too late or if the daylight is too short.
     func liveTimer(_ app: AppLocale, zone: TimeZone, now: Date) -> LiveTimerAttributes.ContentState? {
         guard state == .inTime else { return nil }
         var notes = [app.text("In danger, leave at once.", table: "LiveTimer")]
         if time.excludesHeight { notes.insert(app.text("The time for the ascent and the descent is not included.", table: "LiveTimer"), at: 0) }
         let end = Date(timeIntervalSince1970: latest)
-        // The lock screen has no other sign that the time belongs to another place.
         let isAway = zone.secondsFromGMT(for: end) != TimeZone.current.secondsFromGMT(for: end)
         let place = isAway ? (zone.localizedName(for: .shortGeneric, locale: app.locale) ?? zone.identifier) : nil
         let label = app.text("Latest departure", table: "Departure") + (place.map { " (\($0))" } ?? "")
@@ -28,9 +26,7 @@ extension Departure {
     }
 }
 
-/// The entries for a walk. The distance and the heights are in the units of the region.
 struct WalkEntry {
-    /// Kilometres per hour. The sources give 2 to 5. A person with an injury or a small child can be slower.
     static let paces: [Double] = [5, 4, 3, 2, 1]
 
     var distance = ""
@@ -38,15 +34,12 @@ struct WalkEntry {
     var descent = ""
     var pace: Double?
     var returns = false
-    /// Minutes
     var breaks = 60
     var reserve = 60
 
     static func distanceUnit(_ locale: Locale) -> MeasureUnit { locale.measurementSystem == .metric ? .kilometre : .mile }
-    /// British maps have distances of roads in miles and heights in metres.
     static func heightUnit(_ locale: Locale) -> MeasureUnit { locale.measurementSystem == .us ? .foot : .metre }
 
-    /// Rounds up, because a longer way is safer than a shorter way.
     static func distance(meters: Double, _ app: AppLocale) -> String {
         guard let value = convert(value: meters, from: .metre, to: distanceUnit(app.locale)) else { return "" }
         return app.decimal((value * 100).rounded(.up) / 100, fraction: 0 ... 2)
@@ -54,7 +47,6 @@ struct WalkEntry {
 
     var isIncomplete: Bool { distance.isBlank || pace == nil }
 
-    /// `nil` for an incomplete or invalid entry. An empty height is unknown and not zero.
     func walk(_ locale: Locale) -> Walk? {
         guard let pace, let distance = distance.number(in: locale),
               let kilometres = convert(value: distance, from: Self.distanceUnit(locale), to: .kilometre),
@@ -64,7 +56,6 @@ struct WalkEntry {
         return walkTime(walk: walk) == nil ? nil : walk
     }
 
-    /// The outer `nil` is an invalid entry.
     private func height(_ text: String, _ locale: Locale) -> Double?? {
         if text.isBlank { return .some(nil) }
         guard let value = text.number(in: locale), let metres = convert(value: value, from: Self.heightUnit(locale), to: .metre) else { return nil }
@@ -86,7 +77,6 @@ extension SkyPlace {
 }
 
 extension Date {
-    /// The same date and time on the clock of another zone. The user enters a time on the clock and not an instant.
     func sameClock(from old: TimeZone, to new: TimeZone) -> Date {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = old
@@ -97,10 +87,8 @@ extension Date {
 }
 
 extension WalkTime {
-    /// The Norwegian Trekking Association recommends 1 hour of breaks for each 5 hours of walking.
     func needsLongerBreaks(than minutes: Int) -> Bool { longest - Double(minutes * 60) > Double(minutes * 60 * 5) }
 
-    /// The range opens to both sides, so a rounded value never makes it narrower.
     func text(_ app: AppLocale) -> String {
         let style = Duration.UnitsFormatStyle.units(allowed: [.hours, .minutes], width: .abbreviated).locale(app.locale)
         let low = max(60, (shortest / 300).rounded(.down) * 300), high = (longest / 300).rounded(.up) * 300
@@ -122,11 +110,9 @@ struct DepartureView: View {
     @State private var longitude = ""
     @State private var zoneName: String?
     @State private var date = Date.now
-    /// `nil` until the user enters a time, so the present time is never an entered time.
     @State private var deadline: Date?
     @State private var routeDistance: String?
     @State private var timer = LiveTimer(.departure)
-    /// The distance of a route on the map, in metres.
     var routeMeters: Double?
 
     private var zone: TimeZone { zoneName.flatMap(TimeZone.init(identifier:)) ?? .current }
@@ -163,7 +149,6 @@ struct DepartureView: View {
         .navigationTitle(app.text("Departure time for a walk", table: "Departure"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        // The screen asks for the location only after the user selects it.
         .runsWhileVisible(start: { if limit == .sunsetHere { sensor.start() } }, stop: sensor.stop)
         .onChange(of: phase, initial: true) { timer.refresh() }
         .onChange(of: limit) { if limit == .sunsetHere { sensor.start() } else { sensor.stop() } }
@@ -173,7 +158,6 @@ struct DepartureView: View {
             deadline = deadline.map { clamped($0.sameClock(from: oldZone, to: zone)) }
         }
         .onAppear {
-            // The screen also appears again after a picker closes.
             guard let routeMeters, routeDistance == nil else { return }
             let text = WalkEntry.distance(meters: routeMeters, app)
             routeDistance = text
@@ -186,7 +170,6 @@ struct DepartureView: View {
         return limit == .time ? deadline != nil : place?.daylight(on: date, zone: zone) != nil
     }
 
-    /// The latest departure for the lock screen. The entries are not saved, so an empty form does not change a timer.
     private func timerState(now: Date) -> LiveTimer.State? {
         guard let walk = entry.walk(app.locale), let limit else { return nil }
         let result: Departure?
@@ -199,8 +182,6 @@ struct DepartureView: View {
         }
         return result?.liveTimer(app, zone: zone, now: now)
     }
-
-    // MARK: Entries
 
     private var walkSection: some View {
         Section {
@@ -273,7 +254,6 @@ struct DepartureView: View {
     @ViewBuilder private func placeRows(_ limit: Limit) -> some View {
         switch limit {
         case .sunsetAtCoordinates:
-            // The decimal pad has no minus sign.
             EntryField(title: app.text("Latitude"), prompt: app.decimal(41.7, fraction: 1 ... 1), text: $latitude,
                        keyboard: .numbersAndPunctuation, fieldID: "departure.latitude")
             EntryField(title: app.text("Longitude"), prompt: app.decimal(44.8, fraction: 1 ... 1), text: $longitude,
@@ -295,8 +275,6 @@ struct DepartureView: View {
         case .time: EmptyView()
         }
     }
-
-    // MARK: Results
 
     private var timeSection: some View {
         Section {
@@ -363,7 +341,6 @@ struct DepartureView: View {
                         .accessibilityIdentifier("departure.tooLong")
                 }
                 if let light {
-                    // The daylight starts with the day if the Sun is already up at midnight.
                     if !isMidnight(light) { LabeledContent(app.text("Sunrise", table: "Sky"), value: clock(light, now)) }
                     LabeledContent(app.text("Sunset", table: "Sky"), value: clock(deadline, now))
                 } else {
@@ -405,7 +382,6 @@ struct DepartureView: View {
         Label(text, systemImage: "exclamationmark.octagon.fill").font(.headline)
     }
 
-    /// A date and a time are too long for one line with large text.
     private func row(_ title: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).foregroundStyle(.secondary)
@@ -420,8 +396,6 @@ struct DepartureView: View {
                 .accessibilityIdentifier("departure.guide.\(id)")
         }
     }
-
-    // MARK: Text
 
     private var distanceTitle: String {
         WalkEntry.distanceUnit(app.locale) == .mile ? app.text("Distance in miles", table: "Departure") : app.text("Distance in kilometres", table: "Departure")
@@ -481,7 +455,6 @@ struct DepartureView: View {
         return calendar.startOfDay(for: date) == date
     }
 
-    /// The time in the zone of the place, with the date if it is not today.
     private func clock(_ time: Double, _ now: Date) -> String {
         SkyView.clock(Date(timeIntervalSince1970: time), now, zone, app.locale)
     }

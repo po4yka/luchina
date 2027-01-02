@@ -159,7 +159,6 @@ import Testing
     }
 
     @Test func aStolenDocumentAlsoPointsToTheBank() {
-        // The arrow from the document crosses to the side of the bank. The card arrow stays at -1.09.
         func crossing(_ alternate: Bool) -> Int {
             parts(.refugeIssuers, 1, alternate).filter { $0.tint == .amber && abs($0.center.x) < 0.7 }.count
         }

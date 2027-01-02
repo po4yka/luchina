@@ -1,8 +1,6 @@
 import Foundation
 import simd
 
-// MARK: - Surface, sight lines and contact with a hull
-
 extension SceneDrawing {
     mutating func lowHead(_ t: Float) {
         rescueWater(-1.17, 1.17, depth: 1.65, ice: false, t: t)
@@ -29,8 +27,6 @@ extension SceneDrawing {
             let p = post + [0, 0.147 * Float(i), 0]
             rod(p, p + [0, 0.147, 0], radius: 0.073, i.isMultiple(of: 2) ? .amber : .porcelain)
         }
-        // These dots mark a line of sight on the plan. The post and the
-        // observation point stay fixed as the last ripple disappears.
         for i in 1 ... 14 {
             let p = witness + (post - witness) * (Float(i) / 15)
             group(visible: Float(i) / 15 < phase(t, 0, 0.62)) {
@@ -58,7 +54,6 @@ extension SceneDrawing {
         rescueArm(helper, -1, wrist: helper.chest + [0.302, -0.351, 0.448], pole: [0, -1, 1],
                   along: [1, -0.38, 0], palm: [0, 0, -1])
         rescueVoice(helper.mouth, direction: [1, 0, 0], progress: phase(t, 0.025, 0.36))
-        // Only the head and shoulders are visible above the waves in the distant view.
         ball(site, [0.623, 0.219, 0.304], .amber)
         face(at: site + [0, 0.226, 0], look: simd_quatf(angle: -1.25, axis: [0, 1, 0]), tiedHair: false)
         rescueRipple(site, phase(t, 0, 1), radius: 0.582)
@@ -115,14 +110,11 @@ extension SceneDrawing {
     }
 }
 
-// MARK: - Ice, tide and a vehicle door in section
-
 extension SceneDrawing {
     mutating func unevenIce(_ t: Float) {
         contact([0, -0.772, 0], width: 4.76, depth: 2.79)
         box([0, -0.698, 0], [4.09, 0.148, 2.242], .sand, radius: 0.052)
         box([0, -0.304, 0], [4.068, 0.632, 2.217], .glass, radius: 0.026)
-        // A continuous snow cover conceals a thin channel underneath.
         box([0, 0.157, 0], [4.065, 0.073, 2.218], .porcelain, radius: 0.03)
         for i in -8 ... 8 {
             let x = Float(i) * 0.238
@@ -187,7 +179,6 @@ extension SceneDrawing {
         box(buckle + [0, 0.069 - 0.034 * release, 0.076], [0.209, 0.116, 0.039], .amber, radius: 0.017)
         let loop = buckle + [0.183 * release, 0.31 + 0.283 * release, 0]
         let guide = V3(1.331, 0.593, 0.454)
-        // A lap and shoulder belt retract towards the outer pillar.
         let slide = phase(t, 0.31, 0.683)
         let pivot = loop + (guide - loop) * (0.861 * slide)
         box(pivot - [0, 0.106, 0], [0.154, 0.191, 0.047], .aluminum, radius: 0.02)

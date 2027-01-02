@@ -1,14 +1,8 @@
-//! Events between two trusted devices. Each ordered pair of devices has its own counter without gaps.
-//! The caller signs and stores the bytes. This module has no keys and no clock.
-
 const EVENT_MAGIC: &[u8; 4] = b"LUE1";
 const RECEIPT_MAGIC: &[u8; 4] = b"LUR1";
 pub(crate) const ID: usize = 16;
-/// Enough for a plan with 99 members. A larger body is not an event.
 const MAX_BODY: usize = 128 * 1024;
-/// A trusted device can skip only this many events. This limits the list in a receipt.
 const WINDOW: u64 = 1024;
-/// A wrong or hostile order cannot push the local order to the end of its range.
 const MAX_ORDER_STEP: u64 = 1_000_000;
 const MAX_ANCESTORS: usize = 64;
 
@@ -17,7 +11,6 @@ pub enum EventKind {
     Status,
     Message,
     Plan,
-    /// Keeps the place of an event that the sender took back. Without it, the sequence has a gap for ever.
     Withdrawn,
 }
 
@@ -27,15 +20,12 @@ pub struct Event {
     pub sender: Vec<u8>,
     pub recipient: Vec<u8>,
     pub kind: EventKind,
-    /// The position in the sequence from this sender to this recipient. The first is 1.
     pub counter: u64,
-    /// A Lamport clock. An answer always has a higher order than the event it answers.
     pub order: u64,
     pub created_ms: i64,
     pub body: Vec<u8>,
 }
 
-/// The events that a device stored: all up to `up_to`, and the separate ones in `beyond`.
 #[derive(Debug, Clone, Default, PartialEq, Eq, uniffi::Record)]
 pub struct Received {
     pub up_to: u64,
@@ -51,11 +41,8 @@ pub struct Receipt {
 
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Enum)]
 pub enum Arrival {
-    New {
-        received: Received,
-    },
+    New { received: Received },
     Duplicate,
-    /// The counter or the order is outside its limits. The sender keeps the event.
     Refused,
 }
 
@@ -77,14 +64,11 @@ pub enum DeliverySignal {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
 pub enum PlanRelation {
     Same,
-    /// The other plan is an earlier version of the local plan.
     Older,
-    /// The other plan was made from the local plan.
     Newer,
     Conflict,
 }
 
-/// One plan version and the versions that it replaced, newest first.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct PlanLine {
     pub id: Vec<u8>,
@@ -122,14 +106,12 @@ impl<'a> Reader<'a> {
 
 impl Received {
     fn valid(&self) -> bool {
-        // `up_to + 1` is absent, or it would be part of the complete range.
         self.beyond.len() as u64 <= WINDOW
             && self.beyond.is_sorted_by(|a, b| a < b)
             && self
                 .beyond
                 .first()
                 .is_none_or(|&first| self.up_to.checked_add(1).is_some_and(|next| first > next))
-            // The receiver refuses an event that is further away, see `arrive`.
             && self
                 .beyond
                 .last()
@@ -162,7 +144,6 @@ impl Received {
     }
 }
 
-/// The canonical bytes for the signature. No value if a field is outside its limits.
 #[uniffi::export]
 pub fn encode_event(event: &Event) -> Option<Vec<u8>> {
     let ids = [&event.id, &event.sender, &event.recipient];
@@ -191,7 +172,6 @@ pub fn encode_event(event: &Event) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// Accepts only the exact output of `encode_event`.
 #[uniffi::export]
 pub fn decode_event(bytes: &[u8]) -> Option<Event> {
     let mut reader = Reader(bytes);
@@ -268,7 +248,6 @@ pub fn decode_receipt(bytes: &[u8]) -> Option<Receipt> {
     })
 }
 
-/// Decides if an authenticated event is new. The caller stores the event and the result together.
 #[uniffi::export]
 pub fn arrive(received: &Received, local_order: u64, counter: u64, order: u64) -> Arrival {
     if received.covers(counter) {
@@ -285,8 +264,6 @@ pub fn arrive(received: &Received, local_order: u64, counter: u64, order: u64) -
     Arrival::New { received: next }
 }
 
-/// Receipts can arrive late or in reverse order, so they only add to the known state.
-/// No value if the receipt names an event that was never made or is outside the window.
 #[uniffi::export]
 pub fn merge_receipt(known: &Received, receipt: &Received, last_counter: u64) -> Option<Received> {
     let highest = receipt.beyond.last().copied().unwrap_or(receipt.up_to);
@@ -314,8 +291,6 @@ pub fn was_received(received: &Received, counter: u64) -> bool {
     received.covers(counter)
 }
 
-/// Only an acknowledgement makes an event received, and nothing takes this state away.
-/// A failed attempt does not hide that an earlier attempt sent the event.
 #[uniffi::export]
 pub fn next_delivery(state: Delivery, signal: DeliverySignal) -> Delivery {
     match (state, signal) {
@@ -325,7 +300,6 @@ pub fn next_delivery(state: Delivery, signal: DeliverySignal) -> Delivery {
     }
 }
 
-/// The indexes in one order that all devices share.
 #[uniffi::export]
 pub fn sorted_events(events: &[EventPosition]) -> Vec<u32> {
     let mut indexes: Vec<u32> = (0..).take(events.len()).collect();
@@ -344,12 +318,10 @@ pub fn compare_plans(local: &PlanLine, other: &PlanLine) -> PlanRelation {
     ) {
         (true, false) => PlanRelation::Older,
         (false, true) => PlanRelation::Newer,
-        // A line that is too old for the list is also a conflict. The user decides.
         _ => PlanRelation::Conflict,
     }
 }
 
-/// The ancestors of a plan that replaces all these plans, newest first.
 #[uniffi::export]
 pub fn plan_ancestors(replaced: &[PlanLine]) -> Vec<Vec<u8>> {
     let mut result: Vec<Vec<u8>> = Vec::new();
@@ -441,7 +413,6 @@ mod tests {
             merge_receipt(&Received::default(), &claim, 4),
             Some(claim.clone())
         );
-        // An old receipt arrives after a new one.
         assert_eq!(merge_receipt(&claim, &Received::default(), 4), Some(claim));
     }
 
@@ -453,7 +424,6 @@ mod tests {
         };
         let known = received(2..=WINDOW);
         assert!(known.valid());
-        // Together, the two lists would have more items than one receipt can hold.
         let far = received(2000..=2000 + WINDOW - 1);
         assert_eq!(merge_receipt(&known, &far, u64::MAX), None);
         assert_eq!(
@@ -501,7 +471,6 @@ mod tests {
         assert_eq!(plan_ancestors(&[line(5, &long)]).len(), MAX_ANCESTORS);
     }
 
-    /// One device in the model. `inbox` keeps what the app shows.
     #[derive(Default)]
     struct Phone {
         order: u64,
@@ -580,10 +549,8 @@ mod tests {
     enum Step {
         Write(bool),
         Offer(bool),
-        /// Delivers one packet from any place in the network and keeps it for a repeat.
         Deliver(prop::sample::Index, bool),
         Acknowledge(bool),
-        /// Loses all packets in the network.
         Drop,
     }
 
@@ -641,7 +608,6 @@ mod tests {
                     Step::Deliver(..) => {}
                     Step::Drop => network.clear(),
                 }
-                // Never show an event as received if the other phone does not have it.
                 for index in 0..2 {
                     for (event, state) in &phones[index].sent {
                         let stored = phones[1 - index].inbox.contains(event);
@@ -649,7 +615,6 @@ mod tests {
                     }
                 }
             }
-            // One complete connection brings both phones to the same state.
             for from in [0, 1] {
                 let events = phones[from].missing();
                 for bytes in events.iter().rev().chain(&events) {

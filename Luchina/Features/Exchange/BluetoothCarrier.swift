@@ -1,8 +1,6 @@
 import CoreBluetooth
 import Foundation
 
-/// Each iPhone advertises one service without a name and also looks for it. The app must be open on both iPhones.
-/// The calling iPhone writes to one characteristic and gets the answers as notifications.
 @MainActor final class BluetoothCarrier: NSObject, Carrier {
     fileprivate static let service = CBUUID(string: "6B1D3C52-8A0E-4E0B-9C39-5B0C6C7E2A10")
     fileprivate static let channel = CBUUID(string: "6B1D3C52-8A0E-4E0B-9C39-5B0C6C7E2A11")
@@ -39,7 +37,6 @@ import Foundation
     }
 
     fileprivate func disconnect(_ device: CBPeripheral) {
-        // The entry stays until the system confirms the end. A late confirmation must not close the next connection.
         central?.cancelPeripheralConnection(device)
     }
 
@@ -49,7 +46,6 @@ import Foundation
         let link = CallLink(device, carrier: self)
         calls[device.identifier] = link
         central.connect(device)
-        // Core Bluetooth never stops an attempt to connect.
         let limit = Task {
             try? await Task.sleep(for: .seconds(10))
             if !Task.isCancelled { link.close() }
@@ -135,7 +131,6 @@ extension BluetoothCarrier: @MainActor CBPeripheralManagerDelegate {
     func peripheralManagerIsReady(toUpdateSubscribers _: CBPeripheralManager) { answers.values.forEach { $0.ready() } }
 }
 
-/// Runs one sender at a time, because the pieces of two packets must not mix.
 @MainActor private final class SendQueue {
     private var last: Task<Void, any Error>?
 
@@ -150,7 +145,6 @@ extension BluetoothCarrier: @MainActor CBPeripheralManagerDelegate {
     }
 }
 
-/// The connection of the iPhone that found the other one.
 @MainActor private final class CallLink: NSObject, PacketLink, @MainActor CBPeripheralDelegate {
     private let device: CBPeripheral
     private weak var carrier: BluetoothCarrier?
@@ -226,7 +220,6 @@ extension BluetoothCarrier: @MainActor CBPeripheralManagerDelegate {
     func peripheral(_: CBPeripheral, didModifyServices _: [CBService]) { close() }
 }
 
-/// The connection of the iPhone that was found. `write` returns false while the queue of the system is full.
 @MainActor final class AnswerLink: PacketLink {
     private let write: (Data) -> Bool?
     private let size: () -> Int
@@ -274,7 +267,6 @@ extension BluetoothCarrier: @MainActor CBPeripheralManagerDelegate {
         end()
     }
 
-    /// This side cannot end the connection. A packet without content is not valid, so the other side closes.
     private func end() {
         guard !ended else { return }
         ended = write(Data(count: 4)) != false

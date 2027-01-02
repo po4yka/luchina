@@ -1,14 +1,10 @@
 import CoreLocation
 import SwiftUI
 
-/// The end of a route.
 struct Destination: Equatable {
-    /// `nil` for a point that the user selected on the map.
     let name: String?
     let coordinate: CLLocationCoordinate2D
-    /// A meeting point is a part of the plan, so the map must forget it after a lock.
     var isPrivate = false
-    /// A guidance to a meeting point continues on a locked iPhone. To each other private place, such as the position of a person, it ends with the lock.
     var isMeetingPoint = false
 
     static func == (a: Self, b: Self) -> Bool {
@@ -16,7 +12,6 @@ struct Destination: Equatable {
     }
 }
 
-/// Opens the screen of a route, or tells that the map has no data for routes.
 struct RouteLink: View {
     @Environment(\.appLocale) private var app
     let model: MapModel
@@ -46,7 +41,6 @@ struct RouteView: View {
     let destination: Destination
     let close: () -> Void
 
-    /// The name and the position of a meeting point are a part of the plan.
     private var isLocked: Bool { destination.isPrivate && (session.household == nil || session.hidden) }
 
     var body: some View {
@@ -67,8 +61,6 @@ struct RouteView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .overlay { if isLocked { PrivacyCover() } }
-        // The list of places can also open this screen, so it closes itself after a lock.
-        // A hidden plan only needs the cover: the guide for CPR can be open above this screen.
         .onChange(of: destination.isPrivate && session.household == nil, initial: true) { _, locked in
             if locked { close() } else { model.go(to: destination) }
         }
@@ -93,7 +85,6 @@ struct RouteView: View {
                 .accessibilityIdentifier("route.warning")
             if model.mode == .walking {
                 Label(app.text("The way can follow a main road without a sidewalk.", table: "Maps"), systemImage: "figure.walk").accessibilityIdentifier("route.walking")
-                // The other screen has no privacy cover, so it does not get the distance to a meeting point.
                 if !destination.isPrivate {
                     NavigationLink { DepartureView(routeMeters: route.meters + route.startGap + route.endGap) } label: {
                         Label(app.text("Departure time for a walk", table: "Departure"), systemImage: "figure.walk.departure")

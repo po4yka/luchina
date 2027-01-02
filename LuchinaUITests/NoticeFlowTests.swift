@@ -32,11 +32,9 @@ final class NoticeFlowTests: XCTestCase {
     }
 
     private func waitForText() {
-        // The first recognition loads the model.
         XCTAssertTrue(any("notice.compare").waitForExistence(timeout: 90))
     }
 
-    /// The plan stays locked during the whole test.
     func testReadANotice() {
         open("en-US", photo: Self.notice)
         see("notice.privacy")
@@ -52,18 +50,15 @@ final class NoticeFlowTests: XCTestCase {
         XCTAssertTrue(any("notice.fact.date").label.contains("14 January 2027"))
         see("notice.fact.time")
         see("notice.fact.phone")
-        // The test must not start a call.
         see("notice.call")
         see("notice.unchecked")
         capture("facts")
         see("notice.fact.address")
-        // The original opens above the text.
         for _ in 0 ..< 12 where !any("notice.photo").isHittable { app.swipeDown() }
         tap("notice.photo")
         XCTAssertTrue(any("notice.closePhoto").waitForExistence(timeout: 8))
         capture("photo")
         tap("notice.closePhoto")
-        // The app keeps nothing after the screen closes.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         tap("tool.notice")
         see("notice.camera")
@@ -81,7 +76,6 @@ final class NoticeFlowTests: XCTestCase {
         let label = any("notice.translation.1").label
         XCTAssertTrue(label.contains("[de]") && label.hasPrefix("The house is on fire"), label)
         capture("translation")
-        // A scroll to the photo and back must not remove the translation.
         for _ in 0 ..< 15 where !any("notice.photo").isHittable { app.swipeDown() }
         XCTAssertTrue(any("notice.photo").isHittable)
         see("notice.translation.1")
@@ -98,7 +92,6 @@ final class NoticeFlowTests: XCTestCase {
         see("notice.refused")
         capture("refused")
         app.terminate()
-        // The simulator has no camera.
         open("pl-PL", photo: nil)
         see("notice.noCamera")
         XCTAssertFalse(any("notice.camera").exists)

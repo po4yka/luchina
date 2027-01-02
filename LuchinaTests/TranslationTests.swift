@@ -106,7 +106,6 @@ import Testing
         #expect(calls.texts.last?.count == Translator.limit)
     }
 
-    /// iOS can answer after the user changed the text or the languages.
     @Test func aLateResultIsNotShown() async {
         let (gate, open) = AsyncStream.makeStream(of: Void.self), (started, start) = AsyncStream.makeStream(of: Void.self)
         let translator = Translator(system: .init(status: { _, _ in .ready }, translate: { _, _, _ in
@@ -124,7 +123,6 @@ import Testing
         #expect(translator.output == .none)
     }
 
-    /// The user can select other languages while a download does not end. The new pair needs its own button.
     @Test func aDownloadThatDoesNotEndStopsNothing() async {
         let (gate, open) = AsyncStream.makeStream(of: Void.self), (started, start) = AsyncStream.makeStream(of: Void.self)
         let translator = translator(.needsDownload)
@@ -144,7 +142,6 @@ import Testing
         translator.startDownload()
         open.finish()
         await work.value
-        // The late error belongs to German.
         #expect(translator.download?.target?.languageCode?.identifier == "fr" && !translator.downloadFailed)
     }
 
@@ -160,7 +157,6 @@ import Testing
         #expect(!translator.downloadFailed && translator.download == nil && translator.pair == .needsDownload)
     }
 
-    /// A cancelled download can end after the user selected another pair.
     @Test func aCancelledCheckChangesNothing() async {
         let translator = Translator(system: .init(status: { _, target in target == "de" ? .ready : .needsDownload }))
         await translator.check("en", "de")
@@ -173,10 +169,8 @@ import Testing
         #expect(translator.pair == .ready)
     }
 
-    /// iOS 27.3 has no Georgian. If this changes, `docs/TRANSLATION.md` must change too.
     @Test func iOSHasNoGeorgian() async throws {
         let translator = Translator()
-        // The simulator supports no pair at all, so its answer about Georgian has no value.
         await translator.check("en", "de")
         guard translator.pair != .unsupported else { try Test.cancel("iOS cannot translate here") }
         await translator.check("en", "ka")

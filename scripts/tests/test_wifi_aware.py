@@ -25,7 +25,6 @@ class WiFiAwareTests(unittest.TestCase):
         folder = "Luchina/$(WIFI_AWARE_FOLDER_$(LUCHINA_WIFI_AWARE))"
         self.assertIn(f"INFOPLIST_FILE: {folder}Info.plist\n", project)
         self.assertIn(f"CODE_SIGN_ENTITLEMENTS: {folder}Luchina.entitlements\n", project)
-        # Two values could sign one build type without the capability.
         self.assertEqual(len(re.findall(r'^ +LUCHINA_WIFI_AWARE: "(?:YES|NO)"$', project, re.M)), 1)
 
     def test_the_app_uses_the_declared_service(self):

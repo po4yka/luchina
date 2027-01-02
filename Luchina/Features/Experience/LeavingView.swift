@@ -1,7 +1,6 @@
 import SwiftUI
 
 extension Leaving {
-    /// The guides of each stage. A withdrawn guide is not in the library, so it does not show.
     var guides: [String] {
         switch stage {
         case .before: pace == .prepared ? ["evacuate-or-shelter", "cannot-evacuate", "evacuation-by-car", "evacuation-no-car"]
@@ -26,7 +25,6 @@ extension Leaving {
     }
 }
 
-/// The way from Now to the steps. It stays visible in each mode until the user finishes them.
 struct LeavingLink: View {
     @Environment(\.appLocale) private var app
     @Binding var tab: SectionTab
@@ -68,7 +66,6 @@ struct LeavingView: View {
             }
             if store.current != nil { correction(leaving) }
         }
-        // The next step starts at the top, also after a long list.
         .id(leaving.stage)
         .navigationTitle(app.text("We are leaving", table: "Leaving"))
         .navigationBarTitleDisplayMode(.inline)
@@ -79,10 +76,7 @@ struct LeavingView: View {
         }
     }
 
-    // MARK: Stages
-
     @ViewBuilder private func before(_ leaving: Leaving) -> some View {
-        // The guides are first, because a person in danger must not read the rest.
         if leaving.pace != .prepared { guides(leaving) }
         Section {
             ForEach([Leaving.Pace.now, .prepared], id: \.self) { pace in
@@ -152,8 +146,6 @@ struct LeavingView: View {
         }
     }
 
-    // MARK: Parts
-
     private func header(_ leaving: Leaving) -> some View {
         DetailLabel(title: leaving.title(app), detail: leaving.detail(app), symbol: "clock", color: .orange)
             .accessibilityElement(children: .combine).accessibilityIdentifier("leaving.stage")
@@ -182,10 +174,8 @@ struct LeavingView: View {
         }
     }
 
-    /// The status section shows an error of the unlock too.
     private var leavingHasNoStatus: Bool { store.current?.stage != .underway }
 
-    /// The place and the way to it are private.
     @ViewBuilder private var place: some View {
         Section {
             if let plan = session.household {
@@ -224,7 +214,6 @@ struct LeavingView: View {
         }
     }
 
-    /// Only the user starts a recording, because it uses much battery power.
     @ViewBuilder private var track: some View {
         let key = session.hidden ? nil : session.trackKey
         if key != nil || navigator.recording != nil || navigator.notSaved {
@@ -234,7 +223,6 @@ struct LeavingView: View {
                     Label(app.text("The track cannot be saved. Free some storage, and start again.", table: "Navigation"), systemImage: "externaldrive.badge.exclamationmark").foregroundStyle(.orange)
                 }
                 if let recording = navigator.recording {
-                    // With a locked plan, the row tells only that the app reads the position.
                     Label(app.text("A track is recorded", table: "Navigation") + (navigator.recorded == nil ? "" : " · " + app.distance(recording.meters)), systemImage: "record.circle")
                         .accessibilityIdentifier("leaving.recording")
                     Button(app.text("Stop recording", table: "Navigation"), systemImage: "stop.fill") { Task { await navigator.stopRecording(key: key) } }
@@ -267,7 +255,6 @@ struct LeavingView: View {
     }
 }
 
-/// My last status, its deliveries and the way to send it. The rows are empty while the plan is locked.
 struct LatestReportRows: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -290,7 +277,6 @@ struct LatestReportRows: View {
     }
 }
 
-/// Saves a status, and then offers to send it. Nothing is sent without the user.
 private struct StatusFlow: ViewModifier {
     @Environment(Session.self) private var session
     @Binding var kind: StatusKind?
@@ -301,7 +287,6 @@ private struct StatusFlow: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(item: $kind, onDismiss: {
-                // With a trusted iPhone, the next step after saving is to select the recipient.
                 defer { saved = nil }
                 guard let plan = session.household, plan.exchange?.active.isEmpty == false else { return }
                 sending = plan.history.first { $0.id == saved }

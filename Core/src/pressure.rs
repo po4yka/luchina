@@ -1,6 +1,5 @@
 #[derive(Clone, Copy, uniffi::Record)]
 pub struct PressureReading {
-    /// Seconds since a fixed date.
     pub time: f64,
     pub hpa: f64,
 }
@@ -24,7 +23,6 @@ fn valid(hpa: f64) -> bool {
     (300.0..=1100.).contains(&hpa)
 }
 
-/// Compares the first and last readings. It says nothing about a time without readings.
 #[uniffi::export]
 pub fn pressure_change(readings: Vec<PressureReading>) -> Option<PressureChange> {
     let usable = || {
@@ -38,7 +36,6 @@ pub fn pressure_change(readings: Vec<PressureReading>) -> Option<PressureChange>
         return None;
     }
     let hpa = last.hpa - first.hpa;
-    // Sensor noise and one or two floors of a building stay below 1 hPa.
     let trend = if hpa <= -1. {
         PressureTrend::Falling
     } else if hpa >= 1. {
@@ -54,7 +51,6 @@ pub fn pressure_change(readings: Vec<PressureReading>) -> Option<PressureChange>
     })
 }
 
-/// Altitude in metres in the International Standard Atmosphere below 11 km.
 #[uniffi::export]
 pub fn pressure_altitude(hpa: f64, sea_level_hpa: f64) -> Option<f64> {
     if !valid(hpa) || !(870.0..=1085.).contains(&sea_level_hpa) {

@@ -22,22 +22,13 @@ from body_textures import Hair, Layout, cloth, ramp, read_mask, skin, unit
 
 REVISION = "8f35dc2df1c4062fd2fae86734f9705de50c0c2b"
 OUTPUT = Path(__file__).resolve().parent.parent / "Luchina/Resources/Bodies"
-# Age and height positions on the MakeHuman scales for an average person, for the male and the female half of the mix.
-# `press` is the distance from the neck to the middle of the lower half of the breastbone, for a trunk of scale 1. The place is 12 mm above
-# the line of the nipples in the adult and the child, and 5 mm below it in the infant.
 FIGURES = {
     "adult": {"age": 0.779, "height": {"male": 0.391, "female": 0.347}, "press": 0.21},
     "child": {"age": 0.301, "height": {"male": 0.340, "female": 0.381}, "press": 0.18},
-    # An infant of 6 months. The mix gives the size of the head for the length of the body, and `length` the medians of the WHO
-    # growth standards: 66.7 cm long, 42.8 cm around the head. The scale by height does not fit, so `scale` is the scale of the trunk
-    # and `face` the scale of the head.
     "infant": {"age": 0.0, "height": {"male": 0.21, "female": 0.21}, "length": 0.667, "scale": 0.46, "face": 0.70, "press": 0.172},
 }
 AGES = ["newborn", "baby", "child", "young", "old"]
-# The face moves with the head. These joints of the source rig join their parent.
 MERGED = ("breast", "jaw", "levator", "oculi", "orbicularis", "oris", "risorius", "special", "temporalis", "tongue")
-# People of one figure share its skeleton. Only the face, the hair, the soft shape of the body and the pictures differ.
-# body_faces.py has the recipes of the faces.
 PEOPLE = {
     "adult": {"figure": "adult", "style": "grey", "hair": "grayHair", "skin": "skin"},
     "helper": {"figure": "adult", "style": "bun", "hair": "chestnut", "skin": "helperSkin"},
@@ -46,7 +37,6 @@ PEOPLE = {
     "infant": {"figure": "infant", "style": "infant", "hair": "chestnut", "skin": "skin"},
 }
 SOLE = 0.018
-# The color and the pictures of each material. The app sets its own tones on the pictures.
 MATERIALS = {
     "Skin": ((0.90, 0.68, 0.55), "skin"), "SkinUnderShirt": ((0.90, 0.68, 0.55), "skin"), "Eyes": ((1, 1, 1), "skin"),
     "Hair": ((0.23, 0.14, 0.10), "hair"), "Shirt": ((0.16, 0.36, 0.60), "cloth"), "Trousers": ((0.16, 0.19, 0.25), "cloth"),
@@ -109,7 +99,6 @@ class Source:
         for name, weight in self.targets(figure).items():
             path = data / f"targets/macrodetails/{name}.target.gz"
             if not path.exists():
-                # The source has no proportion shapes for babies.
                 assert name.startswith("proportions/") and "-baby-" in name, name
                 continue
             for line in gzip.decompress(path.read_bytes()).decode().splitlines():
@@ -249,7 +238,6 @@ class Body:
         def terms(p):
             u, v = p[:, 0] ** 2, p[:, 1] - low
             return np.stack([np.ones(len(p)), u, v, v * v, v**3, u * v], 1)
-        # The middle and the edges of the chest give the shape of the ribs.
         ribs = (amount > 0.05) & ((abs(x[:, 0]) < 0.025 * k) | (amount < 0.5))
         surface = np.linalg.lstsq(terms(x[ribs]), x[ribs, 2], rcond=None)[0]
         start = x.copy()
@@ -274,17 +262,14 @@ class Body:
             free[leg] *= 1 - ramp(((x[leg] - hip) @ (knee - hip)) / ((knee - hip) @ (knee - hip)), 0.0, 0.28)
             arm = mine & np.array([m.startswith("lowerarm") for m in self.main])
             free[arm] *= 1 - ramp(((x[arm] - elbow) @ (wrist - elbow)) / ((wrist - elbow) @ (wrist - elbow)), 0.4, 0.85)
-        # The hands rest on the thighs, so only the hips change. A sudden end of the change tears the shirt when the arm rises.
         for _ in range(12):
             free = np.minimum(free, self.smooth(free[:, None])[:, 0])
         free *= 1 - ramp(x[:, 1], self.at("neck01")[1] - 0.07 * k, self.at("neck01")[1] - 0.02 * k) * (abs(x[:, 0]) < 0.11 * k)
         for _ in range(4):
             free = self.smooth(free[:, None])[:, 0]
-        # The height of each point stays, because the hems of the clothes depend on it.
         rest = other.points + s.weights @ (self.joints - other.joints)
         rest[:, 1] = x[:, 1]
         out = x + free[:, None] * (rest - x)
-        # Slimmer arms and shoulders. The joints are the ones of the shared figure, which are wide for a woman.
         for side in "LR":
             shoulder, elbow, wrist = (self.at(f"{n}.{side}") for n in ("upperarm01", "lowerarm01", "wrist"))
             for a, b, bones in ((shoulder, elbow, ("upperarm", "shoulder", "clavicle")), (elbow, wrist, ("lowerarm",))):
@@ -293,7 +278,6 @@ class Body:
                 pull = 0.17 * share * free
                 out[:, [0, 2]] += (pull[:, None] * (a + along[:, None] * (b - a) - out))[:, [0, 2]]
         front, chest = ramp(x[:, 2], 0, 0.05 * k) * free, self.at("neck01")[1] - 0.225 * k
-        # A flat belly: the middle of the front goes in a slight curve from the ribs to the hips.
         low, high = self.at("upperleg01.L")[1], chest - 0.075 * k
         levels = np.linspace(low, high, 12)
         middle = (abs(x[:, 0]) < 0.05 * k) & (x[:, 2] > 0) & (free > 0.5)
@@ -311,7 +295,6 @@ class Body:
         for side in "LR":
             shoulder, girdle = self.at(f"upperarm01.{side}"), s.index[f"clavicle.{side}"]
             arm = [i for i, n in enumerate(s.names) if n.startswith("upperarm") and n.endswith(side)]
-            # Near the neck, the skin follows the collarbone instead of the arm.
             share = x[:, 0] / shoulder[0]
             moved = s.weights[:, arm] * (1 - ramp(share, 0.45, 0.85))[:, None] * (share > 0)[:, None]
             s.weights[:, arm] -= moved
@@ -330,7 +313,6 @@ class Body:
         """The joint of the shared skeleton. The eyes of a person can be a few millimeters from it."""
         return self.eyes[name] if name in self.eyes else self.joints[self.source.index[name]]
 
-    # Pose helpers
 
     def pose(self, turns):
         """Global matrices for local rotations around the joints. The rest rotations are zero."""
@@ -349,7 +331,6 @@ class Body:
         blend = np.einsum("vj,jab->vab", weights, move)
         return np.einsum("vab,vb->va", blend[:, :3, :3], points) + blend[:, :3, 3], blend[:, :3, :3]
 
-    # Shapes
 
     def frames(self, x):
         normal = normals(x, self.tri)
@@ -400,7 +381,6 @@ class Body:
 
             def around(center, reach):
                 return 1.25 * np.exp(-((np.linalg.norm(x - center, axis=1) / reach) ** 4))
-            # Keep the kneecap at the front.
             front = 1 - 0.6 * ramp(x[:, 2] - knee[2], -0.03 * self.scale, 0.05 * self.scale)
             self.bend(f"KneeFlex{side}", f"lowerleg01.{side}", ("upperleg", "lowerleg"), [1, 0, 0], 120,
                       along(knee, ankle, 0.34 * shin) * front)
@@ -408,7 +388,6 @@ class Body:
                       along(elbow, wrist, 0.3 * forearm))
             self.bend(f"HipFlex{side}", f"upperleg01.{side}", ("upperleg", "pelvis", "root", "spine05"), [-1, 0, 0], 100,
                       around(hip, 0.17 * self.scale))
-            # The arm rises to the front, as it does for chest compressions.
             self.bend(f"ShoulderRaise{side}", f"upperarm01.{side}", ("upperarm", "shoulder", "clavicle", "spine01", "spine02"),
                       np.cross(elbow - shoulder, [0, 0, 1]), 80, around(shoulder, 0.13 * self.scale))
         self.add_chest()
@@ -417,7 +396,6 @@ class Body:
     def add_chest(self):
         """The press of the compressions and the rise of a rescue breath. Both change only the front."""
         x, k = self.points, self.scale
-        # The middle of the lower half of the breastbone.
         y = self.at("neck01")[1] - self.source.breastbone * k
         line = (abs(x[:, 0]) < 0.02 * k) & (abs(x[:, 1] - y) < 0.02 * k) & (x[:, 2] > 0) & ~self.arm
         center = np.array([0, y, x[line, 2].max()])
@@ -426,7 +404,6 @@ class Body:
         def field(wide, high, flat):
             offset = (x[:, :2] - center[:2]) / [wide * k, high * k]
             return (1 - ramp(np.linalg.norm(offset, axis=1), flat, 1)) * front
-        # An infant is 4 cm, a child 5 cm and an adult from 5 to 6 cm.
         depth = 0.055 if self.height > 1.4 else 0.05 if self.height > 0.9 else 0.04
         self.deltas["ChestPress"] = field(0.13, 0.13, 0.22)[:, None] * [0, 0, -depth]
         self.deltas["ChestRise"] = field(0.16, 0.17, 0.3)[:, None] * [0, 0.004 * k, 0.015 * k]
@@ -472,7 +449,6 @@ class Wardrobe:
             start, end = b.at(f"upperarm01.{side}"), b.at(f"lowerarm01.{side}")
             mine = b.arm & (np.sign(b.points[:, 0]) == np.sign(start[0]))
             self.sleeve[mine] = ((b.points[mine] - start) @ (end - start)) / ((end - start) @ (end - start))
-        # The trousers of an infant cover the feet, so there are no shoes.
         self.footed = b.style == "infant"
         self.ankle = -1 if self.footed else b.at("foot.L")[1]
         self.under, self.outward = self.points, b.normal
@@ -492,7 +468,6 @@ class Wardrobe:
         soft = ramp(0.030 * b.scale - np.linalg.norm(x - navel, axis=1), 0, 0.012 * b.scale)[:, None]
         for _ in range(80):
             x += soft * (b.smooth(x) - x)
-        # Stretch a smooth surface over the front of each foot: the smallest convex shape around it.
         turn = np.arange(900) * np.pi * (3 - np.sqrt(5))
         high = 1 - 2 * (np.arange(900) + 0.5) / 900
         ways = np.stack([np.sqrt(1 - high**2) * np.cos(turn), high, np.sqrt(1 - high**2) * np.sin(turn)], 1)
@@ -511,7 +486,6 @@ class Wardrobe:
                 facing = (way / away) @ ways.T
                 hull = np.where(facing > 0.05, reach / np.maximum(facing, 0.05), np.inf).min(1)[:, None]
                 x[foot] += front[foot] * way * (hull / away - 1)
-            # The points of the toes can change their order on the way, so their normals come from the shape and not from the mesh.
             out[foot] = front[foot] * ways[np.argmin(np.where(facing > 0.05, reach / np.maximum(facing, 0.05), np.inf), 1)]
         return x, unit(out + (1 - np.linalg.norm(out, axis=1, keepdims=True)) * normals(x, b.tri)), fronts
 
@@ -548,7 +522,6 @@ class Wardrobe:
         line[np.array(border).ravel()] = True
         base, normal = self.under[used], self.outward[used]
         x = self.covered[used].copy()
-        # Straighten each hem along its own line.
         near = [[] for _ in used]
         for p, q in border:
             near[p].append(q)
@@ -557,10 +530,8 @@ class Wardrobe:
             y = x.copy()
             for i in np.nonzero(line)[0]:
                 y[i] = 0.5 * x[i] + 0.5 * x[near[i]].mean(0)
-            # Level the height of the hem. Keep its outline, which would shrink.
             x += (y - x) * [0.1, 1, 0.1]
         hem = x.copy()
-        # Let the cloth settle: relax it, then push it out of the body.
         gap, relax = np.broadcast_to(gap, len(b.points))[used], Smoother(faces, len(used))
         x += normals(x, triangles(faces)) * gap[:, None]
         for _ in range(40):
@@ -570,22 +541,17 @@ class Wardrobe:
         for _ in range(3):
             x += np.where(line, 0, 0.5)[:, None] * (relax(x) - x)
         if name == "Trousers" and self.footed:
-            # The many small faces of the toes gather at one point. Keep them on the smooth surface.
             x += self.front[used] * (base + normal * gap[:, None] - x)
         if name == "Shirt" and b.style != "bun":
             self.hang(x, used)
         if name == "Shirt" and b.style != "bun":
-            # Hands rest on the breastbone, so the cloth is close to the skin there.
             away = np.linalg.norm(base - b.press["center"], axis=1) / b.scale
             tight = (1 - ramp(away, 0.10, 0.17))[:, None] * (normal[:, 2:] > 0)
             x += tight * (base + normal * 0.0045 - x)
-        # A stitched edge stands out a little, so the cloth has a thickness.
         x[line] += normal[line] * 0.0022 * b.scale
-        # Close the space between the hem and the skin.
         ring = {v: len(used) + i for i, v in enumerate(np.nonzero(line)[0])}
         inner = np.array([base[v] - normal[v] * 0.002 for v in ring])
         corner = {(f[i - 1], f[i]): (uv[i - 1], uv[i]) for f, uv in zip(faces, uvs) for i in range(len(f))}
-        # The fold at the hem has a narrow place in the picture, so that its normals are defined.
         uvs += [np.array([corner[p, q][1], corner[p, q][0], corner[p, q][0] + 0.002, corner[p, q][1] + 0.002]) for p, q in border]
         faces += [[q, p, ring[p], ring[q]] for p, q in border]
         origin = np.r_[used, used[list(ring)]]
@@ -600,7 +566,6 @@ class Wardrobe:
         flat = (x - [0, 0, middle])[:, [0, 2]]
         reach, angle = np.linalg.norm(flat, axis=1), np.arctan2(flat[:, 0], flat[:, 1])
         band = trunk & (abs(x[:, 1] - chest) < 0.035 * b.scale)
-        # The outline of the chest, as the farthest point in each direction.
         ways = np.linspace(-np.pi, np.pi, 25)
         out = np.array([np.where(abs((angle[band] - w + np.pi) % (2 * np.pi) - np.pi) < 0.2, reach[band], 0).max() for w in ways])
         for _ in range(2):
@@ -618,7 +583,6 @@ class Wardrobe:
 
     def shirt(self):
         b = self.body
-        # Loose at the waist and at the end of each sleeve. The shoulders and the breastbone stay close, because hands rest there.
         waist = 1 - ramp(b.points[:, 1], self.waist, self.waist + 0.20 * b.scale)
         gap = 0.010 + 0.004 * waist * ~b.arm + 0.012 * ramp(self.sleeve, 0.30, 0.60) * b.arm
         return self.shell("Shirt", self.shirt_area(), gap * b.scale)
@@ -629,7 +593,6 @@ class Wardrobe:
 
     def trousers(self):
         b = self.body
-        # The legs are wider at the ankle, over the top of the shoes. The thighs stay close, because hands rest on them.
         knee = b.at("lowerleg01.L")[1]
         gap = 0.006 + 0.006 * ramp(b.points[:, 1], self.waist, knee) + (0 if self.footed else 0.018) * ramp(b.points[:, 1], knee, self.ankle)
         return self.shell("Trousers", self.legs(), gap * b.scale)
@@ -675,7 +638,6 @@ class Wardrobe:
                 j = (i + 1) % count
                 faces.append([r * count + i, (r + 1) * count + i, (r + 1) * count + j, r * count + j])
         labels = ["Soles"] * (4 * count) + ["Shoes"] * (len(faces) - 4 * count)
-        # A padded collar around the opening.
         collar = points[-count:]
         lip = collar + (collar - collar.mean(0)) * [0.10, 0, 0.10] + [0, 0.006 * b.scale, 0]
         start = len(points) - count
@@ -708,7 +670,6 @@ class Wardrobe:
         front = rings[0][:, 1].max()
         share = ramp(rings[0][:, 1], front - 0.062 * k, front - 0.012 * k)
         columns = np.nonzero(share > 0.001)[0]
-        # The columns are around the foot, so they do not wrap at the toes.
         columns = columns[np.argsort(-rings[0][columns, 0])]
         rows = []
         for step in (0, 0.2, 0.4, 0.6, 0.8, 0.96, 1.0, 1.0):
@@ -750,7 +711,6 @@ class Wardrobe:
             n, m = rows.shape[0], rows.shape[1]
             faces = [[i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1] for i in range(n - 1) for j in range(m - 1)]
             return rows.reshape(-1, 3), faces, faces_label
-        # The tongue lies under the laces and reaches up to the ankle.
         tongue = [[place(share, across * (0.022 * k), 0.0022 * k * (1 - across**2) + 0.0006 * k) for across in np.linspace(-1, 1, 9)]
                   for share in np.linspace(0.22, 0.86, 10)]
         out = [strip(tongue, "Shoes")]
@@ -771,7 +731,6 @@ class Wardrobe:
                 out.append(strip(tube, "Soles"))
         for share in marks:
             for across in (-0.0205, 0.0205):
-                # A round eyelet at each end of a lace.
                 turns = np.linspace(0, 2 * np.pi, 9)
                 rings = [[place(share + size * np.sin(g) * k / (toe - ankle[1]), across * k + size * np.cos(g) * k, lift * k) for g in turns]
                          for size, lift in ((0.0050, -0.0005), (0.0044, 0.0016), (0.0030, 0.0018), (0.0002, 0.0010))]
@@ -805,7 +764,6 @@ def wrinkle(body, part):
             offset = part.points - center
             along = offset @ way
             across = np.linalg.norm(offset - along[:, None] * way, axis=1)
-            # Behind a knee, in front of an elbow and at the front of a hip.
             face = 0.35 + 0.65 * ramp(offset[:, 2] * (-1 if name == "KneeFlex" else 1), -0.02 * k, 0.04 * k)
             window = np.exp(-((along / (reach * k)) ** 4)) * (1 - ramp(across, 0.10 * k, 0.14 * k)) * face
             window *= part.points[:, 0] * center[0] > 0
@@ -868,7 +826,6 @@ def refine(part, chosen):
             faces.append(loop)
             uvs.append(np.array(place))
             labels.append(label)
-    # A center point is between its edge points and keeps their curve.
     middle_of_edges = len(points)
     corner_mean = [part.points[part.faces[i]].mean(0) for i, _ in centers]
     edge_mean = [np.array([points[m] for m in mids]).mean(0) for _, mids in centers]
@@ -900,10 +857,7 @@ def rounded(body, part):
         if part.name == "Trousers":
             near |= np.linalg.norm(center - knee, axis=1) < 0.09 * body.scale
     if part.name == "Skin":
-        # The hands have enough triangles.
         near &= (part.labels != "SkinUnderShirt") & np.array([not hands[part.origin[f]].all() for f in part.faces])
-    # A vertex keeps four bones. A middle point of two vertices with other bones would lose some of them and tear the cloth
-    # at the collar when the arm rises.
     mean = np.array([part.weights[f].mean(0) for f in part.faces])
     near &= np.sort(mean, 1)[:, -4:].sum(1) > 0.985 * mean.sum(1)
     return refine(part, near)
@@ -912,16 +866,13 @@ def rounded(body, part):
 def assemble(body, layout, style):
     s, wardrobe = body.source, Wardrobe(body, layout)
     labels = np.where([s.is_eye[f].all() for f in s.faces], "Eyes", "Skin").astype(object)
-    # The trousers and shoes stay on. Remove the skin below them, but keep all skin below the shirt.
     hidden = wardrobe.legs(0.03 * body.scale) | wardrobe.footed & body.foot | (body.points[:, 1] < wardrobe.ankle + 0.03 * body.scale) & ~body.arm
     hidden |= wardrobe.legs() & (body.points[:, 1] < wardrobe.ankle + 0.05 * body.scale)
-    # The skin below the shirt has its own material. The app shows it only when it hides the shirt.
     area = wardrobe.shirt_area()
     cloth = trim([f for f in s.faces if area[f].all()])
     hem = body.points[np.unique(np.array(open_edges(cloth)))]
     below = np.zeros(len(body.points), bool)
     below[np.concatenate(cloth)] = True
-    # The front of the collar is open, so a strip of skin is visible there. Elsewhere, the hem touches the skin and a strip would come through the folds.
     strip = (0.06 - 0.065 * ramp(abs(body.points[:, 0]), 0.03 * body.scale, 0.07 * body.scale)) * body.scale
     below[below] = [np.linalg.norm(hem - body.points[v], axis=1).min() > strip[v] for v in np.nonzero(below)[0]]
     for i, f in enumerate(s.faces):
@@ -941,7 +892,6 @@ def assemble(body, layout, style):
     return [bare, shirt, trousers, *([] if wardrobe.footed else [wardrobe.shoes()]), wardrobe.hair(style)], wardrobe.hems
 
 
-# USD
 
 def numbers(rows, digits=6):
     return "[" + ",".join("(" + ",".join(f"{c:.{digits}g}" for c in r) + ")" for r in rows) + "]"
@@ -1082,7 +1032,6 @@ def build(name, root):
     subprocess.run(["usdchecker", "--arkit", target], check=True)
     data = record(body, parts)
     assert len(data["joints"]) == 104 and data["triangles"] <= 52_000, data["triangles"]
-    # One record for each skeleton. The other persons of a figure share it.
     if name == person["figure"]:
         (OUTPUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
     print(name, data["height"], "m", data["triangles"], "triangles", {p.name: len(p.triangles) for p in parts},

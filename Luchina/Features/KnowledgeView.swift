@@ -1,7 +1,6 @@
 import AVFoundation
 import SwiftUI
 
-/// A guide in one language, ready to show, search and read aloud.
 struct Guide: Identifiable {
     struct Choice: Hashable {
         let label: String
@@ -34,7 +33,6 @@ struct Guide: Identifiable {
         var rhythm: Double?
         var shortcuts: [(step: Int, label: String)] = []
         var isRegional = false
-        /// From the English text, because the languages use different names.
         var mentionsCPR = false
         var anchor: String?
         var links: [String] = []
@@ -78,12 +76,10 @@ struct Guide: Identifiable {
     var digitalSection: DigitalSection?
     var openedFromOutdoors = false
     var showsOutdoorSheet: Bool { openedFromOutdoors && !discreet && OutdoorTopic.allIDs.contains(id) }
-    // Crisis guides also use Quick close and the speech prompt.
     var showsViolenceNotice: Bool {
         discreet && !["suicidal-thoughts", "suicide-concern", "self-harm-risk", "suicide-risk"].contains(id)
     }
     var callWarning: GuideText?
-    /// English if the requested language has no translation of this edition.
     var language = AppLanguage.english
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
@@ -91,7 +87,6 @@ struct Guide: Identifiable {
     var version = 0
     var bundledContent: String?
 
-    // These guides must lead with the exit or the safety condition, also after a direct search hit.
     static let heatingGuides: Set<String> = [
         "gas-smell", "gas-cylinder", "carbon-monoxide", "carbon-monoxide-prevention", "wood-stove",
         "generator-safety", "camping-carbon-monoxide", "chimney-fire", "stove-smoke", "gas-cylinder-fire",
@@ -105,7 +100,6 @@ struct Guide: Identifiable {
          "gas-appliance-fault", "gas-cylinder-safety"].contains(id)
     }
 
-    /// Do not jump over a warning or a required action between two sets of choices.
     func categories(at step: Int) -> Range<Int> {
         guard steps.indices.contains(step), steps[step].category != nil else { return 0 ..< 0 }
         var start = step, end = step + 1
@@ -119,7 +113,6 @@ struct Guide: Identifiable {
     var isAnimal: Bool { id == "pets" || id.hasPrefix("pet-") }
 
     func showsEmergencyCall(at index: Int) -> Bool {
-        // In a building fire the first instruction is to get out and call the fire service.
         !isAnimal || (index == 0 && (id == "pets" || id == "pet-evacuate"))
     }
 
@@ -154,8 +147,21 @@ struct Guide: Identifiable {
         return ids
     }
 
+    private static let prepared = PreparedGuides<[Guide]>()
+
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
+        return prepared.value(app, library.revision) { make(app, library) }
+    }
+
+    /// The catalog of the shared library, or nothing while it is not ready. A screen with the emergency numbers must not wait for the guides.
+    static func ready(_ app: AppLocale) -> [Guide]? {
+        GuideLibrary.loaded?.revision.flatMap { prepared.ready(app.guides, $0) }
+    }
+
+    @concurrent static func prepare(_ app: AppLocale) async { _ = catalog(app) }
+
+    private static func make(_ app: AppLocale, _ library: GuideLibrary) -> [Guide] {
         let guides = library.guides.map { document in
             var guide = Guide(document, app.language, region: app.region)
             if document.id == "silent-help", let help = app.resources.silentHelp,
@@ -176,8 +182,6 @@ struct Guide: Identifiable {
         return [emergencyGuide(app)].compactMap(\.self) + sorted
     }
 
-    /// Resolve references in the language of the steps. Only the current library can supply a destination.
-    /// A caller that asks for many steps gives the complete catalog, because it takes time to make.
     func related(at step: Int, in app: AppLocale, library: GuideLibrary = .bundled, catalog: [Guide]? = nil) -> [Guide] {
         guard steps.indices.contains(step), !discreet || GuideTopics.routes[id] != nil else { return [] }
         if WeatherGuides.ids.contains(id) {
@@ -187,7 +191,6 @@ struct Guide: Identifiable {
                 }
         }
         let text = (step == 0 ? scope ?? "" : "") + " " + steps[step].text
-        // The step numbers below belong to version one. New packages can reorder the steps.
         let routes: [String] = switch (version == 1 ? id : "", step) {
         case ("fall-alone", 0): ["older-fall"]
         case ("evacuate-or-shelter", 0): ["home-fire", "trapped-by-fire", "leave-now", "cannot-evacuate"]
@@ -230,7 +233,6 @@ struct Guide: Identifiable {
                 ids.append(other.id)
             }
         }
-        // A direct link can open a specific step. Do not add a second link to the start.
         let linked = Set(steps[step].links.map { $0.prefix { $0 != "#" } })
         return ids.compactMap { target in
             guard !linked.contains(target[...]), !steps[step].destinations.contains(where: { $0.id == target }),
@@ -238,13 +240,11 @@ struct Guide: Identifiable {
                   !steps[step].continuations.contains(where: { $0.guide == target }) else { return nil }
             guard let document = library.guides.first(where: { $0.id == target && (!isInjury || $0.discreet != true) }) else { return nil }
             var next = Guide(document, language, region: app.region)
-            // Keep a linked first aid screen discreet while a sensitive guide is below it.
             if discreet { next.discreet = true }
             return next
         }
     }
 
-    /// The regional catalog keeps this text next to the numbers that it contains.
     private static func emergencyGuide(_ app: AppLocale) -> Guide? {
         let resources = app.resources
         guard let source = resources.emergencySource, let checked = RegionalCatalog.bundled?.checked,
@@ -258,7 +258,6 @@ struct Guide: Identifiable {
         return call
     }
 
-    /// Older cards refer to other guides by their translated titles. New links use stable IDs.
     func destinations(at index: Int, in catalog: [Guide]) -> [OpenGuide] {
         let step = steps[index]
         let text = (index == 0 ? scope ?? "" : "") + " " + step.text
@@ -271,9 +270,8 @@ struct Guide: Identifiable {
         return links.compactMap { Guide.destination($0, in: catalog, allowDiscreet: true) }
     }
 
-    /// The best guide first. Without a text, the complete catalog.
     static func matching(_ text: String, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
-        text.trimmed.isEmpty ? catalog(app, library: library) : GuideSearch(app, library: library).find(text)
+        text.trimmed.isEmpty ? catalog(app, library: library) : GuideSearch.shared(app, library: library).find(text)
     }
 }
 
@@ -290,9 +288,7 @@ extension Guide {
         return actionBeforeScope ? action + " " + scope : scope + " " + action
     }
 
-    /// Finds an exact card title in the quotation marks of the guide languages.
     static func names(_ title: String, in text: String) -> Bool {
-        // Most steps do not have the title, and one search is faster than five.
         text.contains(title) && ["“\(title)”", "«\(title)»", "„\(title)“", "„\(title)”", "”\(title)”"].contains { text.contains($0) }
     }
 
@@ -354,24 +350,22 @@ extension Guide {
     }
 }
 
-/// The guides, and one search field for the guides, the unlocked plan, the saved maps and the books. `docs/SEARCH.md` describes the order.
 struct KnowledgeView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dynamicTypeSize) private var textSize
     var store = PackageStore.shared
     @State private var query = ""
-    @State private var cache = GuideSearchCache()
+    @State private var prepared: GuideSelection?
+    @State private var indexed: GuideSelection?
     @State private var sources = SearchSources()
     @State private var opened: SearchTarget?
     @State private var speech = SpeechInput()
-    // Setup has no session.
     @Environment(Session.self) private var session: Session?
 
     private var words: String { String(query.trimmed.prefix(BookReader.queryLimit)) }
 
     var body: some View {
         ScrollViewReader { proxy in
-            // The best result of a changed query is at the start, and the list keeps its position without this.
             list.onChange(of: words) { proxy.scrollTo(Self.start, anchor: .top) }
         }
     }
@@ -391,10 +385,13 @@ struct KnowledgeView: View {
     }
 
     @ViewBuilder private var list: some View {
-        // A signed update can withdraw a guide while this list is open.
         let revision = PackageStore.shared.guideRevision
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
-        let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
+        let selection = GuideSelection(app: app, revision: revision)
+        // The emergency numbers must respond while the guides or the index are not ready.
+        let search = indexed == selection ? GuideSearch.shared(app) : GuideSearch.ready(app)
+        let found = words.isEmpty ? (prepared == selection ? Guide.catalog(app) : Guide.ready(app)) : search?.find(words)
+        let cards = found ?? []
         List {
             EmergencyCall(compact: textSize.isAccessibilitySize && !words.isEmpty).id(Self.start)
             if words.isEmpty, session?.urgent != false, cards.contains(where: { GuideTopics.fireIDs.contains($0.id) }) {
@@ -420,7 +417,6 @@ struct KnowledgeView: View {
                 }
                 .accessibilityIdentifier("guides.firstAid")
             }
-            // The offer of the download must not push the results down.
             if session?.urgent == false, words.isEmpty ? SpeechModels.hasRows(for: app.language.rawValue, in: store) : SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
                 Section { SpeechRows(store: store, input: speech, language: app.language.rawValue) { query = $0 } }
             }
@@ -461,17 +457,18 @@ struct KnowledgeView: View {
                     WeatherLink()
                 }
                 if words.isEmpty, session?.urgent != false { outdoorLink(in: cards) }
-                if !words.isEmpty, cache.search(app, revision: revision).isUnavailable(words) {
+                if found == nil {
+                    GuidesLoading()
+                } else if !words.isEmpty, search?.isUnavailable(words) == true {
                     Label(app.text("This guide is unavailable", table: "GuideBrowser"), systemImage: "info.circle")
                         .accessibilityIdentifier("guide.unavailable")
                 } else if cards.isEmpty {
-                    // One row, because the next sections can have results.
-                    if cache.search(app, revision: revision).isUnavailableEmergency(words) {
+                    if search?.isUnavailableEmergency(words) == true {
                         Label(app.text("No matching guide available", table: "GuideBrowser"), systemImage: "exclamationmark.triangle")
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
                         DetailLabel(title: app.text("No results"),
-                                    detail: cache.search(app, revision: revision).hasMedical
+                                    detail: search?.hasMedical == true
                                         ? app.text("Try another word.", table: "Guides")
                                         : app.text("Try another word. This set has no medical instructions."),
                                     symbol: "magnifyingglass", color: .secondary)
@@ -490,22 +487,45 @@ struct KnowledgeView: View {
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
         .scrollDismissesKeyboard(textSize.isAccessibilitySize ? .immediately : .automatic)
         .speechInput(speech, language: app.language.rawValue)
-        // The cover hides the stop button.
         .onChange(of: opened != nil) { if $1 { speech.cancel() } }
-        // A correction can replace the name of a place or a person.
         .autocorrectionDisabled()
         .task(id: SearchSources.Query(words: words, packages: packages, app: app)) {
             await sources.search(.init(words: words, packages: packages, app: app))
         }
-        // The first letter must not wait for the index. If Return arrives during that wait, iOS leaves the keyboard open above the guide.
-        .onChange(of: revision, initial: true) { _ = cache.search(app, revision: revision) }
-        .onChange(of: app) { _ = cache.search(app, revision: revision) }
-        // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
+        // The list makes only the visible rows, so the row for the wait cannot do this work.
+        .task(id: selection) {
+            await Guide.prepare(app)
+            guard !Task.isCancelled else { return }
+            prepared = selection
+            await GuideSearch.prepare(app)
+            if !Task.isCancelled { indexed = selection }
+        }
         .navigationDestination(for: WeatherLink.Route.self) { _ in WeatherGuideList() }
         .navigationDestination(for: CoercionLink.Route.self) { _ in CoercionGuides() }
         .navigationDestination(for: GuideBrowser.Page.self) { GuideBrowser(page: $0) }
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
         .fullScreenCover(item: $opened) { SearchCover(target: $0) }
+    }
+}
+
+/// The guides on a screen depend on these settings and on the installed updates.
+struct GuideSelection: Hashable {
+    let app: AppLocale
+    let revision: Int
+}
+
+/// A row for the short time before the guides are ready. The other rows of the screen stay usable.
+struct GuidesLoading: View {
+    @Environment(\.appLocale) private var app
+    var done: () -> Void = {}
+
+    var body: some View {
+        ProgressView().frame(maxWidth: .infinity, minHeight: 44)
+            .accessibilityIdentifier("guides.loading")
+            .task {
+                await Guide.prepare(app)
+                done()
+            }
     }
 }
 
@@ -537,7 +557,6 @@ struct CoercionGuides: View {
          app.text("Prevention", table: "Search")]
     }
 
-    // A different package version can have a different last step.
     nonisolated static func helperStep(for guide: Guide) -> Int? {
         let versions = ["forced-marriage": 2, "forced-labour": 3, "sexual-exploitation": 1, "forced-crime": 1]
         guard versions[guide.id] == guide.version, guide.discreet else { return nil }
@@ -577,7 +596,6 @@ struct CoercionGuides: View {
 }
 
 extension View {
-    /// A search can reveal a risk before the reader opens a guide.
     func discreetExit(_ active: Bool, identifier: String, clear: @escaping () -> Void = {}) -> some View {
         modifier(DiscreetExit(active: active, identifier: identifier, clear: clear))
     }
@@ -614,7 +632,6 @@ private struct DiscreetExit: ViewModifier {
 
 struct EmergencyCall: View {
     var compact = false
-    /// The identity of the row without a number, for a scroll. The other rows have the number.
     static let noNumber = "call.none"
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.appLocale) private var app
@@ -656,7 +673,6 @@ private extension AppLocale {
     }
 }
 
-/// Keeps the call on the screen in all steps. Rows above the instruction push it off a short screen.
 struct CallItem: View {
     @Environment(\.appLocale) private var app
 
@@ -675,8 +691,6 @@ struct CallItem: View {
     }
 }
 
-/// The place of the reader in a guide. A call sends the app to the background, which rebuilds all screens.
-/// It keeps the content, because a signed update can change the guide while it is open.
 struct OpenGuide: Identifiable, Equatable {
     struct Countdown: Equatable, Identifiable {
         let id: String
@@ -691,9 +705,7 @@ struct OpenGuide: Identifiable, Equatable {
     var guide: Guide
     var step = 0
     var timers: [String: Countdown] = [:]
-    /// A restored guide can open in a new sheet after the lock cleared the urgent session.
     var fromUrgentGuides = false
-    /// A reviewed continuation must not lead back into an action already completed.
     var entryStep = 0
     private(set) var history: [(Guide, Int, [Int: Int], Int)] = []
     var position: String { "\(guide.id).\(guide.version).\(step)" }
@@ -742,7 +754,6 @@ struct OpenGuide: Identifiable, Equatable {
         let current = guide.steps[step]
         guard guide.steps.indices.contains(target),
               target == next || (selecting && choices.contains(target)) || current.choices.contains(where: { $0.step == target }) else { return }
-        // After a jump to another guide, Back must return through these steps before it leaves the guide.
         if !history.isEmpty { remember() }
         if guide.actionFirst || target != next || target != step + 1 { jumps[target] = step }
         step = target
@@ -765,7 +776,6 @@ struct OpenGuide: Identifiable, Equatable {
     var id: String { guide.id }
     var routeID: String { "\(id)#\(step)" }
 
-    /// A choice replaces the linear sequence with the selected branch. Never continue into a different notice.
     var choices: [Int] { guide.steps.indices.filter { guide.steps[$0].choice != nil } }
     var selecting: Bool { step == 0 && !choices.isEmpty }
     var previous: Int? {
@@ -806,20 +816,16 @@ extension GuideDocument.Link {
 }
 
 extension Notification.Name {
-    /// Closes each screen above the start screen. A discreet guide can be open in the tabs, in a sheet, in a tool or in the setup.
     static let quickClose = Notification.Name("luchina.quickClose")
-    /// Closes only the urgent guides, for example before a function that the system asked for.
     static let closeUrgentGuides = Notification.Name("luchina.closeUrgentGuides")
 
     static func closeDiscreetScreens() {
-        // An animation would show the guide for a moment longer.
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
     }
 }
 
-/// Keep the guide in silent mode. A late voice lookup must not read a previous instruction.
 @MainActor @Observable
 final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
     @ObservationIgnored private let speaker = AVSpeechSynthesizer()
@@ -828,12 +834,11 @@ final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
     var active: Bool { lookup != nil || current != nil }
     private(set) var voiceUnavailable = false
 
-    /// The task ends when voice selection finishes, before any speech has to finish.
     @discardableResult
     func read(_ text: String, language: String) -> Task<Void, Never> {
         stop()
         let selection = Task { [weak self] in
-            let voice = await Task.detached { PhraseSpeaker.voice(for: language) }.value
+            let voice = await PhraseSpeaker.voice(for: language)
             guard let self, !Task.isCancelled else { return }
             lookup = nil
             guard let voice else {
@@ -878,7 +883,6 @@ struct GuideView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.dynamicTypeSize) private var textSize
-    // Setup has no session.
     @Environment(Session.self) private var session: Session?
     @State private var place: OpenGuide
     @State private var trail: [OpenGuide] = []
@@ -920,7 +924,6 @@ struct GuideView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // The call button in the bar above is on the screen in each step, so the note is there too.
             if guide.gasWarning && !isWithdrawn {
                 Text(app.guides.text("Call only away from gas", table: "GuideBrowser"))
                     .font(.subheadline.bold()).fixedSize(horizontal: false, vertical: true)
@@ -999,9 +1002,7 @@ struct GuideView: View {
             rhythm.stop()
             AccessibilityNotification.Announcement(app.text("This guide was withdrawn", table: "Packages")).post()
         }
-        // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
-        // The reset can come in a step without a rhythm.
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification).receive(on: RunLoop.main)) { _ in
             rhythm.renewSound()
         }
@@ -1013,7 +1014,6 @@ struct GuideView: View {
         .onDisappear {
             reader.stop()
             rhythm.stop()
-            // A related guide can already be open when its parent disappears.
             if session?.guide?.id == guide.id || session?.guide == nil || sensitive {
                 session?.guide = nil
                 session?.leaveGuide()
@@ -1022,7 +1022,6 @@ struct GuideView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
             rhythm.stop()
             reader.stop()
-            // The lock keeps Settings and the tour open, and the setup has no lock.
             if sensitive { closeQuickly() }
         }
     }
@@ -1099,7 +1098,6 @@ struct GuideView: View {
     private var instructions: some View {
         List {
             Section {
-                // Large text must not push the rhythm off the first screen. A landscape screen is too short for both.
                 if verticalSize != .compact { rhythmControl }
                 VStack(alignment: .leading, spacing: 16) {
                     if !guide.discreet { heading }
@@ -1177,16 +1175,13 @@ struct GuideView: View {
                     }
                 }
                 if WaterCollectionView.guideSteps[guide.id] == step, session?.urgent != true { WaterCollectionGuideLink() }
-                // The link asks for the identity if the plan is locked. The urgent guides must not open the plan.
                 if guide.id == "home-fire-plan", step == 0, !inUrgentGuides, let session, !session.urgent, !session.hidden {
-                    // The public tab has no cover, so private screens must not open in its stack.
                     Button { showsHomePlan = true } label: {
                         Label(app.text("Home plan", table: "Home"), systemImage: "square.split.bottomrightquarter")
                             .fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("guide.homePlan")
                 }
-                // These steps are about the furniture. The check follows the same rules as the home plan.
                 if guide.id == "earthquake-prepare", (3 ... 5).contains(step), !inUrgentGuides, let session, !session.urgent, !session.hidden {
                     Button { showsQuakeCheck = true } label: {
                         Label(app.text("Check my rooms", table: "Quake"), systemImage: "checklist")
@@ -1211,10 +1206,8 @@ struct GuideView: View {
                         .accessibilityIdentifier("guide.read")
                     }
                 }
-                // A dialog at the row is too small for large text.
                 .alert(readWarning, isPresented: $asksToRead) {
                     Button(app.text("Read aloud"), action: readAloud)
-                    // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
                 } message: {
@@ -1297,7 +1290,6 @@ struct GuideView: View {
         }
     }
 
-    /// A landscape screen is too short for the scope and two lines of the action. The title still names the subject.
     private var scopeFirst: Bool {
         step == 0 && verticalSize != .compact && !guide.discreet && !guide.actionFirst && !guide.familyActionFirst && !guide.actionBeforeScope && !weather
     }
@@ -1328,7 +1320,6 @@ struct GuideView: View {
                 }
             }
         }
-        // Let the reader return to a warning without skipping unread steps.
         if step > 1 {
             DisclosureGroup(app.text("Steps — \(guide.steps.count)")) {
                 ForEach(0 ..< step, id: \.self) { index in
@@ -1401,7 +1392,6 @@ struct GuideView: View {
         if let scope = guide.scope { Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true) }
     }
 
-    /// Links have no independent content. A withdrawal removes the related button.
     @ViewBuilder private var destinations: some View {
         let current = guide.steps[step]
         ForEach(current.choices, id: \.self) { choice in
@@ -1439,8 +1429,6 @@ struct GuideView: View {
         }
     }
 
-    // The instruction needs the screen space at accessibility sizes. Keep the complete
-    // name for VoiceOver even when there is only room for the symbol.
     @ViewBuilder private func stepLabel(_ title: String, symbol: String) -> some View {
         ViewThatFits(in: .horizontal) {
             Label(title, systemImage: symbol).fixedSize()
@@ -1465,7 +1453,6 @@ struct GuideView: View {
     }
 
     private func stepControls(_ proxy: ScrollViewProxy) -> some View {
-        // A landscape screen is too short for two rows.
         let layout = verticalSize == .compact ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout(spacing: 8))
         return GlassEffectContainer {
             layout {
@@ -1486,8 +1473,6 @@ struct GuideView: View {
                     }
                     Spacer()
                     if let target = guide.steps[step].choices.compactMap(\.step).first {
-                        // The reader may need several swipes to reach the choices at large sizes.
-                        // Only the row for a specific situation changes the step.
                         Button {
                             proxy.scrollTo("choice.\(target)", anchor: .top)
                             focusedChoice = target
@@ -1523,7 +1508,6 @@ struct GuideView: View {
     }
 }
 
-/// Counts down by the clock, so the time stays correct if the screen turns off or the user makes a call.
 private struct CountdownLabel: View {
     @Environment(\.appLocale) private var app
     let countdown: OpenGuide.Countdown
@@ -1598,7 +1582,6 @@ extension Guide {
 
     var isWaterGuide: Bool { GuideTopics.membership[id]?.contains(.wash) == true }
 
-    /// Resolve only against the current public catalog. An update may have removed the named entry.
     static func destination(_ link: String, in catalog: [Guide], allowDiscreet: Bool = false) -> OpenGuide? {
         let parts = link.split(separator: "#", omittingEmptySubsequences: false)
         guard let id = parts.first, let target = catalog.first(where: { $0.id == id }), allowDiscreet || !target.discreet else { return nil }

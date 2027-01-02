@@ -1,34 +1,28 @@
 import Foundation
+import Synchronization
 
-/// The search words for the guides and the kinds of places in all interface languages. The guide files have them only in English and Russian.
-/// `docs/SEARCH.md` describes the file.
 struct SearchTerms {
     struct Words: Decodable {
         let names: String?
         let phrase: String?
         let terms: String?
-        /// Complete queries only. A word such as "ice" must not select "ice storm".
         let exact: [String]?
     }
 
     static let call = "emergency-call"
 
-    // Trail and home storage fires belong to other collections but compete with the home and car guides.
     static let fireSubjects = GuideTopics.fireIDs.union(["wildfire-outdoors", "storage-fire"])
 
     static let bundled: [String: [String: Words]] = Bundle.main.url(forResource: "SearchTerms", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: Words]].self, from: Data(contentsOf: $0)) } ?? [:]
 
-    // A short word such as "fell" is not enough to decide who fell. Match specific family
-    // scenarios separately so that their vocabulary cannot displace established emergency matches.
     static let specific = Set(GuideTopics.membership.compactMap { id, groups in
         groups.contains(.family) ? id : nil
     }).subtracting(["child-fever", "child-dehydration", "older-fall", "infant-feeding", "pets",
                     "sudden-confusion", "missing-child", "missing-relative", "family-drill", "family-separated",
                     "family-tracing", "lost-child", "missed-check-in", "missing-vulnerable-adult", "school-reunification", "hot-car"])
 
-    /// Include urgent subjects even if a version is withdrawn.
-    static let urgent = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key, bundled: true) }.filter { $0.urgency == .immediate }
+    static let urgent = GuideLibrary.bundledDocuments.values.filter { $0.urgency == .immediate }
 
     static func join(_ id: String, _ languages: [AppLanguage], _ words: KeyPath<Words, String?>) -> String {
         languages.compactMap { bundled[id]?[$0.rawValue]?[keyPath: words] }.joined(separator: " ")
@@ -36,11 +30,8 @@ struct SearchTerms {
 }
 
 extension String {
-    /// Armenian has the signs of a question, a stress and an exclamation inside a word.
     fileprivate var withoutArmenianSigns: String { filter { !"\u{55B}\u{55C}\u{55E}".contains($0) } }
 
-    /// Capital letters lose a part of a word: "ı" becomes "I", "ß" becomes "SS", "և" becomes "ԵՒ", and a reader types Greek capitals without accents.
-    /// So both the query and the phrase lose this part.
     fileprivate var withoutLettersOfOneCase: String {
         var result = String.UnicodeScalarView()
         for letter in precomposedStringWithCanonicalMapping.unicodeScalars {
@@ -48,7 +39,6 @@ extension String {
             case "ё": result.append("е")
             case "ß": result.append(contentsOf: "ss".unicodeScalars)
             case "ı": result.append("i")
-            // The lowercase form of "İ" has this dot as a separate character.
             case "\u{307}": break
             case "և": result.append(contentsOf: "եւ".unicodeScalars)
             case "ς": result.append("σ")
@@ -66,16 +56,13 @@ extension String {
     }
 }
 
-/// Example phrases for each guide, as people type them, in English and Russian. They are not a part of the content of a guide. `docs/ANSWERS.md` describes the file.
 struct GuidePhrases: Decodable {
     let text: String
-    /// The phrase describes danger to life now, but its guide is not urgent.
     let danger: Bool
 
     static let bundled: [String: [String: [GuidePhrases]]] = Bundle.main.url(forResource: "GuidePhrases", withExtension: "json")
         .flatMap { try? JSONDecoder().decode([String: [String: [GuidePhrases]]].self, from: Data(contentsOf: $0)) } ?? [:]
 
-    /// The phrases of the other languages. They have no index with tested limits, so only a complete phrase selects a guide.
     fileprivate static func translated(_ language: String) -> [String: String] {
         var matches = [String: Set<String>]()
         for (id, translation) in GuideTranslation.all(language) {
@@ -89,8 +76,6 @@ struct GuidePhrases: Decodable {
         return matches.compactMapValues { $0.count == 1 ? $0.first : nil }
     }
 
-    // Match whole phrases before the word index drops details such as who was taken.
-    // Do not match a fragment of a longer sentence. It can change the meaning.
     fileprivate static func key(_ text: String) -> String {
         text.lowercased().withoutLettersOfOneCase
             .withoutArmenianSigns.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
@@ -120,7 +105,6 @@ struct GuidePhrases: Decodable {
         Set(guides.values.joined().filter(\.danger).map { key($0.text) })
     }
 
-    // A complete phrase can distinguish opposite actions even when most words match both guides.
     private static let firePhrases: [String: String] = {
         var result: [String: String] = [:]
         for guides in bundled.values {
@@ -133,15 +117,12 @@ struct GuidePhrases: Decodable {
 
     fileprivate static func fireGuide(for text: String) -> String? { firePhrases[key(text)] }
 
-    /// Also has withdrawn guides, so that a similar guide does not take their place.
     fileprivate static let indexes: [String: PhraseIndex] = bundled.mapValues { guides in
         let urgent = Set(SearchTerms.urgent.map(\.id))
-        // As in the index of `GuideSearch`, a key with "call." is a subject without a guide.
         return PhraseIndex(phrases: guides.filter { !SearchTerms.specific.contains($0.key) }.sorted { $0.key < $1.key }.flatMap { id, phrases in phrases.map { ExamplePhrase(id: id.hasPrefix("call.") ? SearchTerms.call : id, text: $0.text, danger: $0.danger || urgent.contains(id)) } })
     }
 }
 
-/// Examples of questions that no guide answers, by language. Without them, each question is near some guide. `docs/ANSWERS.md` describes them.
 enum OrdinaryQuestions {
     static let bundled: [String: [String]] = {
         guard let url = Bundle.main.url(forResource: "OrdinaryQuestions", withExtension: "json"), let data = try? Data(contentsOf: url) else { return [:] }
@@ -149,15 +130,17 @@ enum OrdinaryQuestions {
     }()
 }
 
-/// The texts that a model of meaning compares with a question: the title with the scope and each phrase of the guides for people, and the ordinary questions.
+/// The guides for people that the answers compare with a question, also the withdrawn ones.
+/// The tested limits and the vectors of the model do not include `safe-location-sharing`. Test the answers again before you add it.
+private let answerDocuments = GuideLibrary.bundledDocuments.values.filter { !$0.id.hasPrefix("pet-") && $0.id != "safe-location-sharing" }.sorted { $0.id < $1.id }
+
 struct GuideMeaningText: Sendable {
-    /// Nothing for an ordinary question.
     let id: String?
     let danger: Bool
     let text: String
 
     static let bundled: [Self] = {
-        let documents = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
+        let documents = answerDocuments
         let urgent = Set(SearchTerms.urgent.map(\.id))
         return GuidePhrases.bundled.sorted { $0.key < $1.key }.flatMap { language, guides in
             documents.compactMap { guide in
@@ -169,9 +152,8 @@ struct GuideMeaningText: Sendable {
     }()
 }
 
-/// All guides for people in one index, for the answers. `docs/ANSWERS.md` describes it. It also has withdrawn guides, so that a similar guide does not take their place.
 private let guideIndexes: [String: GuideIndex] = {
-    let documents = GuideLibrary.bundledFiles.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { !$0.id.hasPrefix("pet-") }.sorted { $0.id < $1.id }
+    let documents = answerDocuments
     let urgent = Set(SearchTerms.urgent.map(\.id))
     return Dictionary(uniqueKeysWithValues: GuidePhrases.bundled.map { language, guides in
         let phrases = guides.filter { !$0.key.hasPrefix("pet-") }.sorted { $0.key < $1.key }.flatMap { id, phrases in
@@ -185,14 +167,11 @@ private let guideIndexes: [String: GuideIndex] = {
     })
 }()
 
-/// Searches the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index.
 struct GuideSearch: Sendable {
-    /// The guides of the app. `bundledFiles` reads all files at each use.
-    static let bundled = Set(GuideLibrary.bundledFiles.keys)
+    /// The guides of the app.
+    static let bundled = GuideLibrary.names("Guides")
     private static let hiddenFire = "call.fire"
-    /// A lower value of `best` does not select the first guide for an urgent text.
     private static let nearUrgent: Float = 0.3
-    /// The first urgent guide needs this part of the value of the nearest guide.
     private static let nearPart: Float = 0.7
     private static let scenarioPhrases = GuidePhrases.bundled.mapValues { guides in
         let urgent = Set(SearchTerms.urgent.map(\.id))
@@ -201,7 +180,6 @@ struct GuideSearch: Sendable {
         })
     }
 
-    /// The screen asks for it on each letter without a result, so do not build the catalog again.
     let hasMedical: Bool
     private let guides: [String: Guide]
     private let index: SearchIndex
@@ -213,16 +191,12 @@ struct GuideSearch: Sendable {
     private let exact: [String: String]
     private let completeTexts: [String: [String]]
     private let injuries: [String: (id: String, danger: Bool)]
-    // Verbs such as "hit" and common nouns such as "current" also describe assault or electrical injury.
-    // Index the hazard names and complete phrases for these guides, without isolated words from the steps.
     private static let phraseSubjects: Set<String> = ["lightning-strike", "swept-away", "botulism", "wild-food", "food-plan"]
 
     private static func key(_ text: String) -> String {
         GuidePhrases.key(text)
     }
 
-    /// A complete phrase can describe an assault without any of the words in the title.
-    /// Do not use partial matches here. Additional words can describe a different emergency.
     private static let violencePhrases: [String: String] = {
         var result = [String: String]()
         for language in GuidePhrases.bundled.values {
@@ -235,7 +209,6 @@ struct GuideSearch: Sendable {
 
     static func violenceGuide(_ text: String) -> String? { violencePhrases[key(text)] }
 
-    /// Only exact, public search aliases. Do not index instructions from a hidden guide.
     private static func injuryAliases(_ languages: [AppLanguage]) -> [String: (id: String, danger: Bool)] {
         var result: [String: (String, Bool)] = [:]
         let urgent = Set(SearchTerms.urgent.map(\.id))
@@ -244,7 +217,6 @@ struct GuideSearch: Sendable {
             let key = Self.key(text)
             guard !key.isEmpty, !ambiguous.contains(key) else { return }
             if let previous = result[key], previous.0 != id {
-                // Keep the ordinary ranking for a phrase shared by two subjects.
                 result.removeValue(forKey: key)
                 ambiguous.insert(key)
                 return
@@ -260,9 +232,7 @@ struct GuideSearch: Sendable {
                 for phrase in GuidePhrases.bundled[code]?[id] ?? [] {
                     add(phrase.text, id, danger: urgent.contains(id) || phrase.danger)
                 }
-                // Keep the injury and its danger flag together, as for the source phrase.
-                // Ordinary search can show the guide. Urgent search still selects the call.
-                if let texts = GuideTranslation.all(code)[id]?.phrases,
+                if let texts = GuideTranslation.file(id, code)?.phrases,
                    let source = GuidePhrases.bundled["en"]?[id], texts.count == source.count {
                     for (text, phrase) in zip(texts, source) where phrase.danger {
                         add(text, id, danger: true)
@@ -283,25 +253,20 @@ struct GuideSearch: Sendable {
             return injury.danger ? guides[SearchTerms.call] : nil
         }
         if guides[id] == nil, GuideTopics.membership[id]?.contains(.violence) == true { return guides[SearchTerms.call] }
-        // A fall can be an emergency, although its guide is not for immediate use.
         if guides[id] == nil, id == "older-fall" { return guides[SearchTerms.call] }
         return guides[hidden.contains(id) ? SearchTerms.call : id]
     }
     private let phrases: PhraseIndex?
     static let digitalSimilarity: Float = 0.75
     private let hasDigitalGuides: Bool
-    /// The urgent guides that the user cannot open.
     private let hidden: Set<String>
     private let language: String
-    /// The values of a model of meaning for one question. Nothing without the package.
     private let meaning: QuestionMeaning?
     private let direct: [String: String]
 
     private static func normalize(_ text: String, language: String) -> String {
         switch language {
-        // These signs are a part of the letters "oʻ" and "gʻ" and of a word.
         case "uz": normalize(text.filter { !"'’‘ʻʼ`".contains($0) })
-        // Without its accent, "fața" (the face) is "fata" (the girl).
         case "ro": normalize(text.lowercased().replacing(/[țţ]/, with: "tz"))
         default: normalize(text)
         }
@@ -312,28 +277,22 @@ struct GuideSearch: Sendable {
             .withoutLettersOfOneCase.withoutArmenianSigns.split { !$0.isLetter && !$0.isNumber }.joined(separator: " ")
     }
 
-    // A hidden choking guide can otherwise displace the available child CPR guide.
-    // Require an explicit age AND absence of breathing. Breathlessness alone is different.
     private static let children = Set(normalize("""
         child kid baby infant newborn toddler daughter son ребёнок младенец малыш грудничок новорождённый дочка дочь
         malysh rebenok kind säugling baby neugeborenes enfant bébé nourrisson niño niña bebé hijo hija
         bambino bambina neonato dziecko niemowlę noworodek дитина дитинка немовля малюк ბავშვი ბავშვმა ჩვილი bavshvi
         """).split(separator: " ").map(String.init))
-    // The name of a building alone does not describe a fire or a collection of files.
     private static let venues = Set([
         "hotel", "hotels", "гостиница", "отель", "hôtel", "albergo", "готель", "სასტუმრო",
         "library", "библиотека", "Bibliothek", "bibliothèque", "biblioteca", "biblioteka", "бібліотека", "ბიბლიოთეკა",
     ].map(normalize))
 
-    // A report of a fall without a cause does not imply ice or a power line.
-    // Keep the call when the guide is unavailable.
     private static let falls: Set = ["fell", "упал", "упала", "gestürzt", "tombé", "tombée", "cayó", "caduto", "caduta", "upadek", "впав", "впала", "падіння", "დაეცა"]
 
     private static let absentBreathing = ["not breathing", "stopped breathing", "no breathing", "не дышит", "нет дыхания",
         "перестал дышать", "перестала дышать", "ne dyshit", "atmet nicht", "ne respire plus", "ne respire pas",
         "no respira", "non respira", "nie oddycha", "не дихає", "არ სუნთქავს", "ar suntqavs"]
 
-    // When electricity may still be live, the rescuer needs the isolation steps before CPR.
     private static let electricShock = [
         "electric shock", "electrocuted", "electrocution", "удар током", "ударило током", "током ударило", "бьёт током",
         "Stromschlag", "Stromunfall", "choc électrique", "électrisé", "descarga eléctrica", "electrocutado",
@@ -341,7 +300,6 @@ struct GuideSearch: Sendable {
         "დენის დარტყმა", "დენმა დაარტყა",
     ].map(normalize)
 
-    // An explicit rescue or a recent drowning changes the first steps for every age.
     private static let afterDrowning = [
         "after drowning", "after a drowning", "после утопления", "извлекли из воды",
         "nach dem Ertrinken", "nach Ertrinken", "aus dem Wasser gezogen",
@@ -352,17 +310,13 @@ struct GuideSearch: Sendable {
         "після утоплення", "витягли з води", "წყლიდან ამოიყვანეს", "დახრჩობის შემდეგ",
     ].map(normalize)
 
-    /// The prepared `LanguageWords`. "Kan" is blood in Uzbek and "can" in Swedish, so only the language of the interface counts.
     private struct OwnWords {
         let children: Set<String>
         let absentBreathing, electricShock, afterDrowning: [String]
         let animals: Set<Substring>
-        /// The first letters of words for a bite and for a person. With them, the question is about a person.
         let notAnimals: [Substring]
     }
 
-    /// A Latin word of another language can be an ordinary word: "cat" is "how much" in Romanian and "son" is "last" in Azerbaijani.
-    /// So only the common words in other scripts stay.
     private static let ownWords: [String: OwnWords] = LanguageWords.bundled.reduce(into: [:]) { result, item in
         let words = item.value
         func plain(_ text: String) -> String { normalize(text, language: item.key) }
@@ -401,20 +355,30 @@ struct GuideSearch: Sendable {
         return index.search(query: text).first == SearchTerms.call && guides[SearchTerms.call] == nil
     }
 
-    // Role phrases can contain common words such as "husband" or "cannot speak".
-    // Only their specific names can compete with a medical or violence query.
     private static func hasRolePhrase(_ id: String) -> Bool {
         SearchTerms.bundled[id]?["en"]?.phrase != nil && id != "kidnapped"
     }
+
+    private static let prepared = PreparedGuides<GuideSearch>()
+
+    /// The index for the shared library. All screens use the same one.
+    static func shared(_ app: AppLocale, library: GuideLibrary = .bundled) -> GuideSearch {
+        prepared.value(app, library.revision) { GuideSearch(app, library: library) }
+    }
+
+    /// The index for the shared library, or nothing while it is not ready.
+    static func ready(_ app: AppLocale) -> GuideSearch? {
+        GuideLibrary.loaded?.revision.flatMap { prepared.ready(app, $0) }
+    }
+
+    /// Makes the guides and the index before a screen needs them.
+    @concurrent static func prepare(_ app: AppLocale) async { _ = shared(app) }
 
     init(_ app: AppLocale, library: GuideLibrary = .bundled, meaning: QuestionMeaning? = nil) {
         self.meaning = meaning
         let guides = Guide.catalog(app, library: library)
         hasMedical = guides.contains(where: \.medical)
-        // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
-        // One word of a complete phrase can refer to a different emergency.
-        // A drooping face can indicate a stroke. The Russian word for menu resembles a pronoun.
         var candidates: [String: Set<String>] = [:]
         for (id, entries) in SearchTerms.bundled {
             let food = FoodGuideSection.allIDs.contains(id)
@@ -429,7 +393,6 @@ struct GuideSearch: Sendable {
                 for query in queries { candidates[Self.key(query), default: []].insert(id) }
             }
         }
-        // A complete safety question can lack a distinctive keyword. Keep ordinary word search for these guides.
         let safety = SafetySection.allCases.flatMap(\.ids).filter { !CoercionTopics.ids.contains($0) }
         for id in Self.phraseSubjects.union(safety).union(Guide.heatingGuides).union(DigitalSection.sections.keys).sorted() {
             for language in languages {
@@ -439,12 +402,10 @@ struct GuideSearch: Sendable {
                 }
             }
         }
-        // A complete title must find its guide even when the word index uses only subject names.
         for guide in guides where guide.digitalSection != nil || FoodGuideSection.allIDs.contains(guide.id)
             || SearchTerms.fireSubjects.contains(guide.id) || CoercionTopics.ids.contains(guide.id) || Self.phraseSubjects.contains(guide.id) {
             candidates[Self.key(guide.title), default: []].insert(guide.id)
         }
-        // Some calls have their own words, such as "call.birth", but no guide.
         let aliases = candidates.compactMapValues { $0.count == 1 ? $0.first.map { $0.hasPrefix("call.") ? SearchTerms.call : $0 } : nil }
         let injuryTerms = Self.injuryAliases(languages).filter { candidates[$0.key] == nil || aliases[$0.key] == $0.value.id }
         injuries = injuryTerms
@@ -459,16 +420,12 @@ struct GuideSearch: Sendable {
             }
         }
         direct = matches.compactMapValues { $0.count == 1 ? $0.first : nil }
-        // Keep a complete visible instruction searchable even when its individual words are too broad
-        // for the emergency index. The same instruction can occur in several guides.
         var texts: [String: [String]] = [:]
         for guide in guides where guide.id != SearchTerms.call {
             for text in Set([guide.title, guide.keywords] + guide.steps.map(\.text)) where !text.isEmpty {
                 texts[text, default: []].append(guide.id)
             }
         }
-        // A reader can paste an English instruction into a translated catalog.
-        // Use only the current library and the same regional variant as the visible guide.
         let documents = Dictionary(uniqueKeysWithValues: library.guides.map { ($0.id, $0) })
         if app.guides.language != .english {
             for guide in guides where guide.language != .english {
@@ -496,8 +453,6 @@ struct GuideSearch: Sendable {
             if SearchTerms.fireSubjects.contains(guide.id) { return extra }
             return (languages.filter(AppLanguage.sourceLanguages.contains).compactMap { guide.terms[$0.rawValue] } + [extra]).joined(separator: " ")
         }
-        // The words of the translations were not compared with the words of the other guides.
-        // They must find a guide, but the words of `SearchTerms` decide between two guides.
         let translations = languages.filter { !AppLanguage.sourceLanguages.contains($0) }
         func translated(_ guide: GuideDocument, withTitle: Bool = false) -> String {
             if SearchTerms.fireSubjects.contains(guide.id) || Self.phraseSubjects.contains(guide.id) || Self.hasRolePhrase(guide.id) { return "" }
@@ -508,23 +463,16 @@ struct GuideSearch: Sendable {
                         title: "", names: SearchTerms.join(guide.id, languages, \.names), terms: terms(guide),
                         translated: translated(guide), text: "", urgent: true, general: false)
         }
-        // Fire entries already have their own fallback. Combining words from all of them can
-        // give the emergency call a higher score than a preparation or recovery guide.
         let callTerms = SearchTerms.urgent.filter { !SearchTerms.fireSubjects.contains($0.id) && !SearchTerms.specific.contains($0.id) }.map {
             SearchTerms.join($0.id, languages, \.names) + " " + terms($0)
         }.joined(separator: " ")
-        // Childbirth has no guide. Without an entry of its own, a guide with a similar word would be first.
         let subjects = SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") }.sorted().map {
             SearchEntry(id: SearchTerms.call, title: "", names: SearchTerms.join($0, languages, \.names), terms: SearchTerms.join($0, languages, \.terms), translated: "", text: "", urgent: true, general: false)
         }
-        // The name of the call, without the region: "fi" is the start of "fire" and of "Finland".
         let noRegion = ""
         let callTitle = languages.map { AppLocale(language: $0, region: app.region) }
             .map { $0.text("Emergency call · \(noRegion)") + " " + $0.text("Emergency call", table: "Visualizations") }.joined(separator: " ")
-        // Without a number to call, only the name of the call finds this entry, and `find` then shows no similar guide.
         let missing = shown.contains(SearchTerms.call) ? [] : [SearchEntry(id: SearchTerms.call, title: callTitle, names: "", terms: "", translated: "", text: "", urgent: false, general: true)]
-        // The first of two equal results wins.
-        // A general seizure must precede the more specific seizure in water on a tie.
         let specialized = Set(WaterSafetySection.allCases.flatMap(\.ids)).subtracting(["person-in-water", "fell-through-ice", "rip-current", "cold-water", "river-crossing"])
         let ranked = guides.filter { !specialized.contains($0.id) } + guides.filter { specialized.contains($0.id) }
         let entries = ranked.map { guide in
@@ -534,8 +482,6 @@ struct GuideSearch: Sendable {
                 return SearchEntry(id: guide.id, title: "", names: names, terms: "", translated: "", text: "",
                                    urgent: guide.urgency == .immediate, general: false)
             }
-            // Names identify the fire scenario. Full instructions also mention unrelated dangers
-            // (for example, abnormal breathing), so keep them in the lower-weight text.
             let fire = SearchTerms.fireSubjects.contains(guide.id)
             let document = documents[guide.id]
             let source = AppLanguage.sourceLanguages.contains(guide.language) ? nil : document
@@ -549,7 +495,6 @@ struct GuideSearch: Sendable {
                                text: CoercionTopics.ids.contains(guide.id) || FoodGuideSection.allIDs.contains(guide.id) ? "" : ([guide.scope ?? "", fire ? guide.title : ""] + guide.steps.map(\.text)).joined(separator: " "),
                                urgent: guide.urgency == .immediate, general: isCall)
         }
-        // Only editorial aliases, never hidden titles or step text, identify a hidden topic.
         var familyNames = [String: String]()
         for id in SearchTerms.specific.sorted() {
             if let name = SearchTerms.bundled[id]?[app.language.rawValue]?.names {
@@ -558,14 +503,12 @@ struct GuideSearch: Sendable {
             if let guide = guides.first(where: { $0.id == id }) { familyNames[guide.title.foldedForSearch] = id }
         }
         scenarioNames = familyNames
-        // A veterinary emergency must not compete with first aid for a person.
         specificIndex = SearchIndex(entries: entries.filter { SearchTerms.specific.contains($0.id) && !$0.id.hasPrefix("pet-") }.map {
             SearchEntry(id: $0.id, title: $0.title, names: $0.names, terms: $0.terms, translated: $0.translated, text: "", urgent: $0.urgent, general: false)
         }, language: app.language.rawValue)
         animalIndex = SearchIndex(entries: entries.filter { $0.id.hasPrefix("pet-") || $0.id == "pets" }, language: app.language.rawValue)
         let ordinary = subjects + calls + missing + entries.filter { !SearchTerms.specific.contains($0.id) }
         index = SearchIndex(entries: ordinary, language: app.language.rawValue)
-        // Preserve prefix and spelling matches in titles and editorial terms.
         topicIndex = SearchIndex(entries: ordinary.map {
             SearchEntry(id: $0.id, title: $0.title, names: $0.names, terms: $0.terms, translated: $0.translated, text: "", urgent: $0.urgent, general: $0.general)
         }, language: app.language.rawValue)
@@ -584,8 +527,6 @@ struct GuideSearch: Sendable {
     static func animalQuery(_ text: String, language: String) -> Bool {
         let own = ownWords[language]
         let words = text.foldedForSearch.split { !$0.isLetter }
-        // A pet can be the reason someone wants to go back into a burning home.
-        // Keep the full fire phrase ahead of a match on the animal alone.
         guard !(own?.animals ?? animals).isDisjoint(with: words), GuidePhrases.fireGuide(for: text) == nil else { return false }
         let people = ["child", "baby", "man", "woman", "person", "ребен", "младен", "человек", "женщин", "мужчин"]
         return !words.contains { word in
@@ -596,7 +537,6 @@ struct GuideSearch: Sendable {
     private func animalResults(_ text: String) -> [Guide] {
         let matches = animalIndex.search(query: text)
         let ranked = specificPhrases?.find(text: text, ordinary: matches) ?? []
-        // Never substitute preparation tips when the matching urgent guide is hidden.
         if let best = ranked.first, best.id.hasPrefix("pet-"), best.score >= 0.55 {
             return guides[best.id].map { [$0] } ?? []
         }
@@ -608,33 +548,27 @@ struct GuideSearch: Sendable {
         guard let match = specificPhrases?.find(text: text, ordinary: ordinary).first,
               !match.id.hasPrefix("pet-"), match.score >= 0.74 else { return nil }
         if match.id == "febrile-seizure" {
-            // A seizure alone does not establish fever or identify the age of the patient.
             let fever = ["fever", "febril", "hot", "температур", "жар", "фебрил", "лихорад"]
             guard text.foldedForSearch.split(whereSeparator: { !$0.isLetter }).contains(where: { word in
                 fever.contains { word.hasPrefix($0) }
             }) else { return nil }
         }
-        // A nearer phrase of another guide is a better subject, for example "I lost my mother in a shop".
         if let nearest = phrases?.find(text: text, ordinary: index.search(query: text)).first,
            nearest.id != match.id, !nearest.id.hasPrefix("pet-"), nearest.score > match.score { return nil }
         return match
     }
 
-    // A public library and a collection of offline files can have the same name.
-    // Keep complete local aliases. In a longer question, look for a digital context.
     private func mentionsOfflineLibrary(_ text: String) -> Bool {
         let words = Self.key(text).split(separator: " ")
         if words.count == 1, let word = words.first,
            let terms = SearchTerms.bundled["offline-library"]?[language]?.terms,
            Self.key(terms).split(separator: " ").contains(word) { return false }
-        // Only English and Russian have a phrase index for answers.
         guard words.contains(where: { $0.hasPrefix("librar") || $0.hasPrefix("библиотек") }) else { return true }
         let hints = ["offline", "kiwix", "zim", "download", "digital", "internet", "wikipedia",
                      "офлайн", "кивикс", "скача", "цифров", "интернет", "википед", "архив"]
         return words.contains { word in hints.contains { word.hasPrefix($0) } }
     }
 
-    /// Ranked candidates before the list removes conflicting instructions.
     func matches(_ text: String) -> [String] {
         if let ids = completeTexts[text] { return ids }
         if let id = GuidePhrases.fireGuide(for: text) {
@@ -654,7 +588,6 @@ struct GuideSearch: Sendable {
         GuidePhrases.danger[language]?.contains(GuidePhrases.key(text)) == true
     }
 
-    /// The subjects of a complete text. The emergency call is not a subject.
     func subjects(_ text: String) -> [(guide: Guide, subject: TextSubject)] {
         if let id = priority(text) ?? rolePhrase(text) {
             guard id != SearchTerms.call, let guide = guides[id] else { return [] }
@@ -663,17 +596,14 @@ struct GuideSearch: Sendable {
         return (Self.animalQuery(text, language: language) ? animalIndex : index).subjects(text: text, language: language).compactMap { subject in guides[subject.id].map { ($0, subject) } }
     }
 
-    /// A guide for a question. `isDanger` is true if the question can be about danger to life now.
     struct Near {
         let guide: Guide
         let isDanger: Bool
         let score: Float
         var isExact = false
-        /// Only for `best`.
         var isAnswer = false
     }
 
-    /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
     func near(_ text: String) -> [Near] {
         if let id = priority(text) {
             guard let guide = exactGuide(id, text: text) else { return [] }
@@ -700,7 +630,6 @@ struct GuideSearch: Sendable {
         }
         let ordinary = matches(text)
         let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
-        // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
         func id(_ match: PhraseMatch) -> String { hidden.contains(match.id) ? SearchTerms.call : match.id }
         if let first = found.first, id(first) == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var known = Set<String>()
@@ -710,12 +639,9 @@ struct GuideSearch: Sendable {
         }
     }
 
-    /// A complete phrase or a rule of its own selects the guide.
     private func hasRule(_ text: String) -> Bool { priority(text) != nil || rolePhrase(text) != nil || WaterSearch.match(text) != nil }
 
-    /// The index for the text. In the Russian interface, a text in Latin letters is English or transliterated Russian.
     private func index(for text: String) -> GuideIndex? {
-        // Do not build the indexes for a language without phrases.
         guard GuidePhrases.bundled[language] != nil, let own = guideIndexes[language] else { return nil }
         guard language == AppLanguage.russian.rawValue, text.contains(where: { $0.isASCII && $0.isLetter }), let english = guideIndexes[AppLanguage.english.rawValue] else { return own }
         return (english.find(text: text, meaning: nil).first?.score ?? 0) > (own.find(text: text, meaning: nil).first?.score ?? 0) ? english : own
@@ -723,7 +649,6 @@ struct GuideSearch: Sendable {
 
     private func isUrgentID(_ id: String) -> Bool { id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate }
 
-    /// The guides for an answer, best first, and how near each one is. Only English and Russian have an index. A text about an animal has its own search.
     func best(_ text: String) -> [Near]? {
         if !hasRule(text), Self.animalQuery(text, language: language) { return nil }
         guard let index = index(for: text) else { return nil }
@@ -731,25 +656,20 @@ struct GuideSearch: Sendable {
         func guide(_ id: String) -> Guide? { guides[hidden.contains(id) ? SearchTerms.call : id] }
         let found = index.find(text: text, meaning: meaning)
         if found.first?.id == "offline-library", !mentionsOfflineLibrary(text) { return [] }
-        // If the nearest guide is not available, a similar guide can be wrong.
         guard let first = found.first, guide(first.id) != nil else { return [] }
         return found.compactMap { match in guide(match.id).map { Near(guide: $0, isDanger: match.danger, score: match.score, isAnswer: match.isAnswer) } }
     }
 
-    /// `isNamed` is true if a word of the text is a name of an urgent guide. A complete phrase and a text about an animal have their own rules.
     func isDanger(_ text: String, isNamed: Bool) -> Bool {
         let hasSign = isNamed || isNearDanger(text)
         guard !hasRule(text), !Self.animalQuery(text, language: language), let index = index(for: text) else { return hasSign }
         func marks(_ meaning: QuestionMeaning?) -> Bool {
-            // The name of a place or of a means of transport is near the guides about coercion.
             index.isDanger(text: text, hasSign: hasSign, meaning: meaning)
                 && (hasSign || index.find(text: text, meaning: meaning).first.map { !CoercionTopics.ids.contains($0.id) } == true)
         }
-        // The model can add a danger that the words do not show. It never removes one, because a missed emergency is worse than a false one.
         return marks(nil) || meaning.map(marks) == true
     }
 
-    /// The nearest phrase describes danger to life. Only English and Russian have phrases.
     func isNearDanger(_ text: String) -> Bool {
         if let id = priority(text) { return id == SearchTerms.call || hidden.contains(id) || guides[id]?.urgency == .immediate || injuries[Self.key(text)]?.danger == true }
         if let match = rolePhrase(text) { return hidden.contains(match) || guides[match]?.urgency == .immediate || danger(text) }
@@ -758,7 +678,6 @@ struct GuideSearch: Sendable {
         return scenario(text)?.danger == true || (phrases?.isDanger(text: text, ordinary: matches(text), language: language) ?? false)
     }
 
-    /// The first guide for an urgent text. `certain` has its subjects from `SubjectCheck`. The emergency call is first if no guide is certainly about the text, because a guide about another subject is wrong.
     func urgent(_ text: String, certain: Set<String>) -> Guide? {
         if let id = priority(text) {
             return guides[id]?.urgency == .immediate ? guides[id] : guides[SearchTerms.call]
@@ -775,8 +694,6 @@ struct GuideSearch: Sendable {
         let found = index(for: text)?.find(text: text, meaning: meaning) ?? []
         let nearest = found.filter { isUrgentID($0.id) && $0.score >= Self.nearUrgent }
         if let first = nearest.first {
-            // The guide that the text names is before a guide for a special case that is only a little nearer: "a person is choking" is not about a baby.
-            // Compare the guides before the call takes the place of a hidden one, because a similar guide can be wrong.
             let named = nearest.first { certain.contains($0.id) && $0.score >= Self.nearPart * first.score }
             if let id = named?.id ?? (first.score >= Self.nearPart * found[0].score ? first.id : nil) { return guides[id] ?? guides[SearchTerms.call] }
         }
@@ -784,23 +701,17 @@ struct GuideSearch: Sendable {
         let similar = phrases?.find(text: text, ordinary: ordinary).map { ($0.id, $0.score) } ?? ordinary.map { ($0, 0) }
         func guide(_ id: String) -> Guide? { guides[id].flatMap { $0.urgency == .immediate && !$0.isAnimal ? $0 : nil } }
         if let id = similar.first(where: { certain.contains($0.0) && (hidden.contains($0.0) || guide($0.0) != nil) })?.0 { return guide(id) ?? guides[SearchTerms.call] }
-        // A sign without a guide, such as a fall from a window, needs a nearer phrase than a text without such a sign.
         if let (id, score) = similar.first, isNearDanger(text), score >= (tellsDanger(text: text, language: language) ? 0.55 : 0) { return guide(id) ?? guides[SearchTerms.call] }
         return guides[SearchTerms.call]
     }
 
     func find(_ text: String) -> [Guide] {
-        // A complete instruction can contain the words of another emergency, such as absent breathing.
         if let matches = completeTexts[text] { return matches.compactMap { guides[$0] } }
-        // A violence guide starts with the emergency action. Keep its exact route in ordinary search.
-        // The urgent and answer paths still use the danger flag.
         if Self.violenceGuide(text) == nil, let id = priority(text) {
-            // A dangerous injury can have a non-urgent guide. Keep the call next to it.
             if let injury = injuries[Self.key(text)], injury.id == id, injury.danger,
                let guide = guides[id], guide.urgency != .immediate {
                 return [guide, guides[SearchTerms.call]].compactMap(\.self)
             }
-            // The example phrases of a translation can be one word, and the call alone would hide the guide.
             let fall = id == SearchTerms.call && Self.falls.contains(Self.key(text)) ? guides["older-fall"] : nil
             return [fall, exactGuide(id, text: text)].compactMap(\.self)
         }
@@ -815,10 +726,8 @@ struct GuideSearch: Sendable {
             return hidden.contains(id) && !id.hasPrefix("pet-") ? [guides[SearchTerms.call]].compactMap { $0 } : []
         }
         if Self.animalQuery(text, language: language) { return animalResults(text) }
-        // Exact titles and phrases above still work. Do not infer a hazard from a venue alone.
         if Self.venues.contains(Self.normalize(text)) { return [] }
         var found = matches(text)
-        // Short questions can have another meaning in isolation ("развести" also means to start a fire).
         let words = text.foldedForSearch.split { !$0.isLetter }
         let prefixes = { (stems: [String]) in words.contains { word in stems.contains { word.hasPrefix($0) } } }
         let first: String?
@@ -845,26 +754,19 @@ struct GuideSearch: Sendable {
             found.insert(first, at: 0)
         }
         if words.count >= 2 && !found.isEmpty { found += specificIndex.search(query: text) }
-        // An isolated word in several unrelated instructions (for example a hotel in
-        // travel safety and animal care) is insufficient to identify a subject.
         if words.count == 1, !found.isEmpty, !found.contains(SearchTerms.call),
            topicIndex.search(query: text).isEmpty { return [] }
         if let id = Self.violenceGuide(text) {
-            // Never replace a hidden card with an unrelated emergency such as CPR.
             guard guides[id] != nil else { return [guides[SearchTerms.call]].compactMap { $0 } }
             found.insert(id, at: 0)
         }
-        // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
         if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var shown = Set<String>()
         var results = found.filter { shown.insert($0).inserted }.compactMap { guides[$0] }
-        // A general call can also match "fire" in a question about cleanup or a drill.
-        // A hidden emergency matched above has only the call and cannot enter this path.
         if results.first?.id == SearchTerms.call, results.count > 1,
            results[1].urgency != .immediate, SearchTerms.fireSubjects.contains(results[1].id),
            let names = SearchTerms.bundled[results[1].id] {
             let query = Set(text.lowercased().split { !$0.isLetter && !$0.isNumber })
-            // A reader can use the interface language, the guide language or English.
             let codes = [language, results[1].language.rawValue, AppLanguage.english.rawValue]
             let matchesTopic = codes.contains { code in
                 guard let name = names[code]?.names else { return false }
@@ -873,14 +775,11 @@ struct GuideSearch: Sendable {
             }
             if matchesTopic { results.swapAt(0, 1) }
         }
-        // For a specific fire, a second guide can give the opposite advice. For example,
-        // shelter in a car during an external wildfire, but leave a burning car.
         if let first = results.first, first.urgency == .immediate, SearchTerms.fireSubjects.contains(first.id),
            text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).count > 1 {
             return results.filter { $0.id == first.id || $0.id == SearchTerms.call }
         }
         let key = Self.key(text)
-        // A partial match cannot replace an emergency, a hidden guide or a more specific title.
         guard hasDigitalGuides, key.contains(" "), results.first?.urgency != .immediate,
               !tellsDanger(text: text, language: language),
               let best = phrases?.find(text: text, ordinary: []).first, best.score >= Self.digitalSimilarity,
@@ -890,10 +789,8 @@ struct GuideSearch: Sendable {
     }
 }
 
-/// Tells which subject a text has, also if its guide is withdrawn. Use the result only to decide what the app must not write. Never show it.
 struct SubjectCheck: Sendable {
-    /// A withdrawn guide is still a dangerous subject.
-    private static let guides = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: Data(#"{"format":1,"withdrawn":[]}"#.utf8))
+    private static let guides = GuideLibrary(documents: GuideLibrary.bundledDocuments, withdrawals: Data(#"{"format":1,"withdrawn":[]}"#.utf8))
     private let search: GuideSearch
     private let language: String
 
@@ -902,14 +799,12 @@ struct SubjectCheck: Sendable {
         language = app.language.rawValue
     }
 
-    /// The index reads only a short text, so a long one has several parts.
     private func parts(_ text: String) -> [String] {
         text.split(whereSeparator: { ".!?;։\n".contains($0) }).flatMap { sentence in
             stride(from: 0, to: sentence.count, by: 150).map { String(sentence.dropFirst($0).prefix(200)) }
         }
     }
 
-    /// A false mark shows the emergency call above the answer, and a missed emergency can cost a life. So the example phrases also count, although they mark some ordinary questions.
     func isUrgent(_ text: String) -> Bool {
         !isCalm(text: text) && parts(text).contains { tellsDanger(text: $0, language: language) || search.isDanger($0, isNamed: names($0)) }
     }
@@ -920,18 +815,13 @@ struct SubjectCheck: Sendable {
         }
     }
 
-    /// The part has a name of an urgent guide.
     private func names(_ part: String) -> Bool { search.subjects(part).contains { $0.guide.urgency == .immediate && $0.subject.isCertain } }
 
-    /// The guides about the subject of the text.
     func certain(_ text: String) -> Set<String> { Set(parts(text).flatMap { search.subjects($0) }.filter { $0.subject.isCertain }.map { $0.guide.id }) }
 
-    /// A subject that needs a review of its medical and safety content.
-    /// A generated text needs the wide check, because the index can reject a sign of danger.
     func needsReview(_ text: String) -> Bool { isAboutHealth(text: text, language: language) || namesDanger(text) || parts(text).contains(where: search.isNearDanger) || isUrgent(text) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && $0.subject.isCertain } } }
 }
 
-/// Finds the kinds of places for a text, also with another word form or writing system.
 struct PlaceKindSearch: Sendable {
     private let index: SearchIndex
 
@@ -945,15 +835,28 @@ struct PlaceKindSearch: Sendable {
     func find(_ text: String) -> [PlaceKind] { index.search(query: text).compactMap(PlaceKind.init) }
 }
 
-/// Keeps the index for one language and one state of the installed guides.
-@MainActor
-final class GuideSearchCache {
-    private var saved: (app: AppLocale, revision: Int, search: GuideSearch)?
+/// Keeps what the app made from the shared library, for one selection of language and region and one revision of the library.
+/// A screen waits at the lock for work that already runs, so the app does not do the same work two times.
+final class PreparedGuides<Value: Sendable>: Sendable {
+    /// The system can ask for the guides of the saved selection while a screen still has the earlier one.
+    private static var limit: Int { 2 }
+    private let saved = Mutex<[(app: AppLocale, revision: Int, value: Value)]>([])
 
-    func search(_ app: AppLocale, revision: Int) -> GuideSearch {
-        if let saved, saved.app == app, saved.revision == revision { return saved.search }
-        let search = GuideSearch(app)
-        saved = (app, revision, search)
-        return search
+    /// Without a revision, the library is not the shared one and the result is not kept.
+    func value(_ app: AppLocale, _ revision: Int?, make: () -> Value) -> Value {
+        guard let revision else { return make() }
+        return saved.withLock { saved in
+            if let found = saved.first(where: { $0.app == app && $0.revision == revision }) { return found.value }
+            let value = make()
+            // A late request for an earlier library must not remove the current guides.
+            guard saved.allSatisfy({ $0.revision <= revision }) else { return value }
+            saved = Array(([(app, revision, value)] + saved.filter { $0.revision == revision }).prefix(Self.limit))
+            return value
+        }
+    }
+
+    /// Nothing while the value is not ready. It does not wait.
+    func ready(_ app: AppLocale, _ revision: Int) -> Value? {
+        saved.withLockIfAvailable { $0.first { $0.app == app && $0.revision == revision }?.value } ?? nil
     }
 }

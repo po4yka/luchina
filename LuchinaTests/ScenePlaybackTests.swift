@@ -75,7 +75,6 @@ import UIKit
                         }, "\(scene) moves at \(pose.position)")
                     }
                 }
-                // The caption changes when the motion starts. A quiet reader needs about a second for 20 characters.
                 for language in AppLanguage.allCases {
                     let app = AppLocale(language: language, region: "GE"), times = try #require(scene.keyPoses(readIn: app), "\(scene)")
                     for (pose, time) in zip(poses, times).dropFirst().dropLast() {
@@ -183,7 +182,6 @@ import UIKit
         #expect(VisualScene.guideScenes(for: open, step: 0, in: library).isEmpty)
     }
 
-    // The app hides a study when its guide changes. The study returns after a new comparison renews its source.
     @Test func studiesRequireTheExactBundledSource() throws {
         let files = GuideLibrary.bundledFiles
         let list = GuideLibrary.bundledWithdrawals
@@ -464,8 +462,6 @@ import UIKit
                 #expect(studies.contains(scene) == !review.withdrawals.contains(guide, source.version))
             }
         }
-        // Count the promised gallery entries before filtering by content. Otherwise a stale
-        // guide could remove all its examples from both sides of the comparison above.
         let additional = Set(hazards + home + outdoor + protection)
         #expect(additional.count == 366)
         for scene in all {
@@ -530,7 +526,6 @@ import UIKit
     func groupedModelsHaveAnIconAndShowTheirConditionsAtRest(_ scene: VisualScene) {
         #expect(UIImage(systemName: scene.symbol) != nil)
         guard scene.comparison != nil else { return }
-        // The still positions must expose the comparison even with Reduce Motion.
         let differs = [Float(0), 0.5, 1].contains { t in
             let first = scene.drawing(at: t).parts.filter(\.visible)
             let second = scene.drawing(at: t, alternate: true).parts.filter(\.visible)

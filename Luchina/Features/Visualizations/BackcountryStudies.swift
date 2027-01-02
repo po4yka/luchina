@@ -2,7 +2,6 @@ import Foundation
 import simd
 
 private extension SceneDrawing {
-    /// Both river scenes use the same body frame. The current and the feet point along +X.
     mutating func driftingHiker(_ t: Float, at hip: V3) {
         let body = RiverBody(hip, pitch: -1.42, yaw: .pi / 2)
         riverTorso(body, gaze: 0.094)
@@ -15,7 +14,6 @@ private extension SceneDrawing {
         }
     }
 
-    /// A ledge, a vertical drop and two smaller bounces on the trail.
     mutating func fallingStones(_ t: Float) {
         campPlot(.sand, width: 5.1)
         for i in 0 ... 4 {
@@ -41,7 +39,6 @@ private extension SceneDrawing {
 
 extension SceneDrawing {
     mutating func slabEdge(_ t: Float) {
-        // The hiker moves across the fall line. The moving debris continues past that line.
         let angle: Float = 0.481
         let plane = simd_quatf(angle: angle, axis: [1, 0, 0])
         func onSlope(_ x: Float, _ height: Float, _ z: Float) -> V3 {
@@ -102,7 +99,6 @@ extension SceneDrawing {
         box([0, 0.582, -2.119], [6.543, 1.552, 1.665], .sand, radius: 0.087)
         let hip = V3(-1.527 + 3.333 * t, 0.982, 0.07)
         driftingHiker(t, at: hip)
-        // A separate observer tracks the head. The caller keeps the phone raised.
         hiker([1.928, 1.358, -2.074], size: 1.781, facing: -0.582, coat: .teal, phone: phase(t, 0, 0.32))
         let lookout = V3(-0.923, 1.358, -2.228)
         let direction = hip + [-0.934, 0, 0] - lookout
@@ -118,7 +114,6 @@ extension SceneDrawing {
 
     mutating func stonePath(_ t: Float, alternate: Bool) {
         fallingStones(t)
-        // A person near the cliff takes cover and waits. Farther out in the valley, move away.
         group(visible: !alternate) { d in
             d.ball([0.939, 0.44, -0.136], [1.181, 1.325, 1.003], .slate)
             d.ball([1.213, 0.286, 0.008], [0.94, 0.916, 0.82], .graphite)

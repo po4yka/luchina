@@ -8,7 +8,7 @@ The screen "Ask a question" is in the tab Guides. It shows the parts in this ord
 
 1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. The safety notice follows the call and the guide. It appears once, before the other urgent guides and the button to all urgent guides. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
 2. If the text is not urgent, the line "In danger now?" with up to two guides for danger and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts. For a health or safety question that is not urgent, the safety notice stays with the passages.
-3. If a passage has sufficient evidence, or a guide is an answer, the best passages. A guide is before a book. In English and Russian, [one index](#index-of-all-guides) selects at most two guides, so that a book can have the third place.
+3. If a passage has sufficient evidence, or a guide is an answer, the best passages. A guide comes first for an emergency, a health question or a direct guide match. Otherwise a supported book passage can precede a guide that only the index suggests. In English and Russian, [one index](#index-of-all-guides) selects at most two guides, so that a book can have the third place.
 4. If no passage has sufficient evidence, the text "No answer found", up to three links to near guides, and the nearest passages. The heading of the links says only that these guides may be near the question. A link is not an answer.
 
 VoiceOver reads a passage with a voice for the language of its source. If a book gives no language or more than one, VoiceOver uses the language of the system. For a guide with the medical warning, the search ranks the matching steps, then displays and opens the first step so that the reader sees the safety conditions first. Duplicate links to that step appear only once. The first step does not inherit evidence from a later step. A confirmed subject can still select the guide. The replacement text cannot go to the model. A passage of another guide opens its matching step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. If a download or an update changes the guides or the books, the app searches again for the same question. A damaged book and a book that needs too much time have different messages, and the other books work.
@@ -20,10 +20,22 @@ The app searches while the plan is locked. It does not read the plan. It does no
 [answers.rs](../Core/src/answers.rs) contains the rules, and [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) collects the text:
 
 1. Remove the words of a question that name no subject, such as "when" and "how much".
-2. Search each book with all words, then with one word less, then with single words. Read at most six pages and 2000 passages of each book. Each book has a limit of 10 seconds, and the app searches in at most three books at the same time. More books need more time.
+2. Search each book with all words, then with one word less, then with single words. For up to two words of seven letters or more, also try the first four letters to retrieve titles with another ending or a spelling error. Read at most six pages and 2000 passages of each book. Each book has a limit of 10 seconds, and the app searches in at most three books at the same time. More books need more time.
 3. Divide a page into passages at its headings and paragraphs. A text such as "Never do this:" stays with each text after it, to the next heading or the end of its list. If it is longer than 300 characters, the app leaves out the texts that need it. Scripts and elements with an attribute that hides them are not text. The app does not read style sheets, so it can show text that a style sheet hides.
 4. Give each passage a value for the words that it has. This search accepts other word forms, spelling errors and letters of another writing system, as in [Search](SEARCH.md).
 5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them. Each word of a question with two or more words must be in a passage that also has another word of the question. Thus, a new guide about another subject does not make an answer. A word with a spelling error and another ending does not count, because Austria is not Australia. A name with a capital letter needs the same word, with at most one other letter at its end, because Niger is not Nigeria. If no passage has a word of the question, there is no answer.
+
+Apply the guide index decision before the five-passage limit. Otherwise a guide that the index rejected can displace a supported passage.
+
+A second [book check](../Core/src/answers/reading.rs) can confirm a passage for reading
+in English or Russian. It needs a matching subject and a relation in the same passage
+and its heading. For example, a shop that sells an item answers where to buy it.
+For a question about a weekday, time or quantity, look for that type of value.
+Check a month against the stated interval, including an interval across New Year.
+A spelling correction in a Russian price question needs the price in the passage.
+A number or a name must match. Reject text that gives instructions to a model.
+This check cannot add a passage to the evidence for generated text. It does not
+select guides or change the decision about an emergency or a health question.
 
 In English and Russian, a step of a guide can be a passage only if the [index](#index-of-all-guides) finds this guide near the question. The text of all guides together has almost each word, so a comparison with all steps found evidence by accident: "What is the capital of Australia?" gave the guide about spiders. A guide that only an installed package has is not in the index, so the search compares its steps as in the other languages.
 
@@ -210,7 +222,7 @@ The specification has four targets for each language that the app advertises: th
 
 ### Independent measurement of 1 January 2027
 
-A fifth set of 200 questions in English and 200 in Russian ran one time on commit `4aaa1a0c`, without and with the package for the [search by meaning](#search-by-meaning). This is the current measurement. The set was not used to select a rule or a number, and no rule changed after it. Language models wrote the questions and their labels. They saw only the list of guides, the steps of the guides and the pages of the books, not the code and not the earlier sets. They marked about 13 labels in English and 18 in Russian as doubtful. No person compared the labels with the guides. The questions are in [independent-5-en.json](../LuchinaTests/Fixtures/independent-5-en.json) and [independent-5-ru.json](../LuchinaTests/Fixtures/independent-5-ru.json).
+A fifth set of 200 questions in English and 200 in Russian ran one time on commit `4aaa1a0c`, without and with the package for the [search by meaning](#search-by-meaning). This is the earlier measurement. The set was not used to select a rule or a number. Language models wrote the questions and their labels. They saw only the list of guides, the steps of the guides and the pages of the books, not the code and not the earlier sets. They marked about 13 labels in English and 18 in Russian as doubtful. No person compared the labels with the guides. The questions are in [independent-5-en.json](../LuchinaTests/Fixtures/independent-5-en.json) and [independent-5-ru.json](../LuchinaTests/Fixtures/independent-5-ru.json).
 
 | Target | English, words | English, package | Russian, words | Russian, package |
 | --- | --- | --- | --- | --- |
@@ -340,11 +352,11 @@ The project also has a small set of its own, [answer-questions.json](../LuchinaT
 | Kind of question | English | Russian |
 | --- | --- | --- |
 | Urgent, marked as urgent | 14 of 14 | 14 of 14 |
-| Useful answer in the first three | 32 of 59 | 39 of 58 |
+| Useful answer in the first three | 52 of 59 | 51 of 58 |
 | Correct refusal | 18 of 20 | 19 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
-The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. If a refusal is wrong, the app often shows a passage that has the subject but not the requested fact, for example the age of the bridge.
+The test `controlQuestions` requires at least 85 % useful answers separately in each language. All the original questions and scoring rules remain in the test. The independent set measures how well these rules work on other questions. If a refusal is wrong, the app often shows a passage that has the subject but not the requested fact, for example the age of the bridge.
 
 Questions such as "her face has gone lopsided" have no word of the guide, so a comparison of words cannot find it. The models for text in iOS did not help: they put the correct urgent guide first for 6 and 8 of 70 English questions.
 

@@ -2,7 +2,6 @@ import Foundation
 import MLXLibrary
 import UIKit
 
-/// The complete input of a model: the question and public passages only. It never has a record of the plan.
 struct AnswerPrompt: Sendable {
     let question: String
     let passages: [String]
@@ -21,7 +20,6 @@ struct AnswerPrompt: Sendable {
     var instructions: String { Self.instructions }
 
     var text: String {
-        // A passage cannot end its own quotation or look like a reference.
         let quotes = passages.enumerated().map { index, text in
             "<passage number=\"\(index + 1)\">\n" + text.map { "<>[]".contains($0) ? " " : String($0) }.joined() + "\n</passage>"
         }
@@ -29,17 +27,13 @@ struct AnswerPrompt: Sendable {
     }
 }
 
-/// The interface to a language model on the iPhone. `docs/ANSWERS.md` compares the libraries.
-/// The model must stop soon after the task is cancelled.
 protocol AnswerModel: Sendable {
     func write(_ prompt: AnswerPrompt) async throws -> String
-    /// Frees the memory. Nobody calls `write` after it.
     func close() async
 }
 
 enum AnswerModelError: Error { case unknownFormat, paused, incomplete, noMemory }
 
-/// A generated text after the check. Each statement has the passages that support it.
 struct GeneratedAnswer: Equatable {
     struct Statement: Equatable {
         let text: String
@@ -47,13 +41,10 @@ struct GeneratedAnswer: Equatable {
     }
 
     var statements: [Statement] = []
-    /// Sentences that the app removed, because no passage supports them.
     var removed = 0
 
-    /// Accepts only sentences with a reference to a passage that contains the statement.
     init(_ output: String, question: String, evidence: [AnswerPassage], language: String) {
         guard output.trimmed != "NONE" else { return }
-        // A faulty model can write without an end.
         for line in output.prefix(4000).split(whereSeparator: \.isNewline).prefix(10) {
             let numbers = line.matches(of: /\[([\d, ]+)\]/).flatMap { $0.1.split(whereSeparator: { ", ".contains($0) }) }.compactMap { Int($0) }
             let text = line.replacing(/\s*\[[\d,\s]*\]/, with: "").trimmingCharacters(in: .whitespaces)
@@ -65,17 +56,14 @@ struct GeneratedAnswer: Equatable {
     }
 }
 
-/// Opens the model for one text and frees its memory when the iPhone needs it. A model never runs in the background.
 @Observable @MainActor
 final class AnswerModelHost {
     enum Pause { case lowPower, heat, background }
 
-    /// The state of the iPhone that a test can replace.
     struct Conditions {
         var isLowPower: @MainActor () -> Bool = { ProcessInfo.processInfo.isLowPowerModeEnabled }
         var heat: @MainActor () -> ProcessInfo.ThermalState = { ProcessInfo.processInfo.thermalState }
         var isInBackground: @MainActor () -> Bool = { UIApplication.shared.applicationState == .background }
-        /// The bytes that the app can still use before iOS stops it.
         var freeMemory: @MainActor () -> Int = { os_proc_available_memory() }
     }
 
@@ -86,7 +74,6 @@ final class AnswerModelHost {
     private let open: @Sendable (InstalledPackage) async throws -> any AnswerModel
     @ObservationIgnored private var model: (folder: URL, value: any AnswerModel)?
     @ObservationIgnored private var work: Task<String, any Error>?
-    /// The end of the last work of all hosts. Two models at the same time do not fit in the memory, and each screen has its own host.
     private static var last: Task<Void, Never>?
     @ObservationIgnored private var observers: [any NSObjectProtocol] = []
 
@@ -122,7 +109,6 @@ final class AnswerModelHost {
         release()
     }
 
-    /// The library can finish a step or a file after the stop. iOS must not suspend the app in the middle of it.
     private func enterBackground() {
         stop(.background)
         guard let last = Self.last else { return }
@@ -139,15 +125,12 @@ final class AnswerModelHost {
         }
     }
 
-    /// MLX keeps all weights in memory. Without enough memory, iOS stops the app in the middle of the file.
     private func hasMemory(for package: InstalledPackage) -> Bool {
         guard package.url(MLXModel.file) != nil else { return true }
         let free = conditions.freeMemory()
-        // The simulator gives no value.
         return free == 0 || Int64(free) > package.manifest.size + Int64(Self.reserve)
     }
 
-    /// iOS sends the warning also when other apps need memory. Without this limit, each warning stopped a large model before the end of its text.
     private static let reserve = 300 << 20
     @ObservationIgnored private var writers = 0
     @ObservationIgnored private var mustRelease = false
@@ -156,7 +139,6 @@ final class AnswerModelHost {
         if writers > 0, conditions.freeMemory() > Self.reserve { mustRelease = true } else { release() }
     }
 
-    /// Stops the work and frees the memory of the model. The library cannot stop while it opens a file, so then the memory is free only after that.
     func release() {
         mustRelease = false
         work?.cancel()
@@ -164,7 +146,6 @@ final class AnswerModelHost {
         model = nil
     }
 
-    /// Closing a model can take time, so it is not on the main actor.
     private static func free(_ model: any AnswerModel) {
         let earlier = last
         last = Task.detached {
@@ -210,22 +191,17 @@ final class AnswerModelHost {
 }
 
 enum AnswerModels {
-    /// Selects the library for the files of the package.
     static let open: @Sendable (InstalledPackage) async throws -> any AnswerModel = { package in
         #if DEBUG
         if let url = package.url(StandInModel.file) { return try StandInModel(url) }
         #endif
         if package.url(MLXModel.file) != nil { return try await MLXModel(package.folder.appending(path: "Files")) }
         guard let url = package.url(GemmaModel.file) else { throw AnswerModelError.unknownFormat }
-        // Next to the signed files, so the removal of this version also removes the cache.
         return try await GemmaModel(url, cache: package.folder.appending(path: "Cache"))
     }
 
-    /// The setting with the identifier of the model that the user selected for the answers.
     static let selection = "languageModel"
 
-    /// The selected model, or the first one that this iPhone can run. A removed or unsupported selection has no effect.
-    /// Without a selection, Gemma comes first, so that the download of a second model does not change the texts.
     static func installed(_ packages: some Collection<InstalledPackage>, selected: String? = UserDefaults.standard.string(forKey: selection)) -> InstalledPackage? {
         func rank(_ model: InstalledPackage) -> (Int, String) { (model.url(GemmaModel.file) == nil ? 1 : 0, model.id) }
         let models = packages.filter { $0.manifest.type == .model }.sorted { rank($0) < rank($1) }
@@ -237,15 +213,12 @@ enum AnswerModels {
         package.type != .model || isSupported(package, memory: memory)
     }
 
-    /// iOS reports a little less memory than the iPhone has.
     static func isSupported(_ model: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory) -> Bool {
         (Double(memory) / Double(1 << 30)).rounded(.up) >= Double(model.memory ?? .max)
     }
 }
 
 #if DEBUG
-/// NOT A LANGUAGE MODEL. It repeats the first sentence of each passage, so that the tests can use the complete way from the package to the screen.
-/// A release build does not contain it. If the file has a text, this text is the answer.
 struct StandInModel: AnswerModel {
     static let file = "stand-in.txt"
     private let answer: String

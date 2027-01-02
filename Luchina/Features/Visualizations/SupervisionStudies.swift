@@ -6,7 +6,6 @@ private let towardsCamera = V3(0, 0, 1)
 
 extension SceneDrawing {
     mutating func rinseAndCall(_ t: Float, alternate: Bool) {
-        // The stream and bottle are independent of the helper's arm. The phone never connects.
         box([0, 0.54, 0.32], [3.045, 0.178, 1.527], .wood, radius: 0.058)
         contact([0, 0.448, 0.32], width: 3.35, depth: 1.74)
         let hip = V3(-0.622, 0.753, -0.329)
@@ -53,7 +52,6 @@ extension SceneDrawing {
     }
 
     mutating func handSupervision(_ t: Float) {
-        // Shoulder and hand dimensions are local to the child. No adult model is scaled.
         let child = V3(-0.478, 0.842, 0)
         let slide = sin(t * 5 * .pi) * 0.038
         let center = child + V3(0.049 * sin(t * .pi), 0.126, 0.435)
@@ -70,7 +68,6 @@ extension SceneDrawing {
         box([seat.x, 0.421, -0.088], [0.586, 0.427, 0.447], .slate, radius: 0.055)
         box([seat.x, 0.17, 0.145], [0.745, 0.16, 0.725], .slate, radius: 0.054)
         let hand = simd_quatf(angle: 1.35, axis: [1, 0, 0])
-        // Match the two ellipsoids along the common normal as one hand slides over the other.
         let offset = 0.026 * sqrt(1 - (slide / 0.064) * (slide / 0.064))
         let frame = simd_quatf(angle: 0.09, axis: [1, 0, 0])
         let head = child + frame.act([0, 0.757, 0])

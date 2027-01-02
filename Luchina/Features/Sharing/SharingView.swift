@@ -11,7 +11,6 @@ extension Tool {
     )
 }
 
-/// Public data only. It works with a locked plan and never reads it.
 struct SharingView: View {
     @Environment(\.appLocale) private var app
     @State private var sharing = BookSharing.shared
@@ -96,7 +95,6 @@ extension BookSharing.Interruption {
     }
 }
 
-/// An incomplete book uses space, so the user can remove it. Another start with the same iPhone continues it.
 private struct UnfinishedBooks: View {
     @Environment(\.appLocale) private var app
     let store: PackageStore
@@ -125,7 +123,6 @@ struct SharingStopped: View {
     }
 }
 
-/// The user can be on another screen when the sharing ends, and the first screen after a return is Now.
 struct SharingNotice: ViewModifier {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
@@ -238,7 +235,6 @@ private struct OfferRow: View {
     }
 }
 
-/// The system dialogs reach the files on this iPhone and on a USB-C drive.
 private struct BookFilesView: View {
     @Environment(\.appLocale) private var app
     @State private var importing = false
@@ -301,9 +297,7 @@ private struct ExportedCopy: Identifiable {
     var id: URL { url }
 }
 
-/// A book as a folder: `package.json` and the folder `Files`, as on this iPhone.
 enum BookFolder {
-    /// The file system shares the data of the copy, so it needs almost no space.
     static func copy(of book: InstalledPackage) throws -> URL {
         let target = URL.temporaryDirectory.appending(path: "\(book.id)-\(book.manifest.version)", directoryHint: .isDirectory)
         try? FileManager.default.removeItem(at: target)
@@ -323,7 +317,6 @@ enum BookFolder {
         }
     }
 
-    /// A link could lead to a file outside the folder.
     private static func check(_ url: URL, size: Int64) throws {
         guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path), attributes[.type] as? FileAttributeType == .typeRegular,
               (attributes[.size] as? NSNumber)?.int64Value == size else { throw ShareError.damaged }
@@ -337,7 +330,6 @@ enum BookFolder {
     }
 }
 
-/// Saves a copy with the system dialog. The original stays.
 struct FileExporter: UIViewControllerRepresentable {
     let url: URL
     let done: () -> Void

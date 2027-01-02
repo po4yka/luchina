@@ -1,6 +1,5 @@
 import XCTest
 
-/// One simulator with a synthetic trusted iPhone that is never near.
 @MainActor
 final class ExchangeFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -37,7 +36,6 @@ final class ExchangeFlowTests: XCTestCase {
         launch()
         tap(any("now.safe"))
         XCTAssertTrue(any("editor.save").appears())
-        // The consent is off by default.
         XCTAssertFalse(any("status.location").exists)
         tap(any("editor.save"))
         let peer = any("send.peer")
@@ -67,7 +65,6 @@ final class ExchangeFlowTests: XCTestCase {
         app.openTab(0)
     }
 
-    /// The sensor simulation gives a synthetic position, so the screenshots have no real one.
     func testLocationIsOptionalForEachStatus() {
         launch(sensors: "on")
         allowLocation()

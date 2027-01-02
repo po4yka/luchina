@@ -4,13 +4,11 @@ import Synchronization
 
 struct ProbeTarget: Equatable {
     let url: URL
-    /// The site was selected for the current country. This says nothing about the place of its server.
     let regional: Bool
     var host: String { url.host() ?? "" }
 }
 
 struct CheckTargets {
-    /// Apple uses this page to find networks with a sign-in. It must have no encryption, because a router can change only such a page.
     let signIn: URL
     let sites: [ProbeTarget]
 }
@@ -19,7 +17,6 @@ extension RegionalResources {
     var checkTargets: CheckTargets? {
         guard let signIn = URL(string: "http://captive.apple.com/hotspot-detect.html") else { return nil }
         #if DEBUG && targetEnvironment(simulator)
-        // An interface test uses only its local server.
         if let address = UserDefaults.standard.string(forKey: "probeServer") {
             guard let page = URL(string: address + "/signin"), let one = URL(string: address + "/one"), let two = URL(string: address + "/two") else { return nil }
             return CheckTargets(signIn: page, sites: [ProbeTarget(url: one, regional: true), ProbeTarget(url: two, regional: false)])
@@ -40,7 +37,6 @@ struct PathInfo: Equatable {
     let state: NetworkPath
     let interface: Interface
 
-    /// The first path that iOS reports.
     static func current() async -> PathInfo? {
         let monitor = NWPathMonitor()
         defer { monitor.cancel() }
@@ -62,7 +58,6 @@ struct SiteCheck: Equatable, Identifiable {
     var id: URL { target.url }
 }
 
-/// The complete result of one check. A canceled check has none.
 struct NetworkReport: Equatable {
     let time: Date
     let path: PathInfo
@@ -72,7 +67,6 @@ struct NetworkReport: Equatable {
     var conclusion: Connectivity { diagnose(path: path.state, signIn: signIn, sites: sites.map(\.result)) }
 }
 
-/// Runs only after a tap. It never changes the mode.
 @MainActor @Observable
 final class NetworkCheck {
     static let timeout: TimeInterval = 5
@@ -101,7 +95,6 @@ final class NetworkCheck {
             report = NetworkReport(time: .now, path: path, signIn: .noAnswer, sites: [])
             return
         }
-        // All requests start together, so a slow network needs the time of one request.
         async let signIn = Self.signIn(targets.signIn, timeout, total)
         let sites = await withTaskGroup(of: (Int, SiteCheck).self) { group in
             for (index, target) in targets.sites.enumerated() {
@@ -123,7 +116,6 @@ final class NetworkCheck {
         setup.httpShouldSetCookies = false
         setup.httpCookieAcceptPolicy = .never
         setup.urlCache = nil
-        // The default values contain the name of the app and the languages of the user.
         setup.httpAdditionalHeaders = ["User-Agent": "NetworkCheck", "Accept-Language": "*"]
         return URLSession(configuration: setup, delegate: delegate, delegateQueue: nil)
     }
@@ -134,7 +126,6 @@ final class NetworkCheck {
         do {
             let (bytes, response) = try await session.bytes(for: URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData))
             var page = Data()
-            // A router can send a page of any size.
             for try await byte in bytes.prefix(pageLimit) { page.append(byte) }
             let status = (response as? HTTPURLResponse).map { UInt16(clamping: $0.statusCode) }
             return signInCheck(status: status, expected: String(decoding: page, as: UTF8.self).contains("<TITLE>Success</TITLE>"))
@@ -175,7 +166,6 @@ extension ProbeFailure {
     }
 }
 
-/// Refuses redirects and keeps the stages that iOS measured.
 private final class ProbeDelegate: NSObject, URLSessionTaskDelegate {
     struct Stages {
         var lookupPending = false
@@ -197,7 +187,6 @@ private final class ProbeDelegate: NSObject, URLSessionTaskDelegate {
     }
 }
 
-/// What the user saw. The app cannot test these services.
 enum ReportedService: String, Codable, CaseIterable, Identifiable {
     case calls, sms, cards
     var id: Self { self }
@@ -212,7 +201,6 @@ final class ServiceReports {
         let time: Date
     }
 
-    /// Only the last report for each service.
     private(set) var reports: [ReportedService: Report] = [:]
     @ObservationIgnored private let file: LocalFile<[ReportedService: Report]>
 
@@ -225,11 +213,9 @@ final class ServiceReports {
         reports[service].map { reportIsCurrent(ageSeconds: Int64(date.timeIntervalSince($0.time).rounded(.down))) } ?? false
     }
 
-    /// No value without a current report.
     func works(_ service: ReportedService, at date: Date) -> Bool? { isCurrent(service, at: date) ? reports[service]?.works : nil }
 
     func set(_ service: ReportedService, works: Bool?, at date: Date = .now) -> Bool {
-        // Another read keeps the reports of a file that was not readable before. A damaged file loses only reports that become old in two hours.
         var next = (try? file.read()) ?? reports
         next[service] = works.map { Report(works: $0, time: date) }
         do {

@@ -22,7 +22,6 @@ struct CookingFuelForm {
     var spare = ""
     var perDay = ""
 
-    /// The numbers of boils have no unit.
     mutating func clearWeights() { (before, after, step, empty, spare) = ("", "", "", "", "") }
 
     private func test(_ values: [Double], _ units: CalculatorUnits) -> BoilTest? {
@@ -123,7 +122,6 @@ struct CookingFuelView: View {
         }
     }
 
-    /// Without a usable measurement, the section above already gives the reason.
     @ViewBuilder private var supplySection: some View {
         if case .tooSmall = form.use(units, locale: app.locale).value { EmptyView() } else { supplyResult }
     }

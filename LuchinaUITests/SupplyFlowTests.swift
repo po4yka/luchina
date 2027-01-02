@@ -1,6 +1,5 @@
 import XCTest
 
-/// Scans synthetic labels. The simulator has no camera, so each scan reads one image file.
 @MainActor
 final class SupplyFlowTests: XCTestCase {
     private let app = XCUIApplication()
@@ -44,7 +43,6 @@ final class SupplyFlowTests: XCTestCase {
         try show(["Test water", "1.5 L", "EXP 03/04/2027"])
         open()
         tap(app.buttons["inventory.scan"])
-        // The stand-in starts at once, as the camera does.
         XCTAssertTrue(any("supply.status").appears(timeout: 30))
         XCTAssertFalse(app.buttons["editor.save"].isEnabled, "A scan must not fill a value")
         capture("scan")
@@ -58,14 +56,12 @@ final class SupplyFlowTests: XCTestCase {
         day.tap()
         let remember = app.switches["supply.remember"].firstMatch
         XCTAssertTrue(app.reach(remember))
-        // The element is the full row, and only the control accepts the tap.
         let control = remember.switches.firstMatch
         if control.exists { control.tap() } else { remember.tap() }
         XCTAssertEqual(remember.value as? String, "1")
         capture("filled")
         save()
 
-        // The next package has another date and no readable name.
         try show(["EXP 25.12.2028"])
         tap(app.buttons["inventory.scan"])
         XCTAssertTrue(any("supply.status").appears(timeout: 30))
@@ -84,7 +80,6 @@ final class SupplyFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS '25 Dec 2028'")).firstMatch.appears())
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS '3 Apr 2027'")).firstMatch.exists)
 
-        // An existing value changes only after another confirmation.
         try show(["Other name", "EXP 26.12.2029"])
         tap(app.buttons.matching(NSPredicate(format: "label CONTAINS '25 Dec 2028'")).firstMatch)
         tap(app.buttons["Edit and review"])

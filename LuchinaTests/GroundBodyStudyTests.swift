@@ -112,7 +112,6 @@ import Testing
             #expect(zip(old, feet).allSatisfy { $0.z <= $1.z })
             old = feet
         }
-        // The heel comes level with the toe of the other foot, and no further.
         #expect(abs(stride - sole.y) < 0.005)
         #expect(abs(old[0].z - old[1].z) < tolerance)
     }

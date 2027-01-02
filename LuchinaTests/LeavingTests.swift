@@ -12,7 +12,6 @@ struct LeavingTests {
         leaving.select(.prepared)
         leaving.advance(at: start + 2)
         #expect(leaving.stage == .underway && leaving.left == start + 2)
-        // The time to prepare ended.
         leaving.select(.now)
         #expect(leaving.pace == .prepared)
         leaving.advance(at: start + 3)
@@ -69,7 +68,6 @@ struct LeavingTests {
     }
 
     @MainActor @Test func `a full storage does not stop the steps`() throws {
-        // A file at the place of the folder makes each write fail.
         let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
         try Data().write(to: folder)
         defer { try? FileManager.default.removeItem(at: folder) }
@@ -79,7 +77,6 @@ struct LeavingTests {
         #expect(store.notSaved && store.current?.stage == .underway)
         store.load()
         #expect(store.notSaved && store.current?.stage == .underway)
-        // The app writes the steps again when the storage has space.
         try FileManager.default.removeItem(at: folder)
         store.load()
         #expect(!store.notSaved && LeavingStore(folder: folder).current == store.current)

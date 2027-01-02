@@ -1,7 +1,6 @@
 import AVFoundation
 import SwiftUI
 
-/// Controls the device light. A tool supplies the signal and the screen.
 @MainActor @Observable
 final class SignalLight {
     struct Pulse: Equatable {
@@ -13,8 +12,6 @@ final class SignalLight {
         case steady
         case repeating([Pulse])
 
-        /// The group ···−−−··· has no letter gaps. A dash lasts three dots. Seven dots separate the repeats.
-        /// The dot gives two flashes per second. This is below the common limit of three for photosensitive epilepsy.
         static let sos: Signal = {
             let dot = Duration.milliseconds(250)
             let flashes = [1, 1, 1, 3, 3, 3, 1, 1, 1]
@@ -43,7 +40,6 @@ final class SignalLight {
         stop()
         failed = false
         signal = next
-        // Auto-Lock sends the app to the background, which turns the light off.
         KeepAwake.set(true, for: self)
         switch next {
         case .steady:
@@ -56,7 +52,6 @@ final class SignalLight {
                 do {
                     while !pulses.isEmpty {
                         for pulse in pulses {
-                            // A finished wait can resume after stop() and must not turn the light on again.
                             try Task.checkCancellation()
                             try setLight(pulse.on)
                             try await sleep(pulse.duration)
@@ -70,7 +65,6 @@ final class SignalLight {
     }
 
     func stop() {
-        // After a failed attempt, the light can still be on. Try again.
         guard signal != nil || failed else { return }
         observation = nil
         task?.cancel()
@@ -83,7 +77,6 @@ final class SignalLight {
         } catch { failed = true }
     }
 
-    /// Control Center or a hot iPhone can turn off the light. The next pulse finds this in a repeating signal.
     private func stopWhenTurnedOffElsewhere() {
         observation = AVCaptureDevice.default(for: .video)?.observe(\.isTorchActive, options: [.old, .new]) { [weak self] _, change in
             guard change.oldValue == true, change.newValue == false else { return }
@@ -101,7 +94,6 @@ final class SignalLight {
     }
 
     #if DEBUG && targetEnvironment(simulator)
-    // The simulator has no light. A UI test uses this argument to open the tool.
     private static let isSimulated = ProcessInfo.processInfo.arguments.contains("-simulateLight")
     #endif
 
@@ -133,7 +125,6 @@ private struct LightLifetime: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            // The light holds off Auto-Lock, so an open plan would stay open on an unattended iPhone.
             .onChange(of: light.signal) { _, signal in
                 if signal != nil { session.lock() }
             }
@@ -145,7 +136,6 @@ private struct LightLifetime: ViewModifier {
 }
 
 extension View {
-    /// Locks the plan when the light starts. Turns the light off when the user leaves the screen or the app.
     func managesLight(_ light: SignalLight) -> some View {
         modifier(LightLifetime(light: light))
     }

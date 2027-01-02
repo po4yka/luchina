@@ -34,7 +34,6 @@ def mosaic(folder, columns, colors, empty=-32768):
     for name, value in zip(("B04", "B03", "B02"), colors):
         data = numpy.full((600, 600), empty, "int16")
         data[:, columns] = value
-        # UTM zone 31 north. The square covers the box.
         with rasterio.open(folder / f"{name}.tif", "w", driver="GTiff", width=600, height=600, count=1, dtype="int16", nodata=empty,
                            crs="EPSG:32631", transform=from_origin(375500, 4708500, 10, 10)) as file:
             file.write(data, 1)
@@ -55,14 +54,12 @@ class ImageToolTests(unittest.TestCase):
         self.assertEqual(count, sum(len(tool.tiles(BOX, zoom)) for zoom in tool.ZOOMS))
         subprocess.run(["pmtiles", "convert", table, target], check=True, capture_output=True)
         subprocess.run(["pmtiles", "verify", target], check=True, capture_output=True)
-        # The rows of the table start in the south, and the rows of the archive start in the north.
         for zoom, x, y in tool.tiles(BOX, 13):
             tile = subprocess.run(["pmtiles", "tile", target, str(zoom), str(x), str(y)], check=True, capture_output=True).stdout
             self.assertEqual(tile[8:12], b"WEBP")
         header = json.loads(subprocess.run(["pmtiles", "show", "--header-json", target], check=True, capture_output=True).stdout)
         self.assertEqual((header["minzoom"], header["maxzoom"], header["tile_type"]), (5, 13, "webp"))
         metadata = json.loads(subprocess.run(["pmtiles", "show", "--metadata", target], check=True, capture_output=True).stdout)
-        # The app refuses an archive with one of these values.
         self.assertFalse({"tiles", "bounds", "center", "minzoom", "maxzoom", "scheme", "encoding"} & metadata.keys())
 
     def test_first_source_wins_and_gaps_are_clear(self):
@@ -80,7 +77,6 @@ class ImageToolTests(unittest.TestCase):
         for name, value in dict(MOSAIC=600, TOP=16, LEFT=(100, 106), PART=100).items():
             self.addCleanup(setattr, tool, name, getattr(tool, name))
             setattr(tool, name, value)
-        # The first columns of the mosaic come from a scene with more haze.
         source = mosaic(self.folder / "east", slice(0, 106), (300, 400, 600))
         for name, value in zip(("B04", "B03", "B02"), (200, 260, 300)):
             with rasterio.open(source / f"{name}.tif", "r+") as file:
@@ -91,7 +87,6 @@ class ImageToolTests(unittest.TestCase):
         numpy.testing.assert_allclose(down.mean(1), (-100, -140, -300))
         numpy.testing.assert_allclose(across[:, -1], (-300, -240, -200))
         changes = tool.corrections([source], [lines])
-        # Without a neighbor, the main part keeps its colors.
         self.assertFalse(changes[0][2].any())
         for tile in tool.tiles(BOX, 13):
             image = tool.picture([tool.open_source(source, changes[0], lines)], tile, 3000)
@@ -119,7 +114,6 @@ class ImageToolTests(unittest.TestCase):
             self.addCleanup(setattr, tool, name, getattr(tool, name))
             setattr(tool, name, value)
         west, east = (mosaic(self.folder / name, slice(0, 600), (200, 200, 200)) for name in ("west", "east"))
-        # The complete overlap is in the strip of the second mosaic, which changes by 100.
         places, flat = numpy.array([0, 600]), numpy.zeros((3, 2))
         lines = (106, (places, flat), (places, flat)), (600, (places, flat + 100), (places, flat))
         one, two = (change[2] for change in tool.corrections([west, east], lines))
@@ -128,7 +122,6 @@ class ImageToolTests(unittest.TestCase):
 
     def test_outline_removes_the_tiles_outside(self):
         path = self.folder / "area.poly"
-        # The outline is in the west half of the box. The hole and its tiles stay.
         path.write_text("none\n1\n  1.500E+00  42.48\n  1.522  42.48\n  1.522  42.52\n  1.500  42.52\n  1.500  42.48\nEND\n!2\n  1.51  42.49\n  1.52  42.49\n  1.52  42.50\n  1.51  42.49\nEND\nEND\n")
         rings = tool.read_outline(path)
         self.assertEqual(len(rings), 1)
@@ -168,7 +161,6 @@ class ImageToolTests(unittest.TestCase):
 
     def test_a_failed_download_starts_again(self):
         with tempfile.TemporaryDirectory() as folder:
-            # Each start adds one line, and the third start is the first that is correct.
             command = ["sh", "-c", 'echo x >> "$0/n"; [ $(wc -l < "$0/n") -ge 3 ]', folder]
             with self.assertRaises(subprocess.CalledProcessError):
                 country.load(command, None, 2, 0)

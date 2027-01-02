@@ -91,11 +91,9 @@ class BookToolTests(unittest.TestCase):
                 tool.build(*arguments)
             self.assertFalse((output / "book.manual-git.en").exists() or (output / "sources").exists())
             with mock.patch.object(tool, "check"):
-                # The rest of an interrupted run.
                 (output / "sources/book.manual-git.en/1").mkdir(parents=True)
                 (output / "sources/book.manual-git.en/1/rest").touch()
                 tool.build(*arguments)
-                # A second start keeps the complete package. Another version needs another folder.
                 tool.build(*arguments)
                 with self.assertRaises(FileExistsError):
                     tool.build(*arguments[:-1], 2)

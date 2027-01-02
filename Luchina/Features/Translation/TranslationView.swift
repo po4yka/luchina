@@ -1,6 +1,5 @@
 import AVFoundation
 import SwiftUI
-// `TranslationSession` is not Sendable, but iOS gives it to the main actor.
 @preconcurrency import Translation
 
 extension AppLocale {
@@ -17,24 +16,19 @@ extension Tool {
     )
 }
 
-/// Translates a text with the languages of iOS. It keeps no text. `docs/TRANSLATION.md` describes the limits.
 @Observable @MainActor
 final class Translator {
-    /// What iOS can do with two languages.
     enum Pair: Equatable { case checking, ready, needsDownload, unsupported }
     enum Output: Equatable { case none, working, done(String), failed }
 
-    /// The functions of iOS that a test can replace.
     struct System {
         var status: @MainActor (String, String) async -> Pair = { await Translator.status($0, $1) }
-        /// Uses only languages on this iPhone and never asks for a download.
         var translate: @MainActor (String, String, String) async throws -> String = { text, source, target in
             try await TranslationSession(installedSource: .init(identifier: source), target: .init(identifier: target)).translate(text).targetText
         }
     }
 
     #if DEBUG
-    /// NOT A TRANSLATION. The simulator cannot translate, so a UI test uses this to show the screen of a result.
     static let standIn = System(status: { _, _ in .ready }, translate: { text, _, target in "[\(target)] \(text)" })
     #endif
 
@@ -55,7 +49,6 @@ final class Translator {
 
     private(set) var pair = Pair.checking
     private(set) var output = Output.none
-    /// A download in progress. It belongs to `languages`.
     private(set) var download: TranslationSession.Configuration?
     private(set) var downloadFailed = false
     @ObservationIgnored private var languages: [String] = []
@@ -73,19 +66,16 @@ final class Translator {
     }
 
     func check(_ source: String, _ target: String) async {
-        // A cancelled download can end after the user selected another pair.
         guard !Task.isCancelled else { return }
         clear()
         if languages != [source, target] { (languages, download, downloadFailed) = ([source, target], nil, false) }
         checks += 1
         let check = checks
         pair = .checking
-        // iOS has no translation into the same language.
         let found = source == target ? .unsupported : await system.status(source, target)
         if !Task.isCancelled, check == checks { pair = found }
     }
 
-    /// Does not change the screen. A conversation also needs the direction back.
     func isReady(_ source: String, _ target: String) async -> Bool { await system.status(source, target) == .ready }
 
     func clear() {
@@ -93,7 +83,6 @@ final class Translator {
         output = .none
     }
 
-    /// The result of a translation in progress is not shown.
     func stop() {
         if output == .working { clear() }
     }
@@ -103,14 +92,12 @@ final class Translator {
         (download, downloadFailed) = (.init(source: .init(identifier: languages[0]), target: .init(identifier: languages[1])), false)
     }
 
-    /// `prepare` can end after the user selected other languages, or never.
     func finishDownload(_ prepare: () async throws -> Void) async {
         let pair = languages
         let error: (any Error)?
         do { try await prepare(); error = nil } catch let found { error = found }
         guard !Task.isCancelled, pair.count == 2, pair == languages else { return }
         downloadFailed = error.map { !($0 is CancellationError) } ?? false
-        // A changed configuration can stop this task, so the check is first.
         await check(pair[0], pair[1])
         if pair == languages { download = nil }
     }
@@ -200,20 +187,17 @@ struct TranslationView: View {
             if !Task.isCancelled { canAnswer = isReady }
         }
         .onChange(of: text) { translator.clear() }
-        // The urgent guides cover this screen.
         .onChange(of: session?.urgent) { if $1 == true { translator.stop() } }
         .onDisappear {
             work?.cancel()
             translator.stop()
         }
-        // iOS shows its own question before the download.
         .translationTask(translator.download) { session in
             await translator.finishDownload { try await session.prepareTranslation() }
         }
     }
 
     @ViewBuilder private var names: some View {
-        // A saved language can be missing after an update of iOS.
         ForEach(languages.isEmpty ? [source, target] : Array(Set(languages + [source, target])).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }, id: \.self) { Text(name($0)).tag($0) }
     }
 
@@ -223,7 +207,6 @@ struct TranslationView: View {
         Section {
             TextField(app.text("Text", table: "Translation"), text: $text, axis: .vertical)
                 .lineLimit(2 ... 8).focused($isEditing).accessibilityIdentifier("translation.text")
-            // The microphone must not record the spoken translation.
             SpeechRows(input: speech, language: source, starts: { isEditing = false; speaker.stop(); translator.stop() }) { text = $0 }
             Button(app.text("Translate", table: "Translation"), systemImage: "translate") {
                 isEditing = false
@@ -286,7 +269,6 @@ struct TranslationView: View {
     }
 }
 
-/// Another person reads this text, so it is large.
 struct TranslatedText: View {
     @Environment(\.appLocale) private var app
     @ScaledMetric(relativeTo: .largeTitle) private var size = 40.0
@@ -297,7 +279,6 @@ struct TranslatedText: View {
     let text: String
     let language: String
 
-    /// VoiceOver reads the text with a voice for its language.
     static func spoken(_ text: String, language: String) -> AttributedString {
         var value = AttributedString(text)
         value.languageIdentifier = language
@@ -330,10 +311,9 @@ struct TranslatedText: View {
         .runsWhileVisible(stop: speaker.stop)
         .onChange(of: text) { speaker.stop() }
         .task(id: language) {
-            // The system voice service can take minutes to reply. Keep the translation readable.
             voice = nil
             isVoiceKnown = false
-            let found = await Task.detached { [language] in PhraseSpeaker.voice(for: language) }.value
+            let found = await PhraseSpeaker.voice(for: language)
             guard !Task.isCancelled else { return }
             voice = found
             isVoiceKnown = true
