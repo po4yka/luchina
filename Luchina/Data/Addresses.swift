@@ -185,7 +185,14 @@ final class AddressIndex: Sendable {
                 near.append((id, north * north + step * step))
                 return true
             }
-            near.sort { $0.order < $1.order }
+            var exact = Set<Int>()
+            if near.count > Self.readLimit, number == nil {
+                try base.rows("SELECT id FROM streets WHERE place = 1 AND name = ? COLLATE NOCASE", [words.joined(separator: " ")]) { row in
+                    exact.insert(Int(sqlite3_column_int64(row, 0)))
+                    return true
+                }
+            }
+            near.sort { (exact.contains($0.id) ? 0 : 1, $0.order) < (exact.contains($1.id) ? 0 : 1, $1.order) }
             var hits: [Hit] = []
             for (id, _) in near.prefix(Self.readLimit) {
                 guard let street = try Self.street(id, base, coordinate(id)) else { throw PackageError.invalid }

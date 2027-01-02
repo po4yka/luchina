@@ -1,6 +1,6 @@
 import Foundation
 
-struct NoticeBlock: Equatable, Sendable {
+struct NoticeBlock: Codable, Equatable, Sendable {
     let lines: [String]
     var isUncertain = false
 
@@ -132,7 +132,7 @@ private struct Pattern {
         regex?.matches(in: text, range: text.all).map { $0.range(at: group) }.filter { $0.length > 0 } ?? []
     }
 
-    private static let languages = ["en", "ru", "uk", "de", "fr", "es", "it", "pl", "pt", "nl", "tr", "cs", "ro", "da", "sv", "nb", "fi", "id", "ms"]
+    private static let languages = ["ka", "en", "ru", "uk", "de", "fr", "es", "it", "pl", "pt", "nl", "tr", "cs", "ro", "da", "sv", "nb", "fi", "id", "ms"]
 
     private static func words(_ list: [String]) -> String {
         let clean = Set(list.map { $0.lowercased().trimmingCharacters(in: .whitespaces.union(.punctuationCharacters)) }).filter { $0.count > 1 && !$0.contains(where: \.isNumber) }
@@ -182,7 +182,7 @@ private struct Pattern {
     private static let digits = #"\+?\(?\d(?:[ \u00A0().\-–/]{0,3}\d)"#
     static let phone = Pattern(#"(?<![\p{L}\d+])(?<!\d[.,:/\-])"# + digits + #"{6,14}(?!\d)"#)
     static let namedPhone = Pattern(#"(?<!\p{L})(?i:"#
-        + #"tel(?:e(?:ph|f)[oó]n[a-zęąo]*|éphone|èfono)?|phone|call|hotline|helpline|infolin[a-z]+|dial|appel(?:er|ez)|llam[ea]r?|chiam(?:are|ate|a)|anrufen|rufnummer|dzwoni[ćj]|dzwoń|"#
+        + #"ტელეფონი|ტელ|დარეკეთ|tel(?:e(?:ph|f)[oó]n[a-zęąo]*|éphone|èfono)?|phone|call|hotline|helpline|infolin[a-z]+|dial|appel(?:er|ez)|llam[ea]r?|chiam(?:are|ate|a)|anrufen|rufnummer|dzwoni[ćj]|dzwoń|"#
         + #"тел(?:ефон[а-яіи]*)?|звон(?:ите|ить|іть)|телефонуйте|дзвон(?:іть|ити)|горяч[а-я]+ лини[а-я]+|гаряч[а-яії]+ ліні[а-яії]+"#
         + #")(?!\p{L})[.:]?\s*(?:(?i:us|on|at|the|number|numer|nr|no|по|за|номер[ау]?|телефон[ау]?|al|le|el|il|au|der|die|pod|numero|número|numéro|n[.°º])[.:]?\s+){0,3}[.:]?\s*("# + digits + #"{2,14})(?!\d)"#)
     static let accountBefore = Pattern(#"(?<!\p{L})(?i:инн|кпп|огрн|бик|єдрпоу|мфо|iban|bic|nip|regon|krs|vat|p\.? ?iva|siret|siren|nif|cif|konto|kontonummer|account|р/с|р/р|рахунок|рахунку|сч[её]та?|№|ref|az|aktenzeichen|договор[а-я]*|договір|договору|заказа?|заявк[аи]|contract|contrat|contrato|contratto|umow[ay]|vertrag|vertragsnummer|order|invoice|rechnung|rechnungsnummer|faktur[ay]|facture|factura|fattura)[.:]?\s*(?i:№|no\.?|nr\.?|n[.°º]|номер|numer|número|numero|numéro|number|nummer)?[.:]?\s*$"#)
@@ -198,6 +198,7 @@ private struct Pattern {
         let particles = #"(?:(?:de|del|della|dei|delle|di|da|do|la|las|los|le|les|des|du|et|y|i|e|den|der|im|am)\s+|d['’]|l['’])*"#
         let romance = #"(?i:rue|avenue|av\.|boulevard|bd|place|quai|chemin|allée|impasse|route)"#
         return [
+            Pattern(#"(?i)(?<!\p{L})(?:[ა-ჰ]+\h+)?[ა-ჰ]+(?:ის|ძის|შვილის)\h+(?:ქუჩა(?:ზე)?|ქ\.|გამზირი|გამზირზე|მოედანი|შესახვევი)(?:\h*[,№]?\h*\d{1,4}[ა-ჰ]?)?"#),
             Pattern(#"(?<!\p{L})\#(cyrillic)\s*\#(name)(?:\s+\#(name)){0,3}?\#(house)\#(extra)"#),
             Pattern(#"(?<!\p{L})\#(cyrillic)\s*\p{Lu}[\p{L}’'\-]+(?:\s+\p{Lu}[\p{L}’'\-]+)?"#),
             Pattern(#"(?<!\p{L})\p{Lu}[\p{Ll}\-]+\s+\#(cyrillic)\#(house)\#(extra)"#),

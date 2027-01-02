@@ -59,6 +59,7 @@ struct DocumentsView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session
+    @State private var query = ""
     @State private var scanning = false
     @State private var choosingPhotos = false
     @State private var photos: [PhotosPickerItem] = []
@@ -70,14 +71,16 @@ struct DocumentsView: View {
 
     var body: some View {
         if let plan = session.household {
-            let items = plan.documents ?? []
+            let items = (plan.documents ?? []).filter {
+                query.isEmpty || $0.name.localizedStandardContains(query) || $0.reading?.searchText.localizedStandardContains(query) == true
+            }
             List {
                 Section {
                     ForEach(items.sorted { ($0.renewal?.date() ?? .distantFuture, $0.name) < ($1.renewal?.date() ?? .distantFuture, $1.name) }) { item in
                         NavigationLink { DocumentView(id: item.id) } label: { DocumentLabel(document: item, plan: plan) }
                             .accessibilityIdentifier("documents.item")
                     }
-                    if items.isEmpty { Text(app.text("No documents", table: "Documents")).foregroundStyle(.secondary) }
+                    if items.isEmpty { Text(query.isEmpty ? app.text("No documents", table: "Documents") : app.text("No results")).foregroundStyle(.secondary) }
                     if loading { ProgressView() }
                 } footer: {
                     Text(app.text("Documents are encrypted on this iPhone. They are not in iPhone backups. A backup file from this app includes them.", table: "Documents"))
@@ -100,13 +103,14 @@ struct DocumentsView: View {
                 } footer: {
                     Text(app.text("The original stays in Photos or Files. Delete it there if you do not want it. One document can have 20 MB, and all together 100 MB.", table: "Documents"))
                 }.disabled(loading)
-                if !items.isEmpty {
+                if !items.isEmpty && query.isEmpty {
                     Section {
                         Button(app.text("Share documents", table: "Documents"), systemImage: "square.and.arrow.up") { sharing = true }
                             .accessibilityIdentifier("documents.share")
                     }
                 }
             }
+            .searchable(text: $query)
             .navigationTitle(app.text("Documents", table: "Documents"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -177,10 +181,12 @@ struct DocumentEditor: View {
     @State private var renewal: Date
     private let pdf: DocumentPDF?
 
-    init(pdf: DocumentPDF, name: String) {
+    init(pdf: DocumentPDF, name: String, reading: NoticeReading? = nil) {
         self.pdf = pdf
         var document = FamilyDocument(pdf)
         document.name = name
+        document.reading = reading
+        if reading != nil { document.kind = .other }
         _document = State(initialValue: document)
         _renewal = State(initialValue: .now)
     }
@@ -250,6 +256,13 @@ struct DocumentView: View {
             VStack(spacing: 0) {
                 DocumentLabel(document: document, plan: plan).padding()
                 if let data {
+                    NavigationLink {
+                        if let pdf = try? DocumentPDF(data) {
+                            NoticeDocumentView(pdf: pdf, existing: document)
+                        }
+                    } label: {
+                        Label(app.text("Read a notice", table: "Notice"), systemImage: "text.viewfinder").frame(minHeight: 44)
+                    }.accessibilityIdentifier("document.read")
                     PDFPage(data: data).accessibilityLabel(app.text("Document", table: "Documents"))
                 } else if failed {
                     ContentUnavailableView(app.text("Cannot read this document.", table: "Documents"), systemImage: "exclamationmark.triangle")
@@ -362,10 +375,11 @@ private struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_: UIActivityViewController, context _: Context) {}
 }
 
-private struct DocumentCamera: UIViewControllerRepresentable {
+struct DocumentCamera: UIViewControllerRepresentable {
+    var maximum: Int?
     let finish: ([Data]?) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(finish: finish) }
+    func makeCoordinator() -> Coordinator { Coordinator(maximum: maximum, finish: finish) }
 
     func makeUIViewController(context: Context) -> VNDocumentCameraViewController {
         let controller = VNDocumentCameraViewController()
@@ -377,10 +391,13 @@ private struct DocumentCamera: UIViewControllerRepresentable {
 
     final class Coordinator: NSObject, @MainActor VNDocumentCameraViewControllerDelegate {
         let finish: ([Data]?) -> Void
-        init(finish: @escaping ([Data]?) -> Void) { self.finish = finish }
+        let maximum: Int?
+        init(maximum: Int?, finish: @escaping ([Data]?) -> Void) { self.maximum = maximum; self.finish = finish }
 
         func documentCameraViewController(_: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
-            finish((0 ..< scan.pageCount).compactMap { index in autoreleasepool { scan.imageOfPage(at: index).jpegData(compressionQuality: 0.8) } })
+            if let maximum, scan.pageCount > maximum { return finish([]) }
+            let images = (0 ..< scan.pageCount).compactMap { index in autoreleasepool { scan.imageOfPage(at: index).jpegData(compressionQuality: 0.8) } }
+            finish(images.count == scan.pageCount ? images : [])
         }
 
         func documentCameraViewControllerDidCancel(_: VNDocumentCameraViewController) { finish(nil) }

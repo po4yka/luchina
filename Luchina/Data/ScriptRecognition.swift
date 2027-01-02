@@ -11,6 +11,11 @@ enum ScriptRecognition {
             return lines.isEmpty ? nil : NoticeBlock(lines: lines, isUncertain: uncertain)
         }
         guard !paragraphs.isEmpty else { return .empty }
-        return .text(NoticeText(blocks: paragraphs, languageOverride: language))
+        let rows = paragraphs.flatMap { paragraph in
+            paragraph.lines.map { line in
+                NoticeBlock(lines: [line.replacing(/\h{3,}/, with: " · ")], isUncertain: uncertain)
+            }
+        }
+        return .text(NoticeText(blocks: rows, languageOverride: language))
     }
 }

@@ -109,6 +109,7 @@ struct NowView: View {
                 modePicker
             }
             suggestion
+            NoticeInboxLink()
             if mode == .evacuating || LeavingStore.shared.current != nil { Section { LeavingLink(tab: $tab, map: map) } }
 
             Section {

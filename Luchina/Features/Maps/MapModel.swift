@@ -112,11 +112,11 @@ final class MapModel {
         return !area.header.contains(start)
     }
 
-    func open(_ packages: [InstalledPackage], select id: String? = nil) async {
+    func open(_ packages: [InstalledPackage], select id: String? = nil, preferred: String? = nil) async {
         request += 1
         let request = request
         if let id { settings.set(id, forKey: Self.areaKey) }
-        guard let package = selected(in: packages) else { return reset(.loading) }
+        guard let package = packages.first(where: { $0.id == preferred }) ?? selected(in: packages) else { return reset(.loading) }
         guard area?.manifest != package.manifest else { return }
         let result = await Task.detached(priority: .userInitiated) { () -> State in
             guard let area = try? SavedArea(package) else { return .failed }
