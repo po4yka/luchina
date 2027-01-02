@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the skinned adults and child in Luchina/Resources/Bodies.
+"""Build the skinned people, the arms and the gear in Luchina/Resources/Bodies.
 
     git clone --depth 1 --branch v0.6.2 https://github.com/naver/anny.git /some/folder/anny
     ./scripts/build-bodies.py /some/folder/anny
@@ -36,6 +36,7 @@ PEOPLE = {
     "adult": {"figure": "adult", "style": "grey", "hair": "grayHair", "skin": "skin"},
     "helper": {"figure": "adult", "style": "bun", "hair": "chestnut", "skin": "helperSkin"},
     "second": {"figure": "adult", "style": "tousled", "hair": "darkHair", "skin": "helperSkin"},
+    "older": {"figure": "adult", "style": "bun", "hair": "grayHair", "skin": "skin"},
     "child": {"figure": "child", "style": "child", "hair": "chestnut", "skin": "skin"},
     "infant": {"figure": "infant", "style": "infant", "hair": "chestnut", "skin": "skin"},
 }
@@ -165,7 +166,7 @@ class Source:
 
 
 class Body:
-    def __init__(self, source, person=None, plain=None, other=None):
+    def __init__(self, source, person=None, plain=None, other=None, woman=None):
         s = self.source = source
         self.blink, self.eyes, self.expressions = s.blink, {}, {}
         self.look = PEOPLE.get(person, {})
@@ -188,7 +189,7 @@ class Body:
         if other is not None:
             body_faces.reshape(self, normals(self.points, self.tri), plain, other, person in body_faces.PATIENTS)
         if style == "bun":
-            self.take_figure(other)
+            self.take_figure(woman)
         self.normal = normals(self.points, self.tri)
         self.deltas, self.controls = {}, {}
 
@@ -874,7 +875,9 @@ def person_body(name, root):
     figure, face = FIGURES[PEOPLE[name]["figure"]], body_faces.FACES[name]
     plain = Body(Source(root, figure | face["mix"]))
     other = Body(Source(root, figure | face["mix"], face["units"], face["shape"], body_faces.expressions(name)))
-    return Body(Source(root, figure), name, plain, other)
+    helper = body_faces.FACES["helper"]
+    woman = Body(Source(root, figure | helper["mix"], helper["units"], helper["shape"])) if PEOPLE[name]["style"] == "bun" else None
+    return Body(Source(root, figure), name, plain, other, woman)
 
 
 def build(name, root):
