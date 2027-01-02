@@ -199,6 +199,7 @@ struct NoticeView: View {
             switch reader.state {
             case .idle:
                 source
+                CameraTranslationLink()
                 NoticeSources(input: input)
                 scripts
                 Section { limits }

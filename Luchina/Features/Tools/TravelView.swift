@@ -152,6 +152,7 @@ struct TravelPreparation: View {
                                     detail: GeorgiaKit.allCases.map { $0.title(app) }.joined(separator: " · "), symbol: "suitcase")
                     }.accessibilityIdentifier("travel.translators")
                 }
+                CameraTranslationLink(source: local, target: target)
                 if local != target { TranslatorLink(source: local, target: target) }
             }
             readiness

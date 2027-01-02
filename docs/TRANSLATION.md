@@ -16,6 +16,18 @@ After the download, the translation works without internet. The result is in lar
 
 The user can also [speak](SPEECH.md) the text. The iPhone writes it into the field, and the user checks it before the translation.
 
+## Camera translation
+
+Open **Now → Tools → Camera translation**, or open it from Translation, Read a notice or Prepare for a trip. Choose the language on the sign and the language to read. A trip supplies its own pair. Changing the pair here does not change the region or interface.
+
+Select **Live translation** to start the rear camera. Hold the iPhone steady. You can also choose a photo. For Georgian, select **Try a Georgian sign** to test recognition and translation without a camera. The example goes through the same reader as a photo. The app includes Georgian recognition and a small set of Georgian signs in Russian and English. For other text, use **Translators** to install and select a translator for this direction. Other scripts use Vision or an installed [OCR package](NOTICES.md#alphabets).
+
+The app places a translation over the line it read. It leaves the original visible if there is no result. Select **Original** to hide all translations. Tap **Freeze** to stop capture and read the current frame again. Pinch or use **Zoom**, then drag the image. Zoom changes only the display. Tap **Resume** to start a new capture. The app processes up to 16 lines in a live frame and 64 in a still image. Move closer to read a section of a dense menu or timetable.
+
+The list below the image shows both texts at the selected text size. Tap a line to stop the camera and check the source, possible changes to numbers or instructions, the translator and any intermediate English. Open **Translate** to edit the recognized text. Both recognition and translation can be wrong. Compare times, prices and warnings with the original. Movement, glare and small changes to a sign can leave a label in the wrong place. Freeze the image before you use the result.
+
+Recognition and translation run on the iPhone. The camera supplies only video frames. The app drops old frames, checks for image changes before it displays results and discards the image and text on exit or when the app enters the background. The camera tool does not save photos or add them to the plan.
+
 ## Compare translations
 
 Open **Compare with the original** from a result, a document paragraph, a notice, a conversation or a time-coded caption. Read the source and the result together. Choose another installed translator or translate the first result back. The star marks the preferred available translator. A comparison starts only when you select the engine. For two stages, compare the English text with both the source and the final result. The two routes through Tbilisi AI Lab share the same first step. A repeated error can make the results agree.

@@ -20,7 +20,8 @@ if [[ "$phase" != build ]]; then
     remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
         InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
-        ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport)
+        ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport
+        CameraTranslationFlowTests)
     urgent=(AccessTests/testWeatherFromLockedScreen AccessTests/testDisasterShortcutsWhileLocked
         AccessTests/testUrgentBeforeSetup AccessTests/testUrgentGuides AccessTests/testInstructionsFitInLandscape)
     topics=(SearchFlowTests/testTopicLabelsInAllInterfaceLanguages SearchFlowTests/testOutdoorTopicsFromUrgentAccess
@@ -37,7 +38,7 @@ if [[ "$phase" != build ]]; then
     plan=(InventoryFlowTests ExchangeFlowTests RecoveryFlowTests)
     home=(HomePlanFlowTests ChecklistFlowTests BelongingsFlowTests)
     family=(FamilyFlowTests)
-    tools=(SupplyFlowTests NoticeFlowTests QuakeFlowTests DepartureFlowTests
+    tools=(SupplyFlowTests NoticeFlowTests CameraTranslationFlowTests QuakeFlowTests DepartureFlowTests
         CalculatorFlowTests AlertFlowTests)
     water=(WaterFlowTests WaterCollectionFlowTests ContainerFlowTests)
     experience=(ExperienceFlowTests LeavingFlowTests)

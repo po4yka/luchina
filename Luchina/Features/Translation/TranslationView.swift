@@ -199,6 +199,7 @@ struct TranslationView: View {
                 .accessibilityIdentifier("translation.swap")
             }
             .pickerStyle(.navigationLink)
+            CameraTranslationLink(source: source, target: target)
             if source != target { TranslatorLink(source: source, target: target) }
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
