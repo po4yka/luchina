@@ -208,7 +208,7 @@ extension SceneDrawing {
         callerOnLand(phase(t, 0, 0.23), ice: true)
         let breath = coldBreath(min(1, t / 0.22)) * (1 - phase(t, 0.16, 0.22))
         let move = max(0, (t - 0.22) / 0.78)
-        iceLip(move, alternate: false, floating: alternate, breath: breath)
+        iceExit(move, floating: alternate, breath: breath)
         group(visible: alternate) { $0.backFloat(move, center: 0.814, yaw: -.pi / 2, scull: false, breath: breath) }
     }
 
@@ -468,15 +468,72 @@ extension SceneDrawing {
         immersionBreath(t, ice: true)
     }
 
-    mutating func iceLip(_ t: Float, alternate: Bool, floating: Bool = false, breath: Float = 0) {
-        let turn = phase(t, 0.024, 0.21)
-        let brace = phase(t, 0.198, 0.362)
-        let clear = alternate ? phase(t, 0.41, 0.714) : 0
-        let kick = alternate ? 0 : phase(t, 0.374, 0.645)
-        let move = alternate ? 0 : phase(t, 0.588, 0.984)
-        let drift = alternate ? phase(t, 0.727, 0.989) : 0
-        let breakOff = alternate ? phase(t, 0.356, 0.423) : 0
-        let edge = -0.562 * breakOff
+    mutating func iceLip(_ t: Float, alternate: Bool) {
+        let clear = alternate ? phase(t, 0.41, 0.714) : 0, sink = alternate ? phase(t, 0.356, 0.423) : 0
+        iceShelf(t, clear: clear, sink: sink)
+        var person = (alternate ? Self.pushingIce : Self.leavingWater).at(t)
+        let kick = alternate ? 0 : phase(t, 0.374, 0.43) * (1 - phase(t, 0.6, 0.7)), afloat = alternate ? 1 : 1 - phase(t, 0.33, 0.4)
+        for side in BodyPose.Side.allCases {
+            let beat = side.sign * (0.1 * kick * sin(46 * t) + 0.035 * afloat * sin(17 * t))
+            person.pose[foot: side].ankle += CPRPoses.yaw(-.pi / 2).act([0, beat * kick, beat * (1 - kick)]) * person.scale
+        }
+        self.person(person)
+        for side in BodyPose.Side.allCases {
+            let ankle = person.pose[foot: side].ankle, wrist = person.pose[side].wrist
+            group(visible: kick > 0.1) { $0.rescueRipple([ankle.x, 0, ankle.z], 0.5 + 0.5 * sin(46 * t) * side.sign, radius: 0.169) }
+            let near = 1 - phase(wrist.y, 0.18, 0.3), edge: Float = alternate && t > 0.4 ? -0.562 : 0
+            contact([wrist.x - 0.03, 0.13, wrist.z], width: 0.34, depth: 0.2, strength: wrist.x < edge ? 0.5 * near : 0)
+        }
+        let chest = person.joints.position("spine01"), hips = person.pose.hips
+        contact([(chest.x + hips.x) / 2, 0.13, 0], width: 1.1, depth: 0.6, strength: alternate ? 0 : 0.5 * phase(t, 0.62, 0.82))
+        group(visible: hips.y < 0.1) { $0.rescueRipple([max(0.3, chest.x), 0, 0], t, radius: 0.36) }
+    }
+
+    private static func swimmer(_ x: Float, _ height: Float, pitch: Float, yaw: Float = -.pi / 2, chest: Float = 0, look: Float = 0.1, bend: Float = 0.2,
+                                hands: (left: V3, right: V3), flat: Float) -> ScenePerson {
+        let scale: Float = 1.2, front = CPRPoses.yaw(yaw)
+        var pose = BodyPose.stretched(CPRPoses.tilt(pitch), hips: [0, height / scale, 0], look: CPRPoses.tilt(look), bend: bend, spread: 0.07)
+        pose.chest = CPRPoses.tilt(pitch - chest)
+        var person = ScenePerson(.helper, pose, at: [x, 0, 0], yaw: yaw, scale: scale, gear: [.jacket: .teal, .hat: .amber], expression: .attention)
+        for side in BodyPose.Side.allCases {
+            person.touch(side, side == .left ? hands.left : hands.right, fingers: front.act([-0.25 * side.sign * flat, 0, 1]), palm: [0, -1, 0],
+                         elbow: front.act([side.sign, -0.25, -0.3 - 0.3 * flat]), curl: BodyPose.softHand * (1 - 0.6 * flat))
+        }
+        return person
+    }
+
+    private static let turning: [(Float, ScenePerson)] = [
+        (0, swimmer(0.3, -0.56, pitch: 0.06, yaw: -0.123, hands: ([0.72, -0.07, 0.3], [-0.08, -0.07, 0.34]), flat: 0)),
+        (0.024, swimmer(0.3, -0.56, pitch: 0.06, yaw: -0.123, hands: ([0.72, -0.07, 0.3], [-0.08, -0.07, 0.34]), flat: 0)),
+        (0.2, swimmer(0.33, -0.56, pitch: 0.1, hands: ([0.02, -0.05, 0.4], [0.02, -0.05, -0.4]), flat: 0)),
+        (0.28, swimmer(0.33, -0.48, pitch: 0.18, hands: ([-0.16, 0.24, 0.3], [-0.16, 0.24, -0.3]), flat: 0.5)),
+        (0.362, swimmer(0.34, -0.36, pitch: 0.34, hands: ([-0.3, 0.13, 0.23], [-0.3, 0.13, -0.23]), flat: 1))
+    ]
+
+    private static let leavingWater: PersonMove = {
+        let flat = { (x: Float, height: Float, left: Float, right: Float) in
+            swimmer(x, height, pitch: 1.5, chest: 0.22, look: 0.75, bend: 0.04, hands: ([left, 0.13, 0.27], [right, 0.13, -0.27]), flat: 1)
+        }
+        return PersonMove(turning + [
+            (0.5, swimmer(0.48, -0.08, pitch: 1.1, chest: 0.2, look: 0.5, hands: ([-0.3, 0.13, 0.23], [-0.3, 0.13, -0.23]), flat: 1)),
+            (0.6, flat(0.38, 0.12, -0.3, -0.3)),
+            (0.68, flat(0.1, 0.25, -0.92, -0.3)),
+            (0.75, flat(-0.28, 0.258, -0.92, -1.28)),
+            (0.82, flat(-0.66, 0.258, -1.66, -1.28)),
+            (0.89, flat(-1.04, 0.258, -1.66, -2.02)),
+            (0.96, flat(-1.38, 0.258, -2.34, -2.02)),
+            (1, flat(-1.46, 0.258, -2.34, -2.3))
+        ])
+    }()
+
+    private static let pushingIce = PersonMove(turning + [
+        (0.423, swimmer(0.33, -0.54, pitch: 0.16, hands: ([-0.16, 0.056, 0.2], [-0.16, 0.056, -0.2]), flat: 0.6)),
+        (0.714, swimmer(0.28, -0.54, pitch: 0.16, hands: ([-0.06, 0.056, 0.7], [-0.06, 0.056, -0.7]), flat: 0)),
+        (0.84, swimmer(0.02, -0.54, pitch: 0.24, hands: ([-0.42, 0.06, 0.34], [-0.42, 0.06, -0.34]), flat: 0)),
+        (0.989, swimmer(-0.16, -0.5, pitch: 0.3, hands: ([-0.78, 0.13, 0.23], [-0.78, 0.13, -0.23]), flat: 1))
+    ], lift: 0.12)
+
+    private mutating func iceShelf(_ t: Float, clear: Float, sink: Float) {
         rescueWater(-0.562, 2.43, depth: 2.552, ice: true, t: t)
         box([-1.792, 0.018, 0], [2.46, 0.174, 2.99], .sky, radius: 0.036)
         box([-1.792, 0.114, 0], [2.46, 0.031, 2.99], .porcelain, radius: 0.014)
@@ -485,36 +542,34 @@ extension SceneDrawing {
             ball(track, [0.271, 0.011, 0.132], .silver)
             ball(track - [0.186, 0, 0], [0.094, 0.01, 0.118], .silver)
         }
-        let pitch = 0.114 + 1.415 * kick
-        let chest = V3(0.325 - 0.33 * kick - 1.995 * move - 0.388 * drift,
-                       0.072 + 0.137 * brace + 0.148 * kick - 0.139 * breakOff, 0)
-        let body = RescuePose(chest, yaw: -0.123 - 1.448 * turn, pitch: pitch, gaze: -0.09 + 0.593 * kick)
-        group(visible: !floating) { $0.rescueTorso(body, breathing: breath) }
         for side: Float in [-1, 1] {
-            let piece = V3(-0.281 - 0.052 * clear, 0.051 - 0.073 * breakOff, side * (0.341 + 0.64 * clear))
+            let piece = V3(-0.281 - 0.052 * clear, 0.051 - 0.073 * sink, side * (0.341 + 0.64 * clear))
             let tilt = simd_quatf(angle: side * 0.337 * clear, axis: surfaceUp)
             box(piece, [0.562, 0.156, 0.681], .porcelain, radius: 0.024, rotation: tilt)
             box(piece + [0.247, -0.044, 0], [0.052, 0.077, 0.61], .sky, radius: 0.017, rotation: tilt)
-            let rest = body.point(side * 0.563, -0.181, 0.112)
-            let support = V3(-0.253 - 1.952 * move + 0.208 * clear - 0.31 * drift,
-                             0.18 - 0.083 * breakOff, side * (0.352 + 0.538 * clear - 0.331 * drift))
+        }
+    }
+
+    mutating func iceExit(_ t: Float, floating: Bool, breath: Float) {
+        iceShelf(t, clear: 0, sink: 0)
+        let turn = phase(t, 0.024, 0.21), brace = phase(t, 0.198, 0.362), kick = phase(t, 0.374, 0.645), move = phase(t, 0.588, 0.984)
+        let chest = V3(0.325 - 0.33 * kick - 1.995 * move, 0.072 + 0.137 * brace + 0.148 * kick, 0)
+        let body = RescuePose(chest, yaw: -0.123 - 1.448 * turn, pitch: 0.114 + 1.415 * kick, gaze: -0.09 + 0.593 * kick)
+        group(visible: !floating) { $0.rescueTorso(body, breathing: breath) }
+        for side: Float in [-1, 1] {
+            let rest = body.point(side * 0.563, -0.181, 0.112), support = V3(-0.253 - 1.952 * move, 0.18, side * 0.352)
             let wrist = rest + (support - rest) * brace + surfaceUp * (0.273 * sin(.pi * brace))
             group(visible: !floating) { d in
-                d.rescueArm(body, side, wrist: wrist, pole: [0, 0.112, side],
-                            along: [-1, 0, side * 0.34 * clear], palm: -surfaceUp, curl: 0.02)
+                d.rescueArm(body, side, wrist: wrist, pole: [0, 0.112, side], along: [-1, 0, 0], palm: -surfaceUp, curl: 0.02)
                 let beat = side * sin(t * 46) * sin(.pi * kick)
                 let ankle = d.rescueLeg(body, side, flex: 0.229 * (1 - kick) + 0.295 * beat,
-                                        bend: 0.34 * (1 - kick) + 0.29 * abs(beat), spread: 0.044,
-                                        foot: 0.789 + 0.43 * kick)
-                d.group(visible: !alternate && kick > 0.41 && kick < 1) {
-                    $0.rescueRipple(ankle, abs(beat), radius: 0.169)
-                }
+                                        bend: 0.34 * (1 - kick) + 0.29 * abs(beat), spread: 0.044, foot: 0.789 + 0.43 * kick)
+                d.group(visible: kick > 0.41 && kick < 1) { $0.rescueRipple(ankle, abs(beat), radius: 0.169) }
             }
-            contact([wrist.x, 0.13, wrist.z], width: 0.465, depth: 0.244,
-                    strength: floating ? 0 : 0.51 * brace * (1 - breakOff))
+            contact([wrist.x, 0.13, wrist.z], width: 0.465, depth: 0.244, strength: floating ? 0 : 0.51 * brace)
         }
         contact([chest.x + 0.208, 0.13, 0], width: 1.169, depth: 0.743, strength: floating ? 0 : 0.491 * move)
-        group(visible: !floating && move < 0.62) { $0.rescueRipple([max(edge + 0.315, chest.x), 0, 0], t, radius: 0.36) }
+        group(visible: !floating && move < 0.62) { $0.rescueRipple([max(0.315, chest.x), 0, 0], t, radius: 0.36) }
     }
 
     mutating func iceRoll(_ t: Float) {

@@ -8,13 +8,38 @@ private let band = SceneProfile([
 
 extension SceneDrawing {
     mutating func bleedContact(_ t: Float) {
-        restingArm()
-        handOnArm(t, dressing: false)
+        box([-0.069, 0.032, 0], [1.251, 0.064, 0.698], .slate, radius: 0.025)
+        contact([-0.069, 0, 0], width: 1.49, depth: 0.854)
+        contact([-0.073, 0.065, 0], width: 1.164, depth: 0.3)
+        let scale: Float = 2.3, wound = V3(-0.229, 0.23, 0)
+        func arm(_ look: ScenePerson.Look, _ side: BodyPose.Side, shirt: SceneTint? = nil) -> ScenePerson {
+            var person = ScenePerson(look, .stand(), scale: scale, shirt: shirt)
+            person.sides = [side]
+            return person
+        }
+        var hurt = arm(.arms, .left)
+        hurt.touch(.left, [0.297, 0.088, 0], fingers: [1, 0.03, 0], palm: [0, -1, 0], curl: SIMD8(repeating: 0.04))
+        hurt.forearm(.left, from: [-1, 0.07, 0])
+        person(hurt)
+        let elbow = hurt.joints.position("lowerarm01_L")
+        rod(elbow - [0.12, 0, 0], elbow + [0.04, 0, 0], radius: 0.13, .blue)
+        rod(elbow + [0.028, 0, 0], elbow + [0.05, 0, 0], radius: 0.132, .fabric)
+        cylinder(wound, radius: 0.036, height: 0.016, .amber, rotation: simd_quatf(angle: -0.13, axis: [0, 0, 1]))
+        for side: Float in [-1, 1] {
+            box([wound.x, 0.069, side * 0.2], [0.042, 0.009, 0.072], .gold, radius: 0.004)
+        }
+        let reach = phase(t, 0, 0.62), press = phase(t, 0.56, 0.84)
+        let palm = wound + V3(0.06, 0.32, -0.16) * (1 - reach) + V3(0, 0.022 - 0.022 * press, 0)
+        var helper = arm(.helperArms, .right, shirt: .teal)
+        helper.touch(.right, palm, fingers: [0.1, -0.12 * reach, 1], palm: [0, -1, -0.1], curl: BodyPose.softHand * (1 + 0.9 * press))
+        helper.forearm(.right, from: [-0.12, 0.62 + 0.12 * press, -1])
+        person(helper)
+        contact([wound.x, wound.y, 0], width: 0.19, depth: 0.237, strength: 0.15 * reach + 0.25 * press)
     }
 
     mutating func clothContact(_ t: Float) {
         restingArm()
-        handOnArm(t, dressing: true)
+        handOnArm(t)
     }
 
     mutating func clearWrist(_ t: Float) {
@@ -110,22 +135,20 @@ private extension SceneDrawing {
         limb([0.2, 0.145, -0.101], [0.258, 0.128, -0.126], width: 0.041, overlap: 0.029, profile: .knuckle, tint: .skin)
     }
 
-    mutating func handOnArm(_ t: Float, dressing: Bool) {
+    mutating func handOnArm(_ t: Float) {
         let center = V3(-0.229, 0.254, 0)
         cylinder(center, radius: 0.036, height: 0.009, .amber)
         for side: Float in [-1, 1] {
             box([center.x, 0.069, side * 0.162], [0.042, 0.009, 0.072], .gold, radius: 0.004)
         }
-        let settle = phase(t, 0, dressing ? 0.47 : 0.66)
-        let press = phase(t, dressing ? 0.49 : 0, 0.82)
-        if dressing {
-            let cloth = center + V3(0, 0.022 + 0.121 * (1 - settle), 0)
-            box(cloth, [0.181, 0.035, 0.189], .porcelain, radius: 0.014)
-            for side: Float in [-1, 1] {
-                box(cloth + [0.075 * side, 0, 0], [0.01, 0.036, 0.174], .sky, radius: 0.004)
-            }
+        let settle = phase(t, 0, 0.47)
+        let press = phase(t, 0.49, 0.82)
+        let cloth = center + V3(0, 0.022 + 0.121 * (1 - settle), 0)
+        box(cloth, [0.181, 0.035, 0.189], .porcelain, radius: 0.014)
+        for side: Float in [-1, 1] {
+            box(cloth + [0.075 * side, 0, 0], [0.01, 0.036, 0.174], .sky, radius: 0.004)
         }
-        let target = dressing ? V3(-0.069, 0.2615, 0) : center + [0, 0.0385, 0]
+        let target = V3(-0.069, 0.2615, 0)
         let palm = target + V3(0.115, 0.217, 0) * (1 - press)
         let wrist = palm + V3(0, 0, -0.049)
         let elbow = wrist + V3(0, 0.185, -0.321)

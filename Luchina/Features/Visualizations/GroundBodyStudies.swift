@@ -402,16 +402,17 @@ extension SceneDrawing {
             pose.rightFoot = BodyPose.stand().rightFoot
             pose.rightFoot.ankle.z = 0.36
             pose.tuck(.left)
-            pose.left = .init(wrist: [0.02, 0.6, 0.33], fingers: [-0.75, -0.25, 0.6], palm: [-0.1, -1, 0], elbow: [1, -0.2, -0.3], curl: BodyPose.softHand, thumb: 0.4)
+            pose.left = .init(wrist: [0.07, 0.585, 0.46], fingers: [-1, -0.2, 0.2], palm: [-0.15, -1, 0], elbow: [1, -0.1, -0.2], curl: BodyPose.softHand, thumb: 0.4)
             return pose
         }
         let floor = V3(0.06, 0, -0.06), seat = V3(-0.6, 0, 0.188), ahead = V3(0.1, 1.1, 2), bar = rail
-        var risen = BodyPose.stand(lean: 0.22)
-        risen.hips.z = 0.29
+        var risen = BodyPose.stand(lean: 0.34)
+        risen.hips = [-0.03, 0.865, 0.27]
         for side in BodyPose.Side.allCases { risen[foot: side].ankle.z = 0.36 }
-        var turned = BodyPose.stand(lean: 0.1), lowered = BodyPose.sit(0.601 / ScenePerson.roomScale, lean: 0.2)
+        var turned = BodyPose.stand(lean: 0.36), lowered = BodyPose.sit(0.601 / ScenePerson.roomScale, lean: 0.2)
         for side in BodyPose.Side.allCases { turned[foot: side] = lowered[foot: side] }
-        turned.hips.z = 0.36
+        turned.hips = [-0.07, 0.82, 0.3]
+        turned.chest = simd_quatf(angle: 0.1, axis: [0, 0, 1]) * turned.chest
         turned.hang()
         var opening = turned
         opening.rightFoot = risen.rightFoot
@@ -425,13 +426,14 @@ extension SceneDrawing {
         turning.pose.rightFoot = up.pose.rightFoot
         turning.pose.hips = simd_mix(turning.pose.hips, up.pose.hips, V3(repeating: 0.5))
         turning.pose.pelvis = CPRPoses.yaw(0.9)
-        turning.pose.chest = CPRPoses.yaw(0.8) * CPRPoses.tilt(0.1)
+        turning.pose.chest = CPRPoses.yaw(0.8) * CPRPoses.tilt(0.36)
         var rested = ScenePerson(.older, lowered, at: seat, yaw: .pi / 2, shirt: .blue)
         rested.pose.gaze = [2, 1.3, 0.3]
         rested.pose.right.elbow = [-1, -0.6, 0.1]
         var leaving = rested
         leaving.pose.right = still(bent, seat, yaw: .pi / 2, rail: 1, gaze: bar).pose.right
-        leaving.pose.right.wrist += [0.12, 0.12, -0.14]
+        leaving.pose.right.wrist += [0.12, 0.05, -0.1]
+        leaving.pose.right.fingers = [0.9, -0.3, 0.3]
         return PersonMove([
             (0, still(.allFours(), floor, rail: 0, gaze: [0, 0, 1])),
             (0.15, still(.kneel(lean: 0.3), floor, rail: 0, gaze: bar)),

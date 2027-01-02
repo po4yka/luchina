@@ -23,6 +23,30 @@ extension ScenePerson {
                                  elbow: elbow ?? pose[side].elbow, curl: BodyPose.closedHand, thumb: 0.9)
         pose[side] = .mix(pose[side], hand, amount)
     }
+
+    mutating func forearm(_ side: BodyPose.Side, from way: V3) {
+        let back = simd_normalize(way), wrist = pose[side].wrist, level = V3(back.x, 0, back.z)
+        let front = simd_length(level) > 0.05 ? -simd_normalize(level) : pose[side].fingers
+        let elbow = wrist + back * 0.262 * scale, shoulder = elbow + simd_normalize(V3(0, 1, 0) - 0.3 * front) * 0.255 * scale
+        let turn = CPRPoses.yaw(atan2(front.x, front.z))
+        (pose.pelvis, pose.chest, pose.head) = (turn, turn, turn)
+        pose[side].elbow = elbow - (shoulder + wrist) / 2
+        for _ in 0 ..< 3 { pose.hips += shoulder - joints.position("upperarm01" + side.suffix) }
+    }
+
+    mutating func cup(_ side: BodyPose.Side, amount: Float = 1) {
+        let joints = joints, front = joints.turn("head"), out = side.sign
+        touch(side, joints.position("head") + front.act(V3(0.06 * out, -0.075, 0.15) * scale), fingers: front.act([-0.1 * out, 1, 0.75]),
+              palm: front.act([-out, 0, 0.35]), elbow: front.act([out, -1, 0.1]), amount: amount)
+    }
+}
+
+private extension BodyPose.Foot {
+    var lowest: Float {
+        let sole = BodyPose.toeJoint.y + BodyPose.ankleHeight, bend = CPRPoses.tilt(-toes)
+        let toes = [V3(0, -sole, 0), [0, -sole, 0.055]].map { BodyPose.toeJoint + bend.act($0) }
+        return (toes + [BodyPose.heel]).map { turn.act($0).y }.min() ?? 0
+    }
 }
 
 extension BodyPose {
@@ -30,6 +54,7 @@ extension BodyPose {
     static let looseHand = SIMD8<Float>(0.2, 0.34, 0.4, 0.44, 0.48, 0, 0, 0)
     static let closedHand = SIMD8<Float>(0.65, 1.15, 1.2, 1.2, 1.2, 0, 0, 0)
     static let ankleHeight: Float = 0.094
+    static let toeJoint = V3(0, -0.049, 0.147), heel = V3(0, -ankleHeight, -0.065)
 
     mutating func hang(_ swing: SIMD2<Float> = .zero) {
         let joints = BodyJoints(self, rig: .adult)
@@ -85,9 +110,8 @@ extension BodyPose {
     }
 
     mutating func tuck(_ side: Side, pitch: Float = 1.15) {
-        let ball = CPRPoses.tilt(pitch).act([0, -Self.ankleHeight, 0.125])
         self[foot: side].turn = CPRPoses.tilt(pitch)
-        self[foot: side].ankle.y = -ball.y
+        self[foot: side].ankle.y = Self.ankleHeight + Self.toeJoint.y - CPRPoses.tilt(pitch).act(Self.toeJoint).y
         self[foot: side].toes = pitch
     }
 
@@ -99,7 +123,7 @@ extension BodyPose {
         let joints = BodyJoints(pose, rig: .adult)
         for side in Side.allCases {
             let shoulder = joints.position("upperarm01" + side.suffix)
-            pose[side] = Hand(wrist: [shoulder.x + 0.01 * side.sign, 0.03, shoulder.z + 0.05], fingers: [0.12 * side.sign, -0.05, 1], palm: [0, -1, 0],
+            pose[side] = Hand(wrist: [shoulder.x + 0.01 * side.sign, 0.045, shoulder.z + 0.05], fingers: [0.12 * side.sign, 0, 1], palm: [0, -1, 0],
                               elbow: [0.5 * side.sign, 0, -1], curl: SIMD8(repeating: 0.02), spread: 0.08, thumb: 0.5)
         }
         return pose
@@ -119,7 +143,7 @@ extension BodyPose {
         return pose
     }
 
-    static func through(_ frames: [(time: Float, pose: Self)], at time: Float, lift: Float = 0.3) -> Self {
+    static func through(_ frames: [(time: Float, pose: Self)], at time: Float, lift: Float = 0.3, scale: Float = 1) -> Self {
         guard let first = frames.first, let last = frames.last, time > first.time else { return frames[0].pose }
         guard time < last.time, let next = frames.firstIndex(where: { $0.time >= time }) else { return last.pose }
         let (from, to) = (frames[next - 1], frames[next]), span = to.time - from.time, part = (time - from.time) / span
@@ -145,8 +169,9 @@ extension BodyPose {
         (pose.pelvis, pose.chest, pose.head) = (flow(\.pelvis), flow(\.chest), flow(\.head))
         for side in Side.allCases {
             let step = simd_distance(from.pose[foot: side].ankle, to.pose[foot: side].ankle), reach = simd_distance(from.pose[side].wrist, to.pose[side].wrist)
-            pose[foot: side].ankle.y += min(0.08, lift * step) * sin(.pi * eased)
-            pose[side].wrist.y += min(0.06, lift * reach) * sin(.pi * eased)
+            let drop = { (foot: Foot) in foot.lowest * scale }, start = from.pose[foot: side], end = to.pose[foot: side]
+            pose[foot: side].ankle.y = simd_mix(start.ankle.y + drop(start), end.ankle.y + drop(end), eased) - drop(pose[foot: side]) + min(0.08, lift * step) * sin(.pi * eased)
+            pose[side].wrist.y += min(0.06, lift * max(0, reach - 0.12)) * sin(.pi * eased)
         }
         return pose
     }
@@ -154,16 +179,18 @@ extension BodyPose {
 
 struct PersonMove {
     let person: ScenePerson
+    let lift: Float
     let frames: [(time: Float, pose: BodyPose)]
 
-    init(_ frames: [(Float, ScenePerson)]) {
+    init(_ frames: [(Float, ScenePerson)], lift: Float = 0.3) {
+        self.lift = lift
         person = frames[0].1
         self.frames = frames.map { ($0.0, $0.1.pose) }
     }
 
     func at(_ time: Float) -> ScenePerson {
         var person = person
-        person.pose = .through(frames, at: time)
+        person.pose = .through(frames, at: time, lift: lift, scale: person.scale)
         return person
     }
 }
@@ -175,15 +202,13 @@ struct Walk {
     var width: Float = 0.085
     var clearance: Float = 0.05
 
-    private static let ball = V3(0, -BodyPose.ankleHeight, 0.125), heel = V3(0, -BodyPose.ankleHeight, -0.045)
-
     private func turn(_ pitch: Float, _ side: BodyPose.Side) -> simd_quatf { CPRPoses.yaw(0.09 * side.sign) * CPRPoses.tilt(pitch) }
 
     private func foot(_ side: BodyPose.Side, _ beat: Float) -> BodyPose.Foot {
         let length = distance / Float(steps), moves = { (step: Int) in step.isMultiple(of: 2) == (side == lead) }
         func place(_ landed: Int) -> V3 { [width * side.sign, BodyPose.ankleHeight, landed < 0 ? 0 : min(distance, Float(landed + 1) * length)] }
         func rolled(_ place: V3, _ pitch: Float) -> V3 {
-            let pivot = pitch > 0 ? Self.ball : Self.heel
+            let pivot = pitch > 0 ? BodyPose.toeJoint : BodyPose.heel
             return place + turn(0, side).act(pivot) - turn(pitch, side).act(pivot)
         }
         let step = min(steps, max(0, Int(beat))), part = beat - Float(step)

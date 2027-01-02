@@ -26,10 +26,11 @@ struct ScenePerson {
     enum Look: String {
         case patient, child, infant, helper, second
         case choking
-        case older, arms
+        case older, arms, helperArms
 
-        var isPatient: Bool { ![.helper, .second, .older].contains(self) }
-        var file: String { self == .patient ? "adult" : self == .choking ? "second" : rawValue }
+        var isPatient: Bool { ![.helper, .second, .older, .helperArms].contains(self) }
+        var isArms: Bool { self == .arms || self == .helperArms }
+        var file: String { self == .patient ? "adult" : self == .choking ? "second" : isArms ? "arms" : rawValue }
         var rig: BodyRig { self == .child ? .child : self == .infant ? .infant : .adult }
     }
 
@@ -50,7 +51,7 @@ struct ScenePerson {
     var bareChest = false
 
     var shown: Set<String>? {
-        look == .arms ? Set(sides.flatMap { $0 == .left ? ["ArmLeft", "SleeveLeft"] : ["ArmRight", "SleeveRight"] }) : nil
+        look.isArms ? Set(sides.flatMap { side in [shirt == nil ? nil : "Sleeve", "Arm"].compactMap { $0.map { $0 + (side == .left ? "Left" : "Right") } } }) : nil
     }
     var rig: BodyRig { look.rig.scaled(by: scale) }
     var joints: BodyJoints { BodyJoints(pose, rig: rig) }
@@ -74,7 +75,7 @@ extension SceneDrawing {
         var boxes: [(center: V3, half: Float)] {
             let scale = person.rig.scale
             return Self.extent.filter { name in
-                person.look != .arms || person.sides.contains { name.hasSuffix($0.suffix) && ["lowerarm01", "wrist", "finger3-3"].contains(String(name.dropLast(2))) }
+                !person.look.isArms || person.sides.contains { name.hasSuffix($0.suffix) && ["lowerarm01", "wrist", "finger3-3"].contains(String(name.dropLast(2))) }
             }.map { name in
                 (joints.position(name), scale * (name == "head" ? 0.17 : name == "spine01" || name == "root" ? 0.15 : 0.05))
             }
@@ -466,7 +467,7 @@ extension SceneStage {
 
 extension ScenePerson {
     mutating func live(_ clock: Float, own: Float) {
-        guard look != .arms, !look.isPatient || eyesClosed == 0 else { return }
+        guard !look.isArms, !look.isPatient || eyesClosed == 0 else { return }
         let blink = (clock + own * 1.7).truncatingRemainder(dividingBy: 4.6)
         eyesClosed = max(eyesClosed, max(0, 1 - abs(blink - 0.08) / 0.08))
         guard !look.isPatient else { return }
