@@ -270,7 +270,7 @@ On 1 January 2027, Claude Opus 5.6 and OpenAI gpt-6.3-astra compared the six car
 
 Each step in the register has a model or a recorded **Text first** decision. No plans remain. A step gets a plan only if the reader must see a contact, a barrier, a flow or two physical states. Lists, calls, menus, symptoms and local decisions use the text. If a check fails during construction, change the record to **Text first** and give the reason.
 
-The gas and heating update aligns `after-earthquake`, `gas-cylinder` and `gas-smell` with their guide steps. The two movements in `after-earthquake` remain on steps 4 and 5. The instructions about a possible leak stay in the text.
+The gas and heating update aligns `after-earthquake`, `gas-cylinder` and `gas-smell` with their guide steps. The two movements in `after-earthquake` remain on steps 4 and 5. The instructions about a possible leak stay in the text. Of the 24 steps in the three guides, four have a model. The other 20 steps depend on conditions, calls, limits or official clearance, and a model adds nothing to that text. Do not draw a layer of gas for step 4 of `gas-cylinder`. A clear cellar in the same view can look safe.
 
 ## Power outage
 

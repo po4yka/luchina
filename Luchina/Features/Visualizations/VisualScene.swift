@@ -1542,7 +1542,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .cylinderHeat: app.text("Fire near a cylinder", table: "Visualizations")
         case .stairwellExit: app.text("Closed door", table: "Visualizations")
         case .detectorExit: app.text("Unknown alarm", table: "Visualizations")
-        case .alarmCheck: app.text("Alarm button", table: "Visualizations")
+        case .alarmCheck: app.text("Alarm test", table: "Visualizations")
         case .generatorExhaust: app.text("Generator outdoors", table: "Visualizations")
         case .boilerSoot: app.text("Soot", table: "Visualizations")
         case .uprightBottle: app.text("Upright cylinder", table: "Visualizations")
