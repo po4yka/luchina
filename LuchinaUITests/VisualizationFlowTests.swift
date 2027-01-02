@@ -510,10 +510,14 @@ import XCTest
     }
 
     func testEachStepOpensItsOwnPausedModel() {
-        for (id, query, titles) in [
+        // DIAGNOSTIC. Not for main.
+        let environment = ProcessInfo.processInfo.environment
+        app.launchEnvironment["SCENE_VARIANT"] = environment["SCENE_VARIANT"] ?? "full"
+        let guides = [
             ("meeting-point", "meeting point", ["Meeting points", "Check-in time", "Plan copies"]),
             ("share-status", "share your status", ["Local status", "SMS draft", "Waiting for a reply"]),
-        ] {
+        ]
+        for (id, query, titles) in environment["SCENE_ORDER"] == "back" ? guides.reversed() : guides {
             launch("en-GE")
             openGuide(id, search: query)
             for title in titles {

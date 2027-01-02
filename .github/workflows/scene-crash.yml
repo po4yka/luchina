@@ -1,0 +1,68 @@
+# TEMPORARY. Delete this file before the merge. It runs the scene tests that crash on the runner and prints the crash reports.
+name: Scene crash
+on:
+  push:
+    branches: [fix/scene-crash]
+permissions:
+  contents: read
+concurrency:
+  group: scene-crash
+  cancel-in-progress: true
+jobs:
+  scenes:
+    runs-on: xcode-27
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Restore the Rust core
+        id: core
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .build/LuchinaCore.xcframework
+            .build/luchina_core.swift
+          key: core-xcode-27.3-${{ hashFiles('Core/**', 'rust-toolchain.toml', 'scripts/build-core.sh') }}
+      - name: Restore CoreKiwix
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .build/CoreKiwix.xcframework
+          key: corekiwix-xcode-27.3-${{ hashFiles('scripts/fetch-corekiwix.sh') }}
+      - name: Select Xcode
+        env:
+          CORE_IS_CACHED: ${{ steps.core.outputs.cache-hit == 'true' && '1' || '' }}
+        run: |
+          sysctl hw.memsize hw.ncpu; sw_vers
+          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_27.3*.app' | sort | head -1)
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          echo "CORE_IS_CACHED=$CORE_IS_CACHED" >> "$GITHUB_ENV"
+          brew install xcodegen
+          [ -n "$CORE_IS_CACHED" ] || rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      - name: Build while the simulator downloads
+        run: |
+          xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64 > "$RUNNER_TEMP/simulator.log" 2>&1 &
+          download=$!
+          xcodebuild -downloadComponent MetalToolchain
+          ./scripts/check-app.sh build > "$RUNNER_TEMP/build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+          wait "$download" || tail -5 "$RUNNER_TEMP/simulator.log"
+      - name: Repeat the test in a fresh simulator
+        run: |
+          id=$(xcrun simctl create 'Luchina CI' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3)
+          SECONDS=0
+          for round in 1 2 3 4 5 6 7 8 9 10; do
+            for setup in full:front noshadow:back full:back noshadow:front; do
+              [ "$SECONDS" -lt 6300 ] || break 2
+              xcrun simctl shutdown "$id" 2> /dev/null || true
+              xcrun simctl bootstatus "$id" -b > /dev/null
+              from=$(date '+%Y-%m-%d %H:%M:%S'); code=0
+              TEST_RUNNER_SCENE_VARIANT=${setup%:*} TEST_RUNNER_SCENE_ORDER=${setup#*:} xcodebuild test-without-building -project Luchina.xcodeproj -scheme Luchina \
+                -destination "platform=iOS Simulator,id=$id" -derivedDataPath .build/DerivedData -parallel-testing-enabled NO \
+                -only-testing:LuchinaUITests/VisualizationFlowTests/testEachStepOpensItsOwnPausedModel > "$RUNNER_TEMP/test.log" 2>&1 || code=$?
+              log show --start "$from" --style compact --predicate 'eventMessage CONTAINS "GPU Timeout" OR eventMessage CONTAINS "GPURestart" OR eventMessage CONTAINS "GPU Hang"' | grep -E 'SimMetalHost|GPURestart' | grep -v 'log run' > "$RUNNER_TEMP/gpu.txt" || true
+              xcrun simctl spawn "$id" log show --start "$from" --style compact --predicate 'subsystem == "scene.meter"' | grep METER > "$RUNNER_TEMP/meter.txt" || true
+              echo "== $round $setup exit $code gpu $(wc -l < "$RUNNER_TEMP/gpu.txt" | tr -d ' ') denied $(grep -c 'Deny submissions' "$RUNNER_TEMP/gpu.txt" || true) load $(sysctl -n vm.loadavg)"
+              { cut -c12-23 "$RUNNER_TEMP/gpu.txt" | sed 's/$/ GPU STOPPED/' | sort -u; sed -E 's/^[0-9-]+ ([0-9:.]+).*METER/\1/' "$RUNNER_TEMP/meter.txt"; } | sort | head -60
+              grep -E 'error: -' "$RUNNER_TEMP/test.log" | cut -c1-260 || true
+            done
+          done

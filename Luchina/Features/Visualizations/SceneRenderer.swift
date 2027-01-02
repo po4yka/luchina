@@ -1,3 +1,4 @@
+import os
 import RealityKit
 import simd
 import SwiftUI
@@ -811,6 +812,18 @@ extension VisualScene {
 
 /// One renderer per open example. The mesh library is needed only during construction.
 @MainActor final class SceneRenderer {
+    // DIAGNOSTIC. Not for main.
+    nonisolated static let variant = ProcessInfo.processInfo.environment["SCENE_VARIANT"] ?? "full"
+    private static let meter = Logger(subsystem: "scene.meter", category: "frames")
+    private var meterLife: EventSubscription?
+    private var frames = 0, span = 0.0, longest = 0.0, total = 0.0
+    private func measure(_ delta: Double) {
+        frames += 1; span += delta; total += delta; longest = max(longest, delta)
+        guard span >= 1 else { return }
+        let fps = Int(Double(frames) / span), worst = Int(longest * 1000)
+        if fps < 30 || worst > 300 { Self.meter.notice("METER slow \(String(describing: self.scene), privacy: .public) t=\(Int(self.total), privacy: .public) fps=\(fps, privacy: .public) longest_ms=\(worst, privacy: .public)") }
+        frames = 0; span = 0; longest = 0
+    }
     private let camera = Entity()
     private let model = Entity()
     private let scene: VisualScene
@@ -899,6 +912,10 @@ extension VisualScene {
                                  side: scene.story?.mirror == true ? -1 : 1) { content.add(light) }
         content.add(camera)
         content.add(model)
+        Self.meter.notice("METER start \(String(describing: self.scene), privacy: .public)")
+        meterLife = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in
+            MainActor.assumeIsolated { self?.measure(event.deltaTime) }
+        }
         guard scene.story != nil else { return }
         life = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in
             MainActor.assumeIsolated { self?.live(Float(event.deltaTime)) }
@@ -926,8 +943,10 @@ extension VisualScene {
         key.look(at: target, from: target + [-3.4 * side, 6.2, 3.2], relativeTo: nil)
         // One shadow map covers the whole motion, even when the camera moves.
         // A map wider than the scene has larger texels, so the edge of each shadow is soft.
+        if variant != "noshadow" {
         key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: size * 2.5),
                            depthBias: 1.5)
+        }
         let rim = PointLight()
         rim.position = target + [2.4 * side, 2.1, -2.7]
         rim.light.color = UIColor(red: 0.76, green: 0.88, blue: 1, alpha: 1)
