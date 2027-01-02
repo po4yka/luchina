@@ -44,7 +44,6 @@ extension NoticeReading {
 
 struct NoticeDocumentView: View {
     @Environment(\.appLocale) private var app
-    @Environment(Session.self) private var session
     let pdf: DocumentPDF
     var existing: FamilyDocument?
     var initial: NoticeReading?
@@ -55,8 +54,6 @@ struct NoticeDocumentView: View {
     @State private var progress = 0
     @State private var query = ""
     @State private var failure: String?
-    @State private var editing = false
-    @State private var updated = false
     @State private var scan = 0
     @State private var photo: CGImage?
     @State private var showing = false
@@ -74,7 +71,7 @@ struct NoticeDocumentView: View {
                     preview
                     options
                     controls(details)
-                    save(reading.withTranslation(details, app: app))
+                    ProtectNotice(pdf: pdf, existing: existing, value: reading.withTranslation(details, app: app), translating: details.isTranslating)
                     let current = reading.pages[page]
                     if current.partial {
                         Label(app.text("The app did not read all of the text", table: "Notice"), systemImage: "exclamationmark.triangle")
@@ -82,7 +79,7 @@ struct NoticeDocumentView: View {
                     if !current.blocks.isEmpty {
                         NoticeHighlights(blocks: current.blocks, page: page + 1) { index in
                             scroll.scrollTo(index, anchor: .center)
-                        }.id(page)
+                        }.id("page-\(page)")
                     } else { Text(app.text("No text found in this photo", table: "Notice")) }
                     paragraphs(reading, details)
                 } else {
@@ -110,11 +107,6 @@ struct NoticeDocumentView: View {
             await details?.translator.finishDownload { try await session.prepareTranslation() }
         }
         .sheet(isPresented: $showing) { if let photo { NoticePhoto(image: photo) } }
-        .sheet(isPresented: $editing) {
-            if session.household != nil, let reading, let details {
-                DocumentEditor(pdf: pdf, name: "", reading: reading.withTranslation(details, app: app))
-            }
-        }
         .onDisappear { details?.stopTranslation() }
     }
 
@@ -169,7 +161,6 @@ struct NoticeDocumentView: View {
                 details?.stopTranslation()
                 details = nil
                 reading = nil
-                updated = false
                 failure = nil
                 scan += 1
             }.disabled(!script.isEmpty && packages.installed[script] == nil).accessibilityIdentifier("document.ocr")
@@ -183,7 +174,6 @@ struct NoticeDocumentView: View {
                 details.stopTranslation()
                 self.details = NoticeDetails(details.text)
                 self.details?.language = code
-                updated = false
             })) {
                 Text(app.text("Not known", table: "Notice")).tag("")
                 let codes = Set(AppLanguage.allCases.map(\.rawValue) + [details.language]).subtracting([""])
@@ -194,29 +184,6 @@ struct NoticeDocumentView: View {
             if !details.language.isEmpty && details.language != app.language.rawValue {
                 NoticeTranslation(details: details, controlsOnly: true)
             }
-        }
-    }
-
-    private func save(_ value: NoticeReading) -> some View {
-        Section {
-            if session.household == nil {
-                UnlockTravel(title: app.text("Documents", table: "Documents"))
-            } else if !value.valid(for: pdf.pages) {
-                Text(app.text("The plan exceeds the backup limit. Remove a photo or shorten the text."))
-            } else {
-                Button(app.text("Save") + " · " + app.text("Documents", table: "Documents"), systemImage: "lock.doc") {
-                    if let existing {
-                        updated = session.update { plan in
-                            guard let index = plan.documents?.firstIndex(where: { $0.id == existing.id }) else { throw VaultError.corrupted }
-                            plan.documents?[index].reading = value
-                        }
-                    } else { editing = true }
-                }.disabled(details?.isTranslating == true).accessibilityIdentifier("document.protect")
-                if updated { Label(app.text("Documents", table: "Documents"), systemImage: "checkmark.circle") }
-                if let error = session.error { Text(app.text(error)) }
-            }
-        } footer: {
-            Text(app.text("Documents are encrypted on this iPhone. They are not in iPhone backups. A backup file from this app includes them.", table: "Documents"))
         }
     }
 

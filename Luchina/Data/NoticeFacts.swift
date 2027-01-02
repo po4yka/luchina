@@ -198,7 +198,7 @@ private struct Pattern {
         let particles = #"(?:(?:de|del|della|dei|delle|di|da|do|la|las|los|le|les|des|du|et|y|i|e|den|der|im|am)\s+|d['’]|l['’])*"#
         let romance = #"(?i:rue|avenue|av\.|boulevard|bd|place|quai|chemin|allée|impasse|route)"#
         return [
-            Pattern(#"(?i)(?<!\p{L})(?:[ა-ჰ]+\h+)?[ა-ჰ]+(?:ის|ძის|შვილის)\h+(?:ქუჩა(?:ზე)?|ქ\.|გამზირი|გამზირზე|მოედანი|შესახვევი)(?:\h*[,№]?\h*\d{1,4}[ა-ჰ]?)?"#),
+            Pattern(#"(?i)(?<!\p{L})(?:[ა-ჰ\-]+\h+)?[ა-ჰ\-]+(?:ის|ას|ეს|ოს|უს)\h+(?:ქუჩა(?:ზე)?|ქ\.|გამზირი|გამზირზე|მოედანი|შესახვევი)(?:\h*[,№]?\h*\d{1,4}[ა-ჰ]?)?"#),
             Pattern(#"(?<!\p{L})\#(cyrillic)\s*\#(name)(?:\s+\#(name)){0,3}?\#(house)\#(extra)"#),
             Pattern(#"(?<!\p{L})\#(cyrillic)\s*\p{Lu}[\p{L}’'\-]+(?:\s+\p{Lu}[\p{L}’'\-]+)?"#),
             Pattern(#"(?<!\p{L})\p{Lu}[\p{Ll}\-]+\s+\#(cyrillic)\#(house)\#(extra)"#),

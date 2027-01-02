@@ -9,15 +9,16 @@ struct TravelFact: Equatable, Sendable {
     let source: String
     let block: Int
     let uncertain: Bool
+    var settlement: String?
 
     var query: String? {
         switch kind {
-        case .address, .place: GeorgianNames.query(value)
+        case .address, .place: settlement ?? GeorgianNames.query(value)
         default: nil
         }
     }
 
-    static func extract(_ blocks: [NoticeBlock]) -> [Self] {
+    static func extract(_ blocks: [NoticeBlock], settlements: Set<String> = []) -> [Self] {
         var facts = [Self]()
         for (index, block) in blocks.enumerated() {
             if Task.isCancelled { break }
@@ -39,9 +40,15 @@ struct TravelFact: Equatable, Sendable {
                         add(kind, (line as NSString).substring(with: match.range), line)
                     }
                 }
-                for word in line.split(whereSeparator: { !$0.isLetter }) where GeorgianNames.known(String(word)) {
-                    add(.place, String(word), line)
+                for word in line.split(whereSeparator: { !$0.isLetter && $0 != "-" }) {
+                    let word = String(word)
+                    if let town = GeorgianNames.settlement(word, in: settlements) {
+                        facts.append(Self(kind: .place, value: word, source: line, block: index, uncertain: block.isUncertain, settlement: town))
+                    } else if GeorgianNames.known(word) {
+                        add(.place, word, line)
+                    }
                 }
+                if Task.isCancelled { return [] }
                 if line.contains(where: \.isUppercase) {
                     let tagger = NLTagger(tagSchemes: [.nameType])
                     tagger.string = line
@@ -61,7 +68,7 @@ struct TravelFact: Equatable, Sendable {
         let rules: [(Kind, String)] = [
             (.deadline, #"(?<!\p{L})(?:deadline|no later than|until|by(?=\h+\d)|крайний срок|не позднее|до(?=\h+\d)|ბოლო ვადა|არაუგვიანეს)(?!\p{L})[^\n;·]{0,48}|(?:\d{1,2}:\d{2}|\d{1,2}\h+[ა-ჰ]+?)-?მდე"#),
             (.amount, #"(?:[₾$€₽]\h*\d+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?\h*(?:₾|\$|€|₽|GEL|USD|EUR|ლარი|ლარის|лари|руб\.?|lari)(?!\p{L}))"#),
-            (.transport, #"(?<!\p{L})(?:bus|train|flight|route|gate|platform|exit|рейс|маршрут|выход|автобус|поезд|платформ[аы]|путь|ბაქანი|ბაქნიდან|გასასვლელი|ავტობუსი|რეისი|მარშრუტი|მატარებელი)\h*[:№#-]?\h*[a-zа-яა-ჰ]{0,3}\h*\d{1,6}[\p{L}]?(?![\d:])"#),
+            (.transport, #"(?<!\p{L})(?:bus|train|flight|route|gate|platform|exit|рейс|маршрут|выход|автобус|поезд|платформ[аы]|путь|ბაქანი|ბაქნიდან|გასასვლელი|ავტობუსი|რეისი|მარშრუტი|მატარებელი)\h*[-:№#]?\h*[a-zа-яა-ჰ]{0,3}\h*\d{1,6}[\p{L}]?(?![\d:])"#),
             (.restriction, #"(?<!\p{L})(?:no|not|never|cannot|don['’]t|prohibited|closed|не|нет|нельзя|запрещен[оаы]?|закрыт[аоы]?|ნუ|არ|ვერ|აკრძალულია|დაკეტილია)(?!\p{L})[^.!?;·\n]{0,64}"#),
             (.name, #"(?<!\p{L})(?:სახელი|გვარი|name|имя|фамилия)\h*:\h*\p{L}+(?:\h+\p{L}+){0,2}"#),
             (.place, #"(?<!\p{L})(?:[ა-ჰ]+\h+){1,2}(?:სადგური|აეროპორტი|საავადმყოფო|მოედანი)(?!\p{L})"#)
@@ -86,6 +93,17 @@ enum GeorgianNames {
         ["სტეფანწმინდა", "სტეფანწმინდაში", "stepantsminda", "степанцминда"]
     ]
     private static let aliases = Dictionary(uniqueKeysWithValues: forms.flatMap { group in group.map { ($0, group[0]) } })
+
+    static func settlement(_ value: String, in names: Set<String>) -> String? {
+        guard !names.isEmpty, (3 ... 110).contains(value.utf8.count) else { return nil }
+        let lower = value.lowercased()
+        if names.contains(lower) { return lower }
+        for suffix in ["იდან", "დან", "ში", "ამდე", "მდე", "ის"] where lower.hasSuffix(suffix) {
+            let stem = String(lower.dropLast(suffix.count))
+            for candidate in [stem, stem + "ი"] where names.contains(candidate) { return candidate }
+        }
+        return nil
+    }
 
     static func known(_ value: String) -> Bool { aliases[value.lowercased()] != nil }
 

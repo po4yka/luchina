@@ -138,6 +138,19 @@ final class AddressIndex: Sendable {
         self.base = Mutex(base)
     }
 
+    func settlementNames() throws -> Set<String> {
+        try base.withLock { base in
+            var names = Set<String>()
+            try base.rows("SELECT DISTINCT name FROM streets WHERE place = 1 AND length(name) BETWEEN 3 AND 100 LIMIT 10000") { row in
+                if let name = Self.text(row, 0), name.unicodeScalars.contains(where: { (0x10D0 ... 0x10FF).contains($0.value) }) {
+                    names.insert(name.lowercased())
+                }
+                return true
+            }
+            return names
+        }
+    }
+
     func find(_ search: String, from origin: CLLocationCoordinate2D, limit: Int = hitLimit) throws -> [Hit] {
         let parts = search.prefix(200).split { $0.isWhitespace || $0 == "," || $0 == ";" }.map(String.init)
         var hits: [Hit] = []

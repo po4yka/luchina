@@ -24,8 +24,13 @@ struct NoticeHighlights: View {
     var captions: [Announcement.Caption] = []
     var play: ((Announcement.Caption?) -> Void)?
     @State private var facts: [TravelFact] = []
+    private struct Request: Equatable {
+        let blocks: [NoticeBlock]
+        let map: InstalledPackage?
+    }
 
     var body: some View {
+        let map = PackageStore.shared.savedMaps.first { $0.manifest.regions?.contains("GE") == true }
         Section {
             ForEach(facts.indices, id: \.self) { index in
                 let fact = facts[index]
@@ -62,9 +67,13 @@ struct NoticeHighlights: View {
         } footer: {
             Text(app.text("The app can miss some of them. Read the whole text.", table: "Notice"))
         }
-        .task(id: blocks) {
+        .task(id: Request(blocks: blocks, map: map)) {
             let blocks = blocks
-            let found = await Task.detached(priority: .userInitiated) { TravelFact.extract(blocks) }.value
+            let task = Task.detached(priority: .userInitiated) {
+                let names = map?.url(SavedArea.addressesPath).flatMap { try? AddressIndex($0).settlementNames() }
+                return TravelFact.extract(blocks, settlements: names ?? [])
+            }
+            let found = await withTaskCancellationHandler { await task.value } onCancel: { task.cancel() }
             if !Task.isCancelled {
                 facts = page == nil && play == nil ? found.filter { ![.date, .time, .phone].contains($0.kind) } : found
             }

@@ -91,6 +91,9 @@ import UniformTypeIdentifiers
         sqlite3_close(db)
         try #require(result == SQLITE_OK)
         let index = try AddressIndex(url)
+        #expect(try index.settlementNames() == ["თბილისი"])
+        let words = TravelFact.extract([NoticeBlock(lines: ["ხაშურიდან"])], settlements: ["ხაშური"])
+        #expect(words.first?.query == "ხაშური" && words.first?.source == "ხაშურიდან")
         let hits = try index.find(GeorgianNames.query("Тифлис"), from: .init(latitude: 0, longitude: 0))
         #expect(hits.first?.street.name == "თბილისი")
     }

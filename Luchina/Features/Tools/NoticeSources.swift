@@ -86,7 +86,6 @@ struct NoticeSources: View {
     }
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
-    @Environment(Session.self) private var session: Session?
     let script: String
     @State private var importing = false
     @State private var scanning = false
@@ -110,10 +109,7 @@ struct NoticeSources: View {
             NavigationLink { AnnouncementsView() } label: {
                 Label(app.text("Import audio", table: "Speech"), systemImage: "waveform")
             }
-            if let session {
-                if session.household == nil { UnlockTravel(title: app.text("Documents", table: "Documents")) }
-                else { NavigationLink(app.text("Documents", table: "Documents")) { DocumentsView() } }
-            }
+            ProtectedDocumentsLink()
         } header: { Text(app.text("Documents", table: "Documents")) }
           footer: { Text(app.text("Up to 20 pages", table: "NoticeImport") + " · PDF ≤ 20 MB") }
         .disabled(loading != nil)

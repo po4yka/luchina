@@ -49,6 +49,58 @@ struct DocumentLabel: View {
     }
 }
 
+struct ProtectedDocumentsLink: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session: Session?
+
+    var body: some View {
+        if let session {
+            if session.household == nil { UnlockTravel(title: app.text("Documents", table: "Documents")) }
+            else { NavigationLink(app.text("Documents", table: "Documents")) { DocumentsView() } }
+        }
+    }
+}
+
+struct ProtectNotice: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    let pdf: DocumentPDF
+    let existing: FamilyDocument?
+    let value: NoticeReading
+    let translating: Bool
+    @State private var editing = false
+    @State private var updated = false
+
+    var body: some View {
+        Section {
+            if session.household == nil {
+                UnlockTravel(title: app.text("Documents", table: "Documents"))
+            } else if !value.valid(for: pdf.pages) {
+                Text(app.text("The plan exceeds the backup limit. Remove a photo or shorten the text."))
+            } else {
+                Button(app.text("Save") + " · " + app.text("Documents", table: "Documents"), systemImage: "lock.doc") {
+                    if let existing {
+                        updated = session.update { plan in
+                            guard let index = plan.documents?.firstIndex(where: { $0.id == existing.id }) else { throw VaultError.corrupted }
+                            plan.documents?[index].reading = value
+                        }
+                    } else { editing = true }
+                }.disabled(translating).accessibilityIdentifier("document.protect")
+                if updated { Label(app.text("Documents", table: "Documents"), systemImage: "checkmark.circle") }
+                if let error = session.error { Text(app.text(error)) }
+            }
+        } footer: {
+            Text(app.text("Documents are encrypted on this iPhone. They are not in iPhone backups. A backup file from this app includes them.", table: "Documents"))
+        }
+        .onChange(of: value) { updated = false }
+        .sheet(isPresented: $editing) {
+            if session.household != nil {
+                DocumentEditor(pdf: pdf, name: "", reading: value)
+            }
+        }
+    }
+}
+
 struct DocumentsView: View {
     private struct Draft: Identifiable {
         let id = UUID()
