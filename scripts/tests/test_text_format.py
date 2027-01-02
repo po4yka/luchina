@@ -193,7 +193,7 @@ class CommandTests(unittest.TestCase):
         for path in paths:
             (cls.source / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / path, cls.source / path)
-        for command in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false", "commit", "-qm", "base"]):
+        for command in (["init", "-q"], ["config", "maintenance.auto", "false"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false", "commit", "-qm", "base"]):
             subprocess.run(["git", *command], cwd=cls.source, check=True)
 
     def setUp(self):
@@ -323,13 +323,39 @@ class CommandTests(unittest.TestCase):
             return next(check for check in review["checks"] if "wording" not in check)
 
         for change in (lambda review: old(review).update(wording=words), lambda review: old(review).update(content=review["content"], wording=words),
-                       lambda review: review["checks"].pop(0)):
+                       lambda review: review["checks"].pop(0), lambda review: review["checks"][0].update(version=99),
+                       lambda review: next(check for check in review["checks"] if check["findings"])["findings"].pop()):
             shutil.copy(self.source / REVIEWS / "burns.json", self.root / REVIEWS / "burns.json")
             self.edit(REVIEWS / "burns.json", change)
             self.assertRegex(self.run_tool("compare", "--base", "HEAD")[1], "burns changes or removes an earlier check")
         shutil.copy(self.source / REVIEWS / "burns.json", self.root / REVIEWS / "burns.json")
         self.edit(REVIEWS / "burns.json", lambda review: review["checks"].append(review["checks"][-1]))
         self.assertEqual(self.run_tool("compare", "--base", "HEAD")[1], "")
+
+    def test_a_return_to_an_earlier_text_makes_its_checks_current(self):
+        path = GUIDES / "burns.json"
+        earlier = self.codes("burns")
+        self.edit(path, lambda guide: guide["title"].update(en="Other"))
+        other = self.codes("burns")
+        self.edit(REVIEWS / "burns.json", lambda review: (review.update(content=other[0], wording=other[1]),
+                                                           [check.pop("wording", None) for check in review["checks"]]))
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false", "commit", "-qam", "other"], cwd=self.root, check=True)
+        for suffix in (path, REVIEWS / "burns.json"):
+            shutil.copy(self.source / suffix, self.root / suffix)
+        self.assertEqual(self.codes("burns"), earlier)
+        self.assertEqual(self.run_tool("compare", "--base", "HEAD")[1], "")
+
+    def test_an_earlier_check_of_the_markup_keeps_its_findings(self):
+        entry = {"vendor": "OpenAI", "model": "test", "date": "2027-01-02", "content": "old", "findings": [{"text": "Step", "resolution": "Fixed"}]}
+        review = self.load(REVIEWS / "burns.json")
+        codes = {self.codes("burns")[0]: self.codes("burns")[1]}
+
+        def errors(formatting):
+            return tool["check_history"]("burns", review | {"formatting": [entry]}, review | {"formatting": formatting}, codes)
+
+        self.assertEqual(errors([entry | {"findings": [{"text": "Step", "resolution": "Other"}]}, entry]), [])
+        for formatting in ([], [entry | {"findings": []}], [entry | {"content": "new"}]):
+            self.assertRegex("".join(errors(formatting)), "removes an earlier check")
 
     def test_a_gap_survives_markup_and_ends_with_a_changed_word(self):
         gaps = load(verifier["GAPS"])

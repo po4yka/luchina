@@ -266,6 +266,8 @@ def check_review(review, guide, code, words):
             require(set(finding) == {"text", "resolution"} and finding["text"].strip(), f"{name} has an incomplete finding")
     require(all((finding["resolution"] or "").strip() for check in review["checks"] for finding in check["findings"]),
             f"{name} has an open finding. The app shows every guide, so resolve it before the merge")
+    files = {(check["content"], check.get("wording")) for check in review["checks"]}
+    require(len(files) == len({file for file, _ in files}), f"{name} has two wording codes for one file. A copy of an old check does not count for a new text")
     check_formatting(review, guide, code)
     decision = review["decision"]
     if decision is not None:
@@ -554,6 +556,7 @@ def main():
             check_vendors(name, {check["vendor"] for check in review["checks"] if check.get("wording") == words}, gaps, gap_code(data))
             print(f"{name} version {guide['version']}, content {code}, wording {words}")
         else:
+            require(not has_markup(guide), f"{name} has no review record, so its markup has no checks. Remove the markup")
             print(f"{name} version {guide['version']}, content {code}")
     added = {path.name for path in TRANSLATIONS.iterdir() if path.is_dir()} - set(INTERFACE_LANGUAGES)
     records = {path.stem for path in AROUND_REVIEWS.glob("*.json")}

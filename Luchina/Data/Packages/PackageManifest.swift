@@ -116,12 +116,16 @@ struct SignedPackage: Codable, Equatable, Sendable {
 
     static func message(_ manifest: Data) -> Data { Data("Luchina package 1\n".utf8) + manifest }
 
+    func isTrusted(_ keys: [Data]) -> Bool {
+        let message = Self.message(manifest)
+        return keys.contains {
+            (try? Curve25519.Signing.PublicKey(rawRepresentation: $0))?.isValidSignature(signature, for: message) == true
+        }
+    }
+
     func open(keys: [Data], app: String) throws(PackageError) -> PackageManifest {
         guard manifest.count <= 1 << 20 else { throw .invalid }
-        let message = Self.message(manifest)
-        guard keys.contains(where: {
-            (try? Curve25519.Signing.PublicKey(rawRepresentation: $0))?.isValidSignature(signature, for: message) == true
-        }) else { throw .untrusted }
+        guard isTrusted(keys) else { throw .untrusted }
         return try PackageManifest.read(manifest, app: app)
     }
 }

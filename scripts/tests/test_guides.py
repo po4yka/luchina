@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 verifier = runpy.run_path(str(Path(__file__).resolve().parents[1] / "verify-guides.py"))
 GUIDES = verifier["RESOURCES"] / "Guides"
@@ -56,12 +57,21 @@ class GuideTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             verifier["main"]()
 
+    def test_a_guide_without_a_review_record_cannot_have_markup(self):
+        marked = lambda guide: guide["id"] in verifier["APP_GUIDES"]
+        with (mock.patch.dict(verifier["main"].__globals__, has_markup=marked), redirect_stdout(io.StringIO()),
+              self.assertRaisesRegex(ValueError, "no review record")):
+            verifier["main"]()
+
     def test_a_review_needs_the_same_content_and_no_open_finding(self):
         verifier["check_review"](self.review, self.guide, "code", "words")
         self.reject_review("same wording but a new content code new", lambda review: None, code="new")
         self.reject_review("new wording", lambda review: None, code="new", words="new words")
         self.reject_review("wrong wording code", lambda review: review["checks"][0].pop("wording"))
         self.reject_review("wrong wording code", lambda review: review["checks"][0].update(wording="old words"))
+        old = {**self.check("Google"), "content": "old"}
+        self.reject_review("two wording codes", lambda review: review["checks"].extend(
+            [{key: value for key, value in old.items() if key != "wording"}, old]))
         self.reject_review("unknown vendor", lambda review: review["checks"][0].update(vendor="openai"))
         self.reject_review("open finding", lambda review: review["checks"][0]["findings"][0].update(resolution=None))
         self.reject_review("open finding", lambda review: review["checks"].append(

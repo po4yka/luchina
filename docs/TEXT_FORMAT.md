@@ -28,15 +28,15 @@ Put an empty line between two blocks. In a text with markup, a paragraph has no 
 | Picture | `![](Name)` in a block of its own | `Name` is in `illustrations` of the step. |
 | Symbol | `![](symbol:drop)` in a text | An SF Symbol. It is decorative, so the text must be complete without it. |
 
-Bold, italic, underline, symbols and values such as `{cooling}` can be in paragraphs, items, callouts and cells. Marks do not nest: one part of a text has at most one of bold, italic and underline. A symbol can be in a mark, but a mark needs a word. Do not put a space directly inside a mark. A mark that touches a letter outside must not have a punctuation mark at that end inside, because Markdown then shows the signs: write `**“Leave”** now`, not `**“Leave”**now`. The app reads the markup first and then puts in the values, so a value at the start of a line cannot become a list marker. A mark must not split the name of a value.
+Bold, italic, underline, symbols and values such as `{cooling}` can be in paragraphs, items, callouts and cells. Marks do not nest: one part of a text has at most one of bold, italic and underline. A symbol can be in a mark, but a mark needs a word. Put a space or a word between two symbols. Do not put a space directly inside a mark. A mark that touches a letter outside must not have a punctuation mark at that end inside, because Markdown then shows the signs: write `**“Leave”** now`, not `**“Leave”**now`. The same rule applies to a sign such as `°` or `€` outside the mark: write `{heat} °C` without a mark, not `**{heat}**°C`. The app reads the markup first and then puts in the values, so a value at the start of a line cannot become a list marker. A mark must not split the name of a value.
 
-The verifier rejects all other syntax: HTML, headings, links, code, escapes with a backslash, `_`, `~`, `<`, `>` and entities such as `&amp;` in a text, a callout or table in a list, a table, picture or callout in a callout, an unknown callout kind, an unclosed mark, two adjacent lists of the same kind, a line with outer spaces and more than one empty line between two blocks. Only the spaces around the cells of a table can be different. The number in the marker `1.` is the only digit that a text can contain. This rule includes the names of pictures and symbols.
+The verifier rejects all other syntax: HTML, headings, links, web and mail addresses, code, escapes with a backslash, `_`, `~`, `<`, `>` and entities such as `&amp;` in a text, a callout or table in a list, a table, picture or callout in a callout, an unknown callout kind, an unclosed mark, two adjacent lists of the same kind, a line with outer spaces and more than one empty line between two blocks. Only the spaces around the cells of a table can be different. The number in the marker `1.` is the only digit that a text can contain. This rule includes the names of pictures and symbols.
 
 ## Plain text
 
 Search, answers, scenes, the names of linked cards, App Intents and the speech use the plain text. Only the view of the step uses the markup.
 
-1. Remove the marks, the list markers, the callout line, the table divider, the pictures and the symbols. Remove the double space that a symbol leaves.
+1. Remove the marks, the list markers, the callout line, the table divider, the pictures and the symbols. Put one space in place of each group of spaces, because a symbol leaves two.
 2. Put each paragraph, item and table row on its own line. Put `, ` between the cells of a row.
 
 The **wording** is the plain text with one space in place of each group of white space. For a text without markup, the wording comes from the text itself.
