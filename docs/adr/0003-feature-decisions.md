@@ -206,6 +206,9 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   Remove hidden geometry that would still cast a shadow. Keep contact patches outside framing
   and selection. Use a fixed light environment, one shadow extent and softer fill so contact
   remains visible. Increase contrast without changing the order of the colors.
+- Give each material of an object a base color texture and a roughness texture. Use the white
+  texture where the surface has no pattern: it does not change the look. The first frame of a
+  scene prepares the materials, and a mix of filled and empty slots makes this frame longer.
 
 ## Consequences
 
