@@ -21,7 +21,7 @@ if [[ "$phase" != build ]]; then
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
         InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
         ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport
-        CameraTranslationFlowTests/testGeorgianSign)
+        CameraTranslationFlowTests)
     urgent=(AccessTests/testWeatherFromLockedScreen AccessTests/testDisasterShortcutsWhileLocked
         AccessTests/testUrgentBeforeSetup AccessTests/testUrgentGuides AccessTests/testInstructionsFitInLandscape)
     topics=(SearchFlowTests/testTopicLabelsInAllInterfaceLanguages SearchFlowTests/testOutdoorTopicsFromUrgentAccess

@@ -66,6 +66,8 @@ class CheckAppTests(unittest.TestCase):
             "LuchinaUITests/InventoryFlowTests/testInventoryPurchaseAndReopen",
             "LuchinaUITests/InventoryFlowTests/testLightLocksTheOpenPlan",
             "LuchinaUITests/ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport",
+            "LuchinaUITests/CameraTranslationFlowTests/testGeorgianSign",
+            "LuchinaUITests/CameraTranslationFlowTests/testLargeTextAndMissingCamera",
         })
 
     def test_both_matrices_run_each_required_test_once(self):
