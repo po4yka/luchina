@@ -19,6 +19,7 @@ import threading
 import warnings
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 
@@ -281,6 +282,13 @@ def open_source(source, change=None, line=None):
     return extent, result, change, line
 
 
+def touches(extent, tile):
+    left, bottom, right, top = extent
+    side = 2 * EDGE / 2 ** tile[0]
+    west, north = tile[1] * side - EDGE, EDGE - tile[2] * side
+    return left <= west + side and right >= west and bottom <= north and top >= north - side
+
+
 def picture(sources, tile, white):
     """Red, green, blue and alpha. The first source with data for a pixel wins."""
     _, x, y = tile
@@ -288,8 +296,8 @@ def picture(sources, tile, white):
     color, seen = numpy.zeros((3, SIDE, SIDE), "float32"), numpy.zeros((SIDE, SIDE), bool)
     side = 2 * EDGE / 2 ** ZOOMS[-1]
     west, north = x * side - EDGE, EDGE - y * side
-    for (left, bottom, right, top), source, change, line in sources:
-        if left > west + side or right < west or bottom > north or top < north - side:
+    for extent, source, change, line in sources:
+        if not touches(extent, tile):
             continue
         layers = [(vrt.read(band, window=window).astype("float32"), empty) for vrt, band, empty in source]
         new = ~seen & numpy.all([layer != empty for layer, empty in layers], axis=0)
@@ -327,9 +335,10 @@ def smaller(children):
 
 
 def build(sources, box, output, white, quality, rings=None):
-    local, lock, wanted = threading.local(), threading.Lock(), cover(box, rings)
+    local, wanted = threading.local(), cover(box, rings)
     with ThreadPoolExecutor() as pool:
         lines = list(pool.map(steps, sources))
+        extents = list(pool.map(lambda source: open_source(source)[0], sources))
     missing, changes = [], corrections(sources, lines)
 
     def make(tile, save, ready=None):
@@ -340,11 +349,10 @@ def build(sources, box, output, white, quality, rings=None):
         if ready and tile in ready:
             return ready[tile]
         if zoom == ZOOMS[-1]:
-            if not hasattr(local, "sources"):
-                # A dataset works in one thread only.
-                with lock:
-                    local.sources = [open_source(*source) for source in zip(sources, changes, lines)]
-            image = picture(local.sources, tile, white)
+            if not hasattr(local, "open"):
+                # A dataset works in one thread only. All mosaics of a large country, open in each thread, need more than 25 GB of memory.
+                local.open = lru_cache(16)(lambda number: open_source(sources[number], changes[number], lines[number]))
+            image = picture([local.open(number) for number, extent in enumerate(extents) if touches(extent, tile)], tile, white)
             missing.append(int((image[3] == 0).sum()))
         else:
             image = smaller([make((zoom + 1, 2 * x + right, 2 * y + down), save, ready) for down in (0, 1) for right in (0, 1)])
@@ -396,9 +404,9 @@ def main():
     options = parser.parse_args()
     if not shutil.which("pmtiles"):
         parser.error("Install pmtiles")
-    # Each thread opens each band of each source: 16 threads and 278 mosaics need 13,344 files. macOS permits 122,880.
+    # Each thread keeps the bands of 16 sources open.
     _, most = resource.getrlimit(resource.RLIMIT_NOFILE)
-    resource.setrlimit(resource.RLIMIT_NOFILE, (100_000 if most == resource.RLIM_INFINITY else min(100_000, most), most))
+    resource.setrlimit(resource.RLIMIT_NOFILE, (10240 if most == resource.RLIM_INFINITY else min(10240, most), most))
     warnings.simplefilter("ignore", NotGeoreferencedWarning)
     target = options.output / "images.pmtiles"
     if target.exists():

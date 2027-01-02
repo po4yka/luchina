@@ -114,6 +114,9 @@ def main():
     # The storage is not from Amazon and does not have the newer checksums.
     environment = os.environ | {"AWS_RESPONSE_CHECKSUM_VALIDATION": "when_required"}
     for number, (name, path) in enumerate(mosaics.items(), 1):
+        # A file gets its name only when it is complete, and a check on the server takes 10 seconds.
+        if all((folder / "mosaics" / name / band).exists() for band in BANDS):
+            continue
         print(f"{number}/{len(mosaics)} {name}", flush=True)
         load(["aws", "s3", "sync", f"s3:/{path}", folder / "mosaics" / name, "--profile", "copernicus", "--endpoint-url", STORAGE, "--no-progress", "--only-show-errors",
               "--exclude", "*", *(word for band in BANDS for word in ("--include", band))], environment)
