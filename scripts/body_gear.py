@@ -111,7 +111,7 @@ class Gear:
         k, base = self.k, self.base.neck
         turns, middle, ways, far, weights = self.ring(np.linspace(base - 0.022 * self.k, base + 0.034 * self.k, 6))
         front = ramp(np.cos(turns), 0.55, 1.0)
-        far = far[3].max(0) * 0 + np.minimum(far, far[2][None] * 1.06)
+        far = np.minimum(far, far[2][None] * 1.06)
         for _ in range(4):
             far[:, :-1] = (np.roll(far[:, :-1], 1, 1) + 2 * far[:, :-1] + np.roll(far[:, :-1], -1, 1)) / 4
             far[:, -1] = far[:, 0]
@@ -387,7 +387,7 @@ class Gear:
             parts.append(self.block("Backpack", [sign * 0.150 * k, 1.085 * k, near - deep], [0.020 * k, 0.075 * k, 0.055 * k], stiff, power=4, rows=13, columns=24))
             line = np.array([[1.425, -0.055], [1.435, -0.110], [1.40, -0.1665], [1.33, -0.1715], [1.235, -0.186]])
             steps = np.linspace(0, 4, 24)
-            spot = np.stack([np.interp(steps, range(5), line[:, 0]) * k, near + np.interp(steps, range(5), line[:, 1] + 0.0) * k], 1)
+            spot = np.stack([np.interp(steps, range(5), line[:, 0]) * k, near + np.interp(steps, range(5), line[:, 1]) * k], 1)
             for _ in range(3):
                 spot[1:-1] = (spot[:-2] + 2 * spot[1:-1] + spot[2:]) / 4
             bagmesh = joined("Backpack", parts[:3])
