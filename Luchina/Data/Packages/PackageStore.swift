@@ -185,6 +185,7 @@ final class PackageStore {
             await store.halt(id)
             store.transfers[id] = nil
             try? store.folder.discard(id)
+            if TravelModel.allCases.contains(where: { $0.id == id }) { await TravelInference.shared.release() }
             try? store.folder.remove(id)
             store.refresh()
         }
@@ -282,6 +283,7 @@ final class PackageStore {
     private func begin(_ id: String) async {
         guard trust.canDownload else { return }
         if transfers[id] == nil, let offer = offers[id], installed[id]?.manifest == offer { return }
+        if let offer = offers[id] ?? transfers[id]?.manifest, !AnswerModels.canDownload(offer) { return }
         await halt(id)
         let staged = folder.stagedPackage(id)
         let stagedVersion = transfers[id]?.manifest.version ?? 0

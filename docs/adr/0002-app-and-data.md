@@ -89,6 +89,11 @@ identifiers from another device can be wrong.
   invalidates the export. A revision token covers edits during the file picker.
   The public timestamp alone cannot establish freshness after a lock, migration
   or clock change. Never export the local comparison record.
+- Identify a [checked backup](../RECOVERY.md#check-without-a-replacement) by the
+  digest of its encrypted bytes, because a date cannot separate two files. Keep
+  the digest outside the plan so that a check never writes to the plan. Compare
+  the fields without a category as one remainder, so that a new field of the
+  plan cannot stay outside the comparison.
 - Convert images one at a time to compressed pages. Keep print readable at
   2,400 pixels on the long side. Strip metadata. Retain a plausible photo date
   separately as unverified information. Store damage and prices only as entered.

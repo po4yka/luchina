@@ -79,6 +79,29 @@ import Testing
         #expect(FileManager.default.fileExists(atPath: url.path(percentEncoded: false)))
     }
 
+    @Test func slowCaptionsDoNotHoldUpRecognitionOrReplaceCorrections() async {
+        var latest: AnnouncementDecoder.Update?
+        let first = Announcement.Caption(start: 0, end: 1, text: "Exit 3")
+        let second = Announcement.Caption(start: 1, end: 2, text: "Do not enter")
+        let corrected = Announcement.Caption(start: 0, end: 1, text: "Exit 8")
+        var continuation: CheckedContinuation<Void, Never>?
+        let queue = CaptionTranslations(publish: { latest = $0 }) { text, _, _ in
+            if text == first.text { await withCheckedContinuation { continuation = $0 } }
+            return RoutedTranslation(text: text == corrected.text ? "Выход 8" : "Не входите", trace: TranslationTrace(route: .madlad))
+        }
+        queue.submit(.init(language: "en", captions: [first], target: "ru"))
+        for _ in 0..<1000 where continuation == nil { await Task.yield() }
+        guard let resume = continuation else { queue.cancel(); Issue.record("Caption work did not start"); return }
+        queue.submit(.init(language: "en", captions: [corrected, second], target: "ru"))
+        #expect(latest?.captions == [corrected, second])
+        #expect(latest?.translating == true)
+        resume.resume()
+        let completed = await queue.finish()
+        #expect(!completed.translating)
+        #expect(completed.captions.map(\.translation) == ["Выход 8", "Не входите"])
+        #expect(completed.captions.last?.trace?.route == .madlad)
+    }
+
     @Test func decoderFailureKeepsAudioAndEarlierTranscript() async throws {
         defer { try? FileManager.default.removeItem(at: store.folder) }
         let url = try source()
