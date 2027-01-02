@@ -277,7 +277,7 @@ extension BodyPose.Hand {
 
 extension BodyPose.Foot {
     mutating func clearFloor() {
-        let lowest = [V3(0, -0.055, 0.17), V3(0, -0.07, 0.10), V3(0, -0.07, -0.05), V3(0, 0.02, 0.12)].map { turn.act($0).y }.min() ?? 0
+        let lowest = [V3(0, -0.094, 0.205), V3(0, -0.094, -0.05), V3(0, -0.057, 0.212), V3(0, 0.015, 0.08), V3(0, 0.055, 0.03)].map { turn.act($0).y }.min() ?? 0
         ankle.y += max(0, -ankle.y - lowest)
     }
 
