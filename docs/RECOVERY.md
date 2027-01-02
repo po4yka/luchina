@@ -131,6 +131,18 @@ Version 2 of the file has the text `Luchina.backup.2` and a line break, the leng
 
 A file backup uses its own random 256-bit key. A family copy uses the key from the recovery code. The restore screen accepts both.
 
+### Check without a replacement
+
+The backup screen has two separate actions. **Choose a file to check** compares a file with the current plan and never changes the plan. **Choose and verify file** is the first step of a replacement. The check also opens from the tools.
+
+- The check reads the complete file, opens the plan with the key and authenticates each document and photo. It does not keep the opened files in memory.
+- The result shows the state date of the copy, the format of the file, the format of the plan and the number of records for each category: the same, only on this iPhone, only in the copy, older in the copy or different. "Older" appears only for records that have their own date: meeting points, supplies, batches and checklists. All fields without their own category are compared together as other data of the plan.
+- The comparison ignores the identity of the iPhones, the restore date and the revision number, because a restore always changes them.
+- After a successful check, the app keeps the date and the SHA-256 value of the encrypted file in the app preferences. An export keeps the SHA-256 value of the saved file in the same way. The readiness check shows the file as checked only if the two values are equal. A check of another file does not replace the record of a checked newest file.
+- A file from an earlier app version or from another iPhone has no saved value. The app then says that it cannot confirm that the file is the newest one.
+- A lock, a cancellation or an exit from the screen discards the result and records nothing. An incorrect key or a damaged file also records nothing.
+- The check proves that this file opens now with this key. It does not prove that the file stays available.
+
 ## QR code on paper
 
 The A4 plan and the wallet card can have a QR code. It is off at first. It contains readable text with only the selected contacts, the phone numbers of the selected members and the selected meeting points. The screen shows this text before the print. A phone without the app can read it, so it protects nothing. The text has at most 600 bytes, because a camera must read the code from a wallet card. If the text is longer, the last lines stay out and the screen says this. Coordinates are off at first on paper and in the code.

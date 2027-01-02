@@ -16,6 +16,8 @@ struct BackupDocument: FileDocument {
 }
 
 struct RecoveryView: View {
+    private enum Purpose { case check, restore }
+
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @Environment(\.scenePhase) private var phase
@@ -27,7 +29,10 @@ struct RecoveryView: View {
     @State private var importing = false
     @State private var savedCode = false
     @State private var failed = false
-    @State private var checking = false
+    @State private var purpose: Purpose?
+    @State private var reading: Task<Void, Never>?
+    @State private var checked: CheckedBackup?
+    @State private var checkFailed = false
     @State private var creating = false
 
     var body: some View {
@@ -55,9 +60,24 @@ struct RecoveryView: View {
             Section {
                 SecureField(app.text("Recovery key"), text: $code)
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
-                Button(app.text("Choose and verify file")) { importing = true }
-                    .disabled(code.trimmed.isEmpty || checking)
-                if checking { ProgressView() }
+                    .accessibilityIdentifier("recovery.key")
+            }
+            Section {
+                Button(app.text("Choose a file to check", table: "Recovery")) { choose(.check) }
+                    .disabled(code.trimmed.isEmpty || reading != nil).accessibilityIdentifier("recovery.check")
+                if purpose == .check { progress }
+            } header: {
+                Text(app.text("Check a backup", table: "Recovery"))
+            } footer: {
+                Text(app.text("Compare a file with your plan. Nothing is changed.", table: "Recovery"))
+            }
+            if let checked, let plan = session.household {
+                BackupCheckSection(plan: plan, checked: checked, isNewest: BackupCheck.isNewest(checked.identity)) { self.checked = nil }
+            }
+            Section {
+                Button(app.text("Choose and verify file")) { choose(.restore) }
+                    .disabled(code.trimmed.isEmpty || reading != nil)
+                if purpose == .restore { progress }
             } header: {
                 Text(app.text("Restore"))
             } footer: {
@@ -83,31 +103,67 @@ struct RecoveryView: View {
             switch result {
             case .success:
                 let date = Date.now
-                if let backupRevision, session.recordBackup(backupRevision, at: date) {
-                    PublicSettings.store.set(date, forKey: PublicSettings.backupDate)
-                } else {
-                    PublicSettings.store.removeObject(forKey: PublicSettings.backupDate)
-                }
+                let isRecorded = backupRevision.map { session.recordBackup($0, at: date) } ?? false
+                BackupCheck.saved(isRecorded ? backup?.identity : nil, at: date)
                 clearExport()
             case .failure: failed = true
             }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.data]) { result in
-            candidate = nil
-            checking = true
-            Task {
-                defer { checking = false; code = "" }
-                do {
-                    let verified = try await PlanBackup.read(result.get(), code: code)
-                    guard session.household != nil, phase == .active else { return }
-                    candidate = verified
-                } catch { failed = true }
-            }
+            read(result)
+        }
+        .alert(app.text("The check failed. The file is damaged or unavailable, or the key is wrong. Your plan was not changed.", table: "Recovery"), isPresented: $checkFailed) {
+            Button(app.text("OK")) {}
         }
         .alert(app.text("Backup or restore failed. The plan is unchanged."), isPresented: $failed) {
             Button(app.text("OK")) {}
         }
-        .onDisappear { clearExport(); candidate = nil; code = "" }
+        .onDisappear { stopReading(); clearExport(); candidate = nil; checked = nil; code = "" }
+    }
+
+    @ViewBuilder private var progress: some View {
+        if reading != nil {
+            ProgressView().accessibilityLabel(app.text("Checking…"))
+            Button(app.text("Cancel")) { stopReading() }.accessibilityIdentifier("recovery.stop")
+        }
+    }
+
+    private func choose(_ next: Purpose) {
+        purpose = next
+        candidate = nil
+        checked = nil
+        importing = true
+    }
+
+    private func stopReading() {
+        reading?.cancel()
+        reading = nil
+    }
+
+    private func read(_ result: Result<URL, any Error>) {
+        let key = code
+        let isCheck = purpose == .check
+        code = ""
+        reading = Task {
+            do {
+                if isCheck {
+                    let value = try await session.check(result.get(), code: key)
+                    guard !Task.isCancelled else { return }
+                    checked = value
+                    if value != nil {
+                        AccessibilityNotification.Announcement(app.text("The file and key are correct. Your plan was not changed.", table: "Recovery")).post()
+                    }
+                } else {
+                    let value = try await PlanBackup.read(result.get(), code: key)
+                    guard !Task.isCancelled else { return }
+                    if session.household != nil, phase == .active { candidate = value }
+                }
+            } catch {
+                guard !Task.isCancelled else { return }
+                if isCheck { checkFailed = true } else { failed = true }
+            }
+            reading = nil
+        }
     }
 
     private func createBackup() {

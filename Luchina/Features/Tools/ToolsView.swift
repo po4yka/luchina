@@ -40,6 +40,7 @@ import SwiftUI
         .shelter,
         .books,
         .sharing,
+        .backupCheck,
         .visualizations,
     ]
 }

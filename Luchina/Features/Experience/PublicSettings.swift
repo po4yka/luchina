@@ -10,6 +10,8 @@ enum PublicSettings {
     static let rehearsalDate = "rehearsalDate"
     static let satelliteSteps = "satelliteSteps"
     static let backupDate = "backupDate"
+    static let backupIdentity = "backupIdentity"
+    static let backupCheck = "backupCheck"
 
     nonisolated(unsafe) static let store: UserDefaults = {
         #if DEBUG && targetEnvironment(simulator)
