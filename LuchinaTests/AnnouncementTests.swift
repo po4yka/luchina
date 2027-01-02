@@ -22,6 +22,38 @@ import Testing
         return try InstalledPackage(manifest: PackageManifest.read(data, app: "9.0.0"), folder: folder)
     }
 
+    @Test func urgentSpeechAndUrgentResultsStayVisible() async {
+        let app = AppLocale(language: .russian, region: "GE")
+        let original = "The house is on fire."
+        let translation = "Дом горит."
+        let entry = Announcement(id: UUID(), date: .now, language: "en", duration: 3, text: original)
+        let system = Translator.System(status: { _, _ in .ready }, translate: { text, source, target in
+            #expect(text == original && source == "en" && target == "ru")
+            return translation
+        })
+        let details = NoticeDetails(NoticeText(announcement: entry), translator: Translator(system: system))
+        await details.translator.check(details.language, app.language.rawValue)
+        await withCheckedContinuation { done in details.startTranslation(app: app) { done.resume() } }
+        #expect(details.translations == [.done(translation)])
+        #expect(details.text.plain == original)
+    }
+
+    @Test func urgentWordsInALaterPartDoNotHideTheAnnouncement() async {
+        let app = AppLocale(language: .english, region: "001")
+        let first = String(repeating: "Bitte warten. ", count: 80)
+        let entry = Announcement(id: UUID(), date: .now, language: "de", duration: 80, text: first + "Feuer!")
+        var requests = 0
+        let system = Translator.System(status: { _, _ in .ready }, translate: { text, _, _ in
+            requests += 1
+            return text.contains("Feuer") ? "The house is on fire" : "Please wait."
+        })
+        let details = NoticeDetails(NoticeText(announcement: entry), translator: Translator(system: system))
+        await details.translator.check(details.language, app.language.rawValue)
+        await withCheckedContinuation { done in details.startTranslation(app: app) { done.resume() } }
+        #expect(requests == 2)
+        #expect(details.translations == [.done("Please wait. The house is on fire")])
+    }
+
     @Test func importWithoutModelSavesPlayableAudioAndDeleteKeepsOriginal() async throws {
         defer { try? FileManager.default.removeItem(at: store.folder) }
         let url = try source()

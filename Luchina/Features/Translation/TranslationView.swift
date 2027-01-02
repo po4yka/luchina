@@ -111,22 +111,22 @@ final class Translator {
         if pair == languages { download = nil }
     }
 
-    func translate(_ text: String, from source: String, to target: String, app: AppLocale) async {
+    func translate(_ text: String, from source: String, to target: String, app: AppLocale, isAnnouncement: Bool = false) async {
         let full = text.trimmed
         let text = String(full.prefix(Self.limit))
         clear()
         guard !text.isEmpty, pair == .ready else { return }
         let number = number
         output = .working
-        // The words for urgent subjects exist only in the languages of the interface.
-        let isUrgent = await Task.detached(priority: .userInitiated) {
-            // Build the guide index only once when the two languages are the same.
-            if let language = AppLanguage(rawValue: source), language != app.language,
-               SubjectCheck(AppLocale(language: language, region: app.region)).namesDanger(full) { return true }
-            return SubjectCheck(app).namesDanger(full)
-        }.value
-        guard number == self.number else { return }
-        guard !isUrgent else { output = .urgent; return }
+        if !isAnnouncement {
+            let isUrgent = await Task.detached(priority: .userInitiated) {
+                if let language = AppLanguage(rawValue: source), language != app.language,
+                   SubjectCheck(AppLocale(language: language, region: app.region)).namesDanger(full) { return true }
+                return SubjectCheck(app).namesDanger(full)
+            }.value
+            guard number == self.number else { return }
+            guard !isUrgent else { output = .urgent; return }
+        }
         let result = (try? await system.translate(text, source, target)).map(Output.done) ?? .failed
         guard number == self.number else { return }
         output = if case let .done(text) = result, text.trimmed.isEmpty { .failed } else { result }

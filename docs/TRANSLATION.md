@@ -30,7 +30,9 @@ There is no conversation with Georgian, because iOS does not translate it. A rea
 
 ## Limits
 
-An error in an urgent text is dangerous. If the text matches an urgent subject, the app does not translate it. It shows the emergency call and the phrasebook. This check uses the words of [Search](SEARCH.md) in the language of the text, in the language of the interface and in English. The words exist only for the languages of the interface. A text in another language, or with words that the search does not know, can pass. Thus the screen always says that it is not for urgent help. No guide and no urgent screen has a link to this tool. [Notices](NOTICES.md#translation) use the same check for each paragraph. It does not use the example phrases of [Answers](ANSWERS.md), because they also mark some ordinary texts, and a mark stops the translation completely.
+[Spoken announcements](SPEECH.md#spoken-announcements) can include emergency messages. When the user taps **Translate**, the app translates the transcript of a recording or an imported file even if the source or the translation mentions danger. It keeps the original above the result and warns that machine translation can contain errors. The selected language pair must be available on the iPhone.
+
+In the Translation tool and in Conversation, an urgent subject stops the translation. The app shows the emergency call and the phrasebook. This check uses the words of [Search](SEARCH.md) in the language of the text, in the language of the interface and in English. The words exist only for the languages of the interface. A text in another language, or with words that the search does not know, can pass. Thus the screen always says that it is not for urgent help. No guide and no urgent screen has a link to this tool. [Notices](NOTICES.md#translation) use the same check for each paragraph. It does not use the example phrases of [Answers](ANSWERS.md), because they also mark some ordinary texts, and a mark stops the translation completely.
 
 ## Georgian
 

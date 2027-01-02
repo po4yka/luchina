@@ -122,11 +122,12 @@ final class NoticeDetails {
     private func translate(_ text: String, app: AppLocale) async -> Translator.Output {
         var results: [String] = []
         for part in Self.parts(text) {
-            await translator.translate(part, from: language, to: app.language.rawValue, app: app)
+            await translator.translate(part, from: language, to: app.language.rawValue, app: app, isAnnouncement: self.text.isAnnouncement)
             guard !Task.isCancelled, case let .done(result) = translator.output else { return translator.output }
             results.append(result)
         }
         let result = results.joined(separator: " ")
+        if self.text.isAnnouncement { return .done(result) }
         // The app does not know the words for a danger in each language, but it knows them in the language of the translation.
         let isUrgent = await Task.detached(priority: .userInitiated) { SubjectCheck(app).namesDanger(result) }.value
         return isUrgent ? .urgent : .done(result)
@@ -533,21 +534,27 @@ struct NoticeTranslation: View {
                 }
                 if translator.downloadFailed { Text(app.text("The download did not work.", table: "Notice")) }
             case .ready:
-                Label(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation"), systemImage: "exclamationmark.triangle")
+                let warning = app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation")
+                Label(warning, systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("notice.machine")
-                Text(app.text("The app can fail to notice a danger in the text. Do not rely on this translation in an emergency.", table: "Notice")).accessibilityIdentifier("notice.danger")
+                if !details.text.isAnnouncement {
+                    Text(app.text("The app can fail to notice a danger in the text. Do not rely on this translation in an emergency.", table: "Notice")).accessibilityIdentifier("notice.danger")
+                }
                 if details.translations.isEmpty, !details.isTranslating {
                     Button(app.text("Translate", table: "Translation"), systemImage: "translate") {
                         details.startTranslation(app: app) {
-                            AccessibilityNotification.Announcement(app.text("The translation is ready. It is a machine translation.", table: "Notice")).post()
+                            let message = app.text("The translation is ready. It is a machine translation.", table: "Notice")
+                            AccessibilityNotification.Announcement(details.text.isAnnouncement ? message + " " + warning : message).post()
                         }
                     }
                     .accessibilityIdentifier("notice.translate")
                 }
                 ForEach(details.translations.indices, id: \.self) { index in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
-                            .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                        if !details.text.isAnnouncement {
+                            Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
+                                .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                        }
                         translated(details.translations[index])
                     }
                     .accessibilityElement(children: .combine)

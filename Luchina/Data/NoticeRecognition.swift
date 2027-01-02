@@ -4,7 +4,6 @@ import ImageIO
 import NaturalLanguage
 import Vision
 
-/// The text that the iPhone read from the photo of a notice.
 struct NoticeText: Equatable, Sendable {
     /// Paragraphs and table rows in reading order.
     let blocks: [NoticeBlock]
@@ -13,9 +12,11 @@ struct NoticeText: Equatable, Sendable {
     /// The probable language, or nil if the text is too short to tell.
     let language: String?
     let facts: [NoticeFact]
+    let isAnnouncement: Bool
     var plain: String { blocks.map(\.text).joined(separator: "\n\n") }
 
     init(announcement: Announcement) {
+        isAnnouncement = true
         blocks = [NoticeBlock(lines: [announcement.text])]
         unreadParts = 0
         language = announcement.language
@@ -23,6 +24,7 @@ struct NoticeText: Equatable, Sendable {
     }
 
     init(blocks: [NoticeBlock], unreadParts: Int = 0) {
+        isAnnouncement = false
         self.blocks = blocks
         self.unreadParts = unreadParts
         language = Self.language(of: blocks.map(\.text).joined(separator: "\n"))
