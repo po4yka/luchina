@@ -33,6 +33,7 @@ import SwiftUI
         .units,
         .water,
         .phrasebook,
+        .announcements,
         .translation,
         .notice,
         .shelter,

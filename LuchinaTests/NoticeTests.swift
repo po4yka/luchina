@@ -105,14 +105,14 @@ func otherNumbersAreNoFacts(_ text: String) { #expect(facts(text).isEmpty) }
     #expect(NoticeDetails.parts("Short.") == ["Short."])
 }
 
-@MainActor @Test func aDangerIsNotTranslated() async throws {
+@MainActor @Test func aNoticeKeepsUrgentTranslations() async throws {
     let app = AppLocale(language: .english, region: "001")
     let system = Translator.System(status: { _, _ in .ready }, translate: { text, _, _ in text.hasPrefix("Yangın") ? "The house is on fire" : "The office is open" })
     let details = NoticeDetails(NoticeText(blocks: ["Yangın var", "Ofis açık"].map { NoticeBlock(lines: [$0]) }), translator: Translator(system: system))
     details.language = "tr"
     await details.prepare(for: app, speaker: PhraseSpeaker())
     await withCheckedContinuation { done in details.startTranslation(app: app) { done.resume() } }
-    #expect(details.translations == [.urgent, .done("The office is open")])
+    #expect(details.translations == [.done("The house is on fire"), .done("The office is open")])
     await details.prepare(for: app, speaker: PhraseSpeaker())
     #expect(details.translations.count == 2)
     details.language = "de"

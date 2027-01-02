@@ -63,13 +63,17 @@ fn write_down(
 
 fn join(words: Vec<(String, bool)>) -> String {
     let mut text = String::new();
+    append_words(&mut text, words);
+    text
+}
+
+fn append_words(text: &mut String, words: impl IntoIterator<Item = (String, bool)>) {
     for (word, joined) in words {
         if !joined && !text.is_empty() {
             text.push(' ');
         }
         text.extend(word.chars().map(plain_georgian));
     }
-    text
 }
 
 fn plain_georgian(letter: char) -> char {
@@ -79,9 +83,144 @@ fn plain_georgian(letter: char) -> char {
     }
 }
 
+#[derive(Default)]
+struct Transcript {
+    confirmed: String,
+    draft: String,
+}
+
+impl Transcript {
+    fn update(&mut self, events: Vec<tinyasr::Event>) -> String {
+        use tinyasr::Event;
+        for event in events {
+            let replace = matches!(event, Event::Replace(_));
+            match event {
+                Event::Commit(words) | Event::Replace(words) => {
+                    if replace {
+                        self.confirmed.clear();
+                    }
+                    self.draft.clear();
+                    append_words(
+                        &mut self.confirmed,
+                        words.into_iter().map(|w| (w.text, w.join)),
+                    );
+                }
+                Event::Partial { open, tail } => {
+                    self.draft = self.confirmed.clone();
+                    append_words(
+                        &mut self.draft,
+                        open.into_iter().chain(tail).map(|w| (w.text, w.join)),
+                    );
+                }
+                Event::Eou { .. } => {}
+            }
+        }
+        if self.draft.is_empty() {
+            &self.confirmed
+        } else {
+            &self.draft
+        }
+        .clone()
+    }
+}
+
+type Reply = std::sync::mpsc::Sender<String>;
+type Chunk = (Option<Vec<f32>>, Reply);
+
+#[derive(uniffi::Object)]
+pub struct LiveSpeech(std::sync::mpsc::SyncSender<Chunk>);
+
+#[uniffi::export]
+impl LiveSpeech {
+    #[uniffi::constructor]
+    pub fn new(
+        model: String,
+        voice_detector: String,
+        language: String,
+    ) -> Result<Self, SpeechError> {
+        let (send, receive) = std::sync::mpsc::sync_channel::<Chunk>(0);
+        let (ready, started) = std::sync::mpsc::channel();
+        std::thread::Builder::new()
+            .spawn(move || {
+                let Ok(mut models) = tinyasr::Models::load_file(model, voice_detector) else {
+                    return;
+                };
+                models.set_threads(THREADS);
+                let Ok(mut session) = tinyasr::Session::new(&models, &language, Default::default())
+                else {
+                    let _ = ready.send(Err(SpeechError::Language));
+                    return;
+                };
+                if ready.send(Ok(())).is_err() {
+                    return;
+                }
+                drop(ready);
+                let mut text = Transcript::default();
+                for (chunk, reply) in receive {
+                    let Some(samples) = chunk else {
+                        text.update(session.finish());
+                        let _ = reply.send(text.confirmed);
+                        break;
+                    };
+                    if reply.send(text.update(session.push(&samples))).is_err() {
+                        break;
+                    }
+                }
+            })
+            .map_err(|_| SpeechError::Model)?;
+        started.recv().map_err(|_| SpeechError::Model)??;
+        Ok(Self(send))
+    }
+
+    pub fn push(&self, samples: Vec<f32>) -> Result<String, SpeechError> {
+        self.request(Some(samples))
+    }
+
+    pub fn finish(&self) -> Result<String, SpeechError> {
+        self.request(None)
+    }
+}
+
+impl LiveSpeech {
+    fn request(&self, samples: Option<Vec<f32>>) -> Result<String, SpeechError> {
+        let (reply, result) = std::sync::mpsc::channel();
+        self.0
+            .send((samples, reply))
+            .map_err(|_| SpeechError::Model)?;
+        result.recv().map_err(|_| SpeechError::Model)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tinyasr::Event::{Commit, Partial, Replace};
+
+    fn word(text: &str) -> tinyasr::Word {
+        tinyasr::Word {
+            text: text.into(),
+            start: 0.0,
+            end: 0.2,
+            join: false,
+        }
+    }
+
+    #[test]
+    fn revises_the_draft_and_never_duplicates_committed_words() {
+        let mut text = Transcript::default();
+        let draft = |tail| Partial {
+            open: vec![word("Gate")],
+            tail: vec![word(tail)],
+        };
+        assert_eq!(text.update(vec![draft("two")]), "Gate two");
+        assert_eq!(text.update(vec![draft("three")]), "Gate three");
+        assert_eq!(
+            text.update(vec![Commit(vec![word("Gate"), word("three.")])]),
+            "Gate three."
+        );
+        assert_eq!(text.update(vec![draft("four")]), "Gate three. Gate four");
+        assert_eq!(text.update(vec![Replace(vec![word("Სად?")])]), "სად?");
+    }
 
     #[test]
     fn joins_words_and_keeps_capitals_of_other_languages() {
@@ -100,6 +239,10 @@ mod tests {
         let file = std::env::temp_dir().join(format!("luchina-speech-{}", std::process::id()));
         std::fs::write(&file, b"not a model").unwrap();
         let path = file.to_str().unwrap().to_string();
+        assert!(matches!(
+            LiveSpeech::new(path.clone(), path.clone(), "ru".into()),
+            Err(SpeechError::Model)
+        ));
         let result = transcribe(path.clone(), path, "ru".into(), vec![0.0; 16_000]);
         std::fs::remove_file(&file).unwrap();
         assert_eq!(result, Err(SpeechError::Model));

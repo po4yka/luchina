@@ -114,13 +114,11 @@ final class NoticeDetails {
     private func translate(_ text: String, app: AppLocale) async -> Translator.Output {
         var results: [String] = []
         for part in Self.parts(text) {
-            await translator.translate(part, from: language, to: app.language.rawValue, app: app)
+            await translator.translate(part, from: language, to: app.language.rawValue)
             guard !Task.isCancelled, case let .done(result) = translator.output else { return translator.output }
             results.append(result)
         }
-        let result = results.joined(separator: " ")
-        let isUrgent = await Task.detached(priority: .userInitiated) { SubjectCheck(app).namesDanger(result) }.value
-        return isUrgent ? .urgent : .done(result)
+        return .done(results.joined(separator: " "))
     }
 
     static func parts(_ text: String, limit: Int = Translator.limit) -> [String] {
@@ -361,12 +359,11 @@ private struct NoticeContent: View {
 
     private var text: NoticeText { details.text }
     private var language: String { details.language }
-    private var translator: Translator { details.translator }
 
     var body: some View {
         words
         facts
-        if !language.isEmpty, language != app.language.rawValue { translation }
+        if !language.isEmpty, language != app.language.rawValue { NoticeTranslation(details: details) }
     }
 
     private var words: some View {
@@ -480,7 +477,28 @@ private struct NoticeContent: View {
         .accessibilityIdentifier("notice.fact.\(fact.kind)")
     }
 
-    private var translation: some View {
+    private func spoken(_ value: String, _ language: String) -> AttributedString {
+        language.isEmpty ? AttributedString(value) : TranslatedText.spoken(value, language: language)
+    }
+
+    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+
+    private static func languages(with found: String?, app: AppLocale) async -> [String] {
+        let codes = await Task.detached { RecognizedLanguages.codes }.value
+        func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+        return Set(codes + [found].compactMap(\.self)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
+    }
+}
+
+struct NoticeTranslation: View {
+    @Environment(\.appLocale) private var app
+    let details: NoticeDetails
+
+    private var language: String { details.language }
+    private var translator: Translator { details.translator }
+    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
+
+    var body: some View {
         Section {
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
@@ -496,21 +514,23 @@ private struct NoticeContent: View {
                 }
                 if translator.downloadFailed { Text(app.text("The download did not work.", table: "Notice")) }
             case .ready:
-                Label(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation"), systemImage: "exclamationmark.triangle")
+                Label(app.translationWarning, systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("notice.machine")
-                Text(app.text("The app can fail to notice a danger in the text. Do not rely on this translation in an emergency.", table: "Notice")).accessibilityIdentifier("notice.danger")
                 if details.translations.isEmpty, !details.isTranslating {
                     Button(app.text("Translate", table: "Translation"), systemImage: "translate") {
                         details.startTranslation(app: app) {
-                            AccessibilityNotification.Announcement(app.text("The translation is ready. It is a machine translation.", table: "Notice")).post()
+                            let message = app.text("The translation is ready.", table: "Notice")
+                            AccessibilityNotification.Announcement(message + " " + app.translationWarning).post()
                         }
                     }
                     .accessibilityIdentifier("notice.translate")
                 }
                 ForEach(details.translations.indices, id: \.self) { index in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(spoken(text.blocks[index].text, language)).font(.subheadline).foregroundStyle(.secondary)
-                            .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                        if !details.text.isAnnouncement {
+                            Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
+                                .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                        }
                         translated(details.translations[index])
                     }
                     .accessibilityElement(children: .combine)
@@ -526,23 +546,8 @@ private struct NoticeContent: View {
     @ViewBuilder private func translated(_ output: Translator.Output) -> some View {
         switch output {
         case let .done(result): Text(result).font(.title3).textSelection(.enabled)
-        case .urgent:
-            Label(app.text("Not translated, because this part is about a danger and an error could harm you. Show the original to a person who reads this language.", table: "Notice"),
-                  systemImage: "exclamationmark.octagon.fill").foregroundStyle(.red)
         case .none, .working, .failed: Text(app.text("The translation of this part did not work.", table: "Notice"))
         }
-    }
-
-    private func spoken(_ value: String, _ language: String) -> AttributedString {
-        language.isEmpty ? AttributedString(value) : TranslatedText.spoken(value, language: language)
-    }
-
-    private func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
-
-    private static func languages(with found: String?, app: AppLocale) async -> [String] {
-        let codes = await Task.detached { RecognizedLanguages.codes }.value
-        func name(_ code: String) -> String { app.currentLocale.localizedString(forLanguageCode: code) ?? code }
-        return Set(codes + [found].compactMap(\.self)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
     }
 }
 

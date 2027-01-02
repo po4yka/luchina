@@ -432,7 +432,7 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         }
     }
 
-    @Test func aFalseMarkDoesNotStopATranslation() {
+    @Test func anUrgentMatchCanLackExplicitDangerWords() {
         let subjects = SubjectCheck(english)
         let tickets = "Two adults and one child, please"
         #expect(!subjects.isUrgent(tickets) && !subjects.namesDanger(tickets))
@@ -599,7 +599,7 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
                       (.kyrgyz, "Кайда кан тапшырса болот?", "Бардык жерде кан"),
                       (.tajik, "Дар куҷо хун супорам?", "Ҳама ҷо хун аст"),
                       (.turkmen, "Nirede gan tabşyryp bilerin?", "Hemme ýer gan")])
-    func ordinaryBloodDoesNotStopATranslation(_ language: AppLanguage, _ ordinary: String, _ danger: String) {
+    func ordinaryWordsDoNotNameADanger(_ language: AppLanguage, _ ordinary: String, _ danger: String) {
         let subjects = SubjectCheck(AppLocale(language: language, region: "DE"))
         #expect(!subjects.namesDanger(ordinary) && subjects.namesDanger(danger))
     }

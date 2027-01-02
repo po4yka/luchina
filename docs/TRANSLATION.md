@@ -24,13 +24,15 @@ The user can also [speak](SPEECH.md) the text. The iPhone writes it into the fie
 2. The iPhone writes the speech, translates it and reads the translation aloud. If it has no voice for the language, or VoiceOver is on, the app does not read it. VoiceOver then reads it.
 3. The screen shows the text of the speaker above the translation, the newest sentence first. The speaker compares it with their words and speaks again if it is wrong. Unlike the screen with the field, the translation starts without this check.
 
-The label about the machine translation is in both languages, if the app has them. It is above the sentences. With large text, the list moves to the newest translation, and the label is below it. VoiceOver reads one message with the label, the text and the translation. An urgent text is not translated: the screen shows the text and the emergency call, also after the call. The microphone stops the voice, and only one person can record at a time. The conversation is only in memory, and the app deletes it when the user leaves the screen or selects another tab. Urgent and the background stop the recording and the voice.
+The label about the machine translation is in both languages, if the app has them. It is visible before the first recording and above the sentences. With large text, the list moves to the newest translation, and the label is below it. VoiceOver reads one message with the label, the text and the translation. The microphone stops the voice, and only one person can record at a time. The conversation is only in memory, and the app deletes it when the user leaves the screen or selects another tab. Urgent and the background stop the recording and the voice.
 
 There is no conversation with Georgian, because iOS does not translate it. A real conversation on a physical iPhone is not tested.
 
 ## Limits
 
-An error in an urgent text is dangerous. If the text matches an urgent subject, the app does not translate it. It shows the emergency call and the phrasebook. This check uses the words of [Search](SEARCH.md) in the language of the text, in the language of the interface and in English. The words exist only for the languages of the interface. A text in another language, or with words that the search does not know, can pass. Thus the screen always says that it is not for urgent help. No guide and no urgent screen has a link to this tool. [Notices](NOTICES.md#translation) use the same check for each paragraph. It does not use the example phrases of [Answers](ANSWERS.md), because they also mark some ordinary texts, and a mark stops the translation completely.
+The app translates emergency messages in the text field, in Conversation, in [printed notices](NOTICES.md#translation) and in [spoken announcements](SPEECH.md#spoken-announcements). Words that indicate danger in the original or the result do not block translation. Each screen shows the original and a warning about possible errors. VoiceOver includes the warning when it announces the result. The **Urgent** button still opens the emergency guides.
+
+The selected language pair must be available on the iPhone. The text field and each turn in a conversation use the first 1000 characters and show a message for longer texts. For notices and announcements, the app translates long text in parts and joins the results.
 
 ## Georgian
 

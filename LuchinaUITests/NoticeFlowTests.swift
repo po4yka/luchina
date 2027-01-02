@@ -66,14 +66,15 @@ final class NoticeFlowTests: XCTestCase {
     }
 
     func testTranslationShowsTheOriginal() {
-        open("de-DE", photo: "Water supply notice|The water supply stops on Monday in the whole street.|Please keep some water at home.", ["-translationStandIn"])
+        open("de-DE", photo: "Emergency notice|The house is on fire. The street is closed.|The next update is at noon.", ["-translationStandIn"])
         tap("notice.camera")
         waitForText()
         see("notice.machine")
+        XCTAssertTrue(any("notice.machine").label.contains("Fehler"))
         tap("notice.translate")
         see("notice.translation.1")
         let label = any("notice.translation.1").label
-        XCTAssertTrue(label.contains("[de]") && label.hasPrefix("The water supply stops"), label)
+        XCTAssertTrue(label.contains("[de]") && label.hasPrefix("The house is on fire"), label)
         capture("translation")
         for _ in 0 ..< 15 where !any("notice.photo").isHittable { app.swipeDown() }
         XCTAssertTrue(any("notice.photo").isHittable)

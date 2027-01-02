@@ -2,12 +2,16 @@ import AVFoundation
 import SwiftUI
 @preconcurrency import Translation
 
+extension AppLocale {
+    var translationWarning: String { text("Machine translation. No person checked it. It can contain errors.", table: "Translation") }
+}
+
 extension Tool {
     static let translation = Tool(
         id: "translation",
         symbol: "translate",
         title: { $0.text("Translation", table: "Translation") },
-        detail: { $0.text("Translate a text on this iPhone. Not for emergencies.", table: "Translation") },
+        detail: { $0.text("Translate a text on this iPhone.", table: "Translation") },
         screen: { AnyView(TranslationView()) }
     )
 }
@@ -15,7 +19,7 @@ extension Tool {
 @Observable @MainActor
 final class Translator {
     enum Pair: Equatable { case checking, ready, needsDownload, unsupported }
-    enum Output: Equatable { case none, working, urgent, done(String), failed }
+    enum Output: Equatable { case none, working, done(String), failed }
 
     struct System {
         var status: @MainActor (String, String) async -> Pair = { await Translator.status($0, $1) }
@@ -98,20 +102,12 @@ final class Translator {
         if pair == languages { download = nil }
     }
 
-    func translate(_ text: String, from source: String, to target: String, app: AppLocale) async {
-        let full = text.trimmed
-        let text = String(full.prefix(Self.limit))
+    func translate(_ text: String, from source: String, to target: String) async {
+        let text = String(text.trimmed.prefix(Self.limit))
         clear()
         guard !text.isEmpty, pair == .ready else { return }
         let number = number
         output = .working
-        let isUrgent = await Task.detached(priority: .userInitiated) {
-            if let language = AppLanguage(rawValue: source), language != app.language,
-               SubjectCheck(AppLocale(language: language, region: app.region)).namesDanger(full) { return true }
-            return SubjectCheck(app).namesDanger(full)
-        }.value
-        guard number == self.number else { return }
-        guard !isUrgent else { output = .urgent; return }
         let result = (try? await system.translate(text, source, target)).map(Output.done) ?? .failed
         guard number == self.number else { return }
         output = if case let .done(text) = result, text.trimmed.isEmpty { .failed } else { result }
@@ -172,7 +168,7 @@ struct TranslationView: View {
             Section {
                 phrasebook
             } footer: {
-                Text(app.text("Do not use this for urgent help or for the steps of a guide. In an emergency, tap Urgent. The app does not save the text.", table: "Translation"))
+                Text(app.text("In an emergency, tap Urgent. The app does not save the text.", table: "Translation"))
                     .accessibilityIdentifier("translation.limits")
             }
         }
@@ -216,10 +212,9 @@ struct TranslationView: View {
                 isEditing = false
                 work?.cancel()
                 work = Task {
-                    await translator.translate(text, from: source, to: target, app: app)
+                    await translator.translate(text, from: source, to: target)
                     let message: AttributedString? = switch translator.output {
-                    case let .done(result): AttributedString(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation") + " ") + TranslatedText.spoken(result, language: target)
-                    case .urgent: AttributedString(app.text("The app does not translate urgent texts", table: "Translation"))
+                    case let .done(result): AttributedString(app.translationWarning + " ") + TranslatedText.spoken(result, language: target)
                     case .failed: AttributedString(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation"))
                     case .none, .working: nil
                     }
@@ -258,8 +253,6 @@ struct TranslationView: View {
         switch translator.output {
         case .none: EmptyView()
         case .working: ProgressView().frame(maxWidth: .infinity)
-        case .urgent:
-            Section { UrgentTextRows() }
         case let .done(result): TranslatedText(speaker: speaker, isRecording: speech.state != .idle, text: result, language: target)
         case .failed:
             Text(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation")).accessibilityIdentifier("translation.failed")
@@ -273,17 +266,6 @@ struct TranslationView: View {
             }
             .accessibilityIdentifier("translation.phrasebook")
         }
-    }
-}
-
-struct UrgentTextRows: View {
-    @Environment(\.appLocale) private var app
-
-    var body: some View {
-        DetailLabel(title: app.text("The app does not translate urgent texts", table: "Translation"),
-                    detail: app.text("An error can be dangerous. Call for help.", table: "Translation"), symbol: "exclamationmark.octagon.fill", color: .red)
-            .accessibilityIdentifier("translation.urgent")
-        EmergencyCall()
     }
 }
 
@@ -305,7 +287,7 @@ struct TranslatedText: View {
 
     var body: some View {
         Section {
-            Label(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation"), systemImage: "exclamationmark.triangle")
+            Label(app.translationWarning, systemImage: "exclamationmark.triangle")
                 .font(.subheadline).accessibilityIdentifier("translation.label")
             Text(Self.spoken(text, language: language))
                 .font(.system(size: size, weight: .bold))
