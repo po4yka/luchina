@@ -134,8 +134,6 @@ def without_markup(guide, resources=RESOURCES, targets=True):
     for _, text in step_texts(guide):
         text.update({language: FORMAT["wording"](value) for language, value in text.items()})
     for step in guide.get("steps", []):
-        if "illustration" in step:
-            step["illustrations"] = [step.pop("illustration")]
         for link in step.get("entries", []) + step.get("continuations", []):
             file = resources / "Guides" / f"{link['guide']}.json"
             del link["content"]
@@ -195,7 +193,7 @@ def check_markup(guide, step, text, regional=False):
 
 
 def pictures(step):
-    return step.get("illustrations", [step["illustration"]] if "illustration" in step else [])
+    return step.get("illustrations", [])
 
 
 def check_value(guide, key, value):
@@ -391,7 +389,7 @@ def check_guide(guide, stem, resources=RESOURCES):
             f"{name}: invalid anchor")
     branches = [i for i, s in enumerate(guide["steps"]) if "choice" in s]
     require(not branches or (guide["format"] == 1 and branches[0] == 1 and len(branches) > 1), f"{name}: invalid choices")
-    fields = {"text", "speech", "support", "illustration", "illustrations", "timer", "rhythm", "links", "timerEnd", "timerAction", "anchor", "choice", "regional", "category"}
+    fields = {"text", "speech", "support", "illustrations", "timer", "rhythm", "links", "timerEnd", "timerAction", "anchor", "choice", "regional", "category"}
     if guide["format"] == 1:
         fields |= {"shortcuts", "entries", "next"}
     else:

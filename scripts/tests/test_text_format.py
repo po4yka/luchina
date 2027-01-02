@@ -85,13 +85,11 @@ class GuideTests(unittest.TestCase):
             other = verifier["wording"](data)
         self.assertNotEqual(other, verifier["wording"](data))
 
-    def test_a_list_of_pictures_has_the_wording_code_of_one_picture(self):
+    def test_each_picture_changes_the_wording_code(self):
         picture = {"name": "FirstAidCooling", "label": {"en": "Water", "ru": "Вода"}, "sha256": "x"}
         codes = set()
-        for field, value in (("illustration", picture), ("illustrations", [picture]), ("illustrations", [picture, picture])):
-            self.guide["steps"][0].pop("illustration", None)
-            self.guide["steps"][0].pop("illustrations", None)
-            self.guide["steps"][0][field] = value
+        for value in ([picture], [picture, picture]):
+            self.guide["steps"][0]["illustrations"] = value
             codes.add(self.words())
         self.assertEqual(len(codes), 2)
 
