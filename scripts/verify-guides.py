@@ -4,11 +4,13 @@
 import hashlib
 import json
 import re
+import runpy
 import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+FORMAT = runpy.run_path(str(Path(__file__).with_name("text_format.py")))
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
@@ -95,9 +97,8 @@ def digest(data, around):
     return hashlib.sha256(data + around).hexdigest()[:16]
 
 
-def content(data, resources=RESOURCES):
+def interface_of(guide, resources=RESOURCES):
     """Include only the interface text that the guide uses."""
-    guide = json.loads(data)
     around = interface(resources)
     if guide.get("discreet"):
         around += interface(resources, "DiscreetGuides")
@@ -105,21 +106,96 @@ def content(data, resources=RESOURCES):
         around += interface(resources, "DigitalSafety")
     if any("timerAction" in step for step in guide.get("steps", [])):
         around += interface(resources, "GuideBrowser", ["Elapsed time"])
-    return digest(data, around)
+    return around
 
 
-def check_text(guide, text, used):
+def content(data, resources=RESOURCES):
+    """Identify the exact file. The app compares this code."""
+    return digest(data, interface_of(json.loads(data), resources))
+
+
+def step_texts(guide):
+    """Yield each step number and text that can contain markup."""
+    for number, step in enumerate(guide.get("steps", []), 1):
+        yield number, step["text"]
+        for variant in step.get("regional", {}).values():
+            yield number, variant["text"]
+
+
+def has_markup(guide):
+    return any(FORMAT["is_marked"](value) for _, text in step_texts(guide) for value in text.values())
+
+
+def without_markup(guide, resources=RESOURCES, targets=True):
+    """Return all data of the guide as bytes, but not its markup and not the file codes of other guides.
+
+    The text of the other guide replaces its file code. A change of the destination then needs the same checks as before."""
+    guide = json.loads(json.dumps(guide))
+    for _, text in step_texts(guide):
+        text.update({language: FORMAT["wording"](value) for language, value in text.items()})
+    for step in guide.get("steps", []):
+        if "illustration" in step:
+            step["illustrations"] = [step.pop("illustration")]
+        for link in step.get("entries", []) + step.get("continuations", []):
+            file = resources / "Guides" / f"{link['guide']}.json"
+            del link["content"]
+            if targets and file.is_file():
+                link["destination"] = hashlib.sha256(without_markup(load(file), resources, targets=False)).hexdigest()
+    return json.dumps(guide, sort_keys=True, ensure_ascii=False).encode()
+
+
+def wording(data, resources=RESOURCES):
+    """Identify the content that the checks of the wording cover."""
+    guide = json.loads(data)
+    return digest(without_markup(guide, resources), interface_of(guide, resources))
+
+
+def gap_code(data, resources=RESOURCES):
+    """Identify the guide without the interface text, because a change of that text does not end a gap."""
+    return hashlib.sha256(without_markup(json.loads(data), resources)).hexdigest()
+
+
+def check_text(guide, text, used, marked=False):
+    """Only the text of a step can contain markup."""
     name = guide["id"]
     require(isinstance(text, dict) and set(text) == LANGUAGES, f"{name} has a missing or unknown language")
     names = {}
     for language, value in text.items():
         require(isinstance(value, str) and value.strip(), f"{name}/{language} has an empty text")
+        require(marked or not FORMAT["is_marked"](value), f"{name}/{language} has markup in a field without markup: {value}")
+        value = plain(f"{name}/{language}", value)
         names[language] = set(re.findall(r"\{([a-z-]+)\}", value))
         require(names[language] <= set(guide["values"]), f"{name}/{language} uses an unknown value")
         rest = re.sub(r"\{[a-z-]+\}", "", value)
         require(not re.search(r"[\d{}]", rest), f"{name}/{language} has a number outside the value table: {value}")
     require(names["en"] == names["ru"], f"{name} uses different values in the languages: {text['en']}")
     used |= names["en"]
+
+
+def plain(place, value):
+    try:
+        return FORMAT["read"](value).plain
+    except ValueError as error:
+        raise ValueError(f"{place} has wrong markup. {error}: {value}") from error
+
+
+def check_markup(guide, step, text, regional=False):
+    """Compare the languages. The first block is the first action. A marked text places each picture, and a regional text can leave it out."""
+    name = guide["id"]
+    read = {language: FORMAT["read"](value) for language, value in text.items()}
+    require(read["en"].structure == read["ru"].structure, f"{name} has different markup in the languages: {text['en']}")
+    first = read["en"].structure[0][0]
+    require(first[0] not in {"picture", "table"} and first[:2] not in {("callout", "TIP"), ("callout", "NOTE")},
+            f"{name} needs the first action before other blocks: {text['en']}")
+    require("speech" in step and not regional or all(block[0] != "table" for block in read["en"].structure[0]), f"{name} has a table without speech")
+    names = [image["name"] for image in pictures(step)]
+    placed = read["en"].pictures
+    require(not FORMAT["is_marked"](text["en"]) or sorted(placed) == sorted(names) or regional and len(set(placed)) == len(placed) and set(placed) <= set(names),
+            f"{name} must show each picture of the step one time: {text['en']}")
+
+
+def pictures(step):
+    return step.get("illustrations", [step["illustration"]] if "illustration" in step else [])
 
 
 def check_value(guide, key, value):
@@ -140,26 +216,46 @@ def check_value(guide, key, value):
         require(value["amount"] in quoted, f"{name} is not in the quote from the source")
 
 
-def check_vendors(name, checks, content, gaps, code):
-    """Two vendors must check the current content. A gap is an old text that did not have these checks when the rule started."""
-    vendors = {check["vendor"] for check in checks if check["content"] == content}
+def check_vendors(name, vendors, gaps, code):
+    """Two vendors must check the current wording. A gap is an old text that did not have these checks when the rule started."""
     if len(vendors) >= 2:
         require(name not in gaps, f"{name} now has checks by two vendors. Remove it from {GAPS.name}")
         return
     found = " and ".join(sorted(vendors)) or "no vendor"
-    require(name in gaps, f"{name} needs checks of the current content by models from two vendors. It has {found}")
+    require(name in gaps, f"{name} needs checks of the current wording by models from two vendors. It has {found}")
     require(gaps[name] == code, f"{name} changed, so its gap is not valid. It needs checks by models from two vendors and has {found}")
 
 
-def check_review(review, guide, code):
+def check_formatting(review, guide, code):
+    """Models from two vendors must check the exact file if it has markup."""
+    name, vendors = guide["id"], set()
+    for check in review.get("formatting", []):
+        require(set(check) == {"vendor", "model", "date", "content", "findings"} and check["vendor"] in VENDORS and check["model"].strip(),
+                f"{name} has an incomplete check of the markup")
+        date.fromisoformat(check["date"])
+        for finding in check["findings"]:
+            require(set(finding) == {"text", "resolution"} and all((value or "").strip() for value in finding.values()),
+                    f"{name} has an open finding about the markup")
+        if check["content"] == code:
+            vendors.add(check["vendor"])
+    require(len(vendors) > 1 or not has_markup(guide),
+            f"{name} needs checks of the current markup by models from two vendors. It has {' and '.join(sorted(vendors)) or 'no vendor'}")
+
+
+def check_review(review, guide, code, words):
+    """The checks count for the wording code. The content code identifies the exact file."""
     name = guide["id"]
-    require(set(review) == {"content", "checks", "decision"}, f"{name} needs a content code, review checks and a decision or null")
-    require(review["content"] == code, f"{name} has a new content code. Repeat the review and set content to {code}")
+    require(set(review) - {"formatting"} == {"content", "wording", "checks", "decision"},
+            f"{name} needs a content code, a wording code, review checks and a decision or null")
+    require(review["wording"] == words, f"{name} has a new wording. Repeat the review, then set wording to {words} and content to {code}")
+    require(review["content"] == code,
+            f"{name} has the same wording but a new content code {code}. Run python3 scripts/guide-format.py refresh")
     for check in review["checks"]:
-        require(set(check) == {"vendor", "model", "version", "date", "content", "findings"}, f"{name} has an incomplete check")
+        require(set(check) - {"wording"} == {"vendor", "model", "version", "date", "content", "findings"}, f"{name} has an incomplete check")
+        require(check["content"] != code or check.get("wording") == words, f"{name} has a check of the current file with a wrong wording code")
         require(check["vendor"] in VENDORS, f"{name} has an unknown vendor {check['vendor']}")
         date.fromisoformat(check["date"])
-        if guide.get("digitalSection") and check["content"] == code:
+        if guide.get("digitalSection") and check.get("wording") == words:
             require(check["version"] == guide["version"] and check["model"].strip(),
                     f"{name} needs a model and the current guide version")
             for finding in check["findings"]:
@@ -172,6 +268,9 @@ def check_review(review, guide, code):
             require(set(finding) == {"text", "resolution"} and finding["text"].strip(), f"{name} has an incomplete finding")
     require(all((finding["resolution"] or "").strip() for check in review["checks"] for finding in check["findings"]),
             f"{name} has an open finding. The app shows every guide, so resolve it before the merge")
+    files = {(check["content"], check.get("wording")) for check in review["checks"]}
+    require(len(files) == len({file for file, _ in files}), f"{name} has two wording codes for one file. A copy of an old check does not count for a new text")
+    check_formatting(review, guide, code)
     decision = review["decision"]
     if decision is not None:
         require(set(decision) == {"result", "by", "date", "version", "content"} and decision["by"] == "owner"
@@ -241,7 +340,7 @@ def check_references(guides, withdrawn=frozenset(), *, codes=None):
             for language in LANGUAGES:
                 titles = {other["title"][language]: key for key, other in guides.items()}
                 for text in texts:
-                    for title in named_cards(text.get(language, ""), language):
+                    for title in named_cards(FORMAT["read"](text.get(language, "")).plain, language):
                         require(title in titles, f"{name}/{language} names an unknown card {title}")
                         if "entries" in step or any(isinstance(link, str) for link in step.get("links", [])):
                             require(titles[title] in targets, f"{name}/{language} needs a link to {titles[title]}")
@@ -294,7 +393,7 @@ def check_guide(guide, stem, resources=RESOURCES):
             f"{name}: invalid anchor")
     branches = [i for i, s in enumerate(guide["steps"]) if "choice" in s]
     require(not branches or (guide["format"] == 1 and branches[0] == 1 and len(branches) > 1), f"{name}: invalid choices")
-    fields = {"text", "speech", "support", "illustration", "timer", "rhythm", "links", "timerEnd", "timerAction", "anchor", "choice", "regional", "category"}
+    fields = {"text", "speech", "support", "illustration", "illustrations", "timer", "rhythm", "links", "timerEnd", "timerAction", "anchor", "choice", "regional", "category"}
     if guide["format"] == 1:
         fields |= {"shortcuts", "entries", "next"}
     else:
@@ -333,7 +432,8 @@ def check_guide(guide, stem, resources=RESOURCES):
         last = next((i for i in branches if i >= number), len(guide["steps"]))
         if "next" in step:
             require(type(step["next"]) is int and number < step["next"] <= last, f"{name}: invalid next step")
-        check_text(guide, step["text"], used)
+        check_text(guide, step["text"], used, marked=True)
+        check_markup(guide, step, step["text"])
         choices = step.get("choices", [])
         require(isinstance(choices, list) and ("end" not in step or step["end"] is True and not choices),
                 f"{name} has an invalid end or choice list")
@@ -370,7 +470,7 @@ def check_guide(guide, stem, resources=RESOURCES):
         if "speech" in step:
             check_text(guide, step["speech"], used)
             for language in LANGUAGES:
-                visible = re.findall(r"\{[a-z-]+\}", step["text"][language])
+                visible = re.findall(r"\{[a-z-]+\}", plain(name, step["text"][language]))
                 spoken = re.findall(r"\{[a-z-]+\}", step["speech"][language])
                 require(visible == spoken, f"{name}/{language} has different values in speech and text")
         if "timerAction" in step:
@@ -402,7 +502,8 @@ def check_guide(guide, stem, resources=RESOURCES):
             for code, variant in regional.items():
                 require(re.fullmatch(r"[A-Z]{2}", code) and isinstance(variant, dict) and set(variant) == {"text", "support"}
                         and isinstance(variant["support"], list) and variant["support"], f"{name} has a wrong regional step")
-                check_text(guide, variant["text"], used)
+                check_text(guide, variant["text"], used, marked=True)
+                check_markup(guide, step, variant["text"], regional=True)
                 support = support + variant["support"]
         for item in support:
             require(set(item) == {"source", "passage"} and item["passage"].strip() and item["source"] in guide["sources"],
@@ -411,7 +512,10 @@ def check_guide(guide, stem, resources=RESOURCES):
         for field, units in {"timer": {"second", "minute", "hour"}, "rhythm": {"per-minute"}}.items():
             if field in step:
                 require(guide["values"].get(step[field], {}).get("unit") in units, f"{name} has a wrong {field}")
-        if image := step.get("illustration"):
+        require("illustrations" not in step or step["illustrations"] and "illustration" not in step, f"{name} needs one nonempty list of pictures")
+        require(len({image["name"] for image in pictures(step)}) == len(pictures(step)), f"{name} has a duplicate picture")
+        for image in pictures(step):
+            require(set(image) == {"name", "label", "sha256"}, f"{name} has a wrong picture")
             check_text(guide, image["label"], used)
             files = sorted((resources.parent / "Assets.xcassets" / f"{image['name']}.imageset").glob("[!.]*"))
             require(files, f"{name} has no image {image['name']}")
@@ -448,16 +552,22 @@ def main():
         code = codes[name] = content((folder / f"{name}.json").read_bytes())
         if name in reviews:
             review = load(folder / "Reviews" / f"{name}.json")
-            check_review(review, guide, code)
-            check_vendors(name, review["checks"], code, gaps, hashlib.sha256((folder / f"{name}.json").read_bytes()).hexdigest())
-        print(f"{name} version {guide['version']}, content {code}")
+            data = (folder / f"{name}.json").read_bytes()
+            words = wording(data)
+            check_review(review, guide, code, words)
+            check_vendors(name, {check["vendor"] for check in review["checks"] if check.get("wording") == words}, gaps, gap_code(data))
+            print(f"{name} version {guide['version']}, content {code}, wording {words}")
+        else:
+            require(not has_markup(guide), f"{name} has no review record, so its markup has no checks. Remove the markup")
+            print(f"{name} version {guide['version']}, content {code}")
     added = {path.name for path in TRANSLATIONS.iterdir() if path.is_dir()} - set(INTERFACE_LANGUAGES)
     records = {path.stem for path in AROUND_REVIEWS.glob("*.json")}
     require(records == added, f"Languages and records of the text around the steps differ: {sorted(records ^ added)}")
     for language in sorted(added):
         check_around(language, load(AROUND_REVIEWS / f"{language}.json"), around_code(language, around(language)))
     shelter = load(RESOURCES / "ShelterReview.json")
-    check_vendors("shelter", shelter["reviews"], shelter["content"], gaps, shelter["content"])
+    vendors = {check["vendor"] for check in shelter["reviews"] if check["content"] == shelter["content"]}
+    check_vendors("shelter", vendors, gaps, shelter["content"])
     print(f"{len(gaps)} texts still need checks by models from two vendors")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
     check_references(guides, withdrawn, codes=codes)

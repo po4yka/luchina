@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 struct InstalledPackage: Identifiable, Equatable, Sendable {
@@ -33,6 +34,20 @@ struct GuideWithdrawals: Codable, Equatable, Sendable {
     func adding(_ other: Self) -> Self {
         let all = (withdrawn + other.withdrawn).reduce(into: [String: Set<Int>]()) { $0[$1.id, default: []].formUnion($1.versions) }
         return Self(format: 1, withdrawn: all.sorted { $0.key < $1.key }.map { Entry(id: $0.key, versions: $0.value.sorted()) })
+    }
+}
+
+private struct SignedWithdrawals: Codable, Equatable {
+    static let path = "withdrawals.json"
+
+    let package: SignedPackage
+    let list: Data
+
+    func read() throws -> GuideWithdrawals {
+        let manifest = try JSONDecoder().decode(PackageManifest.self, from: package.manifest)
+        let hash = SHA256.hash(data: list).map { String(format: "%02x", $0) }.joined()
+        guard manifest.files.contains(where: { $0.path == Self.path && $0.sha256 == hash }) else { throw PackageError.damaged }
+        return try GuideWithdrawals.read(list)
     }
 }
 
@@ -250,7 +265,7 @@ struct PackageFolder: Sendable {
         if damaged { throw PackageError.damaged }
         try checkTiles(manifest)
         try synchronize(staged(id, manifest.version).appending(path: "package.json"))
-        if manifest.type == .guides { try addWithdrawals(manifest) }
+        if manifest.type == .guides { try addWithdrawals(package, manifest) }
         try JSONEncoder().encode(package).write(to: versionsRoot.appending(path: id + ".json"), options: .atomic)
         try activate(manifest)
         let folder = installedRoot.appending(path: id)
@@ -277,21 +292,31 @@ struct PackageFolder: Sendable {
         try handle.synchronize()
     }
 
-    private func addWithdrawals(_ manifest: PackageManifest) throws {
-        guard manifest.files.contains(where: { $0.path == "withdrawals.json" }) else { return }
-        let data = try Data(contentsOf: stagedFile(manifest.id, manifest.version, "withdrawals.json"))
-        guard let added = try? GuideWithdrawals.read(data) else { throw PackageError.invalid }
-        let list = try JSONEncoder().encode(savedWithdrawals()?.adding(added) ?? added)
-        for url in withdrawalLists { try list.write(to: url, options: [.atomic, .noFileProtection]) }
+    private func addWithdrawals(_ package: SignedPackage, _ manifest: PackageManifest) throws {
+        guard manifest.files.contains(where: { $0.path == SignedWithdrawals.path }) else { return }
+        let added = try SignedWithdrawals(package: package, list: Data(contentsOf: stagedFile(manifest.id, manifest.version, SignedWithdrawals.path)))
+        guard (try? added.read()) != nil else { throw PackageError.invalid }
+        var saved = try signedWithdrawals() ?? []
+        if !saved.contains(added) { saved.append(added) }
+        let data = try JSONEncoder().encode(saved)
+        for url in withdrawalLists { try data.write(to: url, options: [.atomic, .noFileProtection]) }
     }
 
     func savedWithdrawals() throws -> GuideWithdrawals? {
-        var list: GuideWithdrawals?
+        try signedWithdrawals()?.reduce(nil) { list, item in
+            let added = try item.read()
+            return list?.adding(added) ?? added
+        }
+    }
+
+    private func signedWithdrawals() throws -> [SignedWithdrawals]? {
+        var list: [SignedWithdrawals]?
         var failure: (any Error)?
         for url in withdrawalLists {
             do {
-                let copy = try GuideWithdrawals.read(Data(contentsOf: url))
-                list = list?.adding(copy) ?? copy
+                let copy = try JSONDecoder().decode([SignedWithdrawals].self, from: Data(contentsOf: url)).filter { $0.package.isTrusted(trust.keys) }
+                for item in copy { _ = try item.read() }
+                list = (list ?? []) + copy.filter { list?.contains($0) != true }
             } catch CocoaError.fileReadNoSuchFile {
                 continue
             } catch {

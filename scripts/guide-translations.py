@@ -26,7 +26,8 @@ ALPHABETS = {"uk": "а-яіїєґ", "ka": GEORGIAN, "kk": CYRILLIC, "ky": CYRILL
 REGIONS, SHELTER = "app.regions", "app.shelter"
 
 verifier = runpy.run_path(str(ROOT / "scripts" / "verify-guides.py"))
-load, require = verifier["load"], verifier["require"]
+load, require, FORMAT = verifier["load"], verifier["require"], verifier["FORMAT"]
+MARKED_PATH = re.compile(r"/steps/\d+/(?:regional/[A-Z]{2}/)?text")
 
 
 def pairs(value, language, path=""):
@@ -55,6 +56,12 @@ def shelter():
     return [(f"/{index}", json.loads(english), json.loads(russian)) for index, (english, russian) in enumerate(found)]
 
 
+def source_code(texts, phrases):
+    """Identify the English text. A change of markup keeps the code, but a text without markup keeps its line breaks in the code."""
+    data = json.dumps([[(path, FORMAT["stable"](english)) for path, english, _ in texts], phrases], ensure_ascii=False)
+    return hashlib.sha256(data.encode()).hexdigest()[:16]
+
+
 def sources(language="de"):
     phrases = load(RESOURCES / "GuidePhrases.json")
     result = {}
@@ -65,8 +72,7 @@ def sources(language="de"):
     result[REGIONS] = {"text": list(pairs(load(RESOURCES / "Regions.json"), language)), "phrases": []}
     result[SHELTER] = {"text": shelter(), "phrases": []}
     for item in result.values():
-        data = json.dumps([[(path, english) for path, english, _ in item["text"]], item["phrases"]], ensure_ascii=False)
-        item["source"] = hashlib.sha256(data.encode()).hexdigest()[:16]
+        item["source"] = source_code(item["text"], item["phrases"])
     return result
 
 
@@ -82,6 +88,12 @@ def check(language, name, item, translation, titles):
     for path, english, _ in item["text"]:
         value, place = text[path], f"{where}{path}"
         require(isinstance(value, str) and value == value.strip() and value, f"{place} is empty or has outer spaces")
+        if MARKED_PATH.fullmatch(path):
+            english, value = read(f"{name}{path}", english), read(place, value)
+            require(value.structure == english.structure, f"{place} has different markup from the English text")
+            english, value = english.plain, value.plain
+        else:
+            require(not FORMAT["is_marked"](value), f"{place} has markup in a field without markup")
         names = re.findall(r"\{[a-z-]+\}", value)
         require(set(names) == set(re.findall(r"\{[a-z-]+\}", english)), f"{place} uses different values")
         rest = re.sub(r"\{[a-z-]+\}", "", value)
@@ -93,7 +105,7 @@ def check(language, name, item, translation, titles):
                         f"{place} must name the card {opening}{titles[title]}{closing}")
         script(language, value, place, english)
         if path.endswith("/speech"):
-            visible = text[path.removesuffix("speech") + "text"]
+            visible = read(place, text[path.removesuffix("speech") + "text"]).plain
             require(names == re.findall(r"\{[a-z-]+\}", visible), f"{place} has other values than the text")
     labels = {}
     for path, value in text.items():
@@ -104,6 +116,13 @@ def check(language, name, item, translation, titles):
     require(len(phrases) == len(item["phrases"]) and len(set(phrases)) == len(phrases)
             and all(isinstance(value, str) and value.strip() for value in phrases),
             f"{where} needs {len(item['phrases'])} different search phrases")
+
+
+def read(place, value):
+    try:
+        return FORMAT["read"](value)
+    except ValueError as error:
+        raise ValueError(f"{place} has wrong markup. {error}: {value}") from error
 
 
 def script(language, value, place, english):

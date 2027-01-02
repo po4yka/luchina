@@ -236,10 +236,10 @@ A receipt comes from the iPhone, not from its user. It never makes an acknowledg
 
 Each plan version knows up to 64 earlier versions. The receiver compares the two versions.
 
-- **Same or older** — No change and no question. The missing record of an older plan cannot restore a deleted contact, so the app keeps no list of deleted records.
+- **Same or older** — No change and no question. If another plan has the same ID but different content, the app shows it as a conflict. The missing record of an older plan cannot restore a deleted contact, so the app keeps no list of deleted records.
 - **Newer** — The app offers the plan and shows the differences. The user saves it or keeps the current plan.
 - **Conflict** — Both plans changed separately. The user selects one side for each part: people and contact times, trusted contacts, meeting points, and rules. The result is a new version that replaces both. The other iPhone then gets it as a newer plan.
-- **Same content with different IDs** — Two people made the same change. Both iPhones select the smaller UUID without a question. Confirmations stay valid.
+- **Same content with different IDs** — Two people made the same change. There is no question. Each iPhone keeps its own version and does not take the version history of the other iPhone. Otherwise a trusted iPhone could send the same content with a false history and hide a newer plan from another person. The next change on one iPhone can then appear as a conflict on the other one.
 
 The app never replaces a part of the plan before the user saves the selection. A plan without the user of this iPhone cannot replace the people. A new installation with an empty plan gets the first plan as a newer one, and its user takes the member ID from the invitation.
 
