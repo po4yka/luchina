@@ -43,9 +43,11 @@ const SHORTENERS: [&str; 32] = [
     "wa.link",
 ];
 
-const ACTIONS: [&str; 17] = [
+const ACTIONS: [&str; 23] = [
+    "callto",
     "data",
     "facetime",
+    "facetime-audio",
     "geo",
     "intent",
     "itms-services",
@@ -54,6 +56,10 @@ const ACTIONS: [&str; 17] = [
     "market",
     "mms",
     "mmsto",
+    "shortcuts",
+    "sip",
+    "sips",
+    "skype",
     "sms",
     "smsto",
     "tel",
@@ -401,7 +407,13 @@ fn undivided(text: &str, official: &[String]) -> Option<LinkFinding> {
         return None;
     }
     site(Some(&scheme), rest, official)
-        .filter(|site| site.signs.contains(&LinkSign::IpAddress) || is_known(&site.ascii_host))
+        .filter(|site| {
+            is_known(&site.ascii_host)
+                || site
+                    .signs
+                    .iter()
+                    .any(|sign| matches!(sign, LinkSign::IpAddress | LinkSign::UserInfo))
+        })
         .map(|site| LinkFinding::Site { site })
 }
 
@@ -451,6 +463,9 @@ fn found(text: &str, official: &[String]) -> Vec<LinkFinding> {
                     .filter_map(|start| read(&token[start..], official)),
             );
         }
+    }
+    if findings.is_empty() {
+        findings.extend(other_scheme(&joined).map(|scheme| LinkFinding::OtherKind { scheme }));
     }
     findings
 }
@@ -816,6 +831,13 @@ mod tests {
                 vec!["112.gov.ge", "shortcuts:"],
             ),
             ("java\nscript:alert(1)", vec!["javascript:"]),
+            ("bit\ncoin:abc", vec!["bitcoin:"]),
+            (
+                "https://112.gov.ge/ sip:+995900",
+                vec!["112.gov.ge", "sip:"],
+            ),
+            ("https://112.gov.ge\n@router/", vec!["router", "112.gov.ge"]),
+            ("https://112.gov.ge<@router/", vec!["router", "112.gov.ge"]),
             ("\u{1}tel:+995900", vec!["tel:"]),
             ("https://112.gov.ge/ Time:12", vec!["112.gov.ge"]),
         ] {
