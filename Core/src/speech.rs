@@ -83,14 +83,71 @@ fn plain_georgian(letter: char) -> char {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, uniffi::Record)]
+pub struct SpeechSpan {
+    pub start: f32,
+    pub end: f32,
+    pub text: String,
+}
+
+#[derive(Clone, Default, uniffi::Record)]
+pub struct SpeechUpdate {
+    pub text: String,
+    pub draft: String,
+    pub spans: Vec<SpeechSpan>,
+}
+
+#[derive(uniffi::Record)]
+pub struct SpeechCandidate {
+    pub language: String,
+    pub probability: f32,
+}
+
+#[uniffi::export]
+pub fn identify_speech(
+    model: String,
+    voice_detector: String,
+    samples: Vec<f32>,
+) -> Result<Vec<SpeechCandidate>, SpeechError> {
+    if samples.len() > 30 * tinyasr::SAMPLE_RATE as usize || samples.iter().any(|v| !v.is_finite())
+    {
+        return Err(SpeechError::Language);
+    }
+    catch_unwind(|| {
+        let read = |path: String| std::fs::read(path).map_err(|_| SpeechError::Model);
+        let mut lid =
+            tinyasr::lid::Model::from_bytes(&read(model)?).map_err(|_| SpeechError::Model)?;
+        lid.set_vad(&read(voice_detector)?)
+            .map_err(|_| SpeechError::Model)?;
+        lid.set_threads(THREADS);
+        let Some(voice) = lid.speech(&samples) else {
+            return Ok(vec![]);
+        };
+        if voice.len() < tinyasr::SAMPLE_RATE as usize / 3 {
+            return Ok(vec![]);
+        }
+        let scores = lid.predict_parallel(&voice, tinyasr::lid::Mode::Fast);
+        Ok(lid
+            .top(&scores, 3)
+            .into_iter()
+            .map(|(language, probability)| SpeechCandidate {
+                language: language.to_string(),
+                probability,
+            })
+            .collect())
+    })
+    .unwrap_or(Err(SpeechError::Model))
+}
+
 #[derive(Default)]
 struct Transcript {
     confirmed: String,
     draft: String,
+    spans: Vec<SpeechSpan>,
 }
 
 impl Transcript {
-    fn update(&mut self, events: Vec<tinyasr::Event>) -> String {
+    fn update(&mut self, events: Vec<tinyasr::Event>) -> SpeechUpdate {
         use tinyasr::Event;
         for event in events {
             let replace = matches!(event, Event::Replace(_));
@@ -98,12 +155,17 @@ impl Transcript {
                 Event::Commit(words) | Event::Replace(words) => {
                     if replace {
                         self.confirmed.clear();
+                        self.spans.clear();
                     }
                     self.draft.clear();
-                    append_words(
-                        &mut self.confirmed,
-                        words.into_iter().map(|w| (w.text, w.join)),
-                    );
+                    if let (Some(first), Some(last)) = (words.first(), words.last()) {
+                        let (start, end, joined) = (first.start, last.end, first.join);
+                        let text = join(words.into_iter().map(|w| (w.text, w.join)).collect());
+                        if !text.is_empty() {
+                            append_words(&mut self.confirmed, [(text.clone(), joined)]);
+                            self.spans.push(SpeechSpan { start, end, text });
+                        }
+                    }
                 }
                 Event::Partial { open, tail } => {
                     self.draft = self.confirmed.clone();
@@ -115,16 +177,28 @@ impl Transcript {
                 Event::Eou { .. } => {}
             }
         }
-        if self.draft.is_empty() {
-            &self.confirmed
-        } else {
-            &self.draft
+        self.snapshot()
+    }
+
+    fn snapshot(&self) -> SpeechUpdate {
+        SpeechUpdate {
+            text: if self.draft.is_empty() {
+                self.confirmed.clone()
+            } else {
+                self.draft.clone()
+            },
+            draft: self
+                .draft
+                .strip_prefix(&self.confirmed)
+                .unwrap_or_default()
+                .trim_start()
+                .to_owned(),
+            spans: self.spans.clone(),
         }
-        .clone()
     }
 }
 
-type Reply = std::sync::mpsc::Sender<String>;
+type Reply = std::sync::mpsc::Sender<SpeechUpdate>;
 type Chunk = (Option<Vec<f32>>, Reply);
 
 #[derive(uniffi::Object)]
@@ -159,7 +233,8 @@ impl LiveSpeech {
                 for (chunk, reply) in receive {
                     let Some(samples) = chunk else {
                         text.update(session.finish());
-                        let _ = reply.send(text.confirmed);
+                        text.draft.clear();
+                        let _ = reply.send(text.snapshot());
                         break;
                     };
                     if reply.send(text.update(session.push(&samples))).is_err() {
@@ -172,17 +247,17 @@ impl LiveSpeech {
         Ok(Self(send))
     }
 
-    pub fn push(&self, samples: Vec<f32>) -> Result<String, SpeechError> {
+    pub fn push(&self, samples: Vec<f32>) -> Result<SpeechUpdate, SpeechError> {
         self.request(Some(samples))
     }
 
-    pub fn finish(&self) -> Result<String, SpeechError> {
+    pub fn finish(&self) -> Result<SpeechUpdate, SpeechError> {
         self.request(None)
     }
 }
 
 impl LiveSpeech {
-    fn request(&self, samples: Option<Vec<f32>>) -> Result<String, SpeechError> {
+    fn request(&self, samples: Option<Vec<f32>>) -> Result<SpeechUpdate, SpeechError> {
         let (reply, result) = std::sync::mpsc::channel();
         self.0
             .send((samples, reply))
@@ -212,14 +287,44 @@ mod tests {
             open: vec![word("Gate")],
             tail: vec![word(tail)],
         };
-        assert_eq!(text.update(vec![draft("two")]), "Gate two");
-        assert_eq!(text.update(vec![draft("three")]), "Gate three");
+        assert_eq!(text.update(vec![draft("two")]).text, "Gate two");
+        assert_eq!(text.update(vec![draft("three")]).text, "Gate three");
         assert_eq!(
-            text.update(vec![Commit(vec![word("Gate"), word("three.")])]),
+            text.update(vec![Commit(vec![word("Gate"), word("three.")])])
+                .text,
             "Gate three."
         );
-        assert_eq!(text.update(vec![draft("four")]), "Gate three. Gate four");
-        assert_eq!(text.update(vec![Replace(vec![word("Სად?")])]), "სად?");
+        assert_eq!(
+            text.update(vec![draft("four")]).text,
+            "Gate three. Gate four"
+        );
+        assert_eq!(text.update(vec![Replace(vec![word("Სად?")])]).text, "სად?");
+    }
+
+    #[test]
+    fn time_codes_only_follow_committed_words() {
+        let mut text = Transcript::default();
+        let mut tail = word("B");
+        tail.end = 2.4;
+        let update = text.update(vec![
+            Commit(vec![word("A"), tail]),
+            Partial {
+                open: vec![],
+                tail: vec![word("C")],
+            },
+        ]);
+        assert_eq!(
+            update.spans,
+            vec![SpeechSpan {
+                start: 0.0,
+                end: 2.4,
+                text: "A B".into()
+            }]
+        );
+        assert_eq!(update.text, "A B C");
+        assert_eq!(update.draft, "C");
+        assert!(text.update(vec![Replace(vec![])]).spans.is_empty());
+        assert!(identify_speech(String::new(), String::new(), vec![f32::NAN]).is_err());
     }
 
     #[test]

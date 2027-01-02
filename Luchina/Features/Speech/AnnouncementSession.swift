@@ -12,6 +12,8 @@ final class AnnouncementSession {
     private(set) var saved: [Announcement] = []
     private(set) var playing = false
     private(set) var position = 0.0
+    var target: String?
+    private(set) var live: AnnouncementDecoder.Update?
     var issue: Issue?
     var selected: UUID?
     let store: AnnouncementStore
@@ -62,11 +64,17 @@ final class AnnouncementSession {
     }
 
     private func start(_ source: AnnouncementAudio.Source, _ language: String, _ package: InstalledPackage?) {
+        live = nil
+        let packages = Array(PackageStore.shared.installed.values)
+        let target = target
         (issue, draft, elapsed, present) = (nil, "", 0, true)
         phase = capture == nil ? .reading : .recording
-        work = Task(priority: .medium) {
+        work = Task(priority: .medium) { [self] in
             do {
-                let result = try await AnnouncementAudio.process(source, language: language, package: package, store: store) { [weak self] elapsed, text in
+                let result = try await AnnouncementAudio.process(source, language: language, package: package, store: store,
+                                                                 packages: packages, target: target, update: { [weak self] update in
+                    if !Task.isCancelled { self?.live = update }
+                }) { [weak self] elapsed, text in
                     guard let self, !Task.isCancelled else { return }
                     self.elapsed = elapsed
                     self.draft = text
@@ -112,18 +120,22 @@ final class AnnouncementSession {
         stop()
     }
 
-    func play(_ entry: Announcement) {
+    func play(_ entry: Announcement, caption: Announcement.Caption? = nil, slow: Bool = false) {
         stopPlaying()
         issue = nil
         do {
             let player = try AVAudioPlayer(contentsOf: store.audio(entry.id))
+            player.enableRate = true
+            player.rate = slow ? 0.75 : 1
+            player.currentTime = Double(caption?.start ?? 0)
+            let end = caption.map { Double($0.end) } ?? player.duration
             guard player.play() else { throw AnnouncementAudio.Problem.invalid }
             self.player = player
             playing = true
             timer = Task {
-                while player.isPlaying && !Task.isCancelled {
+                while player.isPlaying && player.currentTime < end && !Task.isCancelled {
                     position = player.currentTime
-                    try? await Task.sleep(for: .milliseconds(200))
+                    try? await Task.sleep(for: .milliseconds(50))
                 }
                 if !Task.isCancelled { stopPlaying() }
             }

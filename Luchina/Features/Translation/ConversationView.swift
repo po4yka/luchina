@@ -206,9 +206,13 @@ private struct TurnRows: View {
                 if turn.text.count > Translator.limit {
                     Text(app.text("The app translates only the first \(Translator.limit) characters.", table: "Translation")).font(.footnote)
                 }
+                TranslationChecks(source: turn.text, result: turn.translation)
                 line(turn.translation, turn.target).font(isNewest ? .system(size: size, weight: .bold) : .title3.bold()).accessibilityIdentifier("conversation.translation")
             }
             .id("turn \(turn.id)")
+            NavigationLink(app.text("Compare with the original", table: "Travel")) {
+                TranslationView(text: turn.text, source: turn.source, target: turn.target)
+            }
             if voice != nil || !isVoiceKnown {
                 Button(isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"),
                        systemImage: isVoiceKnown ? (isSpeaking ? "stop.fill" : "speaker.wave.2.fill") : "hourglass") {

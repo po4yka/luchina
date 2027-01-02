@@ -18,7 +18,21 @@ PACKAGES = {
     "fr-de": ("Français, Deutsch", "bad824503ae2250abab9004e36e863746e540209e01200a2294314e185a6b226"),
     "en-es-it-pt": ("English, Español, Italiano, Português", "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20"),
     "pl-cs-sk": ("Polski, Čeština, Slovenčina", "66ecf9a7b787e9dc77e8b1eb56357e38f309101ea8c531825b34961f8da891fd"),
+    "tr-az": ("Türkçe, Azərbaycan", "8c24de3262e4615cb0734a32be7ebf9e48eaddf60d9a9bfd4f95d16bb0691a78"),
+    "kk-ky": ("Қазақша, Кыргызча", "9af0bc3bb49824d7c5e02a9f81118b19d5d8984af75479a8ab18e8e0ccc7bd12"),
+    "uz": ("Oʻzbekcha", "28593eb4d94907077162a508c3953913e25ee1ae7e1c49888812e86e4a955546"),
+    "tg": ("Тоҷикӣ", "362f72d70df36b7c7dfeb78b440165d2c3035468dcb39eed0997aa371ebe2f69"),
+    "tk": ("Türkmençe", "17c8a03f92f6a80f3d20536fea81b685b8fe801f7b2226c767cf0f27fb27c967"),
+    "el": ("Ελληνικά", "d3f8672c1908d2bcc34c92ee33b32ea89deea0c0e94559b923d5b4a7f3cc2361"),
+    "ro-sq": ("Română, Shqip", "3ded1e7a2330cf38ebabbf1521d90f91ab6f3c32fbf01be009910fc190546d91"),
+    "lt-lv": ("Lietuvių, Latviešu", "908d833e27a77289c20ff114b9567e45836d33eb7b79af037df649906b7d6991"),
+    "hu-fi-et": ("Magyar, Suomi, Eesti", "1a9748a89206e1dd0d34111d36e9c26e6ce81118da9258287601adcaaebca353"),
+    "bg-sr-hr-bs-sl-mk": ("Български, Српски, Hrvatski, Bosanski, Slovenščina, Македонски", "5a0818f88129b4ca15a6e5684901329a056661d9b8b8025d69ac8bb242d9d189"),
+    "ar": ("العربية", "ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3"),
+    "he": ("עברית", "dcda824d137c690816796803af6dfccaab82beb3a1d9387e446803b12aa2d365"),
+    "nl-sv-no-da-is-af": ("Nederlands, Svenska, Norsk, Dansk, Íslenska, Afrikaans", "f3953e13b986071c11fc333ae6d9ca973fc0a67e9364fb5203e4ac7082e8d234"),
 }
+LANGUAGE_ID = ("tinylid.bin.gz", "40237963d6012b31ac8a62a3efe887f0a1a1a07ed6dd99bf0b3e48b739029876")
 GEMMA = {
     "address": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm",
     "revision": "c6a1202a829ddd234650c1adaebfa7215c935c8b",
@@ -102,8 +116,13 @@ def unpack(data, sha256):
 
 def check_languages(data, model):
     """A model names its own languages. The app selects a package by the codes of the manifest."""
-    for index, code in enumerate(model.split("-")):
-        if f"lang.{index}".encode() + bytes([len(code), 0]) + code.encode() not in data:
+    variants = {
+        "uz": ["en", "uz-Latn", "uz-Latin-Russian", "uz-Cyrl"],
+        "bg-sr-hr-bs-sl-mk": ["bg", "sr", "sr_latn", "hr", "bs", "sl", "mk"],
+        "nl-sv-no-da-is-af": ["nl", "sv", "no-Bokmål", "no-Nynorsk", "da", "is", "af"],
+    }
+    for index, code in enumerate(variants.get(model, model.split("-"))):
+        if f"lang.{index}".encode() + bytes([len(code.encode()), 0]) + code.encode() not in data:
             raise ValueError(f"The model {model} does not have the language {code}")
 
 
@@ -227,8 +246,22 @@ def manifest(model, version):
     }
 
 
+def fill_lid(files):
+    (files / "tinylid.bin").write_bytes(download(*LANGUAGE_ID))
+    (files / "vad.onnx").write_bytes(download(*VOICE_DETECTOR))
+
+
+def lid_manifest(version):
+    return {
+        "format": 1, "id": "language-id.tinylid", "type": "languageID", "version": version,
+        "minimumApp": "0.10.0", "name": {"en": "TinyLID"}, "published": "2026-12-23",
+        "license": "GPL-3.0-or-later", "attribution": "TinyLID, Telegram. Silero VAD, © Silero Team, MIT.",
+        "source": f"{MODELS}/tree/{REVISION}",
+    }
+
+
 def main():
-    names = [f"speech.{model}" for model in PACKAGES] + [LANGUAGE_MODEL, SEARCH_MODEL, *MLX_MODELS]
+    names = [f"speech.{model}" for model in PACKAGES] + ["language-id.tinylid", LANGUAGE_MODEL, SEARCH_MODEL, *MLX_MODELS]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="the folder for the packages")
     parser.add_argument("packages", nargs="*", metavar="package", help=f"all packages, or some of: {', '.join(names)}")
@@ -242,7 +275,9 @@ def main():
             parser.error(f"{SEARCH_MODEL} needs --vectors")
         names.remove(SEARCH_MODEL)
     for name in options.packages or names:
-        if name == LANGUAGE_MODEL:
+        if name == "language-id.tinylid":
+            write(options.output, lid_manifest(options.version), fill_lid)
+        elif name == LANGUAGE_MODEL:
             write(options.output, gemma_manifest(options.version), lambda files: download_large(GEMMA, GEMMA["file"], GEMMA["sha256"], files / "model.litertlm"))
         elif name == SEARCH_MODEL:
             write(options.output, search_manifest(options.version), lambda files: fill_search(files, options.vectors))

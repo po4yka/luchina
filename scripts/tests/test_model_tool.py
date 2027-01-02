@@ -18,8 +18,9 @@ class ModelToolTests(unittest.TestCase):
         languages = {language for item in manifests for language in item["languages"]}
         names = set(manifests[0]["name"])
         self.assertEqual(len(names), 28)
-        without = {"az", "da", "el", "et", "fi", "hu", "kk", "ky", "lt", "lv", "ro", "sl", "sv", "tg", "tk", "uz"}
-        self.assertEqual(names - languages, without)
+        self.assertEqual(names - languages, set())
+        self.assertTrue({"he", "ar", "tr", "ka", "hy", "ky", "az"} <= languages)
+        self.assertEqual(tool.lid_manifest(1)["type"], "languageID")
 
     def test_refuses_a_changed_file(self):
         data = gzip.compress(b"model")

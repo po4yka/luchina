@@ -19,21 +19,33 @@ private struct AnnouncementsView: View {
     @Environment(Session.self) private var plan: Session?
     @State private var session = AnnouncementSession()
     @State private var choosing = false
+    @AppStorage("announcementTranslate") private var translate = true
     @AppStorage("announcementLanguage") private var preferred = ""
     private let packages = PackageStore.shared
 
     private var language: String {
-        [preferred, app.language.rawValue].first(where: SpeechModels.languages.contains) ?? "en"
+        if preferred == "auto", packages.installed["language-id.tinylid"] != nil { return preferred }
+        return [preferred, app.language.rawValue].first(where: SpeechModels.languages.contains) ?? "en"
     }
 
-    private var package: InstalledPackage? { SpeechModels.package(for: language, in: packages.installed.values) }
+    private var package: InstalledPackage? {
+        language == "auto" ? packages.installed["language-id.tinylid"] : SpeechModels.package(for: language, in: packages.installed.values)
+    }
 
     var body: some View {
         List {
             if session.phase == .idle {
                 Section {
                     AnnouncementLanguage(language: Binding(get: { language }, set: { preferred = $0 }))
-                    Button { session.record(language: language, package: package) } label: {
+                    Toggle(app.text("Live translation", table: "Travel") + " · " + app.language.nativeName, isOn: $translate)
+                        .accessibilityIdentifier("announcement.translate")
+                    if translate {
+                        Label(app.translationWarning, systemImage: "exclamationmark.triangle").font(.footnote)
+                    }
+                    Button {
+                        session.target = translate ? app.language.rawValue : nil
+                        session.record(language: language, package: package)
+                    } label: {
                         LargeActionLabel(title: app.text("Record", table: "Speech"), symbol: "mic.fill")
                     }
                     .buttonStyle(.borderedProminent)
@@ -43,6 +55,9 @@ private struct AnnouncementsView: View {
                         .accessibilityIdentifier("announcement.import")
                 } footer: {
                     Text(app.text("Up to 10 minutes. Audio and text stay on this iPhone outside the locked plan.", table: "Speech"))
+                }
+                NavigationLink { TravelView() } label: {
+                    Label(app.text("Prepare for a trip", table: "Travel") + " · TinyLID", systemImage: "suitcase")
                 }
                 AnnouncementIssue(session: session)
                 if package == nil {
@@ -80,7 +95,9 @@ private struct AnnouncementsView: View {
         }
         .fileImporter(isPresented: $choosing, allowedContentTypes: [.audio]) { result in
             switch result {
-            case let .success(url): session.read(url, language: language, package: package)
+            case let .success(url):
+                session.target = translate ? app.language.rawValue : nil
+                session.read(url, language: language, package: package)
             case .failure: session.issue = .audio(.invalid)
             }
         }
@@ -88,16 +105,20 @@ private struct AnnouncementsView: View {
 }
 
 private func recordingSummary(_ entry: Announcement, _ app: AppLocale) -> String {
-    let name = app.currentLocale.localizedString(forLanguageCode: entry.language) ?? entry.language
+    let name = entry.language == "auto" ? app.text("Not known", table: "Notice") : app.currentLocale.localizedString(forLanguageCode: entry.language) ?? entry.language
     return name + " · " + Duration.seconds(entry.duration).formatted(.time(pattern: .minuteSecond))
 }
 
 private struct AnnouncementLanguage: View {
     @Environment(\.appLocale) private var app
     @Binding var language: String
+    var automatic = true
 
     var body: some View {
         Picker(app.text("Language", table: "Localizable"), selection: $language) {
+            if automatic, PackageStore.shared.installed["language-id.tinylid"] != nil {
+                Text(app.text("Detect language", table: "Travel") + " · TinyLID").tag("auto")
+            }
             ForEach(SpeechModels.languages.sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }, id: \.self) { code in
                 Text(name(code)).tag(code)
             }
@@ -135,8 +156,17 @@ private struct AnnouncementProgress: View {
             } else {
                 ProgressView { Text(elapsed).monospacedDigit() }.frame(maxWidth: .infinity)
             }
+            if let live = session.live {
+                if !live.candidates.isEmpty { LanguageCandidates(codes: live.candidates) }
+                if let caption = live.captions.last {
+                    CaptionText(caption: caption, language: live.language, target: live.target)
+                } else if !live.candidates.isEmpty, SpeechModels.package(for: live.language, in: PackageStore.shared.installed.values) == nil {
+                    Text(app.text("Without a speech package, only the audio is saved.", table: "Speech"))
+                }
+            }
             if !session.draft.isEmpty {
-                Text(TranslatedText.spoken(String(session.draft.suffix(360)), language: language))
+                Text(app.text("Draft", table: "Travel")).font(.caption).foregroundStyle(.secondary)
+                Text(TranslatedText.spoken(String(session.draft.suffix(360)), language: session.live?.language ?? language))
                     .font(.title2).lineLimit(8).truncationMode(.head)
                     .accessibilityIdentifier("announcement.draft")
             }
@@ -152,12 +182,14 @@ private struct RecordingView: View {
     let entry: Announcement
     @State private var language: String
     @State private var deleting = false
+    @State private var slow = false
+    @AppStorage("announcementTranslate") private var translate = true
     private let packages = PackageStore.shared
 
     init(session: AnnouncementSession, entry: Announcement) {
         self.session = session
         self.entry = entry
-        _language = State(initialValue: entry.language)
+        _language = State(initialValue: SpeechModels.languages.contains(entry.language) ? entry.language : "ka")
     }
 
     var body: some View {
@@ -167,6 +199,8 @@ private struct RecordingView: View {
             } else {
                 Section {
                     Text(recordingSummary(entry, app))
+                    Toggle("0.75×", isOn: $slow).disabled(session.playing)
+                    if let candidates = entry.candidates, !candidates.isEmpty { LanguageCandidates(codes: candidates) }
                     if session.playing {
                         Slider(value: Binding(get: { session.position }, set: session.seek), in: 0 ... entry.duration) {
                             Text(app.text("Play", table: "Visualizations"))
@@ -174,7 +208,7 @@ private struct RecordingView: View {
                         .accessibilityValue(Duration.seconds(session.position).formatted(.time(pattern: .minuteSecond)))
                         Button(app.text("Stop", table: "Phrasebook"), systemImage: "stop.fill", action: session.stopPlaying)
                     } else {
-                        Button(app.text("Play", table: "Visualizations"), systemImage: "play.fill") { session.play(entry) }
+                        Button(app.text("Play", table: "Visualizations"), systemImage: "play.fill") { session.play(entry, slow: slow) }
                             .accessibilityIdentifier("announcement.play")
                     }
                 }
@@ -185,14 +219,30 @@ private struct RecordingView: View {
                         Text(TranslatedText.spoken(entry.text, language: entry.language)).font(.title2).textSelection(.enabled)
                             .accessibilityIdentifier("announcement.text")
                     }
+                    if let captions = entry.captions, !captions.isEmpty {
+                        Section {
+                            ForEach(captions.indices, id: \.self) { index in
+                                let caption = captions[index]
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Button(Duration.seconds(Double(caption.start)).formatted(.time(pattern: .minuteSecond)),
+                                           systemImage: "play.circle.fill") { session.play(entry, caption: caption, slow: slow) }
+                                        .buttonStyle(.borderless).monospacedDigit()
+                                        .accessibilityIdentifier("announcement.segment.\(index)")
+                                    CaptionText(caption: caption, language: entry.language, target: entry.target)
+                                }
+                            }
+                        }
+                    }
                     if entry.language != app.language.rawValue {
                         AnnouncementTranslation(entry: entry).id(entry)
                     }
                 }
                 Section {
-                    AnnouncementLanguage(language: $language)
+                    AnnouncementLanguage(language: $language, automatic: false)
+                    Toggle(app.text("Live translation", table: "Travel") + " · " + app.language.nativeName, isOn: $translate)
                     if let package = SpeechModels.package(for: language, in: packages.installed.values) {
                         Button(app.text("Transcribe", table: "Speech"), systemImage: "text.bubble") {
+                            session.target = translate ? app.language.rawValue : nil
                             session.retry(entry, language: language, package: package)
                         }
                         .accessibilityIdentifier("announcement.transcribe")
@@ -215,6 +265,39 @@ private struct RecordingView: View {
         .navigationTitle(app.timestamp(entry.date))
         .navigationBarTitleDisplayMode(.inline)
         .announcementLifecycle(session)
+    }
+}
+
+private struct LanguageCandidates: View {
+    @Environment(\.appLocale) private var app
+    let codes: [String]
+
+    var body: some View {
+        Label(codes.map { app.currentLocale.localizedString(forLanguageCode: $0) ?? $0 }.joined(separator: " · "), systemImage: "questionmark.bubble")
+            .accessibilityIdentifier("announcement.candidates")
+    }
+}
+
+private struct CaptionText: View {
+    @Environment(\.appLocale) private var app
+    let caption: Announcement.Caption
+    let language: String
+    let target: String?
+
+    var body: some View {
+        Text(TranslatedText.spoken(caption.text, language: language)).font(.title3).textSelection(.enabled)
+        if let target, target != language {
+            if let result = caption.translation {
+                Label(app.translationWarning, systemImage: "exclamationmark.triangle").font(.footnote)
+                Text(TranslatedText.spoken(result, language: target)).font(.title2.bold()).textSelection(.enabled)
+                TranslationChecks(source: caption.text, result: result)
+                NavigationLink(app.text("Compare with the original", table: "Travel")) {
+                    TranslationView(text: caption.text, source: language, target: target)
+                }
+            } else {
+                Text(app.text("The translation of this part did not work.", table: "Notice")).font(.callout)
+            }
+        }
     }
 }
 

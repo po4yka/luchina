@@ -6,7 +6,11 @@ enum SpeechModels {
     static let model = "model.tzf"
     static let voiceDetector = "vad.onnx"
 
-    static let languages: Set = ["cs", "de", "en", "es", "fr", "hy", "it", "ka", "pl", "pt", "ru", "sk", "uk"]
+    static let languages: Set = ["af", "ar", "az", "bg", "bs", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "he", "hr", "hu", "hy", "is", "it", "ka", "kk", "ky", "lt", "lv", "mk", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sq", "sr", "sv", "tg", "tk", "tr", "uk", "uz"]
+
+    static func decoderLanguage(_ language: String) -> String {
+        ["uz": "uz-Latn", "no": "no-Bokmål"][language] ?? language
+    }
 
     static func recognizes(_ manifest: PackageManifest, _ language: String) -> Bool {
         manifest.type == .speech && manifest.languages?.contains(language) == true
@@ -30,7 +34,7 @@ enum SpeechModels {
         guard let model = package.url(model), let detector = package.url(voiceDetector) else { throw SpeechError.Model }
         let samples = try sound.samples(rate: Double(speechSampleRate()))
         try Task.checkCancellation()
-        return try transcribe(model: model.path(percentEncoded: false), voiceDetector: detector.path(percentEncoded: false), language: language, samples: samples)
+        return try transcribe(model: model.path(percentEncoded: false), voiceDetector: detector.path(percentEncoded: false), language: decoderLanguage(language), samples: samples)
     }
 }
 

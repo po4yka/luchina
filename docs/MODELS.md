@@ -1,6 +1,8 @@
 # Models
 
-The app downloads three kinds of models as [packages](PACKAGES.md): five packages for [speech recognition](SPEECH.md#package), four language models for [answers](ANSWERS.md#model-package) and one model for the [search by meaning](ANSWERS.md#search-by-meaning). The owner selected Hugging Face as the server for them on 28 December 2026.
+The original catalog has five [packages](PACKAGES.md) for [speech recognition](SPEECH.md#package), four language models for [answers](ANSWERS.md#model-package) and one model for the [search by meaning](ANSWERS.md#search-by-meaning). The owner selected Hugging Face as the server for them on 28 December 2026.
+
+See [Travel](TRAVEL.md) for the new speech, language identification, translation and OCR packages.
 
 | Package | Content | Download |
 | --- | --- | --- |
