@@ -83,6 +83,7 @@ struct ChecklistsView: View {
                 Text(app.text("A mark is your own note. The app cannot check it and does not confirm that you are ready.", table: "Checklists"))
             }
         }
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle(app.text("Checklists", table: "Checklists"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -263,6 +264,7 @@ struct ChecklistView: View {
             }
             if list.kind == .own { management } else { guides(list) }
         }
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle(app.checklist(list.title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
