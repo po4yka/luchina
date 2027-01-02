@@ -6,7 +6,7 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
-Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs the app tests. `TEST_PART` selects them:
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. Run `python3 scripts/guide-format.py compare` to see which guides and languages have changed words or only changed [markup](GUIDES.md#format-a-guide). The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs the app tests. `TEST_PART` selects them:
 
 | Part | Tests | When CI runs it |
 | --- | --- | --- |

@@ -4,9 +4,11 @@
 import hashlib
 import json
 import re
+import runpy
 from datetime import date
 from pathlib import Path
 
+FORMAT = runpy.run_path(str(Path(__file__).with_name("text_format.py")))
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
 KINDS = {"now", "prepare", "pack", "regular"}
@@ -33,8 +35,9 @@ def load(path):
 
 
 def step_code(step):
-    """Identify the text of one guide step."""
-    return hashlib.sha256(json.dumps(step["text"], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    """Identify the wording of one guide step. A change of its markup keeps the code."""
+    text = {language: FORMAT["wording"](value) for language, value in step["text"].items()}
+    return hashlib.sha256(json.dumps(text, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def check_text(name, text):
