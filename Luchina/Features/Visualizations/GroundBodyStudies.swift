@@ -382,45 +382,69 @@ extension SceneDrawing {
 
     mutating func riseToSeat(_ t: Float) {
         supportSeat()
-        let transfer = phase(t, 0, 0.28)
-        let plant = phase(t, 0.045, 0.295)
-        let rise = phase(t, 0.31, 0.62)
-        let turn = phase(t, 0.63, 0.815)
-        let sit = phase(t, 0.803, 0.983)
-        let bend = 0.371 * sin(.pi * sit)
-        let forward = simd_quatf(angle: .pi / 2 * turn, axis: floorUp)
-        let angle = Float.pi / 2 * (1 - transfer) + 0.41 * (transfer - rise) + 0.055 * rise + bend
-        let left = phase(t, 0.638, 0.718)
-        let right = phase(t, 0.721, 0.805)
-        let shift = 0.049 * transfer - 0.11 * rise + 0.061 * turn
-            + 0.064 * (sin(.pi * left) - sin(.pi * right))
-        let hip = V3(shift - 0.567 * sit, 0.674 + 0.503 * rise - 0.426 * sit, 0.056 * transfer + 0.166 * rise)
-        let body = FloorBody(hip: hip, frame: forward * pitchOnFloor(angle), tint: .blue, older: true)
-        floorTrunk(body)
-        for side: Float in [-1, 1] {
-            let move = side < 0 ? plant : phase(t, 0.315, 0.519)
-            let sweep = sin(.pi * move)
-            let pivot = side < 0 ? left : right
-            let yaw = simd_quatf(angle: .pi / 2 * pivot, axis: floorUp)
-            let lift = Float.pi / 2 * (1 - move)
-            let radius = 0.109 * cos(lift) + 0.288 * sin(lift)
-            let offset = V3(0.146 * side, 0, 0)
-            let x = (offset.x + 0.204 * side * sweep) * (1 - pivot)
-            let z = -0.5215 + (0.744 - 0.146 * side) * move
-            let ankle = V3(x, radius + 0.062 * sweep + 0.052 * sin(.pi * pivot), z)
-            let foot = yaw * pitchOnFloor(lift)
-            let axis = forward.act(floorFront) + floorRight * (0.53 * side * sweep)
-            floorLeg(hip + forward.act(offset), ankle, pole: axis, foot: foot)
-            let relax = side < 0 ? phase(t, 0.635, 0.87) : transfer
-            let start = side < 0 ? railWrist : V3(0.319, 0.043, 0.686)
-            let resting = body.point(side * (0.341 - 0.164 * sit), 0.077 + 0.091 * sit, 0.243 + 0.089 * sit)
-            var target = floorBlend(start, resting, relax)
-            target.y += 0.173 * sin(.pi * relax)
-            let direction = floorBlend(floorRight, forward.act(floorFront), relax)
-            floorArm(body, side, to: target, fingers: side < 0 ? direction : forward.act(floorFront),
-                     palm: -floorUp, pole: forward.act([side * 0.59, -0.56, -0.88]), grip: side < 0 ? 1 - relax : 0)
-        }
+        person(Self.rising.at(t), floor: 0)
     }
+}
+
+extension SceneDrawing {
+    static let rail = V3(-0.42, 1.068, 0.568)
+    private static let rising: PersonMove = {
+        func still(_ pose: BodyPose, _ place: V3, yaw: Float = 0, rail turn: Float, gaze: V3) -> ScenePerson {
+            var person = ScenePerson(.older, pose, at: place, yaw: yaw, shirt: .blue)
+            person.grip(.right, rail, fingers: [0.55 * turn, -0.1, 1 - 0.3 * turn], palm: [0, -1, 0], radius: 0.038,
+                        elbow: CPRPoses.yaw(yaw).act([-0.5, -0.4 - 0.6 * turn, -1 + 0.4 * turn]))
+            person.pose.gaze = gaze
+            return person
+        }
+        func half(_ hips: V3, lean: Float) -> BodyPose {
+            var pose = BodyPose.kneel(lean: lean)
+            pose.hips = hips
+            pose.rightFoot = BodyPose.stand().rightFoot
+            pose.rightFoot.ankle.z = 0.36
+            pose.tuck(.left)
+            pose.left = .init(wrist: [0.02, 0.6, 0.33], fingers: [-0.75, -0.25, 0.6], palm: [-0.1, -1, 0], elbow: [1, -0.2, -0.3], curl: BodyPose.softHand, thumb: 0.4)
+            return pose
+        }
+        let floor = V3(0.06, 0, -0.06), seat = V3(-0.6, 0, 0.188), ahead = V3(0.1, 1.1, 2), bar = rail
+        var risen = BodyPose.stand(lean: 0.22)
+        risen.hips.z = 0.29
+        for side in BodyPose.Side.allCases { risen[foot: side].ankle.z = 0.36 }
+        var turned = BodyPose.stand(lean: 0.1), lowered = BodyPose.sit(0.601 / ScenePerson.roomScale, lean: 0.2)
+        for side in BodyPose.Side.allCases { turned[foot: side] = lowered[foot: side] }
+        turned.hips.z = 0.36
+        turned.hang()
+        var opening = turned
+        opening.rightFoot = risen.rightFoot
+        var bent = lowered
+        bent.hips = [0, 0.62, 0.1]
+        (bent.pelvis, bent.chest, bent.head) = (CPRPoses.tilt(0.45), CPRPoses.tilt(0.75), CPRPoses.tilt(0.4))
+        bent.restHands()
+        lowered.pelvis = CPRPoses.tilt(-0.06)
+        let up = still(risen, floor, rail: 0, gaze: ahead)
+        var turning = still(turned, seat, yaw: .pi / 2, rail: 1, gaze: [2, 1.2, 0.2])
+        turning.pose.rightFoot = up.pose.rightFoot
+        turning.pose.hips = simd_mix(turning.pose.hips, up.pose.hips, V3(repeating: 0.5))
+        turning.pose.pelvis = CPRPoses.yaw(0.9)
+        turning.pose.chest = CPRPoses.yaw(0.8) * CPRPoses.tilt(0.1)
+        var rested = ScenePerson(.older, lowered, at: seat, yaw: .pi / 2, shirt: .blue)
+        rested.pose.gaze = [2, 1.3, 0.3]
+        rested.pose.right.elbow = [-1, -0.6, 0.1]
+        var leaving = rested
+        leaving.pose.right = still(bent, seat, yaw: .pi / 2, rail: 1, gaze: bar).pose.right
+        leaving.pose.right.wrist += [0.12, 0.12, -0.14]
+        return PersonMove([
+            (0, still(.allFours(), floor, rail: 0, gaze: [0, 0, 1])),
+            (0.15, still(.kneel(lean: 0.3), floor, rail: 0, gaze: bar)),
+            (0.3, still(half([0, 0.43, 0], lean: 0.3), floor, rail: 0, gaze: [0, 0, 0.6])),
+            (0.4, still(half([-0.02, 0.5, 0.17], lean: 0.62), floor, rail: 0, gaze: ahead)),
+            (0.57, up),
+            (0.68, turning),
+            (0.78, still(turned, seat, yaw: .pi / 2, rail: 1, gaze: [2, 1.2, 0.2])),
+            (0.88, still(bent, seat, yaw: .pi / 2, rail: 1, gaze: [2, 0.6, 0.2])),
+            (0.94, leaving),
+            (1, rested),
+        ])
+    }()
 }
 
 private extension SceneDrawing {

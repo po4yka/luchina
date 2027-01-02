@@ -39,12 +39,13 @@ enum Carry {
 extension SceneDrawing {
     mutating func exitRehearsal(_ t: Float) {
         threshold()
-        for lane: Float in [-1, 0, 1] {
-            let helper = lane != 0
-            let shirt: SceneTint = helper ? (lane > 0 ? .teal : .clay) : .blue
-            let glance = lane * 0.55 * (1 - phase(t, 0, 0.34) + phase(t, 0.72, 1))
-            let gait = FootTravel(t, distance: 2.84, lead: helper ? -1 : 1)
-            walker(at: [-1.42 - lane * 0.49, 0, lane * 1.02], gait: gait, shirt: shirt, glance: glance)
+        let people: [(ScenePerson.Look, SceneTint, BodyPose.Side)] = [(.second, .clay, .right), (.older, .blue, .left), (.helper, .teal, .right)]
+        for (index, (look, shirt, lead)) in people.enumerated() {
+            let lane = Float(index - 1), start = V3(-1.42 - lane * 0.49, 0, lane * 1.02)
+            var pose = Walk(distance: 2.84 / ScenePerson.roomScale, lead: lead).pose(t)
+            let glance = lane * 0.7 * (1 - phase(t, 0.02, 0.3) + phase(t, 0.78, 1))
+            pose.head = CPRPoses.yaw(glance) * pose.head
+            person(ScenePerson(look, pose, at: start, yaw: .pi / 2, shirt: shirt, expression: .relaxed), floor: 0)
         }
     }
 

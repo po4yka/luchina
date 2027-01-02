@@ -13,6 +13,12 @@ struct SceneExpression: Equatable {
         return face
     }
 
+    static func mix(_ a: Self, _ b: Self, _ t: Float) -> Self {
+        var face = a
+        face.weights = simd_mix(a.weights, b.weights, SIMD8(repeating: t))
+        return face
+    }
+
     subscript(_ shape: String) -> Float? { Self.shapes.firstIndex(of: shape).map { weights[$0] } }
 }
 
@@ -258,7 +264,7 @@ struct SceneStage {
             stage.people[index].press = simd_mix(a.people[index].press, b.people[index].press, t)
             stage.people[index].breath = simd_mix(a.people[index].breath, b.people[index].breath, t)
             stage.people[index].eyesClosed = simd_mix(a.people[index].eyesClosed, b.people[index].eyesClosed, t)
-            stage.people[index].expression.weights = simd_mix(a.people[index].expression.weights, b.people[index].expression.weights, SIMD8(repeating: t))
+            stage.people[index].expression = .mix(a.people[index].expression, b.people[index].expression, t)
         }
         for index in a.props.indices {
             stage.props[index].open = simd_mix(a.props[index].open, b.props[index].open, t)
