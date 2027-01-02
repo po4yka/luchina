@@ -22,9 +22,17 @@ final class Translator {
     enum Output: Equatable { case none, working, done(String), failed }
 
     struct System {
-        var status: @MainActor (String, String) async -> Pair = { await Translator.status($0, $1) }
+        var status: @MainActor (String, String) async -> Pair = { source, target in
+            if Translator.package(source, target) != nil { return .ready }
+            return await Translator.status(source, target)
+        }
         var translate: @MainActor (String, String, String) async throws -> String = { text, source, target in
-            try await TranslationSession(installedSource: .init(identifier: source), target: .init(identifier: target)).translate(text).targetText
+            if let package = Translator.package(source, target),
+               let weights = package.url("weights.bin"), let vocabulary = package.url("vocabulary.json") {
+                if let sign = GeorgianSigns.match(text, target: target) { return sign }
+                return try await Opus.shared.translate(text, weights: weights, vocabulary: vocabulary)
+            }
+            return try await TranslationSession(installedSource: .init(identifier: source), target: .init(identifier: target)).translate(text).targetText
         }
     }
 
@@ -33,6 +41,27 @@ final class Translator {
     #endif
 
     static let limit = 1000
+
+    static func hasPackage(_ source: String, _ target: String) -> Bool {
+        source == "ka" && ["ru", "en"].contains(target)
+    }
+
+    static func package(_ source: String, _ target: String) -> InstalledPackage? {
+        guard hasPackage(source, target),
+              let package = PackageStore.shared.installed["opus.\(source)-\(target)"],
+              package.manifest.type == .translation, package.manifest.languages == [source, target] else { return nil }
+        return package
+    }
+
+    static func engine(_ source: String, _ target: String) -> String {
+        package(source, target) == nil ? "Apple Translation" : "OPUS-MT"
+    }
+
+    static func caption(_ text: String, _ source: String, _ target: String) async -> String? {
+        let system = System()
+        guard source != target, await system.status(source, target) == .ready else { return nil }
+        return try? await system.translate(text, source, target)
+    }
 
     private nonisolated static func status(_ source: String, _ target: String) async -> Pair {
         switch await LanguageAvailability().status(from: .init(identifier: source), to: .init(identifier: target)) {
@@ -123,26 +152,36 @@ struct TranslationView: View {
     @State private var speech = SpeechInput()
     @State private var speaker = PhraseSpeaker()
     @State private var languages: [String] = []
-    @State private var text = ""
+    @State private var text: String
+    @State private var from: String?
+    @State private var to: String?
     @State private var canAnswer = false
     @State private var work: Task<Void, Never>?
     @FocusState private var isEditing: Bool
 
-    private var source: String { savedSource.isEmpty ? app.language.rawValue : savedSource }
+    init(text: String = "", source: String? = nil, target: String? = nil) {
+        _text = State(initialValue: text)
+        _from = State(initialValue: source)
+        _to = State(initialValue: target)
+    }
+
+    private var source: String { from ?? (savedSource.isEmpty ? app.language.rawValue : savedSource) }
     private var target: String {
-        savedTarget.isEmpty ? Phrasebook.bundled.suggestion(for: app).flatMap { $0 == source ? nil : $0 } ?? (source == "en" ? "de" : "en") : savedTarget
+        if let to { return to }
+        return savedTarget.isEmpty ? Phrasebook.bundled.suggestion(for: app).flatMap { $0 == source ? nil : $0 } ?? (source == "en" ? "de" : "en") : savedTarget
     }
 
     var body: some View {
         List {
             Section {
-                Picker(app.text("From", table: "Translation"), selection: Binding(get: { source }, set: { savedSource = $0 })) { names }
+                Picker(app.text("From", table: "Translation"), selection: Binding(get: { source }, set: { if from == nil { savedSource = $0 } else { from = $0 } })) { names }
                     .accessibilityIdentifier("translation.source")
-                Picker(app.text("To", table: "Translation"), selection: Binding(get: { target }, set: { savedTarget = $0 })) { names }
+                Picker(app.text("To", table: "Translation"), selection: Binding(get: { target }, set: { if to == nil { savedTarget = $0 } else { to = $0 } })) { names }
                     .accessibilityIdentifier("translation.target")
                 Button(app.text("Swap the languages", table: "Translation"), systemImage: "arrow.up.arrow.down") {
                     let (from, to) = (source, target)
-                    (savedSource, savedTarget) = (to, from)
+                    if self.from == nil && self.to == nil { (savedSource, savedTarget) = (to, from) }
+                    else { (self.from, self.to) = (to, from) }
                     if case let .done(result) = translator.output { text = result }
                 }
                 .accessibilityIdentifier("translation.swap")
@@ -151,6 +190,7 @@ struct TranslationView: View {
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
             case .ready:
+                Text(Translator.engine(source, target)).font(.caption)
                 field
                 if canAnswer, SpeechModels.hasRows(for: source, in: .shared), SpeechModels.hasRows(for: target, in: .shared) {
                     Section {
@@ -162,7 +202,13 @@ struct TranslationView: View {
                     }
                 }
             case .needsDownload: languageDownload
-            case .unsupported: unsupported
+            case .unsupported:
+                unsupported
+                if Translator.hasPackage(source, target) {
+                    NavigationLink { PackagesView() } label: {
+                        Label("OPUS-MT · " + app.text("Offline packages", table: "Packages"), systemImage: "arrow.down.circle")
+                    }
+                }
             }
             output
             Section {
@@ -180,7 +226,7 @@ struct TranslationView: View {
             languages = Set(system + Phrasebook.bundled.available + AppLanguage.allCases.map(\.rawValue)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
         }
         .speechInput(speech, language: source)
-        .task(id: source + " " + target) {
+        .task(id: source + " " + target + Translator.engine(source, target)) {
             canAnswer = false
             await translator.check(source, target)
             let isReady = await translator.isReady(target, source)
@@ -253,7 +299,9 @@ struct TranslationView: View {
         switch translator.output {
         case .none: EmptyView()
         case .working: ProgressView().frame(maxWidth: .infinity)
-        case let .done(result): TranslatedText(speaker: speaker, isRecording: speech.state != .idle, text: result, language: target)
+        case let .done(result):
+            TranslationChecks(source: text, result: result)
+            TranslatedText(speaker: speaker, isRecording: speech.state != .idle, text: result, language: target)
         case .failed:
             Text(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation")).accessibilityIdentifier("translation.failed")
         }

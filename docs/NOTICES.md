@@ -23,12 +23,14 @@ The app never tells if a notice is real or if the user must follow it.
 
 ## Alphabets
 
+Use Vision for automatic recognition. For Georgian, Armenian, Greek and Hebrew, install the [OCR package](TRAVEL.md). Select its language before taking the photo or select it afterwards to read the same photo again. The app gives Tesseract a grayscale image with a maximum side of 3000 pixels. It uses paragraphs, marks low confidence and keeps the selected language for translation. The table and area checks below apply to Vision.
+
 Vision on iOS 27.3 does not read Georgian, Armenian, Greek or Hebrew. It can read a few Georgian letters as Latin ones and give a text without meaning. Thus the app also counts the areas with text in the photo:
 
 | Photo | Screen |
 | --- | --- |
 | No areas with text | "No text found in this photo" |
-| Areas with text, but no text or only an unsure one | "The app cannot read this text", with Georgian as an example |
+| Areas with text, but no text or only an unsure one | "The app cannot read this text" |
 | A part of the areas has no text, for example a sign in Georgian and English | The text that the app can read, and a message that there is more |
 
 Vision can also fill every area with unrelated letters. If the mean confidence is below 0.5 and no line reaches 0.6, the app checks the language of each line with at least three letters. It does this only when there are at least two such lines. It shows the text only if it can identify a language for at least two lines. A blurred notice can fail this check even in a supported language. A single uncertain line stays visible with a warning.
@@ -37,7 +39,7 @@ A unit test reads the language list of iOS. If a later version adds Georgian, th
 
 ## Translation
 
-The app uses only the Translation framework of iOS, with the same rules as [Translation](TRANSLATION.md). The initializer `TranslationSession(installedSource:target:)` works only with languages that are on the iPhone, see [the Apple documentation](https://developer.apple.com/documentation/translation/translationsession/init(installedsource:target:)). If they are not there, the user can start the download, and iOS asks first. If iOS does not support the pair, for example with Georgian, the screen says so.
+The app uses the same [local translators](TRANSLATION.md) as the text field. The initializer `TranslationSession(installedSource:target:)` works only with languages that are on the iPhone, see [the Apple documentation](https://developer.apple.com/documentation/translation/translationsession/init(installedsource:target:)). If they are not there, the user can start the download, and iOS asks first. If no local translator supports the pair, the screen says so.
 
 The app translates each paragraph, including warnings and evacuation instructions. It shows the original above each translation. A label and a VoiceOver announcement warn that machine translation can contain errors. If iOS cannot translate a paragraph, the app keeps the original, marks the error and continues with the next paragraph.
 

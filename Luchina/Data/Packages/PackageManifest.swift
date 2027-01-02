@@ -7,7 +7,7 @@ enum PackageError: String, Error, Codable, CaseIterable {
 
 struct PackageManifest: Codable, Equatable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
-        case map, book, document, guides, model, images, speech, search
+        case map, book, document, guides, model, images, speech, search, languageID, translation, ocr
     }
 
     struct File: Codable, Equatable, Sendable {
@@ -66,6 +66,23 @@ struct PackageManifest: Codable, Equatable, Sendable {
             && parts.allSatisfy { $0.wholeMatch(of: /[A-Za-z0-9_\-][A-Za-z0-9._\-]*/) != nil }
     }
 
+    static let scripts = ["ka": "kat", "hy": "hye", "el": "ell", "he": "heb"]
+
+    private var validTravelFiles: Bool {
+        let paths = Set(files.map(\.path))
+        switch type {
+        case .languageID:
+            return id == "language-id.tinylid" && paths == ["tinylid.bin", "vad.onnx"]
+        case .ocr:
+            guard let languages, languages.count == 1, let code = Self.scripts[languages[0]] else { return false }
+            return id == "ocr." + languages[0] && paths == [code + ".traineddata"]
+        case .translation:
+            guard let languages, [["ka", "ru"], ["ka", "en"]].contains(languages) else { return false }
+            return id == "opus." + languages.joined(separator: "-") && paths == ["weights.bin", "vocabulary.json"]
+        default: return true
+        }
+    }
+
     private var isValid: Bool {
         guard Self.isID(id), version >= 1, name["en"]?.isEmpty == false,
               Self.isDate(published), reviewed.map(Self.isDate) ?? true,
@@ -74,6 +91,7 @@ struct PackageManifest: Codable, Equatable, Sendable {
               !license.isEmpty, !attribution.isEmpty, source.scheme == "https", source.host != nil,
               type == .model ? (1 ... 64).contains(memory ?? 0) : memory == nil,
               type != .speech || (languages?.isEmpty == false && Set(files.map(\.path)).isSuperset(of: ["model.tzf", "vad.onnx"])),
+              validTravelFiles,
               type != .search || Set(files.map(\.path)).isSuperset(of: ["model.litertlm", "vectors.bin"]),
               (1 ... 1000).contains(files.count) else { return false }
         let limit: Int64 = 1_000_000_000_000

@@ -1,10 +1,10 @@
 # Translation
 
-The tool Translation changes a text of the user into another language on the iPhone. It uses the Translation framework of iOS. LUC-078 is partial: no iPhone translated a text yet, see [Tested pairs](#tested-pairs).
+The tool Translation changes a text of the user into another language on the iPhone. It uses Apple Translation and the [local language packages](TRAVEL.md). LUC-078 is partial: no iPhone translated a text yet, see [Tested pairs](#tested-pairs).
 
 ## Behavior
 
-The user selects two languages. The app then asks iOS for the state of this pair:
+The user selects two languages. The app first checks for a matching installed OPUS-MT package. Otherwise it asks iOS for the state of this pair.
 
 | State | Screen |
 | --- | --- |
@@ -18,7 +18,7 @@ The user can also [speak](SPEECH.md) the text. The iPhone writes it into the fie
 
 ## Conversation
 
-"Talk with another person" is on the screen if iOS translates the pair in both directions and TinyASR knows both languages. It opens a screen for two people:
+"Talk with another person" is on the screen if the installed translators support the pair in both directions and TinyASR knows both languages. It opens a screen for two people:
 
 1. Each person has a button "Speak" for their language. The button of the other person is in their language, if the app has it. Without a [speech package](SPEECH.md#package), the button offers the download.
 2. The iPhone writes the speech, translates it and reads the translation aloud. If it has no voice for the language, or VoiceOver is on, the app does not read it. VoiceOver then reads it.
@@ -26,7 +26,7 @@ The user can also [speak](SPEECH.md) the text. The iPhone writes it into the fie
 
 The label about the machine translation is in both languages, if the app has them. It is visible before the first recording and above the sentences. With large text, the list moves to the newest translation, and the label is below it. VoiceOver reads one message with the label, the text and the translation. The microphone stops the voice, and only one person can record at a time. The conversation is only in memory, and the app deletes it when the user leaves the screen or selects another tab. Urgent and the background stop the recording and the voice.
 
-There is no conversation with Georgian, because iOS does not translate it. A real conversation on a physical iPhone is not tested.
+The Georgian pilot has no reverse translation package for conversation. A real conversation on a physical iPhone is not tested.
 
 ## Limits
 
@@ -36,7 +36,9 @@ The selected language pair must be available on the iPhone. The text field and e
 
 ## Georgian
 
-iOS does not support Georgian, and it supports all pairs of the other eight languages of the interface. Thus the app translates no text from Georgian or into Georgian. The screen offers the phrasebook, which has Georgian phrases.
+The [Georgia pilot](TRAVEL.md) adds direct Georgian to Russian and Georgian to English packages. The translation can change a name or an instruction. Keep the recording or photo and check the original.
+
+The app compares numeric sequences, time and date fields, some units, negations, directions and names. It shows possible differences next to the result. Changes in spelling or word order can give a warning. Missing warnings do not establish accuracy. The checks do not block any translation. Open the original in the text field to correct a recognition error and translate the corrected text.
 
 Gemma 4 E2B translated these pairs before 29 December 2026. The project removed it, because its errors look like a correct text:
 

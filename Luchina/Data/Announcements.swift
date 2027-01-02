@@ -6,6 +6,20 @@ struct Announcement: Codable, Identifiable, Hashable, Sendable {
     let language: String
     let duration: Double
     let text: String
+    var captions: [Caption]?
+    var candidates: [String]?
+    var target: String?
+
+    struct Caption: Codable, Hashable, Sendable {
+        let start: Float
+        let end: Float
+        let text: String
+        var translation: String?
+
+        func matches(_ span: SpeechSpan) -> Bool {
+            start == span.start && end == span.end && text == span.text
+        }
+    }
 }
 
 struct AnnouncementStore: Sendable {
