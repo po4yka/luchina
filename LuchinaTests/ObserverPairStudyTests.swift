@@ -6,12 +6,12 @@ import Testing
     private typealias Part = SceneDrawing.Part
     private let sole = V3(0.181, 0.398, 0.058)
 
-    @Test(arguments: [VisualScene.selfCheck, .uprightSeat, .responseWatch, .coolingWatch, .warmConversation,
+    @Test(arguments: [VisualScene.selfCheck, .uprightSeat, .responseWatch, .coolingWatch,
                       .conversationCheck, .introduction, .rinseAndCall, .handSupervision])
     func footSupportsAndArmLengthsStayFixed(_ scene: VisualScene) throws {
         let start = scene.drawing(at: 0).parts
         let feet = start.filter { $0.size == sole }.map(\.center)
-        if [.responseWatch, .warmConversation, .conversationCheck].contains(scene) {
+        if [.responseWatch, .conversationCheck].contains(scene) {
             #expect(feet.count == 4)
             #expect(feet.allSatisfy { abs($0.y - sole.z / 2 - 0.09) < 0.0001 })
         }

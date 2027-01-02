@@ -33,6 +33,14 @@ FACES = {
                   "mouth/mouth-angles-up": 0.6, "mouth/mouth-upperlip-volume-decr": 0.2, "eyes/eye-scale-incr": 0.8,
                   "eyes/eye-corner2-up": 0.4, "eyes/eye-bag-decr": 0.8},
         "lips": [0.96, 0.76, 0.75], "full": (0.0048, 0.0072), "warm": 0.8, "iris": [0.50, 0.33, 0.19], "brow": (0.0205, 0.0045, 0.0232, 0.0043), "lash": 0.0010},
+    "older": {
+        "mix": {"age": 0.97, "sex": {"male": 0, "female": 1}, "race": {"caucasian": 1}},
+        "units": {"mouthSmile": 0.60, "cheekSquint": 0.15},
+        "shape": {"head/head-oval": 0.5, "chin/chin-width-decr": 0.3, "cheek/cheek-bones-incr": 0.5, "nose/nose-width3-decr": 0.3,
+                  "nose/nose-scale-vert-incr": 0.2, "mouth/mouth-scale-horiz-decr": 0.10, "mouth/mouth-angles-up": 0.9,
+                  "ears/ear-scale-incr": 0.25, "eyes/eye-scale-incr": 0.85, "eyes/eye-corner2-up": 0.6, "eyes/eye-bag-decr": 0.4,
+                  "eyes/eye-eyefold-angle-up": 0.5},
+        "lips": [0.95, 0.72, 0.72], "full": (0.0046, 0.0070), "warm": 1.0, "iris": [0.36, 0.48, 0.60], "brow": (0.0225, 0.0052, 0.0240, 0.0028), "lash": 0.0012},
     "child": {
         "mix": {},
         "units": {"mouthSmile": 0.70},
@@ -159,7 +167,7 @@ def rims(body, layout):
 def paint(body, layout, person, p, n, head, color, height):
     """Warm places, lips, brows, lashes and soft lines of age. All edges are soft, so no line looks like a cut."""
     k, face = body.face, FACES[person]
-    old, hair = person == "adult", tint_ratio(body.look["hair"], body.look["skin"])
+    old, hair = person in ("adult", "older"), tint_ratio(body.look["hair"], body.look["skin"])
     strands, edge = Noise(4), rims(body, layout)
     left, right = body.at("eye.L"), body.at("eye.R")
     flat = (p - (left + right) / 2) / k
@@ -229,7 +237,7 @@ def paint(body, layout, person, p, n, head, color, height):
             share = np.clip(((half - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
             lines += np.exp(-((np.linalg.norm(half - a - share[..., None] * (b - a), axis=2) / 0.0026) ** 2)) * (1 - 0.7 * share)
         lines = lines.clip(0, 1) * front * (1 - shape)
-        color = blend(color, color * [0.90, 0.80, 0.78], 0.34 * lines)
+        color = blend(color, color * [0.90, 0.80, 0.78], (0.34 if person == "adult" else 0.50) * lines)
         height -= 0.00022 * k * lines
     return color, height
 

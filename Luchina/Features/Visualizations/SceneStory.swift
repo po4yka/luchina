@@ -13,6 +13,12 @@ struct SceneExpression: Equatable {
         return face
     }
 
+    static func mix(_ a: Self, _ b: Self, _ t: Float) -> Self {
+        var face = a
+        face.weights = simd_mix(a.weights, b.weights, SIMD8(repeating: t))
+        return face
+    }
+
     subscript(_ shape: String) -> Float? { Self.shapes.firstIndex(of: shape).map { weights[$0] } }
 }
 
@@ -20,21 +26,35 @@ struct ScenePerson {
     enum Look: String {
         case patient, child, infant, helper, second
         case choking
+        case older, arms, helperArms
 
-        var isPatient: Bool { self != .helper && self != .second }
-        var file: String { self == .patient ? "adult" : self == .choking ? "second" : rawValue }
+        var isPatient: Bool { ![.helper, .second, .older, .helperArms].contains(self) }
+        var isArms: Bool { self == .arms || self == .helperArms }
+        var file: String { self == .patient ? "adult" : self == .choking ? "second" : isArms ? "arms" : rawValue }
         var rig: BodyRig { self == .child ? .child : self == .infant ? .infant : .adult }
+    }
+
+    enum Gear: String, CaseIterable {
+        case jacket = "Jacket", hat = "Hat", gloves = "Gloves", lifeVest = "LifeVest", backpack = "Backpack"
     }
 
     let look: Look
     var pose: BodyPose
+    var scale: Float = 1
+    var shirt: SceneTint?
+    var gear: [Gear: SceneTint] = [:]
+    var sides = BodyPose.Side.allCases
     var press: Float = 0
     var breath: Float = 0
     var eyesClosed: Float = 0
     var expression = SceneExpression.calm
     var bareChest = false
 
-    var joints: BodyJoints { BodyJoints(pose, rig: look.rig) }
+    var shown: Set<String>? {
+        look.isArms ? Set(sides.flatMap { side in [shirt == nil ? nil : "Sleeve", "Arm"].compactMap { $0.map { $0 + (side == .left ? "Left" : "Right") } } }) : nil
+    }
+    var rig: BodyRig { look.rig.scaled(by: scale) }
+    var joints: BodyJoints { BodyJoints(pose, rig: rig) }
 }
 
 extension SceneDrawing {
@@ -45,6 +65,7 @@ extension SceneDrawing {
 
         let person: ScenePerson
         let joints: BodyJoints
+        var visible = true
 
         init(_ person: ScenePerson) {
             self.person = person
@@ -52,8 +73,10 @@ extension SceneDrawing {
         }
 
         var boxes: [(center: V3, half: Float)] {
-            let scale = person.look.rig.scale
-            return Self.extent.map { name in
+            let scale = person.rig.scale
+            return Self.extent.filter { name in
+                !person.look.isArms || person.sides.contains { name.hasSuffix($0.suffix) && ["lowerarm01", "wrist", "finger3-3"].contains(String(name.dropLast(2))) }
+            }.map { name in
                 (joints.position(name), scale * (name == "head" ? 0.17 : name == "spine01" || name == "root" ? 0.15 : 0.05))
             }
         }
@@ -63,7 +86,7 @@ extension SceneDrawing {
         focus = stage.focus
         box(stage.ground.center - [0, 0.012, 0], [stage.ground.width, 0.024, stage.ground.depth], .mat, radius: 0.010)
         for person in stage.people { self.person(person) }
-        for figure in people { shade(figure.joints, scale: figure.person.look.rig.scale, floor: stage.ground.center.y) }
+        for figure in people { shade(figure, floor: stage.ground.center.y) }
         for prop in stage.props {
             let place = prop.transform(people.map(\.joints))
             placed(place.turn, at: place.center) { $0.prop(prop) }
@@ -91,17 +114,19 @@ extension SceneDrawing {
         }
     }
 
-    private mutating func shade(_ joints: BodyJoints, scale: Float, floor: Float) {
+    mutating func shade(_ figure: Figure, floor: Float) {
+        let joints = figure.joints, scale = figure.person.rig.scale
         var spans: [(from: String, to: String, depth: Float)] = [("root", "neck01", 0.46)]
         for side in BodyPose.Side.allCases {
             spans.append(("upperleg01" + side.suffix, "lowerleg01" + side.suffix, 0.26))
             spans.append(("lowerleg01" + side.suffix, "foot" + side.suffix, 0.20))
+            spans.append(("foot" + side.suffix, "toe2-2" + side.suffix, 0.17))
         }
         for (from, to, size) in spans {
             let depth = size * scale
             let a = joints.position(from), b = joints.position(to), way = b - a
             contact([(a.x + b.x) / 2, floor + 0.0008, (a.z + b.z) / 2], width: simd_length(V3(way.x, 0, way.z)) + depth * 0.7, depth: depth,
-                    strength: 0.35 * min(1, max(0, (0.26 - max(a.y, b.y) + floor) / 0.12)), yaw: atan2(-way.z, way.x))
+                    strength: 0.35 * min(1, max(0, (0.26 * scale - max(a.y, b.y) + floor) / (0.12 * scale))), yaw: atan2(-way.z, way.x))
         }
     }
 
@@ -240,7 +265,7 @@ struct SceneStage {
             stage.people[index].press = simd_mix(a.people[index].press, b.people[index].press, t)
             stage.people[index].breath = simd_mix(a.people[index].breath, b.people[index].breath, t)
             stage.people[index].eyesClosed = simd_mix(a.people[index].eyesClosed, b.people[index].eyesClosed, t)
-            stage.people[index].expression.weights = simd_mix(a.people[index].expression.weights, b.people[index].expression.weights, SIMD8(repeating: t))
+            stage.people[index].expression = .mix(a.people[index].expression, b.people[index].expression, t)
         }
         for index in a.props.indices {
             stage.props[index].open = simd_mix(a.props[index].open, b.props[index].open, t)
@@ -436,20 +461,22 @@ struct SceneStory {
 
 extension SceneStage {
     mutating func live(_ clock: Float) {
-        for index in people.indices where !people[index].look.isPatient || people[index].eyesClosed == 0 {
-            let own = Float(index) * 2.3
-            let blink = (clock + own * 1.7).truncatingRemainder(dividingBy: 4.6)
-            people[index].eyesClosed = max(people[index].eyesClosed, max(0, 1 - abs(blink - 0.08) / 0.08))
-            guard !people[index].look.isPatient else { continue }
-            func wave(_ period: Float) -> Float { sin(2 * .pi * clock / period + own) }
-            var pose = people[index].pose
-            if pose.left.firm == 0, pose.right.firm == 0 {
-                pose.chest = simd_quatf(angle: 0.010 * wave(3.9), axis: pose.chest.act([1, 0, 0])) * pose.chest
-                pose.hips += pose.pelvis.act([0.004 * wave(7.3), 0, 0])
-            }
-            pose.head = simd_quatf(angle: 0.014 * wave(5.7), axis: [0, 1, 0]) * pose.head
-            people[index].pose = pose
-            people[index].expression.weights[2] *= 0.6 + 0.4 * wave(0.9)
+        for index in people.indices { people[index].live(clock, own: Float(index) * 2.3) }
+    }
+}
+
+extension ScenePerson {
+    mutating func live(_ clock: Float, own: Float) {
+        guard !look.isArms, !look.isPatient || eyesClosed == 0 else { return }
+        let blink = (clock + own * 1.7).truncatingRemainder(dividingBy: 4.6)
+        eyesClosed = max(eyesClosed, max(0, 1 - abs(blink - 0.08) / 0.08))
+        guard !look.isPatient else { return }
+        func wave(_ period: Float) -> Float { sin(2 * .pi * clock / period + own) }
+        if pose.left.firm == 0, pose.right.firm == 0 {
+            pose.chest = simd_quatf(angle: 0.010 * wave(3.9), axis: pose.chest.act([1, 0, 0])) * pose.chest
+            pose.hips += pose.pelvis.act([0.004 * scale * wave(7.3), 0, 0])
         }
+        pose.head = simd_quatf(angle: 0.014 * wave(5.7), axis: [0, 1, 0]) * pose.head
+        expression.weights[2] *= 0.6 + 0.4 * wave(0.9)
     }
 }

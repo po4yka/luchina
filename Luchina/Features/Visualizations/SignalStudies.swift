@@ -211,11 +211,34 @@ extension SceneDrawing {
 
     mutating func trailReply(_ t: Float, alternate: Bool) {
         campPlot()
-        trailWalker([-1.57, 0, -0.26], 1.126, .amber, yaw: 1.441)
-        trailWalker([1.769, 0, -0.23], 0.941, .blue, yaw: -1.489)
+        let answer = phase(t, 0.28, 0.44), call = 1 - phase(t, 0.42, 0.6)
+        func hiker(_ look: ScenePerson.Look, _ height: Float, at place: V3, yaw: Float, tint: SceneTint, weight: Float, to other: V3) -> ScenePerson {
+            var person = ScenePerson(look, .stand(lean: 0.05, weight: weight), at: place, yaw: yaw, scale: 0.6 * height,
+                                     shirt: tint, gear: [.hat: tint, .backpack: .slate])
+            person.pose.gaze = other
+            return person
+        }
+        let places = [V3(-1.57, 0, -0.26), V3(1.769, 0, -0.23)]
+        var near = hiker(.second, 1.126, at: places[0], yaw: 1.441, tint: .amber, weight: 0.8 - 1.2 * phase(t, 0.1, 0.34), to: places[1] + [0, 0.9, 0])
+        var far = hiker(.helper, 0.941, at: places[1], yaw: -1.489, tint: .blue, weight: -0.6 + 1.2 * phase(t, 0.4, 0.62), to: places[0] + [0, 1, 0])
+        far.cup(.left, amount: call)
+        far.cup(.right, amount: call)
+        far.expression = .mix(.calm, .speech, call)
+        let head = near.joints, front = head.turn("head"), mouth = head.position("head") + front.act(V3(0, -0.035, 0.125) * near.scale)
+        if alternate {
+            near.cup(.left, amount: answer)
+            near.cup(.right, amount: answer)
+            near.expression = .mix(.calm, .speech, answer)
+        } else {
+            near.touch(.right, mouth + front.act(V3(-0.025, 0, 0.03) * near.scale), fingers: front.act([1, 0.35, 0.1]), palm: front.act([0.1, 0.2, -1]),
+                       elbow: front.act([-1, -1, 0]), curl: [0.5, 0.9, 1, 1, 1, 0, 0, 0], amount: answer)
+        }
+        person(near, floor: 0)
+        person(far, floor: 0)
         group(visible: !alternate) { d in
-            d.box([-1.416, 0.969, -0.241], [0.143, 0.046, 0.063], .brass, radius: 0.019)
-            d.cylinder([-1.347, 0.963, -0.227], radius: 0.058, height: 0.074, .gold)
+            let hand = near.pose.right
+            d.box(hand.wrist + (hand.fingers * 0.095 + hand.palm * 0.036) * near.scale, V3(0.03, 0.034, 0.066) * near.scale, .gold,
+                  radius: 0.006, rotation: simd_quatf(from: [0, 0, 1], to: hand.palm))
         }
         brightCloth([-0.799, 0, 0.92], spread: phase(t, 0.02, 0.51))
         trailSound([1.64, 0.811, -0.257], radius: 0.09 + 2.87 * phase(t, 0.01, 0.435), side: -1, tint: .blue)
