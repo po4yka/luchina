@@ -234,3 +234,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `wood-stove/steps/4/text` | The chimney cover can be mistaken for a cap rather than the flue damper whose premature closure can cause carbon monoxide exposure. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/steps/6/text` | The final instruction refers to an unspecified lid or cover, making it unclear which part must remain open while the embers cool. | Updated the translation to match the English source. |
 | OpenAI | `exact/2` | The exact search term incorrectly refers to dust instead of carbon monoxide. | Corrected the search query. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check corrected the ambulance sentence of `sepsis`: temperature, touch and shivering are now three separate signs. Liquid is now absorbed with a cloth. The last wording corrections had no second check.

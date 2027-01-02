@@ -1,5 +1,5 @@
 {
-  "content": "ad053a87b4942e78",
+  "content": "291471c862214d8c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -218,6 +218,64 @@
       "date": "2026-12-29",
       "content": "ad053a87b4942e78",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "291471c862214d8c",
+      "findings": [
+        {
+          "text": "Step 1: The unconditional instruction to get to clean air precedes the instruction to follow shelter or evacuation orders. The supplied CDC response passage requires following officials' instructions and does not establish a general instruction to move to clean air regardless of shelter orders.",
+          "resolution": "Not changed. The next sentence tells the reader to follow shelter or evacuation orders."
+        },
+        {
+          "text": "Step 1: The instruction not to pull clothing over the head is absolute in both languages, while step 4 and the CDC passage allow this when cutting the garment off is impossible, with protective precautions.",
+          "resolution": "Not changed. Step 4 gives the method for clothing that cannot be cut."
+        },
+        {
+          "text": "Step 1: The CDC branch for people who cannot undress says to remove and bag contact lenses and proceed directly to eye flushing when indicated. The card puts handwashing and showering before this branch and instructs users to flush immediately after lens removal, leaving the bagging action in step 6. It also leaves the timing unclear for someone who wears no lenses.",
+          "resolution": "Not changed. The step keeps the CDC order for a person who cannot undress: remove the lenses, then flush the eyes. Step 6 covers the bag."
+        },
+        {
+          "text": "Step 2: The NHS eye-washing instructions require lots of clean water. The card specifies a gentle flow and duration but omits the requirement for plentiful water. Step 5 supplies that requirement only for skin burns.",
+          "resolution": "Not changed. The step gives a running flow and a minimum time, which set the amount of water."
+        },
+        {
+          "text": "Step 2: The NHS says not to wear contact lenses until the eye is better. Step 3 prohibits reusing the removed lenses, but does not prohibit putting in a fresh pair while the eye is still injured.",
+          "resolution": "Not added. It concerns care after the emergency, which the clinician gives."
+        },
+        {
+          "text": "Step 2: For a strong chemical in the eye, the NHS advises taking the chemical container to medical care because its information may help treatment. Step 9 asks users to report the chemical but does not cover the container.",
+          "resolution": "Not added. Step 9 already tells the reader to report the chemical. The container is a separate addition for the owner to decide."
+        },
+        {
+          "text": "Step 3: Step 3 places glove use and liquid blotting after instructions to remove clothing, brush off chemicals, rinse and handle contact lenses. This conflicts with step 1, the CDC sequence of blotting before undressing, and the NHS instruction to use gloves before handling contamination.",
+          "resolution": "Not changed. Step 1 gives the full order with gloves and blotting first. Step 3 adds the details."
+        },
+        {
+          "text": "Step 3: Both languages specifically require a damp cloth for blotting liquid. The supplied CDC passage instructs users to blot without rubbing but does not specify a damp cloth.",
+          "resolution": "Not changed. A damp cloth is a detail of the earlier text. The step forbids rubbing, as the CDC page does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2027-01-01",
+      "content": "291471c862214d8c",
+      "findings": [
+        {
+          "text": "Step 1: The ban on pulling clothing over the head has no exception, while step 4 and CDC allow it when the clothing cannot be cut.",
+          "resolution": "Not changed. Step 4 gives the method for clothing that cannot be cut."
+        },
+        {
+          "text": "Step 2: No step tells the reader to take the container of a strong chemical for the medical team.",
+          "resolution": "Not added. Step 9 already tells the reader to report the chemical. The container is a separate addition for the owner to decide."
+        }
+      ]
     }
   ],
   "decision": null

@@ -308,3 +308,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `gas-cylinder/steps/4/text` | The requirement for a licensed professional is changed to certification, which does not necessarily establish licensing. | Updated the translation to match the English source. |
 | OpenAI | `gas-cylinder-safety/steps/2/text` | The conditions for shutting off the supply are joined ambiguously. The instruction must clearly require both the absence of fire and the absence of a gas cloud, along with safe reach, exclusively during the routine test. | Updated the translation to match the English source. |
 | OpenAI | `gas-leak-outside/steps/0/text` | The placement of the clause about entering the flat can imply that entry is still intended. The source requires keeping the door closed when gas is smelled before entry. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The corrections cover the words for being held, alerting the police, taking off clothing and a burning feeling in the eye. The last wording corrections had no second check.

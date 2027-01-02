@@ -12,7 +12,7 @@ The user selects one of five modes on Now. The app never changes the mode. The m
 | Preparation | [Checklists for a threat](CHECKLISTS.md), battery, offline packages | Next contact time, cash, plan confirmation |
 | No internet | Communication | Trusted iPhones, family status, trusted contacts, meeting points |
 | Power outage | Battery, [household power budget and six guide groups](POWER.md) | Water, food, medicine storage |
-| Evacuation | Guides, when the library has a reviewed evacuation guide, [things to take](CHECKLISTS.md) | Meeting point, expected people, route, documents |
+| Evacuation | The [steps for leaving](#leaving), guides, when the library has a reviewed evacuation guide, [things to take](CHECKLISTS.md) | Meeting point, expected people, route, documents |
 
 - With a locked plan, one line gives the names of the hidden subjects and unlocks the plan. It shows no value from the plan.
 - The line for package updates shows only if the build can download packages.
@@ -25,6 +25,25 @@ The user selects one of five modes on Now. The app never changes the mode. The m
 - Each mode has one suggested action. "Not now" hides it until the user selects a mode again or starts the app again.
 - The app suggests "No internet" only if the user started a network check and iOS reported no usable connection, no site answered, or iOS found no address for the site names. An inconclusive check gives no suggestion. "Not now" hides the suggestion for this check. Power outage and Evacuation get no such suggestion.
 - "Not now" for "Get ready" hides the invitation on Now. The readiness check keeps the link.
+
+## Leaving
+
+**We are leaving** connects the functions for an evacuation in three stages. The row is on Now in the Evacuation mode. After the start, it stays in each mode and in the simple view until the user finishes the steps. The code is in [LeavingView.swift](../Luchina/Features/Experience/LeavingView.swift) and [Leaving.swift](../Luchina/Data/Leaving.swift).
+
+| Stage | With a locked plan | With an unlocked plan |
+| --- | --- | --- |
+| Before you leave, no time | The guide to leave home, other guides, **We left** | The same |
+| Before you leave, time to prepare | The [list](CHECKLISTS.md) for leaving home, guides | Documents, meeting point, route |
+| On the way | Guides for a blocked route and a separated family, **We arrived** | Meeting point, route, status, [track](MAPS.md#tracks) |
+| After you arrive | Guides, the end of a recording | Status, expected people |
+
+- The guides come first until the user selects **There is time to prepare**. Without time, the screen has no list and no other preparation.
+- The screen has no instructions of its own. The guides and the note of the checklist have them, with their sources. A withdrawn guide does not show.
+- The app starts no recording, changes no mode and sends no status. The user does each of these.
+- The route needs a saved map with a [road network](MAPS.md#packages-that-need-a-new-version). The published maps do not have one yet.
+- **Go back one step** corrects a wrong touch. **Finish** clears the steps. The statuses, the marks of the list and the track stay.
+- A [protected local file](../Luchina/Data/LocalFile.swift) outside backups has only the selection and the times of the steps. A person who holds the unlocked iPhone can see them, and the screen tells the user. If the file cannot be written, the steps continue until the app closes, and the screen tells this too.
+- After the app was in the background, Now opens again. The row shows the current stage.
 
 ## Quick access
 
@@ -159,7 +178,7 @@ The extension has the bundle identifier of the app with the suffix `.widgets` in
 
 ## Data
 
-The mode, the tour, the simple view, the package size, the rehearsal and the date of the last backup are in `UserDefaults`. They contain no part of the plan. The plan format has no change.
+The mode, the tour, the simple view, the package size, the date of the last rehearsal and the date of the last backup are in `UserDefaults`. The marks on the steps of the rehearsal are in the [public file of the checklists](CHECKLISTS.md#storage). They contain no part of the plan. The plan format has no change.
 
 ## Open checks
 

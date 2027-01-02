@@ -336,3 +336,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `generator-safety/steps/5/text` | The wording for every level can exclude the ground floor and basement. The replacement instruction also refers only to alarms, omitting batteries. | Updated the translation to match the English source. |
 | OpenAI | `light-and-heat-without-power/steps/6/text` | The wording for every level can exclude the ground floor and basement from the required carbon monoxide alarm checks. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/steps/2/text` | The wording for every level can exclude the ground floor and basement from the required smoke alarm coverage. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The check corrected the ambulance sentence of `sepsis`: temperature, touch and shivering are now three separate signs. The last wording corrections had no second check.

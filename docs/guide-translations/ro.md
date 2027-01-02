@@ -348,3 +348,9 @@ On 2027-01-01, Claude Opus 5.6 (Anthropic) and GPT-6.3 Astra (OpenAI) checked 31
 | OpenAI | `stove-season-preparation/steps/1/text` | The clearance requirement is narrowed from all combustible materials to flammable materials. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/steps/4/text` | The prohibition on any liquid that burns is narrowed to flammable liquids, potentially excluding less readily ignitable combustible liquids. | Updated the translation to match the English source. |
 | OpenAI | `wood-stove/steps/7/text` | A nonflammable surface is not necessarily noncombustible. The source requires a surface that cannot burn. | Updated the translation to match the English source. |
+
+## Corrected emergency steps
+
+On 2027-01-01, Anthropic Claude Opus 5.6 translated the changed sentences of `chemical-exposure`, `debris-flow`, `sepsis`, `unlawful-confinement` and `virtual-kidnapping`.
+OpenAI gpt-6.3-astra and a separate run of Anthropic Claude Opus 5.6 compared the changed steps with English. These were model checks, not a professional review.
+The water is now cool and not cold. The phrase for changes in vision is natural. The last wording corrections had no second check.
