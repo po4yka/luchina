@@ -143,7 +143,7 @@ import Testing
 
     @Test func aMoveWithoutFramesAndALongStepGiveAPose() {
         #expect(BodyPose.through([], at: 0.5).hips == BodyPose.stand().hips)
-        #expect(Walk(distance: 9, steps: 3).pose(0.5).hips.y.isFinite)
+        #expect(PersonWalk(distance: 9, steps: 3).pose(0.5).hips.y.isFinite)
     }
 
     @Test(arguments: [(VisualScene.warmConversation, Float(0)), (.trailReply, 0), (.riseToSeat, 0.8)])
