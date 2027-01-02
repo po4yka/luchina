@@ -35,10 +35,10 @@ struct PlanBackup {
     let identity: Data
 
     init(_ plan: Household, files: [UUID: Data] = [:], at date: Date = .now) throws {
-        let key = SymmetricKey(size: .bits256)
-        file = try Self.seal(plan, files: files, key: key, at: date)
+        let code = RecoveryCode(at: date)
+        file = try Self.seal(plan, files: files, key: code.exportKey, at: date)
         identity = Self.identity(of: file)
-        recoveryCode = key.withUnsafeBytes { Data($0).base64EncodedString() }
+        recoveryCode = code.text
     }
 
     private static func identity(of file: Data) -> Data { Data(SHA256.hash(data: file)) }
@@ -69,11 +69,16 @@ struct PlanBackup {
 
     static func open(_ data: Data, code: String, keepsFiles: Bool = true) throws -> Content {
         if let code = RecoveryCode(code) {
-            var content = try open(data, key: code.key, keepsFiles: keepsFiles)
-            content.code = code
-            return content
+            do {
+                return try open(data, key: code.exportKey, keepsFiles: keepsFiles)
+            } catch CryptoKitError.authenticationFailure {
+                var content = try open(data, key: code.key, keepsFiles: keepsFiles)
+                content.code = code
+                return content
+            }
         }
-        guard let bytes = Data(base64Encoded: code.trimmed), bytes.count == 32 else { throw VaultError.corrupted }
+        let digits = code.filter { !$0.isWhitespace && !"-\u{2010}\u{2011}=".contains($0) }
+        guard digits.count == 43, let bytes = Data(base64Encoded: digits + "="), bytes.count == 32 else { throw VaultError.corrupted }
         return try open(data, key: SymmetricKey(data: bytes), keepsFiles: keepsFiles)
     }
 

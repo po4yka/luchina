@@ -716,6 +716,9 @@ final class InventoryFlowTests: XCTestCase {
         let export = app.buttons["Save encrypted file"]
         XCTAssertTrue(export.appears())
         XCTAssertFalse(export.isEnabled)
+        XCTAssertFalse(app.staticTexts["backup.copied"].exists)
+        tap(app.buttons["backup.copy"])
+        XCTAssertTrue(app.staticTexts["backup.copied"].appears())
         tap(app.buttons["Cancel"])
         XCTAssertTrue(app.buttons["Create backup"].appears())
         XCTAssertFalse(export.exists)

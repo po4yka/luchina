@@ -3,6 +3,7 @@ import Foundation
 
 struct RecoveryCode: Codable, Equatable {
     private static let info = Data("Luchina.recovery.1".utf8)
+    private static let exportInfo = Data("Luchina.export.1".utf8)
     private let bytes: Data
     let created: Date
 
@@ -27,7 +28,12 @@ struct RecoveryCode: Codable, Equatable {
         return stride(from: 0, to: 16, by: 2).map { digits[$0] + digits[$0 + 1] }.joined(separator: " ")
     }
 
-    var key: SymmetricKey { HKDF<SHA256>.deriveKey(inputKeyMaterial: SymmetricKey(data: bytes), info: Self.info, outputByteCount: 32) }
+    var key: SymmetricKey { key(Self.info) }
+    var exportKey: SymmetricKey { key(Self.exportInfo) }
+
+    private func key(_ info: Data) -> SymmetricKey {
+        HKDF<SHA256>.deriveKey(inputKeyMaterial: SymmetricKey(data: bytes), info: info, outputByteCount: 32)
+    }
 
     func opensSameCopies(as other: RecoveryCode) -> Bool { bytes == other.bytes }
 }
