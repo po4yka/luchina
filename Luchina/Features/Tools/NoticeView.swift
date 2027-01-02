@@ -73,6 +73,7 @@ final class NoticeDetails {
     var language: String
     private(set) var voice: AVSpeechSynthesisVoice?
     private(set) var isVoiceKnown = false
+    private(set) var traces: [TranslationTrace?] = []
     private(set) var translations: [Translator.Output] = []
     private(set) var isTranslating = false
     let translator: Translator
@@ -85,7 +86,8 @@ final class NoticeDetails {
         language = text.language ?? ""
     }
 
-    func restore(_ outputs: [String?], language: String) {
+    func restore(_ outputs: [String?], language: String, traces: [TranslationTrace?]? = nil) {
+        self.traces = traces ?? []
         guard outputs.count == text.blocks.count else { return }
         self.language = language
         translations = outputs.map { $0.map(Translator.Output.done) ?? .failed }
@@ -96,6 +98,7 @@ final class NoticeDetails {
         speaker.stop()
         stopTranslation()
         translations = []
+        traces = []
         let language = language
         async let voices: Void = findVoice()
         if !language.isEmpty, language != app.language.rawValue { await translator.check(language, app.language.rawValue) }
@@ -119,6 +122,7 @@ final class NoticeDetails {
     func startTranslation(app: AppLocale, finished: @escaping () -> Void) {
         stopTranslation()
         (translations, isTranslating) = ([], true)
+        traces = []
         work = Task {
             for block in text.blocks {
                 let output = await translate(block.text, app: app)
@@ -133,11 +137,20 @@ final class NoticeDetails {
 
     private func translate(_ text: String, app: AppLocale) async -> Translator.Output {
         var results: [String] = []
+        var trace: TranslationTrace?
+        var english = [String]()
+        defer { if !Task.isCancelled { traces.append(trace) } }
         for part in Self.parts(text) {
             await translator.translate(part, from: language, to: app.language.rawValue)
             guard !Task.isCancelled, case let .done(result) = translator.output else { return translator.output }
             results.append(result)
+            if let partTrace = translator.trace {
+                if trace == nil { trace = partTrace }
+                if let intermediate = partTrace.intermediate { english.append(intermediate) }
+                if !partTrace.dictionary { trace?.dictionary = false }
+            }
         }
+        if !english.isEmpty { trace?.intermediate = english.joined(separator: " ") }
         return .done(results.joined(separator: " "))
     }
 
@@ -563,6 +576,10 @@ struct NoticeTranslation: View {
 
     var body: some View {
         Section {
+            TranslatorLink(source: language, target: app.language.rawValue)
+                .task(id: TranslationChoices.shared.revision(language, app.language.rawValue)) {
+                    if !details.isTranslating { await translator.check(language, app.language.rawValue) }
+                }
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
             case .unsupported:
@@ -581,7 +598,7 @@ struct NoticeTranslation: View {
                 Text(Translator.engine(language, app.language.rawValue)).font(.caption)
                 Label(app.translationWarning, systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("notice.machine")
-                if details.translations.isEmpty, !details.isTranslating {
+                if !details.isTranslating {
                     Button(app.text("Translate", table: "Translation"), systemImage: "translate") {
                         details.startTranslation(app: app) {
                             let message = app.text("The translation is ready.", table: "Notice")
@@ -604,11 +621,18 @@ struct NoticeTranslation: View {
                         }
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("notice.translation.\(index)")
+                        if case let .done(result) = details.translations[index] {
+                            CompareLink(text: details.text.blocks[index].text, result: result, source: language, target: app.language.rawValue,
+                                        trace: details.traces.indices.contains(index) ? details.traces[index] : nil)
+                        }
                     }
                 }
-                if details.isTranslating { ProgressView().frame(maxWidth: .infinity) }
+                if details.isTranslating {
+                    ProgressView().frame(maxWidth: .infinity)
+                    Button(app.text("Cancel"), role: .cancel) { details.stopTranslation() }
+                }
                 if !controlsOnly, !details.translations.isEmpty {
-                    NavigationLink(app.text("Compare with the original", table: "Travel")) {
+                    NavigationLink(app.text("Translation", table: "Translation")) {
                         TranslationView(text: details.text.plain, source: language, target: app.language.rawValue)
                     }
                 }
