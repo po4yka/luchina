@@ -101,7 +101,7 @@ def sleeve(body, side, bare, name):
     radius = wide + np.where(cuff, 0.0052, 0.0078 + 0.0024 * fold * ramp(t, START, START + 0.10) + 0.0015 * ramp(t, 0.5, 0.64)) * k
     radius[-1] -= 0.0008 * k
     outside = start + ways * radius[..., None]
-    dome = [line[0] + np.cos(g) * (outside[0] - line[0]) - np.sin(g) * 0.55 * radius[0].mean() * way for g in np.radians([88, 70, 52, 34, 17])]
+    dome = [line[0] + np.cos(g) * (outside[0] - line[0]) - np.sin(g) * 0.55 * radius[0].mean() * way for g in np.radians([89.95, 70, 52, 34, 17])]
     inside = [start[-1] + ways[-1] * (far[-1] + 0.0016 * k)[:, None] - 0.0006 * way, start[-5] + ways[-5] * (far[-5] + 0.0008 * k)[:, None]]
     grid = np.concatenate([dome, outside, inside])
     weights = weights.reshape(*t.shape, -1)
