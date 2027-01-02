@@ -22,6 +22,7 @@ struct ReadinessLine: Identifiable, Equatable {
     var installedSize: Int64 = 0
     var level: StorageLevel?
     var backup: Date?
+    var check: BackupCheck?
     var rehearsal: Date?
     var hiddenGuides = 0
     var missing: [String] = []
@@ -43,7 +44,8 @@ struct ReadinessLine: Identifiable, Equatable {
                     canDownload: packages.trust.canDownload, freeSpace: packages.freeSpace,
                     installedSize: packages.installed.values.reduce(0) { $0 + $1.manifest.size },
                     level: settings.string(forKey: PublicSettings.storageLevel).flatMap(StorageLevel.init),
-                    backup: PublicSettings.date(PublicSettings.backupDate), rehearsal: PublicSettings.date(PublicSettings.rehearsalDate),
+                    backup: PublicSettings.date(PublicSettings.backupDate), check: BackupCheck.last(),
+                    rehearsal: PublicSettings.date(PublicSettings.rehearsalDate),
                     hiddenGuides: guideIDs.subtracting(GuideLibrary.bundled.guides.map(\.id)).count, missing: missing)
     }
 
@@ -125,6 +127,19 @@ struct ReadinessLine: Identifiable, Equatable {
     }
 
     private func backup(_ app: AppLocale, _ date: Date) -> Value {
+        let (detail, state) = savedFile(app, date)
+        return ([detail, checkDetail(app, date)].compactMap(\.self).joined(separator: "\n"), state)
+    }
+
+    private func checkDetail(_ app: AppLocale, _ date: Date) -> String? {
+        let check = check.flatMap { $0.date <= date ? $0 : nil }
+        if let check, check.isNewest { return app.text("File and key checked \(app.timestamp(check.date))", table: "Recovery") }
+        let missing = backup == nil ? nil : app.text("The newest file has not been checked with its key.", table: "Recovery")
+        let other = check.map { app.text("Another file was checked \(app.timestamp($0.date))", table: "Recovery") }
+        return missing == nil && other == nil ? nil : [missing, other].compactMap(\.self).joined(separator: "\n")
+    }
+
+    private func savedFile(_ app: AppLocale, _ date: Date) -> Value {
         let copy = plan?.recovery?.helpers.map(\.created).filter { $0 <= date }.max()
         let extra = copy.map { "\n" + app.text("Copy on a family iPhone — \(app.timestamp($0))", table: "Experience") } ?? ""
         guard let backup, backup <= date else {
@@ -211,12 +226,13 @@ struct ReadinessView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @State private var voices: Set<String>?
+    @State private var shown = Date.now
 
     var body: some View {
         TimelineView(.everyMinute) { tick in
             List {
                 Section {
-                    ForEach(ReadinessFacts.current(plan: session.household, voices: voices, app: app).lines(app, at: tick.date)) { line in
+                    ForEach(ReadinessFacts.current(plan: session.household, voices: voices, app: app).lines(app, at: max(tick.date, shown))) { line in
                         row(line)
                     }
                 } footer: {
@@ -231,6 +247,7 @@ struct ReadinessView: View {
             }
         }
         .task { voices = await ReadinessFacts.installedVoices() }
+        .onAppear { shown = .now }
         .navigationTitle(app.text("Readiness", table: "Experience"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
