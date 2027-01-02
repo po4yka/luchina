@@ -195,7 +195,7 @@ class CommandTests(unittest.TestCase):
         for path in paths:
             (cls.source / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / path, cls.source / path)
-        for command in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false", "commit", "-qm", "base"]):
+        for command in (["init", "-q"], ["config", "maintenance.auto", "false"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t", "-c", "commit.gpgsign=false", "commit", "-qm", "base"]):
             subprocess.run(["git", *command], cwd=cls.source, check=True)
 
     def setUp(self):

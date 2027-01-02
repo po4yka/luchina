@@ -115,6 +115,15 @@
       ]
     },
     {
+      "name": "two spaces in a text with markup",
+      "text": "**Leave**  now.",
+      "plain": "Leave now.",
+      "wording": "Leave now.",
+      "blocks": [
+        "paragraph"
+      ]
+    },
+    {
       "name": "white space without markup",
       "text": "Leave  now.\n\nCall.",
       "plain": "Leave  now.\n\nCall.",
@@ -136,6 +145,18 @@
     {
       "name": "link",
       "text": "Read [this](https://example.com)."
+    },
+    {
+      "name": "web address",
+      "text": "**Open** www.example.com."
+    },
+    {
+      "name": "web address with a scheme",
+      "text": "**Open** https://example.com."
+    },
+    {
+      "name": "mail address",
+      "text": "**Write** to help@example.com."
     },
     {
       "name": "code",
@@ -230,6 +251,10 @@
       "text": "**“Leave”**now."
     },
     {
+      "name": "mark between a value and a degree sign",
+      "text": "Keep **{heat}**°C."
+    },
+    {
       "name": "underscore",
       "text": "_Leave_ **now**."
     },
@@ -260,6 +285,10 @@
     {
       "name": "only a symbol",
       "text": "![](symbol:drop)"
+    },
+    {
+      "name": "two symbols without a space",
+      "text": "**Call** ![](symbol:phone)![](symbol:phone) now."
     }
   ]
 }

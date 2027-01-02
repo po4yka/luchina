@@ -1,6 +1,7 @@
 """Read the markup of guide steps. See docs/TEXT_FORMAT.md."""
 
 import re
+import string
 import unicodedata
 from collections import Counter
 from typing import NamedTuple
@@ -11,7 +12,7 @@ PICTURE = re.compile(r"!\[\]\(([A-Za-z]+)\)")
 SYMBOL = re.compile(r"!\[\]\(symbol:([a-z]+(?:\.[a-z]+)*)\)")
 MARK = re.compile(r"\^\[([^*\[\]]+)\]\(style: 'underline'\)|\*\*([^*\[\]]+)\*\*|\*([^*\[\]]+)\*")
 STYLES = "underline", "bold", "italic"
-FORBIDDEN = re.compile(r"[*\[\]|<>`\\~_]|&#?\w+;|\d")
+FORBIDDEN = re.compile(r"[*\[\]|<>`\\~_]|&#?\w+;|\d|://|@|(?i:www\.)")
 BLOCK_START = re.compile(r"#{1,6}(?:\s|$)|[+-](?:\s|$)|[-=]+$")
 ITEM = re.compile(r"( *)(- |1\. )(.+)")
 VALUE = re.compile(r"\{[a-z-]+\}")
@@ -136,6 +137,7 @@ def read_line(text, marks, symbols):
     require(text == text.strip() and not BLOCK_START.match(text), "A text has unknown markup at its start")
     found = Counter(SYMBOL.findall(text))
     text = SYMBOL.sub(HOLDER, text)
+    require(HOLDER * 2 not in text, "Two symbols touch")
     parts, end = [], 0
     for mark in MARK.finditer(text):
         content = mark[mark.lastindex]
@@ -150,8 +152,8 @@ def read_line(text, marks, symbols):
         end = mark.end()
     plain = "".join(parts) + text[end:]
     wrong = FORBIDDEN.search(plain)
-    require(not wrong, f"A text has unknown markup, an unclosed mark or a digit: {wrong and wrong[0]}")
-    plain = re.sub(f" (?:{HOLDER} )+", " ", plain).replace(HOLDER, "").strip()
+    require(not wrong, f"A text has unknown markup, an unclosed mark, an address or a digit: {wrong and wrong[0]}")
+    plain = re.sub(" {2,}", " ", plain.replace(HOLDER, "")).strip()
     require(plain, "A text has only symbols")
     symbols += found
     return plain
@@ -162,4 +164,5 @@ def is_sign(character):
 
 
 def is_word(character):
-    return bool(character) and not character.isspace() and not is_sign(character)
+    """Markdown reads a sign outside ASCII, such as the degree sign, as a letter if it is not punctuation."""
+    return bool(character) and not character.isspace() and not (is_sign(character) and (character in string.punctuation + HOLDER or unicodedata.category(character)[0] == "P"))
