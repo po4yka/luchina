@@ -18,7 +18,9 @@ struct Guide: Identifiable {
     struct Step {
         let text: String
         var speech: String?
-        var illustration: (name: String, label: String)?
+        var rich: RichText?
+        var lead: String?
+        var illustrations: [(name: String, label: String)] = []
         struct Destination {
             let label: String
             let id: String
@@ -61,7 +63,7 @@ struct Guide: Identifiable {
     let title: String
     let icon: String
     let keywords: String
-    let steps: [Step]
+    var steps: [Step]
     var format = 1
     var hasSpeechControl: Bool {
         !discreet && (actionFirst && urgency == .immediate || GuideTopics.membership[id]?.contains(.waterSafety) == true)
@@ -321,15 +323,28 @@ extension Guide {
         let warning = actionWarning
         steps = guide.steps.enumerated().map { index, step in
             let regional = step.regional?[region]
-            let text = guide.render(regional?.text ?? step.text, language)
+            let source = regional?.text ?? step.text
+            let rich = guide.rich(source, language)
+            let text = rich?.plain ?? guide.render(source, language)
+            let app = AppLocale(language: language, region: region)
             var speech = regional == nil ? step.speech.map { guide.render($0, language) } : nil
-            if index == 0, let firstScope { speech = (speech ?? text) + " " + firstScope }
-            if let warning { speech = warning + " " + (speech ?? text) }
+            if speech == nil, let rich { speech = rich.speech(app) }
+            var lead = rich?.blocks.first?.label(app)
+            if index == 0, let firstScope {
+                speech = (speech ?? text) + " " + firstScope
+                lead = lead.map { $0 + " " + firstScope }
+            }
+            if let warning {
+                speech = warning + " " + (speech ?? text)
+                lead = lead.map { warning + " " + $0 }
+            }
             let continuations = (step.continuations ?? []).map {
                 Continuation(label: guide.render($0.label, language), guide: $0.guide, step: $0.step - 1, content: $0.content)
             }
-            return Step(text: text, speech: speech,
-                        illustration: regional == nil ? step.illustration.map { ($0.name, guide.render($0.label, language)) } : nil,
+            let placed = rich?.pictures ?? []
+            return Step(text: text, speech: speech, rich: rich, lead: lead,
+                        illustrations: (step.illustrations ?? []).filter { regional == nil || placed.contains($0.name) }
+                            .map { ($0.name, guide.render($0.label, language)) },
                         destinations: (step.links?.destinations ?? []).map {
                             Step.Destination(label: guide.render($0.label, language), id: $0.guide, version: $0.version, index: $0.step - 1)
                         },
@@ -339,7 +354,7 @@ extension Guide {
                         rhythm: step.rhythm.flatMap { guide.values[$0]?.amount },
                         shortcuts: (step.shortcuts ?? []).map { ($0.step - 1, guide.render($0.label, language)) },
                         isRegional: regional != nil,
-                        mentionsCPR: (regional?.text ?? step.text)["en"]?.contains("CPR") == true, anchor: step.anchor, links: step.links?.names ?? [],
+                        mentionsCPR: (guide.rich(source, .english)?.plain ?? source["en"])?.contains("CPR") == true, anchor: step.anchor, links: step.links?.names ?? [],
                         choice: step.choice.map { guide.render($0, language) },
                         continuations: continuations,
                         choices: (step.choices ?? []).map {
@@ -638,7 +653,8 @@ struct EmergencyCall: View {
     var body: some View {
         let contacts = app.resources.contacts
         if contacts.isEmpty {
-            DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary).id(Self.noNumber)
+            DetailLabel(title: app.text("Call for help with this iPhone"), detail: app.text("Press and hold the side button and either volume button. Keep holding until the countdown ends, then release. The iPhone calls emergency services. In India, press the side button three times quickly instead. A mobile network is necessary."), symbol: "sos", color: .red).accessibilityIdentifier("call.sos").id(Self.noNumber)
+            DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary)
         }
         if textSize.isAccessibilitySize && !contacts.isEmpty {
             Text(app.regionName(app.region)).font(.subheadline).foregroundStyle(.secondary)
@@ -802,6 +818,13 @@ struct OpenGuide: Identifiable, Equatable {
         return [guide.scope, guide.steps[path.lowerBound].choice, text].compactMap { $0 }.joined(separator: " ")
     }
 
+    var opening: String {
+        guard let lead = guide.steps[step].lead else { return spoken }
+        var place = self
+        place.guide.steps[step].speech = lead
+        return place.spoken
+    }
+
     static func == (one: Self, other: Self) -> Bool {
         one.id == other.id && one.step == other.step && one.timers == other.timers && one.jumps == other.jumps && one.entryStep == other.entryStep
             && one.fromUrgentGuides == other.fromUrgentGuides
@@ -845,14 +868,23 @@ final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
                 voiceUnavailable = true
                 return
             }
-            let speech = AVSpeechUtterance(string: text)
-            speech.voice = voice
-            current = ObjectIdentifier(speech)
+            let parts = Self.utterances(text)
+            parts.forEach { $0.voice = voice }
+            current = parts.last.map(ObjectIdentifier.init)
             speaker.delegate = self
-            speaker.speak(speech)
+            parts.forEach(speaker.speak)
         }
         lookup = selection
         return selection
+    }
+
+    static func utterances(_ text: String) -> [AVSpeechUtterance] {
+        let lines = text.components(separatedBy: RichText.pause).filter { !$0.trimmed.isEmpty }
+        return lines.enumerated().map { index, line in
+            let utterance = AVSpeechUtterance(string: line)
+            if index < lines.count - 1 { utterance.postUtteranceDelay = 0.4 }
+            return utterance
+        }
     }
 
     func stop() {
@@ -1104,17 +1136,29 @@ struct GuideView: View {
                     if let category = guide.steps[step].category {
                         Text(category).font(.headline).accessibilityAddTraits(.isHeader)
                     }
-                    Text(guide.steps[step].text)
+                    let label = place.selecting ? place.opening : app.text("Step \(position) of \(count). \(place.opening)")
+                    let blocks = guide.steps[step].rich?.blocks ?? []
+                    Group {
+                        if let first = blocks.first {
+                            RichBlockView(block: first, label: label, language: guide.language, neutral: sensitive)
+                        } else {
+                            Text(guide.steps[step].text).accessibilityLabel(label)
+                        }
+                    }
                         .font(guide.discreet && textSize.isAccessibilitySize ? .body.weight(.medium) : .title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(place.selecting ? place.spoken : app.text("Step \(position) of \(count). \(place.spoken)"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
                     if step == 0, let help = guide.localHelp {
                         Text(help).fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("guide.localHelp")
                     }
-                    if let image = guide.steps[step].illustration {
+                    ForEach(blocks.indices.dropFirst(), id: \.self) { index in
+                        RichBlockView(block: blocks[index], pictures: guide.steps[step].illustrations, language: guide.language, neutral: sensitive)
+                            .accessibilityIdentifier("guide.block.\(index)")
+                    }
+                    let placed = guide.steps[step].rich?.pictures ?? []
+                    ForEach(guide.steps[step].illustrations.filter { !placed.contains($0.name) }, id: \.name) { image in
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
                     if guide.discreet { heading }

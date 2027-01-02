@@ -45,7 +45,9 @@ targets:
     platform: iOS
     sources:
       - path: Luchina
-        excludes: [Info.plist, WiFiAware, Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones]
+        excludes: [Info.plist, WiFiAware, Resources/Guides, Resources/GuideTranslations, Resources/Phrasebook, Resources/TimeZones, Features/Translation/TranslationMath.c]
+      - path: Luchina/Features/Translation/TranslationMath.c
+        compilerFlags: "-DACCELERATE_NEW_LAPACK -O3"
       - path: Luchina/Resources/Guides
         type: folder
         buildPhase: resources
@@ -151,7 +153,11 @@ targets:
   LuchinaTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [LuchinaTests, TestSupport]
+    sources:
+      - LuchinaTests
+      - TestSupport
+      - path: scripts/tests/text-format.json
+        buildPhase: resources
     dependencies:
       - target: Luchina
       - framework: .build/LuchinaCore.xcframework

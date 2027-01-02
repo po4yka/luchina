@@ -12,7 +12,7 @@ PICTURE = re.compile(r"!\[\]\(([A-Za-z]+)\)")
 SYMBOL = re.compile(r"!\[\]\(symbol:([a-z]+(?:\.[a-z]+)*)\)")
 MARK = re.compile(r"\^\[([^*\[\]]+)\]\(style: 'underline'\)|\*\*([^*\[\]]+)\*\*|\*([^*\[\]]+)\*")
 STYLES = "underline", "bold", "italic"
-FORBIDDEN = re.compile(r"[*\[\]|<>`\\~_]|&#?\w+;|\d|://|@|(?i:www\.)")
+FORBIDDEN = re.compile(r"[*\[\]|<>`\\~_]|&#?\w+;|://|@|(?i:www\.)")
 BLOCK_START = re.compile(r"#{1,6}(?:\s|$)|[+-](?:\s|$)|[-=]+$")
 ITEM = re.compile(r"( *)(- |1\. )(.+)")
 VALUE = re.compile(r"\{[a-z-]+\}")
@@ -137,7 +137,6 @@ def read_line(text, marks, symbols):
     require(text == text.strip() and not BLOCK_START.match(text), "A text has unknown markup at its start")
     found = Counter(SYMBOL.findall(text))
     text = SYMBOL.sub(HOLDER, text)
-    require(HOLDER * 2 not in text, "Two symbols touch")
     parts, end = [], 0
     for mark in MARK.finditer(text):
         content = mark[mark.lastindex]
@@ -151,8 +150,10 @@ def read_line(text, marks, symbols):
         parts += [text[end:mark.start()], content]
         end = mark.end()
     plain = "".join(parts) + text[end:]
+    require(HOLDER * 2 not in plain, "Two symbols touch")
+    require(not any(character.isnumeric() for character in plain), "A text has a number")
     wrong = FORBIDDEN.search(plain)
-    require(not wrong, f"A text has unknown markup, an unclosed mark, an address or a digit: {wrong and wrong[0]}")
+    require(not wrong, f"A text has unknown markup, an unclosed mark or an address: {wrong and wrong[0]}")
     plain = re.sub(" {2,}", " ", plain.replace(HOLDER, "")).strip()
     require(plain, "A text has only symbols")
     symbols += found

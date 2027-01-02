@@ -2,6 +2,8 @@ import RealityKit
 import UIKit
 
 @MainActor private enum SurfaceMaps {
+    static let even = texture { _, _ in 1 }
+
     static let weave = texture { x, y in
         let warp = (x / 4 + y / 4).isMultiple(of: 2)
         let thread = (warp ? x : y) % 4
@@ -192,7 +194,7 @@ extension SceneTint {
         let tint = UIColor(red: color.x, green: color.y, blue: color.z, alpha: 1)
         var surface = PhysicallyBasedMaterial()
         surface.roughness = 0.53
-        var texture: TextureResource?
+        var texture = SurfaceMaps.even
         switch self {
         case .silver, .brass, .aluminum:
             surface.metallic = self == .brass ? 0.82 : 0.72
@@ -235,6 +237,7 @@ extension SceneTint {
             surface.roughness = 0.61
         }
         surface.baseColor = .init(tint: tint, texture: texture.map { .init($0) })
+        surface.roughness.texture = surface.roughness.texture ?? SurfaceMaps.even.map { .init($0) }
         return surface
     }
 }

@@ -31,11 +31,13 @@ extension NoticeReading {
         var copy = self
         if copy.language != details.language {
             copy.translations = nil
+            copy.traces = nil
             copy.target = nil
         }
         copy.language = details.language
         if !details.translations.isEmpty && details.translations.count == blocks.count {
             copy.target = app.language.rawValue
+            copy.traces = details.traces.count == blocks.count ? details.traces : nil
             copy.translations = details.translations.map { if case let .done(value) = $0 { value } else { nil } }
         }
         return copy
@@ -77,7 +79,7 @@ struct NoticeDocumentView: View {
                         Label(app.text("The app did not read all of the text", table: "Notice"), systemImage: "exclamationmark.triangle")
                     }
                     if !current.blocks.isEmpty {
-                        NoticeHighlights(blocks: current.blocks, page: page + 1, document: existing?.id) { index in
+                        NoticeHighlights(blocks: current.blocks, page: page + 1) { index in
                             scroll.scrollTo(index, anchor: .center)
                         }.id("page-\(page)")
                     } else { Text(app.text("No text found in this photo", table: "Notice")) }
@@ -208,15 +210,20 @@ struct NoticeDocumentView: View {
                         if case let .done(result) = details.translations[index] {
                             Text(result).font(.headline).textSelection(.enabled)
                             TranslationChecks(source: block.text, result: result)
+                            CompareLink(text: block.text, result: result, source: details.language, target: app.language.rawValue,
+                                        trace: details.traces.indices.contains(index) ? details.traces[index] : nil)
                         } else { Text(app.text("The translation of this part did not work.", table: "Notice")) }
                     }
                     if let result = saved?[index] {
                         Text(result).font(.headline).textSelection(.enabled)
                         TranslationChecks(source: block.text, result: result)
+                        CompareLink(text: block.text, result: result, source: details.language, target: reading.target ?? app.language.rawValue, trace: reading.traces?[index])
                     }
-                    NavigationLink(app.text("Compare with the original", table: "Travel")) {
-                        TranslationView(text: block.text, source: details.language, target: app.language.rawValue).closes(withDocument: existing?.id)
-                    }.buttonStyle(.borderless)
+                    if !details.translations.indices.contains(index) && saved?[index] == nil {
+                        NavigationLink(app.text("Translation", table: "Translation")) {
+                            TranslationView(text: block.text, source: details.language, target: app.language.rawValue).closes(withDocument: existing?.id)
+                        }.buttonStyle(.borderless)
+                    }
                 }.id(index - range.lowerBound)
             }
         } header: { Text(app.text("Text of the notice", table: "Notice")) }
@@ -235,7 +242,7 @@ struct NoticeDocumentView: View {
             try Task.checkCancellation()
             let details = NoticeDetails(text)
             if value.target == app.language.rawValue, let translations = value.translations {
-                details.restore(translations, language: value.language)
+                details.restore(translations, language: value.language, traces: value.traces)
             }
             self.details = details
             reading = value

@@ -394,6 +394,14 @@ import Testing
         #expect(await SceneDrawing.Contact.material() != nil)
     }
 
+    @Test @MainActor func everyMaterialFillsTheSameTextureSlots() {
+        for tint in SceneTint.allCases {
+            let surface = tint.material(dark: false, contrast: false)
+            #expect(surface.baseColor.texture != nil, "\(tint)")
+            #expect(surface.roughness.texture != nil, "\(tint)")
+        }
+    }
+
     @Test func theCompassNeedleAndPivotStayAlignedWithNorth() {
         func pointer(_ t: Float) -> [V3] {
             VisualScene.compass.drawing(at: t).parts.filter {

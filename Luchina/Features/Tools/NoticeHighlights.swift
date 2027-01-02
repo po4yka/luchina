@@ -18,9 +18,9 @@ extension TravelFact.Kind {
 
 struct NoticeHighlights: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.savedDocument) private var document
     let blocks: [NoticeBlock]
     var page: Int?
-    var document: UUID?
     var pointTo: ((Int) -> Void)?
     var captions: [Announcement.Caption] = []
     var play: ((Announcement.Caption?) -> Void)?

@@ -1,0 +1,1363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="en-GB">
+  <title>Finnish Meteorological Institute warnings</title>
+  <link rel="alternate" type="application/atom+xml" href="https://alerts.fmi.fi/cap/feed/atom_fi-FI.xml" hreflang="fi-FI" />
+  <link rel="alternate" type="application/atom+xml" href="https://alerts.fmi.fi/cap/feed/atom_sv-FI.xml" hreflang="sv-FI" />
+  <link rel="related" href="https://en.ilmatieteenlaitos.fi/warnings" hreflang="en-GB" />
+  <link rel="self" href="https://alerts.fmi.fi/cap/feed/atom_en-GB.xml" />
+  <author>
+    <name>Finnish Meteorological Institute</name>
+    <uri>https://en.ilmatieteenlaitos.fi/</uri>
+    <email>cap@fmi.fi</email>
+  </author>
+  <subtitle>Finnish Meteorological Institute open data (CAP) warnings in effect for the next 0-5 days</subtitle>
+  <id>https://alerts.fmi.fi/cap/feed/atom_en-GB.xml</id>
+  <rights>Copyright Finnish Meteorological Institute. Licensed under Creative Commons BY 4.0</rights>
+  <updated>2027-01-02T09:11:04Z</updated>
+  <dc:rights>Copyright Finnish Meteorological Institute. Licensed under Creative Commons BY 4.0</dc:rights>
+  <entry>
+    <title>Yellow traffic weather warning: Lapland, Sat 11.11 - 14.00</title>
+    <link type="application/cap+xml" href="https://alerts.fmi.fi/cap/2027/01-02/09-11-04Z/2.49.0.1.246.0.0.2027.119464.167892985029375676994799840730576148301.xml" />
+    <category term="MET" />
+    <author>
+      <name>Finnish Meteorological Institute</name>
+      <uri>https://en.ilmatieteenlaitos.fi/</uri>
+      <email>cap@fmi.fi</email>
+    </author>
+    <id>urn:oid:2.49.0.1.246.0.0.2027.119464.167892985029375676994799840730576148301</id>
+    <updated>2027-01-02T09:11:04Z</updated>
+    <published>2027-01-02T09:11:04Z</published>
+    <content type="text/xml">
+      <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+        <identifier>urn:oid:2.49.0.1.246.0.0.2027.119464.167892985029375676994799840730576148301</identifier>
+        <sender>urn:oid:2.49.0.0.246.0</sender>
+        <sent>2027-01-02T11:11:04+02:00</sent>
+        <status>Actual</status>
+        <msgType>Update</msgType>
+        <scope>Public</scope>
+        <code>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</code>
+        <code>profile:cap:https://git.smhi.se/metcoop/metcoop-cap-profile/blob/version-1.0/metcoop-cap-profile.md</code>
+        <references>urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31485486.167892985029375676994799840730576148301,2026-12-31T11:58:06+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.97680.167892985029375676994799840730576148301,2027-01-02T05:08:00+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.12223.167892985029375676994799840730576148301,2027-01-01T05:23:43+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.65166.167892985029375676994799840730576148301,2027-01-01T20:06:06+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31461093.167892985029375676994799840730576148301,2026-12-31T05:11:33+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31495843.167892985029375676994799840730576148301,2026-12-31T14:50:43+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31529414.167892985029375676994799840730576148301,2027-01-01T00:10:14+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.108389.167892985029375676994799840730576148301,2027-01-02T08:06:29+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31428732.167892985029375676994799840730576148301,2026-12-30T20:12:12+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31514854.167892985029375676994799840730576148301,2026-12-31T20:07:34+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.34807.167892985029375676994799840730576148301,2027-01-01T11:40:07+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.46510.167892985029375676994799840730576148301,2027-01-01T14:55:10+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.56976.167892985029375676994799840730576148301,2027-01-01T17:49:36+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31474425.167892985029375676994799840730576148301,2026-12-31T08:53:45+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31506691.167892985029375676994799840730576148301,2026-12-31T17:51:31+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.11271.167892985029375676994799840730576148301,2027-01-01T05:07:51+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31442509.167892985029375676994799840730576148301,2026-12-31T00:01:49+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.24790.167892985029375676994799840730576148301,2027-01-01T08:53:10+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.56878.167892985029375676994799840730576148301,2027-01-01T17:47:58+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.79227.167892985029375676994799840730576148301,2027-01-02T00:00:27+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31514731.167892985029375676994799840730576148301,2026-12-31T20:05:31+02:00</references>
+        <info>
+          <language>fi-FI</language>
+          <category>Met</category>
+          <event>Liikennesää</event>
+          <urgency>Immediate</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-02T11:11:04+02:00</onset>
+          <expires>2027-01-02T14:00:00+02:00</expires>
+          <senderName>Ilmatieteen laitos</senderName>
+          <headline>Keltainen liikennesää: Lappi, la 11.11 - 14.00</headline>
+          <description>Liikennesää: Ajokeli on huono aluksi lumi- tai räntäsateen vuoksi.</description>
+          <web>https://www.ilmatieteenlaitos.fi/varoitukset</web>
+          <contact>https://www.ilmatieteenlaitos.fi/yhteystiedot</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snowOrSleet</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>40</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Liikenteen sujuvuus heikentyy ja keskinopeus laskee. Onnettomuusriski on kohonnut.</value>
+          </parameter>
+          <area>
+            <areaDesc>Lappi</areaDesc>
+            <polygon>65.774272,25.941616 65.740651,25.790154 65.742378,25.49615 65.774272,25.941616</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-10</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>sv-FI</language>
+          <category>Met</category>
+          <event>Trafikvädret</event>
+          <urgency>Immediate</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-02T11:11:04+02:00</onset>
+          <expires>2027-01-02T14:00:00+02:00</expires>
+          <senderName>Meteorologiska institutet</senderName>
+          <headline>Gul trafikvädret: Lappland, lö 11.11 - 14.00</headline>
+          <description>Trafikvädret: Väglaget är dåligt till en början p.g.a. Snöfall eller snöblandat regn.</description>
+          <web>https://sv.ilmatieteenlaitos.fi/varningar</web>
+          <contact>https://sv.ilmatieteenlaitos.fi/kontaktuppgifter</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snowOrSleet</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>40</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Trafikens smidighet försämras och medelhastigheten sjunker. Ökad olycksrisk.</value>
+          </parameter>
+          <area>
+            <areaDesc>Lappland</areaDesc>
+            <polygon>65.774272,25.941616 65.740651,25.790154 65.742378,25.49615 65.774272,25.941616</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-10</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>en-GB</language>
+          <category>Met</category>
+          <event>Traffic weather warning</event>
+          <urgency>Immediate</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-02T11:11:04+02:00</onset>
+          <expires>2027-01-02T14:00:00+02:00</expires>
+          <senderName>Finnish Meteorological Institute</senderName>
+          <headline>Yellow traffic weather warning: Lapland, Sat 11.11 - 14.00</headline>
+          <description>Traffic weather warning: Bad road conditions are expected at first because of snow or sleet.</description>
+          <web>https://en.ilmatieteenlaitos.fi/warnings</web>
+          <contact>https://en.ilmatieteenlaitos.fi/contact-information</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snowOrSleet</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>40</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Disruptions in traffic flow. Enhanced risk of traffic accidents.</value>
+          </parameter>
+          <area>
+            <areaDesc>Lapland</areaDesc>
+            <polygon>65.774272,25.941616 65.740651,25.790154 65.742378,25.49615 65.774272,25.941616</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-10</value>
+            </geocode>
+          </area>
+        </info>
+      </alert>
+    </content>
+    <summary type="text">Traffic weather warning: Bad road conditions are expected at first because of snow or sleet.</summary>
+  </entry>
+  <entry>
+    <title>Yellow traffic weather warning: The eastern and locally in western parts of the country, Sun 0.00 - 20.00</title>
+    <link type="application/cap+xml" href="https://alerts.fmi.fi/cap/2027/01-02/09-11-04Z/2.49.0.1.246.0.0.2027.119464.292575304238181324934592753371080245644.xml" />
+    <category term="MET" />
+    <author>
+      <name>Finnish Meteorological Institute</name>
+      <uri>https://en.ilmatieteenlaitos.fi/</uri>
+      <email>cap@fmi.fi</email>
+    </author>
+    <id>urn:oid:2.49.0.1.246.0.0.2027.119464.292575304238181324934592753371080245644</id>
+    <updated>2027-01-02T09:11:04Z</updated>
+    <published>2027-01-02T09:11:04Z</published>
+    <content type="text/xml">
+      <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+        <identifier>urn:oid:2.49.0.1.246.0.0.2027.119464.292575304238181324934592753371080245644</identifier>
+        <sender>urn:oid:2.49.0.0.246.0</sender>
+        <sent>2027-01-02T11:11:04+02:00</sent>
+        <status>Actual</status>
+        <msgType>Update</msgType>
+        <scope>Public</scope>
+        <code>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</code>
+        <code>profile:cap:https://git.smhi.se/metcoop/metcoop-cap-profile/blob/version-1.0/metcoop-cap-profile.md</code>
+        <references>urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31356164.292575304238181324934592753371080245644,2026-12-30T00:02:44+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31529414.292575304238181324934592753371080245644,2027-01-01T00:10:14+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31461093.292575304238181324934592753371080245644,2026-12-31T05:11:33+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31399162.292575304238181324934592753371080245644,2026-12-30T11:59:22+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.46510.292575304238181324934592753371080245644,2027-01-01T14:55:10+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.108389.292575304238181324934592753371080245644,2027-01-02T08:06:29+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31428732.292575304238181324934592753371080245644,2026-12-30T20:12:12+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.97680.292575304238181324934592753371080245644,2027-01-02T05:08:00+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.34807.292575304238181324934592753371080245644,2027-01-01T11:40:07+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.56976.292575304238181324934592753371080245644,2027-01-01T17:49:36+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31420097.292575304238181324934592753371080245644,2026-12-30T17:48:17+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31374427.292575304238181324934592753371080245644,2026-12-30T05:07:07+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31410006.292575304238181324934592753371080245644,2026-12-30T15:00:06+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31474425.292575304238181324934592753371080245644,2026-12-31T08:53:45+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.56878.292575304238181324934592753371080245644,2027-01-01T17:47:58+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.24790.292575304238181324934592753371080245644,2027-01-01T08:53:10+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31495843.292575304238181324934592753371080245644,2026-12-31T14:50:43+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31514731.292575304238181324934592753371080245644,2026-12-31T20:05:31+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31485486.292575304238181324934592753371080245644,2026-12-31T11:58:06+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31506691.292575304238181324934592753371080245644,2026-12-31T17:51:31+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.65166.292575304238181324934592753371080245644,2027-01-01T20:06:06+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.11271.292575304238181324934592753371080245644,2027-01-01T05:07:51+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31388139.292575304238181324934592753371080245644,2026-12-30T08:55:39+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31442509.292575304238181324934592753371080245644,2026-12-31T00:01:49+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31410055.292575304238181324934592753371080245644,2026-12-30T15:00:55+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.79227.292575304238181324934592753371080245644,2027-01-02T00:00:27+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.12223.292575304238181324934592753371080245644,2027-01-01T05:23:43+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2026.31514854.292575304238181324934592753371080245644,2026-12-31T20:07:34+02:00</references>
+        <info>
+          <language>fi-FI</language>
+          <category>Met</category>
+          <event>Liikennesää</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-03T00:00:00+02:00</onset>
+          <expires>2027-01-03T20:00:00+02:00</expires>
+          <senderName>Ilmatieteen laitos</senderName>
+          <headline>Keltainen liikennesää: Maan itä- ja paikoin länsiosa, su 0.00 - 20.00</headline>
+          <description>Liikennesää: Ajokeli muuttuu huonoksi keskiyöstä alkaen lumi- tai räntäsateen vuoksi.</description>
+          <web>https://www.ilmatieteenlaitos.fi/varoitukset</web>
+          <contact>https://www.ilmatieteenlaitos.fi/yhteystiedot</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snowOrSleet</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Liikenteen sujuvuus heikentyy ja keskinopeus laskee. Onnettomuusriski on kohonnut.</value>
+          </parameter>
+          <area>
+            <areaDesc>Varsinais-Suomi</areaDesc>
+            <polygon>59.877507,22.81396 59.851288,22.809955 59.80486,22.781614 59.877507,22.81396</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-19</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Kanta-Häme</areaDesc>
+            <polygon>60.855627,25.084949 60.83946,25.078746 60.822303,25.092848 60.855627,25.084949</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-06</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Etelä-Pohjanmaa</areaDesc>
+            <polygon>62.103942,22.198823 62.031304,22.107933 61.979975,21.974823 62.103942,22.198823</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-03</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Kymenlaakso</areaDesc>
+            <polygon>60.200339,26.875322 60.200191,26.764653 60.189234,26.74151 60.200339,26.875322</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-09</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Etelä-Savo</areaDesc>
+            <polygon>61.322547,26.482815 61.325586,26.411267 61.322958,26.406878 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-04</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Päijät-Häme</areaDesc>
+            <polygon>60.757939,26.208252 60.729432,26.223774 60.716293,26.214184 60.757939,26.208252</polygon>
+            <polygon>61.322547,26.482815 61.328748,26.470587 61.338462,26.459441 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-16</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Pohjanmaa</areaDesc>
+            <polygon>62.424139,21.554048 62.395941,21.553406 62.380328,21.523958 62.424139,21.554048</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-12</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Pohjois-Karjala</areaDesc>
+            <polygon>61.721883,29.559551 61.735768,29.570732 61.753426,29.609835 61.721883,29.559551</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-13</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Satakunta</areaDesc>
+            <polygon>61.305307,22.602056 61.301064,22.608836 61.280832,22.62712 61.305307,22.602056</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-17</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Etelä-Karjala</areaDesc>
+            <polygon>61.188652,29.022932 61.173451,28.985653 61.168342,28.97869 61.188652,29.022932</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-02</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Keski-Suomi</areaDesc>
+            <polygon>61.801967,25.844268 61.801762,25.844224 61.800684,25.845924 61.801967,25.844268</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-08</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Pirkanmaa</areaDesc>
+            <polygon>61.240464,24.281855 61.230811,24.268918 61.22848,24.274175 61.240464,24.281855</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-11</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Uusimaa</areaDesc>
+            <polygon>59.651187,23.215335 59.635613,22.857419 59.621409,22.742512 59.651187,23.215335</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-18</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Pohjois-Savo</areaDesc>
+            <polygon>62.354298,28.31564 62.353902,28.32074 62.353035,28.335274 62.354298,28.31564</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-15</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>sv-FI</language>
+          <category>Met</category>
+          <event>Trafikvädret</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-03T00:00:00+02:00</onset>
+          <expires>2027-01-03T20:00:00+02:00</expires>
+          <senderName>Meteorologiska institutet</senderName>
+          <headline>Gul trafikvädret: Landets östra och lokalt i västra delar, sö 0.00 - 20.00</headline>
+          <description>Trafikvädret: Väglaget blir dåligt från och med midnatten p.g.a. Snöfall eller snöblandat regn.</description>
+          <web>https://sv.ilmatieteenlaitos.fi/varningar</web>
+          <contact>https://sv.ilmatieteenlaitos.fi/kontaktuppgifter</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snowOrSleet</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Trafikens smidighet försämras och medelhastigheten sjunker. Ökad olycksrisk.</value>
+          </parameter>
+          <area>
+            <areaDesc>Egentliga Finland</areaDesc>
+            <polygon>59.877507,22.81396 59.851288,22.809955 59.80486,22.781614 59.877507,22.81396</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-19</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Egentliga Tavastland</areaDesc>
+            <polygon>60.855627,25.084949 60.83946,25.078746 60.822303,25.092848 60.855627,25.084949</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-06</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Södra Österbotten</areaDesc>
+            <polygon>62.103942,22.198823 62.031304,22.107933 61.979975,21.974823 62.103942,22.198823</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-03</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Kymmenedalen</areaDesc>
+            <polygon>60.200339,26.875322 60.200191,26.764653 60.189234,26.74151 60.200339,26.875322</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-09</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Södra Savolax</areaDesc>
+            <polygon>61.322547,26.482815 61.325586,26.411267 61.322958,26.406878 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-04</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Päijänne-Tavastland</areaDesc>
+            <polygon>60.757939,26.208252 60.729432,26.223774 60.716293,26.214184 60.757939,26.208252</polygon>
+            <polygon>61.322547,26.482815 61.328748,26.470587 61.338462,26.459441 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-16</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Österbotten</areaDesc>
+            <polygon>62.424139,21.554048 62.395941,21.553406 62.380328,21.523958 62.424139,21.554048</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-12</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Norra Karelen</areaDesc>
+            <polygon>61.721883,29.559551 61.735768,29.570732 61.753426,29.609835 61.721883,29.559551</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-13</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Satakunta</areaDesc>
+            <polygon>61.305307,22.602056 61.301064,22.608836 61.280832,22.62712 61.305307,22.602056</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-17</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Södra Karelen</areaDesc>
+            <polygon>61.188652,29.022932 61.173451,28.985653 61.168342,28.97869 61.188652,29.022932</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-02</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Mellersta Finland</areaDesc>
+            <polygon>61.801967,25.844268 61.801762,25.844224 61.800684,25.845924 61.801967,25.844268</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-08</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Birkaland</areaDesc>
+            <polygon>61.240464,24.281855 61.230811,24.268918 61.22848,24.274175 61.240464,24.281855</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-11</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Nyland</areaDesc>
+            <polygon>59.651187,23.215335 59.635613,22.857419 59.621409,22.742512 59.651187,23.215335</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-18</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Norra Savolax</areaDesc>
+            <polygon>62.354298,28.31564 62.353902,28.32074 62.353035,28.335274 62.354298,28.31564</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-15</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>en-GB</language>
+          <category>Met</category>
+          <event>Traffic weather warning</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-03T00:00:00+02:00</onset>
+          <expires>2027-01-03T20:00:00+02:00</expires>
+          <senderName>Finnish Meteorological Institute</senderName>
+          <headline>Yellow traffic weather warning: The eastern and locally in western parts of the country, Sun 0.00 - 20.00</headline>
+          <description>Traffic weather warning: Bad road conditions are expected from the midnight on because of snow or sleet.</description>
+          <web>https://en.ilmatieteenlaitos.fi/warnings</web>
+          <contact>https://en.ilmatieteenlaitos.fi/contact-information</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snowOrSleet</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Disruptions in traffic flow. Enhanced risk of traffic accidents.</value>
+          </parameter>
+          <area>
+            <areaDesc>Varsinais-Suomi</areaDesc>
+            <polygon>59.877507,22.81396 59.851288,22.809955 59.80486,22.781614 59.877507,22.81396</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-19</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Kanta-Häme</areaDesc>
+            <polygon>60.855627,25.084949 60.83946,25.078746 60.822303,25.092848 60.855627,25.084949</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-06</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>South Ostrobothnia</areaDesc>
+            <polygon>62.103942,22.198823 62.031304,22.107933 61.979975,21.974823 62.103942,22.198823</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-03</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Kymenlaakso</areaDesc>
+            <polygon>60.200339,26.875322 60.200191,26.764653 60.189234,26.74151 60.200339,26.875322</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-09</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Etelä-Savo</areaDesc>
+            <polygon>61.322547,26.482815 61.325586,26.411267 61.322958,26.406878 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-04</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Päijät-Häme</areaDesc>
+            <polygon>60.757939,26.208252 60.729432,26.223774 60.716293,26.214184 60.757939,26.208252</polygon>
+            <polygon>61.322547,26.482815 61.328748,26.470587 61.338462,26.459441 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-16</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Ostrobothnia</areaDesc>
+            <polygon>62.424139,21.554048 62.395941,21.553406 62.380328,21.523958 62.424139,21.554048</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-12</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>North Karelia</areaDesc>
+            <polygon>61.721883,29.559551 61.735768,29.570732 61.753426,29.609835 61.721883,29.559551</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-13</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Satakunta</areaDesc>
+            <polygon>61.305307,22.602056 61.301064,22.608836 61.280832,22.62712 61.305307,22.602056</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-17</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>South Karelia</areaDesc>
+            <polygon>61.188652,29.022932 61.173451,28.985653 61.168342,28.97869 61.188652,29.022932</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-02</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Central Finland</areaDesc>
+            <polygon>61.801967,25.844268 61.801762,25.844224 61.800684,25.845924 61.801967,25.844268</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-08</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Pirkanmaa</areaDesc>
+            <polygon>61.240464,24.281855 61.230811,24.268918 61.22848,24.274175 61.240464,24.281855</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-11</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Uusimaa</areaDesc>
+            <polygon>59.651187,23.215335 59.635613,22.857419 59.621409,22.742512 59.651187,23.215335</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-18</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Pohjois-Savo</areaDesc>
+            <polygon>62.354298,28.31564 62.353902,28.32074 62.353035,28.335274 62.354298,28.31564</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-15</value>
+            </geocode>
+          </area>
+        </info>
+      </alert>
+    </content>
+    <summary type="text">Traffic weather warning: Bad road conditions are expected from the midnight on because of snow or sleet.</summary>
+  </entry>
+  <entry>
+    <title>Yellow wind warning for sea area: Gulf of Finland, Sat 21.00 - Sun 4.00</title>
+    <link type="application/cap+xml" href="https://alerts.fmi.fi/cap/2027/01-02/09-11-04Z/2.49.0.1.246.0.0.2027.119464.197608694825499846660076312754439274698.xml" />
+    <category term="MET" />
+    <author>
+      <name>Finnish Meteorological Institute</name>
+      <uri>https://en.ilmatieteenlaitos.fi/</uri>
+      <email>cap@fmi.fi</email>
+    </author>
+    <id>urn:oid:2.49.0.1.246.0.0.2027.119464.197608694825499846660076312754439274698</id>
+    <updated>2027-01-02T09:11:04Z</updated>
+    <published>2027-01-02T09:11:04Z</published>
+    <content type="text/xml">
+      <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+        <identifier>urn:oid:2.49.0.1.246.0.0.2027.119464.197608694825499846660076312754439274698</identifier>
+        <sender>urn:oid:2.49.0.0.246.0</sender>
+        <sent>2027-01-02T11:11:04+02:00</sent>
+        <status>Actual</status>
+        <msgType>Update</msgType>
+        <scope>Public</scope>
+        <code>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</code>
+        <code>profile:cap:https://git.smhi.se/metcoop/metcoop-cap-profile/blob/version-1.0/metcoop-cap-profile.md</code>
+        <references>urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.79227.197608694825499846660076312754439274698,2027-01-02T00:00:27+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.97680.197608694825499846660076312754439274698,2027-01-02T05:08:00+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.108389.197608694825499846660076312754439274698,2027-01-02T08:06:29+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.46510.197608694825499846660076312754439274698,2027-01-01T14:55:10+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.65166.197608694825499846660076312754439274698,2027-01-01T20:06:06+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.56878.197608694825499846660076312754439274698,2027-01-01T17:47:58+02:00 urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.56976.197608694825499846660076312754439274698,2027-01-01T17:49:36+02:00</references>
+        <info>
+          <language>fi-FI</language>
+          <category>Met</category>
+          <event>Tuulivaroitus merelle</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-02T21:00:00+02:00</onset>
+          <expires>2027-01-03T04:00:00+02:00</expires>
+          <senderName>Ilmatieteen laitos</senderName>
+          <headline>Keltainen tuulivaroitus merelle: Suomenlahti, la 21.00 - su 4.00</headline>
+          <description>Kovan tuulen varoitus: Itätuulta illalla ja yöllä 14 m/s.</description>
+          <web>https://www.ilmatieteenlaitos.fi/varoitukset</web>
+          <contact>https://www.ilmatieteenlaitos.fi/yhteystiedot</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>90</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>30</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Mahdollisesti vaarallinen huviveneille.</value>
+          </parameter>
+          <area>
+            <areaDesc>Suomenlahden länsiosa</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Suomenlahden itäosa</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>sv-FI</language>
+          <category>Met</category>
+          <event>Vindvarning för havsområden</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-02T21:00:00+02:00</onset>
+          <expires>2027-01-03T04:00:00+02:00</expires>
+          <senderName>Meteorologiska institutet</senderName>
+          <headline>Gul vind varning för sjöområden: Finska viken, lö 21.00 - sö 4.00</headline>
+          <description>Varning för hård vind: På kvällen och natten ostlig vind 14 m/s.</description>
+          <web>https://sv.ilmatieteenlaitos.fi/varningar</web>
+          <contact>https://sv.ilmatieteenlaitos.fi/kontaktuppgifter</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>90</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>30</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Möjligtvis farligt för fritidsbåtar.</value>
+          </parameter>
+          <area>
+            <areaDesc>Västra Finska viken</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Östra Finska viken</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>en-GB</language>
+          <category>Met</category>
+          <event>Wind warning for sea areas</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-02T21:00:00+02:00</onset>
+          <expires>2027-01-03T04:00:00+02:00</expires>
+          <senderName>Finnish Meteorological Institute</senderName>
+          <headline>Yellow wind warning for sea area: Gulf of Finland, Sat 21.00 - Sun 4.00</headline>
+          <description>Wind warning for sea areas: East near gale 14 m/s in the evening and by night.</description>
+          <web>https://en.ilmatieteenlaitos.fi/warnings</web>
+          <contact>https://en.ilmatieteenlaitos.fi/contact-information</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>90</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>30</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Possibly dangerous for recreational crafts and small boats.</value>
+          </parameter>
+          <area>
+            <areaDesc>Western Gulf of Finland</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Eastern Gulf of Finland</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+      </alert>
+    </content>
+    <summary type="text">Wind warning for sea areas: East near gale 14 m/s in the evening and by night.</summary>
+  </entry>
+  <entry>
+    <title>Yellow wind warning for sea area: Gulf of Finland, Mon 0.00 - 8.00</title>
+    <link type="application/cap+xml" href="https://alerts.fmi.fi/cap/2027/01-02/09-11-04Z/2.49.0.1.246.0.0.2027.119464.63193749422544980057168558477670134640.xml" />
+    <category term="MET" />
+    <author>
+      <name>Finnish Meteorological Institute</name>
+      <uri>https://en.ilmatieteenlaitos.fi/</uri>
+      <email>cap@fmi.fi</email>
+    </author>
+    <id>urn:oid:2.49.0.1.246.0.0.2027.119464.63193749422544980057168558477670134640</id>
+    <updated>2027-01-02T09:11:04Z</updated>
+    <published>2027-01-02T09:11:04Z</published>
+    <content type="text/xml">
+      <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+        <identifier>urn:oid:2.49.0.1.246.0.0.2027.119464.63193749422544980057168558477670134640</identifier>
+        <sender>urn:oid:2.49.0.0.246.0</sender>
+        <sent>2027-01-02T11:11:04+02:00</sent>
+        <status>Actual</status>
+        <msgType>Alert</msgType>
+        <scope>Public</scope>
+        <code>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</code>
+        <code>profile:cap:https://git.smhi.se/metcoop/metcoop-cap-profile/blob/version-1.0/metcoop-cap-profile.md</code>
+        <info>
+          <language>fi-FI</language>
+          <category>Met</category>
+          <event>Tuulivaroitus merelle</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-04T00:00:00+02:00</onset>
+          <expires>2027-01-04T08:00:00+02:00</expires>
+          <senderName>Ilmatieteen laitos</senderName>
+          <headline>Keltainen tuulivaroitus merelle: Suomenlahti, ma 0.00 - 8.00</headline>
+          <description>Kovan tuulen varoitus: Kovan lounaistuulen todennäköisyys on 20 % sunnuntain ja maanantain välisenä yönä ja maanantaina aamulla.</description>
+          <web>https://www.ilmatieteenlaitos.fi/varoitukset</web>
+          <contact>https://www.ilmatieteenlaitos.fi/yhteystiedot</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>225</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Mahdollisesti vaarallinen huviveneille.</value>
+          </parameter>
+          <area>
+            <areaDesc>Suomenlahden länsiosa</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Suomenlahden itäosa</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>sv-FI</language>
+          <category>Met</category>
+          <event>Vindvarning för havsområden</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-04T00:00:00+02:00</onset>
+          <expires>2027-01-04T08:00:00+02:00</expires>
+          <senderName>Meteorologiska institutet</senderName>
+          <headline>Gul vind varning för sjöområden: Finska viken, må 0.00 - 8.00</headline>
+          <description>Varning för hård vind: På natten mellan söndag och måndag och på måndag morgon är sannolikheten 20 % för hård sydvästlig vind.</description>
+          <web>https://sv.ilmatieteenlaitos.fi/varningar</web>
+          <contact>https://sv.ilmatieteenlaitos.fi/kontaktuppgifter</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>225</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Möjligtvis farligt för fritidsbåtar.</value>
+          </parameter>
+          <area>
+            <areaDesc>Västra Finska viken</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Östra Finska viken</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>en-GB</language>
+          <category>Met</category>
+          <event>Wind warning for sea areas</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-04T00:00:00+02:00</onset>
+          <expires>2027-01-04T08:00:00+02:00</expires>
+          <senderName>Finnish Meteorological Institute</senderName>
+          <headline>Yellow wind warning for sea area: Gulf of Finland, Mon 0.00 - 8.00</headline>
+          <description>Wind warning for sea areas: In the night between Sunday and Monday and in Monday morning, probability for southwest gale-force winds is 20%.</description>
+          <web>https://en.ilmatieteenlaitos.fi/warnings</web>
+          <contact>https://en.ilmatieteenlaitos.fi/contact-information</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>225</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Possibly dangerous for recreational crafts and small boats.</value>
+          </parameter>
+          <area>
+            <areaDesc>Western Gulf of Finland</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Eastern Gulf of Finland</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+      </alert>
+    </content>
+    <summary type="text">Wind warning for sea areas: In the night between Sunday and Monday and in Monday morning, probability for southwest gale-force winds is 20%.</summary>
+  </entry>
+  <entry>
+    <title>Yellow traffic weather warning: Locally in the eastern part of the country, Wed 0.00 - Thu 0.00</title>
+    <link type="application/cap+xml" href="https://alerts.fmi.fi/cap/2027/01-02/09-11-04Z/2.49.0.1.246.0.0.2027.119464.71812900243276916644182433815459264969.xml" />
+    <category term="MET" />
+    <author>
+      <name>Finnish Meteorological Institute</name>
+      <uri>https://en.ilmatieteenlaitos.fi/</uri>
+      <email>cap@fmi.fi</email>
+    </author>
+    <id>urn:oid:2.49.0.1.246.0.0.2027.119464.71812900243276916644182433815459264969</id>
+    <updated>2027-01-02T09:11:04Z</updated>
+    <published>2027-01-02T09:11:04Z</published>
+    <content type="text/xml">
+      <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+        <identifier>urn:oid:2.49.0.1.246.0.0.2027.119464.71812900243276916644182433815459264969</identifier>
+        <sender>urn:oid:2.49.0.0.246.0</sender>
+        <sent>2027-01-02T11:11:04+02:00</sent>
+        <status>Actual</status>
+        <msgType>Alert</msgType>
+        <scope>Public</scope>
+        <code>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</code>
+        <code>profile:cap:https://git.smhi.se/metcoop/metcoop-cap-profile/blob/version-1.0/metcoop-cap-profile.md</code>
+        <info>
+          <language>fi-FI</language>
+          <category>Met</category>
+          <event>Liikennesää</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-06T00:00:00+02:00</onset>
+          <expires>2027-01-07T00:00:00+02:00</expires>
+          <senderName>Ilmatieteen laitos</senderName>
+          <headline>Keltainen liikennesää: Paikoin maan itäosa, ke 0.00 - to 0.00</headline>
+          <description>Liikennesää: Huonon ajokelin todennäköisyys on 20 % tiistain ja keskiviikon välisestä yöstä keskiviikon ja torstain väliseen yöhön lumisateen vuoksi.</description>
+          <web>https://www.ilmatieteenlaitos.fi/varoitukset</web>
+          <contact>https://www.ilmatieteenlaitos.fi/yhteystiedot</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snow</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Liikenteen sujuvuus heikentyy ja keskinopeus laskee. Onnettomuusriski on kohonnut.</value>
+          </parameter>
+          <area>
+            <areaDesc>Kymenlaakso</areaDesc>
+            <polygon>60.200339,26.875322 60.200191,26.764653 60.189234,26.74151 60.200339,26.875322</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-09</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Pohjois-Karjala</areaDesc>
+            <polygon>61.721883,29.559551 61.735768,29.570732 61.753426,29.609835 61.721883,29.559551</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-13</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Etelä-Karjala</areaDesc>
+            <polygon>61.188652,29.022932 61.173451,28.985653 61.168342,28.97869 61.188652,29.022932</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-02</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Etelä-Savo</areaDesc>
+            <polygon>61.322547,26.482815 61.325586,26.411267 61.322958,26.406878 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-04</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>sv-FI</language>
+          <category>Met</category>
+          <event>Trafikvädret</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-06T00:00:00+02:00</onset>
+          <expires>2027-01-07T00:00:00+02:00</expires>
+          <senderName>Meteorologiska institutet</senderName>
+          <headline>Gul trafikvädret: Lokalt i landets östra del, on 0.00 - to 0.00</headline>
+          <description>Trafikvädret: Från och med natten mellan tisdag och onsdag fram till natten mellan onsdag och torsdag är sannolikheten 20 % för dåligt väglag p.g.a. Snöfall.</description>
+          <web>https://sv.ilmatieteenlaitos.fi/varningar</web>
+          <contact>https://sv.ilmatieteenlaitos.fi/kontaktuppgifter</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snow</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Trafikens smidighet försämras och medelhastigheten sjunker. Ökad olycksrisk.</value>
+          </parameter>
+          <area>
+            <areaDesc>Kymmenedalen</areaDesc>
+            <polygon>60.200339,26.875322 60.200191,26.764653 60.189234,26.74151 60.200339,26.875322</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-09</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Norra Karelen</areaDesc>
+            <polygon>61.721883,29.559551 61.735768,29.570732 61.753426,29.609835 61.721883,29.559551</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-13</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Södra Karelen</areaDesc>
+            <polygon>61.188652,29.022932 61.173451,28.985653 61.168342,28.97869 61.188652,29.022932</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-02</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Södra Savolax</areaDesc>
+            <polygon>61.322547,26.482815 61.325586,26.411267 61.322958,26.406878 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-04</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>en-GB</language>
+          <category>Met</category>
+          <event>Traffic weather warning</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>trafficWeather</value>
+          </eventCode>
+          <onset>2027-01-06T00:00:00+02:00</onset>
+          <expires>2027-01-07T00:00:00+02:00</expires>
+          <senderName>Finnish Meteorological Institute</senderName>
+          <headline>Yellow traffic weather warning: Locally in the eastern part of the country, Wed 0.00 - Thu 0.00</headline>
+          <description>Traffic weather warning: From the night between Tuesday and Wednesday to the night between Wednesday and Thursday, probability for bad road conditions is 20% because of snow.</description>
+          <web>https://en.ilmatieteenlaitos.fi/warnings</web>
+          <contact>https://en.ilmatieteenlaitos.fi/contact-information</contact>
+          <parameter>
+            <valueName>eventCause</valueName>
+            <value>snow</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>20</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Disruptions in traffic flow. Enhanced risk of traffic accidents.</value>
+          </parameter>
+          <area>
+            <areaDesc>Kymenlaakso</areaDesc>
+            <polygon>60.200339,26.875322 60.200191,26.764653 60.189234,26.74151 60.200339,26.875322</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-09</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>North Karelia</areaDesc>
+            <polygon>61.721883,29.559551 61.735768,29.570732 61.753426,29.609835 61.721883,29.559551</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-13</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>South Karelia</areaDesc>
+            <polygon>61.188652,29.022932 61.173451,28.985653 61.168342,28.97869 61.188652,29.022932</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-02</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Etelä-Savo</areaDesc>
+            <polygon>61.322547,26.482815 61.325586,26.411267 61.322958,26.406878 61.322547,26.482815</polygon>
+            <geocode>
+              <valueName>ISO 3166-2</valueName>
+              <value>FI-04</value>
+            </geocode>
+          </area>
+        </info>
+      </alert>
+    </content>
+    <summary type="text">Traffic weather warning: From the night between Tuesday and Wednesday to the night between Wednesday and Thursday, probability for bad road conditions is 20% because of snow.</summary>
+  </entry>
+</feed>

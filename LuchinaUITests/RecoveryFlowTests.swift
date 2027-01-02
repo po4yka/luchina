@@ -4,9 +4,9 @@ import XCTest
 final class RecoveryFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func launch(_ locale: String = "en-001", large: Bool = false) {
+    private func launch(_ locale: String = "en-001", large: Bool = false, _ arguments: [String] = []) {
         continueAfterFailure = false
-        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-trustedPeer"]
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-trustedPeer"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
     }
@@ -144,8 +144,8 @@ final class RecoveryFlowTests: XCTestCase {
         checkReaderIsClosed()
     }
 
-    private func openReaderInTheNowTab() {
-        launch()
+    private func openReaderInTheNowTab(_ arguments: [String] = []) {
+        launch("en-001", arguments)
         openFamily()
         tap(any("family.documents"))
         addDocument("Synthetic policy")
@@ -169,11 +169,27 @@ final class RecoveryFlowTests: XCTestCase {
 
     func testRhythmClosesTheTranslationOfADocument() {
         openReaderInTheNowTab()
-        tap(app.buttons["Compare with the original"].firstMatch)
+        tap(app.buttons["Translation"].firstMatch)
         XCTAssertTrue(app.navigationBars["Translation"].appears())
         capture("translation")
         lockWithRhythm()
         XCTAssertTrue(any("private.unlock").appears())
+        XCTAssertFalse(app.navigationBars["Translation"].exists)
+        checkReaderIsClosed()
+    }
+
+    func testRhythmClosesTheComparisonOfADocument() {
+        openReaderInTheNowTab(["-translationStandIn"])
+        tap(app.buttons["Translation"].firstMatch)
+        tap(any("translation.target"))
+        tap(app.buttons["German"].firstMatch)
+        tap(any("translation.start"))
+        tap(any("translation.compare"))
+        XCTAssertTrue(any("comparison.warning").appears())
+        capture("comparison")
+        lockWithRhythm()
+        XCTAssertTrue(any("private.unlock").appears())
+        XCTAssertFalse(any("comparison.warning").exists)
         XCTAssertFalse(app.navigationBars["Translation"].exists)
         checkReaderIsClosed()
     }

@@ -354,6 +354,10 @@ struct DocumentView: View {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var savedDocument: UUID?
+}
+
 private struct SavedDocumentGate: ViewModifier {
     @Environment(\.dismiss) private var dismiss
     @Environment(Session.self) private var session: Session?
@@ -361,7 +365,7 @@ private struct SavedDocumentGate: ViewModifier {
 
     func body(content: Content) -> some View {
         if session?.household?.documents?.contains(where: { $0.id == id }) == true {
-            content.overlay { if session?.hidden == true { PrivacyCover() } }
+            content.environment(\.savedDocument, id).overlay { if session?.hidden == true { PrivacyCover() } }
         } else {
             PrivacyCover().onAppear { dismiss() }
         }

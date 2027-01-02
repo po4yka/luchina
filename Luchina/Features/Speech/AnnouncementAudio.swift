@@ -62,6 +62,8 @@ enum AnnouncementAudio {
             } catch { throw Problem.storage }
         }
         var decoder = AnnouncementDecoder(language: language, package: package, packages: packages, target: target)
+        let translations = await CaptionTranslations(publish: update)
+        defer { Task { await translations.cancel() } }
         var frames = 0
         let maximum = Int(rate * limit)
         while frames < maximum {
@@ -90,8 +92,8 @@ enum AnnouncementAudio {
                 do { try output?.write(from: converted) } catch { throw Problem.storage }
                 frames += count
                 let previous = decoder.update
-                await decoder.consume(Array(UnsafeBufferPointer(start: start, count: count)))
-                if decoder.update != previous { await update?(decoder.update) }
+                decoder.consume(Array(UnsafeBufferPointer(start: start, count: count)))
+                if decoder.update != previous { await translations.submit(decoder.update) }
                 await progress(Double(frames) / rate, decoder.draft)
             }
             if buffer == nil { break }
@@ -99,10 +101,11 @@ enum AnnouncementAudio {
         output?.close()
         guard frames > 0 else { throw Problem.invalid }
         try Task.checkCancellation()
-        await decoder.consume([], end: true)
+        decoder.consume([], end: true)
         try Task.checkCancellation()
-        let result = decoder.update
-        await update?(result)
+        await translations.submit(decoder.update)
+        let result = await translations.finish()
+        try Task.checkCancellation()
         let problem: Problem? = if decoder.failed { .recognition } else if decoder.text.isEmpty && (decoder.expected || language == "auto" && result.language == "auto") { .silent } else { nil }
         let entry = Announcement(id: id, date: date, language: result.language, duration: Double(frames) / rate, text: decoder.text,
                                  captions: result.captions, candidates: result.candidates, target: result.target)

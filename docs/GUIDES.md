@@ -170,14 +170,14 @@ immediately before the description of the automatic device.
 | `choices` | Format 2 only. Optional list of labelled destinations in place of Next. |
 | `end` | Format 2 only. Set to `true` to finish a path. |
 | `category` | Optional label in both guide languages. The reader can select another step in the same uninterrupted group of labelled steps. Put required safety checks before the group. |
-| `speech` | Optional text for a step if the voice reads the normal text incorrectly |
+| `speech` | Optional text for a step if the voice reads the normal text incorrectly. A step with a table must have it. Without this field, the voice reads the plain text. |
 | `timer` | Optional name of a value in seconds, minutes or hours. The step shows a countdown. The timer does not detect when care starts or ends. |
 | `timerEnd` | Optional message in both guide languages. It replaces the default visual and spoken timer alert when a minimum wait can differ from the full wait. |
 | `timerAction` | Optional reminder in English and Russian. Include the event that starts the interval and the action at the end. The content code also covers the elapsed time control. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `shortcuts` | Format 1 only. Optional list of actions. Each item has a bilingual `label` and a distinct later `step` number in the same branch. The first step is 1. Next still reads the full sequence. Back returns to the step that contained the shortcut. |
-| `regional` | Both formats. Optional map from the current two-letter country code to bilingual `text` and its own `support`. Use the default text elsewhere. A regional instruction keeps the step destinations. Do not use the default speech, image or study for it. |
-| `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+| `regional` | Both formats. Optional map from the current two-letter country code to bilingual `text` and its own `support`. Use the default text elsewhere. A regional instruction keeps the step destinations. The app does not use the default speech or study for it. It shows a picture only if the regional text places the picture. |
+| `illustrations` | Optional list of pictures. Each entry has the `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The text gives the place of a picture, as [Text format](TEXT_FORMAT.md#pictures) tells. The app shows a picture that the text does not place after the text. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ## Routes within a guide
 
