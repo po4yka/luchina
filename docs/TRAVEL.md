@@ -10,7 +10,7 @@ Tap **Check for packages** to get the signed catalog. The list shows matching of
 
 ## Georgia
 
-For a Russian interface in Georgia, select **Georgian → Russian**. The existing speech package is `speech.ka-hy`. Version 2 of `map.georgia` adds house numbers, road tiles and traffic side to the map and places from version 1. Version 1 still opens. It cannot supply routes or addresses. See the [road cuts](MAPS.md#road-tiles) and limits of the [address data](MAPS.md#address-data).
+For a Russian interface in Georgia, select **Georgian → Russian**. The existing speech package is `speech.ka-hy`. Version 2 of `map.georgia` adds house numbers, road tiles and traffic side to the map and places from version 1. Version 3 adds other names to the places and Latin spellings to the address index. Version 1 still opens. It cannot supply routes or addresses. See the [road cuts](MAPS.md#road-tiles) and limits of the [address data](MAPS.md#address-data).
 
 | Package | Data | Consumer |
 | --- | --- | --- |
@@ -22,6 +22,16 @@ For a Russian interface in Georgia, select **Georgian → Russian**. The existin
 OPUS-MT uses the installed package for one direction. A complete phrasebook match or a known sign uses its local wording. Other texts use a Marian transformer on the CPU with Accelerate. The app uses the source piece scores, a unigram tokenizer, greedy decoding and a cache of decoder keys and values. It keeps one set of weights at a time. Each package has about 228 MB. The Python tools run only during package preparation. The app loads no Python or downloaded executable code.
 
 The models can produce fluent but unrelated text. In a check of the raw model with Georgian inputs, the Russian result kept the negation in “არ შეხვიდეთ შენობაში.” but changed the verb. The English model changed “თბილისი” and removed the colon in “15:30”. A wider beam also gave wrong results. The exact sign lookup covers some short texts. It cannot correct general sentences. Always compare the original, time, location and instructions. No person has reviewed the translations.
+
+## From a notice to a place
+
+Open [Read a notice](NOTICES.md#documents-and-recordings) or a saved recording. Select a place in the original text. Check the town and house number in the results. Where the data has them, the detail screen shows the local name and the name in the interface language. The Latin spelling of Georgian is approximate. Read aloud needs a local voice. Show to the driver displays the address and coordinates in large type. It does not show a document or recording.
+
+The app uses a saved map for the search. For a Georgian query it prefers a map of Georgia if one is installed. Change the map in the map options when necessary. Select the start of the route or ask for your position. Choose walking or driving. A missing house number is not a match. Check the street and the map before using a route. Map data cannot tell you whether a road is open now.
+
+Unlock the plan to save a place. Under Map → Places, swipe a saved place to remove it. The list shows the places for the open map. The plan keeps them when you remove a map. A plan backup contains the saved places. A lock clears private routes.
+
+See the [first comparison of Georgian translators](TRANSLATOR-EVALUATION.md). The name in the translation can be wrong even when the numbers are correct.
 
 ## Local checks
 
@@ -45,6 +55,6 @@ python3.11 -m venv .build/travel
   speech.lt-lv speech.hu-fi-et speech.bg-sr-hr-bs-sl-mk speech.ar speech.he speech.nl-sv-no-da-is-af
 ```
 
-Use the same Georgia extract of 27 December 2026 as the map. Check the map and place file hashes against version 1. Follow [Maps](MAPS.md) to build `addresses.sqlite`, `routes.tar` and `roads.json` with region GE. Put the five files under `map.georgia/files`. Keep the original source and data date in the manifest and set version 2. Check the side of traffic, cut lines and sample routes before publication.
+Use the same Georgia extract of 27 December 2026 as the map. Check the map and place file hashes against version 1. Follow [Maps](MAPS.md) to build `addresses.sqlite`, `routes.tar` and `roads.json` with region GE. Put the five files under `map.georgia/files`. For version 3, use the current scripts for places and addresses. Join the new aliases to the version 1 places by OSM ID, name and coordinates. Keep the version 1 area, types and coordinates. Reuse version 2 road files only for the same extract. Keep the source and data date in the manifest. Check the side of traffic, cut lines and sample routes before publication.
 
 Only the owner signs and publishes. Follow the [signing procedure](PACKAGES.md#create-a-key-and-sign) with a copy of the current catalog. Preserve unrelated packages. Publish files before the updated catalog. Confirm installed versions, removal and a fresh offline launch on an iPhone. No new model is bundled with the app.

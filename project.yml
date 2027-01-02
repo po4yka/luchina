@@ -21,6 +21,14 @@ settings:
     MARKETING_VERSION: "0.10.0"
     CURRENT_PROJECT_VERSION: 1
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LUCHINA_HOST_ID: io.github.po4yka.luchina
+  configs:
+    Debug:
+      LUCHINA_HOST_ID: io.github.po4yka.luchina.debug
+    Beta:
+      LUCHINA_HOST_ID: io.github.po4yka.luchina.beta
+    RC:
+      LUCHINA_HOST_ID: io.github.po4yka.luchina.rc
 packages:
   MapLibre:
     url: https://github.com/maplibre/maplibre-gl-native-distribution
@@ -53,6 +61,7 @@ targets:
       - path: .build/luchina_core.swift
       - path: Shared
     dependencies:
+      - target: LuchinaShare
       - target: LuchinaWidgets
       - framework: .build/LuchinaCore.xcframework
         embed: false
@@ -102,6 +111,22 @@ targets:
         RC:
           ASSETCATALOG_COMPILER_APPICON_NAME: AppIconRC
           PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.rc
+  LuchinaShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LuchinaShare
+        excludes: [Info.plist, Share.entitlements]
+      - path: Luchina/Data/NoticeInbox.swift
+      - path: Luchina/Resources/NoticeImport.xcstrings
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: $(LUCHINA_HOST_ID).share
+        INFOPLIST_FILE: LuchinaShare/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LuchinaShare/Share.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: Luchina
+        APPLICATION_EXTENSION_API_ONLY: YES
   LuchinaWidgets:
     type: app-extension
     platform: iOS

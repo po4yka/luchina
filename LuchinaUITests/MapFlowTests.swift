@@ -174,6 +174,21 @@ final class MapFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
     }
 
+    func testDriverCardAndPrivateFavorite() throws {
+        try open("ru-GE")
+        tap(app.buttons["map.places"])
+        tap(app.buttons["places.hospital"])
+        tap(app.buttons["place.w194554955"])
+        tap(app.buttons["destination.driver"])
+        XCTAssertTrue(app.buttons["destination.close"].waitForExistence(timeout: 8))
+        capture("driver-ru")
+        tap(app.buttons["destination.close"])
+        tap(app.buttons["travel.unlock"])
+        tap(app.buttons["destination.save"])
+        XCTAssertTrue(app.buttons["destination.save"].waitForNonExistence(timeout: 5))
+        capture("saved-place-ru")
+    }
+
     func testFindsARouteOnFootAndByCar() throws {
         try open("de-CH")
         tap(app.buttons["map.locate"])

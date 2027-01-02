@@ -14,7 +14,10 @@ extension Tool {
     )
 }
 
-private struct AnnouncementsView: View {
+struct AnnouncementsView: View {
+    var incoming: URL?
+    @State private var imported = false
+    @State private var importingShared = false
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var plan: Session?
     @State private var session = AnnouncementSession()
@@ -42,17 +45,25 @@ private struct AnnouncementsView: View {
                     if translate {
                         Label(app.translationWarning, systemImage: "exclamationmark.triangle").font(.footnote)
                     }
-                    Button {
-                        session.target = translate ? app.language.rawValue : nil
-                        session.record(language: language, package: package)
-                    } label: {
-                        LargeActionLabel(title: app.text("Record", table: "Speech"), symbol: "mic.fill")
+                    if let incoming, !imported {
+                        Button(app.text("Import audio", table: "Speech"), systemImage: "square.and.arrow.down") {
+                            session.target = translate ? app.language.rawValue : nil
+                            importingShared = true
+                            session.read(incoming, language: language, package: package)
+                        }.buttonStyle(.borderedProminent)
+                    } else {
+                        Button {
+                            session.target = translate ? app.language.rawValue : nil
+                            session.record(language: language, package: package)
+                        } label: {
+                            LargeActionLabel(title: app.text("Record", table: "Speech"), symbol: "mic.fill")
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .listRowInsets(EdgeInsets())
+                        .accessibilityIdentifier("announcement.record")
+                        Button(app.text("Import audio", table: "Speech"), systemImage: "square.and.arrow.down") { choosing = true }
+                            .accessibilityIdentifier("announcement.import")
                     }
-                    .buttonStyle(.borderedProminent)
-                    .listRowInsets(EdgeInsets())
-                    .accessibilityIdentifier("announcement.record")
-                    Button(app.text("Import audio", table: "Speech"), systemImage: "square.and.arrow.down") { choosing = true }
-                        .accessibilityIdentifier("announcement.import")
                 } footer: {
                     Text(app.text("Up to 10 minutes. Audio and text stay on this iPhone outside the locked plan.", table: "Speech"))
                 }
@@ -66,7 +77,7 @@ private struct AnnouncementsView: View {
                         if packages.trust.canDownload { SpeechOffer(store: packages, language: language, forAudio: true).id(language) }
                     }
                 }
-                if !session.saved.isEmpty {
+                if !session.saved.isEmpty && (incoming == nil || imported) {
                     Section(app.text("Recordings", table: "Speech")) {
                         ForEach(session.saved) { entry in
                             Button {
@@ -87,6 +98,12 @@ private struct AnnouncementsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .announcementLifecycle(session)
         .onAppear { session.refresh() }
+        .onChange(of: session.selected) { _, id in
+            if let incoming, id != nil, importingShared, !imported {
+                imported = true
+                try? FileManager.default.removeItem(at: incoming)
+            }
+        }
         .onChange(of: plan?.urgent) { if $1 == true { session.leave() } }
         .navigationDestination(item: $session.selected) { id in
             if let entry = session.saved.first(where: { $0.id == id }) {
@@ -218,6 +235,9 @@ private struct RecordingView: View {
                         Label(app.text("Words may be missing. Check the text against the audio, especially numbers.", table: "Speech"), systemImage: "exclamationmark.triangle")
                         Text(TranslatedText.spoken(entry.text, language: entry.language)).font(.title2).textSelection(.enabled)
                             .accessibilityIdentifier("announcement.text")
+                    }
+                    AnnouncementHighlights(entry: entry) { caption in
+                        session.play(entry, caption: caption, slow: slow)
                     }
                     if let captions = entry.captions, !captions.isEmpty {
                         Section {

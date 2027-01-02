@@ -83,6 +83,8 @@ The app saves the plan for each status, message and receipt, so data inside the 
 | All documents | 100 MiB and 200 records |
 | Plan without documents | 16 MiB |
 
+Version 13 of the snapshot adds optional [readings](NOTICES.md#documents-and-recordings) and saved map places. A plan without these fields keeps its earlier format. A reading is part of the encrypted document record. It counts towards the 16 MiB plan limit. The separate PDF has its own size limit. The private search reads the record only while the plan is open. Removing a document also removes its reading. Saved places are part of plan backups and sealed recovery copies.
+
 A document with a renewal date is in the review list from 60 days before this date. The optional reminder uses the same date, and its text names no document.
 
 ### Exposure

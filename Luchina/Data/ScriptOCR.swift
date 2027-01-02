@@ -19,6 +19,7 @@ enum ScriptOCR {
         let directory = file.deletingLastPathComponent().path(percentEncoded: false)
         guard TessBaseAPIInit3(api, directory, code) == 0 else { throw CocoaError(.fileReadCorruptFile) }
         try Task.checkCancellation()
+        TessBaseAPISetVariable(api, "preserve_interword_spaces", "1")
         TessBaseAPISetImage(api, bytes.assumingMemoryBound(to: UInt8.self), Int32(width), Int32(height), 1, Int32(width))
         guard let raw = TessBaseAPIGetUTF8Text(api) else { return ("", true) }
         defer { TessDeleteText(raw) }

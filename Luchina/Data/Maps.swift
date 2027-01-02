@@ -18,6 +18,7 @@ struct Place: Decodable, Identifiable, Equatable, Sendable {
     var name: String?
     var names: [String: String]?
     var address: String?
+    var aliases: [String]?
     var water: Water?
     var notForDrinking: Bool?
 
@@ -27,11 +28,18 @@ struct Place: Decodable, Identifiable, Equatable, Sendable {
 
     fileprivate var isValid: Bool {
         (-90 ... 90).contains(lat) && (-180 ... 180).contains(lon) && !id.isEmpty && (names?.count ?? 0) <= 50
+            && (aliases?.count ?? 0) <= 32 && aliases?.allSatisfy { $0.utf8.count <= 1000 } != false
             && ([id, name, address].compactMap(\.self) + (names.map { Array($0.values) } ?? [])).allSatisfy { $0.utf8.count <= 1000 }
     }
 
     fileprivate var searchText: String {
-        ([name, address].compactMap(\.self) + (names.map { Array($0.values) } ?? [])).joined(separator: "\n").foldedForSearch
+        var values = [name, address].compactMap(\.self) + (names.map { Array($0.values) } ?? [])
+        values += aliases ?? []
+        if let name, name.contains(where: { ("ა" ... "ჰ").contains($0) }) {
+            values.append(GeorgianNames.latin(name))
+            values += GeorgianNames.alternatives(name)
+        }
+        return values.joined(separator: "\n").foldedForSearch
     }
 }
 
