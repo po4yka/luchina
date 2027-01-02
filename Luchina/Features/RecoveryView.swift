@@ -1,5 +1,12 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
+
+extension UIPasteboard {
+    func setPrivate(_ text: String, at date: Date = .now) {
+        setItems([[UTType.utf8PlainText.identifier: text]], options: [.localOnly: true, .expirationDate: date.addingTimeInterval(600)])
+    }
+}
 
 struct BackupDocument: FileDocument {
     static let readableContentTypes: [UTType] = [.data]
@@ -28,6 +35,8 @@ struct RecoveryView: View {
     @State private var exporting = false
     @State private var importing = false
     @State private var savedCode = false
+    @State private var copiedCode = false
+    @State private var savedFile = false
     @State private var failed = false
     @State private var purpose: Purpose?
     @State private var reading: Task<Void, Never>?
@@ -40,11 +49,23 @@ struct RecoveryView: View {
         Form {
             Section {
                 if let backup {
-                    Text(backup.recoveryCode).font(.body.monospaced()).textSelection(.enabled).privacySensitive()
-                        .accessibilityLabel(app.text("Recovery key"))
-                    Toggle(app.text("I saved the key separately"), isOn: $savedCode)
-                    Button(app.text("Save encrypted file")) { exporting = true }.disabled(!savedCode)
-                    Button(app.text("Cancel")) { clearExport() }
+                    VStack(alignment: .leading) {
+                        Text(app.text("Recovery key")).font(.subheadline).foregroundStyle(.secondary)
+                        RecoveryCodeText(text: backup.recoveryCode).accessibilityIdentifier("backup.key")
+                    }
+                    Button(app.text("Copy the key", table: "Recovery"), systemImage: "doc.on.doc") {
+                        UIPasteboard.general.setPrivate(backup.recoveryCode)
+                        copiedCode = true
+                        AccessibilityNotification.Announcement(copyNote).post()
+                    }.accessibilityIdentifier("backup.copy")
+                    if copiedCode { Text(copyNote).font(.footnote).accessibilityIdentifier("backup.copied") }
+                    if savedFile {
+                        Button(app.text("Done")) { clearExport() }.accessibilityIdentifier("backup.done")
+                    } else {
+                        Toggle(app.text("I wrote down or copied the key", table: "Recovery"), isOn: $savedCode).accessibilityIdentifier("backup.saved")
+                        Button(app.text("Save encrypted file")) { exporting = true }.disabled(!savedCode)
+                        Button(app.text("Cancel")) { clearExport() }
+                    }
                 } else {
                     Button(app.text("Create backup"), systemImage: "lock.doc") {
                         createBackup()
@@ -106,7 +127,7 @@ struct RecoveryView: View {
                 let date = Date.now
                 let isRecorded = backupRevision.map { session.recordBackup($0, at: date) } ?? false
                 BackupCheck.saved(isRecorded ? backup?.identity : nil, at: date)
-                clearExport()
+                savedFile = true
             case .failure: failed = true
             }
         }
@@ -120,6 +141,10 @@ struct RecoveryView: View {
             Button(app.text("OK")) {}
         }
         .onDisappear { stopReading(); clearExport(); candidate = nil; checked = nil; code = "" }
+    }
+
+    private var copyNote: String {
+        app.text("The key stays on the clipboard of this iPhone for 10 minutes. First save the file, then paste the key into a safe place. If you leave the app before you save the file, this key opens nothing.", table: "Recovery")
     }
 
     @ViewBuilder private var progress: some View {
@@ -187,5 +212,7 @@ struct RecoveryView: View {
         backup = nil
         backupRevision = nil
         savedCode = false
+        copiedCode = false
+        savedFile = false
     }
 }

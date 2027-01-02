@@ -129,7 +129,11 @@ The screen shows the number of photos and the storage in use.
 
 Version 2 of the file has the text `Luchina.backup.2` and a line break, the length of the sealed plan as 4 bytes, the sealed plan the sealed documents and the sealed photos of belongings, in the order of the plan. The header and the length are authenticated with the plan. Each file has its own tag and its size is in the plan, so a shortened, extended or changed file is refused. The app still reads version 1, which has no documents.
 
-A file backup uses its own random 256-bit key. A family copy uses the key from the recovery code. The restore screen accepts both.
+Each file backup has its own random recovery key. The key has the same format as the recovery code: 16 random bytes, shown as eight groups of four hexadecimal digits. Case, spaces, line breaks and hyphens have no effect. HKDF-SHA256 with the text `Luchina.export.1` makes the 256-bit key of the file. The text is different from the text of a family copy, so the restore screen can find which of the two it opened. A file backup never changes the family recovery code of the iPhone.
+
+Earlier file backups have a Base64 key with 44 characters. The app continues to open them. The last `=`, spaces, line breaks and hyphens are not necessary in these keys. An earlier build cannot open a file with a new key.
+
+**Copy the key** puts the complete key on the clipboard of this iPhone for 10 minutes. The clipboard does not send it to other devices. The app locks when it goes to the background, and an export that is not saved is then lost. Save the file before you leave the app to paste the key. After the save, the key stays on the screen until the user selects **Done** or leaves the screen. The key text itself cannot be selected, because the system action can copy only a part of it.
 
 ### Check without a replacement
 

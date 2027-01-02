@@ -445,6 +445,53 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         }
     }
 
+    @Test func `the key of a backup survives paper and the clipboard`() async throws {
+        let family = try await Family()
+        let plan = try #require(family.ann.household)
+        let backup = try await PlanBackup(plan, files: family.ann.files(of: plan), at: start)
+        let key = backup.recoveryCode
+        #expect(key.count == 39 && key.allSatisfy { $0 == " " || ("0" ... "9").contains($0) || ("A" ... "F").contains($0) })
+        for text in [key, key.lowercased(), key.replacing(" ", with: ""), key.replacing(" ", with: "-"), "\n" + key.replacing(" ", with: "\n") + " "] {
+            let content = try PlanBackup.open(backup.file, code: text)
+            #expect(content.plan == plan.backupContents && content.code == nil)
+        }
+        let wrong = (key.first == "0" ? "1" : "0") + String(key.dropFirst())
+        for text in ["", wrong, String(key.dropLast()), key + "0", RecoveryCode().text] {
+            #expect(fails(try PlanBackup.open(backup.file, code: text)))
+        }
+        let board = UIPasteboard.withUniqueName()
+        defer { UIPasteboard.remove(withName: board.name) }
+        board.setPrivate(key)
+        #expect(board.string == key)
+        board.setPrivate(key, at: .now.addingTimeInterval(-601))
+        #expect(board.string == nil)
+    }
+
+    @Test func `the restore of a backup keeps the family code of this iPhone`() async throws {
+        let family = try await Family()
+        let plan = try #require(family.ann.household)
+        let backup = try await PlanBackup(plan, files: family.ann.files(of: plan), at: start)
+        #expect(try family.ann.restore(PlanBackup.open(backup.file, code: backup.recoveryCode)))
+        #expect(family.ann.household?.recovery?.code?.opensSameCopies(as: family.code) == true)
+    }
+
+    @Test(arguments: [UInt8(0), 251, 255]) func `an earlier key opens its backup without the last sign or with breaks`(_ byte: UInt8) throws {
+        let plan = Household()
+        let bytes = Data(repeating: byte, count: 32)
+        let snapshot = try JSONEncoder().encode(PlanSnapshot(plan: plan, created: start))
+        let header = Data("Luchina.backup.2\n".utf8) + withUnsafeBytes(of: UInt32(snapshot.count + 28).bigEndian) { Data($0) }
+        let box = try #require(AES.GCM.seal(snapshot, using: SymmetricKey(data: bytes), authenticating: header).combined)
+        let key = bytes.base64EncodedString()
+        let first = String(key.prefix(30)), rest = String(key.dropFirst(30)), short = String(key.dropLast())
+        for text in [key, short, first + "\n" + rest, first + "-\n" + rest, first + "\u{2010}" + rest, first + " " + String(rest.dropLast()) + "\r\n"] {
+            #expect(try PlanBackup.open(header + box, code: text).plan == plan)
+        }
+        let wrong = (key.first == "B" ? "C" : "B") + String(key.dropFirst())
+        for text in ["", wrong, String(short.dropLast()), short + "A", String(short.dropLast(2)) + "!!"] {
+            #expect(fails(try PlanBackup.open(header + box, code: text)))
+        }
+    }
+
     @Test func `a backup or a copy has no recovery data`() async throws {
         let family = try await Family()
         try await family.send()
