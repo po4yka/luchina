@@ -204,7 +204,7 @@ struct PersonMove {
     }
 }
 
-struct Walk {
+struct PersonWalk {
     let distance: Float
     var steps = 5
     var lead = BodyPose.Side.left
