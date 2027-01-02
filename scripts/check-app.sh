@@ -19,8 +19,8 @@ if [[ "$phase" != build ]]; then
     # Both matrices run the same unit tests. Move the longest suites to separate
     # jobs. Select the rest by target so new suites and standalone tests still run.
     guideSearch=(GuideSearchTests)
-    guideWithdrawals=(GuideWithdrawalTests)
-    guideContent=(AnswerFinderTests GuideTranslationTests)
+    guideWithdrawals=(GuideWithdrawalTests RegionalCoverageTests)
+    guideContent=(AnswerFinderTests GuideTranslationTests GuideTopicsTests FireGuideTests WeatherGuideTests)
     separate=("${guideSearch[@]}" "${guideWithdrawals[@]}" "${guideContent[@]}")
     remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
     # The full run separates long language loops from their suites. The rest of each suite

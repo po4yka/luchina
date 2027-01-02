@@ -11,8 +11,8 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
 | `guide-search` | All of `GuideSearchTests` | Each app run |
-| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages | Each app run |
-| `guide-content` | All of `AnswerFinderTests` and `GuideTranslationTests` | Each app run |
+| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages, and `RegionalCoverageTests` for each language in each country | Each app run |
+| `guide-content` | All of `AnswerFinderTests`, `GuideTranslationTests`, `GuideTopicsTests`, `FireGuideTests` and `WeatherGuideTests` | Each app run |
 | `fast` | All other unit tests and five interface tests for urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
 | `unit` | All other unit tests | A push to `main`, or a pull request with the label `full-ui` |
 | `urgent` | Weather, disaster shortcuts, urgent guides, startup and landscape instructions | The same |
