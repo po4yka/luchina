@@ -69,7 +69,7 @@ struct GuideDocument: Decodable {
         let text: GuideText
         let speech: GuideText?
         let support: [Support]?
-        let illustration: Illustration?
+        let illustrations: [Illustration]?
         struct StepLink: Decodable {
             let guide: String
             let version: Int
@@ -130,7 +130,7 @@ struct GuideDocument: Decodable {
         var guide = try decoder.decode(Self.self, from: data)
         guide.bundledContent = nil
         guide.navigationContent = GuideReview.content(data)
-        guard guide.id == id, guide.valid else { throw CocoaError(.fileReadCorruptFile) }
+        guard guide.id == id, guide.valid, bundled || guide.hasValidMarkup else { throw CocoaError(.fileReadCorruptFile) }
         return guide
     }
 
@@ -139,7 +139,7 @@ struct GuideDocument: Decodable {
               sources.values.allSatisfy({ $0.url.scheme == "https" && $0.url.host != nil && !$0.checked.isEmpty }),
               values.values.allSatisfy({ sources[$0.source] != nil && $0.amount > 0 }),
               !medical || !sources.isEmpty,
-              readable(title), readable(terms), scope.map(readable) ?? !medical else { return false }
+              readable(title), readable(terms), scope.map({ readable($0) }) ?? !medical else { return false }
         if let callWarning, format == 1 {
             guard discreet == true, medical, AppLanguage.allCases.allSatisfy({ language in
                 callWarning[language.rawValue]?.trimmed.isEmpty == false
@@ -188,6 +188,21 @@ struct GuideDocument: Decodable {
         return true
     }
 
+    private var hasValidMarkup: Bool {
+        steps.allSatisfy { step in
+            let names = (step.illustrations ?? []).map(\.name)
+            let texts = [(step.text, false)] + (step.regional ?? [:]).values.map { ($0.text, true) }
+            return texts.allSatisfy { text, isRegional in
+                text.values.filter(RichText.isMarked).allSatisfy { value in
+                    guard let rich = RichText(value) else { return false }
+                    return rich.startsWithAction && (!rich.hasTable || !isRegional && step.speech != nil)
+                        && Set(rich.pictures).count == rich.pictures.count && Set(rich.pictures).isSubset(of: names) && (isRegional || rich.pictures.count == names.count)
+                        && rich.symbols.allSatisfy { UIImage(systemName: $0) != nil } && readable(rich.plain)
+                }
+            }
+        }
+    }
+
     private func valid(_ step: Step, at index: Int) -> Bool {
         if let next = step.next {
             guard format == 1, next > index + 1, next <= steps.count,
@@ -212,12 +227,12 @@ struct GuideDocument: Decodable {
         if let regional = step.regional {
             guard !regional.isEmpty else { return false }
             for (code, variant) in regional {
-                guard code.wholeMatch(of: /[A-Z]{2}/) != nil, readable(variant.text), !variant.support.isEmpty,
+                guard code.wholeMatch(of: /[A-Z]{2}/) != nil, readable(variant.text, marked: true), !variant.support.isEmpty,
                       variant.support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
             }
         }
         let support = step.support ?? []
-        guard readable(step.text), !medical || !support.isEmpty,
+        guard readable(step.text, marked: true), !medical || !support.isEmpty,
               support.allSatisfy({ sources[$0.source] != nil && !$0.passage.isEmpty }) else { return false }
         if let choice = step.choice, !readable(choice) { return false }
         if let anchor = step.anchor, anchor.wholeMatch(of: /[a-z]+(-[a-z]+)*/) == nil { return false }
@@ -228,7 +243,9 @@ struct GuideDocument: Decodable {
         if let message = step.timerEnd, step.timer == nil || !readable(message) { return false }
         if let category = step.category, !readable(category) { return false }
         if let speech = step.speech, !readable(speech) { return false }
-        if let image = step.illustration, !readable(image.label) { return false }
+        if let images = step.illustrations {
+            guard !images.isEmpty, Set(images.map(\.name)).count == images.count, images.allSatisfy({ readable($0.label) }) else { return false }
+        }
         if let action = step.timerAction, step.timer == nil || !readable(action) { return false }
         for link in step.links?.destinations ?? [] {
             guard !link.guide.isEmpty, link.step > 0, link.version > 0, readable(link.label) else { return false }
@@ -238,21 +255,33 @@ struct GuideDocument: Decodable {
         return true
     }
 
-    private func readable(_ text: GuideText) -> Bool {
+    private func readable(_ text: GuideText, marked: Bool = false) -> Bool {
         AppLanguage.sourceLanguages.allSatisfy { language in
             guard let value = text[language.rawValue], !value.isEmpty else { return false }
-            guard value.utf8.contains(UInt8(ascii: "{")) else { return value.allSatisfy { !$0.isNumber && $0 != "}" } }
-            return value.replacing(/\{([a-z-]+)\}/) { values[String($0.output.1)] == nil ? "{" : "" }
-                .allSatisfy { !$0.isNumber && $0 != "{" && $0 != "}" }
+            return marked && RichText.isMarked(value) || readable(value)
         }
+    }
+
+    private func readable(_ value: String) -> Bool {
+        guard value.utf8.contains(UInt8(ascii: "{")) else { return value.allSatisfy { !$0.isNumber && $0 != "}" } }
+        return value.replacing(/\{([a-z-]+)\}/) { values[String($0.output.1)] == nil ? "{" : "" }
+            .allSatisfy { !$0.isNumber && $0 != "{" && $0 != "}" }
     }
 
     func language(_ requested: AppLanguage) -> AppLanguage {
         title[requested.rawValue] == nil ? .english : requested
     }
 
+    func rich(_ text: GuideText, _ language: AppLanguage) -> RichText? {
+        guard let source = text[language.rawValue], RichText.isMarked(source) else { return nil }
+        return RichText(source) { fill($0, language) }
+    }
+
     func render(_ text: GuideText, _ language: AppLanguage) -> String {
-        let source = text[language.rawValue] ?? ""
+        rich(text, language)?.plain ?? fill(text[language.rawValue] ?? "", language)
+    }
+
+    private func fill(_ source: String, _ language: AppLanguage) -> String {
         // Most texts have no value, and each use of the pattern takes much longer than this check.
         guard source.utf8.contains(UInt8(ascii: "{")) else { return source }
         let style = FloatingPointFormatStyle<Double>.number.grouping(.never).locale(Locale(identifier: language.rawValue))
@@ -437,7 +466,7 @@ struct GuideLibrary {
         }
         for (id, data) in packages.map(Self.updates) ?? [] {
             guard let guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version), guide.version > found[id]?.version ?? 0,
-                  guide.steps.allSatisfy({ $0.illustration.map { UIImage(named: $0.name) != nil } ?? true }) else { continue }
+                  guide.steps.allSatisfy({ ($0.illustrations ?? []).allSatisfy { UIImage(named: $0.name) != nil } }) else { continue }
             found[id] = guide
         }
         guides = Array(found.values)

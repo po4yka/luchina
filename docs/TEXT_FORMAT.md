@@ -28,9 +28,9 @@ Put an empty line between two blocks. In a text with markup, a paragraph has no 
 | Picture | `![](Name)` in a block of its own | `Name` is in `illustrations` of the step. |
 | Symbol | `![](symbol:drop)` in a text | An SF Symbol. It is decorative, so the text must be complete without it. |
 
-Bold, italic, underline, symbols and values such as `{cooling}` can be in paragraphs, items, callouts and cells. Bold and italic do not overlap. The app puts in the values before it reads the markup.
+Bold, italic, underline, symbols and values such as `{cooling}` can be in paragraphs, items, callouts and cells. Bold and italic do not overlap. The app reads the markup first and then puts in the values, so a value at the start of a line cannot become a list marker.
 
-The verifier rejects all other syntax: HTML, headings, links, code, escapes with a backslash, a callout or table in a list, a table in a callout, an unknown callout kind and an unclosed mark. The number in the marker `1.` is the only digit that a text can contain.
+The verifier rejects all other syntax: HTML, headings, links, code, escapes with a backslash, a callout or table in a list, a table in a callout, an unknown callout kind and an unclosed mark. The number in the marker `1.` is the only digit that a text can contain. The form must be exact: one empty line between blocks, no empty line between list items, no spaces at the end of a line and no other spelling of a mark, such as `__text__` or `+ text`. Only the spaces around the cells of a table can be different.
 
 ## Plain text
 
@@ -41,17 +41,17 @@ Search, answers, scenes, the names of linked cards, App Intents and the speech u
 
 The **wording** is the plain text with one space in place of each group of white space. For a text without markup, the wording comes from the text itself.
 
-The speech reads the plain text with a pause after each line. It reads the title of a callout before its content. A step with a table needs its own `speech`, because a table is not clear as a sequence of words. A picture is not read aloud.
+The speech reads the plain text with a pause after each line. It reads the title of a callout before its content. A step with a table needs its own `speech`, because a table is not clear as a sequence of words. A regional text has no `speech`, so it cannot have a table. A picture is not read aloud.
 
 ## Pictures
 
-`illustrations` is a list. Each entry has `name`, `label` and `sha256`. Each picture appears exactly one time in the text, in each language. The label is the caption and the description for VoiceOver. A picture contains no words, because the app has 28 languages, and it must be clear in the light and the dark appearance. An update package can use only the pictures of the app.
+`illustrations` is a list. Each entry has `name`, `label` and `sha256`. Each picture appears exactly one time in the text, in each language. A text without markup does not place its pictures, so the app shows them after the text. A regional text shows a picture only if it places the picture. The label is the caption and the description for VoiceOver. A picture contains no words, because the app has 28 languages, and it must be clear in the light and the dark appearance. An update package can use only the pictures of the app.
 
 ## View
 
 - The first block of a step is the first action. It keeps the large font and comes before all other blocks. Never put a picture, a table or a callout of the kind `TIP` or `NOTE` before it.
 - A callout has a symbol, a title in the language of the guide and a color. The color is never the only sign. In a discreet guide, callouts have a neutral color.
-- Each block is one element for VoiceOver. A list item tells its position, and a table cell tells its column. The step number and the focus are on the first block.
+- Each block is one element for VoiceOver, but each row of a table is an element of its own. A list tells the position of each item, and a row tells the column of each cell. The step number, the scope and the focus are on the first block. VoiceOver uses the blocks, not the field `speech`.
 - At accessibility sizes, each table row becomes a card with the column names.
 - A tap on a table row shows its values in large text. A table with more than eight rows also has sorting and a filter. All values are visible without a tap.
 
