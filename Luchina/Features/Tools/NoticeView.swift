@@ -175,10 +175,10 @@ struct NoticeView: View {
 
     var body: some View {
         List {
-            if reader.state != .reading { scripts }
             switch reader.state {
             case .idle:
                 source
+                scripts
                 Section { limits }
             case .reading:
                 Section { ProgressView(app.text("Reading the text…", table: "Notice")).frame(maxWidth: .infinity, minHeight: 88).accessibilityIdentifier("notice.reading") }
@@ -199,6 +199,7 @@ struct NoticeView: View {
                             .accessibilityIdentifier("notice.partial")
                     }
                 }
+                scripts
                 if let details { NoticeContent(details: details, speaker: speaker) }
                 source
                 Section { limits }
@@ -349,6 +350,7 @@ struct NoticeView: View {
             .accessibilityIdentifier(id)
         }
         photo
+        scripts
         source
         Section { limits }
     }

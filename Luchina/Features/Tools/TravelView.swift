@@ -105,6 +105,7 @@ struct TravelPlan {
 struct TravelPreparation: View {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var textSize
     let region: String
     var store = PackageStore.shared
     @AppStorage private var local: String
@@ -117,6 +118,7 @@ struct TravelPreparation: View {
     @State private var systemLanguages: [String] = []
     @State private var checkedFiles = Set<String>()
     @State private var checking = true
+    @State private var checkedLanguages: [String] = []
     @State private var revision = 0
 
     init(region: String, store: PackageStore = .shared) {
@@ -166,6 +168,7 @@ struct TravelPreparation: View {
     private var preferences: some View {
         Section {
             Picker(app.text("From", table: "Translation"), selection: $local) { choices }
+                .accessibilityIdentifier("travel.source")
             Picker(app.text("To", table: "Translation"), selection: Binding(get: { target }, set: { preferred = $0 })) { choices }
             Picker(app.text("Offline packages", table: "Packages"), selection: $level) {
                 Text(app.text("Basic", table: "Travel")).tag(TravelPlan.Level.basic)
@@ -186,22 +189,34 @@ struct TravelPreparation: View {
 
     private func line(_ title: String, _ state: Bool) -> some View {
         let value = state ? app.text("Available") : app.text("Missing", table: "Travel")
-        return LabeledContent {
-            Label(value, systemImage: state ? "checkmark.circle.fill" : "minus.circle")
-                .foregroundStyle(state ? Color.green : Color.secondary)
-        } label: { Text(title) }
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        return layout {
+            Text(title)
+            if !textSize.isAccessibilitySize { Spacer(minLength: 8) }
+            HStack(spacing: 5) {
+                Image(systemName: state ? "checkmark.circle.fill" : "minus.circle").accessibilityHidden(true)
+                Text(value)
+            }
+            .foregroundStyle(state ? Color.green : Color.secondary)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
     }
 
     private var readiness: some View {
         Section {
-            if checking {
+            if checking && checkedLanguages != [local, target] {
                 ProgressView(app.text("Checking…"))
             } else {
                 line("TinyLID", ready(.languageID))
                 line(app.text("Speech recognition", table: "Speech"), ready(.speech))
                 if local != target {
-                    let engine = Translator.engine(local, target)
-                    line(engine, translator.pair == .ready && (engine != "OPUS-MT" || ready(.translation)))
+                    if Translator.hasPackage(local, target) {
+                        line("OPUS-MT", ready(.translation))
+                    }
+                    if Translator.package(local, target) == nil && (!Translator.hasPackage(local, target) || translator.pair != .unsupported) {
+                        line("Apple Translation", translator.pair == .ready)
+                    }
                     if translator.pair == .needsDownload {
                         Button(app.text("Download the languages", table: "Translation")) { translator.startDownload() }
                             .disabled(translator.download != nil)
@@ -217,7 +232,16 @@ struct TravelPreparation: View {
                 line(app.text("Addresses", table: "Navigation"), map?.addresses != nil)
                 line(app.text("Routes", table: "Travel"), map?.routes != nil)
                 if let map { Text(app.day(map.manifest.published)).font(.caption) }
-                Button(app.text("Check again")) { revision += 1 }.accessibilityIdentifier("travel.checkLocal")
+                Button {
+                    revision += 1
+                } label: {
+                    HStack {
+                        Text(app.text("Check again"))
+                        if checking { ProgressView() }
+                    }
+                }
+                .disabled(checking)
+                .accessibilityIdentifier("travel.checkLocal")
             }
         } header: {
             Text(app.text("Offline check", table: "Travel"))
@@ -277,6 +301,7 @@ struct TravelPreparation: View {
         guard !Task.isCancelled else { return }
         voice = found != nil
         (checkedFiles, map) = valid
+        checkedLanguages = [local, target]
         checking = false
     }
 
