@@ -204,7 +204,7 @@ struct TransferRows: View {
     }
 }
 
-private struct PackageDetail: View {
+struct PackageDetail: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AnswerModels.selection) private var model = ""
@@ -219,6 +219,9 @@ private struct PackageDetail: View {
         case .guides: app.text("Guides")
         case .model: app.text("Language model", table: "Packages")
         case .images: app.text("Satellite images", table: "Maps")
+        case .languageID: app.text("Detect language", table: "Travel")
+        case .translation: app.text("Translation", table: "Translation")
+        case .ocr: app.text("Read a notice", table: "Notice")
         case .speech: app.text("Speech recognition", table: "Speech")
         case .search: app.text("Search by meaning", table: "Packages")
         }

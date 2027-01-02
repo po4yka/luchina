@@ -6,7 +6,7 @@ options:
   developmentLanguage: en
   createIntermediateGroups: true
   defaultConfig: Debug
-  preGenCommand: ./scripts/fetch-corekiwix.sh
+  preGenCommand: ./scripts/fetch-corekiwix.sh && ./scripts/fetch-ocr.sh
 configs:
   Debug: debug
   Beta: release
@@ -58,6 +58,9 @@ targets:
         embed: false
       - framework: .build/CoreKiwix.xcframework
         embed: false
+      - framework: .build/libtesseract.xcframework
+        embed: false
+      - sdk: libz.tbd
       - sdk: libc++.tbd
       - package: MapLibre
       - package: RouteLibrary
@@ -66,6 +69,7 @@ targets:
       - package: MLXLibrary
     settings:
       base:
+        OTHER_SWIFT_FLAGS: "$(inherited) -Xcc -DACCELERATE_NEW_LAPACK"
         TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina
         SWIFT_OBJC_BRIDGING_HEADER: Luchina/Data/Books/Books-Bridging.h

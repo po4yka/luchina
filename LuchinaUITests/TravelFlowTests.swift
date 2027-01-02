@@ -1,0 +1,34 @@
+import XCTest
+
+@MainActor
+final class TravelFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func row(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    private func open(_ locale: String, large: Bool) {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
+        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
+        app.launch()
+        app.tapVisibleRow(row("now.tools"))
+        app.tapVisibleRow(row("tool.travel"))
+        app.tapVisibleRow(row("travel.GE"))
+        XCTAssertTrue(row("travel.checkLocal").waitForExistence(timeout: 30))
+        capture("Georgia-" + locale)
+        app.tapVisibleRow(row("travel.checkLocal"))
+        XCTAssertTrue(app.reach(row("travel.catalog"), shortDrags: true))
+        XCTAssertFalse(row("travel.download").exists)
+        capture("Offline-" + locale)
+    }
+
+    func testGeorgiaFromAnotherCountry() { open("en-AM", large: false) }
+    func testGeorgiaInLargeText() { open("ru-GE", large: true) }
+}

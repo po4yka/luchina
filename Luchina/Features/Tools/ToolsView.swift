@@ -32,6 +32,7 @@ import SwiftUI
         .hygieneWater,
         .units,
         .water,
+        .travel,
         .phrasebook,
         .announcements,
         .translation,

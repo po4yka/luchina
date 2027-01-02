@@ -36,7 +36,7 @@ final class NoticeReader {
         (state, photo) = (.badPhoto, nil)
     }
 
-    func read(_ load: () async throws -> Data) async {
+    func read(_ load: () async throws -> Data, package: InstalledPackage? = nil) async {
         number += 1
         let number = number
         (state, photo) = (.reading, nil)
@@ -44,7 +44,20 @@ final class NoticeReader {
             let image = try await NoticeRecognition.prepare(await load())
             guard number == self.number, !Task.isCancelled else { return }
             photo = image
-            let result = try await recognize(image)
+            await scan(image, package: package)
+        } catch {
+            if number == self.number, !Task.isCancelled { state = .badPhoto }
+        }
+    }
+
+    func scan(_ image: CGImage, package: InstalledPackage?) async {
+        number += 1
+        let number = number
+        state = .reading
+        do {
+            let result: NoticeResult
+            if let package { result = try await ScriptRecognition.read(image, package: package) }
+            else { result = try await recognize(image) }
             guard number == self.number, !Task.isCancelled else { return }
             state = .done(result)
         } catch {
@@ -148,6 +161,8 @@ struct NoticeView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var phase
     @State private var reader = NoticeReader()
+    @State private var script = ""
+    private let packages = PackageStore.shared
     @State private var details: NoticeDetails?
     @State private var speaker = PhraseSpeaker()
     @State private var selection: PhotosPickerItem?
@@ -160,6 +175,7 @@ struct NoticeView: View {
 
     var body: some View {
         List {
+            if reader.state != .reading { scripts }
             switch reader.state {
             case .idle:
                 source
@@ -179,7 +195,7 @@ struct NoticeView: View {
                         .accessibilityIdentifier("notice.official")
                     if text.unreadParts > 0 {
                         DetailLabel(title: app.text("The app did not read all of the text", table: "Notice"),
-                                    detail: app.text("The photo has more text. The app cannot read some alphabets, for example Georgian.", table: "Notice"), symbol: "exclamationmark.triangle", color: .orange)
+                                    detail: app.text("Take the photo again from a shorter distance, straight and in good light.", table: "Notice"), symbol: "exclamationmark.triangle", color: .orange)
                             .accessibilityIdentifier("notice.partial")
                     }
                 }
@@ -191,7 +207,7 @@ struct NoticeView: View {
                         app.text("Take the photo again from a shorter distance, straight and in good light.", table: "Notice"), id: "notice.empty")
             case .done(.unknownScript):
                 message(app.text("The app cannot read this text", table: "Notice"),
-                        app.text("iOS does not read this alphabet, for example Georgian, or the photo is not clear. Ask a person who reads this language.", table: "Notice"), id: "notice.script")
+                        app.text("Take the photo again from a shorter distance, straight and in good light.", table: "Notice"), id: "notice.script")
             case .badPhoto:
                 message(app.text("The app cannot read this photo. Try another one.", table: "Notice"), nil, id: "notice.badPhoto")
             }
@@ -247,7 +263,7 @@ struct NoticeView: View {
     private func read(_ load: @escaping () async throws -> Data) {
         speaker.stop()
         work?.cancel()
-        work = Task { await reader.read(load) }
+        work = Task { await reader.read(load, package: packages.installed[script]) }
     }
 
     @ViewBuilder private var source: some View {
@@ -275,9 +291,33 @@ struct NoticeView: View {
         }
     }
 
+    private var scripts: some View {
+        Section {
+            Picker(app.text("Language of the notice", table: "Notice"), selection: $script) {
+                Text("Vision").tag("")
+                ForEach(packages.installed.values.filter { $0.manifest.type == .ocr }.sorted { $0.id < $1.id }) { package in
+                    let code = package.manifest.languages?.first ?? ""
+                    Text("Tesseract · " + (app.currentLocale.localizedString(forLanguageCode: code) ?? code)).tag(package.id)
+                }
+            }
+            .accessibilityIdentifier("notice.scriptPicker")
+            .onChange(of: script) { _, _ in
+                guard let image = reader.photo else { return }
+                speaker.stop()
+                work?.cancel()
+                work = Task { await reader.scan(image, package: packages.installed[script]) }
+            }
+            .onChange(of: packages.installed) { _, installed in
+                if installed[script] == nil { script = "" }
+            }
+            NavigationLink { PackagesView() } label: {
+                Label(app.text("Offline packages", table: "Packages") + " · OCR", systemImage: "text.viewfinder")
+            }
+        }
+    }
+
     @ViewBuilder private var limits: some View {
-        Label(app.text("Works without internet. The app reads printed text in Latin, Cyrillic, Arabic, Chinese, Japanese, Korean, Thai and Hindi letters. It cannot read Georgian, Armenian, Greek or Hebrew.", table: "Notice"),
-              systemImage: "character.magnify").accessibilityIdentifier("notice.limits")
+        Label("Vision · Tesseract", systemImage: "character.magnify").accessibilityIdentifier("notice.limits")
         Label(app.text("The app does not save the photo or the text. It removes them when you leave this screen or the app.", table: "Notice"), systemImage: "hand.raised")
             .accessibilityIdentifier("notice.privacy")
     }
@@ -503,6 +543,7 @@ struct NoticeTranslation: View {
             switch translator.pair {
             case .checking: ProgressView().frame(maxWidth: .infinity)
             case .unsupported:
+                if Translator.hasPackage(language, app.language.rawValue) { NavigationLink("OPUS-MT") { PackagesView() } }
                 Text(app.text("iOS cannot translate from \(name(language)) to \(name(app.language.rawValue)) on this iPhone.", table: "Notice")).accessibilityIdentifier("notice.noTranslation")
             case .needsDownload:
                 Text(app.text("These languages are not on this iPhone. Download them while you have internet. Then the translation works offline.", table: "Translation"))
@@ -514,6 +555,7 @@ struct NoticeTranslation: View {
                 }
                 if translator.downloadFailed { Text(app.text("The download did not work.", table: "Notice")) }
             case .ready:
+                Text(Translator.engine(language, app.language.rawValue)).font(.caption)
                 Label(app.translationWarning, systemImage: "exclamationmark.triangle")
                     .accessibilityIdentifier("notice.machine")
                 if details.translations.isEmpty, !details.isTranslating {
@@ -532,11 +574,19 @@ struct NoticeTranslation: View {
                                 .environment(\.layoutDirection, PhraseCard.direction(of: language))
                         }
                         translated(details.translations[index])
+                        if case let .done(result) = details.translations[index] {
+                            TranslationChecks(source: details.text.blocks[index].text, result: result)
+                        }
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("notice.translation.\(index)")
                 }
                 if details.isTranslating { ProgressView().frame(maxWidth: .infinity) }
+                if !details.translations.isEmpty {
+                    NavigationLink(app.text("Compare with the original", table: "Travel")) {
+                        TranslationView(text: details.text.plain, source: language, target: app.language.rawValue)
+                    }
+                }
             }
         } header: {
             Text(app.text("Translation", table: "Translation"))

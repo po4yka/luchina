@@ -20,11 +20,11 @@ struct NoticeText: Equatable, Sendable {
         facts = []
     }
 
-    init(blocks: [NoticeBlock], unreadParts: Int = 0) {
+    init(blocks: [NoticeBlock], unreadParts: Int = 0, languageOverride: String? = nil) {
         isAnnouncement = false
         self.blocks = blocks
         self.unreadParts = unreadParts
-        language = Self.language(of: blocks.map(\.text).joined(separator: "\n"))
+        language = languageOverride ?? Self.language(of: blocks.map(\.text).joined(separator: "\n"))
         facts = NoticeFact.find(in: blocks)
     }
 
