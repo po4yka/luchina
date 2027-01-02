@@ -92,7 +92,7 @@ final class NoticeDetails {
     func findVoice() async {
         let language = language
         // The voice service can take minutes to answer. The screen must work during this time.
-        let found = await Task.detached { PhraseSpeaker.voice(for: language) }.value
+        let found = await PhraseSpeaker.voice(for: language)
         guard language == self.language, !Task.isCancelled else { return }
         (voice, isVoiceKnown) = (found, true)
     }

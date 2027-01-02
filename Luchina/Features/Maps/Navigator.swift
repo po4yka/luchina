@@ -370,7 +370,7 @@ final class Navigator {
         hasVoice = nil
         Task {
             // The first list of the voices can take more than one second.
-            let found = await Task.detached { PhraseSpeaker.voice(for: language) }.value
+            let found = await PhraseSpeaker.voice(for: language)
             voice = (language, found)
             hasVoice = found != nil
         }

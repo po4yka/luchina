@@ -61,10 +61,20 @@ private let files = Phrasebook.read("Phrasebook")
     }
 }
 
-@Test @MainActor func `a voice for another language is never used`() {
+@Test @MainActor func `a voice for another language is never used`() async {
     for language in Phrasebook.languages {
-        guard let voice = PhraseSpeaker.voice(for: language) else { continue }
+        guard let voice = await PhraseSpeaker.voice(for: language) else { continue }
         #expect(Locale.Language(identifier: voice.language).languageCode?.identifier == language)
     }
     #expect(PhraseSpeaker.voice(for: "ka", in: []) == nil)
+}
+
+/// Before the separate queue, these requests blocked all threads of Swift concurrency and the test never ended.
+@Test func `many requests for a voice at the same time get a reply`() async {
+    let count = ProcessInfo.processInfo.activeProcessorCount * 4
+    let replies = await withTaskGroup(of: Void.self) { group in
+        for _ in 0 ..< count { group.addTask { _ = await PhraseSpeaker.voice(for: "en") } }
+        return await group.reduce(0) { replies, _ in replies + 1 }
+    }
+    #expect(replies == count)
 }
