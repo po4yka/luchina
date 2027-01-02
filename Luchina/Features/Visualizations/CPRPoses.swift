@@ -159,6 +159,7 @@ enum CPRPoses {
     }
 
     static let toHead: SceneStory.Aside = ([0.08, 0.05, -0.02], [-0.02, 0.07, -0.02])
+    static let overChestToHead: SceneStory.Aside = ([0.05, 0.11, -0.02], [-0.02, 0.09, -0.02])
 
     static func holdHead(_ pose: inout BodyPose, _ patient: BodyJoints, _ face: Face = .adult, pinch: Bool, steep: Bool = false) {
         let along = patient.turn("head").act([0, -1, 0]), out = patient.turn("head").act([0, 0, 1])
@@ -331,12 +332,16 @@ enum CPRStories {
             $0.point = floor + [0, 0.01, 0]
             $0.focus = shot(.adultCall, [-0.16, 0.34, -0.28], 0.58, yaw: 0.62, up: 0.44)
         }
-        story.reach(1.8, hold: 1.9, leave: (.zero, [0, 0.12, 0]), arrive: P.toHead, "Gently tilt the head back and lift the chin.") {
-            $0.people[1].pose = listen
-            $0.point = mouth
-            $0.people[0].pose = P.patient(back: 0.42)
+        story.reach(1.6, hold: 0.1, leave: (.zero, [0, 0.12, 0]), arrive: P.overChestToHead) {
+            $0.people[1].pose = ChildPoses.hold(P.resting, .adult, knees: -0.36, over: P.tilted)
             $0.focus = airway(.adultCall)
         }
+        story.go(0.8, hold: 1.9, "Gently tilt the head back and lift the chin.") {
+            $0.people[1].pose = ChildPoses.hold(P.tilted, .adult, knees: -0.36)
+            $0.point = mouth
+            $0.people[0].pose = P.patient(back: 0.42)
+        }
+        story.go(1.4, hold: 0.1) { $0.people[1].pose = listen }
         story.go(4, "Look, listen and feel for normal breathing. The chest does not rise.")
         story.mirror = true
         return story
@@ -416,12 +421,16 @@ enum CPRStories {
     static let breaths: SceneStory = {
         var story = SceneStory("These are the last of the 30 compressions.", hold: 0.3, { var first = stage(P.released); first.focus = press(.adultBreaths, yaw: 0.75); return first }())
         story.go(5.45, hold: 0.3, "Not trained? Continue compressions without pauses. After drowning, give breaths if you can.", cycle: P.compressions(10))
-        story.reach(1.8, hold: 3.5, leave: ([0, 0.09, 0], [0, 0.17, 0]), arrive: P.toHead, "Slow demonstration. Gently tilt the head back and lift the chin.") {
+        story.reach(1.1, hold: 0.1, leave: ([0, 0.12, 0], [0, 0.20, 0]), arrive: P.overChestToHead) {
+            $0.people[1].pose = breath.hold
+            P.holdHead(&$0.people[1].pose, P.resting, pinch: false)
+            $0.people[1].expression = .attention
+            $0.focus = airway(.adultBreaths)
+        }
+        story.go(0.6, hold: 3.5, "Slow demonstration. Gently tilt the head back and lift the chin.") {
             $0.people[0].pose = P.patient(back: 0.42)
             $0.people[1].pose = breath.hold
-            $0.people[1].expression = .attention
             $0.point = mouth
-            $0.focus = airway(.adultBreaths)
         }
         story.go(1, hold: 4.7, "Pinch the soft part of the nose. Take a breath. Seal your lips around the mouth of the person.") {
             $0.people[1].pose = breath.blow

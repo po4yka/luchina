@@ -148,7 +148,12 @@ import Testing
     @Test func theHelperGoesBackToTheChestAtOnceAfterTheShock() throws {
         let beats = try #require(VisualScene.childClear.story).beats
         let shock = try #require(beats.firstIndex { $0.caption == "Press the shock button only when the device tells you to." })
-        #expect(beats[shock].hold < 0.5 && beats[shock + 1].travel + beats[shock + 1].hold < 1.5)
+        let back = try #require(beats.indices.first { index in
+            guard index > shock else { return false }
+            let people = beats[index].stage.people, chest = people[0].joints.point("spine02", ChildPoses.childChest)
+            return Self.sides.contains { simd_distance(Self.heel(people[1].joints, $0), chest) < 0.012 }
+        })
+        #expect(beats[shock].hold + beats[(shock + 1) ..< back].reduce(0) { $0 + $1.travel + $1.hold } + beats[back].travel < 1.5)
     }
 
     @Test(arguments: [(VisualScene.adultCall, Float(1), CPRPoses.mouth), (.childCheck, 0.6, ChildPoses.childFace.mouth)])
@@ -388,6 +393,25 @@ import Testing
     func theHandRestsOnTheRaisedKnee(_ scene: VisualScene, _ step: Int, _ helper: Int) throws {
         let figures = try people(scene, #require(scene.keyPoses())[step].position), knee = figures[0].joints.position("lowerleg01_L")
         #expect(simd_distance(figures[helper].joints.position("finger3-1_R"), knee) < 0.10, "\(scene) \(simd_distance(figures[helper].joints.position("finger3-1_R"), knee))")
+    }
+
+    @Test(arguments: adult + child + [.recoveryBreathing])
+    func theHeadTiltsOnlyWhenAHandIsOnTheForehead(_ scene: VisualScene) throws {
+        func tilt(_ joints: BodyJoints) -> Float { simd_dot(joints.turn("head").act([0, 0, 1]), simd_normalize(joints.position("neck01") - joints.position("root"))) }
+        let beats = try #require(scene.story).beats, (stages, rate) = try frames(scene)
+        var last = Float.infinity, hips = V3.zero, ends: [Float] = []
+        for beat in beats { ends.append((ends.last ?? 0) + beat.travel) }
+        for (frame, stage) in stages.enumerated() {
+            let patient = stage.people[0], joints = patient.joints, now = tilt(joints)
+            defer { (last, hips) = (now, stage.people[1].joints.position("root")) }
+            let beat = ends.firstIndex { $0 >= Float(frame) / rate } ?? beats.count - 1
+            guard now > last + 0.001, beats[beat].cycle == nil else { continue }
+            let face = patient.look == .child ? ChildPoses.childFace : patient.look == .infant ? ChildPoses.infantFace : CPRPoses.Face.adult
+            let helper = stage.people[1].joints, forehead = joints.point("head", face.forehead)
+            let gap = Self.sides.map { simd_distance(helper.position("finger3-1" + $0.suffix), forehead) }.min() ?? 1
+            #expect(gap < 0.06, "\(scene) \(frame) \(gap)")
+            #expect(simd_distance(helper.position("root"), hips) * rate < 0.3, "\(scene) \(frame)")
+        }
     }
 
     @Test func theArmWithTheSecondPadIsNotFolded() throws {

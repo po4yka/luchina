@@ -484,7 +484,7 @@ enum RecoveryStories {
         let first = stage(Patient(), P.kneel(-0.16, knees: knees, back: 0.2, lean: 0.3), point: P.resting.point("head", P.mouth), focus: shot(scene, [0.02, 0.44, -0.20], 0.70, yaw: 0.30, up: 0.42))
         var story = SceneStory("No response? Call emergency services on speaker.", hold: 3.4, first)
         story.reach(1.7, hold: 0.2, arrive: P.toHead, "Open the airway.") {
-            $0.people[1].pose = ChildPoses.hold(P.resting, .adult, knees: knees)
+            $0.people[1].pose = ChildPoses.hold(P.resting, .adult, knees: knees, over: P.tilted)
             $0.focus = shot(scene, mouth + [0.13, 0.13, -0.10], 0.46, yaw: 0.62, up: 0.36)
         }
         story.go(1.8, hold: 4.2, "Lift the chin and gently tilt the head only as needed. Keep the head of an infant neutral.") {
@@ -499,7 +499,7 @@ enum RecoveryStories {
         story.go(6.4, hold: 0.4, "While you call, watch the chest, listen and feel for airflow for up to 10 seconds.", cycle: breaths(2))
         story.go(1.4, hold: 0.1) {
             $0.people[0].pose = person(0.16)
-            $0.people[1].pose = ChildPoses.hold(BodyJoints(person(0.16), rig: .adult), .adult, knees: knees)
+            $0.people[1].pose = ChildPoses.hold(BodyJoints(person(0.16), rig: .adult), .adult, knees: knees, over: P.tilted)
         }
         story.go(1.2, hold: 3.8, "Chest moving without airflow? Open the airway again at once.") {
             $0.people[0].pose = person(0.42)
