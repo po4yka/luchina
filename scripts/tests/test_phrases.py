@@ -4,6 +4,7 @@ import copy
 import io
 import runpy
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -22,6 +23,12 @@ class PhraseTests(unittest.TestCase):
     def test_bundled_phrases(self):
         with redirect_stdout(io.StringIO()):
             verifier["main"]()
+
+    def test_pending_travel_review_stops_approval(self):
+        main = verifier["main"]
+        with patch.dict(main.__globals__, {"check_travel": lambda ids: []}), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, "owner approval"):
+                main(require_approval=True)
 
     def test_rejects_wrong_languages(self):
         verifier["check_language"]("ka", self.data, IDS)

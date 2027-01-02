@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the phrasebook. See docs/PHRASEBOOK.md."""
 
+import argparse
 import hashlib
 import json
 from datetime import date
@@ -83,7 +84,62 @@ def check_review(code, record, content, ids):
     return True
 
 
-def main():
+def check_travel(base_ids):
+    folder = FOLDER / "Travel"
+    index = load(folder / "index.json")
+    raw = (folder / "index.json").read_bytes()
+    topics = index["topics"]
+    require(index["format"] == 1 and [item["id"] for item in topics] == [
+        "emergency", "health", "police", "transit", "flights", "housing", "utilities",
+        "shopping", "food", "banking", "authorities", "children", "work", "mobile"
+    ], "Unknown travel topics")
+    ids = []
+    pairs = []
+    for topic in topics:
+        ids.append(topic["id"])
+        for group, size, questions in [("places", 3, "placeQuestions"), ("services", 4, "serviceQuestions")]:
+            require(len(topic[group]) == size and len(index[questions]) == 5, f"Missing slots in {topic['id']}")
+            ids.extend(topic[group])
+            pairs.extend((subject, question) for subject in topic[group] for question in index[questions])
+    require(index["controls"] == [
+        "topics", "point", "draw", "time", "price", "body", "head", "chest", "stomach", "back",
+        "arm", "leg", "cost", "meet", "pain", "map", "undo", "clear", "slow"
+    ], "Unknown travel controls")
+    ids.extend(index["placeQuestions"] + index["serviceQuestions"] + index["controls"])
+    require(len(ids) == len(set(ids)) and len(pairs) == 490, "Duplicate or missing travel keys")
+    require({path.stem for path in folder.glob("*.json")} == {*LANGUAGES, "index"}, "Wrong travel languages")
+    require({path.stem for path in (folder / "Reviews").glob("*.json")} == set(LANGUAGES), "Wrong travel review files")
+    approved = []
+    for code in LANGUAGES:
+        path = folder / f"{code}.json"
+        data = load(path)
+        check_language(code, data, ids)
+        words = data["phrases"]
+        for key, value in words.items():
+            rest = value.replace("{value}", "")
+            require(value.count("{value}") == int(key in {"cost", "meet"}) and "{" not in rest and "}" not in rest
+                    and len(value.splitlines()) == 1, f"{code} has a broken template in {key}")
+        phrases = {words[a] + "\n" + words[b] for a, b in pairs}
+        require(len(phrases) == 490 and 500 <= len(phrases) + len(base_ids) <= 1000, f"Wrong phrase count in {code}")
+        content = hashlib.sha256(raw + path.read_bytes()).hexdigest()[:16]
+        if check_review(code, load(folder / "Reviews" / path.name), content, ids):
+            approved.append(code)
+        if code == "ka":
+            audio = load(folder / "Audio/ka.json")
+            require(hashlib.sha256((folder / "Audio/ka.m4a").read_bytes()).hexdigest() == audio["sha256"], "Wrong Georgian audio")
+            required = set(load(FOLDER / "ka.json")["phrases"].values())
+            required.update(words[key] for pair in pairs for key in pair)
+            required.update(words[key] for key in ("head", "chest", "stomach", "back", "arm", "leg", "pain"))
+            require(set(audio["clips"]) == required and audio["rate"] > 0, "Wrong Georgian clips")
+            end = 0
+            for start, length in audio["clips"].values():
+                require(start == end and length > 0, "Wrong Georgian audio range")
+                end += length
+    print(f"Checked {len(pairs)} travel phrases in {len(LANGUAGES)} languages. Approved by the owner: {', '.join(approved) or 'none'}.")
+    return approved
+
+
+def main(require_approval=False):
     raw = (FOLDER / "index.json").read_bytes()
     ids = check_index(load(FOLDER / "index.json"))
     require({path.stem for path in FOLDER.glob("*.json")} == {*LANGUAGES, "index"}, "The files and languages do not agree")
@@ -96,7 +152,12 @@ def main():
         if check_review(code, load(FOLDER / "Reviews" / path.name), content, ids):
             approved.append(code)
     print(f"Checked {len(ids)} phrases in {len(LANGUAGES)} languages. Approved by the owner: {', '.join(approved) or 'none'}.")
+    travel = check_travel(ids)
+    if require_approval:
+        require(len(approved) == len(travel) == len(LANGUAGES), "The phrasebook still needs review or owner approval")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-approval", action="store_true")
+    main(parser.parse_args().require_approval)

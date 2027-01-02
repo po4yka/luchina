@@ -52,6 +52,86 @@ final class PhrasebookFlowTests: XCTestCase {
         capture("armenian")
     }
 
+    func testGeorgiaFromAnotherRegion() {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", "en-AM", "-AppleLanguages", "(en)", "-isolatedInventoryTests",
+                               "-phrasebookLanguage", "de", "-trip.local.GE", "ka"]
+        app.launch()
+        tap(app.buttons["now.tools"])
+        tap(app.buttons["tool.travel"])
+        tap(app.buttons["travel.GE"])
+        tap(app.buttons["travel.phrasebook"])
+        XCTAssertTrue(text("phrases.language").waitForExistence(timeout: 8))
+        tap(app.buttons["phrases.topics"])
+        let search = app.searchFields.firstMatch
+        tap(search)
+        search.typeText("pharmacy")
+        tap(app.buttons["phrases.entry.pharmacy.directions"])
+        XCTAssertTrue(text("phrase.text").label.contains("აფთიაქი"))
+        capture("SearchCard")
+    }
+
+    func testGeorgiaTopicsAndRecording() {
+        openPhrasebook("en-GE", arguments: ["-phrasebookLanguage", "ka"])
+        tap(app.buttons["phrases.topics"])
+        capture("Topics")
+        tap(app.buttons["phrases.topic.health"])
+        capture("Health")
+        tap(app.buttons["phrases.entry.hospital.directions"])
+        XCTAssertTrue(text("phrase.text").label.contains("საავადმყოფო"))
+        XCTAssertTrue(text("phrases.unchecked").exists)
+        capture("Playback")
+        tap(app.buttons["phrase.play"])
+        XCTAssertTrue(app.buttons["phrase.play"].label.contains("Stop"))
+        tap(app.buttons["phrase.play"])
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["phrases.placeMap"])
+        XCTAssertTrue(text("map.empty").waitForExistence(timeout: 8))
+    }
+
+    func testPointAndDraw() {
+        openPhrasebook("ru-GE", arguments: ["-phrasebookLanguage", "ka"])
+        tap(app.buttons["phrases.board"])
+        capture("Board")
+        tap(app.buttons["phrases.draw"])
+        let canvas = text("phrases.canvas")
+        XCTAssertTrue(canvas.waitForExistence(timeout: 5))
+        canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.2)).press(forDuration: 0.2, thenDragTo:
+            canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.7)))
+        XCTAssertTrue(app.buttons["phrases.undo"].isEnabled)
+        capture("Drawing")
+        tap(app.buttons["phrases.undo"])
+        XCTAssertFalse(app.buttons["phrases.clear"].isEnabled)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["phrases.body"])
+        capture("Body")
+        tap(app.buttons["phrases.pain"])
+        XCTAssertTrue(text("phrase.text").label.contains("აქ მტკივა"))
+    }
+
+    func testPriceTimeAndAnswer() {
+        openPhrasebook("en-GE", arguments: ["-phrasebookLanguage", "ka"])
+        tap(app.buttons["phrases.board"])
+        tap(app.buttons["phrases.price"])
+        let amount = app.textFields["phrases.amount"]
+        tap(amount)
+        amount.typeText("12")
+        XCTAssertTrue(app.buttons["phrases.value"].label.contains("12 GEL"))
+        capture("Price")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["phrases.time"])
+        tap(app.buttons["phrases.value"])
+        XCTAssertTrue(text("phrase.text").label.contains("შევხვდეთ"))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["phrases.icon.no"])
+        XCTAssertEqual(text("phrase.text").label, "არა")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["phrases.icon.yes"])
+        XCTAssertEqual(text("phrase.text").label, "დიახ")
+        capture("Answer")
+    }
+
     func testPhraseAtLargeText() {
         for (locale, language) in [("ru-UZ", "uz"), ("ka-DE", "de")] {
             openPhrasebook(locale, large: true, arguments: ["-phrasebookLanguage", language])

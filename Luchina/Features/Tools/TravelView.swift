@@ -161,7 +161,8 @@ struct TravelPreparation: View {
                 NavigationLink(app.text("Spoken announcements", table: "Speech")) { Tool.announcements.screen() }
                 NavigationLink(app.text("Read a notice", table: "Notice")) { NoticeView() }
                 NavigationLink(app.text("Translation", table: "Translation")) { TranslationView(source: local, target: target) }
-                NavigationLink(app.text("Phrasebook", table: "Phrasebook")) { PhrasebookView() }
+                NavigationLink(app.text("Phrasebook", table: "Phrasebook")) { PhrasebookView(destination: local, region: region) }
+                    .accessibilityIdentifier("travel.phrasebook")
             }
         }
         .navigationTitle(app.regionName(region))
