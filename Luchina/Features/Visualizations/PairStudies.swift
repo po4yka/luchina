@@ -42,7 +42,7 @@ extension SceneDrawing {
         let people: [(ScenePerson.Look, SceneTint, BodyPose.Side)] = [(.second, .clay, .right), (.older, .blue, .left), (.helper, .teal, .right)]
         for (index, (look, shirt, lead)) in people.enumerated() {
             let lane = Float(index - 1), start = V3(-1.42 - lane * 0.49, 0, lane * 1.02)
-            var pose = Walk(distance: 2.84 / ScenePerson.roomScale, lead: lead).pose(t)
+            var pose = PersonWalk(distance: 2.84 / ScenePerson.roomScale, lead: lead).pose(t)
             let glance = lane * 0.7 * (1 - phase(t, 0.02, 0.3) + phase(t, 0.78, 1))
             pose.head = CPRPoses.yaw(glance) * pose.head
             person(ScenePerson(look, pose, at: start, yaw: .pi / 2, shirt: shirt, expression: .relaxed), floor: 0)
