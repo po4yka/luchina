@@ -1,8 +1,11 @@
 import Foundation
 
+/// One checklist. `docs/CHECKLISTS.md` describes each field of a bundled list.
 struct Checklist: Decodable, Identifiable {
     enum Kind: String, Decodable, CaseIterable {
         case now, prepare, pack, regular
+        /// The user made this list. It is only in the plan.
+        case own
     }
 
     enum Fact: String, Decodable {
@@ -76,6 +79,11 @@ struct ChecklistCatalog: Decodable {
         let guides = Set(library.guides.map(\.id))
         return bundled.lists.compactMap { $0.supported(by: guides) }
     }
+
+    /// A list of the user is available only while the plan is unlocked.
+    @MainActor static func find(_ id: String, in plan: Household?) -> Checklist? {
+        current().first { $0.id == id } ?? plan?.ownLists.first { $0.id == id }
+    }
 }
 
 enum ChecklistMark: String, Codable {
@@ -93,14 +101,30 @@ struct OwnChecklistItem: Codable, Equatable, Identifiable {
 
 struct ChecklistRecord: Codable, Equatable, Identifiable {
     static let itemLimit = 100
+    static let listLimit = 50
+    static let titleLimit = 80
+    private static let ownPrefix = "own/"
+    /// The ID of the bundled list, or a new ID with a prefix for a list of the user.
     let id: String
+    /// Only a list of the user has it.
+    var title: String?
     var marks: [String: ChecklistMark] = [:]
     var own: [OwnChecklistItem] = []
     var checked: Date?
     var interval: Int?
 
+    /// A bundled ID has no slash, so a later version cannot bring a list with the same ID.
+    static func newID() -> String { ownPrefix + UUID().uuidString }
+    static func isOwn(_ id: String) -> Bool { id.hasPrefix(ownPrefix) }
+    static func valid(title: String) -> Bool { !title.trimmed.isEmpty && title.count <= titleLimit }
+
     var valid: Bool {
-        !id.isEmpty && (1 ... 365).contains(interval ?? 1) && marks.count <= 1000 && own.count <= Self.itemLimit && own.allSatisfy(\.valid) && Set(own.map(\.id)).count == own.count
+        !id.isEmpty && Self.isOwn(id) == (title != nil) && title.map(Self.valid(title:)) != false && (1 ... 365).contains(interval ?? 1) && marks.count <= 1000 && own.count <= Self.itemLimit && own.allSatisfy(\.valid) && Set(own.map(\.id)).count == own.count
+    }
+
+    mutating func move(_ item: UUID, by offset: Int) {
+        guard let index = own.firstIndex(where: { $0.id == item }), own.indices.contains(index + offset) else { return }
+        own.swapAt(index, index + offset)
     }
 
     mutating func clearMarks() {
@@ -117,6 +141,16 @@ extension Household {
 
     var hasCheckIntervals: Bool { checklists?.contains { $0.interval != nil } == true }
 
+    /// Version 11 would remove the title and then refuse the record.
+    var hasOwnLists: Bool { checklists?.contains { $0.title != nil } == true }
+
+    /// The lists of the user in the form of a bundled list. Their items are only in the record.
+    var ownLists: [Checklist] {
+        (checklists ?? []).compactMap { record in
+            record.title.map { Checklist(id: record.id, kind: .own, symbol: "list.bullet", title: ["en": $0], note: .init(text: [:], basis: []), groups: []) }
+        }
+    }
+
     func nextCheck(_ id: String, in zone: TimeZone = .current) -> Date? {
         let record = self[checklist: id]
         var calendar = Calendar(identifier: .gregorian)
@@ -131,7 +165,7 @@ extension Household {
     }
 
     func dueChecks(_ lists: [Checklist], at date: Date) -> [Checklist] {
-        lists.filter { list in
+        (lists + ownLists).filter { list in
             !list.isPublic && isDue(list.id, at: date)
         }
     }
@@ -144,19 +178,33 @@ extension Household {
             checklists = records
         }
     }
+
+    /// A plan without records goes back to its earlier version.
+    mutating func removeChecklist(_ id: String) {
+        checklists?.removeAll { $0.id == id }
+        if checklists?.isEmpty == true { checklists = nil }
+    }
 }
 
 @Observable @MainActor
 final class ChecklistStore {
     typealias Marks = [String: [String: ChecklistMark]]
-    static let shared = ChecklistStore()
+    /// The steps of these screens depend on the iPhone and the countries, so they are not in the catalog.
+    static let rehearsal = "rehearsal"
+    static let satellite = "satellite"
+    static let shared = ChecklistStore(old: PublicSettings.store)
+
+    private static let steps = [(PublicSettings.rehearsalSteps, rehearsal), (PublicSettings.satelliteSteps, satellite)]
 
     private(set) var marks: Marks = [:]
     private(set) var damaged = false
     private let file: LocalFile<Marks>
+    private let old: UserDefaults?
 
-    init(folder: URL? = nil) {
+    /// `old` has the steps of the rehearsal and the satellite screen from an earlier version.
+    init(folder: URL? = nil, old: UserDefaults? = nil) {
         file = folder.map { LocalFile(folder: $0) } ?? LocalFile("Checklists")
+        self.old = old
         load()
     }
 
@@ -167,8 +215,19 @@ final class ChecklistStore {
         } catch {
             marks = [:]
             damaged = true
+            return
+        }
+        for (key, list) in Self.steps {
+            guard let steps = old?.stringArray(forKey: key) else { continue }
+            var next = marks
+            // A newer mark wins. The old value stays until the file has the marks.
+            next[list, default: [:]].merge(steps.map { ($0, .done) }) { new, _ in new }
+            guard (try? save(next)) != nil else { continue }
+            old?.removeObject(forKey: key)
         }
     }
+
+    func done(_ list: String) -> Set<String> { Set((marks[list] ?? [:]).filter { $0.value == .done }.keys) }
 
     func set(_ mark: ChecklistMark?, item: String, in list: String) throws {
         if damaged { load() }
@@ -184,6 +243,8 @@ final class ChecklistStore {
         next[list] = nil
         try save(next)
         damaged = false
+        // The steps of an earlier version must not come back after the user clears them.
+        for (key, value) in Self.steps where value == list { old?.removeObject(forKey: key) }
     }
 
     private func save(_ next: Marks) throws {

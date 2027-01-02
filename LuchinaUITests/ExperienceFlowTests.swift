@@ -252,15 +252,15 @@ final class ExperienceFlowTests: XCTestCase {
         capture("Satellite-GE")
         XCTAssertTrue(app.reach(any("satellite.US.messages")))
         XCTAssertTrue(any("satellite.US.messages").label.contains("In the list of Apple"))
-        let step = app.switches["satellite.step.update"].firstMatch
+        let step = app.buttons["checklist.item.satellite.update"].firstMatch
         XCTAssertTrue(app.reach(step))
-        step.switches.firstMatch.tap()
-        XCTAssertEqual(step.value as? String, "1")
+        step.tap()
+        XCTAssertTrue(step.shows("Done"))
         capture("Satellite-steps")
         back()
         tap(any("readiness.satellite"))
         XCTAssertTrue(app.reach(step))
-        XCTAssertEqual(step.value as? String, "1")
+        XCTAssertTrue(step.shows("Done"))
         XCTAssertTrue(app.buttons["public.urgent"].firstMatch.isHittable)
     }
 

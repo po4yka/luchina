@@ -98,7 +98,7 @@ The app accepts 250,000 places at most (`PlaceIndex.countLimit`), because it kee
 
 `--regions` has the same country codes as `regions` in the manifest. Name each country in the area, for example `--regions TH,LA`. The script also writes `roads.json` next to `routes.tar`. Put both files in the package.
 
-The tool is the builder in [pyvalhalla 3.9.3](https://pypi.org/project/pyvalhalla/3.9.3/) (MIT, 26 MB). The script checks its SHA-256 `6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f` and downloads nothing. The tool is not in the app and not in the repository. It works without a network. Andorra takes about 16 seconds and gives 3.1 MB. The same input gives the same file.
+The tool is the builder in [pyvalhalla 3.9.3](https://pypi.org/project/pyvalhalla/3.9.3/) (MIT, 26 MB). The script checks its SHA-256 `6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f` and downloads nothing. The tool is not in the app and not in the repository. It works without a network. Andorra takes about 16 seconds and gives 3.1 MB. Georgia takes about 1.5 minutes and gives 128.7 MB. The same input gives the same file.
 
 The app uses the released binary of valhalla-mobile 0.6.6 (22.4 MB) through the local package [RouteLibrary](../Packages/RouteLibrary/Package.swift). Swift Package Manager checks its SHA-256. The package of that project needs the complete Git history of Valhalla (1.2 GB), so the app does not use it. The binary contains Valhalla 3.9.2. The five changes between 3.9.2 and 3.9.3 do not touch the tile format, and the library compares only the first number of the version.
 
@@ -137,6 +137,20 @@ The list of countries with traffic on the left side is in [Routes.swift](../Luch
 
 Sample routes in Malta and on the Isle of Man were calculated with both sides. Their roads and lengths are the same. With the wrong side, almost each roundabout had the exit number 2. With the left side, the numbers were 1, 2 and 3. Cars followed the one-way streets with both sides, and walks did not change. A test in the app uses the roads of Alderney: a car can use Victoria Street in one direction only.
 
+### Lines that routes must not cross
+
+Some lines on the map are closed to travel, and it can be dangerous to cross them. The roads in OpenStreetMap often continue over such a line. In the first road tiles of Georgia, two walks between towns near Gori went through South Ossetia for 82 km and 108 km.
+
+`LINES` in [build-routes.py](../scripts/build-routes.py) has the relations in OpenStreetMap for these lines, by the country code in `--regions`. The script cuts each road and ferry at the border of the relation and keeps the longest part on one side. The roads on the two sides stay, so a route in the region is possible, but no route goes over the line. The build stops if the file does not contain the complete border.
+
+| Country | Relations |
+| --- | --- |
+| Georgia | 1152717 (South Ossetia), 1152720 (Abkhazia) |
+
+The borders are the ones in OpenStreetMap. The line on the ground can be at a different place and can move. A route can thus go very near to the line, and the app does not show a warning for it. The list tells only where the script cuts the roads. It is not a statement about the status of a territory.
+
+Examine each country with a front line, a closed border or a closed region before you publish its road tiles. In Georgia, 440 trips with random ends near the two lines were calculated on foot and by car. Of these 880 requests, 197 gave a route, and no route crossed a line. This check is not done for the other countries, for example Ukraine, Moldova, Armenia, Azerbaijan and Cyprus.
+
 ### Address data
 
 Use [build-addresses.py](../scripts/build-addresses.py) with the same OpenStreetMap file and the same box or outline as the map:
@@ -154,13 +168,14 @@ The script needs only Python 3. It collects house numbers from points, buildings
 | Isle of Man | 2,232 | 6,720 | 0.2 MB | 2 s |
 | Bremen | 6,307 | 148,215 | 1.3 MB | 4 s |
 | Cyprus | 25,456 | 28,479 | 1.8 MB | 5 s |
+| Georgia | 28,239 | 136,373 | 5.5 MB | 12 s |
 | Synthetic data of the size of Germany | 1,440,000 | 20,160,000 | 167 MB | – |
 
 The last row is not real data. It repeats the structure of Bremen to measure the limits before the format was fixed. The file adds about 3 % to the map of Germany. On a Mac, the file opened in 5 ms. A search for one frequent street name with 12,190 results took 5 ms, and a search for one letter with 499,361 results took 0.18 s. An iPhone can need several times as long. The real file of Germany was not built.
 
 ### Packages that need a new version
 
-No published map has `routes.tar`, `roads.json` or `addresses.sqlite`. Tracks work with all published maps and without a map. Routes, guidance and the address search need a new version of all 32 published maps. For each map, run the commands for the [road tiles](#road-tiles) and the [address data](#address-data) with the OpenStreetMap file of the map, add the three files to its package, increase the version and [sign it](PACKAGES.md#create-a-key-and-sign). Cyprus and Malta need `--regions CY` and `--regions MT`. They are the published countries with traffic on the left side. A new version downloads the complete map again.
+No published map has `routes.tar`, `roads.json` or `addresses.sqlite`. Tracks work with all published maps and without a map. Routes, guidance and the address search need a new version of all 36 published maps. For each map, run the commands for the [road tiles](#road-tiles) and the [address data](#address-data) with the OpenStreetMap file of the map, add the three files to its package, increase the version and [sign it](PACKAGES.md#create-a-key-and-sign). Cyprus and Malta need `--regions CY` and `--regions MT`. They are the published countries with traffic on the left side. A new version downloads the complete map again.
 
 ## Satellite images
 
