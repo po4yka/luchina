@@ -83,8 +83,8 @@ def texts(guide, language):
 
 
 def translation_words(translation):
-    """Return all data of a translation except its markup, its source code and the earlier name of the list of pictures."""
-    return ({path.replace("/illustration/", "/illustrations/0/"): FORMAT["wording"](text) if translations["MARKED_PATH"].fullmatch(path) else text
+    """Return all data of a translation except its markup and its source code."""
+    return ({path: FORMAT["wording"](text) if translations["MARKED_PATH"].fullmatch(path) else text
              for path, text in translation["text"].items()}, translation["phrases"])
 
 

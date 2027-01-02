@@ -557,7 +557,7 @@ class GuideTests(unittest.TestCase):
             images.mkdir(parents=True)
             (images / "cooling.png").write_bytes(b"first")
             image = {"name": "cooling", "label": {"en": "Water", "ru": "Вода"}, "sha256": hashlib.sha256(b"first").hexdigest()}
-            self.guide["steps"][0]["illustration"] = image
+            self.guide["steps"][0]["illustrations"] = [image]
             verifier["check_guide"](self.guide, "burns", Path(folder) / "Resources")
             (images / "cooling.png").write_bytes(b"second")
             with self.assertRaisesRegex(ValueError, "new image cooling"):

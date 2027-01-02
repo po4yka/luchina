@@ -26,16 +26,22 @@ struct PlanBackup {
         let files: [UUID: Data]
         let created: Date?
         var code: RecoveryCode?
+        let fileFormat: Int
+        let planFormat: Int
     }
 
     let file: Data
     let recoveryCode: String
+    let identity: Data
 
     init(_ plan: Household, files: [UUID: Data] = [:], at date: Date = .now) throws {
         let key = SymmetricKey(size: .bits256)
         file = try Self.seal(plan, files: files, key: key, at: date)
+        identity = Self.identity(of: file)
         recoveryCode = key.withUnsafeBytes { Data($0).base64EncodedString() }
     }
+
+    private static func identity(of file: Data) -> Data { Data(SHA256.hash(data: file)) }
 
     @concurrent static func make(_ plan: Household, files: [UUID: Data]) async throws -> PlanBackup { try PlanBackup(plan, files: files) }
 
@@ -61,14 +67,14 @@ struct PlanBackup {
         return file
     }
 
-    static func open(_ data: Data, code: String) throws -> Content {
+    static func open(_ data: Data, code: String, keepsFiles: Bool = true) throws -> Content {
         if let code = RecoveryCode(code) {
-            var content = try open(data, key: code.key)
+            var content = try open(data, key: code.key, keepsFiles: keepsFiles)
             content.code = code
             return content
         }
         guard let bytes = Data(base64Encoded: code.trimmed), bytes.count == 32 else { throw VaultError.corrupted }
-        return try open(data, key: SymmetricKey(data: bytes))
+        return try open(data, key: SymmetricKey(data: bytes), keepsFiles: keepsFiles)
     }
 
     private static func open(_ data: Data, key: SymmetricKey, keepsFiles: Bool = true) throws -> Content {
@@ -104,18 +110,28 @@ struct PlanBackup {
             rest = rest.dropFirst(record.sealedSize)
         }
         guard rest.isEmpty else { throw VaultError.corrupted }
-        return Content(plan: plan, files: files, created: snapshot.created)
+        return Content(plan: plan, files: files, created: snapshot.created,
+                       fileFormat: start == firstHeader ? 1 : 2, planFormat: snapshot.version)
     }
 
     @concurrent static func openCopy(_ data: Data, code: String) async throws -> Content { try open(data, code: code) }
 
-    @concurrent static func read(_ url: URL, code: String) async throws -> Content {
+    @concurrent static func read(_ url: URL, code: String) async throws -> Content { try open(load(url), code: code) }
+
+    @concurrent static func check(_ url: URL, code: String) async throws -> CheckedBackup {
+        let data = try load(url)
+        let content = try open(data, code: code, keepsFiles: false)
+        return CheckedBackup(plan: content.plan, created: content.created, fileFormat: content.fileFormat, planFormat: content.planFormat,
+                             identity: identity(of: data))
+    }
+
+    private static func load(_ url: URL) throws -> Data {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { throw VaultError.corrupted }
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
         guard let data = try handle.read(upToCount: fileLimit + 1) else { throw VaultError.corrupted }
-        return try open(data, code: code)
+        return data
     }
 }

@@ -68,9 +68,8 @@ final class SearchFlowTests: XCTestCase {
             if locale == "ru-GE" || locale == "en-001" {
                 tap(any("guide.choice.5"))
                 tap(any("guide.link.walkie-talkies"))
-                let instruction = any("guide.instruction")
-                XCTAssertTrue(instruction.appears(), locale)
-                XCTAssertTrue(instruction.label.contains("446"), instruction.label)
+                let instruction = app.step(saying: "446")
+                XCTAssertTrue(instruction.appears(), any("guide.instruction").label)
                 XCTAssertEqual(instruction.label.contains("В Грузии"), locale == "ru-GE")
                 capture("Walkie-talkies " + locale)
                 app.navigationBars.buttons.firstMatch.tap()
@@ -172,8 +171,7 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.after-drowning"))
         tap(any("guide.choice.6"))
         tap(any("guide.link.cpr-child.7"))
-        XCTAssertTrue(any("guide.instruction").appears())
-        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        XCTAssertTrue(app.step(saying: "Step 7 of").appears(), any("guide.instruction").label)
         XCTAssertFalse(any("guide.call").exists)
         capture("Child compressions")
     }
@@ -372,11 +370,10 @@ final class SearchFlowTests: XCTestCase {
         tap(any("guide.unsafe-cans"))
         let original = any("guide.instruction").label
         tap(any("guide.link.botulism"))
-        XCTAssertTrue(any("guide.instruction").appears())
-        XCTAssertNotEqual(any("guide.instruction").label, original)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "identifier == 'guide.instruction' AND label != %@", original)).firstMatch.appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(any("guide.link.botulism").appears())
-        XCTAssertEqual(any("guide.instruction").label, original)
+        XCTAssertTrue(app.step(saying: original).appears(), any("guide.instruction").label)
     }
 
     func testCrisisGuideQuickCloseWithLargeText() {
@@ -756,8 +753,7 @@ extension SearchFlowTests {
         tap(any("guide.choice.6"))
         tap(any("guide.links"))
         tap(any("guide.link.cpr-child.7"))
-        XCTAssertTrue(any("guide.instruction").appears())
-        XCTAssertTrue(any("guide.instruction").label.contains("7"))
+        XCTAssertTrue(app.step(saying: "Шаг 7 из").appears(), any("guide.instruction").label)
         capture("Child compressions after rescue")
     }
 }

@@ -291,7 +291,7 @@ final class ExperienceFlowTests: XCTestCase {
         back()
         tap(any("now.guide.power-cut"))
         tap(any("guide.link.medical-devices-without-power"))
-        XCTAssertTrue(any("guide.instruction").label.contains("life depends"))
+        XCTAssertTrue(app.step(saying: "life depends").appears())
         back()
         XCTAssertTrue(any("guide.link.medical-devices-without-power").appears())
     }

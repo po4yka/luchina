@@ -323,7 +323,8 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         session.lock()
         let after = try store(writable: true)
         #expect(try after.read() == before && own.open(after.file(own.id)).isEmpty == false)
-        let short = PlanBackup.Content(plan: content.plan, files: [:], created: content.created, code: content.code)
+        let short = PlanBackup.Content(plan: content.plan, files: [:], created: content.created, code: content.code,
+                                         fileFormat: content.fileFormat, planFormat: content.planFormat)
         await first.unlock(english) { _ in try store(writable: true) }
         #expect(!first.restore(short) && first.household == before)
     }
@@ -450,7 +451,7 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         let backup = try PlanBackup(#require(family.ben.household))
         let opened = try PlanBackup.open(backup.file, code: backup.recoveryCode).plan
         #expect(opened.recovery == nil && opened.exchange == nil)
-        #expect(family.ben.restore(PlanBackup.Content(plan: opened, files: [:], created: nil)))
+        #expect(family.ben.restore(PlanBackup.Content(plan: opened, files: [:], created: nil, fileFormat: 2, planFormat: 8)))
         #expect(family.kept != nil && family.ben.household?.recovery?.accepts.isEmpty == true)
     }
 }

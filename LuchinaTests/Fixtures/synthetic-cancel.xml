@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic test data. The Finnish Meteorological Institute did not publish this message. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="en-GB">
+  <title>Finnish Meteorological Institute warnings</title>
+  <link rel="alternate" type="application/atom+xml" href="https://alerts.fmi.fi/cap/feed/atom_fi-FI.xml" hreflang="fi-FI" />
+  <link rel="alternate" type="application/atom+xml" href="https://alerts.fmi.fi/cap/feed/atom_sv-FI.xml" hreflang="sv-FI" />
+  <link rel="related" href="https://en.ilmatieteenlaitos.fi/warnings" hreflang="en-GB" />
+  <link rel="self" href="https://alerts.fmi.fi/cap/feed/atom_en-GB.xml" />
+  <author>
+    <name>Finnish Meteorological Institute</name>
+    <uri>https://en.ilmatieteenlaitos.fi/</uri>
+    <email>cap@fmi.fi</email>
+  </author>
+  <subtitle>Finnish Meteorological Institute open data (CAP) warnings in effect for the next 0-5 days</subtitle>
+  <id>https://alerts.fmi.fi/cap/feed/atom_en-GB.xml</id>
+  <rights>Copyright Finnish Meteorological Institute. Licensed under Creative Commons BY 4.0</rights>
+  <updated>2027-01-02T12:00:00Z</updated>
+  <dc:rights>Copyright Finnish Meteorological Institute. Licensed under Creative Commons BY 4.0</dc:rights>
+  <entry>
+    <title>Yellow wind warning for sea area: Gulf of Finland, Sat 21.00 - Sun 4.00</title>
+    <link type="application/cap+xml" href="https://alerts.fmi.fi/cap/2027/01-02/12-00-00Z/2.49.0.1.246.0.0.2027.999999.197608694825499846660076312754439274698.xml" />
+    <category term="MET" />
+    <author>
+      <name>Finnish Meteorological Institute</name>
+      <uri>https://en.ilmatieteenlaitos.fi/</uri>
+      <email>cap@fmi.fi</email>
+    </author>
+    <id>urn:oid:2.49.0.1.246.0.0.2027.999999.197608694825499846660076312754439274698</id>
+    <updated>2027-01-02T12:00:00Z</updated>
+    <published>2027-01-02T12:00:00Z</published>
+    <content type="text/xml">
+      <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+        <identifier>urn:oid:2.49.0.1.246.0.0.2027.999999.197608694825499846660076312754439274698</identifier>
+        <sender>urn:oid:2.49.0.0.246.0</sender>
+        <sent>2027-01-02T14:00:00+02:00</sent>
+        <status>Actual</status>
+        <msgType>Cancel</msgType>
+        <scope>Public</scope>
+        <code>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</code>
+        <code>profile:cap:https://git.smhi.se/metcoop/metcoop-cap-profile/blob/version-1.0/metcoop-cap-profile.md</code>
+        <references>urn:oid:2.49.0.0.246.0,urn:oid:2.49.0.1.246.0.0.2027.119464.197608694825499846660076312754439274698,2027-01-02T11:11:04+02:00</references>
+        <info>
+          <language>fi-FI</language>
+          <category>Met</category>
+          <event>Tuulivaroitus merelle</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-02T21:00:00+02:00</onset>
+          <expires>2027-01-03T04:00:00+02:00</expires>
+          <senderName>Ilmatieteen laitos</senderName>
+          <headline>Keltainen tuulivaroitus merelle: Suomenlahti, la 21.00 - su 4.00</headline>
+          <description>Kovan tuulen varoitus: Itätuulta illalla ja yöllä 14 m/s.</description>
+          <web>https://www.ilmatieteenlaitos.fi/varoitukset</web>
+          <contact>https://www.ilmatieteenlaitos.fi/yhteystiedot</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>90</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>30</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Mahdollisesti vaarallinen huviveneille.</value>
+          </parameter>
+          <area>
+            <areaDesc>Suomenlahden länsiosa</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Suomenlahden itäosa</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>sv-FI</language>
+          <category>Met</category>
+          <event>Vindvarning för havsområden</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-02T21:00:00+02:00</onset>
+          <expires>2027-01-03T04:00:00+02:00</expires>
+          <senderName>Meteorologiska institutet</senderName>
+          <headline>Gul vind varning för sjöområden: Finska viken, lö 21.00 - sö 4.00</headline>
+          <description>Varning för hård vind: På kvällen och natten ostlig vind 14 m/s.</description>
+          <web>https://sv.ilmatieteenlaitos.fi/varningar</web>
+          <contact>https://sv.ilmatieteenlaitos.fi/kontaktuppgifter</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>90</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>30</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Möjligtvis farligt för fritidsbåtar.</value>
+          </parameter>
+          <area>
+            <areaDesc>Västra Finska viken</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Östra Finska viken</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+        <info>
+          <language>en-GB</language>
+          <category>Met</category>
+          <event>Wind warning for sea areas</event>
+          <urgency>Future</urgency>
+          <severity>Moderate</severity>
+          <certainty>Possible</certainty>
+          <eventCode>
+            <valueName>profile:cap:https://alerts.fmi.fi/cap/profile/v1.1.0</valueName>
+            <value>seaWind</value>
+          </eventCode>
+          <onset>2027-01-02T21:00:00+02:00</onset>
+          <expires>2027-01-03T04:00:00+02:00</expires>
+          <senderName>Finnish Meteorological Institute</senderName>
+          <headline>Yellow wind warning for sea area: Gulf of Finland, Sat 21.00 - Sun 4.00</headline>
+          <description>Wind warning for sea areas: East near gale 14 m/s in the evening and by night.</description>
+          <web>https://en.ilmatieteenlaitos.fi/warnings</web>
+          <contact>https://en.ilmatieteenlaitos.fi/contact-information</contact>
+          <parameter>
+            <valueName>windIntensity</valueName>
+            <value>14</value>
+          </parameter>
+          <parameter>
+            <valueName>windIntensityUom</valueName>
+            <value>m/s</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirection</valueName>
+            <value>90</value>
+          </parameter>
+          <parameter>
+            <valueName>windDirectionUom</valueName>
+            <value>°</value>
+          </parameter>
+          <parameter>
+            <valueName>color</valueName>
+            <value>yellow</value>
+          </parameter>
+          <parameter>
+            <valueName>probability</valueName>
+            <value>30</value>
+          </parameter>
+          <parameter>
+            <valueName>probabilityUom</valueName>
+            <value>%</value>
+          </parameter>
+          <parameter>
+            <valueName>typicalImpacts</valueName>
+            <value>Possibly dangerous for recreational crafts and small boats.</value>
+          </parameter>
+          <area>
+            <areaDesc>Western Gulf of Finland</areaDesc>
+            <polygon>60.295092,26.002817 59.62197,26.002817 59.605558,25.929505 60.295092,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5W</value>
+            </geocode>
+          </area>
+          <area>
+            <areaDesc>Eastern Gulf of Finland</areaDesc>
+            <polygon>59.62197,26.002817 60.295092,26.002817 60.298265,26.006662 59.62197,26.002817</polygon>
+            <geocode>
+              <valueName>METAREA</valueName>
+              <value>B5E</value>
+            </geocode>
+          </area>
+        </info>
+      </alert>
+    </content>
+    <summary type="text">Wind warning for sea areas: East near gale 14 m/s in the evening and by night.</summary>
+  </entry>
+</feed>
