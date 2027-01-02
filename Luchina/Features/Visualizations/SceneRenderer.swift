@@ -816,13 +816,17 @@ extension VisualScene {
     nonisolated static let variant = ProcessInfo.processInfo.environment["SCENE_VARIANT"] ?? "full"
     private static let meter = Logger(subsystem: "scene.meter", category: "frames")
     private var meterLife: EventSubscription?
-    private var frames = 0, span = 0.0, longest = 0.0, total = 0.0
-    private func measure(_ delta: Double) {
-        frames += 1; span += delta; total += delta; longest = max(longest, delta)
-        guard span >= 1 else { return }
-        let fps = Int(Double(frames) / span), worst = Int(longest * 1000)
-        if fps < 30 || worst > 300 { Self.meter.notice("METER slow \(String(describing: self.scene), privacy: .public) t=\(Int(self.total), privacy: .public) fps=\(fps, privacy: .public) longest_ms=\(worst, privacy: .public)") }
-        frames = 0; span = 0; longest = 0
+    private var waiting: [ModelEntity] = []
+    private var begun = 0.0, last = 0.0, first = 0.0, stall = 0.0, longest = 0.0, told = false
+    private func measure() {
+        let now = CACurrentMediaTime(), gap = now - last
+        for _ in 0 ..< min(4, waiting.count) { surface.root.addChild(waiting.removeLast()) }
+        if first == 0 { first = now - begun }
+        if gap > 0.15 { stall += gap }
+        longest = max(longest, gap); last = now
+        guard now - begun > 8, !told else { return }
+        told = true
+        Self.meter.notice("METER sum \(Self.variant, privacy: .public) \(String(describing: self.scene), privacy: .public) first_ms=\(Int(self.first * 1000), privacy: .public) stall_ms=\(Int(self.stall * 1000), privacy: .public) longest_ms=\(Int(self.longest * 1000), privacy: .public)")
     }
     private let camera = Entity()
     private let model = Entity()
@@ -855,9 +859,14 @@ extension VisualScene {
 
     init(_ scene: VisualScene) async throws {
         self.scene = scene
+        let t0 = CACurrentMediaTime()
+        if Self.variant != "noibl" && Self.variant != "empty" {
         let studio = try await SceneStudio.light()
         model.components.set(ImageBasedLightComponent(source: .single(studio)))
         model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: model))
+        }
+        let t1 = CACurrentMediaTime()
+        defer { Self.meter.notice("METER made \(Self.variant, privacy: .public) light_ms=\(Int((t1 - t0) * 1000), privacy: .public) rest_ms=\(Int((CACurrentMediaTime() - t1) * 1000), privacy: .public)") }
         layout = SceneLayout(scene)
         pose = scene.drawing(at: 0)
         var meshes = SceneMeshes()
@@ -911,10 +920,13 @@ extension VisualScene {
         for light in Self.lights(at: layout.bounds.center, size: simd_length(layout.bounds.extents),
                                  side: scene.story?.mirror == true ? -1 : 1) { content.add(light) }
         content.add(camera)
-        content.add(model)
+        if Self.variant != "empty" { content.add(model) }
+        if Self.variant == "one" { for (i, node) in surface.nodes.enumerated() where i != 3 { node.removeFromParent() } }
+        if Self.variant == "gradual" { waiting = surface.nodes.reversed(); for node in waiting { node.removeFromParent() } }
+        begun = CACurrentMediaTime(); last = begun
         Self.meter.notice("METER start \(String(describing: self.scene), privacy: .public)")
-        meterLife = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in
-            MainActor.assumeIsolated { self?.measure(event.deltaTime) }
+        meterLife = content.subscribe(to: SceneEvents.Update.self) { [weak self] _ in
+            MainActor.assumeIsolated { self?.measure() }
         }
         guard scene.story != nil else { return }
         life = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in

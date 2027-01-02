@@ -185,6 +185,7 @@ extension SceneTint {
         let tint = UIColor(red: color.x, green: color.y, blue: color.z, alpha: 1)
         var surface = PhysicallyBasedMaterial()
         surface.roughness = 0.53
+        if SceneRenderer.variant == "plain" { surface.baseColor = .init(tint: tint); return surface }
         var texture: TextureResource?
         switch self {
         case .silver, .brass, .aluminum:

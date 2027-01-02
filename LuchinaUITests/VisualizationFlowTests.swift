@@ -509,6 +509,17 @@ import XCTest
         XCTAssertTrue(next.isHittable)
     }
 
+    // DIAGNOSTIC. Not for main.
+    func testFirstSceneCost() {
+        for variant in (ProcessInfo.processInfo.environment["SCENE_VARIANTS"] ?? "full").split(separator: ",") {
+            app.launchEnvironment["SCENE_VARIANT"] = String(variant)
+            launch("en-GE")
+            openGuide("share-status", search: "share your status")
+            tap("scene.disclosure")
+            _ = XCTWaiter.wait(for: [expectation(description: "frames")], timeout: 11)
+        }
+    }
+
     func testEachStepOpensItsOwnPausedModel() {
         // DIAGNOSTIC. Not for main.
         let environment = ProcessInfo.processInfo.environment
