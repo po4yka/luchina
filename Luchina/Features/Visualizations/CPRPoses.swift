@@ -334,11 +334,11 @@ enum CPRStories {
         }
         story.reach(1.6, hold: 0.1, leave: (.zero, [0, 0.12, 0]), arrive: P.overChestToHead) {
             $0.people[1].pose = ChildPoses.hold(P.resting, .adult, knees: -0.36, over: P.tilted)
+            $0.point = mouth
             $0.focus = airway(.adultCall)
         }
         story.go(0.8, hold: 1.9, "Gently tilt the head back and lift the chin.") {
             $0.people[1].pose = ChildPoses.hold(P.tilted, .adult, knees: -0.36)
-            $0.point = mouth
             $0.people[0].pose = P.patient(back: 0.42)
         }
         story.go(1.4, hold: 0.1) { $0.people[1].pose = listen }
@@ -425,12 +425,12 @@ enum CPRStories {
             $0.people[1].pose = breath.hold
             P.holdHead(&$0.people[1].pose, P.resting, pinch: false)
             $0.people[1].expression = .attention
+            $0.point = mouth
             $0.focus = airway(.adultBreaths)
         }
         story.go(0.6, hold: 3.5, "Slow demonstration. Gently tilt the head back and lift the chin.") {
             $0.people[0].pose = P.patient(back: 0.42)
             $0.people[1].pose = breath.hold
-            $0.point = mouth
         }
         story.go(1, hold: 4.7, "Pinch the soft part of the nose. Take a breath. Seal your lips around the mouth of the person.") {
             $0.people[1].pose = breath.blow

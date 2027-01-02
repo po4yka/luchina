@@ -475,12 +475,12 @@ enum ChildStories {
         story.reach(1, hold: 0.05, leave: ([0, 0.12, 0], [0, 0.20, 0]), arrive: P.overChestToHead) {
             $0.people[1].pose = C.hold(C.childRests, C.childFace, knees: -0.32, over: C.childTilted)
             $0.people[1].expression = .attention
+            $0.point = mouth
             $0.focus = head(.childCycle, mouth)
         }
         story.go(0.55, hold: 3, "Slow demonstration. Tilt the head and lift the chin again.") {
             $0.people[0].pose = tilted
             $0.people[1].pose = C.childBreath.hold
-            $0.point = mouth
         }
         blow(&story, C.childBreath, mouth, C.chest)
         blow(&story, C.childBreath, mouth, C.chest, last: "Give 2 breaths.", hold: 0.4)
