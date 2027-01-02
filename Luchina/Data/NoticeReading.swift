@@ -14,6 +14,7 @@ struct NoticeReading: Codable, Equatable, Sendable {
     var language: String
     var target: String?
     var translations: [String?]?
+    var traces: [TranslationTrace?]?
 
     var blocks: [NoticeBlock] { pages.flatMap(\.blocks) }
     var searchText: String { (pages.map(\.text) + (translations ?? []).compactMap(\.self)).joined(separator: "\n") }
@@ -21,8 +22,10 @@ struct NoticeReading: Codable, Equatable, Sendable {
     func valid(for count: Int) -> Bool {
         guard pages.count == count, (1 ... Self.limit).contains(count), language.utf8.count <= 32,
               (target?.utf8.count ?? 0) <= 32, (translations == nil) == (target == nil),
+              traces == nil || (translations != nil && traces?.count == blocks.count),
               translations == nil || translations?.count == blocks.count else { return false }
-        return blocks.count <= 4000 && searchText.utf8.count <= 1 << 20 && blocks.allSatisfy { !$0.lines.isEmpty && !$0.text.trimmed.isEmpty }
+        let extra = traces?.reduce(0) { $0 + ($1?.intermediate?.utf8.count ?? 0) } ?? 0
+        return blocks.count <= 4000 && searchText.utf8.count + extra <= 1 << 20 && blocks.allSatisfy { !$0.lines.isEmpty && !$0.text.trimmed.isEmpty }
     }
 
     func range(_ index: Int) -> Range<Int> {
