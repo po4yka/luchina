@@ -345,6 +345,12 @@ fn site(scheme: Option<&str>, rest: &str, official: &[String]) -> Option<LinkSit
     })
 }
 
+fn other_scheme(token: &str) -> Option<String> {
+    let (scheme, rest) = split_scheme(token)?;
+    let other = scheme != "http" && scheme != "https" && !scheme.contains('.');
+    (other && scheme.len() <= 32 && !rest.trim().is_empty()).then_some(scheme)
+}
+
 fn read(token: &str, official: &[String]) -> Option<LinkFinding> {
     if let Some((scheme, rest)) = split_scheme(token)
         && (scheme == "http" || scheme == "https")
@@ -356,15 +362,25 @@ fn read(token: &str, official: &[String]) -> Option<LinkFinding> {
             },
         });
     }
-    if let Some(site) = site(None, token, official) {
-        return Some(LinkFinding::Site { site });
+    if other_scheme(token).is_some() {
+        return None;
     }
-    let lower = token.to_ascii_lowercase();
-    let start = [lower.find("http://"), lower.find("https://")]
-        .into_iter()
-        .flatten()
-        .min()?;
-    read(&token[start..], official)
+    site(None, token, official).map(|site| LinkFinding::Site { site })
+}
+
+fn joined_lines(text: &str, official: &[String]) -> Option<LinkFinding> {
+    let breaks = ['\t', '\r', '\n'];
+    if !text.contains(breaks) || text.contains(' ') {
+        return None;
+    }
+    let joined = text.replace(breaks, "");
+    let (scheme, rest) = split_scheme(&joined)?;
+    if scheme != "http" && scheme != "https" {
+        return None;
+    }
+    site(Some(&scheme), rest, official)
+        .filter(|site| site.domain.is_none() || is_known(&site.ascii_host))
+        .map(|site| LinkFinding::Site { site })
 }
 
 #[uniffi::export]
@@ -372,33 +388,50 @@ pub fn inspect_links(text: &str, official: &[String]) -> Vec<LinkFinding> {
     if text.len() > MAX_TEXT {
         return vec![LinkFinding::TooLong];
     }
+    let text = text.trim();
     let mut findings = Vec::new();
-    for token in text.split(|c: char| c.is_whitespace() || c.is_control()) {
+    let first = text.split_whitespace().next().unwrap_or_default();
+    if let Some(scheme) = other_scheme(first) {
+        findings.push(LinkFinding::OtherKind { scheme });
+    }
+    findings.extend(joined_lines(text, official));
+    for token in
+        text.split(|c: char| c.is_whitespace() || c.is_control() || "<>\"«»“”`".contains(c))
+    {
         let token = token
-            .trim_start_matches(|c| "<([{\"'«“„‘".contains(c))
-            .trim_end_matches(|c| ">)}\"'»”’,;!?.…".contains(c));
+            .trim_start_matches(|c| "([{'„‘".contains(c))
+            .trim_end_matches(|c| ")}'’,;!?.…".contains(c));
         let token = if token.contains('[') {
             token
         } else {
             token.trim_end_matches(']')
         };
-        let Some(finding) = read(token, official) else {
-            continue;
-        };
-        if findings.contains(&finding) {
-            continue;
+        let lower = token.to_ascii_lowercase();
+        let inner = lower
+            .match_indices("http")
+            .map(|(index, _)| index)
+            .filter(|index| {
+                *index > 0
+                    && ["http://", "https://"]
+                        .iter()
+                        .any(|start| lower[*index..].starts_with(start))
+            });
+        for start in std::iter::once(0).chain(inner) {
+            let Some(finding) = read(&token[start..], official) else {
+                continue;
+            };
+            if findings.contains(&finding) {
+                continue;
+            }
+            if findings.len() == MAX_LINKS {
+                findings.push(LinkFinding::MoreLinks);
+                return findings;
+            }
+            findings.push(finding);
         }
-        if findings.len() == MAX_LINKS {
-            findings.push(LinkFinding::MoreLinks);
-            break;
-        }
-        findings.push(finding);
     }
     if findings.is_empty()
-        && let Some((scheme, rest)) = split_scheme(text.trim())
-        && !rest.trim().is_empty()
-        && !scheme.contains('.')
-        && scheme.len() <= 32
+        && let Some(scheme) = other_scheme(text)
     {
         findings.push(LinkFinding::OtherKind { scheme });
     }
@@ -683,6 +716,53 @@ mod tests {
             "https://%ff.com",
         ] {
             broken(text);
+        }
+    }
+
+    fn hosts(text: &str) -> Vec<String> {
+        inspect_links(text, &official())
+            .into_iter()
+            .map(|finding| match finding {
+                LinkFinding::Site { site } => site.host,
+                LinkFinding::OtherKind { scheme } => scheme + ":",
+                other => panic!("{text}: {other:?}"),
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_second_address_is_never_hidden() {
+        for (text, expected) in [
+            (
+                "https://112.gov.ge\n.evil.com/",
+                vec!["112.gov.ge.evil.com", "112.gov.ge"],
+            ),
+            (
+                "https://112.gov.ge\t@evil.com",
+                vec!["evil.com", "112.gov.ge"],
+            ),
+            ("ht\ntps://evil.com", vec!["evil.com"]),
+            ("https://112.gov.ge\nСпасибо", vec!["112.gov.ge"]),
+            (
+                "https://good.com/<https://evil.com>",
+                vec!["good.com", "evil.com"],
+            ),
+            (
+                "https://good.com/,HTTPS://evil.com",
+                vec!["good.com", "evil.com"],
+            ),
+            (
+                "intent://pay#https://112.gov.ge/",
+                vec!["intent:", "112.gov.ge"],
+            ),
+            (
+                "SMSTO:+995:Open https://evil.com",
+                vec!["smsto:", "evil.com"],
+            ),
+            ("mailto:a@example.com?subject=x", vec!["mailto:"]),
+            ("Link: https://evil.com", vec!["evil.com"]),
+        ] {
+            assert_eq!(hosts(text), expected, "{text}");
         }
     }
 
