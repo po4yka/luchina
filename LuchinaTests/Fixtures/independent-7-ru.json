@@ -1,0 +1,803 @@
+[
+ {
+  "q": "сын навернулся с велика рулем прям в живот, теперь белый весь и живот как доска",
+  "kind": "urgent",
+  "expected": "guide:abdominal-injury|guide:internal-bleeding",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "корова лягнула деда под ребра час назад, его шатает и холодный пот",
+  "kind": "urgent",
+  "expected": "guide:abdominal-injury|guide:internal-bleeding",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "на регби прилетело коленом в пузо, сначала норм а щас темнеет в глазах и тошнит, болит все сильнее",
+  "kind": "urgent",
+  "expected": "guide:abdominal-injury|guide:internal-bleeding",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "дочка неделю пьет как лошадь и бегает писать, похудела, сегодня рвет и дышит шумно, изо рта ацетоном",
+  "kind": "urgent",
+  "expected": "guide:ketoacidosis",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "помпа инсулиновая отвалилась ночью, сахар 24, кетоны высокие, меня выворачивает",
+  "kind": "urgent",
+  "expected": "guide:ketoacidosis",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "Сосед по общежитию диабетик, колоть инсулин перестал из-за денег. Сонный, дышит глубоко и часто, пахнет как от гнилых яблок",
+  "kind": "urgent",
+  "expected": "guide:ketoacidosis",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "кротом для труб плеснула на руку, кожа скользкая как мыло и жжет",
+  "kind": "urgent",
+  "expected": "guide:chemical-burn|guide:chemical-exposure",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "напарнику электролит из аккумулятора вылился на штаны, орет что ноги горят",
+  "kind": "urgent",
+  "expected": "guide:chemical-burn|guide:chemical-exposure",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "Внучок схватил средство для чистки духовки, вся ладошка красная и пузыри пошли",
+  "kind": "urgent",
+  "expected": "guide:chemical-burn|guide:chemical-exposure",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "родители забрали паспорт и в субботу везут меня на родину, там уже жених какой то, я не хочу",
+  "kind": "urgent",
+  "expected": "guide:forced-marriage|guide:forced-travel",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "подружке 16, её завтра самолётом к тётке отправляют а на деле свадьба, она плачет и просит помочь",
+  "kind": "urgent",
+  "expected": "guide:forced-marriage|guide:forced-travel",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "дядя сказал или выхожу за его знакомого или я опозорила семью и мне не жить",
+  "kind": "urgent",
+  "expected": "guide:forced-marriage",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "мужик в подъезде пьяный орет и лупит ногами по почтовым ящикам а мне мимо него домой",
+  "kind": "urgent",
+  "expected": "guide:aggressive-person|guide:threat-now",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "в электричке какой то неадекват бутылкой машет, к людям цепляется, сел напротив меня",
+  "kind": "urgent",
+  "expected": "guide:aggressive-person|guide:threat-now",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "Клиент у кассы разбушевался, швыряет товар и идёт на меня, я одна в магазине",
+  "kind": "urgent",
+  "expected": "guide:aggressive-person|guide:threat-now",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "иду с работы, за мной от метро один и тот же тип, я перешла дорогу и он перешел",
+  "kind": "urgent",
+  "expected": "guide:being-followed",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "мне 12 какойто дядя идет за мной от школы уже третий двор что делать",
+  "kind": "urgent",
+  "expected": "guide:being-followed",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "Свернула в аптеку, а тот в серой куртке встал у входа и ждёт. До этого два квартала шёл следом",
+  "kind": "urgent",
+  "expected": "guide:being-followed",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "домкрат соскочил, батя под машиной, ногу прижало порогом",
+  "kind": "urgent",
+  "expected": "guide:crush-injury",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "шкаф упал на бабулю и лежит у нее на бедре, поднять один не могу, минут двадцать уже",
+  "kind": "urgent",
+  "expected": "guide:crush-injury",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "руку зажало бетонной плитой на стройке, пальцев не чувствую",
+  "kind": "urgent",
+  "expected": "guide:crush-injury",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "муж свалился с катера пока я рулила, вижу только голову в волнах",
+  "kind": "urgent",
+  "expected": "guide:man-overboard",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "яхта идет под парусом, матроса смыло за борт, как к нему вернуться",
+  "kind": "urgent",
+  "expected": "guide:man-overboard",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "Плыли на резинке на рыбалку, кум встал и кувыркнулся в воду, без жилета, сапоги тянут вниз",
+  "kind": "urgent",
+  "expected": "guide:man-overboard",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "звонит следователь говорит сними номер в гостинице, никому не говори и сиди там на видеосвязи",
+  "kind": "urgent",
+  "expected": "guide:virtual-kidnapping",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "якобы из посольства, велят студентке уехать из общаги, отключить телефон для родителей и сфоткаться связанной",
+  "kind": "urgent",
+  "expected": "guide:virtual-kidnapping",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "майор фсб по телефону приказал маме запереться на даче и не отвечать родне, она уже собирает сумку",
+  "kind": "urgent",
+  "expected": "guide:virtual-kidnapping",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "телефон раздулся, крышку выперло и он горячий как утюг",
+  "kind": "urgent",
+  "expected": "guide:battery-warning",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "самокат на зарядке в коридоре шипит и чем то сладким воняет",
+  "kind": "urgent",
+  "expected": "guide:battery-warning|guide:battery-fire",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "пауэрбанк в рюкзаке вспух подушкой и греется сам по себе, я в автобусе еду",
+  "kind": "urgent",
+  "expected": "guide:battery-warning",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "заехали в лужу под мостом а там глубоко, заглохли, вода уже по коврикам",
+  "kind": "urgent",
+  "expected": "guide:car-in-flood",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "слетели с моста в реку, машина носом уходит под воду, двери не открыть",
+  "kind": "urgent",
+  "expected": "guide:sinking-car",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "улицу топит ливнем, нас в ниве с детьми начинает сносить течением",
+  "kind": "urgent",
+  "expected": "guide:car-in-flood|guide:sinking-car",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "мыла унитаз, налила доместос а сверху утенок, теперь кашляю и глаза режет",
+  "kind": "urgent",
+  "expected": "guide:chemical-indoors",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "Уборщица в школьном туалете что-то с чем-то слила, вонь хлоркой на весь этаж, дети кашляют",
+  "kind": "urgent",
+  "expected": "guide:chemical-indoors",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "в подсобке опрокинули канистру растворителя, окон нету, голова поплыла у обоих",
+  "kind": "urgent",
+  "expected": "guide:chemical-indoors",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "стою посреди пруда и подо мной затрещало, трещины от ног пошли",
+  "kind": "urgent",
+  "expected": "guide:cracking-ice",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "лед прогибается и вода выступает сверху, до берега метров сорок, я с ящиком и буром",
+  "kind": "urgent",
+  "expected": "guide:cracking-ice",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "срезали с другом через речку а под ногами хрустит и проседает, бежать или лечь??",
+  "kind": "urgent",
+  "expected": "guide:cracking-ice",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "ушли гулять по косе, вернуться не можем, море залило проход и прибывает",
+  "kind": "urgent",
+  "expected": "guide:cut-off-by-tide",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "сидим с детьми под скалами на пляже, вода дошла до обрыва с двух сторон",
+  "kind": "urgent",
+  "expected": "guide:cut-off-by-tide",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "Собирала ракушки на отмели, оглянулась - кругом вода, островок всё меньше",
+  "kind": "urgent",
+  "expected": "guide:cut-off-by-tide",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "дедушка с альцгеймером вышел за хлебом и нет третий час",
+  "kind": "urgent",
+  "expected": "guide:dementia-missing|guide:missing-vulnerable-adult",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "мама все забывает, дверь нараспашку, тапки на месте нет ни ее ни пальто, на улице минус",
+  "kind": "urgent",
+  "expected": "guide:dementia-missing|guide:missing-vulnerable-adult",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "из пансионата позвонили, тётя 84 года ушла с прогулки, своего адреса она не помнит",
+  "kind": "urgent",
+  "expected": "guide:dementia-missing|guide:missing-vulnerable-adult",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "дом сложился после взрыва газа, изпод плит кто то стучит",
+  "kind": "urgent",
+  "expected": "guide:rubble-witness",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "слышу как женщина стонет под обломками крыши, нас тут трое, можно самим копать?",
+  "kind": "urgent",
+  "expected": "guide:rubble-witness",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "рухнул старый склад, пацаны там лазили, оттуда крик глухой",
+  "kind": "urgent",
+  "expected": "guide:rubble-witness",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "плечо вылетело на турнике, торчит бугром, рукой не двинуть",
+  "kind": "urgent",
+  "expected": "guide:dislocation",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "у жены коленная чашечка съехала вбок, нога согнута и не разгибается",
+  "kind": "urgent",
+  "expected": "guide:dislocation",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "отец поскользнулся на крыльце, встать на ногу не может, она вывернута и как будто короче",
+  "kind": "urgent",
+  "expected": "guide:dislocation",
+  "features": [
+   "subject 17",
+   "doubt"
+  ]
+ },
+ {
+  "q": "от пульта крышка открыта, круглой батарейки нету, малой слюни пускает и кашу не ест",
+  "kind": "urgent",
+  "expected": "guide:swallowed-battery-magnet",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "дочь 4 года говорит съела магнитик из конструктора, может и два",
+  "kind": "urgent",
+  "expected": "guide:swallowed-battery-magnet",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "годовалый играл с поющей открыткой, таблетка-батарейка пропала, вроде веселый, ждать?",
+  "kind": "urgent",
+  "expected": "guide:swallowed-battery-magnet",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "стукнулась животом об угол стола вчера, даже синяка нет, как тренировать пресс дальше",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "как правильно группироваться при падении в волейболе чтоб не отбить живот, хочу научиться",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "какой удар в корпус в боксе считается запрещенным по правилам",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "чем снять лак если ацетон закончился",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "доклад по биологии про инсулин, кто его открыл",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "печенье без сахара для бабушки диабетика, она здорова и просит к чаю",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "какие перчатки купить для работы с чистящими средствами",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "жидкое мыло пролила на руку, надо ли смывать или можно просто вытереть",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "почему щелочь мылкая на ощупь, задали по химии",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "сестра выходит замуж в италии по большой любви, что подарить молодоженам",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "Какие документы нужны, чтобы расписаться на Кипре? Мы с женихом давно мечтали",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "прабабку сосватали в 17 а прожили душа в душу 60 лет, как записать семейную историю",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "как называется фильм где мужик в пробке психанул и пошел громить город",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "новый сосед громко поет в душе, как с ним познакомиться",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "тренинг для продавцов как вежливо говорить с недовольным покупателем",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "за мной по парку увязался голубь, смешно, чем их кормят",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "кто то подписался на мой канал про вязание, как посмотреть кто",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "игра где надо незаметно идти за персонажем по городу, стелс какой нибудь посоветуйте",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "как передвинуть тяжелый шкаф одному и не поцарапать ламинат",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "чем придавить капусту при засолке если гнета нет",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "как нарисовать колено и локоть чтоб сустав выглядел правдоподобно, учусь рисовать людей",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "морская болезнь на пароме, едем в июле, какие места в каюте лучше",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "уронил кепку с катера в озеро, жалко, где такую же найти",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "во сколько лет можно сдать на права на лодку",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "позвонили из поликлиники напомнить про плановый осмотр, как перенести запись",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "как оформить удаленку на неделю, хочу пожить на даче в тишине",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "батарейка в часах села, какая нужна для касио",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "телефон быстро разряжается на морозе, дома снова нормально, это всегда так?",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "куда сдать старые пальчиковые батарейки в Казани",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "как отмыть машину после осенних луж и грязи",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "В каком кино Бонд ездит на машине под водой?",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "чем помыть окна без разводов, нашатырь или просто газета",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "какой запах для дома выбрать, лаванда или цитрус, свечку хочу",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "сода с уксусом шипит, это опыт для первоклассников, как сделать вулкан покрасивее",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "почему лед в стакане трескается когда наливаешь сок",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "каток во дворе залили, какие коньки ребенку на вырост",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "когда отлив на Белом море в августе, планируем отпуск и хотим погулять с экскурсоводом",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "из чего строить замок из песка чтоб волна не смыла",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "почему бывают приливы, сын спрашивает про луну",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "дед забыл где очки положил, а они на лбу, есть ли брелок для поиска вещей",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "настольные игры для памяти, подарить маме на 70 лет",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "соседи сверху стучат, ремонт у них, до скольки можно шуметь по закону",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "как построить карточный домик чтобы не рухнул",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "подвернул ногу на пробежке, хожу нормально, чуть ноет, когда можно снова бегать",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "какие магниты на холодильник привезти из Питера",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "где продаются батарейки таблетки для весов кухонных",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 18"
+  ]
+ }
+]
