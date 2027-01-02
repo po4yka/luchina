@@ -291,7 +291,8 @@ def skin(body, layout, masks, folder, person, name, faces):
         warm += 0.4 * near(p, body.at(f"lowerarm01.{side}") - [0, 0, 0.03 * k], 0.032 * k) * trunk
     color = blend(color, color * [1.0, 0.82, 0.84], warm.clip(0, 1))
 
-    color, height = faces.paint(body, layout, name, p, n, head, color, height)
+    if head.any():
+        color, height = faces.paint(body, layout, name, p, n, head, color, height)
     color[inside] = np.where(p[inside][:, 1:2] > body.at("eye.L")[1] - 0.03 * body.face, [0.80, 0.56, 0.52], [0.42, 0.20, 0.19])
 
     nail = sample(masks["nails"], place_old) * hand
@@ -347,7 +348,8 @@ def skin(body, layout, masks, folder, person, name, faces):
 
     place = np.where(canvas.filled[..., None], p, 0)
     color = canvas.spread(np.where(canvas.filled[..., None], color, 0.9))
-    faces.eyes(color, name)
+    if head.any():
+        faces.eyes(color, name)
     save(folder / "skin", color[::-1], jpeg=90)
     save(folder / "skin_bumps", canvas.bumps(height, place)[::-1], jpeg=92)
 

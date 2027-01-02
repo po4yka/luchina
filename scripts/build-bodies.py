@@ -17,7 +17,9 @@ from pathlib import Path
 
 import numpy as np
 
+import body_arms
 import body_faces
+from body_mesh import Part, Smoother, joined, normals, open_edges, refine, top_four, triangles, trim, turn
 from body_textures import Hair, Layout, cloth, ramp, read_mask, skin, unit
 
 REVISION = "8f35dc2df1c4062fd2fae86734f9705de50c0c2b"
@@ -41,40 +43,9 @@ MATERIALS = {
     "Skin": ((0.90, 0.68, 0.55), "skin"), "SkinUnderShirt": ((0.90, 0.68, 0.55), "skin"), "Eyes": ((1, 1, 1), "skin"),
     "Hair": ((0.23, 0.14, 0.10), "hair"), "Shirt": ((0.16, 0.36, 0.60), "cloth"), "Trousers": ((0.16, 0.19, 0.25), "cloth"),
     "Shoes": ((0.20, 0.24, 0.30), None), "Soles": ((0.93, 0.93, 0.92), None),
+    "ArmLeft": ((0.90, 0.68, 0.55), "skin"), "ArmRight": ((0.90, 0.68, 0.55), "skin"),
+    "SleeveLeft": ((0.16, 0.36, 0.60), "sleeve"), "SleeveRight": ((0.16, 0.36, 0.60), "sleeve"),
 }
-
-
-def turn(axis, angle):
-    x, y, z = unit(np.array(axis, float))
-    k = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
-    return np.eye(3) + np.sin(angle) * k + (1 - np.cos(angle)) * k @ k
-
-
-def triangles(faces):
-    return np.array([[f[0], f[i], f[i + 1]] for f in faces for i in range(1, len(f) - 1)])
-
-
-def normals(points, tri):
-    out = np.zeros_like(points)
-    face = np.cross(points[tri[:, 1]] - points[tri[:, 0]], points[tri[:, 2]] - points[tri[:, 0]])
-    for corner in range(3):
-        np.add.at(out, tri[:, corner], face)
-    return unit(out)
-
-
-class Smoother:
-    """Average of the neighbor points along the edges of a mesh."""
-
-    def __init__(self, faces, count):
-        pairs = np.array([(f[i], f[i - 1]) for f in faces for i in range(len(f))])
-        pairs = np.unique(np.sort(pairs, 1), axis=0)
-        self.a, self.b, self.count = np.r_[pairs[:, 0], pairs[:, 1]], np.r_[pairs[:, 1], pairs[:, 0]], count
-        self.degree = np.bincount(self.a, minlength=count).clip(1)[:, None]
-        self.first = np.zeros(count, int)
-        self.first[self.a] = self.b
-
-    def __call__(self, x):
-        return np.stack([np.bincount(self.a, x[self.b, k], self.count) for k in range(x.shape[1])], 1) / self.degree
 
 
 class Source:
@@ -188,16 +159,6 @@ class Source:
                 for proportion in ("idealproportions", "uncommonproportions"):
                     out[f"proportions/{body}-{proportion}"] = mix[sex] * 0.5 * share
         return out
-
-
-class Part:
-    """One mesh. The deltas are the shapes that change it."""
-
-    def __init__(self, name, points, faces, uvs, weights, deltas, labels=None):
-        self.name, self.points, self.faces, self.uvs, self.weights = name, points, faces, uvs, weights
-        self.deltas = {k: d for k, d in deltas.items() if np.abs(d).max() > 1e-4}
-        self.labels = labels
-        self.triangles = triangles(faces)
 
 
 class Body:
@@ -408,30 +369,6 @@ class Body:
         self.deltas["ChestPress"] = field(0.13, 0.13, 0.22)[:, None] * [0, 0, -depth]
         self.deltas["ChestRise"] = field(0.16, 0.17, 0.3)[:, None] * [0, 0.004 * k, 0.015 * k]
         self.press = {"center": [round(float(c), 5) for c in center], "depth": depth}
-
-
-def top_four(weights):
-    order = np.argsort(-weights, 1)[:, :4]
-    values = np.take_along_axis(weights, order, 1)
-    values /= values.sum(1, keepdims=True)
-    dense = np.zeros_like(weights)
-    np.put_along_axis(dense, order, values, 1)
-    return order, values, dense
-
-
-def open_edges(faces):
-    edges = {(f[i - 1], f[i]) for f in faces for i in range(len(f))}
-    return [(p, q) for p, q in edges if (q, p) not in edges]
-
-
-def trim(faces):
-    """Remove the faces that stick out of an open edge."""
-    while True:
-        border = set(open_edges(faces))
-        kept = [f for f in faces if sum((f[i - 1], f[i]) in border for i in range(len(f))) < 2]
-        if len(kept) == len(faces):
-            return faces
-        faces = kept
 
 
 class Wardrobe:
@@ -772,75 +709,6 @@ def wrinkle(body, part):
             part.deltas[f"{name}{side}"] = d + normal * (0.0045 * k * window * np.maximum(np.sin(phase), -0.35))[:, None]
 
 
-def refine(part, chosen):
-    """Split the chosen faces into four. The new points follow the curve of the surface, so outlines become round.
-    The old points stay, so contacts do not move. A neighbor face takes the new point on the shared edge, so no gap opens."""
-    normal = normals(part.points, part.triangles)
-    edges = {}
-    points = list(part.points)
-    parents = []
-
-    def middle(a, b):
-        key = (min(a, b), max(a, b))
-        if key not in edges:
-            pa, pb = part.points[a], part.points[b]
-            mid = (pa + pb) / 2
-            flat_a = mid - ((mid - pa) @ normal[a]) * normal[a]
-            flat_b = mid - ((mid - pb) @ normal[b]) * normal[b]
-            edges[key] = len(points)
-            points.append(mid + 0.75 * ((flat_a + flat_b) / 2 - mid))
-            parents.append(key)
-        return edges[key]
-    for i in np.nonzero(chosen)[0]:
-        f = part.faces[i]
-        for j in range(len(f)):
-            middle(f[j - 1], f[j])
-    centers = []
-    faces, uvs, labels = [], [], []
-    for i, (f, uv) in enumerate(zip(part.faces, part.uvs)):
-        uv = np.asarray(uv)
-        label = part.labels[i] if part.labels is not None else None
-        n = len(f)
-        if not chosen[i]:
-            loop, place = [], []
-            for j in range(n):
-                a, b = f[j], f[(j + 1) % n]
-                loop.append(a)
-                place.append(uv[j])
-                if (min(a, b), max(a, b)) in edges:
-                    loop.append(edges[min(a, b), max(a, b)])
-                    place.append((uv[j] + uv[(j + 1) % n]) / 2)
-            faces.append(loop)
-            uvs.append(np.array(place))
-            labels.append(label)
-            continue
-        mids = [middle(f[j], f[(j + 1) % n]) for j in range(n)]
-        half = [(uv[j] + uv[(j + 1) % n]) / 2 for j in range(n)]
-        if n == 3:
-            pieces = [([f[j], mids[j], mids[j - 1]], [uv[j], half[j], half[j - 1]]) for j in range(3)] + [(mids, half)]
-        else:
-            center = len(points) + len(centers)
-            centers.append((i, mids))
-            pieces = [([f[j], mids[j], center, mids[j - 1]], [uv[j], half[j], uv.mean(0), half[j - 1]]) for j in range(n)]
-        for loop, place in pieces:
-            faces.append(loop)
-            uvs.append(np.array(place))
-            labels.append(label)
-    middle_of_edges = len(points)
-    corner_mean = [part.points[part.faces[i]].mean(0) for i, _ in centers]
-    edge_mean = [np.array([points[m] for m in mids]).mean(0) for _, mids in centers]
-    points += [2 * e - c for c, e in zip(corner_mean, edge_mean)]
-    assert middle_of_edges == len(part.points) + len(edges)
-
-    def grow(values):
-        out = np.concatenate([values, np.array([values[[a, b]].mean(0) for a, b in parents]).reshape(-1, *values.shape[1:])])
-        if centers:
-            out = np.concatenate([out, np.array([values[part.faces[i]].mean(0) for i, _ in centers])])
-        return out
-    return Part(part.name, np.array(points), faces, uvs, grow(part.weights), {k: grow(d) for k, d in part.deltas.items()},
-                None if part.labels is None else np.array(labels, object))
-
-
 def rounded(body, part):
     """Add triangles where the outline needs them: the shoulders, the sleeves and the arms down to the hands, and the knees."""
     hands = np.array([m.startswith(("wrist", "finger", "metacarpal")) for m in body.main])
@@ -903,15 +771,6 @@ def flat(values, digits=6):
 
 def matrices(rows):
     return "[" + ",".join(f"((1,0,0,0),(0,1,0,0),(0,0,1,0),({x:.8g},{y:.8g},{z:.8g},1))" for x, y, z in rows) + "]"
-
-
-def merge(parts):
-    """RealityKit reads the shapes of only one mesh in a figure, so join the parts and keep their materials."""
-    first = np.cumsum([0] + [len(p.points) for p in parts])
-    deltas = {n: np.concatenate([p.deltas.get(n, np.zeros_like(p.points)) for p in parts]) for p in parts for n in p.deltas}
-    labels = np.concatenate([p.labels if p.labels is not None else np.full(len(p.faces), p.name, object) for p in parts])
-    return Part("Figure", np.concatenate([p.points for p in parts]), [[v + k for v in f] for p, k in zip(parts, first) for f in p.faces],
-                [uv for p in parts for uv in p.uvs], np.concatenate([p.weights for p in parts]), deltas, labels)
 
 
 def mesh(part):
@@ -1005,6 +864,26 @@ def record(body, parts):
             "height": round(float(body.height), 4), "triangles": sum(len(p.triangles) for p in parts), "shapes": shapes, "joints": joints}
 
 
+def pack(name, body, part, paint):
+    """Write one model. `paint` puts its pictures into a folder."""
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as folder:
+        pictures = Path(folder)
+        text, binary = pictures / f"{name}.usda", pictures / f"{name}.usdc"
+        text.write_text(scene(body, part))
+        paint(pictures)
+        subprocess.run(["usdcat", text, "-o", binary], check=True)
+        target = OUTPUT / f"{name}.usdz"
+        target.unlink(missing_ok=True)
+        subprocess.run(["usdzip", target, binary.name, *sorted(f.name for f in pictures.glob("*.jpg"))], check=True, cwd=folder, stdout=subprocess.DEVNULL)
+    subprocess.run(["usdchecker", "--arkit", target], check=True)
+    print(name, len(part.triangles), "triangles", {label: int(sum(part.labels == label)) for label in sorted(set(part.labels))}, target.stat().st_size // 1024, "KB")
+
+
+def nails(root, folder):
+    return {"nails": read_mask(root / "src/anny/data/mpfb2/textures/mpfb_fingernails.jpg", folder)}
+
+
 def build(name, root):
     person = PEOPLE[name]
     figure = FIGURES[person["figure"]]
@@ -1015,33 +894,35 @@ def build(name, root):
     body.add_shapes()
     layout = Layout(body, body_faces.enlarge)
     parts, hems = assemble(body, layout, person["style"])
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as folder:
-        text, binary = Path(folder) / f"{name}.usda", Path(folder) / f"{name}.usdc"
-        text.write_text(scene(body, merge(parts)))
-        pictures = Path(folder)
-        textures = root / "src/anny/data/mpfb2/textures"
-        masks = {"nails": read_mask(textures / "mpfb_fingernails.jpg", pictures)}
-        skin(body, layout, masks, pictures, person, name, body_faces)
-        cloth(body, layout, hems, pictures)
-        Hair(body, person["style"]).paint(pictures)
-        subprocess.run(["usdcat", text, "-o", binary], check=True)
-        target = OUTPUT / f"{name}.usdz"
-        target.unlink(missing_ok=True)
-        subprocess.run(["usdzip", target, binary.name, *sorted(f.name for f in pictures.glob("*.jpg"))], check=True, cwd=folder, stdout=subprocess.DEVNULL)
-    subprocess.run(["usdchecker", "--arkit", target], check=True)
+
+    def paint(folder):
+        skin(body, layout, nails(root, folder), folder, person, name, body_faces)
+        cloth(body, layout, hems, folder)
+        Hair(body, person["style"]).paint(folder)
+    pack(name, body, joined("Figure", parts), paint)
     data = record(body, parts)
     assert len(data["joints"]) == 104 and data["triangles"] <= 52_000, data["triangles"]
     if name == person["figure"]:
         (OUTPUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
-    print(name, data["height"], "m", data["triangles"], "triangles", {p.name: len(p.triangles) for p in parts},
-          target.stat().st_size // 1024, "KB")
 
+
+def build_arms(root):
+    body = Body(Source(root, FIGURES["adult"]))
+    layout = Layout(body, body_faces.enlarge)
+    body_arms.place(body, layout)
+
+    def paint(folder):
+        skin(body, layout, nails(root, folder), folder, PEOPLE["adult"], "adult", body_faces)
+        body_arms.paint(folder)
+    pack("arms", body, body_arms.arms(body, layout), paint)
+
+
+EXTRAS = {"arms": build_arms}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build the skinned bodies.")
     parser.add_argument("anny", type=Path, help="a checkout of github.com/naver/anny")
-    parser.add_argument("people", nargs="*", default=list(PEOPLE))
+    parser.add_argument("models", nargs="*", default=[*PEOPLE, *EXTRAS])
     options = parser.parse_args()
-    for person in options.people:
-        build(person, options.anny)
+    for model in options.models:
+        EXTRAS[model](options.anny) if model in EXTRAS else build(model, options.anny)
