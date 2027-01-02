@@ -18,6 +18,7 @@ extension TravelFact.Kind {
 
 struct NoticeHighlights: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.savedDocument) private var document
     let blocks: [NoticeBlock]
     var page: Int?
     var pointTo: ((Int) -> Void)?
@@ -51,14 +52,14 @@ struct NoticeHighlights: View {
                             .monospacedDigit().frame(minHeight: 44).accessibilityIdentifier("notice.replay.\(fact.block)")
                     }
                     if let query = fact.query {
-                        NavigationLink { SearchNoticeMap(query: query) } label: {
+                        NavigationLink { SearchNoticeMap(query: query).closes(withDocument: document) } label: {
                             Label(app.text("Show on the map", table: "Maps"), systemImage: "map").frame(minHeight: 44)
                         }.buttonStyle(.borderless).accessibilityIdentifier("notice.place")
                     }
                 }.buttonStyle(.borderless)
             }
             NavigationLink {
-                SearchNoticeMap(query: "")
+                SearchNoticeMap(query: "").closes(withDocument: document)
             } label: {
                 Label(app.text("Address, name or type", table: "Navigation"), systemImage: "map")
             }.accessibilityIdentifier("notice.map")

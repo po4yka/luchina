@@ -310,7 +310,7 @@ struct DocumentView: View {
                 if let data {
                     NavigationLink {
                         if let pdf = try? DocumentPDF(data) {
-                            NoticeDocumentView(pdf: pdf, existing: document)
+                            NoticeDocumentView(pdf: pdf, existing: document).closes(withDocument: id)
                         }
                     } label: {
                         Label(app.text("Read a notice", table: "Notice"), systemImage: "text.viewfinder").frame(minHeight: 44)
@@ -348,7 +348,33 @@ struct DocumentView: View {
             .sheet(isPresented: $sharing) { ShareDocumentsView(selected: [id]) }
             .task { do { data = try document.open(session.file(id)) } catch { failed = true } }
             .onDisappear { data = nil }
+        } else {
+            PlanGate { _ in EmptyView() }
         }
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var savedDocument: UUID?
+}
+
+private struct SavedDocumentGate: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(Session.self) private var session: Session?
+    let id: UUID
+
+    func body(content: Content) -> some View {
+        if session?.household?.documents?.contains(where: { $0.id == id }) == true {
+            content.environment(\.savedDocument, id).overlay { if session?.hidden == true { PrivacyCover() } }
+        } else {
+            PrivacyCover().onAppear { dismiss() }
+        }
+    }
+}
+
+extension View {
+    @ViewBuilder func closes(withDocument id: UUID?) -> some View {
+        if let id { modifier(SavedDocumentGate(id: id)) } else { self }
     }
 }
 
