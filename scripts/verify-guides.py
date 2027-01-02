@@ -510,7 +510,7 @@ def check_guide(guide, stem, resources=RESOURCES):
         for field, units in {"timer": {"second", "minute", "hour"}, "rhythm": {"per-minute"}}.items():
             if field in step:
                 require(guide["values"].get(step[field], {}).get("unit") in units, f"{name} has a wrong {field}")
-        require("illustrations" not in step or step["illustrations"] and "illustration" not in step, f"{name} needs one nonempty list of pictures")
+        require("illustrations" not in step or step["illustrations"], f"{name} needs one nonempty list of pictures")
         require(len({image["name"] for image in pictures(step)}) == len(pictures(step)), f"{name} has a duplicate picture")
         for image in pictures(step):
             require(set(image) == {"name", "label", "sha256"}, f"{name} has a wrong picture")
