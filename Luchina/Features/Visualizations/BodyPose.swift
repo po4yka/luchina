@@ -275,9 +275,21 @@ extension BodyPose.Hand {
     }
 }
 
+extension BodyPose {
+    static let ankleHeight: Float = 0.094
+    static let toeJoint = V3(0, -0.049, 0.147), heel = V3(0, -ankleHeight, -0.056), toeTip = V3(0, -ankleHeight, 0.205)
+}
+
 extension BodyPose.Foot {
+    private static let front = [V3(0, -BodyPose.ankleHeight, BodyPose.toeJoint.z), BodyPose.toeTip, [0, -0.057, 0.212]].map { $0 - BodyPose.toeJoint }
+    private static let back = [BodyPose.heel, V3(0, 0.015, 0.08), V3(0, 0.055, 0.03)]
+
+    var lowest: Float {
+        let bend = CPRPoses.tilt(-toes)
+        return (Self.front.map { BodyPose.toeJoint + bend.act($0) } + Self.back).map { turn.act($0).y }.min() ?? 0
+    }
+
     mutating func clearFloor() {
-        let lowest = [V3(0, -0.094, 0.205), V3(0, -0.094, -0.05), V3(0, -0.057, 0.212), V3(0, 0.015, 0.08), V3(0, 0.055, 0.03)].map { turn.act($0).y }.min() ?? 0
         ankle.y += max(0, -ankle.y - lowest)
     }
 

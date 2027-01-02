@@ -481,8 +481,8 @@ extension SceneDrawing {
         for side in BodyPose.Side.allCases {
             let ankle = person.pose[foot: side].ankle, wrist = person.pose[side].wrist
             group(visible: kick > 0.1) { $0.rescueRipple([ankle.x, 0, ankle.z], 0.5 + 0.5 * sin(46 * t) * side.sign, radius: 0.169) }
-            let near = 1 - phase(wrist.y, 0.18, 0.3), edge: Float = alternate && t > 0.4 ? -0.562 : 0
-            contact([wrist.x - 0.03, 0.13, wrist.z], width: 0.34, depth: 0.2, strength: wrist.x < edge ? 0.5 * near : 0)
+            let near = 1 - phase(wrist.y, 0.18, 0.3), held = { (edge: Float) in 1 - phase(wrist.x, edge - 0.16, edge) }
+            contact([wrist.x - 0.03, 0.13, wrist.z], width: 0.34, depth: 0.2, strength: 0.5 * near * simd_mix(held(0), held(-0.562), sink))
         }
         let chest = person.joints.position("spine01"), hips = person.pose.hips
         contact([(chest.x + hips.x) / 2, 0.13, 0], width: 1.1, depth: 0.6, strength: alternate ? 0 : 0.5 * phase(t, 0.62, 0.82))

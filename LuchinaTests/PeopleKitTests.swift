@@ -1,3 +1,4 @@
+import CoreGraphics
 import RealityKit
 import simd
 @testable import Luchina
@@ -64,16 +65,85 @@ import Testing
     }
 
     @Test func theHandHoldsTheRailUntilThePersonSits() throws {
-        for step in 0 ... 88 {
+        for step in 0 ... 92 {
             let person = try #require(people(.riseToSeat, Float(step) / 100).first)
             let hand = person.person.pose.right, scale = person.person.scale
             let grip = person.joints.position("wrist_R") + (hand.fingers * 0.075 + hand.palm * 0.016) * scale + hand.palm * 0.038
             #expect(simd_distance(grip, SceneDrawing.rail) < 0.05, "\(step)")
         }
+        for step in 92 ... 100 {
+            let joints = try #require(people(.riseToSeat, Float(step) / 100).first).joints
+            let elbow = joints.position("lowerarm01_R"), wrist = joints.position("wrist_R")
+            for part in stride(from: Float(0), through: step < 95 ? 0.7 : 1, by: 0.1) {
+                let point = simd_mix(elbow, wrist, V3(repeating: part)), rail = SceneDrawing.rail
+                #expect(point.x > -0.303 || simd_length(V3(0, point.y - rail.y, point.z - rail.z)) > 0.08, "\(step) \(part) \(point)")
+            }
+        }
         let drawing = VisualScene.riseToSeat.drawing(at: 1)
         let seat = try #require(drawing.parts.first { $0.size == [0.701, 0.112, 0.802] })
         let hips = try #require(drawing.people.first).person.pose.hips
+        let held = try #require(people(.riseToSeat, 0.92).first).person.pose.hips
+        #expect(simd_distance(held, hips) < 0.001)
         #expect(abs(hips.x - seat.center.x) < 0.2 && abs(hips.y - seat.center.y - 0.056 - 0.116) < 0.03)
+    }
+
+    private func soles(_ figure: SceneDrawing.Figure) -> [Float] {
+        BodyPose.Side.allCases.map { side in
+            figure.joints.position("foot" + side.suffix).y + figure.person.pose[foot: side].lowest * figure.person.scale
+        }
+    }
+
+    @Test func aFootCarriesTheWeightWhileThePersonRises() throws {
+        for step in 30 ... 100 {
+            let low = soles(try #require(people(.riseToSeat, Float(step) / 100).first))
+            #expect(low.contains { abs($0) < 0.004 } && low.allSatisfy { $0 > -0.004 }, "\(step) \(low)")
+        }
+        for step in 0 ..< 30 {
+            #expect(soles(try #require(people(.riseToSeat, Float(step) / 100).first)).allSatisfy { $0 > -0.012 }, "\(step)")
+        }
+    }
+
+    @Test func allFeetStandOnTheFloorDuringTheConversation() {
+        for step in 0 ... 20 {
+            let low = people(.warmConversation, Float(step) / 20).flatMap { soles($0) }
+            #expect(low.count == 4 && low.allSatisfy { abs($0 - 0.09) < 0.002 }, "\(step) \(low)")
+        }
+    }
+
+    @Test func theRiseStartsWithTheGripThatEndsTheRoll() throws {
+        let palms = VisualScene.rollToSupport.drawing(at: 1).parts.filter { $0.size == [0.133, 0.131, 0.068] }.map(\.center)
+        let person = try #require(people(.riseToSeat, 0).first), hand = person.person.pose.right
+        let palm = person.joints.position("wrist_R") + hand.fingers * 0.05 * person.person.scale
+        #expect(palms.contains { simd_distance($0, palm) < 0.08 }, "\(palms) \(palm)")
+    }
+
+    @Test(arguments: [false, true]) func theShadowsOfTheHandsChangeSmoothly(_ alternate: Bool) {
+        let steps = 400
+        var last = VisualScene.iceLip.drawing(at: 0, alternate: alternate).contacts.map(\.strength)
+        for step in 1 ... steps {
+            let now = VisualScene.iceLip.drawing(at: Float(step) / Float(steps), alternate: alternate).contacts.map(\.strength)
+            #expect(zip(last, now).allSatisfy { abs($0 - $1) < 0.1 }, "\(step)")
+            last = now
+        }
+    }
+
+    @Test(arguments: [(ScenePerson.Look.second, Float(0.44)), (.child, 0.3), (.infant, 0.14)])
+    func aPoseFitsTheSizeOfThePerson(_ look: ScenePerson.Look, _ height: Float) {
+        for (pose, seat) in [(BodyPose.stand(for: look), Float(0)), (.sit(height, for: look), height)] {
+            let figure = SceneDrawing.Figure(ScenePerson(look, pose, scale: 1)), rig = look.rig
+            for side in BodyPose.Side.allCases {
+                let foot = figure.joints.position("foot" + side.suffix)
+                #expect(simd_distance(foot, pose[foot: side].ankle) < 0.003 && abs(foot.y - rig.position("foot" + side.suffix).y) < 0.002)
+                #expect(simd_distance(figure.joints.position("wrist" + side.suffix), pose[side].wrist) < 0.02)
+                #expect(bend(figure.joints, ["upperarm01", "lowerarm01", "wrist"], side) < 2.4)
+            }
+            #expect(seat == 0 ? abs(pose.hips.y - rig.position("upperleg01_L").y) < 0.01 : pose.hips.y > seat)
+        }
+    }
+
+    @Test func aMoveWithoutFramesAndALongStepGiveAPose() {
+        #expect(BodyPose.through([], at: 0.5).hips == BodyPose.stand().hips)
+        #expect(Walk(distance: 9, steps: 3).pose(0.5).hips.y.isFinite)
     }
 
     @Test(arguments: [(VisualScene.warmConversation, Float(0)), (.trailReply, 0), (.riseToSeat, 0.8)])
@@ -138,6 +208,25 @@ import Testing
             #expect(simd_distance(pose.leftFoot.ankle, move.person.pose.leftFoot.ankle) < 0.001)
             #expect(pose.rightFoot.ankle.y + pose.rightFoot.turn.act(BodyPose.heel * ScenePerson.roomScale).y > -0.01)
         }
+    }
+
+    @MainActor private func jointNames(_ entity: Entity) -> [String] {
+        if let model = entity as? ModelEntity, !model.jointNames.isEmpty { return model.jointNames.compactMap { $0.split(separator: "/").last.map(String.init) } }
+        return entity.children.lazy.map { self.jointNames($0) }.first { !$0.isEmpty } ?? []
+    }
+
+    @Test(arguments: ["adult", "second", "helper", "older"]) @MainActor func theGearHasTheJointsOfTheBody(_ file: String) async throws {
+        let gear = jointNames(try await SceneBody.load(file: "gear")), body = jointNames(try await SceneBody.load(file: file))
+        #expect(!gear.isEmpty && gear == body)
+    }
+
+    @Test @MainActor func theLifeVestKeepsItsOwnColors() async throws {
+        let gear = try await SceneBody.load(file: "gear"), body = try await SceneBody.load(.second)
+        let dressed = try SceneBody(body, mesh: SceneBody.mesh(body, bareChest: false), gear: (gear, SceneBody.mesh(gear, bareChest: false, only: ["LifeVest", "Jacket"])))
+        func tint(_ name: String) -> CGColor? { (dressed.gearMaterials.first { $0.name == name } as? PhysicallyBasedMaterial)?.baseColor.tint.cgColor }
+        let own = tint("LifeVest"), plain = tint("Jacket")
+        dressed.paint(ScenePerson(.second, .stand(), gear: [.lifeVest: nil, .jacket: .teal]), mark: nil) { $0.material(dark: false, contrast: false) }
+        #expect(own != nil && tint("LifeVest") == own && tint("Jacket") != plain)
     }
 
     @Test @MainActor func clothesHideTheHairAndTheArmsBelowThem() async throws {

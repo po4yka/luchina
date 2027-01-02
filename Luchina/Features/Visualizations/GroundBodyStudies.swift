@@ -414,15 +414,13 @@ extension SceneDrawing {
         turned.hips = [-0.07, 0.82, 0.3]
         turned.chest = simd_quatf(angle: 0.1, axis: [0, 0, 1]) * turned.chest
         turned.hang()
-        var opening = turned
-        opening.rightFoot = risen.rightFoot
         var bent = lowered
         bent.hips = [0, 0.62, 0.1]
         (bent.pelvis, bent.chest, bent.head) = (CPRPoses.tilt(0.45), CPRPoses.tilt(0.75), CPRPoses.tilt(0.4))
         bent.restHands()
         lowered.pelvis = CPRPoses.tilt(-0.06)
         var stepping = half([0.02, 0.45, 0], lean: 0.3)
-        stepping.rightFoot = .init(ankle: [-0.21, 0.16, 0.02], turn: CPRPoses.tilt(0.5), knee: [-0.5, 0, 1])
+        stepping.rightFoot = .init(ankle: [-0.21, 0.19, 0.02], turn: CPRPoses.tilt(0.5), knee: [-0.5, 0, 1])
         let up = still(risen, floor, rail: 0, gaze: ahead)
         var turning = still(turned, seat, yaw: .pi / 2, rail: 1, gaze: [2, 1.2, 0.2])
         turning.pose.rightFoot = up.pose.rightFoot
@@ -432,9 +430,11 @@ extension SceneDrawing {
         var rested = ScenePerson(.older, lowered, at: seat, yaw: .pi / 2, shirt: .blue)
         rested.pose.gaze = [2, 1.3, 0.3]
         rested.pose.right.elbow = [-1, -0.6, 0.1]
+        var held = still(lowered, seat, yaw: .pi / 2, rail: 1, gaze: [2, 1.1, 0.25])
+        held.pose.right.elbow = [-1, -0.1, -0.3]
         var leaving = rested
-        leaving.pose.right = still(bent, seat, yaw: .pi / 2, rail: 1, gaze: bar).pose.right
-        leaving.pose.right.wrist += [0.12, 0.05, -0.1]
+        leaving.pose.right = held.pose.right
+        leaving.pose.right.wrist += [0.06, 0.07, -0.1]
         leaving.pose.right.fingers = [0.9, -0.3, 0.3]
         return PersonMove([
             (0, still(.allFours(), floor, rail: 0, gaze: [0, 0, 1])),
@@ -445,8 +445,9 @@ extension SceneDrawing {
             (0.57, up),
             (0.68, turning),
             (0.78, still(turned, seat, yaw: .pi / 2, rail: 1, gaze: [2, 1.2, 0.2])),
-            (0.88, still(bent, seat, yaw: .pi / 2, rail: 1, gaze: [2, 0.6, 0.2])),
-            (0.94, leaving),
+            (0.86, still(bent, seat, yaw: .pi / 2, rail: 1, gaze: [2, 0.6, 0.2])),
+            (0.92, held),
+            (0.96, leaving),
             (1, rested)
         ], lift: 0.03)
     }()

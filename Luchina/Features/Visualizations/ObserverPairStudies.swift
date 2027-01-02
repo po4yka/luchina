@@ -101,7 +101,7 @@ extension SceneDrawing {
         observerFloor(3.36, 2.32)
         let places = [Mannequin.seated(-0.467, 0.53, 0.09, 0.12), .seated(0.477, -0.87, 0.16, 0.08)]
         for place in places { observerSeat(place) }
-        func seated(_ look: ScenePerson.Look, _ place: Mannequin, lean: Float, shirt: SceneTint, gear: [ScenePerson.Gear: SceneTint] = [:]) -> ScenePerson {
+        func seated(_ look: ScenePerson.Look, _ place: Mannequin, lean: Float, shirt: SceneTint, gear: [ScenePerson.Gear: SceneTint?] = [:]) -> ScenePerson {
             let height = place.hip.y - 0.151 - 0.09
             return ScenePerson(look, .sit(height / ScenePerson.roomScale, lean: lean), at: [place.hip.x, 0.09, place.hip.z], yaw: place.yaw, shirt: shirt, gear: gear)
         }

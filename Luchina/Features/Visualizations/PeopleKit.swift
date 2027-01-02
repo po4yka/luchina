@@ -4,15 +4,17 @@ extension ScenePerson {
     static let roomScale: Float = 1.37
 
     init(_ look: Look, _ pose: BodyPose, at place: V3 = .zero, yaw: Float = 0, scale: Float = roomScale,
-         shirt: SceneTint? = nil, gear: [Gear: SceneTint] = [:], expression: SceneExpression = .calm) {
+         shirt: SceneTint? = nil, gear: [Gear: SceneTint?] = [:], expression: SceneExpression = .calm) {
         self.init(look: look, pose: pose.placed(CPRPoses.yaw(yaw), place, scale: scale), scale: scale, shirt: shirt, gear: gear)
         self.expression = expression
     }
 
+    var size: Float { scale * look.size }
+
     mutating func touch(_ side: BodyPose.Side, _ goal: V3, fingers: V3, palm: V3, elbow: V3? = nil,
                         curl: SIMD8<Float> = BodyPose.softHand, amount: Float = 1) {
         let along = simd_normalize(fingers), out = simd_normalize(palm - along * simd_dot(palm, along))
-        let hand = BodyPose.Hand(wrist: goal - (along * 0.08 + out * 0.022) * scale, fingers: along, palm: out,
+        let hand = BodyPose.Hand(wrist: goal - (along * 0.08 + out * 0.022) * size, fingers: along, palm: out,
                                  elbow: elbow ?? pose[side].elbow, curl: curl, spread: 0.05, thumb: 0.3)
         pose[side] = .mix(pose[side], hand, amount)
         if amount > 0 { clear(side) }
@@ -20,14 +22,14 @@ extension ScenePerson {
 
     mutating func grip(_ side: BodyPose.Side, _ goal: V3, fingers: V3, palm: V3, radius: Float, elbow: V3? = nil, amount: Float = 1) {
         let along = simd_normalize(fingers), out = simd_normalize(palm - along * simd_dot(palm, along))
-        let hand = BodyPose.Hand(wrist: goal - along * 0.075 * scale - out * (0.016 * scale + radius), fingers: along, palm: out,
+        let hand = BodyPose.Hand(wrist: goal - along * 0.075 * size - out * (0.016 * size + radius), fingers: along, palm: out,
                                  elbow: elbow ?? pose[side].elbow, curl: BodyPose.closedHand, thumb: 0.9)
         pose[side] = .mix(pose[side], hand, amount)
         if amount > 0 { clear(side) }
     }
 
     fileprivate mutating func clear(_ side: BodyPose.Side) {
-        let shoulder = joints.position("upperarm01" + side.suffix), way = pose[side].wrist - shoulder, near = 0.165 * scale
+        let shoulder = joints.position("upperarm01" + side.suffix), way = pose[side].wrist - shoulder, near = 0.165 * size
         guard simd_length(way) < near else { return }
         pose[side].wrist = shoulder + simd_normalize(way + pose.chest.act([0, 0, 0.3 * (near - simd_length(way))])) * near
     }
@@ -44,69 +46,71 @@ extension ScenePerson {
 
     mutating func cup(_ side: BodyPose.Side, amount: Float = 1) {
         let joints = joints, front = joints.turn("head"), out = side.sign
-        touch(side, joints.position("head") + front.act(V3(0.06 * out, -0.075, 0.15) * scale), fingers: front.act([-0.1 * out, 1, 0.75]),
+        touch(side, joints.position("head") + front.act(V3(0.06 * out, -0.075, 0.15) * size), fingers: front.act([-0.1 * out, 1, 0.75]),
               palm: front.act([-out, 0, 0.35]), elbow: front.act([out, -1, 0.1]), amount: amount)
     }
 }
 
-private extension BodyPose.Foot {
-    var lowest: Float {
-        let sole = BodyPose.toeJoint.y + BodyPose.ankleHeight, bend = CPRPoses.tilt(-toes)
-        let toes = [V3(0, -sole, 0), [0, -sole, 0.055]].map { BodyPose.toeJoint + bend.act($0) }
-        return (toes + [BodyPose.heel]).map { turn.act($0).y }.min() ?? 0
+private extension ScenePerson.Look {
+    func ratio(_ length: (BodyRig) -> Float) -> Float { length(rig) / length(.adult) }
+    var ankle: Float { BodyPose.ankleHeight * ratio { $0.position("foot_L").y } }
+    var hips: Float { ratio { $0.position("upperleg01_L").y } }
+    var thigh: Float { ratio { simd_distance($0.position("upperleg01_L"), $0.position("lowerleg01_L")) } }
+    var arm: Float {
+        ratio { rig in ["upperarm01_L", "wrist_L"].reduce(0) { $0 + simd_distance(rig.position("lowerarm01_L"), rig.position($1)) } }
     }
+    var size: Float { ratio(\.scale) }
 }
 
 extension BodyPose {
     static let softHand = SIMD8<Float>(0.15, 0.22, 0.26, 0.3, 0.34, 0, 0, 0)
     static let looseHand = SIMD8<Float>(0.2, 0.34, 0.4, 0.44, 0.48, 0, 0, 0)
     static let closedHand = SIMD8<Float>(0.65, 1.15, 1.2, 1.2, 1.2, 0, 0, 0)
-    static let ankleHeight: Float = 0.094
-    static let toeJoint = V3(0, -0.049, 0.147), heel = V3(0, -ankleHeight, -0.065)
 
-    mutating func hang(_ swing: SIMD2<Float> = .zero) {
-        let joints = BodyJoints(self, rig: .adult)
+    mutating func hang(_ swing: SIMD2<Float> = .zero, for look: ScenePerson.Look = .second) {
+        let joints = BodyJoints(self, rig: look.rig), reach = look.arm
         for side in Side.allCases {
             let angle = (side == .left ? swing.x : swing.y) + 0.06, out = side.sign
             let arm = chest.act([0.13 * out, 0, 0]) + V3(0, -cos(angle), 0) + chest.act([0, 0, sin(angle)])
-            self[side] = Hand(wrist: joints.position("upperarm01" + side.suffix) + simd_normalize(arm) * (0.505 - 0.04 * abs(angle)),
+            self[side] = Hand(wrist: joints.position("upperarm01" + side.suffix) + simd_normalize(arm) * (0.505 - 0.04 * abs(angle)) * reach,
                               fingers: simd_normalize(arm) + chest.act([-0.06 * out, 0, 0.05]), palm: chest.act([-out, 0, -0.15]),
                               elbow: chest.act([0.35 * out, 0, -1]), curl: Self.looseHand, spread: 0.07, thumb: 0.5)
         }
     }
 
-    static func stand(lean: Float = 0.03, weight: Float = 0, width: Float = 0.12) -> Self {
+    static func stand(lean: Float = 0.03, weight: Float = 0, width: Float = 0.12, for look: ScenePerson.Look = .second) -> Self {
+        let size = look.size
         let none = Hand(wrist: .zero, fingers: [0, -1, 0], palm: [1, 0, 0], elbow: [0, 0, -1])
         func foot(_ side: Side) -> Foot {
-            Foot(ankle: [width * side.sign, ankleHeight, -0.01], turn: CPRPoses.yaw(0.12 * side.sign), knee: [0.12 * side.sign, 0, 1])
+            Foot(ankle: [width * size * side.sign, look.ankle, -0.01 * size], turn: CPRPoses.yaw(0.12 * side.sign), knee: [0.12 * side.sign, 0, 1])
         }
-        var pose = Self(hips: [0.05 * weight, 0.905 - 0.006 * abs(weight), -0.01], pelvis: simd_quatf(angle: -0.05 * weight, axis: [0, 0, 1]),
+        var pose = Self(hips: [0.05 * weight * size, (0.905 - 0.006 * abs(weight)) * look.hips, -0.01 * size], pelvis: simd_quatf(angle: -0.05 * weight, axis: [0, 0, 1]),
                         chest: simd_quatf(angle: 0.04 * weight, axis: [0, 0, 1]) * CPRPoses.tilt(lean), head: CPRPoses.tilt(lean + 0.06),
                         left: none, right: none, leftFoot: foot(.left), rightFoot: foot(.right))
-        pose.hang()
+        pose.hang(for: look)
         return pose
     }
 
-    static func sit(_ height: Float, lean: Float = 0, feet: Float = 0.42, width: Float = 0.12) -> Self {
-        var pose = stand(width: width)
-        pose.hips = [0, height + 0.085, 0]
+    static func sit(_ height: Float, lean: Float = 0, feet: Float = 0.42, width: Float = 0.12, for look: ScenePerson.Look = .second) -> Self {
+        var pose = stand(width: width, for: look)
+        pose.hips = [0, height + 0.085 * look.size, 0]
         pose.pelvis = CPRPoses.tilt(0.35 * lean - 0.1)
         pose.chest = CPRPoses.tilt(lean)
         pose.head = CPRPoses.tilt(lean * 0.6 + 0.05)
         for side in Side.allCases {
-            pose[foot: side].ankle = [width * side.sign, ankleHeight, feet]
+            pose[foot: side].ankle = [width * look.size * side.sign, look.ankle, feet * look.thigh]
             pose[foot: side].knee = [0.1 * side.sign, 1, 0.6]
         }
-        pose.restHands()
+        pose.restHands(for: look)
         return pose
     }
 
-    mutating func restHands() {
-        let joints = BodyJoints(self, rig: .adult)
+    mutating func restHands(for look: ScenePerson.Look = .second) {
+        let joints = BodyJoints(self, rig: look.rig), size = look.size
         for side in Side.allCases {
             let hip = joints.position("upperleg01" + side.suffix), knee = joints.position("lowerleg01" + side.suffix)
             let along = simd_normalize(knee - hip), across = pelvis.act([side.sign, 0, 0]), up = simd_normalize(simd_cross(along, across)) * side.sign
-            self[side] = Hand(wrist: hip + along * 0.235 + up * 0.105 - across * 0.01, fingers: along - 0.25 * across - 0.1 * up, palm: -up,
+            self[side] = Hand(wrist: hip + (along * 0.235 + up * 0.105 - across * 0.01) * size, fingers: along - 0.25 * across - 0.1 * up, palm: -up,
                               elbow: across - 0.5 * along - 0.4 * up, curl: Self.softHand, thumb: 0.2)
         }
     }
@@ -152,7 +156,8 @@ extension BodyPose {
     }
 
     static func through(_ frames: [(time: Float, pose: Self)], at time: Float, lift: Float = 0.3, scale: Float = 1) -> Self {
-        guard let first = frames.first, let last = frames.last, time > first.time else { return frames[0].pose }
+        guard let first = frames.first, let last = frames.last else { return .stand() }
+        guard time > first.time else { return first.pose }
         guard time < last.time, let next = frames.firstIndex(where: { $0.time >= time }) else { return last.pose }
         let (from, to) = (frames[next - 1], frames[next]), span = to.time - from.time, part = (time - from.time) / span
         let eased = part * part * (3 - 2 * part)
@@ -198,7 +203,7 @@ struct PersonMove {
 
     func at(_ time: Float) -> ScenePerson {
         var person = person
-        person.pose = .through(frames, at: time, lift: lift, scale: person.scale)
+        person.pose = .through(frames, at: time, lift: lift, scale: person.size)
         for side in BodyPose.Side.allCases { person.clear(side) }
         return person
     }
@@ -247,7 +252,7 @@ struct Walk {
         pose.hips = [0.022 * sway, 0, gait.advance - 0.01]
         let low = BodyPose.Side.allCases.map { side -> Float in
             let ankle = pose[foot: side].ankle, way = pose.hips + [0.11 * side.sign, 0, 0] - ankle
-            return ankle.y + (0.812 * 0.812 - way.x * way.x - way.z * way.z).squareRoot()
+            return ankle.y + max(0, 0.812 * 0.812 - way.x * way.x - way.z * way.z).squareRoot()
         }
         pose.hips.y = -log(low.reduce(exp(-60 * 0.92)) { $0 + exp(-60 * $1) }) / 60
         let twist = min(1, length / 0.5) * wave * lead.sign

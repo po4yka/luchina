@@ -42,7 +42,7 @@ struct ScenePerson {
     var pose: BodyPose
     var scale: Float = 1
     var shirt: SceneTint?
-    var gear: [Gear: SceneTint] = [:]
+    var gear: [Gear: SceneTint?] = [:]
     var sides = BodyPose.Side.allCases
     var press: Float = 0
     var breath: Float = 0
