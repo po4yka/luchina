@@ -92,7 +92,9 @@ extension PlanRevision {
 extension Household {
     func relation(to other: Agreement) -> PlanRelation {
         let relation = comparePlans(local: revision.line, other: other.line)
-        return relation == .conflict && Agreement(self).isBlank ? .newer : relation
+        let mine = Agreement(self)
+        if relation == .same { return mine.matches(other) ? .same : .conflict }
+        return relation == .conflict && mine.isBlank ? .newer : relation
     }
 
     var openOffers: [PlanOffer] {
@@ -103,16 +105,7 @@ extension Household {
         if let known = exchange?.offers.first(where: { $0.peer == offer.peer }), known.counter > offer.counter { return }
         exchange?.offers.removeAll { $0.peer == offer.peer }
         guard [.newer, .conflict].contains(relation(to: offer.agreement)) else { return }
-        guard offer.agreement.matches(Agreement(self)) else {
-            exchange?.offers.append(offer)
-            return
-        }
-        let lines = [revision.line, offer.agreement.line]
-        let old = revision
-        if offer.agreement.revision.id.uuidString < revision.id.uuidString { revision = offer.agreement.revision }
-        revision.number = max(old.number, offer.agreement.revision.number)
-        revision.ancestors = PlanRevision.ancestors(of: lines).filter { $0 != revision.id }
-        moveConfirmations(from: old.id)
+        if !offer.agreement.matches(Agreement(self)) { exchange?.offers.append(offer) }
     }
 
     private mutating func moveConfirmations(from old: UUID) {

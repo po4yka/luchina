@@ -448,8 +448,33 @@ private extension Household {
         let (first, second) = (ann, ben)
         try ann.receive(from: second)
         try ben.receive(from: first)
-        #expect(ann.revision.id == ben.revision.id && ann.openOffers.isEmpty && ben.openOffers.isEmpty)
+        #expect(ann.revision == first.revision && ben.revision == second.revision && ann.openOffers.isEmpty && ben.openOffers.isEmpty)
         #expect(ann.confirmation(of: ann.me!)?.revision == ann.revision.id)
+        ann.change { $0.city = "South" }
+        try send(&ann, &ben)
+        try ben.resolve(#require(ben.openOffers.first), taking: Set(PlanPart.allCases), at: start)
+        #expect(ben.city == "South" && ben.revision.id == ann.revision.id)
+    }
+
+    @Test(arguments: [true, false]) func `equal content from one iPhone cannot hide the plan of another`(reusesID: Bool) throws {
+        var (ann, ben) = try shared()
+        ben.change { $0.points[0].name = "New place" }
+        var copy = ann
+        copy.revision = PlanRevision(id: reusesID ? ben.revision.id : UUID(uuid: UUID_NULL), number: 1, ancestors: reusesID ? nil : [ben.revision.id])
+        ann.revision.id = UUID(uuid: (255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255))
+        let before = ann.revision
+        try ann.offer(PlanOffer(peer: UUID(), counter: 1, received: start, agreement: Agreement(copy)))
+        #expect(ann.revision == before && ann.openOffers.isEmpty)
+        try send(&ben, &ann)
+        #expect(ann.openOffers.map(\.agreement.points.first?.name) == ["New place"])
+    }
+
+    @Test func `another content with the same version ID is a conflict`() throws {
+        var (ann, ben) = try shared()
+        ben.points[0].name = "New place"
+        #expect(ann.revision.id == ben.revision.id)
+        try send(&ben, &ann)
+        #expect(ann.openOffers.map { ann.relation(to: $0.agreement) } == [.conflict])
     }
 
     @Test func `a plan without me cannot replace the people`() throws {
