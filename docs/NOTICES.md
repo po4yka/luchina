@@ -35,6 +35,8 @@ You can also select one file in the iOS share sheet. Select Luchina and confirm 
 
 ## Alphabets
 
+For a live sign, menu, label or timetable, open [Camera translation](TRANSLATION.md#camera-translation). It includes Georgian recognition. The notice and document readers use the packages below.
+
 Use Vision for automatic recognition. For Georgian, Armenian, Greek and Hebrew, install the [OCR package](TRAVEL.md). Select its language before taking the photo or select it afterwards to read the same photo again. The app gives Tesseract a grayscale image with a maximum side of 3000 pixels. It uses paragraphs, marks low confidence and keeps the selected language for translation. The table and area checks below apply to Vision.
 
 Vision on iOS 27.3 does not read Georgian, Armenian, Greek or Hebrew. It can read a few Georgian letters as Latin ones and give a text without meaning. Thus the app also counts the areas with text in the photo:

@@ -10,6 +10,8 @@ Tap **Check for packages** to get the signed catalog. The list shows matching of
 
 ## Georgia
 
+[Camera translation](TRANSLATION.md#camera-translation) includes the 2,524,769-byte Georgian recognition file from the same revision as `ocr.ka`. The [build script](../scripts/fetch-ocr.sh) verifies its SHA-256 digest before project generation. The camera uses the installed package first. Download the package for printed notices and documents. The camera example works without a package for Georgian to Russian and English.
+
 For a Russian interface in Georgia, select **Georgian → Russian**. The existing speech package is `speech.ka-hy`. Version 2 of `map.georgia` adds house numbers, road tiles and traffic side to the map and places from version 1. Version 3 adds other names to the places and Latin spellings to the address index. Version 1 still opens. It cannot supply routes or addresses. See the [road cuts](MAPS.md#road-tiles) and limits of the [address data](MAPS.md#address-data).
 
 | Package | Data | Consumer |

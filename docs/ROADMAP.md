@@ -351,11 +351,17 @@ Georgia is the [pilot](TRAVEL.md). A Russian speaker in Georgia must be able to 
 | LUC-095 | P1.1 | Show local names, translations, transliteration and pronunciation on the map. Search aliases and old names. Offer places from speech and notices, let the user choose a match and show a destination card to a driver. Protect personal addresses. |
 | LUC-096 | P1.3 | Extend the [phrasebook](PHRASEBOOK.md#travel-packs) to 500–1000 phrases per language. Add audio, grammatical templates and packs for emergencies, medicine, police, transit, flights, housing, utilities, shopping, food, banking, authorities, children, work and mobile service. Add pictograms, drawing, time, price, body, map and yes or no controls. |
 | LUC-097 | P1.1 / later | Extract facts without a model in P1.1. In a later step with a model, offer plain language, deadlines, required documents, changes and draft replies. Link each claim to a line, page or audio interval. Distinguish interpretation from source text. |
-| LUC-098 | P1.4 | Overlay translation on the live camera image for signs, menus, labels and timetables. Freeze, zoom and switch to the original. |
+| LUC-098 | P1.4 | Overlay [translation on the live camera image](TRANSLATION.md#camera-translation) for signs, menus, labels and timetables. Freeze, zoom and switch to the original. |
 | LUC-099 | P1.5 | Add city GTFS packs with bilingual stops, transfers, last departures, service calendars and optional position alerts. Show the data date and distinguish a timetable from live service. |
 | LUC-100 | P1.6 | Add country guides, local dictionaries and glossaries. Include alert systems, consular contacts by citizenship, health services, institutions, payments, utilities, address formats, holidays, transport and signs. Track sources and dates. Test local name hints in speech recognition. |
 | LUC-101 | P0 / P1.2 | [Compare](TRANSLATOR-EVALUATION.md) Apple Translation, OPUS-MT, TranslateGemma, Tbilisi AI Lab, MADLAD and local language models on the same corpus in parallel with P1.1. Check distribution rights, size, RAM, latency and battery. In P1.2 let the user select engines and see each download size. Offer another engine, back translation and a visible intermediate text for two-stage translation. Agreement cannot prove accuracy. |
 | LUC-102 | P2 | Detect speakers and language changes in two-way conversation and multilingual broadcasts. Keep manual control and prevent playback from feeding the microphone. |
+
+P1.4 implements LUC-098 with Georgia as the pilot. PR [#321](https://github.com/po4yka/luchina/pull/321) delivered P1.3. P1.5 starts with LUC-099.
+
+1. In airplane mode, try the Georgian sign in Russian and English. Match each line to its position in the image. Check a price, a platform number, a departure time and a prohibition against the original.
+2. On an iPhone, move between signs during recognition and translation. Check rotation, freeze, zoom, pan and resume. Check a dense menu with a local translator and without it. Confirm that unread lines stay visible.
+3. Deny camera access and choose a photo. Check large text, VoiceOver, Urgent and backgrounding. Verify that the camera stops and that the app does not keep the image.
 
 P1.3 implements LUC-096 with Georgia as the pilot. Each of the 31 languages has 34 quick phrases and 490 travel cards. The 14 packs use 98 places and tasks with five questions or requests each. Counts exclude variable prices, times and body parts. Keep the review of the new texts separate from the approved quick phrases. The two vendor checks, owner decision and physical iPhone audio check are open.
 

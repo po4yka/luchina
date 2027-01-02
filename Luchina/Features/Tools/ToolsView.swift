@@ -37,6 +37,7 @@ import SwiftUI
         .phrasebook,
         .announcements,
         .translation,
+        .cameraTranslation,
         .notice,
         .shelter,
         .books,
