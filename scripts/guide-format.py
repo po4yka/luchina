@@ -108,15 +108,14 @@ def mixed(name, language, old, new, old_english, new_english):
 
 
 def check_history(name, old, new, codes):
-    """A check is a record of the past. It must keep its codes, and only a check of the exact base file can get the wording code of that file."""
-    def key(check, words):
-        return json.dumps([check["vendor"], check["model"], check["date"], check["content"], words], ensure_ascii=False)
+    """A check is a record of the past. It must keep its model, codes and findings. Only a check of a known file can get the wording code of that file."""
+    def count(checks, known={}):
+        return Counter(json.dumps([check["vendor"], check["model"], check.get("version"), check["date"], check["content"],
+                                   check.get("wording") or known.get(check["content"]), [finding["text"] for finding in check["findings"]]],
+                                  ensure_ascii=False) for check in checks)
 
-    before = Counter(key(check, check.get("wording") or (codes[1] if check["content"] == codes[0] else None)) for check in old["checks"])
-    after = Counter(key(check, check.get("wording")) for check in new["checks"])
-    marks = [Counter(key(check, None) for check in review.get("formatting", [])) for review in (old, new)]
-    lost = list((before - after) + (marks[0] - marks[1]))
-    return [f"{name} changes or removes an earlier check {item}. Add a new check instead" for item in lost]
+    lost = count(old["checks"], codes) - count(new["checks"]) + (count(old.get("formatting", [])) - count(new.get("formatting", [])))
+    return [f"{name} changes or removes an earlier check {item[:200]}. Add a new check instead" for item in lost]
 
 
 def compare(root, before, after):
@@ -131,7 +130,7 @@ def compare(root, before, after):
     for name in sorted(before.keys() & after.keys()):
         old_review, new_review = (place / REVIEWS / f"{name}.json" for place in (root, ROOT))
         if old_review.is_file() and new_review.is_file() and old_review.read_bytes() != new_review.read_bytes():
-            errors += check_history(name, load(old_review), load(new_review), before[name])
+            errors += check_history(name, load(old_review), load(new_review), dict((before[name], after[name])))
         if before[name][0] == after[name][0]:
             continue
         old, new = (load(place / GUIDES / f"{name}.json") for place in (root, ROOT))

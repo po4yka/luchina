@@ -62,6 +62,9 @@ class GuideTests(unittest.TestCase):
         self.reject_review("new wording", lambda review: None, code="new", words="new words")
         self.reject_review("wrong wording code", lambda review: review["checks"][0].pop("wording"))
         self.reject_review("wrong wording code", lambda review: review["checks"][0].update(wording="old words"))
+        old = {**self.check("Google"), "content": "old"}
+        self.reject_review("two wording codes", lambda review: review["checks"].extend(
+            [{key: value for key, value in old.items() if key != "wording"}, old]))
         self.reject_review("unknown vendor", lambda review: review["checks"][0].update(vendor="openai"))
         self.reject_review("open finding", lambda review: review["checks"][0]["findings"][0].update(resolution=None))
         self.reject_review("open finding", lambda review: review["checks"].append(
