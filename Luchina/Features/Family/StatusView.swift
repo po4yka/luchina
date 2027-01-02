@@ -242,7 +242,8 @@ struct CheckInEditor: View {
     @Environment(Session.self) private var session
     let kind: StatusKind
     var onSave: (UUID) -> Void = { _ in }
-    @State private var place = ""
+    /// The caller can suggest a place. The user can change it.
+    @State var place = ""
     @State private var location: GeoPoint?
     @State private var owner: UUID?
 

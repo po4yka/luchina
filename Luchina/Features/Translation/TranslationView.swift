@@ -353,7 +353,7 @@ struct TranslatedText: View {
             // The system voice service can take minutes to reply. Keep the translation readable.
             voice = nil
             isVoiceKnown = false
-            let found = await Task.detached { [language] in PhraseSpeaker.voice(for: language) }.value
+            let found = await PhraseSpeaker.voice(for: language)
             guard !Task.isCancelled else { return }
             voice = found
             isVoiceKnown = true

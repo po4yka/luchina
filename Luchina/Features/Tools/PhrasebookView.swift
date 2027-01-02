@@ -12,6 +12,17 @@ extension Tool {
     )
 }
 
+/// Asks the system for the voices on its own queue, one request at a time. `speechVoices()` blocks its thread until a Swift task
+/// of the system replies. Requests on the threads of Swift concurrency can block all of them, and then no reply comes.
+@globalActor actor VoiceActor {
+    static let shared = VoiceActor()
+    private let queue = DispatchSerialQueue(label: "voices", qos: .userInitiated)
+    nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
+
+    /// The voice service can take minutes to answer.
+    @VoiceActor static func installed() -> [AVSpeechSynthesisVoice] { AVSpeechSynthesisVoice.speechVoices() }
+}
+
 @MainActor @Observable
 final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     private var current: ObjectIdentifier?
@@ -21,8 +32,10 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     /// Portuguese phrases use the European form.
     nonisolated private static let preferred = ["en": "en-US", "pt": "pt-PT", "es": "es-ES", "fr": "fr-FR", "nl": "nl-NL"]
 
+    @VoiceActor static func voice(for language: String) -> AVSpeechSynthesisVoice? { voice(for: language, in: VoiceActor.installed()) }
+
     /// The best installed voice. The system can return a voice for another language, so compare the language.
-    nonisolated static func voice(for language: String, in voices: [AVSpeechSynthesisVoice] = AVSpeechSynthesisVoice.speechVoices()) -> AVSpeechSynthesisVoice? {
+    nonisolated static func voice(for language: String, in voices: [AVSpeechSynthesisVoice]) -> AVSpeechSynthesisVoice? {
         voices
             .filter { Locale.Language(identifier: $0.language).languageCode?.identifier == language && !$0.voiceTraits.contains(.isNoveltyVoice) }
             .max { rank($0, language) < rank($1, language) }
@@ -243,7 +256,7 @@ struct PhraseCard: View {
     private func findVoice() {
         Task {
             // The voice service can take minutes to answer. The screen must work during this time.
-            voice = await Task.detached { [language] in PhraseSpeaker.voice(for: language) }.value
+            voice = await PhraseSpeaker.voice(for: language)
             isVoiceKnown = true
         }
     }

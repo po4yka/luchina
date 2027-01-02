@@ -98,7 +98,7 @@ The models go to the dataset repository [po4yka/luchina-packages](https://huggin
 https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main
 ```
 
-- Hugging Face sends each large file from a second address. It supports the continuation of a download. A check of 28 December 2026 with `curl` showed both. A download in the app is not tested. The second address has a time limit, so test a download that continues after some hours.
+- Hugging Face sends each large file from a second address. It supports the continuation of a download. A check of 28 December 2026 with `curl` showed both. On 1 January 2027 the app downloaded the packages, and one download continued after a restart of the app. The second address has a time limit, and a download that continues after some hours is not tested.
 - Without an account, one IP address can send [3,000 requests for files in 5 minutes](https://huggingface.co/docs/hub/rate-limits). This limit can change.
 - Public storage has [no guaranteed size](https://huggingface.co/docs/hub/storage-limits) for a free account. The documentation also names a limit for the transfer, but gives no number on these pages.
 - Hugging Face sees the IP address of the user and the selected package.
@@ -106,7 +106,7 @@ https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main
 
 ## Build and publish
 
-Only the owner signs and publishes. The app accepts no package before the [open points](PACKAGES.md#open-the-downloads) are complete.
+Only the owner signs and publishes. The app accepts the packages that are on the server. Complete the [open point](PACKAGES.md#open-the-downloads) about downloads before a release.
 
 1. Build the packages. The script uses fixed revisions and checks the hash of each file. Name a package to build only this one. If the download of the language model stops, start the script again with its name.
 

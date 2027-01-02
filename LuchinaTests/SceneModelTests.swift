@@ -374,7 +374,7 @@ import Testing
         }
     }
 
-    @Test @MainActor func theRendererSharesTurnedMeshesAndCreatesTheSoftShadowMap() throws {
+    @Test @MainActor func theRendererSharesTurnedMeshesAndCreatesTheSoftShadowMap() async throws {
         let part = SceneProfile([[0, 0.6], [0.5, 1], [1, 0.8]])
         var drawing = SceneDrawing()
         drawing.turned(.zero, [1, 2, 1], part, .brass)
@@ -384,7 +384,7 @@ import Testing
         let second = try meshes.mesh(for: drawing.parts[1], reach: [1, 1, 0.9])
         #expect(first.mesh === second.mesh)
         #expect(try meshes.mesh(for: drawing.parts[1], reach: [0.1, 1, 0.1]).mesh !== second.mesh)
-        #expect(SceneDrawing.Contact.material() != nil)
+        #expect(await SceneDrawing.Contact.material() != nil)
     }
 
     @Test func theCompassNeedleAndPivotStayAlignedWithNorth() {
