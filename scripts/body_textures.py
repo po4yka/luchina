@@ -372,8 +372,9 @@ def scalp(p, body, style):
 
 
 
-def cloth(body, layout, hems, folder):
-    """Folds, seams and hems of the shirt and the trousers. `hems` has points along the open edges of each piece."""
+def cloth(body, layout, hems, folder, name="cloth", details=None):
+    """Folds, seams and hems of the shirt and the trousers. `hems` has points along the open edges of each piece.
+    `details` changes the height and the shade for the places of another garment."""
     s, k = body.source, body.scale
     corners, data = [], []
     for f, face in enumerate(s.faces):
@@ -417,9 +418,9 @@ def cloth(body, layout, hems, folder):
     fold += 0.0026 * legs * ridge((q + 0.05 * bend) * [11, 4, 11] + 9)
     height, shade = fold * k, np.ones(fold.shape)
     shade -= 0.12 * ramp(-fold, 0.0, 0.0045)
-    for name, points in hems.items():
+    for piece, points in hems.items():
         chosen = canvas.filled.copy()
-        if name == "Trousers":
+        if piece == "Trousers":
             points = points[points[:, 1] / k < knee[1]]
             if not len(points):
                 continue
@@ -432,9 +433,11 @@ def cloth(body, layout, hems, folder):
         height[chosen] += k * (0.0010 * (1 - ramp(away, 0.014, 0.017)) - 0.0008 * seam * soft_collar)
         shade[chosen] -= 0.13 * seam * soft_collar
     shade += 0.020 * soft(q * 330)
+    if details:
+        details(q, height, shade, canvas.filled)
     color = np.repeat((shade * 0.97)[..., None], 3, 2)
-    save(folder / "cloth", canvas.spread(np.where(canvas.filled[..., None], color, 0.95))[::-1], jpeg=85)
-    save(folder / "cloth_bumps", canvas.bumps(height, np.where(canvas.filled[..., None], p, 0))[::-1], jpeg=92)
+    save(folder / name, canvas.spread(np.where(canvas.filled[..., None], color, 0.95))[::-1], jpeg=85)
+    save(folder / f"{name}_bumps", canvas.bumps(height, np.where(canvas.filled[..., None], p, 0))[::-1], jpeg=92)
 
 
 

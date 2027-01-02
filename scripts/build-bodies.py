@@ -19,7 +19,8 @@ import numpy as np
 
 import body_arms
 import body_faces
-from body_mesh import Part, Smoother, joined, normals, open_edges, refine, top_four, triangles, trim, turn
+import body_gear
+from body_mesh import Part, Smoother, joined, normals, open_edges, refine, top_four, triangles, trim, turn, wrinkle
 from body_textures import Hair, Layout, cloth, ramp, read_mask, skin, unit
 
 REVISION = "8f35dc2df1c4062fd2fae86734f9705de50c0c2b"
@@ -45,6 +46,8 @@ MATERIALS = {
     "Shoes": ((0.20, 0.24, 0.30), None), "Soles": ((0.93, 0.93, 0.92), None),
     "ArmLeft": ((0.90, 0.68, 0.55), "skin"), "ArmRight": ((0.90, 0.68, 0.55), "skin"),
     "SleeveLeft": ((0.16, 0.36, 0.60), "sleeve"), "SleeveRight": ((0.16, 0.36, 0.60), "sleeve"),
+    "Jacket": ((0.72, 0.22, 0.16), "jacket"), "Hat": ((0.20, 0.34, 0.50), "knit"), "Gloves": ((0.24, 0.26, 0.30), "knit"),
+    "LifeVest": ((1, 1, 1), "vest"), "Backpack": ((0.26, 0.40, 0.34), "pack"),
 }
 
 
@@ -479,7 +482,7 @@ class Wardrobe:
             x += np.where(line, 0, 0.5)[:, None] * (relax(x) - x)
         if name == "Trousers" and self.footed:
             x += self.front[used] * (base + normal * gap[:, None] - x)
-        if name == "Shirt" and b.style != "bun":
+        if name in ("Shirt", "Jacket") and b.style != "bun":
             self.hang(x, used)
         if name == "Shirt" and b.style != "bun":
             away = np.linalg.norm(base - b.press["center"], axis=1) / b.scale
@@ -493,7 +496,9 @@ class Wardrobe:
         faces += [[q, p, ring[p], ring[q]] for p, q in border]
         origin = np.r_[used, used[list(ring)]]
         self.hems[name] = np.array([hem[p] + share * (hem[q] - hem[p]) for p, q in border for share in np.linspace(0, 0.9, 10)])
-        return Part(name, np.r_[x, inner], faces, uvs, b.source.weights[origin], {k: d[origin] for k, d in b.deltas.items()})
+        part = Part(name, np.r_[x, inner], faces, uvs, b.source.weights[origin], {k: d[origin] for k, d in b.deltas.items()})
+        part.origin = origin
+        return part
 
     def hang(self, x, used):
         """Let the shirt fall straight from the chest. It does not follow the waist. The shirt of a woman has a waist."""
@@ -690,25 +695,6 @@ class Wardrobe:
                     np.array(left[3] + right[3], object))
 
 
-def wrinkle(body, part):
-    """Folds that follow a bent knee, elbow or hip. They grow with the same correction shape as the joint."""
-    k = body.scale
-    normal = normals(part.points, part.triangles)
-    for name, joint, end, wave, reach in (("KneeFlex", "lowerleg01", "foot", 0.042, 0.11), ("ElbowFlex", "lowerarm01", "wrist", 0.036, 0.085),
-                                          ("HipFlex", "upperleg01", "lowerleg01", 0.05, 0.12)):
-        for side in "LR":
-            center, way = body.at(f"{joint}.{side}"), unit(body.at(f"{end}.{side}") - body.at(f"{joint}.{side}"))
-            offset = part.points - center
-            along = offset @ way
-            across = np.linalg.norm(offset - along[:, None] * way, axis=1)
-            face = 0.35 + 0.65 * ramp(offset[:, 2] * (-1 if name == "KneeFlex" else 1), -0.02 * k, 0.04 * k)
-            window = np.exp(-((along / (reach * k)) ** 4)) * (1 - ramp(across, 0.10 * k, 0.14 * k)) * face
-            window *= part.points[:, 0] * center[0] > 0
-            phase = along / (wave * k) * 2 * np.pi + 2.2 * np.sin(np.arctan2(offset[:, 2], offset[:, 0]) * 2 + (side == "L"))
-            d = part.deltas.get(f"{name}{side}", np.zeros_like(part.points))
-            part.deltas[f"{name}{side}"] = d + normal * (0.0045 * k * window * np.maximum(np.sin(phase), -0.35))[:, None]
-
-
 def rounded(body, part):
     """Add triangles where the outline needs them: the shoulders, the sleeves and the arms down to the hands, and the knees."""
     hands = np.array([m.startswith(("wrist", "finger", "metacarpal")) for m in body.main])
@@ -818,7 +804,7 @@ def material(name, color, picture):
 
     def texture(label, file, more):
         return (f'   def Shader "{label}" {{\n    uniform token info:id="UsdUVTexture"\n    asset inputs:file=@{file}@\n'
-                f"    float2 inputs:st.connect=<{home}/Place.outputs:result>\n    token inputs:wrapS=\"repeat\"\n    token inputs:wrapT=\"clamp\"\n"
+                f"    float2 inputs:st.connect=<{home}/Place.outputs:result>\n    token inputs:wrapS=\"repeat\"\n    token inputs:wrapT=\"{'repeat' if picture == 'knit' else 'clamp'}\"\n"
                 f"{more}    float3 outputs:rgb\n   }}\n")
     if picture:
         surface = f"    color3f inputs:diffuseColor.connect=<{home}/Color.outputs:rgb>\n    normal3f inputs:normal.connect=<{home}/Bumps.outputs:rgb>\n"
@@ -884,13 +870,15 @@ def nails(root, folder):
     return {"nails": read_mask(root / "src/anny/data/mpfb2/textures/mpfb_fingernails.jpg", folder)}
 
 
-def build(name, root):
-    person = PEOPLE[name]
-    figure = FIGURES[person["figure"]]
-    face = body_faces.FACES[name]
+def person_body(name, root):
+    figure, face = FIGURES[PEOPLE[name]["figure"]], body_faces.FACES[name]
     plain = Body(Source(root, figure | face["mix"]))
     other = Body(Source(root, figure | face["mix"], face["units"], face["shape"], body_faces.expressions(name)))
-    body = Body(Source(root, figure), name, plain, other)
+    return Body(Source(root, figure), name, plain, other)
+
+
+def build(name, root):
+    person, body = PEOPLE[name], person_body(name, root)
     body.add_shapes()
     layout = Layout(body, body_faces.enlarge)
     parts, hems = assemble(body, layout, person["style"])
@@ -917,7 +905,28 @@ def build_arms(root):
     pack("arms", body, body_arms.arms(body, layout), paint)
 
 
-EXTRAS = {"arms": build_arms}
+def build_gear(root):
+    body = Body(Source(root, FIGURES["adult"]))
+    body.add_shapes()
+    layout = Layout(body, body_faces.enlarge)
+    adults = [person_body(name, root) for name, person in PEOPLE.items() if person["figure"] == "adult"]
+    for adult in adults:
+        adult.add_chest()
+    write_gear(body, layout, adults)
+
+
+def write_gear(body, layout, adults):
+    gear = body_gear.Gear(body, [Wardrobe(adult, layout) for adult in adults], Wardrobe(body, layout))
+    parts = gear.parts(layout)
+
+    def paint(folder):
+        cloth(body, layout, gear.hems, folder, "jacket", body_gear.details(body))
+        body_gear.paint(folder)
+    pack("gear", body, joined("Figure", parts), paint)
+    return parts
+
+
+EXTRAS = {"arms": build_arms, "gear": build_gear}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build the skinned bodies.")
