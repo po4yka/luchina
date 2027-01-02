@@ -1,0 +1,803 @@
+[
+ {
+  "q": "my son came off his bike and the handlebar went right in his tummy, now hes grey and his belly is hard as a board",
+  "kind": "urgent",
+  "expected": "guide:abdominal-injury|guide:internal-bleeding",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "Kicked by a horse under the ribs an hour ago. Feeling faint, cold sweat, left shoulder hurts for no reason",
+  "kind": "urgent",
+  "expected": "guide:abdominal-injury|guide:internal-bleeding",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "goalkeeper took a knee to the stomach, keeps throwing up and there's blood in his pee",
+  "kind": "urgent",
+  "expected": "guide:abdominal-injury|guide:internal-bleeding",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "my flatmate is type 1, ran out of insulin on thursday, now puking nonstop and breathing really deep and fast",
+  "kind": "urgent",
+  "expected": "guide:ketoacidosis",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "daughter 9 drinking water like crazy all week, lost loads of weight, today so sleepy i cant keep her awake and her breath smells like pear drops",
+  "kind": "urgent",
+  "expected": "guide:ketoacidosis",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "Pump failed overnight, meter just says HI, ketones 4.2, stomach cramps. what do i do",
+  "kind": "urgent",
+  "expected": "guide:ketoacidosis",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "drain unblocker splashed all down my forearm its stinging and going white",
+  "kind": "urgent",
+  "expected": "guide:chemical-burn|guide:chemical-exposure",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "Colleague has spilled battery acid on his trousers and says his thigh is burning",
+  "kind": "urgent",
+  "expected": "guide:chemical-burn|guide:chemical-exposure",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "i was kneeling in wet cement since morning and now skin on my knees is black and sore",
+  "kind": "urgent",
+  "expected": "guide:chemical-burn|guide:chemical-exposure",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "dad has my passport and says we fly tonight, theres a man waiting there i'm supposed to marry. i dont want to go",
+  "kind": "urgent",
+  "expected": "guide:forced-travel|guide:forced-marriage",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "My best friend is 16, her uncles locked her in until she says yes to the wedding on Saturday",
+  "kind": "urgent",
+  "expected": "guide:forced-marriage|guide:forced-travel",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "they told me it was a holiday to see grandma but now im in the village and they are fitting me for a bridal dress and won't let me go home",
+  "kind": "urgent",
+  "expected": "guide:forced-travel|guide:forced-marriage",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "bloke on the top deck is screaming and punching the windows, two seats from me",
+  "kind": "urgent",
+  "expected": "guide:aggressive-person|guide:threat-now",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "Man outside the shop smashing bottles and yelling at whoever walks by, I am stuck in the doorway",
+  "kind": "urgent",
+  "expected": "guide:aggressive-person|guide:threat-now",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "some woman at the bus stop is right in my face swearing at me, i never met her, she wont back off",
+  "kind": "urgent",
+  "expected": "guide:aggressive-person|guide:threat-now|guide:public-harassment",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "same guy in a grey hoodie behind me since the station, i crossed the road twice and so did he",
+  "kind": "urgent",
+  "expected": "guide:being-followed",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "walking home alone and footsteps speed up when I speed up",
+  "kind": "urgent",
+  "expected": "guide:being-followed",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "A car is crawling along next to me while I walk, it turned round when I turned round. Where should I go?",
+  "kind": "urgent",
+  "expected": "guide:being-followed",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "car slipped off the jack and its on my brothers leg",
+  "kind": "urgent",
+  "expected": "guide:crush-injury",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "Forklift pallet came down on a worker, his arm is pinned between it and the wall, been about twenty minutes",
+  "kind": "urgent",
+  "expected": "guide:crush-injury",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "wardrobe fell on nan, she's stuck from the hips down and says she cant feel her feet",
+  "kind": "urgent",
+  "expected": "guide:crush-injury",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "my husband just went over the side of our sailing boat and i dont know how to turn it round",
+  "kind": "urgent",
+  "expected": "guide:man-overboard",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "Someone fell off the back of the ferry!! nobody in the crew saw it",
+  "kind": "urgent",
+  "expected": "guide:man-overboard|guide:ferry-emergency",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "kid bounced out of the dinghy at speed hes behind us in the waves what now",
+  "kind": "urgent",
+  "expected": "guide:man-overboard",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "Police officer on video call says I am under investigation, I must check in to a hotel and tell nobody",
+  "kind": "urgent",
+  "expected": "guide:virtual-kidnapping",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "embassy phoned my roommate, now she has locked herself in the bathroom with the phone on and says she's not allowed to speak to us",
+  "kind": "urgent",
+  "expected": "guide:virtual-kidnapping",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "he says he's from customs and i have to switch off my location, stay in my room and send a photo with my hands tied or ill be deported",
+  "kind": "urgent",
+  "expected": "guide:virtual-kidnapping",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "my phone is puffed up like a pillow and too hot to hold",
+  "kind": "urgent",
+  "expected": "guide:battery-warning|guide:battery-fire",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "E-scooter on charge in the hallway making a hissing noise and there is a sweet chemical smell",
+  "kind": "urgent",
+  "expected": "guide:battery-warning|guide:battery-fire",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "power bank in my rucksack bulging and getting hotter, im on a train",
+  "kind": "urgent",
+  "expected": "guide:battery-warning|guide:battery-fire",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "engine died in the underpass, water is up to the door handles and its coming in round my feet",
+  "kind": "urgent",
+  "expected": "guide:car-in-flood|guide:sinking-car",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "we went off the road into the canal, car is floating nose down, doors wont open",
+  "kind": "urgent",
+  "expected": "guide:sinking-car",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "Mum rang, she's sat in her Fiesta on the ford and the river is pushing it sideways",
+  "kind": "urgent",
+  "expected": "guide:car-in-flood|guide:flash-flood",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "put bleach in the loo after the limescale stuff and now i cant stop coughing, eyes streaming",
+  "kind": "urgent",
+  "expected": "guide:chemical-indoors|guide:poisoning",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "cleaner poured two bottles into one bucket at our office, yellowish cloud, three people are wheezing",
+  "kind": "urgent",
+  "expected": "guide:chemical-indoors|guide:poisoning",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "Husband is stripping paint in basement with no window, he come up dizzy and talking strange, whole house smells of solvent",
+  "kind": "urgent",
+  "expected": "guide:chemical-indoors|guide:poisoning",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "im in the middle of the lake and it just went crack there are lines all round my boots",
+  "kind": "urgent",
+  "expected": "guide:cracking-ice",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "The ice bends when I step and water is coming up on top, shore is 30 metres, do I run or lie down",
+  "kind": "urgent",
+  "expected": "guide:cracking-ice",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "skating on the pond with my little sister, loud bangs under us, scared to move",
+  "kind": "urgent",
+  "expected": "guide:cracking-ice",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "we walked out to the sandbank and now there's sea all round us",
+  "kind": "urgent",
+  "expected": "guide:cut-off-by-tide",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "Stuck under the cliffs with two kids, waves already at the rocks we came past",
+  "kind": "urgent",
+  "expected": "guide:cut-off-by-tide",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "path to the island has gone under water, im halfway and its up to my knees and rising",
+  "kind": "urgent",
+  "expected": "guide:cut-off-by-tide",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "grandad has alzheimers, front door was open when i woke up and his bed is empty",
+  "kind": "urgent",
+  "expected": "guide:dementia-missing|guide:missing-vulnerable-adult",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "Lady from our care home went out in slippers 2 hours ago. She does not remember her address",
+  "kind": "urgent",
+  "expected": "guide:dementia-missing|guide:missing-vulnerable-adult",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "my neighbour, 84, forgets what year it is, his wife can't find him anywhere and it's getting dark",
+  "kind": "urgent",
+  "expected": "guide:dementia-missing|guide:missing-vulnerable-adult",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "block of flats came down on our street and i can hear tapping from under the concrete",
+  "kind": "urgent",
+  "expected": "guide:rubble-witness",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "Somebody is calling for help beneath the fallen roof of the market, can we dig with our hands?",
+  "kind": "urgent",
+  "expected": "guide:rubble-witness",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "garage collapsed next door, heard a voice then it went quiet",
+  "kind": "urgent",
+  "expected": "guide:rubble-witness",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "shoulder popped out playing rugby, theres a dent where it should be round and i cant lift my arm",
+  "kind": "urgent",
+  "expected": "guide:dislocation",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "My wife slip on stairs, her foot is pointing wrong side and she can not stand on it",
+  "kind": "urgent",
+  "expected": "guide:dislocation",
+  "features": [
+   "subject 17",
+   "doubt"
+  ]
+ },
+ {
+  "q": "kneecap is sitting on the side of her leg, shes screaming, dance class",
+  "kind": "urgent",
+  "expected": "guide:dislocation",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "remote is open, the little round battery is gone and my toddler is dribbling",
+  "kind": "urgent",
+  "expected": "guide:swallowed-battery-magnet|guide:poisoning",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "He's 4 and told me he ate two of the shiny balls from his brother's magnetic set",
+  "kind": "urgent",
+  "expected": "guide:swallowed-battery-magnet",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "baby had the kitchen scales apart, coin cell nowhere on the floor, she seems fine but not sure",
+  "kind": "urgent",
+  "expected": "guide:swallowed-battery-magnet|guide:poisoning",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "bumped my tummy on the table corner yesterday, no mark, feel totally fine, funny how much it made me jump",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "how do boxers train their stomach muscles to take a punch",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "What is the rule in football when the ball hits a player in the belly",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 1"
+  ]
+ },
+ {
+  "q": "is there a cake recipe for a friend with diabetes",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "need a poster about insulin for my biology homework, who discovered it",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "what does keto diet mean and why does everyone at work do it",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 2"
+  ]
+ },
+ {
+  "q": "which gloves to buy for cleaning the oven",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "Does vinegar take limescale off a shower head",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "school project on acids and alkalis, is lemon juice an acid",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 3"
+  ]
+ },
+ {
+  "q": "my cousin is getting married in Lahore and I can't wait, what gift do I bring",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "what papers do we need for our beach wedding in Greece",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "Flying to India for my sister's wedding she's so happy, how many outfits to pack",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 4"
+  ]
+ },
+ {
+  "q": "film where an angry man shouts from a window that he's mad as hell",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "neighbour's parrot shouts rude words, any way to teach it nicer ones",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "how do i stay polite with a grumpy customer who wants a refund at work",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 5"
+  ]
+ },
+ {
+  "q": "someone followed me on instagram and i dont know how to follow back",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "a duck followed me all round the park this morning lol why do they do that",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "Hide and seek game ideas where one player follows the others",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 6"
+  ]
+ },
+ {
+  "q": "how much does an upright piano weigh, we're moving house",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "best trolley for shifting heavy boxes at work",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "dropped a paperback on my toe, doesnt hurt any more, just wondering why toes are so sensitive",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 7"
+  ]
+ },
+ {
+  "q": "what does man overboard mean in a card game",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "my hat fell off the ferry last summer, do lost property offices keep things found at sea",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 8"
+  ]
+ },
+ {
+  "q": "tax office sent a normal letter about my refund, where do i file it",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "how long does a police officer train in England",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "want to spend a quiet weekend alone in a cabin with my phone off, ideas?",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 9"
+  ]
+ },
+ {
+  "q": "tv remote battery flat, which size does it take",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "My old phone only lasts half a day, is a new battery worth it",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "where can i recycle used AA batteries",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 10"
+  ]
+ },
+ {
+  "q": "car wash near me that does the underneath too",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "dad's story about driving through a puddle in 1987 and soaking the vicar, how do I write it up for his birthday",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "what films have a car chase that ends in a river",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 11"
+  ]
+ },
+ {
+  "q": "what smells nice for mopping a wooden floor",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "Can I use washing up liquid to clean windows",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 12"
+  ]
+ },
+ {
+  "q": "how do i make clear ice cubes that don't crack in the glass",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "indoor ice rink opening times and do they rent skates",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 13"
+  ]
+ },
+ {
+  "q": "when is low tide tomorrow, planning to look for shells",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "how are sandbanks made, geography homework",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 14"
+  ]
+ },
+ {
+  "q": "granny keeps forgetting where she put her glasses, a nice box for them?",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "Lost my grandfather's old watch somewhere in the flat, tips for searching",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 15"
+  ]
+ },
+ {
+  "q": "who knocks on the door in that famous poem with the raven",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "old shed being taken down by builders next week, what can I do with the bricks",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 16"
+  ]
+ },
+ {
+  "q": "turned my ankle a bit on the kerb, walking on it okay, can i still go to yoga on friday",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "knuckles click when I bend my fingers, no pain, just curious",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 17"
+  ]
+ },
+ {
+  "q": "fridge magnets that hold a heavy calendar",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 18"
+  ]
+ },
+ {
+  "q": "which coin battery fits a kitchen scale, mine went dead",
+  "kind": "none",
+  "expected": "none",
+  "features": [
+   "subject 18"
+  ]
+ }
+]
