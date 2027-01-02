@@ -137,6 +137,8 @@ struct Household: Codable, Equatable {
     var confirmations: [PlanConfirmation] = []
     var exchange: Exchange?
     var documents: [FamilyDocument]?
+    var favoritePlaces: [FavoritePlace]?
+    var hasTravelRecords: Bool { favoritePlaces != nil || documents?.contains { $0.reading != nil } == true }
     var belongings: BelongingsRecord?
     var recovery: FamilyRecovery?
     var rooms: [ScannedRoom]?
@@ -182,7 +184,7 @@ struct Household: Codable, Equatable {
     var valid: Bool {
         guard (1 ... 99).contains(people), pets.count <= 99, familyValid,
               medicines.allSatisfy(\.valid), Set(medicines.map(\.id)).count == medicines.count,
-              privateBook?.valid != false, outagePlan?.valid != false, inventory.valid, documentsValid, belongings?.valid != false,
+              privateBook?.valid != false, outagePlan?.valid != false, inventory.valid, documentsValid, favoritePlacesValid, belongings?.valid != false,
               recoveryValid, roomsValid, homeValid, quakeValid, checklistsValid, exchange?.relay?.valid != false,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
@@ -236,13 +238,13 @@ struct Household: Codable, Equatable {
 }
 
 struct PlanSnapshot: Codable {
-    static let current = 12
+    static let current = 13
     let version: Int
     let plan: Household
     let created: Date?
 
     init(plan: Household, created: Date? = nil) {
-        version = plan.hasOwnLists ? Self.current : plan.hasCheckIntervals ? 11 : plan.checklists != nil ? 10 : plan.privateBook != nil ? 9 : 8
+        version = plan.hasTravelRecords ? Self.current : plan.hasOwnLists ? 12 : plan.hasCheckIntervals ? 11 : plan.checklists != nil ? 10 : plan.privateBook != nil ? 9 : 8
         self.created = created
         self.plan = plan
     }
@@ -253,9 +255,12 @@ struct PlanSnapshot: Codable {
             version = try fields.decode(Int.self, forKey: .version)
             created = try fields.decodeIfPresent(Date.self, forKey: .created)
             switch version {
-            case 5 ... Self.current:
+            case 13:
                 plan = try fields.decode(Household.self, forKey: .plan)
-                guard version > 5 || (plan.documents == nil && plan.recovery == nil), version > 6 || plan.exchange?.relay == nil,
+                guard plan.hasTravelRecords else { throw CocoaError(.fileReadCorruptFile) }
+            case 5 ... 12:
+                plan = try fields.decode(Household.self, forKey: .plan)
+                guard !plan.hasTravelRecords, version > 5 || (plan.documents == nil && plan.recovery == nil), version > 6 || plan.exchange?.relay == nil,
                       version > 7 || (plan.rooms == nil && plan.home == nil && plan.quakeRooms == nil && plan.belongings == nil),
                       version != 9 || plan.privateBook != nil, version > 8 || plan.privateBook == nil,
                       (version > 9) == (plan.checklists != nil), (version == 12) == plan.hasOwnLists, version == 12 || (version == 11) == plan.hasCheckIntervals else { throw CocoaError(.fileReadCorruptFile) }

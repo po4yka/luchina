@@ -352,6 +352,22 @@ private let searchModel = ProcessInfo.processInfo.environment["SEARCH_MODEL"].ma
         #expect(withdrawn.isUrgent && withdrawn.urgent?.id != id && !(withdrawn.danger + withdrawn.guides).contains { $0.id == id })
         #expect(!withdrawn.passages.contains { if case let .step(guide, _) = $0.target { guide.id == id } else { false } })
     }
+    @Test(arguments: [("en", "My nephew took a swig, there was antifreeze in that cup", "poisoning"), ("ru", "дочка хлебнула растворитель из бутылки", "poisoning"),
+                      ("en", "generator in the basement and we all feel dizzy", "carbon-monoxide"), ("ru", "печку закрыли рано, теперь обоих тошнит", "carbon-monoxide"),
+                      ("en", "My brother sent a message, look after my dog, now his phone is off", "suicide-concern"), ("ru", "подруга пишет что всем будет лучше без неё, присмотрите за дочкой", "suicide-concern")])
+    func aDescriptionOfDangerShowsTheGuideAndTheCall(_ language: String, _ question: String, _ id: String) async throws {
+        for region in ["GE", "001"] {
+            let app = AppLocale(language: language == "en" ? .english : .russian, region: region), numbers = app.resources.contacts
+            #expect(numbers.isEmpty == (region == "001"))
+            let result = try await ask(question, app, books: [book(language)], library: everyGuide)
+            #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty, "\(region): \(result.urgent?.id ?? "")")
+            #expect(result.help(numbers) == numbers.first?.id ?? AnswerFinder.Result.firstGuide)
+        }
+        let version = try #require(everyGuide.guides.first { $0.id == id }).version
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(version)]}]}"#.utf8)
+        let withdrawn = try await ask(question, language == "en" ? english : russian, books: [], library: GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: list))
+        #expect(withdrawn.isUrgent && [SearchTerms.call, nil].contains(withdrawn.urgent?.id))
+    }
 
     @Test func aSlowBookDoesNotDelayTheUrgentGuide() async throws {
         let finder = AnswerFinder(timeout: .zero), books = try [book("en")]

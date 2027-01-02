@@ -166,8 +166,11 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   interruption and rebuild audio objects after a service reset. Keep light pulses bounded and
   sound and light failures independent. Keep loud alerts off headphones and require a new start
   after interruption. Restore the silent-mode behavior of guide speech.
-- Keep [speech](../SPEECH.md), [notices](../NOTICES.md) and [conversation](../TRANSLATION.md)
-  in memory. Cancel work on a change of input, language or screen. Keep this state at screen level
+- Keep unsaved [notices](../NOTICES.md) and [conversation](../TRANSLATION.md) in memory.
+  Save a [recording](../SPEECH.md) outside the plan. Keep a saved reading with its protected PDF.
+  Use a separate App Group per configuration for the share extension. Give it no plan keys.
+  Match places against the source, because even a fluent translator can change the destination.
+  Require a choice of match and show the original line, page or sound interval. Cancel work on a change of input, language or screen. Keep this state at screen level
   because scrolling can remove a row. Show original and incomplete text clearly. Require an explicit
   download and verify the selected language pair again after it finishes. Avoid recording playback.
   Check the actual language of a voice and leave text usable during a slow lookup. Show the

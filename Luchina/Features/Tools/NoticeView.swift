@@ -9,6 +9,7 @@ extension Tool {
         symbol: "text.viewfinder",
         title: { $0.text("Read a notice", table: "Notice") },
         detail: { $0.text("Photograph a notice, a sign or a letter. See its text large, listen to it, and find dates and phone numbers.", table: "Notice") },
+        terms: { $0.text("Documents", table: "Documents") + " PDF OCR " + $0.text("Import file", table: "NoticeImport") },
         screen: { AnyView(NoticeView()) }
     )
 }
@@ -82,6 +83,12 @@ final class NoticeDetails {
         self.text = text
         self.translator = translator ?? Translator()
         language = text.language ?? ""
+    }
+
+    func restore(_ outputs: [String?], language: String) {
+        guard outputs.count == text.blocks.count else { return }
+        self.language = language
+        translations = outputs.map { $0.map(Translator.Output.done) ?? .failed }
     }
 
     func prepare(for app: AppLocale, speaker: PhraseSpeaker) async {
@@ -161,6 +168,7 @@ struct NoticeView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var phase
     @State private var reader = NoticeReader()
+    @State private var input = NoticeInput()
     @State private var script = ""
     private let packages = PackageStore.shared
     @State private var details: NoticeDetails?
@@ -178,6 +186,7 @@ struct NoticeView: View {
             switch reader.state {
             case .idle:
                 source
+                NoticeSources(input: input)
                 scripts
                 Section { limits }
             case .reading:
@@ -200,7 +209,16 @@ struct NoticeView: View {
                     }
                 }
                 scripts
-                if let details { NoticeContent(details: details, speaker: speaker) }
+                if let details {
+                    NoticeContent(details: details, speaker: speaker)
+                    if let image = reader.photo {
+                        NavigationLink {
+                            NoticeFromPhoto(image: image, details: details)
+                        } label: {
+                            Label(app.text("Save", table: "Localizable") + " · " + app.text("Documents", table: "Documents"), systemImage: "lock.doc")
+                        }.accessibilityIdentifier("notice.save")
+                    }
+                }
                 source
                 Section { limits }
             case .done(.empty):
@@ -213,6 +231,7 @@ struct NoticeView: View {
                 message(app.text("The app cannot read this photo. Try another one.", table: "Notice"), nil, id: "notice.badPhoto")
             }
         }
+        .modifier(NoticeImportPresentation(input: input, script: script))
         .navigationTitle(app.text("Read a notice", table: "Notice"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton { speaker.stop() } } }
@@ -319,7 +338,7 @@ struct NoticeView: View {
 
     @ViewBuilder private var limits: some View {
         Label("Vision · Tesseract", systemImage: "character.magnify").accessibilityIdentifier("notice.limits")
-        Label(app.text("The app does not save the photo or the text. It removes them when you leave this screen or the app.", table: "Notice"), systemImage: "hand.raised")
+        Label(app.text("Documents are encrypted on this iPhone. They are not in iPhone backups. A backup file from this app includes them.", table: "Documents"), systemImage: "hand.raised")
             .accessibilityIdentifier("notice.privacy")
     }
 
@@ -405,6 +424,7 @@ private struct NoticeContent: View {
     var body: some View {
         words
         facts
+        NoticeHighlights(blocks: text.blocks)
         if !language.isEmpty, language != app.language.rawValue { NoticeTranslation(details: details) }
     }
 
@@ -535,6 +555,7 @@ private struct NoticeContent: View {
 struct NoticeTranslation: View {
     @Environment(\.appLocale) private var app
     let details: NoticeDetails
+    var controlsOnly = false
 
     private var language: String { details.language }
     private var translator: Translator { details.translator }
@@ -569,22 +590,24 @@ struct NoticeTranslation: View {
                     }
                     .accessibilityIdentifier("notice.translate")
                 }
-                ForEach(details.translations.indices, id: \.self) { index in
-                    VStack(alignment: .leading, spacing: 6) {
-                        if !details.text.isAnnouncement {
-                            Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
-                                .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                if !controlsOnly {
+                    ForEach(details.translations.indices, id: \.self) { index in
+                        VStack(alignment: .leading, spacing: 6) {
+                            if !details.text.isAnnouncement {
+                                Text(TranslatedText.spoken(details.text.blocks[index].text, language: language)).font(.subheadline).foregroundStyle(.secondary)
+                                    .environment(\.layoutDirection, PhraseCard.direction(of: language))
+                            }
+                            translated(details.translations[index])
+                            if case let .done(result) = details.translations[index] {
+                                TranslationChecks(source: details.text.blocks[index].text, result: result)
+                            }
                         }
-                        translated(details.translations[index])
-                        if case let .done(result) = details.translations[index] {
-                            TranslationChecks(source: details.text.blocks[index].text, result: result)
-                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("notice.translation.\(index)")
                     }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityIdentifier("notice.translation.\(index)")
                 }
                 if details.isTranslating { ProgressView().frame(maxWidth: .infinity) }
-                if !details.translations.isEmpty {
+                if !controlsOnly, !details.translations.isEmpty {
                     NavigationLink(app.text("Compare with the original", table: "Travel")) {
                         TranslationView(text: details.text.plain, source: language, target: app.language.rawValue)
                     }
@@ -603,7 +626,7 @@ struct NoticeTranslation: View {
     }
 }
 
-private struct NoticePhoto: View {
+struct NoticePhoto: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase

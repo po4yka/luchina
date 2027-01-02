@@ -54,7 +54,7 @@ struct AddressRows: View {
                 guard let addresses = area.addresses else { return }
                 try? await Task.sleep(for: .milliseconds(150))
                 guard !Task.isCancelled else { return }
-                let search = search
+                let search = area.manifest.regions?.contains("GE") == true ? GeorgianNames.query(search) : search
                 let result = await Task.detached(priority: .userInitiated) { Result { try addresses.find(search, from: start) } }.value
                 if !Task.isCancelled { found = result }
             }
@@ -95,7 +95,8 @@ struct StreetView: View {
 
     var body: some View {
         List {
-            AddressActions(model: model, area: area, title: app.address(street, nil), coordinate: street.coordinate, close: close)
+            AddressActions(model: model, area: area, street: street, house: nil, coordinate: street.coordinate, close: close)
+            if let addresses = area.addresses { Section { AddressNote(date: addresses.date) } }
             Section(app.text("House numbers", table: "Navigation")) {
                 switch houses {
                 case nil: ProgressView()
@@ -112,7 +113,6 @@ struct StreetView: View {
                     }
                 }
             }
-            if let addresses = area.addresses { Section { AddressNote(date: addresses.date) } }
         }
         .searchable(text: $filter, prompt: app.text("House numbers", table: "Navigation"))
         .navigationTitle(app.address(street, nil))
@@ -135,7 +135,7 @@ struct AddressView: View {
 
     var body: some View {
         List {
-            AddressActions(model: model, area: area, title: app.address(street, house), coordinate: house.coordinate, close: close)
+            AddressActions(model: model, area: area, street: street, house: house, coordinate: house.coordinate, close: close)
             if let addresses = area.addresses { Section { AddressNote(date: addresses.date) } }
             OriginSection(model: model)
         }
@@ -149,11 +149,16 @@ private struct AddressActions: View {
     @Environment(\.appLocale) private var app
     let model: MapModel
     let area: SavedArea
-    let title: String
+    let street: Street
+    let house: House?
+    private var title: String { app.address(street, house) }
     let coordinate: CLLocationCoordinate2D
     let close: () -> Void
 
     var body: some View {
+        let local = [street.name, house?.number, street.town].compactMap(\.self).joined(separator: ", ")
+        let translated = [title, street.town(app.language)].compactMap(\.self).joined(separator: ", ")
+        DestinationCard(area: area, local: local, translated: translated, coordinate: coordinate)
         Section {
             LabeledContent(app.text("Distance", table: "Maps"), value: app.distance(model.start.meters(to: coordinate)) + " · " + app.direction(model.start.sector(to: coordinate)))
             RouteLink(model: model, area: area, destination: Destination(name: title, coordinate: coordinate), title: app.text("Route to this place", table: "Maps"), close: close)
