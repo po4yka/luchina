@@ -57,7 +57,7 @@ struct LinkView: View {
                     .accessibilityIdentifier("link.scan")
                 PasteButton(supportedContentTypes: [.url, .plainText], payloadAction: paste)
                 if !text.isEmpty {
-                    Button(app.text("Clear", table: "Water"), systemImage: "xmark.circle") { text = "" }
+                    Button(app.text("Delete the text", table: "Link"), systemImage: "xmark.circle") { text = "" }
                         .accessibilityIdentifier("link.clear")
                 }
             } footer: {
