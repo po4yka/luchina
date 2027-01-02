@@ -706,15 +706,34 @@ extension VisualScene {
         Set(model.components[BlendShapeWeightsComponent.self]?.weightSet.flatMap(\.weightNames) ?? [])
     }
 
+    /// The virtual GPU of a CI machine stops for seconds when it bends a mesh. macOS then stops the graphics of the simulator, and the app stops with it.
+    /// shortcut: on a virtual machine, people stand still in the rest pose, so check the poses on a Mac or an iPhone. Remove this when `scenes` passes in CI without it.
+    nonisolated static let bends: Bool = {
+        #if targetEnvironment(simulator)
+        var virtual: Int32 = 0, size = MemoryLayout<Int32>.size
+        return sysctlbyname("kern.hv_vmm_present", &virtual, &size, nil, 0) != 0 || virtual == 0
+        #else
+        return true
+        #endif
+    }()
+
     /// The mesh without the shirt, or without the skin that the shirt covers. A transparent part still has a shadow.
-    static func mesh(_ source: Entity, bareChest: Bool) throws -> MeshResource {
+    /// A mesh that does not bend has no skeleton and no shapes.
+    static func mesh(_ source: Entity, bareChest: Bool, bends: Bool = true) throws -> MeshResource {
         guard let model = skinned(source)?.model else { throw Failure.noSkeleton }
         let hidden = model.materials.firstIndex { $0.name == (bareChest ? "Shirt" : "SkinUnderShirt") }
-        guard let hidden else { return model.mesh }
+        guard hidden != nil || !bends else { return model.mesh }
         var contents = model.mesh.contents
+        if !bends { contents.skeletons = MeshSkeletonCollection() }
         contents.models = MeshModelCollection(contents.models.map { model in
             var model = model
-            model.parts = MeshPartCollection(model.parts.filter { $0.materialIndex != hidden })
+            model.parts = MeshPartCollection(model.parts.filter { $0.materialIndex != hidden }.map { part in
+                guard !bends else { return part }
+                var part = part
+                (part.skeletonID, part.jointInfluences) = (nil, nil)
+                for name in part.blendShapeNames { part.setBlendShapeOffsets(named: name, buffer: nil) }
+                return part
+            })
             return model
         })
         return try MeshResource.generate(from: contents)
@@ -849,7 +868,7 @@ extension VisualScene {
                 let look = figure.person.look, bare = figure.person.bareChest
                 if sources[look] == nil { sources[look] = try await SceneBody.load(look) }
                 guard let source = sources[look] else { continue }
-                let mesh = try meshes[look]?[bare] ?? SceneBody.mesh(source, bareChest: bare)
+                let mesh = try meshes[look]?[bare] ?? SceneBody.mesh(source, bareChest: bare, bends: SceneBody.bends)
                 meshes[look, default: [:]][bare] = mesh
                 bodies.append(try SceneBody(source, mesh: mesh))
             }

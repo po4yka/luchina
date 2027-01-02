@@ -19,8 +19,8 @@ if [[ "$phase" != build ]]; then
     # Both matrices run the same unit tests. Move the longest suites to separate
     # jobs. Select the rest by target so new suites and standalone tests still run.
     guideSearch=(GuideSearchTests)
-    guideWithdrawals=(GuideWithdrawalTests)
-    guideContent=(AnswerFinderTests GuideTranslationTests)
+    guideWithdrawals=(GuideWithdrawalTests RegionalCoverageTests)
+    guideContent=(AnswerFinderTests GuideTranslationTests GuideTopicsTests FireGuideTests WeatherGuideTests)
     separate=("${guideSearch[@]}" "${guideWithdrawals[@]}" "${guideContent[@]}")
     remaining=(-only-testing:LuchinaTests "${separate[@]/#/-skip-testing:LuchinaTests/}")
     # The full run separates long language loops from their suites. The rest of each suite
@@ -93,30 +93,6 @@ if [[ "$phase" != build ]]; then
         printf '%s\n' "${tests[@]}"
         exit 0
     fi
-    destination="${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}"
-    start=$(mktemp)
-    code=0
-    run "$destination" -parallel-testing-enabled NO "${tests[@]}" test-without-building || code=$?
-    # shortcut: the virtual GPU of a CI machine can stall for seconds. macOS then stops SimMetalHost, the process that
-    # draws for the simulator, and the app stops too. The app cannot prevent this. Only after such a crash, run the
-    # interface tests that did not pass one more time. Remove this when the CI machines no longer stall.
-    crashes=$(find "$HOME/Library/Logs/DiagnosticReports" -name 'SimMetalHost-*.ips' -newer "$start" 2>/dev/null || true)
-    [[ $code != 0 && -n "${CI:-}" && -n "$crashes" && "${tests[*]}" != *:LuchinaTests* ]] || exit "$code"
-    lost() {
-        find .build/DerivedData/Logs/Test -maxdepth 1 -name '*.xcresult' -newer "$start" -print0 |
-            xargs -0 -n 1 xcrun xcresulttool get test-results tests --path |
-            jq -r '.. | objects | select(.nodeType == "Test Case" and (.result | IN("Passed", "Skipped", "Expected Failure")))
-                | .nodeIdentifierURL' | ./scripts/lost-tests.py "${tests[@]}"
-    }
-    missing=$(lost)
-    [[ -n "$missing" ]] || exit "$code"
-    echo "::warning::The simulator lost its GPU process. These tests run again: ${missing//$'\n'/, }"
-    # The processes of the simulator keep their lost connection to the GPU and crash later.
-    xcrun simctl shutdown "${destination##*id=}" || true
-    xcrun simctl bootstatus "${destination##*id=}" -b
-    again=()
-    while IFS= read -r test; do again+=("-only-testing:$test"); done <<< "$missing"
-    run "$destination" -parallel-testing-enabled NO "${again[@]}" test-without-building
-    missing=$(lost)
-    [[ -z "$missing" ]] || { echo "These tests have no result: $missing" >&2; exit 1; }
+    run "${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}" -parallel-testing-enabled NO \
+        "${tests[@]}" test-without-building
 fi

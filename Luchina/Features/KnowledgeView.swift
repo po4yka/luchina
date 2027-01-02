@@ -879,7 +879,7 @@ final class GuideReader: NSObject, AVSpeechSynthesizerDelegate {
     func read(_ text: String, language: String) -> Task<Void, Never> {
         stop()
         let selection = Task { [weak self] in
-            let voice = await Task.detached { PhraseSpeaker.voice(for: language) }.value
+            let voice = await PhraseSpeaker.voice(for: language)
             guard let self, !Task.isCancelled else { return }
             lookup = nil
             guard let voice else {

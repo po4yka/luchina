@@ -11,8 +11,8 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | Part | Tests | When CI runs it |
 | --- | --- | --- |
 | `guide-search` | All of `GuideSearchTests` | Each app run |
-| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages | Each app run |
-| `guide-content` | All of `AnswerFinderTests` and `GuideTranslationTests` | Each app run |
+| `guide-withdrawals` | Search with each group of urgent guides withdrawn in all 28 languages, and `RegionalCoverageTests` for each language in each country | Each app run |
+| `guide-content` | All of `AnswerFinderTests`, `GuideTranslationTests`, `GuideTopicsTests`, `FireGuideTests` and `WeatherGuideTests` | Each app run |
 | `fast` | All other unit tests and five interface tests for urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each ready pull request without the full suite |
 | `unit` | All other unit tests | A push to `main`, or a pull request with the label `full-ui` |
 | `urgent` | Weather, disaster shortcuts, urgent guides, startup and landscape instructions | The same |
@@ -36,7 +36,7 @@ Both matrices run every unit test once. Each job has a 75-minute limit that incl
 
 Use `TEST_PART=search ./scripts/check-app.sh list` to see the Xcode filters for one part without a build. Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because the default pull request jobs run only five interface tests. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
-The virtual GPU of a CI machine can stall for seconds. macOS then stops `SimMetalHost`, the process that draws for the simulator, and the app stops with it. This occurred in the `scenes` part on 2026-12-31 and 2027-01-01. The kernel reported `GPU Timeout Error` and `Deny submissions/ignore app[SimMetalHost] with 2 GPURestarts`. On a Mac, the longest GPU command of the same scenes took 5.5 ms, so a smaller scene does not prevent the crash. If the machine has a crash report of `SimMetalHost`, `check-app.sh` starts the simulator again, runs the interface tests that did not pass one more time and shows a warning with their names. This is a workaround, and it can hide a random failure of the app in the same run. A test that fails two times fails the job. The script does not repeat tests on a Mac of a developer, after other failures or in the parts with unit tests.
+In a simulator on a virtual machine, such as a CI machine, the people in 3D scenes stand still in their rest pose. The virtual GPU of this machine stops for about 7 seconds when it bends the mesh of a person. The kernel then reports `GPU Timeout Error`. After two reports, macOS stops `SimMetalHost`, the process that draws for the simulator, and the app stops with it. We measured the adult CPR scene on a CI machine on 2027-01-01 and 2027-01-02, with a new start of the simulator for each run. All 17 runs with meshes that bend had a GPU timeout, also without shadows, without pictures on the surfaces, with a plain material, only with the skeleton or only with the shapes. The 4 runs without people or with people that do not bend had no timeout. This is a workaround for the CI machine: we do not know the fault in its virtual GPU. On a Mac, the same scene draws 60 frames per second. Thus CI does not show the poses of people. Unit tests check the poses, and you must check the picture in a simulator on a Mac or on an iPhone.
 
 ### 3D guide coverage
 
