@@ -64,6 +64,13 @@ struct RegionalCatalog: Decodable {
         Set(profiles.values.flatMap { $0.helplines ?? [] }.flatMap(\.guides))
     }
 
+    var officialHosts: [String] {
+        let sources = profiles.values.flatMap { profile in
+            [profile.emergencySource, profile.silentHelp?.source, profile.gasService?.source] + (profile.helplines ?? []).map(\.source)
+        } + (nonVoice ?? [:]).values.map(\.source)
+        return Set(sources.compactMap { $0?.host }).sorted()
+    }
+
     func resources(for code: String) -> RegionalResources {
         var profile = profiles[countries[code] ?? "world"] ?? .general
         profile.helplines?.removeAll { $0.countries?.contains(code) == false }

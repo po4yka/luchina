@@ -12,6 +12,7 @@ mod fuel;
 mod guides;
 mod heating;
 mod hygiene;
+mod inspector;
 mod languages;
 mod link;
 mod measure;

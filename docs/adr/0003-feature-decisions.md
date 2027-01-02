@@ -176,6 +176,11 @@ losing a condition of an instruction or reporting an outcome that the iPhone can
   Check the actual language of a voice and leave text usable during a slow lookup. Show the
   [phrasebook](../PHRASEBOOK.md) warning and the meaning in the owner's language.
 
+- **The link check explains and never approves.** No signs does not mean that a link is safe, so each result repeats this limit. The app shows all links of a message, because a hidden second link would mislead. It has no button that opens the link.
+- **The address parser follows the browser rules, not the written form.** An attacker uses the difference between what a person reads and what a browser opens. The `url` crate is not approved, so the core has a small parser for the host and uses `idna` for the name.
+- **The registration date comes from a one-shot request.** It is not an [update from a public source](../SPECIFICATION.md#public-sources): it has no schedule, no switch and no stored data. The user sees the domain and the server before each tap. Swift decodes the answer, because Rust has no JSON library and the app shows only two dates and one name from it.
+- **Official hosts come only from regional data.** A match is a fact about the domain. It does not remove the other signs.
+
 ### Interactive examples
 
 - Bind each [example](../guide-scenes/README.md) to its bundled content and check both the open

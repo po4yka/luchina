@@ -24,6 +24,8 @@ The interface and search vocabulary support 28 languages. Region selection is in
 
 The 23 files contain 190 steps. The [translations](GUIDE_TRANSLATIONS.md) make all steps available in all interface languages. Each step has a source reference. The files reference 49 distinct source URLs.
 The immediate danger of forced access puts that guide ahead of all five sections.
+The guide `suspicious-link` opens the [link check](ARCHITECTURE.md#tools). The tool explains an address and does not open it.
+
 Related links use the visible catalog. A related guide opens at the start. A reader can go back to a previous step.
 Quick close does not clear the call log, the browser, the keyboard or monitoring software.
 VoiceOver can read the text without the in-app speech confirmation.
