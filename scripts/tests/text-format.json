@@ -1,0 +1,294 @@
+{
+  "valid": [
+    {
+      "name": "plain text keeps its line breaks",
+      "text": "Leave now.\nCall for help.",
+      "plain": "Leave now.\nCall for help.",
+      "wording": "Leave now. Call for help.",
+      "blocks": [
+        "paragraph"
+      ]
+    },
+    {
+      "name": "inline marks",
+      "text": "**Cool** the burn for *at least* {cooling} minutes. ^[No ice](style: 'underline').",
+      "plain": "Cool the burn for at least {cooling} minutes. No ice.",
+      "wording": "Cool the burn for at least {cooling} minutes. No ice.",
+      "blocks": [
+        "paragraph"
+      ]
+    },
+    {
+      "name": "two paragraphs",
+      "text": "**Leave now.**\n\nCall for help.",
+      "plain": "Leave now.\nCall for help.",
+      "wording": "Leave now. Call for help.",
+      "blocks": [
+        "paragraph",
+        "paragraph"
+      ]
+    },
+    {
+      "name": "bullet list",
+      "text": "Take:\n\n- water\n- **medicines**",
+      "plain": "Take:\nwater\nmedicines",
+      "wording": "Take: water medicines",
+      "blocks": [
+        "paragraph",
+        "list(2)"
+      ]
+    },
+    {
+      "name": "numbered list with nesting",
+      "text": "1. Open the airway.\n   - Tilt the head.\n   - Lift the chin.\n1. Check the breathing.",
+      "plain": "Open the airway.\nTilt the head.\nLift the chin.\nCheck the breathing.",
+      "wording": "Open the airway. Tilt the head. Lift the chin. Check the breathing.",
+      "blocks": [
+        "steps(2)[list(2)]"
+      ]
+    },
+    {
+      "name": "bullets with nested steps",
+      "text": "- At home\n  1. Close the gas.\n  1. Leave.\n- Outside",
+      "plain": "At home\nClose the gas.\nLeave.\nOutside",
+      "wording": "At home Close the gas. Leave. Outside",
+      "blocks": [
+        "list(2)[steps(2)]"
+      ]
+    },
+    {
+      "name": "callout with a list",
+      "text": "Move away.\n\n> [!DONT]\n> Do not use:\n>\n> - ice\n> - butter",
+      "plain": "Move away.\nDo not use:\nice\nbutter",
+      "wording": "Move away. Do not use: ice butter",
+      "blocks": [
+        "paragraph",
+        "callout(DONT)[paragraph,list(2)]"
+      ]
+    },
+    {
+      "name": "table with values",
+      "text": "Press the chest.\n\n| Person | Rate |\n| --- | --- |\n| Adult | {rate} |\n| **Infant** | {rate} |",
+      "plain": "Press the chest.\nPerson, Rate\nAdult, {rate}\nInfant, {rate}",
+      "wording": "Press the chest. Person, Rate Adult, {rate} Infant, {rate}",
+      "blocks": [
+        "paragraph",
+        "table(2x2)"
+      ]
+    },
+    {
+      "name": "picture between blocks",
+      "text": "Cool the burn.\n\n![](FirstAidCooling)\n\nRemove the ring.",
+      "plain": "Cool the burn.\nRemove the ring.",
+      "wording": "Cool the burn. Remove the ring.",
+      "blocks": [
+        "paragraph",
+        "picture(FirstAidCooling)",
+        "paragraph"
+      ]
+    },
+    {
+      "name": "symbol in a text",
+      "text": "Open the ![](symbol:drop) tap.",
+      "plain": "Open the tap.",
+      "wording": "Open the tap.",
+      "blocks": [
+        "paragraph"
+      ]
+    },
+    {
+      "name": "table with one row and three columns",
+      "text": "| Person | Hands | Place |\n| --- | --- | --- |\n| Infant | thumbs | breastbone |",
+      "plain": "Person, Hands, Place\nInfant, thumbs, breastbone",
+      "wording": "Person, Hands, Place Infant, thumbs, breastbone",
+      "blocks": [
+        "table(1x3)"
+      ]
+    },
+    {
+      "name": "symbol in a mark",
+      "text": "**![](symbol:phone.fill) Call** now.",
+      "plain": "Call now.",
+      "wording": "Call now.",
+      "blocks": [
+        "paragraph"
+      ]
+    },
+    {
+      "name": "two spaces in a text with markup",
+      "text": "**Leave**  now.",
+      "plain": "Leave now.",
+      "wording": "Leave now.",
+      "blocks": [
+        "paragraph"
+      ]
+    },
+    {
+      "name": "white space without markup",
+      "text": "Leave  now.\n\nCall.",
+      "plain": "Leave  now.\n\nCall.",
+      "wording": "Leave now. Call.",
+      "blocks": [
+        "paragraph"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "html",
+      "text": "<b>Leave</b> **now**."
+    },
+    {
+      "name": "heading",
+      "text": "# Leave\n\n**Now**."
+    },
+    {
+      "name": "link",
+      "text": "Read [this](https://example.com)."
+    },
+    {
+      "name": "web address",
+      "text": "**Open** www.example.com."
+    },
+    {
+      "name": "web address with a scheme",
+      "text": "**Open** https://example.com."
+    },
+    {
+      "name": "mail address",
+      "text": "**Write** to help@example.com."
+    },
+    {
+      "name": "code",
+      "text": "Open `tap` **now**."
+    },
+    {
+      "name": "escape",
+      "text": "Two \\*stars\\* **now**."
+    },
+    {
+      "name": "unclosed bold",
+      "text": "**Leave now."
+    },
+    {
+      "name": "overlapping marks",
+      "text": "***Leave*** now."
+    },
+    {
+      "name": "unknown callout",
+      "text": "> [!DANGER]\n> Leave."
+    },
+    {
+      "name": "quote without a kind",
+      "text": "> Leave."
+    },
+    {
+      "name": "empty callout",
+      "text": "> [!TIP]"
+    },
+    {
+      "name": "third level",
+      "text": "- a\n  - b\n    - c"
+    },
+    {
+      "name": "other number",
+      "text": "1. Leave.\n2. Call."
+    },
+    {
+      "name": "single line break",
+      "text": "**Leave**\nnow."
+    },
+    {
+      "name": "one column",
+      "text": "| Person |\n| --- |\n| Adult |"
+    },
+    {
+      "name": "five columns",
+      "text": "| a | b | c | d | e |\n| --- | --- | --- | --- | --- |\n| a | b | c | d | e |"
+    },
+    {
+      "name": "missing cell",
+      "text": "| a | b |\n| --- | --- |\n| a |"
+    },
+    {
+      "name": "empty cell",
+      "text": "| a | b |\n| --- | --- |\n| a |  |"
+    },
+    {
+      "name": "table in a callout",
+      "text": "> [!NOTE]\n> | a | b |\n> | --- | --- |\n> | a | b |"
+    },
+    {
+      "name": "digit",
+      "text": "**Wait** 5 minutes."
+    },
+    {
+      "name": "picture in a text",
+      "text": "Cool ![](FirstAidCooling) it."
+    },
+    {
+      "name": "picture with a label in the text",
+      "text": "![Cooling](FirstAidCooling)"
+    },
+    {
+      "name": "other bullet",
+      "text": "* Leave.\n* Call."
+    },
+    {
+      "name": "nested marks",
+      "text": "**Leave *now* quickly**."
+    },
+    {
+      "name": "mark in an underline",
+      "text": "^[**Leave**](style: 'underline') now."
+    },
+    {
+      "name": "space in a mark",
+      "text": "** Leave** now."
+    },
+    {
+      "name": "mark between a sign and a letter",
+      "text": "**“Leave”**now."
+    },
+    {
+      "name": "mark between a value and a degree sign",
+      "text": "Keep **{heat}**°C."
+    },
+    {
+      "name": "underscore",
+      "text": "_Leave_ **now**."
+    },
+    {
+      "name": "entity",
+      "text": "Leave &amp; **call**."
+    },
+    {
+      "name": "mark in a value name",
+      "text": "Wait {*cooling*} minutes."
+    },
+    {
+      "name": "two adjacent lists",
+      "text": "- a\n\n- b"
+    },
+    {
+      "name": "two empty lines",
+      "text": "**Leave.**\n\n\nCall."
+    },
+    {
+      "name": "outer space",
+      "text": "**Leave.** \n\nCall."
+    },
+    {
+      "name": "picture in a callout",
+      "text": "> [!NOTE]\n> ![](FirstAidCooling)"
+    },
+    {
+      "name": "only a symbol",
+      "text": "![](symbol:drop)"
+    },
+    {
+      "name": "two symbols without a space",
+      "text": "**Call** ![](symbol:phone)![](symbol:phone) now."
+    }
+  ]
+}

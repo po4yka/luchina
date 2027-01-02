@@ -210,7 +210,7 @@ enum AnswerModels {
     }
 
     static func canDownload(_ package: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory) -> Bool {
-        package.type != .model || isSupported(package, memory: memory)
+        (package.type != .model && package.memory == nil) || isSupported(package, memory: memory)
     }
 
     static func isSupported(_ model: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory) -> Bool {

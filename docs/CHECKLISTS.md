@@ -70,7 +70,7 @@ The marks of **Leaving home**, **Returning home** and **Power is back** must wor
 The ready-made lists are in English and Russian. In each other language of the guides, the app shows them in English. The interface around them has 28 languages.
 
 - `id` identifies a list or an item. If the meaning of an item changes, give it a new ID. Thus an old mark does not apply to the new text.
-- `basis` names each guide step that supports the text. The `code` identifies the text of that step in both languages. After a change of the step, compare the texts and then set the new code.
+- `basis` names each guide step that supports the text. The `code` identifies the wording of that step in both languages, so markup does not change it. After a change of the wording, compare the texts and then set the new code.
 - `fact` is `contact` or `point`. It selects the value of the plan next to the item.
 - `buy` gives the short names and the supply groups of the things for the shopping list.
 - Do not write a number in a text. Keep it in the value table of the guide.

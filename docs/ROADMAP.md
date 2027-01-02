@@ -357,6 +357,13 @@ Georgia is the [pilot](TRAVEL.md). A Russian speaker in Georgia must be able to 
 | LUC-101 | P0 / P1.2 | [Compare](TRANSLATOR-EVALUATION.md) Apple Translation, OPUS-MT, TranslateGemma, Tbilisi AI Lab, MADLAD and local language models on the same corpus in parallel with P1.1. Check distribution rights, size, RAM, latency and battery. In P1.2 let the user select engines and see each download size. Offer another engine, back translation and a visible intermediate text for two-stage translation. Agreement cannot prove accuracy. |
 | LUC-102 | P2 | Detect speakers and language changes in two-way conversation and multilingual broadcasts. Keep manual control and prevent playback from feeding the microphone. |
 
+P1.2 implements these parts of LUC-101 for Georgia. See the [second comparison](TRANSLATOR-EVALUATION.md#second-comparison) and the [simulator probe](TRANSLATOR-EVALUATION.md#ios-simulator-probe). The owner still has to decide on publication. Physical iPhone checks for speed, peak memory, heat and battery use remain open.
+
+1. Choose a primary and a second translator for each direction. Keep automatic selection for Apple and OPUS-MT. Show local availability, size, memory and package controls.
+2. Compare the original with two translations or translate a result back. Identify each engine. Show English between Tbilisi AI Lab and TranslateGemma or MADLAD. Keep the links to pages and recording times.
+3. Mark changes to times, amounts, names, negation and movement instructions. Keep the error warning on every result. Never block an emergency message.
+4. Offer three editable sets for Georgia. Start with both OPUS-MT directions. Add TranslateGemma, then Tbilisi AI Lab and MADLAD. Keep speech, OCR and maps separate.
+
 For [P1.1](NOTICES.md#documents-and-recordings), start with a Georgian notice in a Russian interface. Find a deadline, a prohibition, a fare and a platform. Trace each result to a line on a page or to the recording. Compare the original with the translation, choose between similar names, show the local address and plan a walking or driving route. Repeat without a map, without a translator and with the plan locked. Save a document and a favorite only on request. Check search, deletion, backup and lock.
 
 Use the [package manager](PACKAGES.md) for signed data and models. Keep executable code in the app. Check download, pause, recovery, removal, changed versions, missing voices and low storage. The owner signs and publishes packages separately. Record package availability, simulator results and device evidence separately.

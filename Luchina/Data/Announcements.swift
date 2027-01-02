@@ -15,6 +15,7 @@ struct Announcement: Codable, Identifiable, Hashable, Sendable {
         let end: Float
         let text: String
         var translation: String?
+        var trace: TranslationTrace?
 
         func matches(_ span: SpeechSpan) -> Bool {
             start == span.start && end == span.end && text == span.text

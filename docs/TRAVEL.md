@@ -31,7 +31,7 @@ The app uses a saved map for the search. For a Georgian query it prefers a map o
 
 Unlock the plan to save a place. Under Map → Places, swipe a saved place to remove it. The list shows the places for the open map. The plan keeps them when you remove a map. A plan backup contains the saved places. A lock clears private routes.
 
-See the [first comparison of Georgian translators](TRANSLATOR-EVALUATION.md). The name in the translation can be wrong even when the numbers are correct.
+See the [comparison of Georgian translators](TRANSLATOR-EVALUATION.md). The name in the translation can be wrong even when the numbers are correct.
 
 ## Local checks
 
@@ -40,6 +40,39 @@ On 2 January 2027 on a Mac, the Swift implementation and a separate PyTorch calc
 TinyLID returned English first for synthetic English audio. TinyASR omitted the first short sentence but kept platform 12 and time 5. A test with four rendered city names and the number 12 read the Georgian, Greek and Hebrew lines correctly. It changed a letter of the Armenian name. All four readings kept 12. The confidence check did not mark the incorrect name. Check the photo even when the app shows no warning.
 
 The checks on a Mac do not establish camera or microphone quality, battery use, download recovery or acceptable live latency on an iPhone.
+
+## Translator sets
+
+In **Prepare for a trip**, select Georgia and open **Translators**. Compact has both OPUS-MT packages (454,843,762 bytes). Extended adds TranslateGemma (3,763,547,746 bytes total). Maximum adds Tbilisi AI Lab and MADLAD (7,056,476,382 bytes total). Change the selection before download. Only available, compatible files enter the download total. Maps, speech and OCR remain separate. The [package manager](PACKAGES.md) handles updates, pause, resume and removal.
+
+| Package | Direction | Bytes | Minimum RAM setting |
+| --- | --- | ---: | ---: |
+| translation.translategemma | All pairs between ka, ru and en | 3,308,703,984 | 6 GB |
+| translation.tbilisi | ka to en | 1,630,341,343 | 4 GB |
+| translation.madlad | All pairs between ka, ru and en | 1,662,587,293 | 4 GB |
+
+The memory settings are initial device limits. They are not measurements of peak memory. The CPU code maps one large package at a time. It checks the file length and digest before reading the tensor offsets. It decodes only the text weights. Each package has weights.bin, index.json and LICENSE. The Tbilisi and Gemma packages also have a Notice. The app checks the exact model, language list, memory setting, size and both data hashes. A new weight file or index needs a matching app update.
+
+Use Python 3.11 and a local cache with these files. See [model revisions](TRANSLATOR-EVALUATION.md#candidates-and-distribution) and the [builder](../scripts/build-translators.py) for the expected hashes.
+
+- Put the Tbilisi model.safetensors, tokenizer/encoder/tokenizer.json, tokenizer/decoder/tokenizer.json and THIRD_PARTY_NOTICES.txt under georgian-english-translation.
+- Put MADLAD model-q4k.gguf and tokenizer.json under round2 as madlad.gguf and tokenizer.json.
+- Use the model and license layers of [TranslateGemma 4B](https://ollama.com/library/translategemma:4b) as round2/tg.gguf and round2/tg.license. The manifest disables redistribution. Before any publication the owner must check the applicable terms, notice and use restrictions.
+
+Run the builder with a new output directory. On macOS keep the cache and the output on the same APFS volume. The probe checks the unsigned manifests and payloads locally. It does not check signatures. Signing and publication stay with the owner.
+
+```bash
+set -eu
+out="$HOME/luchina-georgia-p12"
+work=.build/translator-eval
+python3.11 scripts/build-translators.py "$out" "$work" .build/DerivedData/SourcePackages/checkouts/swift-transformers/LICENSE
+t=Luchina/Features/Translation
+clang -DACCELERATE_NEW_LAPACK -fblocks -O3 -c "$t/TranslationMath.c" -o "$work/math.o"
+swiftc -parse-as-library -swift-version 6 -O -import-objc-header "$t/TranslationMath.h" \
+  Luchina/Data/Packages/{TravelModel,PackageManifest}.swift "$t"/{TranslationNetwork,TravelInference}.swift \
+  scripts/translation-model-probe.swift "$work/math.o" -framework Accelerate -o "$work/models"
+"$work/models" "$out" scripts/translator-cases.json no-entry platform
+```
 
 ## Prepare unsigned packages
 

@@ -15,6 +15,9 @@ struct PackagesView: View {
 
     var body: some View {
         List {
+            if query.isEmpty {
+                NavigationLink(app.text("Translators", table: "Travel") + " · " + app.regionName("GE")) { GeorgiaTranslators(store: store) }
+            }
             if !store.trust.canDownload {
                 Section {
                     DetailLabel(title: app.text("Downloads are not open yet", table: "Packages"),
