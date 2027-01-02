@@ -35,8 +35,8 @@ struct BodyRig {
 
     let names: [String]
     let parents: [Int]
-    let local: [(translation: V3, rotation: simd_quatf)]
-    let rest: [(position: V3, rotation: simd_quatf)]
+    private(set) var local: [(translation: V3, rotation: simd_quatf)]
+    private(set) var rest: [(position: V3, rotation: simd_quatf)]
     let shapes: [String: Shape]
     private let index: [String: Int]
 
@@ -102,6 +102,14 @@ struct BodyRig {
     static var infant: BodyRig { people.infant }
 
     var scale: Float { position("neck01").y / 1.457 }
+
+    func scaled(by scale: Float) -> Self {
+        guard scale != 1 else { return self }
+        var rig = self
+        rig.local = local.map { ($0.translation * scale, $0.rotation) }
+        rig.rest = rest.map { ($0.position * scale, $0.rotation) }
+        return rig
+    }
 }
 
 struct BodyPose {
@@ -142,18 +150,18 @@ struct BodyPose {
     var rightFoot: Foot
     var gaze: V3?
 
-    func placed(_ turn: simd_quatf, _ shift: V3) -> Self {
+    func placed(_ turn: simd_quatf, _ shift: V3, scale: Float = 1) -> Self {
         func hand(_ hand: Hand) -> Hand {
             var hand = hand
-            hand.wrist = turn.act(hand.wrist) + shift
+            hand.wrist = turn.act(hand.wrist * scale) + shift
             (hand.fingers, hand.palm, hand.elbow) = (turn.act(hand.fingers), turn.act(hand.palm), turn.act(hand.elbow))
             return hand
         }
         func foot(_ foot: Foot) -> Foot {
-            Foot(ankle: turn.act(foot.ankle) + shift, turn: turn * foot.turn, knee: turn.act(foot.knee), toes: foot.toes)
+            Foot(ankle: turn.act(foot.ankle * scale) + shift, turn: turn * foot.turn, knee: turn.act(foot.knee), toes: foot.toes)
         }
-        return Self(hips: turn.act(hips) + shift, pelvis: turn * pelvis, chest: turn * chest, head: turn * head, nod: nod,
-                    left: hand(left), right: hand(right), leftFoot: foot(leftFoot), rightFoot: foot(rightFoot), gaze: gaze.map { turn.act($0) + shift })
+        return Self(hips: turn.act(hips * scale) + shift, pelvis: turn * pelvis, chest: turn * chest, head: turn * head, nod: nod,
+                    left: hand(left), right: hand(right), leftFoot: foot(leftFoot), rightFoot: foot(rightFoot), gaze: gaze.map { turn.act($0 * scale) + shift })
     }
 
     var mirrored: Self {
