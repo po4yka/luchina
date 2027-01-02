@@ -221,7 +221,7 @@ struct NoticeDocumentView: View {
                     }
                     if !details.translations.indices.contains(index) && saved?[index] == nil {
                         NavigationLink(app.text("Translation", table: "Translation")) {
-                            TranslationView(text: block.text, source: details.language, target: app.language.rawValue)
+                            TranslationView(text: block.text, source: details.language, target: app.language.rawValue).closes(withDocument: existing?.id)
                         }.buttonStyle(.borderless)
                     }
                 }.id(index - range.lowerBound)

@@ -142,6 +142,8 @@ Known limits: the picture does not show the removal of the clothes and of the ba
 
 The card has a change of helpers every one to two minutes in step 5, but the scene of step 5 has one helper. The approval of the owner is for version 1. Version 2 needs a new approval.
 
+Movement check on 2027-01-02. Corrected: hands that went through the chest or the head between two steps, elbows that jumped, heels of the patient that were too low, two helpers with their heads too near, and a folded arm with the second pad. The hand positions, the sides and the order did not change. The second model also found that the head of the helper hides the lips and the chin from the first camera position. This is the known limit above. The check used `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). The second model saw still pictures from before the last corrections. This is a check by two models. It is not a medical review.
+
 #### Child and infant CPR, 19 scenes
 
 Comparison on 2026-12-30 and 2026-12-31 of 18 scenes with the text of the [card](../../../Luchina/Resources/Guides/cpr-child.json). The region is the UK. The sources of the card are the RCUK guidelines of 2025-10-27 for paediatric life support, adult basic life support and first aid, and the NHS page of 2026-05-21 on the resuscitation of a child. The [review record](../../../Luchina/Resources/Guides/Reviews/cpr-child.json) has the checks of the card with these sources. The scenes add no facts to the card. This is a check by two models. It is not a medical review.
@@ -196,6 +198,8 @@ The fourth round checked the scenes after these corrections. The model of OpenAI
 
 Known limits: the children always wear clothes, so the pads are under the shirt and only the cables are visible. The scene of step 12 keeps the training torso. The mouth of the models does not open, so the object in step 6 lies at the lips. A row of compressions in a scene is a part of a series and not a count. The movement does not show the real force. The approval of the owner for this card is open.
 
+Movement check on 2027-01-02 of 18 scenes. The training torso of step 12 was not in this check. Corrected: hands that went through the body of the child or the infant between two steps, an elbow that jumped, and heels that were too low. The place of the thumbs and of the hands on the breastbone did not change. The check used `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). The second model saw still pictures from before the last corrections. This is a check by two models. It is not a medical review.
+
 #### Recovery position, 8 scenes
 
 Comparison on 2026-12-31 of the scenes with the text of the [card](../../../Luchina/Resources/Guides/recovery-position.json). The region is the UK. The [review record](../../../Luchina/Resources/Guides/Reviews/recovery-position.json) has the checks of the card with its sources. The scenes add no facts to the card. This is a check by two models. It is not a medical review.
@@ -223,6 +227,8 @@ The models were `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). Each
 | All | Some translations lost a part of the meaning. For example, the French word for the far leg could mean the opposite leg, and the Polish text did not name the emergency number. | Corrected, 26 corrections in the eight languages. |
 
 Known limits: there is no picture for steps 2 and 3, for the turn from the face onto the back in step 8, for a person who is alone in step 9, and for the change of side after 30 minutes and the unstable position of a child in step 10. The text covers them. The movement does not show the real force or time. The approval of the owner for this card is open.
+
+Movement check on 2027-01-02. Corrected: hands that went through the patient, a gap between the hand and the raised knee, and an infant whose feet went into the arms of the helper. The sides of the body and the order did not change. The check used `claude-opus-5-6` (Anthropic) and `gpt-6.3-astra` (OpenAI). The second model saw still pictures from before the last corrections. This is a check by two models. It is not a medical review.
 
 #### Choking, 7 scenes
 

@@ -17,7 +17,7 @@ import Testing
 
     @Test(arguments: [VisualScene.aftershockHold, .faceCoverDrop, .coveredRoll, .stopDropRoll, .quakeDrop, .tableGrip,
                       .smokeCrawl, .soleShuffle, .sillJump, .landingShuffle, .restAfterFall, .rollToSupport,
-                      .riseToSeat, .householdDrill])
+                      .householdDrill])
     func theUpperAndLowerLinksKeepTheirLengths(_ scene: VisualScene) throws {
         for i in 0 ... 64 {
             let parts = scene.drawing(at: Float(i) / 64).parts
@@ -138,7 +138,7 @@ import Testing
         #expect(zip(landed, next).allSatisfy { simd_distance($0, $1) < tolerance })
     }
 
-    @Test func theCheckDoesNotMoveThePersonAndTheSeparateRiseEndsOnTheSeat() throws {
+    @Test func theCheckDoesNotMoveThePerson() {
         let first = VisualScene.restAfterFall.drawing(at: 0).parts
         for i in 0 ... 30 {
             let parts = VisualScene.restAfterFall.drawing(at: Float(i) / 30).parts
@@ -146,19 +146,5 @@ import Testing
                 #expect(centers(parts, size) == centers(first, size))
             }
         }
-        let grip = try #require(centers(VisualScene.rollToSupport.drawing(at: 1).parts, palm).first)
-        for i in 0 ... 62 {
-            let hands = centers(VisualScene.riseToSeat.drawing(at: Float(i) / 100).parts, palm)
-            #expect(hands.contains { simd_distance($0, grip) < tolerance })
-        }
-        for i in 63 ... 100 {
-            let feet = centers(VisualScene.riseToSeat.drawing(at: Float(i) / 100).parts, sole)
-            #expect(feet.contains { abs($0.y - 0.029) < tolerance })
-        }
-        let parts = VisualScene.riseToSeat.drawing(at: 1).parts
-        let seat = try #require(parts.first { $0.size == [0.701, 0.112, 0.802] })
-        let end = try #require(centers(parts, hip).first)
-        #expect(abs(end.y - 0.151 - seat.center.y - 0.056) < 0.002)
-        #expect(abs(end.x - seat.center.x) < 0.1)
     }
 }

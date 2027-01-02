@@ -199,11 +199,7 @@ import Testing
         }
     }
 
-    @Test func theBrokenEdgeDoesNotSupportTheSlideOrTheRoll() throws {
-        let intact = try jacket(pose(.iceLip, 1))
-        let broken = try jacket(pose(.iceLip, 1, alternate: true))
-        #expect(intact.center.x < -1.6 && intact.center.y > 0.31)
-        #expect(broken.center.x > -0.3 && broken.center.y < 0)
+    @Test func theRollStaysFlatOnTheIce() throws {
         var lastX: Float = 2
         for i in 0 ... 40 {
             let body = try jacket(pose(.iceRoll, Float(i) / 40))

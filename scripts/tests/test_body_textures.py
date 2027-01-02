@@ -27,7 +27,7 @@ class BodyTexturesTests(unittest.TestCase):
             self.assertIn(f"case .{name}: 0x{color}", app)
         people = dict(re.findall(r'"(\w+)": \{"figure"[^\n]*"hair": "(\w+)"', (ROOT / "scripts/build-bodies.py").read_text()))
         patient, second, other = re.search(r'look == \.patient \? \.(\w+) : look\.file == "second" \? \.(\w+) : \.(\w+)', body).groups()
-        self.assertEqual(people, {"adult": patient, "second": second, "helper": other, "child": other, "infant": other})
+        self.assertEqual(people, {"adult": patient, "older": patient, "second": second, "helper": other, "child": other, "infant": other})
 
 
 if __name__ == "__main__":

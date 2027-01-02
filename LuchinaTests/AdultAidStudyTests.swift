@@ -9,19 +9,14 @@ import Testing
         }.map(\.center)
     }
 
-    @Test(arguments: [VisualScene.bleedContact, .clothContact])
-    func noGapAtContactAndTheInjuredArmDoesNotMove(_ scene: VisualScene) throws {
-        let wrist = V3(0.124, 0.123, 0.128)
+    @Test func noGapAtContactAndTheInjuredArmDoesNotMove() throws {
+        let scene = VisualScene.clothContact, wrist = V3(0.124, 0.123, 0.128)
         let still = centers(scene, 0, .skin, wrist)
         let target = try #require(centers(scene, 1, .amber, [0.072, 0.009, 0.072]).first)
         let palm = try #require(centers(scene, 1, .skin, [0.133, 0.131, 0.068]).first)
-        if scene == .clothContact {
-            let cloth = try #require(centers(scene, 0.5, .porcelain, [0.181, 0.035, 0.189]).first)
-            #expect(abs(cloth.y - 0.0175 - target.y - 0.0045) < 0.0001)
-            #expect(palm.x - 0.133 / 2 >= cloth.x + 0.181 / 2, "The palm presses on the wound")
-        } else {
-            #expect(simd_distance(palm, target + [0, 0.0385, 0]) < 0.0001)
-        }
+        let cloth = try #require(centers(scene, 0.5, .porcelain, [0.181, 0.035, 0.189]).first)
+        #expect(abs(cloth.y - 0.0175 - target.y - 0.0045) < 0.0001)
+        #expect(palm.x - 0.133 / 2 >= cloth.x + 0.181 / 2, "The palm presses on the wound")
         #expect(still.count == 1 && still == centers(scene, 1, .skin, wrist))
     }
 

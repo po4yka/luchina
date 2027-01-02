@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CompareLink: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.savedDocument) private var document
     let text: String
     let result: String
     let source: String
@@ -20,7 +21,7 @@ struct CompareLink: View {
         }
         if canOpen {
             NavigationLink {
-                TranslationComparison(original: text, translation: result, source: source, target: target, trace: trace)
+                TranslationComparison(original: text, translation: result, source: source, target: target, trace: trace).closes(withDocument: document)
             } label: {
                 Label(app.text("Compare with the original", table: "Travel"), systemImage: "rectangle.split.2x1")
             }
@@ -38,6 +39,7 @@ private extension TranslationTrace {
 
 struct TranslationComparison: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.savedDocument) private var document
     @Environment(Session.self) private var session: Session?
     let original: String
     let translation: String
@@ -80,7 +82,7 @@ struct TranslationComparison: View {
             if let back { section(back.text, back.trace, source, original) }
             options(true)
             NavigationLink(app.text("Translation", table: "Translation")) {
-                TranslationView(text: original, source: source, target: target)
+                TranslationView(text: original, source: source, target: target).closes(withDocument: document)
             }
         }
         .navigationTitle(app.text("Compare with the original", table: "Travel"))

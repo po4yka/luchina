@@ -4,9 +4,9 @@ import XCTest
 final class RecoveryFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func launch(_ locale: String = "en-001", large: Bool = false) {
+    private func launch(_ locale: String = "en-001", large: Bool = false, _ arguments: [String] = []) {
         continueAfterFailure = false
-        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-trustedPeer"]
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-trustedPeer"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
     }
@@ -92,6 +92,106 @@ final class RecoveryFlowTests: XCTestCase {
         openFamily()
         tap(any("family.documents"))
         XCTAssertTrue(documentName.appears())
+    }
+
+    private func readDocument() {
+        tap(any("documents.item"))
+        tap(any("document.read"))
+        XCTAssertTrue(any("document.preview").appears(timeout: 90))
+    }
+
+    private func lockWithRhythm() {
+        app.buttons["public.urgent"].firstMatch.tap()
+        XCTAssertTrue(any("public.close").appears())
+        tap(app.buttons["guide.cpr-adult"])
+        let next = app.buttons["guide.next"]
+        XCTAssertTrue(next.appears())
+        for _ in 0 ..< 4 { next.tap() }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].appears())
+        app.buttons["guide.rhythm"].tap()
+        for _ in 0 ..< 3 where !any("public.close").isHittable { app.navigationBars.buttons.firstMatch.tap() }
+        XCTAssertTrue(any("public.close").becomesHittable(timeout: 8))
+        any("public.close").tap()
+        XCTAssertTrue(any("public.urgent").becomesHittable(timeout: 8))
+    }
+
+    private func checkReaderIsClosed() {
+        capture("reader-after-lock")
+        XCTAssertFalse(any("document.preview").exists)
+        XCTAssertFalse(any("document.page").exists)
+        XCTAssertFalse(any("document.ocr").exists)
+    }
+
+    func testBackgroundClosesTheDocumentReaderAndItsPhoto() {
+        launch()
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        readDocument()
+        any("document.preview").tap()
+        XCTAssertTrue(any("notice.closePhoto").appears())
+        lock(any("notice.closePhoto"), any("document.preview"), any("document.page"), documentName)
+    }
+
+    func testRhythmClosesTheDocumentReaderInTheFamilyTab() {
+        launch()
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        readDocument()
+        lockWithRhythm()
+        checkReaderIsClosed()
+    }
+
+    private func openReaderInTheNowTab(_ arguments: [String] = []) {
+        launch("en-001", arguments)
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        app.openTab(0)
+        tap(any("now.mode"))
+        app.buttons["Evacuation"].tap()
+        tap(any("now.leaving"))
+        tap(any("leaving.pace.prepared"))
+        tap(any("leaving.documents"))
+        readDocument()
+    }
+
+    func testRhythmClosesTheDocumentReaderInTheNowTab() {
+        openReaderInTheNowTab()
+        lockWithRhythm()
+        XCTAssertTrue(any("private.unlock").appears())
+        checkReaderIsClosed()
+        tap(any("private.unlock"))
+        XCTAssertTrue(any("document.read").appears())
+    }
+
+    func testRhythmClosesTheTranslationOfADocument() {
+        openReaderInTheNowTab()
+        tap(app.buttons["Translation"].firstMatch)
+        XCTAssertTrue(app.navigationBars["Translation"].appears())
+        capture("translation")
+        lockWithRhythm()
+        XCTAssertTrue(any("private.unlock").appears())
+        XCTAssertFalse(app.navigationBars["Translation"].exists)
+        checkReaderIsClosed()
+    }
+
+    func testRhythmClosesTheComparisonOfADocument() {
+        openReaderInTheNowTab(["-translationStandIn"])
+        tap(app.buttons["Translation"].firstMatch)
+        tap(any("translation.target"))
+        tap(app.buttons["German"].firstMatch)
+        tap(any("translation.start"))
+        tap(any("translation.compare"))
+        XCTAssertTrue(any("comparison.warning").appears())
+        capture("comparison")
+        lockWithRhythm()
+        XCTAssertTrue(any("private.unlock").appears())
+        XCTAssertFalse(any("comparison.warning").exists)
+        XCTAssertFalse(app.navigationBars["Translation"].exists)
+        checkReaderIsClosed()
     }
 
     func testLockClosesTheShareSheet() {

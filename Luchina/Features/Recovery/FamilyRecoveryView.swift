@@ -209,6 +209,15 @@ struct FamilyRecoveryView: View {
     }
 }
 
+struct RecoveryCodeText: View {
+    let text: String
+
+    var body: some View {
+        Text(text).font(.title2.monospaced()).privacySensitive().fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(text.map(String.init).joined(separator: " "))
+    }
+}
+
 private struct CodeSheet: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -217,8 +226,7 @@ private struct CodeSheet: View {
         PrivateSheet(title: app.text("Recovery code", table: "Recovery")) {
             Section {
                 if let code = session.household?.recovery?.code {
-                    Text(code.text).font(.title2.monospaced()).privacySensitive().fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(code.text.map(String.init).joined(separator: " ")).accessibilityIdentifier("recovery.code")
+                    RecoveryCodeText(text: code.text).accessibilityIdentifier("recovery.code")
                 }
             } footer: {
                 Text(app.text("Write the code on paper and keep it away from this iPhone. Do not give it to the person who keeps the copy. Without the code, nobody can open the copy, also not you.", table: "Recovery"))

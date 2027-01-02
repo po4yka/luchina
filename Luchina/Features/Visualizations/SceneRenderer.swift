@@ -610,6 +610,7 @@ struct SceneLayout {
                     let far = zip(first.people[person].joints.positions, figure.joints.positions).map { simd_distance($0, $1) }.max() ?? 0
                     if far > 0.002 { movingPeople.insert(person) }
                     if far > (figure.person.look.isPatient ? patient : 0.002) { actingPeople.insert(person) }
+                    guard figure.visible else { continue }
                     for (joint, box) in figure.boxes.enumerated() {
                         bodies[person][joint].formUnion(box.center - box.half)
                         bodies[person][joint].formUnion(box.center + box.half)
@@ -672,32 +673,46 @@ extension VisualScene {
 @MainActor struct SceneBody {
     let root: Entity
     private let model: ModelEntity
+    private let gear: ModelEntity?
     private let order: [Int]
     private let parts: [any RealityKit.Material]
+    private let gearParts: [any RealityKit.Material]
 
     enum Failure: Error { case noSkeleton, unknownJoint }
 
     private static let openSkin: [CGFloat] = [0.97, 0.90, 0.86]
 
-    static func load(_ look: ScenePerson.Look = .patient) async throws -> Entity {
-        guard let url = Bundle.main.url(forResource: look.file, withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
+    static func load(_ look: ScenePerson.Look = .patient) async throws -> Entity { try await load(file: look.file) }
+
+    static func load(file: String) async throws -> Entity {
+        guard let url = Bundle.main.url(forResource: file, withExtension: "usdz") else { throw CocoaError(.fileNoSuchFile) }
         return try await Entity(contentsOf: url)
     }
 
-    init(_ source: Entity, mesh: MeshResource) throws {
-        root = source.clone(recursive: true)
-        guard let model = Self.skinned(root) else { throw Failure.noSkeleton }
-        self.model = model
-        model.model?.mesh = mesh
-        model.components.set(BlendShapeWeightsComponent(weightsMapping: BlendShapeWeightsMapping(meshResource: mesh)))
+    init(_ source: Entity, mesh: MeshResource, gear: (source: Entity, mesh: MeshResource)? = nil) throws {
+        root = Entity()
+        model = try Self.copy(source, mesh: mesh, to: root)
+        self.gear = try gear.map { [root] in try Self.copy($0.source, mesh: $0.mesh, to: root) }
         parts = model.model?.materials ?? []
+        gearParts = self.gear?.model?.materials ?? []
         order = try model.jointNames.map { path in
             guard let joint = BodyRig.bundled?.adult.find(path.split(separator: "/").last.map(String.init) ?? path) else { throw Failure.unknownJoint }
             return joint
         }
+        guard self.gear == nil || self.gear?.jointNames.count == model.jointNames.count else { throw Failure.unknownJoint }
+    }
+
+    private static func copy(_ source: Entity, mesh: MeshResource, to root: Entity) throws -> ModelEntity {
+        let copy = source.clone(recursive: true)
+        guard let model = skinned(copy) else { throw Failure.noSkeleton }
+        model.model?.mesh = mesh
+        model.components.set(BlendShapeWeightsComponent(weightsMapping: BlendShapeWeightsMapping(meshResource: mesh)))
+        root.addChild(copy)
+        return model
     }
 
     var materials: [any RealityKit.Material] { model.model?.materials ?? [] }
+    var gearMaterials: [any RealityKit.Material] { gear?.model?.materials ?? [] }
     var partNames: Set<String> { Set(parts.compactMap(\.name)) }
     var shapeNames: Set<String> {
         Set(model.components[BlendShapeWeightsComponent.self]?.weightSet.flatMap(\.weightNames) ?? [])
@@ -715,17 +730,22 @@ extension VisualScene {
     }()
 
     /// A mesh that does not bend has no skeleton and no shapes.
-    static func mesh(_ source: Entity, bareChest: Bool, bends: Bool = true) throws -> MeshResource {
+    static func mesh(_ source: Entity, bareChest: Bool, only shown: Set<String>? = nil, covered: ((String, V3) -> Bool)? = nil, bends: Bool = true) throws -> MeshResource {
         guard let model = skinned(source)?.model else { throw Failure.noSkeleton }
-        let hidden = model.materials.firstIndex { $0.name == (bareChest ? "Shirt" : "SkinUnderShirt") }
-        guard hidden != nil || !bends else { return model.mesh }
+        let hidden = Set(model.materials.indices.filter { index in
+            let name = model.materials[index].name ?? ""
+            return shown.map { !$0.contains(name) } ?? (name == (bareChest ? "Shirt" : "SkinUnderShirt"))
+        })
+        guard !hidden.isEmpty || !bends || covered != nil else { return model.mesh }
         var contents = model.mesh.contents
+        let names = model.materials.map(\.name)
         if !bends { contents.skeletons = MeshSkeletonCollection() }
         contents.models = MeshModelCollection(contents.models.map { model in
             var model = model
-            model.parts = MeshPartCollection(model.parts.filter { $0.materialIndex != hidden }.map { part in
-                guard !bends else { return part }
+            model.parts = MeshPartCollection(model.parts.filter { !hidden.contains($0.materialIndex) }.map { part in
                 var part = part
+                if let covered, let name = names[part.materialIndex], ["Hair", "Skin"].contains(name) { trim(&part) { covered(name, $0) } }
+                guard !bends else { return part }
                 (part.skeletonID, part.jointInfluences) = (nil, nil)
                 for name in part.blendShapeNames { part.setBlendShapeOffsets(named: name, buffer: nil) }
                 return part
@@ -735,14 +755,65 @@ extension VisualScene {
         return try MeshResource.generate(from: contents)
     }
 
+    static func covered(by gear: Entity, _ worn: Set<ScenePerson.Gear>) throws -> ((String, V3) -> Bool)? {
+        guard !worn.isDisjoint(with: [.hat, .jacket]) else { return nil }
+        guard let model = skinned(gear)?.model else { throw Failure.noSkeleton }
+        var hat = BoundingBox.empty
+        for part in model.mesh.contents.models.flatMap({ $0.parts }) where model.materials[part.materialIndex].name == ScenePerson.Gear.hat.rawValue {
+            for point in part.positions.elements { hat.formUnion(point) }
+        }
+        let edge = hat.min + [0, 0.02, 0]
+        let arms = BodyPose.Side.allCases.map { side in ["upperarm01", "lowerarm01", "wrist"].map { BodyRig.adult.position($0 + side.suffix) } }
+        func sleeved(_ point: V3) -> Bool {
+            arms.contains { arm in
+                let cuff = arm[2] + 0.07 * simd_normalize(arm[1] - arm[2])
+                return [(arm[0], arm[1]), (arm[1], cuff)].contains { start, end in
+                    let way = end - start, along = simd_dot(point - start, way) / simd_length_squared(way)
+                    return along > 0 && along < 1 && simd_distance(point, start + way * along) < 0.08
+                }
+            }
+        }
+        return { part, point in
+            switch part {
+            case "Hair": worn.contains(.hat) && all(point .>= edge) && point.x <= hat.max.x && point.z <= hat.max.z
+            case "Skin": worn.contains(.jacket) && sleeved(point)
+            default: false
+            }
+        }
+    }
+
+    private static func trim(_ part: inout MeshResource.Part, _ covered: (V3) -> Bool) {
+        guard let corners = part.triangleIndices?.elements else { return }
+        let points = part.positions.elements.map(covered)
+        guard points.contains(true) else { return }
+        var open: [UInt32] = []
+        open.reserveCapacity(corners.count)
+        for start in stride(from: 0, to: corners.count, by: 3) {
+            let (a, b, c) = (corners[start], corners[start + 1], corners[start + 2])
+            guard !points[Int(a)] || !points[Int(b)] || !points[Int(c)] else { continue }
+            open.append(a)
+            open.append(b)
+            open.append(c)
+        }
+        part.triangleIndices = MeshBuffer(open)
+    }
+
     private static func skinned(_ entity: Entity) -> ModelEntity? {
         if let model = entity as? ModelEntity, !model.jointNames.isEmpty { return model }
         return entity.children.lazy.compactMap { skinned($0) }.first
     }
 
     func pose(_ figure: SceneDrawing.Figure) {
-        let local = figure.joints.local
-        model.jointTransforms = order.map { Transform(scale: .one, rotation: local[$0].rotation, translation: local[$0].translation) }
+        let local = figure.joints.local, scale = figure.person.scale
+        let transforms = order.map { Transform(scale: .one, rotation: local[$0].rotation, translation: local[$0].translation / scale) }
+        root.isEnabled = figure.visible
+        root.scale = V3(repeating: scale)
+        model.jointTransforms = transforms
+        gear?.jointTransforms = transforms
+        for model in [model, gear].compactMap(\.self) { bend(model, figure, local) }
+    }
+
+    private func bend(_ model: ModelEntity, _ figure: SceneDrawing.Figure, _ local: [(translation: V3, rotation: simd_quatf)]) {
         guard var shapes = model.components[BlendShapeWeightsComponent.self] else { return }
         let down = max(0, -figure.joints.turn("head").inverse.act(figure.joints.turn("eye_L").act([0, 0, 1])).y)
         for set in shapes.weightSet.indices {
@@ -760,7 +831,7 @@ extension VisualScene {
 
     func paint(_ person: ScenePerson, mark: SceneTint?, _ material: (SceneTint) -> PhysicallyBasedMaterial) {
         let look = person.look
-        model.model?.materials = parts.map { part in
+        func painted(_ part: any RealityKit.Material) -> any RealityKit.Material {
             let picture = part as? PhysicallyBasedMaterial
             func surface(_ tint: SceneTint, roughness: Float) -> PhysicallyBasedMaterial {
                 var surface = material(tint)
@@ -777,7 +848,7 @@ extension VisualScene {
                 return cloth
             }
             switch part.name {
-            case "Skin", "SkinUnderShirt":
+            case "Skin", "SkinUnderShirt", "ArmLeft", "ArmRight":
                 var skin = surface(mark ?? (look.isPatient ? .skin : .helperSkin), roughness: 0.62)
                 skin.specular = 0.32
                 if let space = CGColorSpace(name: CGColorSpace.sRGB), let tone = skin.baseColor.tint.cgColor
@@ -788,15 +859,19 @@ extension VisualScene {
                 }
                 return skin
             case "Hair":
-                let hair: SceneTint = look == .patient ? .grayHair : look.file == "second" ? .darkHair : .chestnut
+                let hair: SceneTint = look == .older || look == .patient ? .grayHair : look.file == "second" ? .darkHair : .chestnut
                 return surface(mark == nil ? hair : .graphite, roughness: 0.55)
-            case "Shirt": return cloth(look.isPatient ? .sage : look == .helper ? .blue : .teal)
+            case "Shirt", "SleeveLeft", "SleeveRight": return cloth(person.shirt ?? (look.isPatient ? .sage : look == .helper ? .blue : .teal))
             case "Trousers": return cloth(look == .infant ? .sage : look.isPatient ? .slate : .graphite)
             case "Shoes": return cloth(look == .helper ? .slate : .graphite)
             case "Soles": return surface(.porcelain, roughness: 0.8)
-            default: return part
+            default:
+                guard let gear = part.name.flatMap(ScenePerson.Gear.init), let tint = person.gear[gear] else { return part }
+                return tint.map(cloth) ?? (mark == nil ? part : cloth(.ink))
             }
         }
+        model.model?.materials = parts.map(painted)
+        gear?.model?.materials = gearParts.map(painted)
     }
 }
 
@@ -831,6 +906,7 @@ extension VisualScene {
 
     init(_ scene: VisualScene) async throws {
         self.scene = scene
+        guard BodyRig.bundled != nil else { throw SceneBody.Failure.noSkeleton }
         let studio = try await SceneStudio.light()
         model.components.set(ImageBasedLightComponent(source: .single(studio)))
         model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: model))
@@ -849,15 +925,23 @@ extension VisualScene {
             model.addChild(joints.root)
         }
         if !pose.people.isEmpty {
-            var sources: [ScenePerson.Look: Entity] = [:]
-            var meshes: [ScenePerson.Look: [Bool: MeshResource]] = [:]
-            for figure in pose.people {
-                let look = figure.person.look, bare = figure.person.bareChest
-                if sources[look] == nil { sources[look] = try await SceneBody.load(look) }
-                guard let source = sources[look] else { continue }
-                let mesh = try meshes[look]?[bare] ?? SceneBody.mesh(source, bareChest: bare, bends: SceneBody.bends)
-                meshes[look, default: [:]][bare] = mesh
-                bodies.append(try SceneBody(source, mesh: mesh))
+            var sources: [String: Entity] = [:], meshes: [String: MeshResource] = [:]
+            func part(_ file: String, bareChest: Bool = false, only shown: Set<String>? = nil, wearing gear: (source: Entity, worn: Set<ScenePerson.Gear>)? = nil) async throws -> (source: Entity, mesh: MeshResource) {
+                var source = sources[file]
+                if source == nil { source = try await SceneBody.load(file: file) }
+                guard let source else { throw SceneBody.Failure.noSkeleton }
+                sources[file] = source
+                let key = "\(file) \(bareChest) \(shown?.sorted() ?? []) \(gear?.worn.map(\.rawValue).sorted() ?? [])"
+                let mesh = try meshes[key] ?? SceneBody.mesh(source, bareChest: bareChest, only: shown, covered: gear.flatMap { try SceneBody.covered(by: $0.source, $0.worn) }, bends: SceneBody.bends)
+                meshes[key] = mesh
+                return (source, mesh)
+            }
+            for person in pose.people.map(\.person) {
+                let worn = Set(person.gear.keys), covering = worn.intersection([.hat, .jacket])
+                let gear = worn.isEmpty ? nil : try await part("gear", only: Set(worn.map(\.rawValue)))
+                let body = try await part(person.look.file, bareChest: person.bareChest, only: person.shown,
+                                          wearing: covering.isEmpty ? nil : gear.map { ($0.source, covering) })
+                bodies.append(try SceneBody(body.source, mesh: body.mesh, gear: gear))
             }
             for body in bodies { model.addChild(body.root) }
         }
@@ -890,14 +974,14 @@ extension VisualScene {
                                  side: scene.story?.mirror == true ? -1 : 1) { content.add(light) }
         content.add(camera)
         content.add(model)
-        guard scene.story != nil else { return }
+        guard pose.people.contains(where: { !$0.person.look.isArms }) else { return }
         life = content.subscribe(to: SceneEvents.Update.self) { [weak self] event in
             MainActor.assumeIsolated { self?.live(Float(event.deltaTime)) }
         }
     }
 
     private func live(_ elapsed: Float) {
-        guard visible, let story = scene.story, let progress else { return }
+        guard visible, let progress else { return }
         let still = UIAccessibility.isReduceMotionEnabled
         guard !still || clock != 0 else { return }
         clock = still ? 0 : clock + min(elapsed, 0.1)
@@ -906,8 +990,18 @@ extension VisualScene {
         // The movement at rest is slow. 30 poses in a second look the same as 60 and use less energy.
         guard still || (!posed && rest > 0.03) else { return }
         rest = 0
-        for (body, person) in zip(bodies, story.stage(at: progress, clock: still ? nil : clock).people) {
-            body.pose(SceneDrawing.Figure(person))
+        for (body, figure) in zip(bodies, alive(at: progress) ?? pose.people) { body.pose(figure) }
+    }
+
+    private func alive(at time: Float) -> [SceneDrawing.Figure]? {
+        guard clock != 0 else { return nil }
+        if let story = scene.story { return story.stage(at: time, clock: clock).people.map { SceneDrawing.Figure($0) } }
+        return pose.people.enumerated().map { index, figure in
+            var person = figure.person
+            person.live(clock, own: Float(index) * 2.3)
+            var alive = SceneDrawing.Figure(person)
+            alive.visible = figure.visible
+            return alive
         }
     }
 
@@ -969,7 +1063,7 @@ extension VisualScene {
                 }
             }
             if let clock { self.clock = clock }
-            let alive = self.clock == 0 ? nil : scene.story?.stage(at: time, clock: self.clock).people.map { SceneDrawing.Figure($0) }
+            let alive = moved || progress == nil ? alive(at: time) : nil
             for (index, (body, figure)) in zip(bodies, pose.people).enumerated() {
                 if moved || progress == nil {
                     body.pose(alive?[index] ?? figure)

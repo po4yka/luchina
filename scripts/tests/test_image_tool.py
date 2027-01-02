@@ -148,6 +148,13 @@ class ImageToolTests(unittest.TestCase):
         self.assertIn("Sentinel-2_mosaic_2026_Q3_", addresses[0])
         self.assertEqual(addresses[1:], ["next"])
 
+    def test_north_limit_removes_the_arctic(self):
+        ring = [(60, 66), (61, 66), (61, 73), (60, 73), (60, 66)]
+        self.assertEqual(country.box_of([ring]), (60, 66, 61, 73))
+        box = country.box_of([ring], 70)
+        self.assertEqual(box, (60, 66, 61, 70))
+        self.assertLess(len(tool.cover(box, [ring])[-1]), len(tool.cover(country.box_of([ring]), [ring])[-1]))
+
     def test_a_lost_connection_starts_again(self):
         missing = urllib.error.HTTPError("https://example.org", 404, "Not Found", {}, None)
         for errors, calls in (([TimeoutError(), io.BytesIO(b"page")], 2), ([missing], 1), ([TimeoutError()] * 3, 3)):

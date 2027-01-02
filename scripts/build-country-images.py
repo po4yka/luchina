@@ -49,9 +49,9 @@ def load(command, environment, tries=8, pause=30):
         time.sleep(pause)
 
 
-def box_of(rings):
+def box_of(rings, north=90):
     longitudes, latitudes = zip(*(point for ring in rings for point in ring))
-    return min(longitudes), min(latitudes), max(longitudes), max(latitudes)
+    return min(longitudes), min(latitudes), max(longitudes), min(max(latitudes), north)
 
 
 def last_day(quarter):
@@ -102,7 +102,7 @@ def main():
     if not outline.exists():
         outline.write_bytes(get(f"https://download.geofabrik.de/{country['outline']}.poly"))
     rings = images.read_outline(outline)
-    box = box_of(rings)
+    box = box_of(rings, country.get("north", 90))
     wanted = images.cover(box, rings)[-1]
     mosaics = find_mosaics(country["quarter"], box, wanted)
     print(json.dumps({"box": box, "tiles of the largest zoom": len(wanted), "mosaics": len(mosaics)}), flush=True)
@@ -112,6 +112,8 @@ def main():
         return
     environment = os.environ | {"AWS_RESPONSE_CHECKSUM_VALIDATION": "when_required"}
     for number, (name, path) in enumerate(mosaics.items(), 1):
+        if all((folder / "mosaics" / name / band).exists() for band in BANDS):
+            continue
         print(f"{number}/{len(mosaics)} {name}", flush=True)
         load(["aws", "s3", "sync", f"s3:/{path}", folder / "mosaics" / name, "--profile", "copernicus", "--endpoint-url", STORAGE, "--no-progress", "--only-show-errors",
               "--exclude", "*", *(word for band in BANDS for word in ("--include", band))], environment)
